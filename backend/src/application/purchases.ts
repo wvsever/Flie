@@ -8,8 +8,7 @@
  * photo is handled as an expense receipt's is (ADR 0037): checked from its bytes, stored privately
  * under a random key, in the same storage budget. Another site's or person's id is not-found.
  */
-import { isLocalDate, localDateIn, startOfLocalDay, type LocalDate } from '../domain/dates';
-import { receiptCutoffDay } from '../domain/expense-receipts';
+import { isLocalDate, startOfLocalDay, type LocalDate } from '../domain/dates';
 import {
   DEFAULT_PHOTO_POLICY,
   exceedsBudget,
@@ -164,6 +163,20 @@ export interface NewDelivery extends DeliveryInput {
 /** The sites a list covers: 'all' for an administrator. */
 export type SiteScope = readonly string[] | 'all';
 
+export interface StaleReservation {
+  readonly id: string;
+  readonly objectKey: string | null;
+}
+
+export interface MaintenanceDue {
+  /** Orders closed or cancelled before the instant, with the photos of their deliveries. */
+  readonly orders: readonly { readonly id: string; readonly objectKeys: readonly string[] }[];
+  /** Whether a request decided before it, without an order, can go. */
+  readonly requests: boolean;
+  /** Deliveries whose photo never finished storing. */
+  readonly reservations: readonly StaleReservation[];
+}
+
 export interface PurchaseStore {
   getRequest(id: string): Promise<PurchaseRequestRow | null>;
   getOrder(id: string): Promise<PurchaseOrderRow | null>;
@@ -228,13 +241,10 @@ export interface PurchaseStore {
   markDelivered(id: string, actorId: string, at: string): Promise<void>;
   /** False when the delivery is not recorded, or its order no longer expects anything. */
   withdrawDelivery(id: string, reason: string, actorId: string, at: string): Promise<boolean>;
-  staleReservations(
-    before: string,
-    limit: number,
-  ): Promise<{ id: string; objectKey: string | null }[]>;
+  staleReservations(before: string, limit: number): Promise<StaleReservation[]>;
   deleteReservation(id: string): Promise<void>;
-  /** Orders closed or cancelled before the instant, with the photos of their deliveries. */
-  expiredOrders(before: string, limit: number): Promise<{ id: string; objectKeys: string[] }[]>;
+  /** What the daily run has to do, in one query. */
+  maintenanceDue(before: string, staleBefore: string, limit: number): Promise<MaintenanceDue>;
   /** Deletes finished orders with their deliveries, lines and audit events. */
   deleteOrders(ids: readonly string[]): Promise<void>;
   /** Deletes requests decided before the instant that no order refers to; how many. */
@@ -746,7 +756,7 @@ export async function recordDelivery(
       return fail({ kind: 'conflict', reason: 'storage-budget' });
   }
   const now = nowIso(deps);
-  await sweepDeliveryReservations(deps, now, 5);
+  await releaseReservations(deps, await deps.purchases.staleReservations(staleBefore(now), 5));
   const delivery: NewDelivery = {
     ...input,
     id,
@@ -831,45 +841,44 @@ export async function readDeliveryImage(
 }
 
 /** Removes reservations whose upload never finished, with any object they wrote. */
-async function sweepDeliveryReservations(
+const staleBefore = (now: string): string =>
+  new Date(Date.parse(now) - RESERVATION_TTL_MS).toISOString();
+
+async function releaseReservations(
   deps: PurchaseDeps,
-  now: string,
-  limit: number,
-): Promise<number> {
-  const before = new Date(Date.parse(now) - RESERVATION_TTL_MS).toISOString();
-  const stale = await deps.purchases.staleReservations(before, limit);
+  stale: readonly StaleReservation[],
+): Promise<void> {
   for (const delivery of stale) {
     if (delivery.objectKey !== null) await deps.objects.delete(delivery.objectKey);
     await deps.purchases.deleteReservation(delivery.id);
   }
-  return stale.length;
 }
 
 /**
  * The daily run: finished orders with their deliveries and photos, and finished requests, go after
  * the period the company keeps decided expense receipts (ADR 0037: whole years after the year they
  * were closed or decided). An open request or an expected order is never deleted by age. Objects
- * go first, so a failure leaves the records for the next run.
+ * go first, so a failure leaves the records for the next run. One query finds all the work, so a
+ * night without any costs one: a Worker run may make only a limited number of them.
  */
 export async function purchaseMaintenance(
   deps: PurchaseDeps,
   now: string,
+  /** The instant before which finished purchases are past their period. */
+  before: string,
   maxPerRun = 200,
 ): Promise<{ orders: number; requests: number; reservations: number }> {
-  const [policy, timeZone] = await Promise.all([
-    deps.retention.getPolicy(),
-    deps.companyTimeZone(),
-  ]);
-  const before = startOfLocalDay(
-    receiptCutoffDay(localDateIn(new Date(now), timeZone), policy.receiptYears),
-    timeZone,
-  );
-  const expired = await deps.purchases.expiredOrders(before, maxPerRun);
-  for (const key of expired.flatMap((order) => order.objectKeys)) await deps.objects.delete(key);
-  await deps.purchases.deleteOrders(expired.map((order) => order.id));
+  const due = await deps.purchases.maintenanceDue(before, staleBefore(now), maxPerRun);
+  for (const key of due.orders.flatMap((order) => order.objectKeys)) await deps.objects.delete(key);
+  await deps.purchases.deleteOrders(due.orders.map((order) => order.id));
+  await releaseReservations(deps, due.reservations);
   return {
-    orders: expired.length,
-    requests: await deps.purchases.deleteExpiredRequests(before, maxPerRun),
-    reservations: await sweepDeliveryReservations(deps, now, 100),
+    orders: due.orders.length,
+    // Deleting an order can leave its request without any.
+    requests:
+      due.requests || due.orders.length > 0
+        ? await deps.purchases.deleteExpiredRequests(before, maxPerRun)
+        : 0,
+    reservations: due.reservations.length,
   };
 }

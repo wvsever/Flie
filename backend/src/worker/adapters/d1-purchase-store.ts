@@ -1,4 +1,5 @@
 import type {
+  MaintenanceDue,
   DeliveryRow,
   NewDelivery,
   NewPurchaseOrder,
@@ -616,22 +617,37 @@ export class D1PurchaseStore implements PurchaseStore {
     ]);
   }
 
-  async expiredOrders(
+  async maintenanceDue(
     before: string,
+    staleBefore: string,
     limit: number,
-  ): Promise<{ id: string; objectKeys: string[] }[]> {
-    const rows = await this.bind(
-      `SELECT x.id, (SELECT json_group_array(t.object_key) FROM purchase_deliveries t
-           WHERE t.order_id = x.id AND t.object_key IS NOT NULL) AS keys
-       FROM purchase_orders x WHERE x.state <> 'ordered' AND x.closed_at < ?
-       ORDER BY x.closed_at LIMIT ?`,
+  ): Promise<MaintenanceDue> {
+    const { results } = await this.bind(
+      `SELECT * FROM (SELECT 'order' AS kind, x.id AS id,
+           (SELECT json_group_array(t.object_key) FROM purchase_deliveries t
+            WHERE t.order_id = x.id AND t.object_key IS NOT NULL) AS keys
+         FROM purchase_orders x WHERE x.state <> 'ordered' AND x.closed_at < ?1
+         ORDER BY x.closed_at LIMIT ?3)
+       UNION ALL
+       SELECT * FROM (SELECT 'request', x.id, NULL FROM purchase_requests x
+         WHERE x.state <> 'open' AND x.decided_at < ?1
+           AND NOT EXISTS (SELECT 1 FROM purchase_orders t WHERE t.request_id = x.id) LIMIT 1)
+       UNION ALL
+       SELECT * FROM (SELECT 'reservation', id, object_key FROM purchase_deliveries
+         WHERE state = 'reserved' AND recorded_at < ?2 ORDER BY recorded_at LIMIT ?3)`,
       before,
+      staleBefore,
       limit,
-    ).all<{ id: string; keys: string }>();
-    return rows.results.map((row) => ({
-      id: row.id,
-      objectKeys: JSON.parse(row.keys) as string[],
-    }));
+    ).all<{ kind: 'order' | 'request' | 'reservation'; id: string; keys: string | null }>();
+    return {
+      orders: results
+        .filter((row) => row.kind === 'order')
+        .map((row) => ({ id: row.id, objectKeys: JSON.parse(row.keys ?? '[]') as string[] })),
+      requests: results.some((row) => row.kind === 'request'),
+      reservations: results
+        .filter((row) => row.kind === 'reservation')
+        .map((row) => ({ id: row.id, objectKey: row.keys })),
+    };
   }
 
   async deleteOrders(ids: readonly string[]): Promise<void> {

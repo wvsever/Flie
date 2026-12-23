@@ -3256,11 +3256,15 @@ export default {
       hash: sha256Hex,
     };
     const now = deps.clock.now();
-    const result = await photos.photoMaintenance(siteDeps(env, deps), now);
+    // The run makes a limited number of database calls, so the time zone is read once for all steps.
+    const sites = siteDeps(env, deps);
+    const timeZone = await sites.companyTimeZone();
+    const nightlySites = { ...sites, companyTimeZone: () => Promise.resolve(timeZone) };
+    const result = await photos.photoMaintenance(nightlySites, now);
     // Snag photos (BC19) follow the same retention, on accepted snags.
-    const snagPhotos = await snags.snagPhotoMaintenance(siteDeps(env, deps), now);
+    const snagPhotos = await snags.snagPhotoMaintenance(nightlySites, now);
     // Photos of ground findings (BC27) follow the photo retention of their accepted work order.
-    const findingPhotos = await groundWorks.findingPhotoMaintenance(siteDeps(env, deps), now);
+    const findingPhotos = await groundWorks.findingPhotoMaintenance(nightlySites, now);
     // Counts only: never photo ids, keys or personal data.
     console.log(
       JSON.stringify({
@@ -3272,10 +3276,11 @@ export default {
       }),
     );
     // Expense receipts (BC14, ADR 0037): their own period in whole years under Record retention.
-    const receipts = await expenseReceipts.receiptMaintenance(siteDeps(env, deps), now);
+    const period = await expenseReceipts.receiptPeriod(nightlySites, now);
+    const receipts = await expenseReceipts.receiptMaintenance(nightlySites, now, period);
     console.log(JSON.stringify({ level: 'info', message: 'receipt maintenance', ...receipts }));
     // Purchases (BC13, ADR 0086): the same period, from the year they were closed. Counts only.
-    const purchased = await purchases.purchaseMaintenance(siteDeps(env, deps), now);
+    const purchased = await purchases.purchaseMaintenance(nightlySites, now, period.before);
     console.log(JSON.stringify({ level: 'info', message: 'purchase maintenance', ...purchased }));
     const refusals = await deleteOldRefusals({
       refusals: new D1RefusalStore(env.DB),
@@ -3287,7 +3292,6 @@ export default {
     );
     // Permit expiry reminders by e-mail (BC16, ADR 0052), before retention, so a permit about to
     // end is reminded of first. Counts only in the log.
-    const nightlySites = siteDeps(env, deps);
     const permitReminders = await sendPermitReminders({
       permits: new D1SitePermitStore(env.DB),
       store: nightlySites.store,
@@ -3315,7 +3319,7 @@ export default {
     console.log(
       JSON.stringify({ level: 'info', message: 'vehicle paper reminders', ...paperReminders }),
     );
-    const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
+    const kept = await retention.retentionMaintenance(nightlySites, now);
     console.log(
       JSON.stringify({
         level: 'info',
