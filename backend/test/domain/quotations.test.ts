@@ -9,7 +9,6 @@ import {
   QUANTITY_MAX_THOUSANDTHS,
   quotationTotals,
   readLines,
-  readTaxCode,
   REVISION_STATES,
   taxCents,
   UNIT_AMOUNT_MAX_CENTS,
@@ -238,20 +237,6 @@ describe('quotation lines and states', () => {
       id: crypto.randomUUID(),
     }));
     expect(readLines(many)).toEqual({ field: 'lines', reason: 'too-many-lines' });
-  });
-
-  it('reads a tax code the company types, with no rate of its own', () => {
-    expect(readTaxCode({ label: ' Standard ', rateBasisPoints: 2100 })).toEqual({
-      label: 'Standard',
-      rateBasisPoints: 2100,
-    });
-    expect(readTaxCode({ label: 'x', rateBasisPoints: 10001 })).toMatchObject({
-      field: 'rateBasisPoints',
-    });
-    expect(readTaxCode({ label: 'x', rateBasisPoints: 21.5 })).toMatchObject({
-      field: 'rateBasisPoints',
-    });
-    expect(readTaxCode({ rateBasisPoints: 600 })).toMatchObject({ field: 'label' });
   });
 
   it('moves a draft to review, and a version in review to accepted or rejected, and no further', () => {

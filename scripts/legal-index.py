@@ -364,6 +364,69 @@ def dependency_html_blocks(raw, source):
     return blocks
 
 
+# Promote only an exact archived snapshot whose corrected canonical rows and
+# current quotation bindings pass hosted verification. Never extend this
+# inventory to another source version merely because its filename matches.
+HTML_CANONICAL_MIGRATIONS = {
+    "pc124-safety-cao-binding-2026-09-03":
+        "087771c8ff6ee0ccce0c88aaccbb480ce2f203dcd69e126d32dfd10ff5771b31",
+}
+
+
+def canonical_html_blocks(raw, source):
+    """Correct text without changing any committed navigation row."""
+    blocks = dependency_html_blocks(raw, source)
+    legacy = html_blocks(raw.decode("utf-8-sig", errors="replace"))
+    if passages(source, blocks) != passages(source, legacy):
+        raise ValueError("HTML canonical navigation changed; index migration required")
+    return blocks
+
+
+def audit_html_encodings(root):
+    """Read-only migration inventory; never print archived text or alter evidence."""
+    root = pathlib.Path(root)
+    sources = [s for s in manifest(root) if (s.get("file") or "").endswith(".html")]
+    evidence = collections.defaultdict(list)
+    for path in sorted((root / "docs/legal-knowledge/propositions").glob("*.json")):
+        proposal = json.loads(path.read_text(encoding="utf-8"))
+        for e in proposal.get("evidence", []):
+            evidence[e.get("sourceId")].append(e)
+    results = []
+    for source in sources:
+        sid = source["id"]
+        raw = (root / "legal-sources" / source["file"]).read_bytes()
+        if sha(raw) != source.get("sha256"):
+            raise ValueError("source hash differs: " + sid)
+        row = {"sourceId": sid, "sourceSha256": source["sha256"],
+               "currentEvidenceBindings": len(evidence[sid]),
+               "canonicalMigration": HTML_CANONICAL_MIGRATIONS.get(sid) == source["sha256"]}
+        try:
+            decoded = decode_archived_html(raw)
+            historical = raw.decode("utf-8-sig", errors="replace")
+            if decoded == historical:
+                row["status"] = "UNCHANGED_DECODING"
+            else:
+                blocks = canonical_html_blocks(raw, source)
+                canonical = {p["id"]: "\n".join(b.text for b in
+                             blocks[p["firstBlock"] - 1:p["lastBlock"]])
+                             for p in passages(source, blocks)}
+                unmatched = sum(
+                    e.get("sourceSha256") != source["sha256"]
+                    or not e.get("quote")
+                    or e["quote"] not in canonical.get(e.get("passageId"), "")
+                    for e in evidence[sid])
+                row["unmatchedCurrentEvidence"] = unmatched
+                row["status"] = ("EVIDENCE_REVIEW_REQUIRED" if unmatched
+                                 else "UNCHANGED_NAVIGATION_CANDIDATE")
+        except ValueError as error:
+            row["status"] = ("INDEX_MIGRATION_REQUIRED" if "migration required" in str(error)
+                             else "ENCODING_REVIEW_REQUIRED")
+        results.append(row)
+    return {"schemaVersion": "1.0.0", "sources": len(results),
+            "counts": dict(sorted(collections.Counter(r["status"] for r in results).items())),
+            "rows": results}
+
+
 def extract(path, raw):
     notes = []
     ext = path.suffix.lower()
@@ -821,7 +884,10 @@ def load_source(root, source):
     if digest != source.get("sha256"):
         raise ValueError("source hash differs: " + source["id"])
     try:
-        blocks, notes = cached_extract(path, raw, digest)
+        if HTML_CANONICAL_MIGRATIONS.get(source["id"]) == digest and path.suffix.lower() == ".html":
+            blocks, notes = canonical_html_blocks(raw, source), []
+        else:
+            blocks, notes = cached_extract(path, raw, digest)
     except (ValueError, KeyError, TypeError, ET.ParseError, zipfile.BadZipFile,
             subprocess.SubprocessError, UnicodeError) as error:
         return [], ["Extraction failed (" + type(error).__name__ + "); open original and review manually."], "MANUAL_REVIEW"
@@ -1031,6 +1097,8 @@ def main():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--build", action="store_true")
     modes.add_argument("--check", action="store_true")
+    modes.add_argument("--audit-html-encodings", action="store_true",
+                       help="inventory HTML migration candidates without modifying archives or indexes")
     modes.add_argument("--search")
     modes.add_argument("--passage")
     modes.add_argument("--passages", nargs="+", help="retrieve up to 50 ranges from one source")
@@ -1049,6 +1117,9 @@ def main():
         return 0
     if args.output_dir is not None:
         parser.error("--output-dir requires --passages")
+    if args.audit_html_encodings:
+        print(json.dumps(audit_html_encodings(ROOT), ensure_ascii=False, sort_keys=True))
+        return 0
     if args.prune_extractions:
         print(f"removed {prune_extractions()} cached extraction(s) of other extraction code")
         return 0

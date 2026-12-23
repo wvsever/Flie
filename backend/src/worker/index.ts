@@ -155,6 +155,8 @@ import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
 import * as quotations from '../application/quotations';
 import { D1QuotationStore } from './adapters/d1-quotation-store';
+import * as taxCodes from '../application/tax-codes';
+import { D1TaxCodeStore } from './adapters/d1-tax-code-store';
 import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
 import * as vehiclePapers from '../application/vehicle-papers';
 import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
@@ -269,6 +271,7 @@ interface Context {
     DossierDeps &
     AgencyInvoiceDeps &
     invoices.InvoiceDeps &
+    taxCodes.TaxCodeDeps &
     safety.SafetyDeps &
     SignatureDeps &
     PlanningDeps &
@@ -713,14 +716,6 @@ const SITE_HANDLERS = {
   'project.billable': siteRead(
     (c) => invoices.readBillable(c.sites, c.actor, id(c)),
     (value) => value,
-  ),
-  'invoiceTaxCodes.create': (c) =>
-    withJson(c, async (body) => {
-      const result = await invoices.addTaxCode(c.sites, c.actor, body);
-      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
-    }),
-  'invoiceTaxCode.update': siteMutation((c, b) =>
-    invoices.updateTaxCode(c.sites, c.actor, id(c), b),
   ),
   'invoiceSettings.save': siteMutation((c, b) => invoices.saveInvoiceSettings(c.sites, c.actor, b)),
   'safety.get': siteRead(
@@ -1549,10 +1544,11 @@ const WELCOME_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
-/** Itemised quotations and tax codes (B1, ADR 0067); administrators only. */
+/** Itemised quotations (B1, ADR 0067); administrators only. */
 function quotationDeps(c: Context): quotations.QuotationDeps {
   return {
     quotations: new D1QuotationStore(c.env.DB),
+    taxCodes: c.sites.taxCodes,
     sites: c.sites.store,
     clock: c.sites.clock,
     newId: () => crypto.randomUUID(),
@@ -1561,17 +1557,15 @@ function quotationDeps(c: Context): quotations.QuotationDeps {
 
 const QUOTATION_HANDLERS = {
   'taxCodes.list': siteRead(
-    (c) => quotations.listTaxCodes(quotationDeps(c), c.actor),
+    (c) => taxCodes.listTaxCodes(c.sites, c.actor),
     (value) => value,
   ),
   'taxCodes.create': (c) =>
     withJson(c, async (body) => {
-      const result = await quotations.addTaxCode(quotationDeps(c), c.actor, body);
+      const result = await taxCodes.addTaxCode(c.sites, c.actor, body);
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
-  'taxCode.update': siteMutation((c, b) =>
-    quotations.updateTaxCode(quotationDeps(c), c.actor, id(c), b),
-  ),
+  'taxCode.update': siteMutation((c, b) => taxCodes.updateTaxCode(c.sites, c.actor, id(c), b)),
   'quotations.list': siteRead(
     (c) => quotations.listQuotations(quotationDeps(c), c.actor),
     (value) => value,
@@ -2873,6 +2867,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     dossier: new D1DossierStore(env.DB),
     agencyInvoices: new D1AgencyInvoiceStore(env.DB),
     invoices: new D1InvoiceStore(env.DB),
+    taxCodes: new D1TaxCodeStore(env.DB),
     safety: new D1SafetyStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),
