@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6a17ca47f48ad49c5750e450",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im2"
+  },
+  "baseCommit": "5ac7c4f1db20dd768d879ad1dd00b5507ac701bd",
+  "startedAt": "2026-12-23T12:09:11Z",
+  "completedAt": "2026-12-23T12:18:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+    }
+  ],
+  "assigned": [
+    "lk-0b160003-a110-4e16-8016-00000000d931",
+    "lk-0b160003-a110-4e16-8016-00000000d995",
+    "lk-0b160003-a110-4e16-8016-00000000dacb",
+    "lk-0b160003-a110-4e16-8016-00000000dbee",
+    "lk-0b160003-a110-4e16-8016-00000000dbfc",
+    "lk-0b160003-a110-4e16-8016-00000000dcc9",
+    "lk-0b160003-a110-4e16-8016-00000000e165",
+    "lk-0b160003-a110-4e16-8016-00000000e167",
+    "lk-0c201a87-3068-484f-9f62-e711e2b57bc3",
+    "lk-0d9c65dd-c752-4340-9c4f-007601cb3456",
+    "lk-0f393d6f-36b7-4d03-85be-537160d11ef9",
+    "lk-0ffa9b86-08f3-4d37-bfd5-51bb4643692f",
+    "lk-122f2f2d-6bc9-49fe-bcbf-0a1c5c8166d7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d931",
+      "inputSha256": "7c0532409c3c7565f43b657659e3b0e81796b4512ef95b203641b7a36fcfba35",
+      "outputSha256": "47259d1e59b1e8102e8c757d6a58cf157e11f65bc0131362d520e60cfa91c174",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 10.3.10 holds three separate rules with two actors: the minister selects by the date in the call (first paragraph, first sentence); the agency notifies the applicants (first paragraph, second sentence); the minister grants the subsidy to the selected projects (second paragraph). Each can be amended alone and only the first carries the deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into (1) minister decides on selection no later than the date stated in the call, (2) agency notifies the submitters of the decision in writing or through the digital platform, (3) minister grants a project subsidy to selected projects. State in (2) that the article gives no date for the notification.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-0f770868 (selection by the date in the call), lk-5ff2df0c (notification by the agency, stated to have no time limit) and lk-3dffabb6 (grant to selected projects).",
+          "resolutionEvidence": [
+            "p-07165031a254463291158cde"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The transitional rule is missing. Article 30 of the decree of 3 April 2026 (p-7dd6385670316275e32659bc): 'Op projectoproepen voor een projectsubsidie als vermeld in artikel 10.3.6 [...], die gelanceerd zijn vóór de datum van inwerkingtreding van dit besluit, zijn de regels die golden voorafgaand aan die datum van toepassing.' Article 32 sets that date at 15 April 2026. A selection decision on an older call therefore does not follow this text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the condition: the call was launched on or after 15 April 2026; older calls follow the earlier rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in articles 30 and 32 of the decree of 3 April 2026: the three successors carry the condition that the call was launched on or after 15 April 2026 and leave the earlier rules UNKNOWN.",
+          "resolutionEvidence": [
+            "p-7dd6385670316275e32659bc",
+            "p-d371d3dc3db90efbb37f2f9c"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-0f770868-0043-49c3-82a0-b54c16805caa",
+        "lk-5ff2df0c-599c-4207-bf07-13c88b28dace",
+        "lk-3dffabb6-a57f-44e4-9e04-d131481eeaf3"
+      ],
+      "passages": [
+        {
+          "passageId": "p-07165031a254463291158cde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The text of chapter 10, section 3 in force before 15 April 2026 is not archived. Effect: the rule for calls launched before that date stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d995",
+      "inputSha256": "e189463323b3e6adaa9189b5d4c7aca81d934f1136336e18b1cd24814077ca00",
+      "outputSha256": "9beaa2a1cfc5a94df1e348e73fef43f59807e90affaa4271f573de032d03dd59",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 10.3.10/1 lists two separate requirements with different triggers: 1° advice before the decision to launch a call, whatever the amount; 2° advice before the award by ministerial decision, only when the subsidy granted is higher than EUR 500,000. They are separately numbered and can be amended separately, and only 2° is a threshold.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into one record for the launch of a call (no amount) and one for the award (strictly more than EUR 500,000).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-d76bd5d6 (advice before the launch, any amount) and lk-59cfc5fe (advice before a grant of strictly more than EUR 500,000).",
+          "resolutionEvidence": [
+            "p-8ea9f458f1f09c736dcf97b5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The transitional rule is missing. Article 30 of the decree of 3 April 2026 (p-7dd6385670316275e32659bc): 'Op projectoproepen voor een projectsubsidie als vermeld in artikel 10.3.6 [...], die gelanceerd zijn vóór de datum van inwerkingtreding van dit besluit, zijn de regels die golden voorafgaand aan die datum van toepassing.' Article 32 sets that date at 15 April 2026. An award made after 15 April 2026 on an older call is outside this text, which was new in the decree of 3 April 2026 (article 12).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "proposedCorrection": "Add the condition: the call was launched on or after 15 April 2026.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in articles 30 and 32 of the decree of 3 April 2026: both successors carry the condition that the call was launched on or after 15 April 2026.",
+          "resolutionEvidence": [
+            "p-7dd6385670316275e32659bc",
+            "p-d371d3dc3db90efbb37f2f9c"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-d76bd5d6-b22a-456b-a46f-b7de8f372739",
+        "lk-59cfc5fe-cdfa-444f-a809-f1aaa0b321c6"
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Besluit Vlaamse Codex Overheidsfinanciën of 17 May 2019, article 71 §3: not archived. Effect: the general prior-control regime that the article refers to was not checked.",
+        "The text of chapter 10, section 3 in force before 15 April 2026 is not archived. Effect: the rule for calls launched before that date stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dacb",
+      "inputSha256": "a377460f0a107ca241e3ef9ec2ce762079411a83144d00db526fc719746c7ba1",
+      "outputSha256": "b997040b412e1b04f6cac26a057a5fe6cc3d8bcd54b0960ff184c37ce8acedd8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The transitional rule is missing. Article 30 of the decree of 3 April 2026 (p-7dd6385670316275e32659bc): 'Op projectoproepen voor een projectsubsidie als vermeld in artikel 10.3.6 [...], die gelanceerd zijn vóór de datum van inwerkingtreding van dit besluit, zijn de regels die golden voorafgaand aan die datum van toepassing.' Article 32 sets that date at 15 April 2026. A beneficiary who reports now on a project from an older call is not governed by this version of article 10.3.13 §3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Add the condition: the subsidy comes from a call launched on or after 15 April 2026; older calls follow the earlier rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in articles 30 and 32 of the decree of 3 April 2026: added as a condition with both quotations; the earlier rules stay UNKNOWN in the limitations.",
+          "resolutionEvidence": [
+            "p-7dd6385670316275e32659bc",
+            "p-d371d3dc3db90efbb37f2f9c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "'Failure to respond' leaves out the measure of time and the person: the reduction is possible when the beneficiary does not provide the clarification or documents within the period set in the request. The title also does not say that this is the subsidy after a call.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Write: if the beneficiary does not provide them within the period set in the request, the subsidy may be reduced for the costs not justified. Name the call subsidy of article 10.3.2 in the title.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The action now names the beneficiary and the period set in the request, and the title names the call subsidy of article 10.3.2.",
+          "resolutionEvidence": [
+            "p-f16daf121e88784c9277c1ae"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f16daf121e88784c9277c1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The text of chapter 10, section 3 in force before 15 April 2026 is not archived. Effect: the rule for calls launched before that date stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dbee",
+      "inputSha256": "91101bde16e7a9c76937e386b065f91bdfd6014ba7fa9222d392d5fce87433e9",
+      "outputSha256": "7f3f470f6631caa22d6b19b8abd3d834c172cb8f5c327c5c5499f1905b2ada5d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 10.3.19 §2 has separate rules: which costs qualify (first paragraph) and the rate of 60% to 100% (second paragraph). The first limits the beneficiary's claim, the second limits the minister's award. Each can be amended alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into an eligibility record and a rate record, both linked to article 10.3.19 §1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-1bdb5fef (eligible costs) and lk-1d084f8d (rate and joint public funding). Both quote article 10.3.19, § 1.",
+          "resolutionEvidence": [
+            "p-e400b4feb485097dc06fd806",
+            "p-b8fa338279a7a83515644b12",
+            "p-1ab3c055b908df02664e0955"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The limits in the third paragraph of §2 are missing: the subsidy covers only the part of the costs not financed by another Flemish authority than the agency or by another national or international public-law body, and it is reduced until the joint public contribution equals 100% of the total proven costs. Without this, '60% to 100% of accepted costs' overstates the amount available.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add both limits to the rate record, with the quotation of §2, third paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both limits of § 2, third paragraph, are quoted and stated in the rate record lk-1d084f8d.",
+          "resolutionEvidence": [
+            "p-e400b4feb485097dc06fd806",
+            "p-b8fa338279a7a83515644b12",
+            "p-1ab3c055b908df02664e0955"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "'Projects in paragraph 1' is not explained. §1 covers only projects of an exceptional, unforeseen or urgent nature that fit the policy goals of the heritage policy note, granted on the minister's own initiative and within budget credits. A reader can take the 60% to 100% range for the ordinary call subsidy, where article 10.3.4 §1 sets 60% to 90%.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Name the subsidy: project subsidy of article 10.3.19 for exceptional, unforeseen or urgent projects on the minister's initiative. Quote §1 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors name the special subsidy of article 10.3.19 in the title and carry § 1 as a condition; the rate record states the different range of the call subsidy.",
+          "resolutionEvidence": [
+            "p-e400b4feb485097dc06fd806",
+            "p-b8fa338279a7a83515644b12",
+            "p-1ab3c055b908df02664e0955"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-1bdb5fef-51dd-4210-ba18-4e7bd280e494",
+        "lk-1d084f8d-0c1c-401b-9422-ae404da07d51"
+      ],
+      "passages": [
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719229bce3d96ed2b866c7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a51062051e48937fcf499a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dbfc",
+      "inputSha256": "a6ff65b844b1bd4516e1fa361383c8d446ed6a83ab239d229c680967ae76d2cb",
+      "outputSha256": "536f1c2dc8029e231ee949e8c0de0d184b942555b840af015a3276c14377031b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Two rules with different actors and triggers are joined: payment of a 70% advance at the start of the project (§6, first paragraph) and the beneficiary's final report after the end of the project (§6, second paragraph).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into an advance payment record and a final reporting record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-554d00ca (advance of 70%) and lk-974b9532 (final reports).",
+          "resolutionEvidence": [
+            "p-e72595d9cb3b4855121149cf",
+            "p-b8fa338279a7a83515644b12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The only actor is the beneficiary, but the beneficiary does not pay the advance; it receives it ('wordt uitbetaald').",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "In the advance record, state that the subsidy is paid out to the beneficiary by the granting authority and mark the paying body as inferred, because the text is passive.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The advance record lk-554d00ca names the beneficiary as the receiver and marks the paying body as inferred from a passive text.",
+          "resolutionEvidence": [
+            "p-e72595d9cb3b4855121149cf",
+            "p-b8fa338279a7a83515644b12"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "For the balance the text also requires a financial final report with the substantive report (§6, third paragraph): a detailed final account, a request for payment of the balance, a statement of actual income and an account of amounts received under other rules. The record names only the substantive report, so a beneficiary who follows it files an incomplete claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add the financial final report and its four elements, with the quotation of §6, third paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The report record lk-974b9532 states and quotes the financial final report with its four elements, and the three elements of the substantive report.",
+          "resolutionEvidence": [
+            "p-e72595d9cb3b4855121149cf",
+            "p-b8fa338279a7a83515644b12"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-554d00ca-8cbd-4eb5-8103-1f483d6aeb73",
+        "lk-974b9532-1f44-49e3-97c0-acb137e77a05"
+      ],
+      "passages": [
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dcc9",
+      "inputSha256": "59364d317351bda11963e0d5a825a30eb1bb0ce1174ca5a0f2f4e3ae1eec5770",
+      "outputSha256": "ae54bdcaabe247d45a1d99d898e4def3eeb17877efddcdaf824e9aea1c9a8aa8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 12.4.1 §9 has three separate rules: the start date of the training requirements (first paragraph), the exemption of operational police staff (second paragraph), and the exemption of three transitional groups with a duty to attend when summoned (third paragraph). They have different persons and consequences and can be amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into three records, one per paragraph of §9.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-2378e5c4 (delayed start), lk-227d8f33 (operational police staff) and lk-d7bae88c (staff already in office and early appointees), one per paragraph of § 9.",
+          "resolutionEvidence": [
+            "p-46721395f8e96006163e0385",
+            "p-4ef9199cb1359aa130dce4bf",
+            "p-250dc40266384d8e4073a3c0",
+            "p-d3675e91c6db806c8684cd0f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The words 'specified', 'cited' and 'where prescribed' hide differences that decide the outcome. The one-year delay covers §2, 1° to 5°, §5 and §6, not module 6° (knowledge of heritage and its rules). The police exemption covers §2 and §5, not §6. The third exemption covers §2, §5 and §6, and only for persons under article 107, first and second paragraph, of the framework decree, article 12.3.17 of the heritage decree, and persons appointed from 1 April 2026 before the requirements applied. Only this third group must still attend when summoned under §9.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "State the paragraphs and groups in each split record, and state that module 6° is outside the one-year delay.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Each successor names the exact paragraphs of article 12.4.1 and the persons. The first states that § 2, 6°, is not named in the delay for supervisors, and that § 6 is delayed as a whole; the second that § 6 is not named in the police exemption; the third that its group must still attend when summoned.",
+          "resolutionEvidence": [
+            "p-46721395f8e96006163e0385",
+            "p-4ef9199cb1359aa130dce4bf",
+            "p-250dc40266384d8e4073a3c0",
+            "p-d3675e91c6db806c8684cd0f"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-2378e5c4-7746-4bef-8c61-ef82401d3720",
+        "lk-227d8f33-9fda-433e-b630-018e72b4b855",
+        "lk-d7bae88c-e777-4bf4-98f8-dd110065bd4b"
+      ],
+      "passages": [
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250dc40266384d8e4073a3c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3675e91c6db806c8684cd0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d516645df2e616d08448ed08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8adbc43841ce8955c9f547bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1688a50bc23bd59c321a8563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-004aafcaadb25446852234b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11cbe1d587dac6ab61569ad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-176f37940c6bc8c09f702a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bfb23d3c2d746b86d67265e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The act that changed article 12.4.1 with publisher start 2026-09-08 (it added the group appointed from 1 April 2026 and the words 'of inspecteur Onroerend Erfgoed') is not archived; compared with the text of the decree of 12 December 2025. Effect: its entry-into-force clause was not checked.",
+        "Wet op het politieambt of 5 August 1992, article 2: not archived; the definition of police services was taken from the reference only.",
+        "The ministerial decisions that recognise training institutions are not archived. Effect: whether and when the one-year period started stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000e165",
+      "inputSha256": "24f1957518728487eea7d51f28ce3e3b46d5c46d7e106217d43d228521ad1f54",
+      "outputSha256": "ae1ef8dde8b130078056238fc4a7a40b96d75359e06b469910abfb2d54bcbc53",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Two rules are joined: the agency's standing duty to supervise the use and to evaluate at the moments set in the award decision (article 10.1.54, first paragraph), and full withdrawal, withholding and recovery when the agency finds a breach or use for other goals (second paragraph). The first applies always, the second only after such a finding; each can be amended alone. The title covers only the second.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into a supervision and evaluation record and a withdrawal record. Keep in the second that withdrawal is mandatory ('zal [...] integraal worden ingetrokken') and that the two triggers are alternatives.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-345b8a0a (supervision and evaluation) and lk-e8bc4ec6 (full withdrawal, mandatory wording, two alternative triggers).",
+          "resolutionEvidence": [
+            "p-094aa5d3b1d12073fa2f9e18",
+            "p-3528b61912dac75c02e06467"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-345b8a0a-ac6e-4ba2-af68-5771576922ad",
+        "lk-e8bc4ec6-e06b-4e0c-a1fa-e077b9c3eb52"
+      ],
+      "passages": [
+        {
+          "passageId": "p-094aa5d3b1d12073fa2f9e18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47d40336cadd2450c2e15833",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The act that inserted articles 10.1.44 to 10.1.55 with publisher start 2026-12-03 is not archived. Effect: entry into force and any transitional rule for operating subsidies already granted stay UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000e167",
+      "inputSha256": "60013e6b15f26d3f7b3bf5510ad8dbeb5f12b13faaa212a043ad4923784602e3",
+      "outputSha256": "d8852bf40470eae314e6dbe92bad14ceaed9dde46415ee1d3a3f1cd8c71c587f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Two rules with different triggers are joined: the beneficiary cannot justify a part of the subsidy, so that part is not paid and any excess is recovered (article 10.1.54, third paragraph); and the total proven costs are lower than the total subsidies granted, so the operating subsidy is reduced proportionally (fourth paragraph). The calculations differ and each can be amended alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into one record per paragraph. In the second, keep that the comparison is with the total of the subsidies granted, not only this operating subsidy.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-0a0c8b0e (part not accounted for) and lk-86cf34a6 (proportional reduction, compared with the total of the subsidies granted).",
+          "resolutionEvidence": [
+            "p-094aa5d3b1d12073fa2f9e18",
+            "p-3528b61912dac75c02e06467"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-0a0c8b0e-3b10-476e-b52d-2e79027ae9cd",
+        "lk-86cf34a6-de70-4033-911b-b50528c75abc"
+      ],
+      "passages": [
+        {
+          "passageId": "p-094aa5d3b1d12073fa2f9e18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The act that inserted articles 10.1.44 to 10.1.55 with publisher start 2026-12-03 is not archived. Effect: entry into force and any transitional rule for operating subsidies already granted stay UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-0c201a87-3068-484f-9f62-e711e2b57bc3",
+      "inputSha256": "865724e6f2acd79c875c22972a07e16e92fe1f4f47529a7263dc0c3936e24087",
+      "outputSha256": "08a4c24313fcee6870ac3cc68754ff83345bfc18746505ba4f58acf4ca273612",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The conditions on pain of inadmissibility are missing. Article 12.6.2 §1, third paragraph: 'Het beroepschrift voldoet op straffe van onontvankelijkheid aan de volgende voorwaarden': name and address or company name and seat, signature (with written authorisation unless counsel is an advocate or trainee), subject and arguments, and a copy of the contested decision. The copy is not needed when filing through the measures register (fourth paragraph). After a request the defects must be repaired within 7 days (sixth paragraph). Someone who follows the record can file in time and still be inadmissible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add the inadmissibility conditions, the register exception for the copy and the 7-day repair period, or put them in a new record and link it from this one.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The four conditions of article 12.6.2, § 1, third paragraph, the exception for the copy when filing through the register, and the 7-day repair period were added with quotations. They stay in this record because they govern the same act of filing the appeal.",
+          "resolutionEvidence": [
+            "p-798e391529c6e653609bad7b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The twenty days are a 'vervaltermijn': the right to appeal lapses when they pass. The record gives the number but not this effect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Write 'within a lapse period of twenty days from notification'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "The action and timing now call the twenty days a lapse period and state its effect.",
+          "resolutionEvidence": [
+            "p-798e391529c6e653609bad7b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-798e391529c6e653609bad7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1def98a78511cd55141e476d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e17dab92953b3ee5ac99154",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0d9c65dd-c752-4340-9c4f-007601cb3456",
+      "inputSha256": "3aab917f2c678516fadbee6c28d0eb5c04631cc1fb6f83210a856063712e990d",
+      "outputSha256": "19a295c641f64f6cc608553ea561acb2412a0a6cdf03d92eae3db1a796f69993",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Only the first paragraph of article 10.1.31 is quoted. The second half of the action (loss of the subsidy for the year of withdrawal and immediate repayment) has no quotation, although the second paragraph of the same article supports it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Quote article 10.1.31, second paragraph, in the record that states the consequence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 10.1.31, second paragraph, is quoted in lk-3dba3da8.",
+          "resolutionEvidence": [
+            "p-1d4e1708303a07c48419d413",
+            "p-b8b8c36148983be1b6410e17",
+            "p-6174e4ff3795c46360016eb3",
+            "p-5cc0917065ced51390649ac2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "A condition to obtain the subsidy (recognition under article 3.2.4) and the consequence of losing recognition later (no right for that year and repayment) are joined. They have different triggers and can be amended separately. The title covers only the first.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Split into a recognition condition and a withdrawal consequence.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-97f07cef (recognition condition) and lk-3dba3da8 (withdrawal of recognition).",
+          "resolutionEvidence": [
+            "p-1d4e1708303a07c48419d413",
+            "p-b8b8c36148983be1b6410e17",
+            "p-6174e4ff3795c46360016eb3",
+            "p-5cc0917065ced51390649ac2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The consequence is stated for any withdrawal. The text limits it to a withdrawal during the term of the cooperation agreement under article 3.2.12 (after a negative evaluation) or 3.2.13 (at the municipality's own request).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add both limits to the consequence record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-3dba3da8 is limited to a withdrawal during the term of the agreement under article 3.2.12 or 3.2.13; both articles are quoted.",
+          "resolutionEvidence": [
+            "p-1d4e1708303a07c48419d413",
+            "p-b8b8c36148983be1b6410e17",
+            "p-6174e4ff3795c46360016eb3",
+            "p-5cc0917065ced51390649ac2"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-97f07cef-159c-40e4-8003-59e2f6a50dbb",
+        "lk-3dba3da8-07d0-47ec-b010-ef9716165534"
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d4e1708303a07c48419d413",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8b8c36148983be1b6410e17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6174e4ff3795c46360016eb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cc0917065ced51390649ac2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Wet of 16 May 2003, article 13, first paragraph, 1°: not read. Effect: the federal basis for recovery was not checked."
+      ]
+    },
+    {
+      "propositionId": "lk-0f393d6f-36b7-4d03-85be-537160d11ef9",
+      "inputSha256": "d11b9d604e8a388b8aa44ec2581e7afe0e737a2b9bcb2cac4d74276d81540a09",
+      "outputSha256": "5a68ae6f900d93b626cefc6a1e8b18bce43444753debc89f1a8e3f756f3f1360",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Title, actor and action address every recognised heritage depot. Article 10.1.26 stands in the scheme for depots that receive a subsidy under a cooperation agreement (articles 10.1.15 and 10.1.17), and the report serves the supervision of 'de aanwending van de subsidie'. A recognised depot without that subsidy does not owe this report; its own yearly duty is the substantive report of article 3.4.11, 3°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Limit the actor to a recognised heritage depot that receives a subsidy under a cooperation agreement, and name the subsidy in the title.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title, actor and a condition now limit the duty to a recognised depot subsidised under a cooperation agreement, with articles 10.1.15 and 10.1.17 as evidence.",
+          "resolutionEvidence": [
+            "p-20eeee870f79c3af01914d7e",
+            "p-75b805081738a7dd016d9f15",
+            "p-85d41d0c735a9dffb9b88126"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75b805081738a7dd016d9f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85d41d0c735a9dffb9b88126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20eeee870f79c3af01914d7e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0ffa9b86-08f3-4d37-bfd5-51bb4643692f",
+      "inputSha256": "1292bd1ded52a926bc354222524e8baa4ab4b38f25dc5b7f3268cd987c4ba442",
+      "outputSha256": "8d417889dae21150c9f93ae4826b4e5dbd0b038172f7ff58666f2612ccb9ff12",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The transitional rule is missing. Article 92 of the decree of 2 September 2022 (p-3cf81165dfd58070517cc72a): until 1 January 2027, services recognised before 1 January 2026, or with a running agreement concluded before that date, follow the recognition and subsidy rules in force when they were recognised or concluded the agreement. Before 1 January 2026 the date was 'voor 31 mei' (article 53 of that decree replaced it with 'uiterlijk op 30 april'). For those services the 30 April date did not apply in 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Add the exception for services recognised, or with an agreement concluded, before 1 January 2026 (until 1 January 2027), with article 92 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 92 of the decree of 2 September 2022 was added as an exception until 1 January 2027, with article 53 for the change of date. The exact older date for each service stays UNKNOWN because the older text is not archived.",
+          "resolutionEvidence": [
+            "p-3cf81165dfd58070517cc72a",
+            "p-05a16f88647e86e770458410"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is any recognised service; the report concerns the use of the subsidy under a cooperation agreement. The title mentions the subsidy, so the scope can be found.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add 'receiving a subsidy under a cooperation agreement' to the actor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The actor and title now name the subsidy under a cooperation agreement.",
+          "resolutionEvidence": [
+            "p-05a16f88647e86e770458410",
+            "p-256275836e4157226e8ebedd",
+            "p-3cf81165dfd58070517cc72a",
+            "p-4307bba4e6b3180e441d2cee",
+            "p-bf6b82922ffbc318adf3997a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf6b82922ffbc318adf3997a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256275836e4157226e8ebedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05a16f88647e86e770458410",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The versions of articles 10.1.10 and 10.1.12 in force before 1 January 2026 are not archived as full text; only the amending acts' replacement wording was read. Effect: the amounts and conditions that apply to older services stay UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-122f2f2d-6bc9-49fe-bcbf-0a1c5c8166d7",
+      "inputSha256": "ae174620f743766833c5290d24b2113ded6aa96f881949ffb759b4fe59e4d398",
+      "outputSha256": "b422ef4d9910431f9790d525e87f4f87590ae62f278b37e789694becd1545c91",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The amount is stated without its transitional rule. Article 92 of the decree of 2 September 2022 (p-3cf81165dfd58070517cc72a): until 1 January 2027, services recognised before 1 January 2026, or with a running agreement concluded before that date, follow the recognition and subsidy rules in force when they were recognised or concluded the agreement. EUR 120,000 is the text that applies from 1 January 2026 (articles 51 and 94), so it was not the amount for those older services in 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the exception with article 92 as evidence, and state that the amount for older services follows the earlier text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 92 of the decree of 2 September 2022 was added as an exception until 1 January 2027. The amount for older services is stated as UNKNOWN because the earlier text is not archived in full.",
+          "resolutionEvidence": [
+            "p-3cf81165dfd58070517cc72a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Indexation is missing. Article 10.1.43, third paragraph: from 1 January 2028 the subsidy of article 10.1.10 is indexed yearly on the December health index, base December 2027. Article 90 of the decree of 2 September 2022 indexes subsidies under agreements concluded before 2026 from 1 January 2023, base December 2022. A fixed EUR 120,000 is therefore not right for every year or agreement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "State that EUR 120,000 is the base amount, link the indexation record lk-3e61e7b5-90b7-4a3b-839e-af70033f18ad and add article 90 for older agreements.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "EUR 120,000 is now the base amount. Article 10.1.43, third paragraph, and article 90 are quoted. The proposed typed link to lk-3e61e7b5 was not made, because that record belongs to another package and its review (claude-20261223-rv16b) asks for a split; it is named in the limitations.",
+          "resolutionEvidence": [
+            "p-dc23f07574d91d4100cc3a14",
+            "p-f1d86b3ab59316d60b44535f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-703e5af54f6932e46926809c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256275836e4157226e8ebedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc23f07574d91d4100cc3a14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1d86b3ab59316d60b44535f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The versions of articles 10.1.10 and 10.1.12 in force before 1 January 2026 are not archived as full text; only the amending acts' replacement wording was read. Effect: the amounts and conditions that apply to older services stay UNKNOWN."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "private copy of main 3e1cdcc14b2e with the corrections; 8664 propositions valid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8664 records, 2595 edges, 0 errors, 0 dependency cycles, 20 warnings (unresolved references elsewhere)"
+    },
+    {
+      "command": "validate.proposition and validate.history fr-10a68f9c-9b97-4088-9302-420f61b163bd fr-93b19f35-cc66-43ce-bbb3-4f452d1457a4 fr-470d8174-e5c7-4b2b-913d-5a989238715f fr-176d2f27-53e7-48d2-9b0f-6a294b3da2f0",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "31 records: 13 corrected or split and 18 new successors"
+    }
+  ],
+  "notes": "Improves the 13 records that needed a change in the initial review of package lp-c48b2e484caa3c5711a0acde by claude-20261223-rv16a (submission fr-e9275f3c-6446-48be-9e7d-ae771bee2aa8). The seven records with PASS were not changed."
+}
