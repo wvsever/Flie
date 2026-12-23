@@ -66624,8 +66624,19 @@
    "attempt": 1,
    "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
    "claimedAt": "2026-12-23T11:00:04Z",
-   "completion": null,
-   "expiresAt": "2026-12-23T15:00:04Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-56a86b5e-2fb9-4e16-bd97-c8c226b187a9",
+     "lk-7b6a8bb5-bd2f-4ae3-bfa2-77658c11b79a",
+     "lk-7b7f06bf-5699-47cd-99d8-a8bcce7afde7",
+     "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352",
+     "lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101",
+     "lk-f9547b27-8111-4f15-b752-f041d732adba",
+     "lk-fb78d612-27a7-4af7-adea-575cf340fdf1"
+    ]
+   },
+   "expiresAt": null,
    "fence": 782,
    "heartbeatAt": "2026-12-23T11:00:04Z",
    "history": [
@@ -66638,6 +66649,36 @@
      "requestDigest": "756df1e2ce44d27e151ea43ba7c503172b590c877b19aaa12d307227d1df49bf",
      "requestId": "fr-6d96e7c3-cd20-421f-8fd6-81dac27060a5",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-23T11:07:02Z",
+     "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "4349fe4ae31361f55efcfd277ea10d8dda99d25ac14cb4e1939eb4b17832dccf",
+     "requestId": "fr-10a1820a-a73a-48ca-8912-deb8b6f49a4c",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-23T11:07:02Z",
+     "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "4349fe4ae31361f55efcfd277ea10d8dda99d25ac14cb4e1939eb4b17832dccf",
+     "requestId": "fr-10a1820a-a73a-48ca-8912-deb8b6f49a4c",
+     "to": "READY"
+    },
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-23T11:07:02Z",
+     "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "4349fe4ae31361f55efcfd277ea10d8dda99d25ac14cb4e1939eb4b17832dccf",
+     "requestId": "fr-10a1820a-a73a-48ca-8912-deb8b6f49a4c",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -66682,7 +66723,7 @@
    },
    "role": "REVIEWER",
    "session": "opus-rc279-20261223-a",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -67466,5 +67507,5 @@
  },
  "fence": 793,
  "ledgerVersion": "1.0.0",
- "revision": 1212
+ "revision": 1213
 }
