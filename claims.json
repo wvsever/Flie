@@ -95002,7 +95002,7 @@
    "baseCommit": "c995c3091c29abefabdc91ac9c63d62df495db05",
    "claimedAt": "2026-12-23T18:13:07Z",
    "completion": null,
-   "expiresAt": "2026-12-23T22:13:07Z",
+   "expiresAt": null,
    "fence": 1017,
    "heartbeatAt": "2026-12-23T18:13:07Z",
    "history": [
@@ -95015,6 +95015,16 @@
      "requestDigest": "a2f04be58d15c735eefbac2f5c76dc1460c977d40aee89e91249ba1785bb58fb",
      "requestId": "fr-1be62090-787c-48c4-8122-81efd2aeb1d0",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-20261223-impunb",
+     "at": "2026-12-23T18:35:22Z",
+     "baseCommit": "c995c3091c29abefabdc91ac9c63d62df495db05",
+     "from": "CLAIMED",
+     "reason": "superseded: check text of the staged correction was inaccurate; the same records are corrected again in a new package",
+     "requestDigest": "e46f37c4ab7ccf438a2332a92d9852a4021084ad1ca137fb6ace176669f6e559",
+     "requestId": "fr-08503c8d-6b2a-4410-89de-c82cded2ab26",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -95038,7 +95048,7 @@
    "packageId": "lp-68428b327d0abe81085cec33",
    "role": "IMPROVER",
    "session": "claude-20261223-impunb",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 14400
   },
   {
@@ -104041,5 +104051,5 @@
  },
  "fence": 1044,
  "ledgerVersion": "1.0.0",
- "revision": 1718
+ "revision": 1719
 }
