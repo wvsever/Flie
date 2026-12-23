@@ -29,6 +29,7 @@ LEGAL_RECORD = re.compile(
     r"assessments/qa-[0-9a-f]{64}\.json|"
     r"temporal-attestations/ta-[0-9a-f]{64}\.json|"
     r"history-reconciliations/hr-[0-9a-f]{64}\.json|"
+    r"evidence-repairs/er-[0-9a-f]{64}\.json|"
     r"runs/[A-Za-z0-9_.-]+\.jsonl|"
     r"policy/review-policy-[0-9]+\.[0-9]+\.[0-9]+\.json|"
     r"trials/[0-9]{4}-[0-9]{2}-[0-9]{2}/(?:results/[A-Za-z0-9_.-]+\.json|runs\.jsonl)"
