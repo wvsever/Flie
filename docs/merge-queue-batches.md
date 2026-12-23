@@ -13,18 +13,24 @@ The queue may combine up to eight existing ready, owner-authored source PRs (con
   PRs out of every group). Before creating a group, the bot records each overtaking in a durable comment on the skipped
   PR. Batches may overtake a PR at most three times (once before 23 December 2026), even after worker restart or
   source-head change; `queue:priority` PRs are never overtaken.
-- Normal added/modified Markdown, authored legal records, and narrowly scoped frontend/backend application
-  source files are eligible, up to 100 total. Application changes require full combined CI.
-- Overlapping paths are refused except for deterministic, nonoverlapping UTF-8 line edits to
+- Normal added/modified Markdown, authored legal records, and application files are eligible. Application files are
+  frontend/backend source, backend and end-to-end tests, the API contract, new migrations, the demo seeds and the demo
+  data scripts. Application changes require full combined CI.
+- Application PRs may share files, and may lag main on them, when Git merges their edits without a conflict (owner
+  decision of 23 December 2026). The queue uses Git's three-way merge per file on main's exact content and rebuilds the
+  same tree before merging. An application group has at most four PRs. A migration number that main or another member
+  already uses is refused. Full CI tests the combined tree; if it fails, the group is halved and then its PRs merge
+  singly. A mistake between two PRs that no test covers is not detected. Legal records and documents never use this.
+- Other overlapping paths are refused except for deterministic, nonoverlapping UTF-8 line edits to
   `docs/texts-to-download.md` against the exact current main blob. Competing edits or insertion boundaries
-  are refused. No deletions of files, renames, executable files, symlinks, generated JSON, test source,
-  workflow, dependency or Factory executor code.
-- Busy runners shrink groups that need application or tooling CI, not legal or Markdown groups: one corpus validation
+  are refused. No deletions of files, renames, executable files, symlinks, generated JSON,
+  workflow, dependency, deployment or Factory executor code.
+- Busy runners shrink groups that need tooling CI, not application, legal or Markdown groups: one combined run
   replaces a run per PR. The fixed workload and file limits still apply.
 - History reconciliations (`hr-*.json`) and evidence repairs (`er-*.json`) are authored legal records. Two source PRs
   are refused when one reconciles or repairs the evidence of a proposition that another writes, reviews, assesses, attests or reconciles: these records pin the
   reviews they build on, so the other record could make them stale.
-- A source path must be unchanged in main since its merge base. Factory publications must include current main
+- Apart from shared application files, a source path must be unchanged in main since its merge base. Factory publications must include current main
   before final admission. The preparation phase below may synchronize several stale Factory publications together.
 
 ## Factory batch preparation

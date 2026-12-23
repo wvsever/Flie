@@ -1,0 +1,31 @@
+# ADR 0083 — Contractor recognition and the chain on a public works contract
+
+Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6): it holds company and project data, blocks nothing and sends nothing. The owner accepted the ticket on 6 December 2026. Register entry: [D-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1](../decisions-details.md#d-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1). Built locally with synthetic data; nothing is deployed.
+
+## Context
+
+[BC31](../belgian-construction-plan.md#ticket-bc31) asks Flie to compare the company's recognitions with what a public contract needs, and to look at its subcontracting chain. [ADR 0082](0082-public-works-contracts.md) marks a project as a public works contract; the chain ([ADR 0030](0030-project-chain.md)) and the recognition document of a subcontractor ([ADR 0031](0031-subcontractor-dossier.md)) already exist. The texts are summarised under [legal sources](../legal-sources.md#contractor-recognition-amounts-and-classes-royal-decree-of-26-september-1991).
+
+## Decision
+
+- **The company's recognitions** (`company_recognitions`, migration 0117) are typed by administrators under **Settings → Contractor recognitions**: category or subcategory from the list of the royal decree of 26 September 1991, art. 4, class 1 to 8, register number, and for a provisional one its last day. One line per category; correcting is removing and recording again.
+- **The contract names its category.** The office copies it from the contract documents into the public works contract. Flie decides no category.
+- **Two amounts, two rules.** Whether a recognition is needed looks at the estimated value (Act of 20 March 1991, art. 3; decree, art. 2); without one, the contract value stands in. The class looks at the contract value (decree, art. 3, §§ 2 and 4).
+- **Class amounts from 1 June 2024.** For a contract tendered or ordered earlier the page says it does not know the amounts.
+- **What one recognition brings for another** follows art. 5, §§ 2 to 5: D brings D1, and E and G with three classes less; a provisional one brings nothing else.
+- **The extension of a provisional recognition** is asked three months before its last day (art. 14, § 6). The settings page shows that day from a month before.
+- **Subcontractors.** Each shows its level under the main contractor and the recognition recorded in its dossier, matched on the company number, or *not recorded*. No class is judged for them, because the category of their share is not known.
+- **Depth.** More than three levels for a category or two for a subcategory shows a note with both exceptions of the royal decree of 14 January 2013, art. 12/3, § 2. The page says the limit is for a fraud-sensitive sector and a contracting authority.
+- **A list to print** names every subcontractor, its number, level and who hired it. Contact details and legal representatives stay blank to fill in by hand, so Flie stores no new personal data.
+
+## Consequences
+
+One comparison the office made by hand is now on the page. Not in this slice: a supervisor's view, a reminder on the overview or by e-mail, the cap on works a company runs at the same time (art. 3, § 3), temporary partnerships, and equivalence shown without a recognition (Act, art. 3, § 1, 2°).
+
+Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
+
+## Alternatives considered
+
+- **Reading the official list.** The ticket excludes it, and no interface to it is recorded.
+- **Storing contacts and representatives.** They are personal data that no other part of Flie needs.
+- **Parsing the class from the dossier's free text.** A wrong reading would look like a checked fact.

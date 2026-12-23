@@ -45,6 +45,14 @@ export interface SitePermit {
   readonly noticePostedOn: LocalDate | null;
   readonly startLetterSentOn: LocalDate | null;
   readonly mustStartBy: LocalDate | null;
+  /**
+   * What the office typed about GIPOD for a permit on the road of a Flemish site (ADR 0036
+   * amendment of 23 December 2026): the reference, the day a project request was entered and the
+   * day the works were. No term is counted from them either.
+   */
+  readonly gipodReference: string | null;
+  readonly gipodRequestedOn: LocalDate | null;
+  readonly gipodEnteredOn: LocalDate | null;
   readonly version: number;
 }
 
@@ -60,9 +68,12 @@ export type SitePermitFields = Pick<
   | 'noticePostedOn'
   | 'startLetterSentOn'
   | 'mustStartBy'
+  | 'gipodReference'
+  | 'gipodRequestedOn'
+  | 'gipodEnteredOn'
 >;
 
-/** What the crew on a site that day reads: no authority, no office dates, no version. */
+/** What the crew on a site that day reads: no authority, no office dates, no GIPOD, no version. */
 export type CrewSitePermit = Pick<
   SitePermit,
   'id' | 'worksiteId' | 'kind' | 'label' | 'reference' | 'validFrom' | 'validUntil' | 'conditions'
@@ -139,6 +150,12 @@ export function readSitePermit(
   if (startLetterSentOn === undefined) return bad('startLetterSentOn', 'date');
   const mustStartBy = pick('mustStartBy', optionalDate);
   if (mustStartBy === undefined) return bad('mustStartBy', 'date');
+  const gipodReference = pick('gipodReference', (raw) => line(raw, 40));
+  if (gipodReference === undefined) return bad('gipodReference', 'length');
+  const gipodRequestedOn = pick('gipodRequestedOn', optionalDate);
+  if (gipodRequestedOn === undefined) return bad('gipodRequestedOn', 'date');
+  const gipodEnteredOn = pick('gipodEnteredOn', optionalDate);
+  if (gipodEnteredOn === undefined) return bad('gipodEnteredOn', 'date');
   return {
     ok: true,
     fields: {
@@ -152,6 +169,9 @@ export function readSitePermit(
       noticePostedOn,
       startLetterSentOn,
       mustStartBy,
+      gipodReference,
+      gipodRequestedOn,
+      gipodEnteredOn,
     },
   };
 }

@@ -3,6 +3,7 @@
  * nothing here is sent to an authority, and no rule reads it yet. Every change is audited.
  */
 import { chainProblem, PARTIES_PER_PROJECT, readParty, type ChainParty } from '../domain/chain';
+import { localDateIn, type LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
@@ -30,6 +31,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type Body = Readonly<Record<string, unknown>>;
 const asBody = (raw: unknown): Body =>
   typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Body) : {};
+
+const today = (deps: ChainDeps): LocalDate =>
+  localDateIn(new Date(deps.clock.now()), 'Europe/Brussels');
 
 function administrator(actor: Actor | null): Result<Actor> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
@@ -64,7 +68,7 @@ export async function addChainParty(
   const id = body['id'];
   if (typeof id !== 'string' || !UUID.test(id))
     return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
-  const read = readParty(body);
+  const read = readParty(body, today(deps));
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
   const party: ChainParty = { id, projectId, ...read.fields, version: 1 };
 
@@ -102,7 +106,7 @@ export async function updateChainParty(
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isSafeInteger(version))
     return fail({ kind: 'invalid', field: 'version', reason: 'required' });
-  const read = readParty(body, current);
+  const read = readParty(body, today(deps), current);
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
   // A party does not change between client and contractor: that would rebuild the chain.
   if ((read.fields.role === 'client') !== (current.role === 'client'))

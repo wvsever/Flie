@@ -19,6 +19,10 @@ interface Row {
   instructions_clause: number;
   instructions_clause_on: string | null;
   instructions_clause_reference: string | null;
+  statement_received_on: string | null;
+  evidence_asked_on: string | null;
+  evidence_complete_on: string | null;
+  evidence_reported_on: string | null;
   version: number;
 }
 
@@ -40,6 +44,10 @@ const toParty = (r: Row): ChainParty => ({
   instructionsClause: r.instructions_clause === 1,
   instructionsClauseOn: r.instructions_clause_on,
   instructionsClauseReference: r.instructions_clause_reference,
+  statementReceivedOn: r.statement_received_on,
+  evidenceAskedOn: r.evidence_asked_on,
+  evidenceCompleteOn: r.evidence_complete_on,
+  evidenceReportedOn: r.evidence_reported_on,
   version: r.version,
 });
 
@@ -59,6 +67,10 @@ const COLUMNS = [
   'instructions_clause',
   'instructions_clause_on',
   'instructions_clause_reference',
+  'statement_received_on',
+  'evidence_asked_on',
+  'evidence_complete_on',
+  'evidence_reported_on',
 ];
 const values = (p: ChainParty): unknown[] => [
   p.parentId,
@@ -76,6 +88,10 @@ const values = (p: ChainParty): unknown[] => [
   p.instructionsClause ? 1 : 0,
   p.instructionsClauseOn,
   p.instructionsClauseReference,
+  p.statementReceivedOn,
+  p.evidenceAskedOn,
+  p.evidenceCompleteOn,
+  p.evidenceReportedOn,
 ];
 
 /** The chain of companies on a project (BC2, ADR 0030); every change writes an audit event. */
@@ -110,12 +126,12 @@ export class D1ChainStore implements ChainStore {
     now: string,
   ): D1PreparedStatement {
     // No names or numbers in the audit trail: the role, the status, whether the instructions
-    // clause is ticked, and the version.
+    // clause is ticked, which days of the statement are recorded, and the version.
     return this.db
       .prepare(
         `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
          SELECT ?, ?, ?, 'project', ?, ?, json_object('partyId', ?, 'role', ?, 'declarationStatus', ?,
-           'instructionsClause', json(?), 'version', ?)
+           'instructionsClause', json(?), 'statement', json(?), 'version', ?)
          WHERE changes() = 1`,
       )
       .bind(
@@ -128,6 +144,12 @@ export class D1ChainStore implements ChainStore {
         party.role,
         party.declarationStatus,
         party.instructionsClause ? 'true' : 'false',
+        JSON.stringify({
+          received: party.statementReceivedOn !== null,
+          asked: party.evidenceAskedOn !== null,
+          complete: party.evidenceCompleteOn !== null,
+          reported: party.evidenceReportedOn !== null,
+        }),
         party.version,
       );
   }

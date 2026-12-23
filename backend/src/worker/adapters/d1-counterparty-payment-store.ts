@@ -14,6 +14,9 @@ interface Row {
   paid_on: string;
   amount_cents: number;
   invoice_reference: string | null;
+  withheld_rsz_cents: number | null;
+  withheld_tax_cents: number | null;
+  withheld_rsvz_cents: number | null;
   recorded_by: string;
   recorded_by_name: string;
   recorded_at: string;
@@ -31,6 +34,14 @@ const toEntry = (r: Row): PaymentEntry => ({
   paidOn: r.paid_on,
   amountCents: r.amount_cents,
   invoiceReference: r.invoice_reference,
+  withheld:
+    r.withheld_rsz_cents === null || r.withheld_tax_cents === null || r.withheld_rsvz_cents === null
+      ? null
+      : {
+          rszCents: r.withheld_rsz_cents,
+          taxCents: r.withheld_tax_cents,
+          rsvzCents: r.withheld_rsvz_cents,
+        },
   check:
     r.check_id === null || r.checked_at === null || r.outcome === null
       ? null
@@ -147,8 +158,9 @@ export class D1CounterpartyPaymentStore implements CounterpartyPaymentStore {
         this.db
           .prepare(
             `INSERT INTO counterparty_payments (id, payment_id, revision, company_number, paid_on,
-               amount_cents, invoice_reference, check_id, recorded_by, recorded_at)
-             SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10
+               amount_cents, invoice_reference, check_id, recorded_by, recorded_at,
+               withheld_rsz_cents, withheld_tax_cents, withheld_rsvz_cents)
+             SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13
              WHERE ?3 = 1 OR EXISTS (SELECT 1 FROM counterparty_payments p
                WHERE p.payment_id = ?2 AND p.revision = ?3 - 1 AND p.company_number = ?4)`,
           )
@@ -163,6 +175,9 @@ export class D1CounterpartyPaymentStore implements CounterpartyPaymentStore {
             entry.check?.id ?? null,
             entry.recordedBy,
             entry.recordedAt,
+            entry.withheld?.rszCents ?? null,
+            entry.withheld?.taxCents ?? null,
+            entry.withheld?.rsvzCents ?? null,
           ),
         // The entry's id and revision only: never the company, the amount or the invoice.
         this.db

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "wrangler deploy --dry-run --outdir dist && npm run build:node && npm run build:agent",
-    "build:node": "esbuild src/node/main.ts --bundle --platform=node --format=esm --target=node22 --loader:.sql=text --outfile=dist/node-host/flie-node.mjs --log-level=warning",
+    "build:node": "esbuild src/node/main.ts --bundle --platform=node --format=esm --target=node22 --loader:.sql=text --alias:cloudflare:workers=./src/node/cloudflare-workers.ts --outfile=dist/node-host/flie-node.mjs --log-level=warning",
     "build:qualify-ciao": "esbuild src/node/qualify-ciao.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/qualify-ciao.mjs --log-level=warning",
     "build:agent": "esbuild src/node/agent-connector/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/agent-connector/flie-agent.mjs --log-level=warning",
     "dev": "wrangler dev --local",
@@ -28,6 +28,7 @@
     "wrangler": "4.169.1"
   },
   "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.5.0",
     "@modelcontextprotocol/server": "2.6.0",
     "aws4fetch": "1.0.20",
     "oauth4webapi": "3.8.9"

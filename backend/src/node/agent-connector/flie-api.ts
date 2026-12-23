@@ -2,7 +2,13 @@
  * The agent routes of one Flie installation (ADR 0071), as the connector calls them. The key goes
  * to that installation only: never over plain http, never along a redirect, never in a message.
  */
-import { createHmac } from 'node:crypto';
+import {
+  explain,
+  FlieError,
+  isRecord,
+  proposalIdFrom,
+  type AgentApi,
+} from '../../agent-mcp/agent-api';
 
 export interface FlieSettings {
   /** The address people open Flie at, without a path. */
@@ -36,67 +42,14 @@ export function readSettings(env: Readonly<Record<string, string | undefined>>):
   return { origin: url.origin, key };
 }
 
-/** What Flie refused, or why it could not be asked, in words for the agent. */
-export class FlieError extends Error {}
-
-const REASONS: Readonly<Record<string, string>> = {
-  'mutation-reused': 'Flie already has another proposal under this id.',
-  'too-many-proposals':
-    'Too many of your proposals are waiting. Stop, and tell the person that some must be decided under To review first.',
-  'proposal-decided': 'This proposal no longer waits, so it cannot be withdrawn.',
-};
-
-function explain(status: number, problem: Readonly<Record<string, unknown>>): string {
-  const word = (key: string): string => {
-    const value = problem[key];
-    return typeof value === 'string' && /^[\w.-]{1,60}$/.test(value) ? value : 'unknown';
-  };
-  switch (status) {
-    case 401:
-      return 'Flie does not accept this key: it ended, was replaced or was revoked. An administrator can make a new one under Settings, Agents.';
-    case 404:
-      return 'Flie does not know this id, or this agent may not see it. Take ids from list_subjects or list_my_proposals.';
-    case 409:
-      return REASONS[word('reason')] ?? `Flie refused this: ${word('reason')}.`;
-    case 422:
-      return `Flie refused the field ${word('field')}: ${word('reason')}. Nothing was proposed.`;
-    case 429:
-      return 'Too many requests. Wait a minute, then continue.';
-    default:
-      return `Flie could not answer (status ${String(status)}). Try again later.`;
-  }
-}
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
-export class FlieApi {
+export class FlieApi implements AgentApi {
   constructor(
     private readonly settings: FlieSettings,
     private readonly timeoutMs = 20_000,
   ) {}
 
-  /**
-   * The id of a proposal follows from its contents and the key, so proposing the same paper again,
-   * also after a lost answer or in a later conversation, returns the first proposal. Without the
-   * key the id says nothing about the contents.
-   */
-  proposalId(content: Readonly<Record<string, unknown>>): string {
-    const fields = Object.keys(content)
-      .filter((name) => content[name] !== null && content[name] !== undefined)
-      .sort()
-      .map((name) => {
-        const value = content[name];
-        return [name, typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value];
-      });
-    const bytes = createHmac('sha256', this.settings.key)
-      .update(JSON.stringify(fields))
-      .digest()
-      .subarray(0, 16);
-    // RFC 9562, version 8: an id made by the application's own rule.
-    bytes[6] = ((bytes[6] ?? 0) & 0x0f) | 0x80;
-    bytes[8] = ((bytes[8] ?? 0) & 0x3f) | 0x80;
-    return bytes.toString('hex').replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
+  proposalId(content: Readonly<Record<string, unknown>>): Promise<string> {
+    return proposalIdFrom(this.settings.key, content);
   }
 
   async get(path: string): Promise<Record<string, unknown>> {

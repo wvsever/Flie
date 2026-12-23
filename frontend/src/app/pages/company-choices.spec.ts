@@ -18,8 +18,14 @@ const DEFAULTS: CompanyChoices = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerFirstAid: false,
+  workerDeliveries: false,
+  workerVehiclePapers: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
+  groundPlansNote: true,
+  weatherListActivity: null,
+  limosaSeen: false,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -29,6 +35,11 @@ const DEFAULTS: CompanyChoices = {
     workerInvoiceFields: null,
     workerScreens: null,
     economicNotice: null,
+    groundPlansNote: null,
+    equipmentRegister: null,
+    accidentLog: null,
+    weatherList: null,
+    limosaSeen: null,
   },
   version: 0,
 };
@@ -96,7 +107,15 @@ describe('CompanyChoicesPage', () => {
       'Invoices: Flie as the company’s archive',
       'Receipts: supplier and invoice number from workers',
       'What a worker’s phone shows',
+      'Site diary: cold and hot days',
+      'Daily travel: the year’s kilometres',
+      'Regional rules on a site’s page',
       'Economic unemployment: which days count for the notice',
+      'Ground works without utility plans',
+      'Equipment inspections',
+      'Accidents and first aid',
+      'Weather stops: is your work on the 1981 list?',
+      'Limosa receipt seen',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -126,8 +145,18 @@ describe('CompanyChoicesPage', () => {
       'workerTrips',
       'workerMaterials',
       'workerSignature',
+      'workerFirstAid',
+      'workerDeliveries',
+      'workerVehiclePapers',
+      'diaryTemperature',
+      'mobilityCount',
+      'regionalDust',
+      'regionalDewatering',
+      'regionalWalloonSoil',
+      'regionalBrusselsSoil',
     ]);
-    expect(boxes.every((box) => !box.checked)).toBe(true);
+    // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
+    expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
     expect(boxes.map((box) => box.closest('label')?.textContent.trim())).toEqual([
       'Workers hand in expense receipts',
       'Workers ask for time off in Flie',
@@ -135,6 +164,15 @@ describe('CompanyChoicesPage', () => {
       'Drivers record trips on the phone',
       'Workers book material on work orders',
       'Customer signs on the worker’s phone',
+      'Workers see a first-aid card',
+      'Workers record deliveries of material',
+      'Drivers see until when their vehicle’s inspection certificate is valid (on the mileage card)',
+      'A tick list of measures for a day marked as cold or hot',
+      'Each worker’s kilometres of the year, towards the mobility day',
+      'Flanders: dust from works in the open air',
+      'Flanders: lowering groundwater',
+      'Wallonia: excavated soil',
+      'Brussels: excavated soil',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -147,7 +185,17 @@ describe('CompanyChoicesPage', () => {
     radio('subcontractorCounting', 'direct-only').click();
     radio('invoiceArchive', 'true').click();
     radio('workerInvoiceFields', 'true').click();
-    for (const name of ['workerTimeOff', 'workerSignature'])
+    radio('equipmentRegister', 'true').click();
+    radio('accidentLog', 'true').click();
+    for (const name of [
+      'workerTimeOff',
+      'workerSignature',
+      'diaryTemperature',
+      'mobilityCount',
+      'regionalDewatering',
+      'regionalWalloonSoil',
+      'regionalBrusselsSoil',
+    ])
       root.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${name}"]`)?.click();
     fixture.detectChanges();
     expect(root.querySelector('[data-archive-note]')?.textContent).toContain(
@@ -173,8 +221,23 @@ describe('CompanyChoicesPage', () => {
       workerTrips: false,
       workerMaterials: false,
       workerSignature: true,
+      workerFirstAid: false,
+      workerDeliveries: false,
+      workerVehiclePapers: false,
       economicNoticeCount: null,
       economicNoticeAdvice: null,
+      diaryTemperature: true,
+      mobilityCount: true,
+      regionalDust: true,
+      regionalDewatering: true,
+      groundPlansNote: true,
+      equipmentRegister: true,
+      accidentLog: true,
+      accidentYears: 10,
+      weatherListActivity: null,
+      limosaSeen: false,
+      regionalWalloonSoil: true,
+      regionalBrusselsSoil: true,
       version: 0,
     });
     request.flush({
@@ -233,6 +296,49 @@ describe('CompanyChoicesPage', () => {
     expect(root.querySelector<HTMLSelectElement>('#economic-advice')?.value).toBe(
       'social-secretariat',
     );
+  });
+
+  it('switches the note on ground works without plans off', async () => {
+    await render();
+    expect(radio('groundPlansNote', 'true').checked).toBe(true);
+    radio('groundPlansNote', 'false').click();
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({ groundPlansNote: false });
+    request.flush({ ...DEFAULTS, groundPlansNote: false, version: 1 });
+    await settle(fixture);
+    expect(radio('groundPlansNote', 'false').checked).toBe(true);
+  });
+
+  // BC6, ADR 0091: unknown until the company answers; it changes wording and the payroll file only.
+  it('records whether the company’s work is on the 1981 weather list, unknown by default', async () => {
+    await render();
+    expect(radio('weatherListActivity', 'unknown').checked).toBe(true);
+    radio('weatherListActivity', 'no').click();
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({ weatherListActivity: 'no', version: 0 });
+    request.flush({ ...DEFAULTS, weatherListActivity: 'no', version: 1 });
+    await settle(fixture);
+    expect(radio('weatherListActivity', 'no').checked).toBe(true);
+  });
+
+  it('leaves the Limosa receipt off until switched on, and says what is recorded', async () => {
+    await render();
+    expect(radio('limosaSeen', 'false').checked).toBe(true);
+    expect(root.querySelector('[aria-labelledby="choice-limosa-seen"]')?.textContent).toContain(
+      'One day per posted worker, never the receipt or its number.',
+    );
+    radio('limosaSeen', 'true').click();
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({ limosaSeen: true });
+    request.flush({ ...DEFAULTS, limosaSeen: true, version: 1 });
+    await settle(fixture);
+    expect(radio('limosaSeen', 'true').checked).toBe(true);
   });
 
   it('does not save a period outside 1 to 30 years', async () => {

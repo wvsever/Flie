@@ -123,6 +123,21 @@ describe('retention of ended and archived records', () => {
   it('deletes a former worker with their ended engagement and assignment, and the archived site and project, in one run', async () => {
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -1));
+    // The project's certificate checklist (BC40) goes with it.
+    await env.DB.prepare(
+      "INSERT INTO project_certificates (id, project_id, kind, state, created_at) VALUES (?, ?, 'asbestos', 'not-applicable', ?)",
+    )
+      .bind(crypto.randomUUID(), old.project, on(cutoff()))
+      .run();
+    // So do its public contract and claims (BC25).
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO public_contracts (project_id, authority, guarantee_basis_points, warranty_months, processing_days, updated_at) VALUES (?, 'Town (synthetic)', 500, 12, 30, ?)",
+      ).bind(old.project, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO public_claims (id, project_id, label, amount_cents, received_on, updated_at) VALUES (?, ?, '1', 100, '2020-01-02', ?)",
+      ).bind(crypto.randomUUID(), old.project, on(cutoff())),
+    ]);
     await runMaintenance();
     expect(await exists('assignments', old.assignment)).toBe(false);
     expect(await exists('engagements', old.engagement)).toBe(false);
@@ -166,6 +181,10 @@ describe('retention of ended and archived records', () => {
       env.DB.prepare(
         "INSERT INTO site_coordination (worksite_id, surface, contractors, updated_at) VALUES (?, 'under-500', 2, ?)",
       ).bind(old.site, at),
+      // So do its risk assessments and toolbox talks (BC37, ADR 0089).
+      env.DB.prepare(
+        "INSERT INTO site_safety_records (id, worksite_id, kind, subject, done_on, created_at) VALUES (?, ?, 'toolbox-talk', 'Synthetic talk', '2025-01-06', ?)",
+      ).bind(crypto.randomUUID(), old.site, at),
       env.DB.prepare(
         'INSERT INTO worker_safety_profiles (worker_id, pc124_blue_collar, sector_entry_on, updated_at) VALUES (?, 1, NULL, ?)',
       ).bind(old.worker, at),
@@ -173,6 +192,11 @@ describe('retention of ended and archived records', () => {
     await runMaintenance();
     expect(
       await env.DB.prepare('SELECT count(*) AS n FROM site_coordination WHERE worksite_id = ?')
+        .bind(old.site)
+        .first('n'),
+    ).toBe(0);
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM site_safety_records WHERE worksite_id = ?')
         .bind(old.site)
         .first('n'),
     ).toBe(0);
@@ -194,6 +218,25 @@ describe('retention of ended and archived records', () => {
     expect(await exists('workers', old.worker)).toBe(false);
     expect(await exists('worksites', old.site)).toBe(false);
     expect(await lastSweep()).toMatchObject({ ended: { workers: 1, worksites: 1 } });
+  });
+
+  it("deletes a former worker's overtime agreement and wage category with them", async () => {
+    await setEndedYears(admin, 1);
+    const old = await former(addDays(cutoff(), -1));
+    const agreement = crypto.randomUUID();
+    const category = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO working_time_arrangements (id, kind, worker_id, starts_on, created_at) VALUES (?, 'overtime-agreement', ?, '2020-01-06', ?)",
+      ).bind(agreement, old.worker, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?, ?, 'III', '2020-01-06', ?)",
+      ).bind(category, old.worker, on(cutoff())),
+    ]);
+    await runMaintenance();
+    expect(await exists('working_time_arrangements', agreement)).toBe(false);
+    expect(await exists('wage_categories', category)).toBe(false);
+    expect(await exists('workers', old.worker)).toBe(false);
   });
 
   it("deletes an archived site's declarations of works with the site", async () => {
@@ -365,10 +408,18 @@ describe('retention of ended and archived records', () => {
         JSON.stringify([{ worksiteId: old.site }]),
       )
       .run();
+    // A large plan continues in further parts (migration 0120), which keep a site just the same.
+    const later = await former(addDays(cutoff(), -10));
+    await env.DB.prepare(
+      'INSERT INTO schedule_revision_parts (revision_number, position, shifts) VALUES (1, 2, ?)',
+    )
+      .bind(JSON.stringify([{ worksiteId: later.site }]))
+      .run();
     await runMaintenance();
     expect(await exists('workers', old.worker)).toBe(false);
     expect(await exists('worksites', old.site)).toBe(true);
     expect(await exists('projects', old.project)).toBe(true);
+    expect(await exists('worksites', later.site)).toBe(true);
   });
 
   it('keeps an archived site whose customer visit is not yet past the period', async () => {

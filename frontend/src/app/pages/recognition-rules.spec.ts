@@ -1,0 +1,141 @@
+import type { ChainParty } from '../api/models';
+import {
+  CATEGORY_CODES,
+  classAdvice,
+  classFor,
+  classHeld,
+  maxLevels,
+  renewBy,
+  renewSoon,
+  subcontractors,
+  type CompanyRecognition,
+} from './recognition-rules';
+
+const TODAY = '2026-12-23';
+const held = (
+  category: string,
+  recognitionClass: number,
+  over: Partial<CompanyRecognition> = {},
+): CompanyRecognition => ({
+  id: category,
+  category,
+  recognitionClass,
+  registerNumber: null,
+  provisional: false,
+  validUntil: null,
+  ...over,
+});
+const contract = { category: 'D', estimatedValueCents: null, orderedOn: '2026-01-15' };
+
+it('knows the decree’s codes once each, without P and T as such', () => {
+  expect(CATEGORY_CODES).toHaveLength(78);
+  expect(new Set(CATEGORY_CODES).size).toBe(78);
+  expect(CATEGORY_CODES).not.toContain('P');
+  expect(CATEGORY_CODES).not.toContain('T');
+});
+
+describe('the class a contract needs', () => {
+  it('follows the highest amount of each class', () => {
+    expect(classFor(16_200_000)).toBe(1);
+    expect(classFor(16_200_001)).toBe(2);
+    expect(classFor(40_000_000)).toBe(3);
+    expect(classFor(639_600_000)).toBe(7);
+    expect(classFor(639_600_001)).toBe(8);
+  });
+
+  it('asks class 3 for €400,000 in category D, and class 3 clears it', () => {
+    expect(classAdvice(contract, 40_000_000, [held('D', 2)], TODAY)).toEqual({
+      kind: 'not-covered',
+      needed: 3,
+      held: 2,
+      amountCents: 40_000_000,
+    });
+    expect(classAdvice(contract, 40_000_000, [held('D', 3)], TODAY).kind).toBe('covered');
+    expect(classAdvice(contract, 40_000_000, [], TODAY)).toMatchObject({ held: null });
+  });
+
+  it('needs none up to the threshold, which looks at the estimated value', () => {
+    expect(classAdvice(contract, 7_500_000, [], TODAY).kind).toBe('below');
+    expect(classAdvice({ ...contract, category: 'D13' }, 7_500_000, [], TODAY).kind).toBe(
+      'not-covered',
+    );
+    expect(
+      classAdvice({ ...contract, estimatedValueCents: 7_600_000 }, 7_400_000, [], TODAY),
+    ).toMatchObject({ kind: 'not-covered', needed: 1 });
+  });
+
+  it('says what is missing instead of guessing', () => {
+    expect(classAdvice({ ...contract, category: null }, 40_000_000, [], TODAY).kind).toBe(
+      'no-category',
+    );
+    expect(classAdvice(contract, null, [], TODAY).kind).toBe('no-value');
+    expect(classAdvice({ ...contract, orderedOn: '2024-05-31' }, 40_000_000, [], TODAY).kind).toBe(
+      'older',
+    );
+  });
+});
+
+describe('the class held', () => {
+  it('counts what one recognition brings for another, with fewer classes', () => {
+    expect(classHeld([held('D', 5)], 'D1', TODAY)).toBe(5);
+    expect(classHeld([held('D', 5)], 'E', TODAY)).toBe(2);
+    expect(classHeld([held('D', 3)], 'E', TODAY)).toBeNull();
+    expect(classHeld([held('D', 5)], 'D13', TODAY)).toBeNull();
+    expect(classHeld([held('D', 5), held('E', 3)], 'E', TODAY)).toBe(3);
+  });
+
+  it('leaves out an ended one, and lets a provisional one bring nothing else', () => {
+    expect(classHeld([held('D', 5, { validUntil: '2026-12-22' })], 'D', TODAY)).toBeNull();
+    const provisional = held('D', 5, { provisional: true, validUntil: '2027-06-30' });
+    expect(classHeld([provisional], 'D', TODAY)).toBe(5);
+    expect(classHeld([provisional], 'D1', TODAY)).toBeNull();
+  });
+
+  it('reminds to extend a provisional one, asked three months before its end', () => {
+    const one = held('D', 2, { provisional: true, validUntil: '2027-04-15' });
+    expect(renewBy('2027-04-15')).toBe('2027-01-15');
+    expect(renewBy('2027-05-31')).toBe('2027-02-28');
+    expect(renewSoon(one, '2026-12-15')).toBe(false);
+    expect(renewSoon(one, '2026-12-16')).toBe(true);
+    expect(renewSoon({ ...one, provisional: false }, TODAY)).toBe(false);
+  });
+});
+
+it('counts levels under the main contractor, three for a category and two for a subcategory', () => {
+  const party = (id: string, role: ChainParty['role'], parentId: string | null): ChainParty => ({
+    id,
+    projectId: 'p1',
+    parentId,
+    role,
+    name: id,
+    companyNumber: null,
+    ownCompany: false,
+    contractValueExclVatCents: null,
+    startsOn: null,
+    endsOn: null,
+    declarationStatus: null,
+    declarationReference: null,
+    declaredOn: null,
+    declarationNote: null,
+    instructionsClause: false,
+    instructionsClauseOn: null,
+    instructionsClauseReference: null,
+    version: 1,
+  });
+  const lines = subcontractors([
+    party('town', 'client', null),
+    party('main', 'main-contractor', 'town'),
+    party('third', 'subcontractor', 'second'),
+    party('second', 'subcontractor', 'first'),
+    party('first', 'subcontractor', 'main'),
+    party('loose', 'subcontractor', null),
+  ]);
+  expect(lines.map((line) => [line.party.id, line.level, line.hiredBy])).toEqual([
+    ['first', 1, 'main'],
+    ['second', 2, 'first'],
+    ['third', 3, 'second'],
+    ['loose', null, null],
+  ]);
+  expect(maxLevels('D')).toBe(3);
+  expect(maxLevels('D13')).toBe(2);
+});

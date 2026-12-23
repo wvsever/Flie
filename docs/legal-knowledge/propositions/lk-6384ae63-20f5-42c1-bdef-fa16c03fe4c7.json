@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6384ae63-20f5-42c1-bdef-fa16c03fe4c7",
   "kind": "prohibition",
   "title": "VLAREM II arts. 5.17.4.2.9 and 5.17.4.2.10 (underground tanks for dangerous liquids, versions from 1 January 2025): after the placement check or a periodic inspection the expert or recognised technician signs a certificate stating whether tank and installation comply and puts a green, orange or red sticker or plate on the filling pipe with the recognition number and the month and year of the last and next check; green-labelled tanks may be filled and operated, orange-labelled tanks for at most six months from the first of the following month (once for the same defects, extendable exceptionally in writing) until a new check, and filling or having filled a tank with a red label or without a label is prohibited; a red label is reported to the supervisor within fourteen days",
@@ -163,6 +163,7 @@
     "Section 5.17.4 applies to stores of dangerous liquids classified under rubric 17 (scope in art. 5.17.4.1.1, see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4); subsection 5.17.4.2 covers underground tanks and 5.17.4.3 above-ground tanks. Groups 1, 2 and 3 of dangerous liquids are defined in art. 1.1.2, which was not re-read; whether a given tank is classified, and in which class, was not verified.",
     "The same labelling scheme for flammable-liquid tanks (arts. 5.6.1.2.9-5.6.1.2.10, 5.6.1.3.15-5.6.1.3.16) is lk-6fdadc6a-677f-4814-8051-e6d010cd6126, and for above-ground dangerous-liquid tanks lk-9ade937a-2bd6-4335-a24d-b09763fd62d7.",
     "For Flie: an office record could hold the label colour and next-check month as read from the tank; Flie must not decide the colour, tell a driver a tank may be filled, or block a worker.",
+    "LR5 improvement 2026-12-23: split into lk-c399b58e-eb94-47cb-bf9f-6120fcf2d3d8 (certificate and label, art. 5.17.4.2.9), lk-d748098d-df57-4086-a939-c7f74bf241fb (filling rules by label colour), lk-09a077de-7999-4309-b7c2-02f3d6a870f8 (operator repair after a red label) and lk-eab0b1ae-b989-4301-9842-c682606425dd (expert's fourteen-day report), each with the scope of art. 5.17.4.1.1 and the transport exclusion of art. 5.17.4.1.2, § 2, after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-c639aee8c61ef8a99578eb2d); this record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -173,14 +174,15 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "624d9cdeb1d5891fa44df828ce7191423e9d46aee6910430dc48c3032968d8f8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: The tank labelling rules are quoted correctly."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four duties of arts. 5.17.4.2.9 and 5.17.4.2.10 with different actors, triggers and recipients; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-c639aee8c61ef8a99578eb2d) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-c399b58e-eb94-47cb-bf9f-6120fcf2d3d8",
+      "lk-d748098d-df57-4086-a939-c7f74bf241fb",
+      "lk-09a077de-7999-4309-b7c2-02f3d6a870f8",
+      "lk-eab0b1ae-b989-4301-9842-c682606425dd"
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-c7a6d9e3-c48a-49e1-8d72-b7c1a6e20003",
   "kind": "obligation",
-  "title": "CRA unauthorised access protection",
+  "title": "CRA Annex I, Part I, point 2(d): the manufacturer must ensure that the product protects against unauthorised access by appropriate control mechanisms and reports possible unauthorised access",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-08eb28ef-900f-4ffa-bde0-51784be06bad"],
   "evidence": [
@@ -25,37 +25,104 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "zorgen voor bescherming tegen ongeoorloofde toegang door middel van passende controlemechanismen, met inbegrip van maar niet beperkt tot authenticatie-, identiteits- of toegangsbeheersystemen, en melding maken van eventuele ongeoorloofde toegang;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer fabrikanten een product met digitale elementen in de handel brengen, zorgen zij ervoor dat dat product is ontworpen, ontwikkeld en geproduceerd overeenkomstig de essentiële cyberbeveiligingsvereisten van deel I van bijlage I."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met het oog op de naleving van de in lid 1 vastgestelde verplichting beoordelen fabrikanten de cyberbeveiligingsrisico’s die verbonden zijn aan een product met digitale elementen, en houden zij rekening met het resultaat van die beoordeling tijdens de plannings-, ontwerp-, ontwikkelings-, productie-, leverings- en onderhoudsfase van het product met digitale elementen, teneinde de cyberbeveiligingsrisico’s tot een minimum te beperken, incidenten te voorkomen en de gevolgen daarvan tot een minimum te beperken, onder meer met betrekking tot de gezondheid en veiligheid van gebruikers."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor producten met digitale elementen die vóór 11 december 2027 in de handel zijn gebracht, gelden de vereisten van deze verordening alleen indien die producten vanaf die datum ingrijpend worden gewijzigd."
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van lid 2 van dit artikel zijn de in artikel 14 vastgestelde verplichtingen van toepassing op alle producten met digitale elementen die binnen het toepassingsgebied van deze verordening vallen en die vóór 11 december 2027 in de handel zijn gebracht."
     }
   ],
   "actor": {
-    "text": "Manufacturer of covered digital product",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Manufacturer that places a product with digital elements on the market (Article 13(1))",
+    "evidenceIds": ["e3"]
   },
   "action": {
-    "text": "Protect against unauthorised access using appropriate controls, including authentication, identity or access management systems, and report any unauthorised access.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Must ensure that the product was designed, developed and produced so that the product itself (a) protects against unauthorised access by appropriate control mechanisms, including but not limited to authentication, identity or access management systems, and (b) reports possible unauthorised access.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "conditions": [
     {
-      "text": "Based on Article 13(2) risk assessment and where applicable.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "The requirement applies on the basis of the cybersecurity risk assessment under Article 13(2) and where applicable to the product.",
+      "evidenceIds": ["e1", "e4"]
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "When the product is placed on the market (Article 13(1)).",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The Regulation applies from 11 December 2027 (Article 71(2)). Article 13 with Annex I is not among the provisions that apply earlier (Article 14 from 11 September 2026; Chapter IV from 11 June 2026).",
+      "evidenceIds": ["e5", "e6"]
+    },
+    {
+      "text": "Products placed on the market before 11 December 2027 are covered only if they are substantially modified from that date (Article 69(2)). The derogation in Article 69(3) concerns only the Article 14 obligations.",
+      "evidenceIds": ["e7", "e8"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Verify product scope, operator role, Article 71 application dates and transitional provisions. Annex I Part I point 2 requirements depend on Article 13(2) risk assessment and applicability.",
+    "The reporting in point 2(d) is a property of the product. It is not the duty of the manufacturer to notify actively exploited vulnerabilities and severe incidents, which Article 14 governs separately with its own triggers and dates.",
+    "The text does not say to whom the product must report possible unauthorised access.",
+    "The scope and exclusions of Article 2 are not modelled here. Whether a given product is covered, or who is its manufacturer, is not decided; that includes Flie.",
+    "Read in the archived Dutch consolidated text, which is for information only; the authentic Official Journal text, corrigenda, delegated and implementing acts and later amendments are not archived. The English wording is a translation.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
-    "propositionSha256": "b63d1d4fbb32c7376148fa67fd850c7be68c162f02e990a1d48adb06d99125d1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Annex I Part I point 2(d) with Article 13(2)-(4) of Regulation (EU) 2024/2847; protection against unauthorised access, based on the risk assessment and where applicable, is quoted as written. It bears on the register's assessment of what a manufacturer of software like Flie would have to provide."
-  }
+  "review": null
 }

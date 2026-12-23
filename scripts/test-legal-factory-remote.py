@@ -4830,6 +4830,70 @@ class AssessmentTest(Fixture):
         self.assertEqual(response["result"]["stage"], "publish.sync")
         self.assertEqual(git(self.origin, "rev-parse", branch), before)
 
+    def test_sync_withholds_only_the_assessment_of_a_changed_proposition(self):
+        ex = self.runner()
+        submitted = self.stage_review(ex)
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]}, SESSION_B)
+        branch = published["result"]["branch"]
+        path = self.seed / queue.PROP_DIR / f"{pid(1)}.json"
+        row = json.loads(path.read_text())
+        row["title"] = "Corrected on main after the review (synthetic)"
+        write_json(path, row)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "concurrent correction")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        synced = self.ok(self.runner(), "publish.sync", {"publicationRequestId": published["requestId"]}, SESSION_B)
+        qa = f"{quality.ASSESSMENTS}/{submitted['result']['assessments'][0]}.json"
+        review = f"{queue.RESULTS}/{submitted['result']['resultFile']}"
+        withheld = synced["result"]["withheld"]
+        self.assertEqual([(w["assessmentPath"], w["resultPath"]) for w in withheld], [(qa, review)])
+        self.assertIn("PROPOSITION_DIGEST_CHANGED", {b["code"] for b in withheld[0]["blockers"]})
+        # The review itself, with its objection, is published unchanged; the assessment stays staged as evidence.
+        self.assertEqual(git(self.origin, "diff", "--name-only", "main", branch), review)
+        self.assertIsNotNone(ex.store.read(f"submissions/{submitted['requestId']}/assessments/"
+                                           f"{submitted['result']['assessments'][0]}.json"))
+
+    def test_withholding_keeps_assessments_that_readiness_still_needs(self):
+        results = [f"{queue.RESULTS}/lp-{c * 24}-FINAL_REVIEW-{SESSION_B}.json" for c in "ab"]
+        sidecars = [f"{quality.ASSESSMENTS}/qa-{c * 64}.json" for c in "ab"]
+        dependency = "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED"
+        changed = "PROPOSITION_DIGEST_CHANGED"
+        for name, owner in zip(sidecars, results):
+            write_json(self.seed / name, {"resultReference": owner})
+        for name in results:
+            write_json(self.seed / name, {"phase": "FINAL_REVIEW", "items": []})
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "synthetic publication")
+
+        def withheld(codes, paths=results + sidecars, objections=()):
+            blockers = [{"code": code, "propositionId": pid(1),
+                         "resultPath" if path in results else "assessmentPath": path}
+                        for path, found in codes.items() for code in found]
+            with mock.patch("legalfactory.quality.fresh_publication_blockers", return_value=blockers), \
+                    mock.patch.object(remote, "live_objections", return_value=list(objections)):
+                rows = remote.withhold_stale_reviews(self.runner(), self.seed, "origin/main", list(paths))
+            left = [p for p in results + sidecars if (self.seed / p).is_file()]
+            if rows:
+                git(self.seed, "reset", "--quiet", "--hard", "HEAD~1")
+            return sorted(set(results + sidecars) - set(left)), len(rows)
+
+        for refused in (
+                {sidecars[0]: ["SOURCE_DIGEST_CHANGED_OR_MISSING"]},  # the proposition itself is unchanged
+                {sidecars[0]: ["DEPENDENCY_DIGEST_CHANGED_OR_MISSING"]},
+                {sidecars[0]: [changed, "ASSESSMENT_INVALID"]},
+                {results[0]: [dependency]},  # its own assessment is still current
+                {results[0]: [dependency], sidecars[0]: [changed], sidecars[1]: ["PASSAGE_MISSING"]},
+                {results[0]: ["SOURCE_SNAPSHOT_DIGEST_CHANGED"], sidecars[0]: [changed]},
+                {results[0]: [dependency], results[1]: [dependency], sidecars[0]: [changed], sidecars[1]: [changed]}):
+            self.assertEqual(withheld(refused), ([], 0), refused)
+        self.assertEqual(withheld({sidecars[0]: [changed]}, objections=[pid(1)]), ([sidecars[0]], 1))
+        outdated = {results[0]: [dependency], sidecars[0]: ["DEPENDENCY_DIGEST_CHANGED_OR_MISSING"]}
+        self.assertEqual(withheld(outdated, objections=[pid(1)]), ([], 0))
+        self.assertEqual(withheld(outdated), (sorted([results[0], sidecars[0]]), 2))
+        # An assessment without its result, or any other kind of file, keeps the complete refusal.
+        self.assertEqual(withheld({sidecars[0]: [changed]}, [results[1], *sidecars]), ([], 0))
+        self.assertEqual(withheld({sidecars[0]: [changed]}, [*results, *sidecars, "other.json"]), ([], 0))
+
     def test_admission_reports_source_defect_without_refusing_review_claim(self):
         self.change_source_digest()
         ex = self.runner()
@@ -5265,9 +5329,18 @@ class AssessmentTest(Fixture):
             conflicting = dict(rec, reviewerSession="claude-third", fence=fence+1,
                                outcome="UNRESOLVED", conclusion="Still disputed", blockers=["Scope uncertainty"])
             write_json(exact / hr.DIRECTORY / f"{hr.record_id(conflicting)}.json", conflicting)
-            report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            # Two records, one pass over the passage files, and the same verdicts as reading them per record.
+            with mock.patch.object(quality, "index_passages", wraps=quality.index_passages) as reads:
+                report = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            self.assertEqual(reads.call_count, 1)
             self.assertEqual(report["counts"]["justifiedHistoryDifferences"], 0)
             self.assertEqual(report["counts"]["disputedHistoryReconciliations"], 1)
+            with mock.patch.object(hr, "passage_rows", return_value=None):
+                self.assertEqual(hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True), report)
+            shard = exact / passage_path.relative_to(self.seed)
+            shard.write_text(json.dumps(dict(row, article="2")) + "\n")
+            changed = hr.report(exact, queue.snapshot(exact), "2026-12-12", lambda p, r: True)
+            self.assertEqual(changed["counts"]["authenticatedCurrentReconciliationRecords"], 0)
 
     def test_improvement_carries_no_assessment(self):
         ex = self.runner()

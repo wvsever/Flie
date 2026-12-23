@@ -416,6 +416,18 @@ class GitStore:
             self.blob_bytes.put(sha, content)
         return {sha: result[sha] for sha in shas}
 
+    @profile_git("merge_file")
+    def merge_file(self, ancestor, ours, theirs):
+        """Git's own three-way content merge of exact bytes; any conflict or binary file is refused."""
+        with tempfile.TemporaryDirectory(dir=self.root) as directory:
+            names = []
+            for name, content in (("ours", ours), ("ancestor", ancestor), ("theirs", theirs)):
+                path = Path(directory) / name
+                path.write_bytes(content)
+                names.append(str(path))
+            # The exit status is the number of conflicts, so run() refuses every nonzero status.
+            return self.run("merge-file", "--stdout", "--quiet", *names)
+
     @profile_git("combined_tree")
     def combined_tree(self, root, changes):
         oid(root)

@@ -297,6 +297,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
             <a routerLink="/obligations">{{ i18n.t('compliance.openPage') }}</a>
             <a routerLink="/trips">{{ i18n.t('trips.reviewLink') }}</a>
             <a routerLink="/expense-receipts">{{ i18n.t('expenseReceipts.reviewLink') }}</a>
+            <a routerLink="/purchases">{{ i18n.t('purchases.title') }}</a>
           </p>
         </div>
       }

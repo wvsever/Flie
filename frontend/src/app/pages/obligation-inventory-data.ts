@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 3, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 5, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -754,16 +754,16 @@ export const INVENTORY: readonly Obligation[] = [
       'Les trajets approuvés avec le mode, la distance et le rôle.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'by-hand',
     note: text(
-      'Agreements of 2023 and 2026 changed the amounts; no royal decree making them binding is recorded.',
-      'Akkoorden van 2023 en 2026 wijzigden de bedragen; er is geen koninklijk besluit geregistreerd dat ze bindend maakt.',
-      'Des conventions de 2023 et 2026 ont modifié les montants ; aucun arrêté royal les rendant obligatoires n’est enregistré.',
+      'The office records each day’s role and kilometres; Flie works out no allowance. Agreements of 2023 and 2026 changed the amounts; no royal decree making them binding is recorded.',
+      'Het kantoor legt per dag de rol en de kilometers vast; Flie berekent geen vergoeding. Akkoorden van 2023 en 2026 wijzigden de bedragen; er is geen koninklijk besluit geregistreerd dat ze bindend maakt.',
+      'Le bureau enregistre chaque jour le rôle et les kilomètres ; Flie ne calcule aucune indemnité. Des conventions de 2023 et 2026 ont modifié les montants ; aucun arrêté royal les rendant obligatoires n’est enregistré.',
     ),
     rules: [],
     registers: ['REG-f8914123-76ae-408a-ad42-755998d8c635'],
     tickets: ['BC5', 'BC35'],
-    adrs: [],
+    adrs: ['0077'],
   },
   {
     id: 'OBL-5e15c0b9-26e8-452f-aae2-45e64c25afe8',
@@ -1260,16 +1260,16 @@ export const INVENTORY: readonly Obligation[] = [
       name: 'efactuur.belgium.be',
       url: 'https://efactuur.belgium.be/nl/article/voor-wie-wordt-e-facturatie-verplicht',
     },
-    coverage: 'not-covered',
+    coverage: 'by-hand',
     note: text(
-      'Flie makes invoices but does not send them as structured invoices.',
-      'Flie maakt facturen, maar verstuurt ze niet als gestructureerde factuur.',
-      'Flie établit des factures, mais ne les envoie pas comme factures structurées.',
+      'Flie makes the structured file for an invoice between Belgian businesses. The company sends it itself.',
+      'Flie maakt het gestructureerde bestand voor een factuur tussen Belgische ondernemingen. Het bedrijf verstuurt het zelf.',
+      'Flie crée le fichier structuré d’une facture entre entreprises belges. L’entreprise l’envoie elle-même.',
     ),
     rules: [],
     registers: ['REG-019a5498-2f02-43db-8529-6529811af2ee'],
     tickets: ['BC38', 'B4'],
-    adrs: [],
+    adrs: ['0092'],
   },
   {
     id: 'OBL-d3270f52-3dba-4975-9309-45e6b6b49753',
@@ -1417,11 +1417,11 @@ export const INVENTORY: readonly Obligation[] = [
       'La déclaration de créance datée avec son état détaillé.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     rules: [],
     registers: ['REG-019a5498-2f02-43db-8529-6529811af2ee'],
     tickets: ['BC25', 'BC43'],
-    adrs: [],
+    adrs: ['0082'],
   },
   {
     id: 'OBL-9fc31193-bd05-44be-8d1a-534deca2c155',
@@ -1450,11 +1450,11 @@ export const INVENTORY: readonly Obligation[] = [
       'La catégorie, la classe et le numéro d’enregistrement.',
     ),
     service: null,
-    coverage: 'by-hand',
+    coverage: 'advice',
     rules: [],
     registers: ['REG-780d9ef1-f339-41fe-8732-1c158757b304'],
     tickets: ['BC31', 'BC36'],
-    adrs: ['0031'],
+    adrs: ['0031', '0083'],
   },
   // Permits, ground works and the environment
   {
@@ -1797,9 +1797,9 @@ export const INVENTORY: readonly Obligation[] = [
     region: 'wallonia',
     actors: [],
     trigger: text(
-      'Moving excavated soil; below 400 m³ from a non-suspect site no quality control is needed, under conditions.',
-      'Vervoer van uitgegraven bodem; onder 400 m³ van een niet-verdachte site is onder voorwaarden geen kwaliteitscontrole nodig.',
-      'Le déplacement de terres excavées ; sous 400 m³ d’un site non suspect, aucun contrôle de qualité n’est requis, sous conditions.',
+      'Moving excavated soil; up to 400 m³ from a non-suspect site no quality control is needed, under conditions.',
+      'Vervoer van uitgegraven bodem; tot 400 m³ van een niet-verdachte site is onder voorwaarden geen kwaliteitscontrole nodig.',
+      'Le déplacement de terres excavées ; jusqu’à 400 m³ d’un site non suspect, aucun contrôle de qualité n’est requis, sous conditions.',
     ),
     deadline: null,
     evidence: text(
@@ -1808,11 +1808,11 @@ export const INVENTORY: readonly Obligation[] = [
       'Le document de transport, conservé au moins cinq ans par le transporteur, et la notification électronique de fin de mouvement.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     rules: [],
     registers: ['REG-a72cab9c-7b96-411c-93f5-a0770ae45bca'],
     tickets: ['BC39'],
-    adrs: [],
+    adrs: ['0093'],
   },
   {
     id: 'OBL-8fa58799-8b59-4dda-95de-42d12869a22e',
@@ -1885,7 +1885,7 @@ export const INVENTORY: readonly Obligation[] = [
       'Een bemaling melden of laten vergunnen (Vlaanderen)',
       'Notifier un rabattement de nappe ou obtenir un permis (Flandre)',
     ),
-    instruments: ['VLAREM II, annex 1, rubric 53, and art. 5.53.6.1.2'],
+    instruments: ['VLAREM II, annex 1, rubric 53, and arts. 5.53.6.1.1 to 5.53.6.1.6'],
     from: null,
     until: null,
     region: 'flanders',
@@ -1902,16 +1902,16 @@ export const INVENTORY: readonly Obligation[] = [
     ),
     evidence: null,
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     note: text(
-      'A recognised drilling company places and reports the pump. The rules of Brussels and Wallonia have not been read.',
-      'Een erkend boorbedrijf plaatst en meldt de pomp. De regels van Brussel en Wallonië zijn niet gelezen.',
-      'Une entreprise de forage agréée pose et signale la pompe. Les règles de Bruxelles et de Wallonie n’ont pas été lues.',
+      'Once the company switches it on, Flie shows the limits, classes and conditions on a site recorded in Flanders. It records nothing. The rules of Brussels and Wallonia have not been read.',
+      'Zodra het bedrijf het aanzet, toont Flie de grenzen, klassen en voorwaarden op een werf die in Vlaanderen is vastgelegd. Het legt niets vast. De regels van Brussel en Wallonië zijn niet gelezen.',
+      'Une fois activé par l’entreprise, Flie montre les limites, classes et conditions sur un chantier enregistré en Flandre. Il n’enregistre rien. Les règles de Bruxelles et de Wallonie n’ont pas été lues.',
     ),
     rules: [],
     registers: ['REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c'],
     tickets: ['BC39'],
-    adrs: [],
+    adrs: ['0093'],
   },
   {
     id: 'OBL-efdc5b4a-33ad-479d-8680-a1801304ce9e',
