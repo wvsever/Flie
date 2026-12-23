@@ -1,0 +1,626 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0819b650948143be53407d46",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-rv7"
+  },
+  "baseCommit": "171f8385e07c9edd7e4f00654f79729857311c1b",
+  "startedAt": "2026-12-23T16:05:16Z",
+  "completedAt": "2026-12-23T16:10:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "sourceSha256": "993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243"
+    }
+  ],
+  "assigned": [
+    "lk-95bdd858-f8cf-4fc6-9cd4-dfc29534df40",
+    "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+    "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+    "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003",
+    "lk-e19307e4-c795-49e3-9436-524d9eb01b78"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-95bdd858-f8cf-4fc6-9cd4-dfc29534df40",
+      "inputSha256": "ba3c3a09359dc7b973d1f9a116c6147314391a565e91e2f9650b40febc4a822e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "evidenceIds": ["e7"],
+          "explanation": "The condition names only self-reactive substances and mixtures of type B for the combined statement P370 + P380 + P375 [+ P378]. The same Annex IV entry continues with organic peroxides (section 2.15) type B, and the Annex I label table for organic peroxides also gives this combination for type B.",
+          "proposedCorrection": "Add organic peroxides (section 2.15) type B, quoting the next row of the same entry.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4858eb448e92a5557dd8b977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0820b479ce8cfc03bd5bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e8df47803097d7a4dbd92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0f41771cba642cd320a7318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e8b133d626665d0406ae3b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b918ac944b9370e7e20fa24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-408b56968f0120fe50c6f5b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258151f0bea1dd32bd5e8320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc5fee5e8938c8fafc83f917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6da3914aba2e8f2ef022249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be0633f716eaf9637aada202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-245c0898b0b47fbb345ce186",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The complete P378 entry, the reading rules for column 5, the supplier definition and Articles 4(4), 22(3) and 28(1) were read and agree with the record. The MAJOR findings are answered: the classes are listed (resolved), and the reach of the water condition is honestly UNKNOWN because the archived plain text loses the row spans (bounded). A search of the Annex I label tables confirmed that P378 occurs there only in combined statements. The two archived amending acts (2024/2865 and 2025/2439) were searched and do not mention P378. Negative scenario: a label on which P378 is not used.",
+      "unreadSources": [
+        "Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV, and the original layout (row spans) of Annex IV: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "ba3c3a09359dc7b973d1f9a116c6147314391a565e91e2f9650b40febc4a822e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a81f3b7c-c7b1-48d3-9a2e-b7c1d9a30002",
+      "inputSha256": "0d40011da06061f21d5afd250bb64a47ef330d68b0cd839af64033519b279e02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3127a5830a523b22f2b56ef4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c6a2a7b7f4ca0d2a5813e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f5232460b4b6502c519b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e4ee6ae619c3255f475cb79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7669e636baf40268e7dd5617",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-005c1a1c3ca9acc66a49ff2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810fdaa040c5f111c8b93982",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2e9f8fe119fe684b2f99420",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9cfbf89a61001fe9ccd490d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9797ebe4ab52c529f4c0f0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c23b3cb256a017316d951f13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed6b30a10d4e51cd434de69a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a2750c0987d3ded74abc714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d7bc542a02856808fe2e175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07edfd88e344f10e7d5daf5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-899e4908bb1c9ee7f98cb5ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58b8ae4b1d37f759172aff1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bad7717db48338aaf5c2266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87d193059049c0031564b071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5dff9efecf781b8be3cc64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Article 11 was compared with Article 2(1) and Article 3(27) of Regulation (EU) 2023/988 and with its chapter headings; the chapters and both conditions agree. The MAJOR actor finding is resolved: the subject is the products and no duty holder is invented. The consumer-product question and the effect of Article 69(2) are kept as UNKNOWN; the product definition in Article 3(1) of Regulation (EU) 2023/988 supports that caution. Negative scenario: a product with specific safety requirements under other Union harmonisation legislation.",
+      "unreadSources": [
+        "Official Journal text of Regulation (EU) 2024/2847, its delegated and implementing acts and later amendments: not archived.",
+        "Later changes to Regulation (EU) 2023/988: not examined."
+      ],
+      "attestation": {
+        "propositionSha256": "0d40011da06061f21d5afd250bb64a47ef330d68b0cd839af64033519b279e02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+      "inputSha256": "1a0ceaf1c0be512385ae563c97f4d126075b0fbff39fd683fa3ce6fa1b7910f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932661a36c657c87d0cd444c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53a46caedf7d5db92c1c4d9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Annex I, part II, point 8 was read as one passage, with Article 13(8) and Articles 69(2) and 71(2). The MAJOR exception finding is resolved: the agreement with a business user qualifies only \"free of charge\". No number of days is invented for \"without delay\". Negative scenario: no security update is available, or the product was placed on the market before 11 December 2027 and is not substantially modified.",
+      "unreadSources": [
+        "Official Journal text of Regulation (EU) 2024/2847, its delegated and implementing acts and later amendments: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "1a0ceaf1c0be512385ae563c97f4d126075b0fbff39fd683fa3ce6fa1b7910f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003",
+      "inputSha256": "2958fa81b90d108181c2af2d486193a3e626d2f856c3d0bb8eeefeda67f3d011",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "evidenceIds": ["e6"],
+          "explanation": "This entry describes how and where the report is made (the endpoint of the coordinating CSIRT). It is part of the performance of the duty, not a condition for it to arise. The text itself is correct.",
+          "proposedCorrection": "Move the text to the action."
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Article 64(10)(a) excludes administrative fines for micro and small manufacturers that miss the 24-hour term of Article 14(4)(a). The duty and its terms stay the same, but this rule is useful for small companies and is not mentioned.",
+          "proposedCorrection": "Mention Article 64(10)(a) (p-25173600543e4876112cfcfc) among the separate rules that are not restated."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b399a48edea1fba954bcc93e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a2c1519d91f97512bc7eb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-025f9c0332917d7a8d92208c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50de55d9825793d0320e6190",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25173600543e4876112cfcfc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 14(3) to (5) and (7), Article 3 (manufacturer), Article 69(3) and Article 71(2) read. The three stages, their starting points (awareness for 24 and 72 hours, submission of the notification for one month), the two alternative severity tests and the scope of the \"already provided\" exception are entailed. The MAJOR timing finding is resolved: application from 11 September 2026 and the extension to earlier products are quoted. Negative scenario: an incident that meets neither severity test.",
+      "unreadSources": [
+        "Official Journal text of Regulation (EU) 2024/2847, its delegated and implementing acts and later amendments: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "2958fa81b90d108181c2af2d486193a3e626d2f856c3d0bb8eeefeda67f3d011",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e19307e4-c795-49e3-9436-524d9eb01b78",
+      "inputSha256": "4d22226c4be4c41e986371ab9582b2e7f56bb5562295c5597f71e1a7aac664be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The conditions correctly give the classes of the Annex IV entry, but the Annex I label tables also assign P501 to classes that this entry does not list: explosives (table 2.1.2), endocrine disruption (tables in 3.11 and 4.2), PBT/vPvB (table 4.3.1) and PMT/vPvM (table 4.4.1). A reader who uses the list as the full scope of P501 would miss these products.",
+          "proposedCorrection": "Add a limitation that the Annex I label tables also give P501 for explosives, endocrine disruptors, PBT/vPvB and PMT/vPvM (p-8bc4cbeed7cc705d50e9d44d, p-9c950b060ede42e4f8eccea9, p-c068a7f1465d4125135a13c5), and that the Annex IV entry does not list them.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a7fa4be1a6abfaca509ad56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d41c9d7b0c551719a8df73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdde5280676a246e50af76aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0f41771cba642cd320a7318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e8b133d626665d0406ae3b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b918ac944b9370e7e20fa24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4be11a0cf21bf10898bda2e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6da3914aba2e8f2ef022249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be0633f716eaf9637aada202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-245c0898b0b47fbb345ce186",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc4cbeed7cc705d50e9d44d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c950b060ede42e4f8eccea9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c068a7f1465d4125135a13c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "All classes and categories were compared with the quoted rows and agree. The action follows column 5 and the reading rules for the three dots and the slash. Both MAJOR findings are resolved: the full entry is quoted, and both subparagraphs of Article 28(2) are correctly stated. Reading the column 5 text as common to all classes is marked as an interpretation. The two archived amending acts (2024/2865 and 2025/2439) were searched and do not mention P501. Negative scenario: supply other than to the public where disposal clearly presents no hazard.",
+      "unreadSources": [
+        "Official Journal texts of Regulation (EC) No 1272/2008 and of the acts amending Annex IV, and the original layout (row spans) of Annex IV: not archived.",
+        "Belgian regional waste rules that determine the disposal text: not examined."
+      ],
+      "attestation": {
+        "propositionSha256": "4d22226c4be4c41e986371ab9582b2e7f56bb5562295c5597f71e1a7aac664be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.2,
+      "detail": "run by the remote factory executor at 171f8385e07c9edd7e4f00654f79729857311c1b"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.6,
+      "detail": "run by the remote factory executor at 171f8385e07c9edd7e4f00654f79729857311c1b"
+    }
+  ],
+  "notes": "Final review of corrected records. Each record was judged on its text first; the improvement result lp-a1fd270cf60252f57e6f05c3 (b26-im2) and the findings it answered were read afterwards. Its MAJOR findings are resolved or, for the P378 water condition, bounded."
+}
