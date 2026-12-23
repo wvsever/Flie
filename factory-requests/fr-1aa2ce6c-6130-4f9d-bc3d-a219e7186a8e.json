@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-1aa2ce6c-6130-4f9d-bc3d-a219e7186a8e",
+  "sessionId": "claude-20261223-b29-rv3",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 755,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-0b0c446b1960ac268a1b311f",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b29-rv3"
+      },
+      "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+      "startedAt": "2026-12-23T10:48:27Z",
+      "completedAt": "2026-12-23T11:01:42Z",
+      "assigned": [
+        "lk-8db71a3f-e5a1-4bd7-9c32-a9c7d1b20005"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-8db71a3f-e5a1-4bd7-9c32-a9c7d1b20005",
+          "inputSha256": "482452a94eebb6279e8fc1057b8c1546e98e4b04803d2a50b765c40c19c38058",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Article 6(3) names only the Member States. Its second sentence is passive ('moeten ... toereikende veiligheidsmaatregelen worden genomen') and names nobody who must take the measures, and the notice duty is likewise unattributed. 'Persons responsible for the exhibition or demonstration' is a reasonable inference, but the record does not say it is one.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say in the limitations that the bearer of the notice and safety measures is inferred and depends on national transposition.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "The record combines the Member States' tolerance duty with the safety measures at demonstrations. I accept this without a split: 'bovendien' adds the measures as a further condition of the same Article 6(3) regime, and the actor text separates the two roles.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Article 21 quinquies(7) disapplies Article 6 for machinery authorised under the emergency procedures. This matters only while an internal market emergency mode and the related implementing act apply, so it does not change the ordinary rule recorded here.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally mention Article 21 quinquies(7) as a limitation."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e2d13af7fe20b9a96a8b174a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-438178ace560d7657e1cf38e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b78515acd07960f416cee06f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cea84b88bd5c12f44172a338",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5285050b25db7f94cdeaee0d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-25ca5e3d0b55080bdae4cabe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-81ea19ccfca3ef74e62f5196",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not in the archive, so not read; Belgian applicability not checked"
+          ],
+          "notes": "Both sentences of Article 6(3) support the action and conditions. I checked the repeal date (20 January 2027), the transitional rule and the successor display rule in the archived Regulation (EU) 2023/1230, Articles 51(2), 52 and 4(2); the limitation is right about them. Negative case: selling the machinery, or using it on an ordinary site, is not covered. After my own reading I checked the improvement's RELEVANCE finding: the added role, activity and time limits resolve it.",
+          "attestation": {
+            "propositionSha256": "482452a94eebb6279e8fc1057b8c1546e98e4b04803d2a50b765c40c19c38058",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 9.7
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.7
+        }
+      ]
+    }
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "createdAt": "2026-12-23T11:01:58Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
