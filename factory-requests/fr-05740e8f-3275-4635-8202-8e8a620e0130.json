@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-05740e8f-3275-4635-8202-8e8a620e0130",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 742,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-697cb8f906e5e7c892eb2ef2",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "c6dbf556dbe6004841e78ce18de9cceb26b8389f",
+      "startedAt": "2026-12-23T10:13:38Z",
+      "completedAt": "2026-12-23T10:19:41Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-permit-government-decree-2015",
+          "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+        }
+      ],
+      "assigned": [
+        "lk-35c4413d-847c-464d-8778-ab117cc303c7"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-35c4413d-847c-464d-8778-ab117cc303c7",
+          "inputSha256": "579e670c21cb77aedb419c35a2427fa887853558407b05a179657d8a9f5fbc11",
+          "outputSha256": "1f7416c3b5ae3aae477a585a9e389525a3374c2f3bb6172da324f5e2be0fc173",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Article 155 supports the responsible architect's co-signature, registration, visa exemption and applicant co-signature exemption if the architect signs the application digitally. The third sentence refers specifically to an application; do not extend it to every notification. The trigger for mandatory architect involvement is not defined here.",
+              "missingSource": "Current architect-profession law, architectural involvement exemptions and Article 155 amendment history",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Art. 155, third paragraph, reads 'Als de architect de aanvraag digitaal ondertekent, is de medeondertekening door de aanvrager niet vereist.': the title and the exception now limit the co-signature exemption to an application and say it is not extended to notifications; the title also names notifications for the visa exemption ('De aanvragen of meldingen ... zijn vrijgesteld van het visum'). Amendment history: in the archived Codex copy of 5 December 2026 art. 155 has one version (1283771, from 23 February 2017, no end date); later amendments stay unverified. Trigger: art. 155 does not define it; the limitation now cross-references the archived Architect Act of 20 February 1939, art. 4 ('moeten een beroep doen op de medewerking van een architect ... voor welke ... een voorafgaande aanvraag om toelating tot bouwen is opgelegd') and the Flemish exemption decree of 23 May 2003 records, without restating them.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "p-6c1210063c930ca66967d19e",
+                "p-be6b9043b17948e01a76cc64"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6c1210063c930ca66967d19e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a06df09c68ae91f97841662a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d0f7bcd28a9e9c7482b62694",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be6b9043b17948e01a76cc64",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments to art. 155 of the Flemish government decree of 27 November 2015 after the Codex copy of 5 December 2026 (not archived)."
+          ],
+          "notes": "The two blind Opus INITIAL_REVIEW results (claude-w25-rev-a, claude-w25-rev-b) gave PASS with no findings on 579e670c; the GPT-6.2 INCOMPLETE finding f1 is resolved. review set to null because it bound the old digest. Arts. 151, 153, 154, 156 and 157 read as context; Architect Act art. 4 read in architect-profession-act-1939-02-20."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0 at c6dbf556; Factory validate.proposition fr-7c1e5b44-4502-4397-b047-ddf5a2c78171: 1 of 1 valid, 0 errors"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "exit 0; 8580 records, 0 errors, 0 cycles"
+        },
+        {
+          "command": "Factory validate.history",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "fr-536bd06d-97f4-4499-b7a3-b97fa3b415fc; 1 of 1 valid; IMPROVEMENT_CHAIN_REQUIRED 579e670c -> 1f7416c3"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-697cb8f906e5e7c892eb2ef2, fence 742 (scope improvement:lp-4ce0523b7702f5af9bb144ab). Only the IMPROVE member was edited; findings of the blind reviews on the nine RECHECK members of the parent package were not handled here."
+    },
+    "propositions": {
+      "lk-35c4413d-847c-464d-8778-ab117cc303c7": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-35c4413d-847c-464d-8778-ab117cc303c7",
+        "kind": "obligation",
+        "title": "Flemish Environmental Permit Government Decree 2015, art. 155 (version from 23 February 2017): when an application or notification is filed digitally and an architect's involvement is mandatory, the architect responsible for the plans logs in to the omgevingsloket as architect and co-signs it; the architect is registered with the Order of Architects; digitally co-signed applications and notifications are exempt from the Order's visa, and if the architect signs the application digitally the applicant's co-signature is not required (the text says this of an application, not of a notification)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-permit-government-decree-2015",
+            "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+            "passageId": "p-6c1210063c930ca66967d19e",
+            "versionId": "1283771",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Als de vergunningsaanvraag of de melding digitaal wordt ingediend en de medewerking van een architect verplicht is, meldt de architect die verantwoordelijk is voor de plannen bij de aanvraag of melding, zich aan in het omgevingsloket in de hoedanigheid van architect en ondertekent hij mee de aanvraag of melding in het omgevingsloket. De architect in kwestie is ingeschreven bij de Orde van Architecten en is als zodanig opgenomen in hun databank van ingeschreven architecten."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-permit-government-decree-2015",
+            "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+            "passageId": "p-6c1210063c930ca66967d19e",
+            "versionId": "1283771",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "De aanvragen of meldingen die conform het eerste lid digitaal worden medeondertekend, zijn vrijgesteld van het visum van de Orde van Architecten."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-permit-government-decree-2015",
+            "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+            "passageId": "p-6c1210063c930ca66967d19e",
+            "versionId": "1283771",
+            "versionStart": "2017-02-23",
+            "versionEnd": "",
+            "quote": "Als de architect de aanvraag digitaal ondertekent, is de medeondertekening door de aanvrager niet vereist."
+          }
+        ],
+        "actor": {
+          "text": "The architect responsible for the plans of a digitally filed permit application or notification.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Logs in to the omgevingsloket as architect and co-signs the application or notification there.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Applies when the application or notification is filed digitally and the involvement of an architect is mandatory; the architect is registered with the Order of Architects and listed in its database.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Digitally co-signed applications or notifications are exempt from the visa of the Order of Architects.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "If the architect signs the application (aanvraag) digitally, the applicant's co-signature is not required. The sentence names only an application; it says nothing of a notification (melding), so it is not extended to notifications.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004\u2026, copy taken on 5 December 2026); in that copy art. 155 has a single version (1283771), from 23 February 2017 with no end date. Any amendment after the copy was taken was not verified.",
+          "Art. 155 does not say when an architect's involvement is mandatory. That follows from other rules, among them the Architect Act of 20 February 1939, art. 4 (lk-6d292207-ef99-486d-8fdc-0b5d02c312dc) and the exemptions in the Flemish government decree of 23 May 2003 (lk-0b854c15-4ac4-4ebc-976f-31588df5be0b, lk-c1df48ca-80fa-46c9-be58-5094d1a54bfd); this record does not restate them and does not decide when an architect is required.",
+          "LR5 improvement 2026-12-23: the title now names notifications as well as applications for the visa exemption (e2: 'De aanvragen of meldingen'), and the applicant's co-signature exemption is limited to an application, as the third paragraph of art. 155 names only 'de aanvraag' (e3); the version statement now reflects the single art. 155 version in the 5 December 2026 copy; the trigger for mandatory architect involvement is cross-referenced to the records on the Architect Act art. 4 and the Flemish exemption decree of 23 May 2003 instead of being called unchecked.",
+          "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+          },
+          {
+            "reviewer": "Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "c6dbf556dbe6004841e78ce18de9cceb26b8389f",
+  "createdAt": "2026-12-23T10:19:49Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
