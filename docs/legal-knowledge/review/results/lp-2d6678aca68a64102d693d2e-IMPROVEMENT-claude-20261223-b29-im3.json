@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2d6678aca68a64102d693d2e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-im3"
+  },
+  "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+  "startedAt": "2026-12-23T16:33:01Z",
+  "completedAt": "2026-12-23T16:50:50Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    },
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004",
+    "lk-5686ab17-d190-4e42-a335-0be939870caf",
+    "lk-6a2f147d-a39d-4c72-9b56-8e21d4f9a015",
+    "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004",
+    "lk-c7a6d9e3-c48a-49e1-8d72-b7c1a6e20003",
+    "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004",
+      "inputSha256": "3e7a8d71ff95f02e8c19d9ebdbc59c9618a33668fad3899c7819e7132eb3b7b9",
+      "outputSha256": "3b9459172dd398e91054d84162e89d8d787daff73ab416d5dcc5fd69c57a5a7f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[claude-20261223-b26-rv4 f1] The claim says that products placed on the market before 11 December 2027 are covered only if they are substantially modified from that date, quoting Article 69(2) alone. Article 69(3) derogates from paragraph 2: the obligations of Article 14 apply to all in-scope products placed on the market before 11 December 2027. This record's action imposes exactly the obligations of Articles 13 and 14, so the unqualified 'only if' is wrong for the Article 14 half. It also decides, without support, the case of a person who modified an older product before that date: how Article 69(3) works together with Article 22 is not settled by the text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Limit the sentence to requirements other than Article 14, quote Article 69(3) (same passage) as the derogation for Article 14, and state in the limitations that its effect on a person who carried out the modification before 11 December 2027 is open.",
+          "evidenceIds": ["e2", "e7"],
+          "resolutionNote": "Correct: Article 69(3) derogates from 69(2) for Article 14. The sentence is limited to requirements other than Article 14, Article 69(3) is quoted as the derogation, and its effect on a person who modified the product before 11 December 2027 is stated as unknown.",
+          "resolutionEvidence": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d445853fecedb4d36358a8b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bac246b027fe8835a6202f20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, corrigenda, delegated and implementing acts and later amendments: not archived (only the information-only Dutch consolidation)."
+      ]
+    },
+    {
+      "propositionId": "lk-5686ab17-d190-4e42-a335-0be939870caf",
+      "inputSha256": "4f7a5c63e189b9f19c60c8873738e85ddaa245c0d9ada5b42aa2f9450433188f",
+      "outputSha256": "5f5228e5d9f5c394735ad2406f6107919c0f78b7a3ba67d3f868577958d578ec",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b38-rv1 f1] One record holds three separately amendable rules: the general ban on placing on the market and use from 23 October 2030 (point 1), the placing-on-the-market derogations for portable extinguishers (point 5(a) and (b)) and the use derogation for portable extinguishers (point 6(b)). They have different triggers, activities and end dates. The action does not state a rule; it tells the reader to \"apply the general prohibition ... distinguishing\" the transitions. The limitation itself says that this is not one atomic obligation.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (1) the point 1 prohibition with its threshold and point 2 exclusions, (2) the point 5(a) and (b) marketing derogations with their dates and (3) the point 6(b) use derogation, linked to (1) by EXCEPTION_TO.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolutionNote": "Split into the paragraph 1 prohibition with its exclusions, the paragraph 5(a)/(b) derogation for placing on the market and the paragraph 6(b) derogation for use. Both derogations link to the prohibition by EXCEPTION_TO.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[claude-20261223-b38-rv1 f2] The marketing derogations end on 23 October 2026 and 23 April 2027, before the point 1 ban starts on 23 October 2030. The text read does not say in terms what applies to placing portable extinguishers on the market between those end dates and 23 October 2030. The record lists the dates as exceptions and warns against inferring permission from the general date, but does not state that this effect is unresolved.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "State explicitly that the legal effect of the earlier end dates before 23 October 2030 is unresolved on the archived text, and check the recitals and authentic text of Regulation (EU) 2025/1988.",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Regulation (EU) 2025/1988, authentic Official Journal text with recitals (not in the archive)",
+          "id": "f2",
+          "resolutionNote": "Checked in the archived entry: it does not say what applies between the earlier end dates and 23 October 2030. The first two successors state this as an explicit unknown with both readings and warn against inferring permission. The recitals of Regulation (EU) 2025/1988 that could settle it are not archived.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f7cef38ac2831358a42b610",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2025/1988, authentic text and recitals: not archived.",
+        "Authentic Official Journal text of Regulation (EC) No 1907/2006 and its amending acts: only the Dutch consolidation is archived."
+      ],
+      "successorIds": [
+        "lk-03c3850a-79e4-437e-bb3d-23c42d7f0580",
+        "lk-2e436e67-e4bb-489c-a2c0-205d97b60746",
+        "lk-5596f916-b0d7-4e74-a871-537807035b73"
+      ]
+    },
+    {
+      "propositionId": "lk-6a2f147d-a39d-4c72-9b56-8e21d4f9a015",
+      "inputSha256": "0296c04cd92ffbe80cf6a41d929f9e7c5cd14921891411788ad7eec81343af4c",
+      "outputSha256": "f67183b591f419994be36245d88178ed8f99d1ccd04216b5a4abb902fdca2933",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv5 f1] Article 13(1) requires the three documents before partly completed machinery is placed on the market (\"alvorens een niet voltooide machine in de handel te brengen\"). This trigger stands in e1, but neither the action, the conditions nor the timing states it. The duty is therefore recorded without a deadline.",
+          "proposedCorrection": "Add timing: \"Before placing the partly completed machinery on the market\", evidence e1.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing now says that the duty must be met before the partly completed machinery is placed on the market.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "[claude-20261223-b29-rv5 f2] The text requires the manufacturer or authorised representative to ensure that the documents are drawn up (\"zich ervan vergewissen dat\"). The record says \"prepare\".",
+          "proposedCorrection": "Write \"Ensure that ... are drawn up\".",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now says \"must ensure that ... are drawn up\".",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e5"],
+          "explanation": "[claude-20261223-b29-rv5 f3] Article 13(2) (documents stay with the partly completed machinery and then enter the technical file of the final machinery) has its own trigger and reaches into the file of the final manufacturer. Keeping it here is acceptable if explained.",
+          "proposedCorrection": "Explain the non-split or give Article 13(2) its own record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Kept in one record; the limitations explain why and that the duties of the manufacturer of the final machinery are not covered.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e2", "e4"],
+          "explanation": "[claude-20261223-b29-rv5 f4] Retention for at least ten years (Annex II, part 2, for the declaration; Annex VII, part B, for the technical documents) is not mentioned.",
+          "proposedCorrection": "Refer to the retention rules or link their record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The ten-year retention rules of Annex II, part 2, and Annex VII, part B, are quoted in timing. The existing record on declaration retention is rejected, so it is not linked.",
+          "resolutionEvidence": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c916cc9bf09ef413d5277737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-682550577e12b75390a5819a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d072b41dd7eb81ac3a8e47cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d4234b5a2521172750695ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-755e353b8734af93a09a6378",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-165a0960e5787b5dfc9dbb52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive."
+      ]
+    },
+    {
+      "propositionId": "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004",
+      "inputSha256": "3666eb78f68a70c812c922702ebb1a54b4b9d974c79b538b3df57d4a6b7b740a",
+      "outputSha256": "aeb834297048e5d0aa890607c5cca36a27436627999725904531b594bbba360b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv5 f1] The only quotation starts with \"Daartoe\" and refers to \"dergelijke categorieën producten\"; both antecedents stand in the first sentence of Article 13(25), which is not quoted. The ADCO, the Union-wide dependency assessment and the \"specified categories\" in the action are therefore not supported by the cited text.",
+          "proposedCorrection": "Add the first sentence of Article 13(25) (\"Om te beoordelen of de lidstaten en de Unie als geheel afhankelijk zijn ... kan de ADCO besluiten een EU-brede afhankelijkheidsbeoordeling uit te voeren voor specifieke categorieën producten met digitale elementen.\") as evidence and cite it for the action.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The first sentence of Article 13(25) is quoted and cited for the action and the conditions.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv5 f2] The power is tied to a prior step: the ADCO may decide to carry out the assessment for specific product categories, and the requests serve that purpose. The record has no condition, so it can be read as a free-standing power to request software bills of materials.",
+          "proposedCorrection": "Add condition: \"The ADCO has decided to carry out a Union-wide dependency assessment for the product category concerned\", based on the first sentence of Article 13(25).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The ADCO decision for the product category, and the purpose of the request, are now conditions.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv5 f3] The provision gives an authority a power (\"kunnen ... verzoeken\"); it defines nothing. The kind \"definition\" is wrong. The kind list has no value for a power.",
+          "proposedCorrection": "Use the closest available kind (for example \"reference\") and say in limitations that the provision is a discretionary power of the authority.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The kind is changed to \"reference\"; the limitations say that the provision is a discretionary power.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv5 f4] Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The application date of 11 December 2027 and the Article 69 transition are added with quotations.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-025f9c0332917d7a8d92208c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae60e611a5cfc2f0bb48843",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, corrigenda, delegated and implementing acts and later amendments: not archived (only the information-only Dutch consolidation)."
+      ]
+    },
+    {
+      "propositionId": "lk-c7a6d9e3-c48a-49e1-8d72-b7c1a6e20003",
+      "inputSha256": "b63d1d4fbb32c7376148fa67fd850c7be68c162f02e990a1d48adb06d99125d1",
+      "outputSha256": "0cc0bc74a21512da9376c50e72b917d48f15129e000e34a21acac9c036c78afb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[claude-20261223-b29-rv5 f1] Annex I, Part I, point 2(d) states properties that the product must have: \"moeten producten met digitale elementen: ... zorgen voor bescherming ... en melding maken van eventuele ongeoorloofde toegang\". With the manufacturer as actor, \"report any unauthorised access\" reads as a duty of the manufacturer to report incidents. The text does not say that; manufacturer reporting is governed separately by Article 14 and has other triggers.",
+          "proposedCorrection": "Write: \"Ensure that the product protects against unauthorised access by appropriate control mechanisms, including but not limited to authentication, identity or access management systems, and that the product reports possible unauthorised access.\" Add that this is not the Article 14 reporting duty.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Correct: point 2(d) describes what the product must do. The action now makes the product the subject of protecting and reporting, and the limitations separate this from Article 14.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[claude-20261223-b29-rv5 f2] Neither quotation names the manufacturer. The manufacturer's duty follows from Article 13(1), which is not cited.",
+          "proposedCorrection": "Add Article 13(1) as evidence for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 13(1) is quoted for the actor.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv5 f3] Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The application date of 11 December 2027 and the Article 69 transition are added with quotations.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, corrigenda, delegated and implementing acts and later amendments: not archived (only the information-only Dutch consolidation)."
+      ]
+    },
+    {
+      "propositionId": "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005",
+      "inputSha256": "33e3a6f5bb107610875becc29c167bdf7e5e2482d4c1a77e866e7a9fd8db02df",
+      "outputSha256": "26bbf718c6b6d4de4956e6ef8360b0374666b38a514e2041d0acaaa3a43f0903",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[claude-20261223-b29-rv5 f1] The only date in the claims is 11 December 2027. Article 71(2) makes Article 14 apply from 11 September 2026. Without that date a reader will take it that reporting for earlier marketed products also starts on 11 December 2027. For a transition record this date is a material part of the rule.",
+          "proposedCorrection": "Add timing: \"Article 14 applies from 11 September 2026; the Regulation otherwise applies from 11 December 2027\", with evidence from Article 71(2).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing gives 11 September 2026 for Article 14 and 11 December 2027 for the rest, with Chapter IV from 11 June 2026.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[claude-20261223-b29-rv5 f2] Products are the object of the rule, not a responsible party. The Article 14 duties rest on manufacturers (and, within Article 24(3), on open-source software stewards).",
+          "proposedCorrection": "Actor: \"Manufacturer (and other operators with duties under the Regulation) of products placed on the market before 11 December 2027\"; move the product description to conditions.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor is now the manufacturer and, for Article 14 within Article 24(3), the open-source software steward. The product description is a condition.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv5 f3] \"Substantially modified\" is defined in Article 3(30), which is not referenced.",
+          "proposedCorrection": "Reference Article 3(30).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The definition in Article 3(30) is quoted as a condition.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a64c4fd7451e46c5aa055a30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, corrigenda, delegated and implementing acts and later amendments: not archived (only the information-only Dutch consolidation)."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-633ab620-b6a0-4fd0-8904-2cb7d09fedd9",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-633ab620-b6a0-4fd0-8904-2cb7d09fedd9",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-4732ee9d-e81f-4576-9b18-b6d0bd5efa33",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
