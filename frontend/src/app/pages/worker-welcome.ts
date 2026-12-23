@@ -1,8 +1,24 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Api, ApiError } from '../api/api';
+import type { Engagement } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import type { ReadyWelcome } from './ready-check-rules';
 import { ReadyWelcomeEntry } from './ready-welcome';
+
+/**
+ * The engagement a welcome is recorded for: the one running today, a known last day included, or
+ * else the next to start. None once every engagement has ended.
+ */
+export function welcomeEngagement(
+  engagements: readonly Engagement[],
+  today: string,
+): Engagement | null {
+  return (
+    engagements
+      .filter((engagement) => engagement.endsOn === null || engagement.endsOn >= today)
+      .sort((a, b) => a.startsOn.localeCompare(b.startsOn))[0] ?? null
+  );
+}
 
 /**
  * A worker's welcome and, for an agency worker, the workstation sheet on the Workers page (BC44,

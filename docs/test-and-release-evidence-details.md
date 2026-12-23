@@ -2392,8 +2392,8 @@ All four periods are set to one year, and the nightly run repeats until every sw
 **Results: from the Workers page, 23 December 2026** — [ADR 0065 amendment](adr/0065-welcome-record.md#amendment-23-december-2026-from-the-workers-page). Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
 
 - **API:** `backend/test/worker/welcome-api.test.ts`, 3 new tests: an administrator records and reads a welcome with nothing planned; the sheet only for an agency engagement; supervisors and workers 403, strangers 401, an unknown engagement 404.
-- **Screen:** `frontend/src/app/pages/worker-welcome.spec.ts`, 2 tests: nothing is read before the button is pressed, then a welcome is recorded and shown; a refused read.
-- **Browser:** `tests/e2e/welcome.spec.ts` and `tests/e2e/worker-category.spec.ts`, 10 runs on mobile and desktop Chromium passed; the new one records a welcome for an unplanned newcomer, passes Axe and does not scroll sideways.
+- **Screen:** `frontend/src/app/pages/worker-welcome.spec.ts`, 4 tests: which engagement is used, with a last day still ahead; nothing is read before the button is pressed, then a welcome is recorded and shown; a refused read.
+- **Browser:** `tests/e2e/welcome.spec.ts` and `tests/e2e/worker-category.spec.ts`, 10 runs on mobile and desktop Chromium passed; the new one records a welcome for an unplanned newcomer, keeps the button once a last day 30 days ahead is recorded, passes Axe and does not scroll sideways.
 - **Not covered:** the rest of the browser tests were not run here; a native speaker's review; physical phones.
 
 ## EV-cef7a05c-3210-4126-918e-3e32140919b2

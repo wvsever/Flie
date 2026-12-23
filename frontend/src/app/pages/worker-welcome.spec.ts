@@ -1,9 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import type { Engagement } from '../api/models';
 import { settle } from '../testing/settle';
 import type { ReadyWelcome } from './ready-check-rules';
-import { WorkerWelcome } from './worker-welcome';
+import { WorkerWelcome, welcomeEngagement } from './worker-welcome';
 
 // BC44, ADR 0065 amendment of 23 December 2026: a welcome from the Workers page; synthetic data.
 const URL = '/api/v1/engagements/e1/welcome';
@@ -15,6 +16,36 @@ const EMPTY: ReadyWelcome = {
   record: null,
   sheet: null,
 };
+
+describe('welcomeEngagement', () => {
+  const engagement = (id: string, startsOn: string, endsOn: string | null): Engagement => ({
+    id,
+    workerId: 'new',
+    employerId: 'agency',
+    startsOn,
+    endsOn,
+    postingStatus: 'unknown',
+    postingNote: null,
+    version: 1,
+  });
+  const pick = (...engagements: Engagement[]) =>
+    welcomeEngagement(engagements, '2026-12-23')?.id ?? null;
+
+  it('keeps an engagement whose recorded last day is today or still ahead', () => {
+    expect(pick(engagement('e1', '2026-12-21', '2027-01-29'))).toBe('e1');
+    expect(pick(engagement('e1', '2026-12-21', '2026-12-23'))).toBe('e1');
+    expect(pick(engagement('e1', '2026-12-21', '2026-12-22'))).toBeNull();
+    expect(pick()).toBeNull();
+  });
+
+  it('takes the running engagement before a later one, and a later one before none', () => {
+    const past = engagement('past', '2026-01-05', '2026-06-30');
+    const running = engagement('running', '2026-12-21', '2026-12-31');
+    const later = engagement('later', '2027-01-04', null);
+    expect(pick(past, later, running)).toBe('running');
+    expect(pick(past, later)).toBe('later');
+  });
+});
 
 describe('WorkerWelcome', () => {
   let fixture: ComponentFixture<WorkerWelcome>;

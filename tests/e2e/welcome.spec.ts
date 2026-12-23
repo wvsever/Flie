@@ -116,6 +116,14 @@ test('an administrator records a welcome on Workers for a newcomer who is not pl
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
     ),
   ).toBe(true);
+
+  // A last day that is recorded but still ahead does not take the button away.
+  const lastDay = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+  await row.getByRole('button', { name: `End engagement: ${name}` }).click();
+  await row.locator('flie-end-date input[type="date"]').fill(lastDay);
+  await row.getByRole('button', { name: 'End', exact: true }).click();
+  await expect(row.getByRole('button', { name: `End engagement: ${name}` })).toHaveCount(0);
+  await expect(row.getByRole('button', { name: `Welcome of ${name}` })).toBeVisible();
 });
 
 test('a worker cannot record a welcome or a workstation sheet', async ({ page }) => {

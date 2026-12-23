@@ -14,7 +14,7 @@ import { EndDate } from '../shared/end-date';
 import { holdFocus } from '../shared/focus';
 import { formatCompanyNumber } from './chain';
 import { EraseWorker } from './erase-worker';
-import { WorkerWelcome } from './worker-welcome';
+import { WorkerWelcome, welcomeEngagement } from './worker-welcome';
 import { counterpartyNamed, type WithholdingListing } from './withholding-check-rules';
 import { localToday } from '../shared/today';
 
@@ -211,7 +211,7 @@ import { localToday } from '../shared/today';
                     }
                   </div>
                 }
-                @if (!worker.erased && openEngagement(worker); as engagement) {
+                @if (!worker.erased && welcomeEngagementOf(worker); as engagement) {
                   <!-- A newcomer's welcome and workstation sheet (BC44, ADR 0065). -->
                   <flie-worker-welcome
                     [engagementId]="engagement.id"
@@ -357,6 +357,10 @@ export class Workers implements OnInit {
 
   protected openEngagement(worker: Worker): Engagement | null {
     return worker.engagements.find((engagement) => engagement.endsOn === null) ?? null;
+  }
+
+  protected welcomeEngagementOf(worker: Worker): Engagement | null {
+    return welcomeEngagement(worker.engagements, this.today());
   }
 
   protected readonly categories: readonly WorkerCategory[] = ['unknown', 'manual', 'other'];
