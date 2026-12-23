@@ -1,0 +1,114 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T20:14:16Z",
+  "executorCommit": "15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+  "requestCommit": "12e86e2a790f375bc4d3a1590b4c5db99ebe49fa",
+  "resourceUsage": {
+   "processCpuNanoseconds": 10955213625,
+   "processPeakRssBytes": 806805504,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 10946282915,
+   "waitedChildCpuNanoseconds": 44854168000,
+   "waitedChildPeakRssBytes": 1345003520
+  },
+  "runAttempt": "1",
+  "runId": "51427120738",
+  "startedAt": "2026-12-23T20:13:29Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "publications/fr-5d3cf72c-a17d-400e-92f2-483b196eb863",
+   "sha256": "ca01b85c59a27c7512071e2203313be64d2094584243bb8b4a710a750d8ced33"
+  },
+  {
+   "bytes": 39,
+   "path": "publications/fr-ebd0ee4e-d8f4-421a-8699-b1553cf5303c",
+   "sha256": "ca01b85c59a27c7512071e2203313be64d2094584243bb8b4a710a750d8ced33"
+  }
+ ],
+ "operation": "publish.prepare",
+ "requestId": "fr-fef22dc2-3bf4-4d6d-ab00-bc759aa44743",
+ "requestSha256": "3ecde4cfab4d56aeff3d254eb4619920de1a8c83586f5d45e294cc7655d1f780",
+ "result": {
+  "baseCommit": "15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+  "branch": "legal-factory/publish/fr-fef22dc2-3bf4-4d6d-ab00-bc759aa44743",
+  "changedFiles": [
+   "docs/legal-knowledge/review/history-reconciliations/hr-4fa5071977a7338d3d3f93f69a1fffdd7341594521d22df7de887c1a302317f0.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-58199c4235ddccf601296b74b5f4dd7bce274097e0ef7f50f1bf32ce33fbd026.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-59cd888ac0ea79865594f21033a50c0e1cb58d0cf54a438ec161d6f08d92b6a2.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-74ba9ef0b145c12f1e73b30608ce0d0da0c61accee7695266a328847200846b9.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-8519e29076cd7d68f349cee9ddbb1d205e9efa1dbafc062fa2d2fa04d722c2f0.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-86eb944985d09b9c510f291fea9e283884bf62ac4b6df79d0ff64c3c6e9dae66.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-87c72ccf057bd889af6e7ae5255a60a6e2c1ff7dd75585abb3e3b73f40789caf.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-b9f07d25e4da56f9963bb1efbafd517ae958af8a069fb322497d642e22ecc5c8.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-c3f71a910592e7f74293f7b6775abb8c69b94ed55228eabdaa24ae1a6f280ef4.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-c5c57dea4fb2d25a415313aaa8fbf27532ce6dacad47c3573d753865c037ae46.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-f4dfba4ca2b14c791dbeacd49d7a2be18aa2c669061b0455fee52380ba85044a.json",
+   "docs/legal-knowledge/review/history-reconciliations/hr-f62c8f1e8fb838a23c499a9c915f525713846eb58073ac7456f198374a893eef.json"
+  ],
+  "checks": [
+   {
+    "command": "python3 scripts/legal-factory.py guard --base 15f85b3c1fbd7c26efe61cba2f9451afa4eade97 --worktree",
+    "exitCode": 0,
+    "name": "guard",
+    "output": "guard: ok; 12 changed file(s) checked in 0.4s\n",
+    "seconds": 0.5
+   },
+   {
+    "command": "python3 scripts/legal-factory.py validate",
+    "exitCode": 0,
+    "name": "results",
+    "output": "2959 valid result file(s), 0 invalid\n",
+    "seconds": 1.7
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "exitCode": 0,
+    "name": "graph",
+    "output": "[...]\nearch gaps\nwarning: lk-2459b341-61ec-4221-8c61-a9434a0eebd4 DEPENDENCY_ON_INACTIVE: DEPENDS_ON lk-4183d9ab-3497-4013-acc8-fed04e61e406 is SPLIT and has successors ['lk-2541596a-90ac-40be-9dcc-7a7965d1447b', 'lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc', 'lk-8aa2aafe-a849-4757-988e-7333e58abe21']\nwarning: lk-2e2aca63-c412-4f4c-877f-2a95b418d83a UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-381c19f8-e092-4d90-8f78-8058529949c4 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-3e88c220-be60-46c0-9677-27acf17e9432 DEPENDENCY_ON_INACTIVE: DEPENDS_ON lk-47315b62-9bf3-4f48-9df3-9829e368f487 is SPLIT and has successors ['lk-c3a006e8-ae94-428e-9469-85c41e2e846c', 'lk-325bfcf5-c193-43ec-93be-67ae6b3d6ad6']\nwarning: lk-5af706ec-9856-4523-a1bf-4cf1ef270479 DEPENDENCY_ON_INACTIVE: DEPENDS_ON lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e is SPLIT and has successors ['lk-97f0e961-a06a-4460-ac0a-540746bf9270', 'lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0']\nwarning: lk-69297d33-c7b2-4397-a554-7641c3d4e5f6 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-723b0032-09d7-4e51-87d3-cd60bcdcd217 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-8b071841-ed87-41e4-af5a-3763dbe36266 DEPENDENCY_ON_INACTIVE: DEPENDS_ON lk-21d73a6b-c8be-4e5c-98bb-bf85807a78fe is SPLIT and has successors ['lk-fe8546b7-f787-439d-8ec8-772d3e421692', 'lk-aac37896-935b-47f2-91d8-ebbe6003658a', 'lk-d1286179-757d-409c-9e0a-ff230dd1732e']\nwarning: lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-97f53fc1-6bea-4407-9767-4d84a566f683 DEPENDENCY_ON_INACTIVE: DEPENDS_ON lk-c614948d-42b8-4803-b319-b4a13aa78f78 is SPLIT and has successors ['lk-20c462d7-0f4b-4a55-8d2d-4d39dd15d0e4', 'lk-a1ef41bf-0f96-489a-ba68-5867006e620f', 'lk-5c93f4ac-a5dc-459c-ba60-3c7f147668f4', 'lk-f574fa51-cbd1-40d1-b654-136d5223491c']\nwarning: lk-98b0c6b9-5280-4fd7-97dc-b02a1ac01ab1 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-98bdb417-219e-4e16-a98c-53cfbd27000d UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-99b7f10a-841d-49bc-8c25-5127eca62621 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\nwarning: lk-a6750baf-7438-4b82-93de-b90df731c9ab DEPENDENCY_ON_INACTIVE: DEPENDS_ON lk-4183d9ab-3497-4013-acc8-fed04e61e406 is SPLIT and has successors ['lk-2541596a-90ac-40be-9dcc-7a7965d1447b', 'lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc', 'lk-8aa2aafe-a849-4757-988e-7333e58abe21']\nwarning: lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302 UNRESOLVED_REFERENCES: 1 unresolved reference(s) are research gaps\n... 8 more warning(s); see --output\n8989 records, 3017 edges: 0 error(s), 28 warning(s), 0 dependency cycle(s), 28 unresolved dependenc(ies); register {'errors': 0, 'warnings': 0}\n",
+    "seconds": 4.8
+   },
+   {
+    "command": "python3 scripts/legal-factory.py navindex --check",
+    "exitCode": 0,
+    "name": "navigation index",
+    "output": "navigation index is current\n",
+    "seconds": 4.6
+   },
+   {
+    "command": "python3 scripts/legal-review.py check --blind --validation-cache docs/legal-knowledge/review/.cache/evidence-validation.json",
+    "exitCode": 0,
+    "name": "evidence",
+    "output": "[...]\neeps\nwarning: lk-e258fab1-61b2-4dd3-997f-cbb327f247f1 ENDS_SOON (quoted version 2025-04-08 to 2026-12-31): VLAREL art. 53/6, 1° to 6° (wording from 8 April 2025 to 31 December 2026; repeated in the version f\nwarning: lk-e2622962-72e8-4da8-9921-2a4aee713a81 ENDS_SOON (quoted version 2026-07-20 to 2026-12-31): Energiebesluit art. 9.1.17, § 5/1 (version from 20 July 2026): in EPW and EPN units undergoing a maj\nwarning: lk-e42e3712-a434-4791-9bef-c9c32a96ee9d ENDS_SOON (quoted version 2025-01-01 to 2026-12-31): VLAREL art. 40/1, 3° to 6°, and art. 55, §§ 2/3, 3 and 3/0 (art. 40/1 wording from 26 November 2022;\nwarning: lk-e5c56a92-deac-4cd8-b105-3338049e8dd4 ENDS_SOON (quoted version 2026-07-20 to 2026-12-31): Energiebesluit art. 9.1.17, § 2/1, 2° (version from 20 July 2026): in a major energy renovation of a\nwarning: lk-e65287e7-ce3b-4225-b490-9e40b8d51c05 ENDED (quoted version 2007-03-16 to 2026-12-10): Archived ambient monitoring point selection and minimum count\nwarning: lk-e6afef88-0b04-4f34-9208-0fa8d54e6666 EMPTY (quoted version 2027-01-01 to 2026-12-31): VLAREM II art. 5.2.2.5bis.2, third to seventh paragraphs (version from 1 October 2019; subsection 5.\nwarning: lk-ee0fc065-f7c6-4374-b213-3473425c2152 ENDS_SOON (quoted version 2026-08-13 to 2026-12-31): Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 9.2.8, § 1, third paragraph, second \nwarning: lk-ee1a482c-c1b6-4391-9932-d61462887b58 ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL arts. 6, 2°, d), 17 and 32, § 2, 4° (art. 17 wording from 26 November 2022; art. 6 wording un\nwarning: lk-effb53c3-be6d-4cf9-8b60-f2adf872e029 ENDS_SOON (quoted version 2024-07-01 to 2026-12-31): VLAREMA art. 5.5.4.4 (version from 1 July 2024 to 31 December 2026): where the result requirements o\nwarning: lk-f22a4af5-4e14-412a-ac37-ae9cd27ad88e ENDED (quoted version 2026-01-01 to 2026-12-10): VLAREL art. 6, 2°, a), b), c) and d) (wording from 1 January 2026; unchanged in the versions from 11\nwarning: lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22 NOT_YET_IN_FORCE (quoted version 2027-06-01 to ?): Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 77, § 10 as amende\nwarning: lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c ENDED (quoted version 2025-01-23 to 2026-12-05): VLAREBO: remediation organisation subsidy programme procedure\nwarning: lk-f82ea037-9697-4344-ae9c-89892ed720d8 NOT_YET_IN_FORCE (quoted version 3000-01-01 to ?): Immovable Heritage Decree art. 5.4.4, third paragraph (future version, commencement unknown; publish\nwarning: lk-fe4cb416-2d88-43ce-8909-a44bf828749b ENDS_SOON (quoted version 2024-08-01 to 2026-12-31): VLAREMA art. 4.3.2 § 2 (version from 1 August 2024 to 31 December 2026) and arts. 5.5.2.1 to 5.5.2.4\nwarning: lk-ffd6353d-e799-4525-a826-e03746455450 NOT_YET_IN_FORCE (quoted version 2027-01-01 to ?): Flemish Energiebesluit: Pre-July 2025 invoice reuse restriction (version from 1 January 2027)\nEvidence validation: 8982 cache hit(s), 7 full validation(s)\n",
+    "seconds": 6.0
+   },
+   {
+    "command": "python3 scripts/legal-factory.py quality-assessment --as-of 2026-12-23 --output /tmp/tmphwgtz7jr",
+    "exitCode": 0,
+    "name": "quality assessments",
+    "output": "[...]\n, not current blockers or remediation authorization.\n\n| Historical source-blocker observation | Count |\n|---|---:|\n| AMENDMENT_CHAIN_INCOMPLETE | 527 |\n| IMPLEMENTING_INSTRUMENT_MISSING | 5 |\n| LEGAL_FORCE_UNVERIFIED | 2026 |\n| SOURCE_CONFLICT | 2 |\n| SOURCE_IDENTITY_UNVERIFIED | 24609 |\n| SOURCE_NOT_REVIEWED | 3416 |\n| UNKNOWN | 20837 |\n\n| Current adversarial challenge outcome | Count |\n|---|---:|\n\nAdversarial discovery is a diagnostic triage list, not a blind challenge package or legal risk verdict.\n\n| Priority | Proposition | Signals | Discovery blockers |\n|---|---|---:|---|\n| P0 | lk-77ffb7c5-b4af-4a79-84f4-55d2707a1f32 | 5 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-03ea1704-403a-4a01-a5a0-d98df80867da | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-05eeba3d-7f20-4ad9-8703-a5d491127a00 | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-06622683-8fe8-435f-9497-52d3f0bf22d9 | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-0ee34613-8427-48ba-ae0b-81862d433e75 | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-133d59f1-62ad-4916-9fea-162b34de40c2 | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-1cb57e61-3553-4a69-8fea-31acb32f27f5 | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-1de2e5d6-d16b-4247-a0f5-96386f64244c | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-1e726090-8493-47b8-870d-a33168998cd6 | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n| P0 | lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3 | 4 | READINESS_NOT_VERIFIED, CONSTRUCTION_SCOPE_UNKNOWN, LIVE_CLAIMS_NOT_CHECKED |\n\nFull quotation/evidence validation was not run; readiness without that check is not a measured corpus readiness rate.\n\nNo live ledger snapshot supplied; IN_REVIEW cannot be inferred.\n\n| Dimension | State | Count | Denominator |\n|---|---|---:|---:|\n| applicability | UNKNOWN | 8989 | 8989 |\n| atomicity | UNKNOWN | 8989 | 8989 |\n| contextCompleteness | UNKNOWN | 8989 | 8989 |\n| correctness | UNVERIFIED | 8989 | 8989 |\n| evidenceCompleteness | UNKNOWN | 8989 | 8989 |\n| legalForce | UNKNOWN | 8989 | 8989 |\n| logicalCompleteness | UNKNOWN | 8989 | 8989 |\n| productRelevance/cleaning | UNKNOWN | 8989 | 8989 |\n| productRelevance/construction | UNKNOWN | 8989 | 8989 |\n| productRelevance/employment-agencies | UNKNOWN | 8989 | 8989 |\n| productRelevance/logistics | UNKNOWN | 8989 | 8989 |\n| productRelevance/maintenance | UNKNOWN | 8989 | 8989 |\n| productRelevance/manufacturing | UNKNOWN | 8989 | 8989 |\n| reviewStatus | BLOCKED | 5245 | 8989 |\n| reviewStatus | FAILED | 1540 | 8989 |\n| reviewStatus | PENDING | 1149 | 8989 |\n| reviewStatus | STALE | 1055 | 8989 |\n| uniqueness | UNKNOWN | 8989 | 8989 |\n\n",
+    "seconds": 21.5
+   }
+  ],
+  "commit": "9f46b6a9f5326c2b6f87bbf478ec6e33436e3161",
+  "compareUrl": "https://github.com/wvsever/Flie/compare/main...legal-factory/publish/fr-fef22dc2-3bf4-4d6d-ab00-bc759aa44743?expand=1",
+  "pullRequest": {
+   "base": "main",
+   "body": "Remote factory publication fr-fef22dc2-3bf4-4d6d-ab00-bc759aa44743 on main 15f85b3c1fbd.\n\n\n\n- `hr-4fa5071977a7338d3d3f93f69a1fffdd7341594521d22df7de887c1a302317f0` (reconciliation submission fr-ebd0ee4e-d8f4-421a-8699-b1553cf5303c)\n- `hr-58199c4235ddccf601296b74b5f4dd7bce274097e0ef7f50f1bf32ce33fbd026` (reconciliation submission fr-ebd0ee4e-d8f4-421a-8699-b1553cf5303c)\n- `hr-8519e29076cd7d68f349cee9ddbb1d205e9efa1dbafc062fa2d2fa04d722c2f0` (reconciliation submission fr-ebd0ee4e-d8f4-421a-8699-b1553cf5303c)\n- `hr-86eb944985d09b9c510f291fea9e283884bf62ac4b6df79d0ff64c3c6e9dae66` (reconciliation submission fr-ebd0ee4e-d8f4-421a-8699-b1553cf5303c)\n- `hr-87c72ccf057bd889af6e7ae5255a60a6e2c1ff7dd75585abb3e3b73f40789caf` (reconciliation submission fr-ebd0ee4e-d8f4-421a-8699-b1553cf5303c)\n- `hr-f62c8f1e8fb838a23c499a9c915f525713846eb58073ac7456f198374a893eef` (reconciliation submission fr-ebd0ee4e-d8f4-421a-8699-b1553cf5303c)\n- `hr-59cd888ac0ea79865594f21033a50c0e1cb58d0cf54a438ec161d6f08d92b6a2` (reconciliation submission fr-5d3cf72c-a17d-400e-92f2-483b196eb863)\n- `hr-74ba9ef0b145c12f1e73b30608ce0d0da0c61accee7695266a328847200846b9` (reconciliation submission fr-5d3cf72c-a17d-400e-92f2-483b196eb863)\n- `hr-b9f07d25e4da56f9963bb1efbafd517ae958af8a069fb322497d642e22ecc5c8` (reconciliation submission fr-5d3cf72c-a17d-400e-92f2-483b196eb863)\n- `hr-c3f71a910592e7f74293f7b6775abb8c69b94ed55228eabdaa24ae1a6f280ef4` (reconciliation submission fr-5d3cf72c-a17d-400e-92f2-483b196eb863)\n- `hr-c5c57dea4fb2d25a415313aaa8fbf27532ce6dacad47c3573d753865c037ae46` (reconciliation submission fr-5d3cf72c-a17d-400e-92f2-483b196eb863)\n- `hr-f4dfba4ca2b14c791dbeacd49d7a2be18aa2c669061b0455fee52380ba85044a` (reconciliation submission fr-5d3cf72c-a17d-400e-92f2-483b196eb863)\n\n\nDeterministic checks run by the executor: guard exit 0, results exit 0, graph exit 0, navigation index exit 0, evidence exit 0, quality assessments exit 0.\nThis is reviewed research, not a compliance rule. Required CI and review gates still apply.",
+   "head": "legal-factory/publish/fr-fef22dc2-3bf4-4d6d-ab00-bc759aa44743",
+   "title": "Renew reviewer-disagreement explanations for twelve records (#279)"
+  },
+  "replayed": false,
+  "steps": [],
+  "submissionRequestIds": [
+   "fr-ebd0ee4e-d8f4-421a-8699-b1553cf5303c",
+   "fr-5d3cf72c-a17d-400e-92f2-483b196eb863"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "opus-rc279-20261223-a",
+ "status": "OK"
+}
