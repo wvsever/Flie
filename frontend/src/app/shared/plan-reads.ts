@@ -1,6 +1,7 @@
 /**
- * Reading the plan over a long period. `GET /plan` returns at most 2,000 shifts and does not say
- * when it left some out, so an answer that long is read again in halves until each part fits.
+ * Reading the plan over a long period. `GET /plan` returned at most 2,000 shifts, without saying
+ * when it left some out, until the amendment of ADR 0011 of 23 December 2026. An answer that long is
+ * read again in halves until each part fits, so a count is also right against an older server.
  */
 import { shiftDays } from './today';
 

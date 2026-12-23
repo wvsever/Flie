@@ -369,9 +369,7 @@ describe('retention of vehicle papers', () => {
     expect((await mine()).vehicles).toHaveLength(1);
     expect((await mine()).vehicles[0]).not.toHaveProperty('inspectionValidUntil');
 
-    const choices = await json(
-      await call('/api/v1/company-choices', { cookie: admin }),
-    );
+    const choices = await json(await call('/api/v1/company-choices', { cookie: admin }));
     const save = (cookie: string) =>
       call('/api/v1/company-choices', {
         method: 'PUT',
