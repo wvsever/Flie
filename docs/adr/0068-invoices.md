@@ -1,6 +1,6 @@
 # ADR 0068 — Invoices to customers: progress claims, credit notes and gap-free numbers
 
-Status: accepted by the agent on 7 December 2026 for the first slice of ticket [B3](../commercial-and-hosting-options.md#ticket-b3) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed, nothing is sent and no Peppol service is used. Migration `0095_invoices.sql`. [Amended by the agent on 15 December 2026](#amendment-what-the-saved-texts-say-15-december-2026) (accepted by the agent on 15 December 2026) after reading the saved legal texts: tax is grouped per rate, a progress claim refers to the earlier ones, and an issued invoice gets the invoice archive's end date (migration `0096_invoice_archive_until.sql`).
+Status: accepted by the agent on 7 December 2026 for the first slice of ticket [B3](../commercial-and-hosting-options.md#ticket-b3) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed, nothing is sent and no Peppol service is used. Migration `0095_invoices.sql`. [Amended by the agent on 15 December 2026](#amendment-what-the-saved-texts-say-15-december-2026) (accepted by the agent on 15 December 2026) after reading the saved legal texts: tax is grouped per rate, a progress claim refers to the earlier ones, and an issued invoice gets the invoice archive's end date (migration `0096_invoice_archive_until.sql`). [Amended by the agent on 23 December 2026](#amendment-billing-an-accepted-quotation-line-23-december-2026): a line can bill an accepted quotation line, and quotations and invoices share one list of tax codes (migration `0101_one_tax_code_list.sql`).
 
 ## Context
 
@@ -118,3 +118,26 @@ Accepted by the agent on 15 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6e
 - **Partial credits.** No saved text forbids crediting part of a line. Recorded as a product option, not built: a line is still credited in full or not at all.
 - **Quotations.** B1 grouped tax per tax code; [ADR 0067](0067-itemised-quotations.md) is amended the same day to group per rate too.
 
+## Amendment: billing an accepted quotation line (23 December 2026)
+
+Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed or sent. It builds the link that "Source reference for quotations" above left open, and replaces what that section and "Records" say about the source key, the cap rule and invoice tax codes. None of the owner's exceptions applies: no legal rule becomes a block, and the owner's open question on a cap stays open.
+
+### The line
+
+- **Request.** A `fixed` line may name `quotationLineId`, `quotationRevision` and `quantityThousandths`. The unit and the unit price come from the accepted line; a unit or price sent by the browser is ignored. The description is the quotation line's unless the office types another. The tax code is the office's choice, with the quotation line's own preselected.
+- **Source.** `source_kind = 'quotation-line'`, `source_id` = the accepted line, `source_revision` = the accepted version's number, `source_quantity` = the thousandths billed, and `source_key` = the first line of the chain of `source_line_id` copies. The key is therefore the same in every version of the quotation, so what was billed under version 1 still counts when version 2 is accepted.
+- **Checks.** The line must belong to the invoice's project (404 otherwise, as for an unknown line), its version must be accepted (409 `quotation-not-accepted`), and it must be the version stated and the quotation's newest accepted one (409 `stale-quotation`). The insert repeats the last check, so an acceptance between the read and the write is caught.
+- **No upper limit.** Billing more than was quoted is recorded. The page shows quoted, billed and left, and says how much a typed quantity goes above the quote. How an accepted quotation line caps billing is the owner's to decide ([owner decisions](../owner-decisions.md)).
+- **What counts as billed.** Lines that are not released by a credit note, drafts included, in the unit of the current accepted line. If an earlier version was billed in another unit, the page says so and does not add it up. A line dropped from the newest accepted version is not offered.
+- **Costs.** The company's cost and margin are not in the invoice or billable answers.
+
+### One list of tax codes
+
+- `/api/v1/tax-codes` is the one list, for administrators (403 for supervisors and workers, 401 signed out). `/api/v1/invoice-tax-codes` is removed; the Quotations and Invoices pages show the same card. The rules are B1's with B3's statement: the label and rate never change (another rate is another code), the printed statement can change and the code can be archived. Flie still ships no code, rate or statement. Audit events are `tax-code.added` and `tax-code.changed`; earlier `invoice-tax-code` events stay as they are.
+- **Migration 0101** is the expand and migrate step of [migrations and rollback](../deployment.md#migrations-and-rollback): the previous Worker runs on the new schema. `invoice_tax_codes` holds the list. `quotation_tax_codes` holds the same codes, because `quotation_lines` has a foreign key to it, and the server keeps it in step. A quotation code equal to an invoice code in label, rate and state is folded into it, and the lines that named it name the code that stays; no line's label, rate or amount changes. **Still to do in a later release:** rebuild `quotation_lines` against the one table and drop `quotation_tax_codes`.
+
+### Known limits and unknowns
+
+- A draft line keeps the version it was added from. If a newer version is accepted before the invoice is issued, the invoice can still be issued.
+- A progress claim and a quotation line can bill the same work. Flie does not compare them.
+- Whether several invoices for parts of one quotation line are "dezelfde handeling" of royal decree no. 1, art. 5, § 1, 11° is unknown. `earlierDocuments` is unchanged and lists progress claims only.
