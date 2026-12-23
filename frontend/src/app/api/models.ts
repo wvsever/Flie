@@ -161,6 +161,8 @@ export type DossierKind =
   | 'qualification'
   | 'liability-insurance'
   | 'accident-insurance'
+  | 'ten-year-insurance'
+  | 'recognition'
   | 'other';
 
 /** A document recorded by hand for a worker or an employer (BC4, ADR 0031); never a copy. */
