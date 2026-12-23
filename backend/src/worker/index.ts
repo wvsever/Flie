@@ -124,7 +124,9 @@ import { D1MaterialStore } from './adapters/d1-material-store';
 import * as expenseReceipts from '../application/expense-receipts';
 import { D1ExpenseReceiptStore } from './adapters/d1-expense-receipt-store';
 import { addChainParty, listChain, updateChainParty, type ChainDeps } from '../application/chain';
+import { readCatena } from '../application/catena';
 import { D1ChainStore } from './adapters/d1-chain-store';
+import { catenaReader } from './catena-reader';
 import {
   addDocument,
   readDossier,
@@ -674,9 +676,14 @@ const SITE_HANDLERS = {
   ),
   'projects.create': siteMutation((c, b) => sites.createProject(c.sites, c.actor, b), 201),
   'project.update': siteMutation((c, b) => sites.updateProject(c.sites, c.actor, id(c), b)),
-  'project.chain.list': siteRead(
-    (c) => listChain(c.sites, c.actor, id(c)),
-    (parties) => ({ parties }),
+  'project.chain.list': async (c) =>
+    respond(c, await listChain(c.sites, c.actor, id(c)), (parties) => ({
+      parties,
+      catena: catenaReader(c.env, c.url.hostname)?.mode ?? null,
+    })),
+  // Reads from RSZ when a person asks; it stores nothing and declares nothing (ADR 0043).
+  'project.catena.read': siteMutation((c, b) =>
+    readCatena({ ...c.sites, catena: catenaReader(c.env, c.url.hostname) }, c.actor, id(c), b),
   ),
   'project.chain.add': (c) =>
     withJson(c, async (body) => {

@@ -15,13 +15,13 @@ import type {
 } from '../../application/official-attendance-ports';
 import {
   CIAO_BASE_URL,
-  problemCode,
   readCreation,
   readSearch,
   registrationBody,
   searchBody,
 } from './ciao-contract';
-import type { CiaoTokens } from './ciao-tokens';
+import { problemCode } from '../rsz/rsz-problem';
+import type { RszTokens } from '../rsz/rsz-tokens';
 
 /** The contract the run is written for; a pack for another version proves nothing about this one. */
 export const CIAO_CONTRACT = {
@@ -250,7 +250,7 @@ const safeProblems = (problems: readonly string[]): string =>
   );
 
 export interface QualificationDeps {
-  readonly tokens: Pick<CiaoTokens, 'accessToken'>;
+  readonly tokens: Pick<RszTokens, 'accessToken'>;
   readonly fetch: typeof fetch;
   readonly now?: () => number;
   readonly newId?: () => string;

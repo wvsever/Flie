@@ -487,6 +487,17 @@ export const pagesFr: PageMessages = {
   'workRules.none': 'Rien n’est encore saisi.',
   'workRules.remove': 'Supprimer',
   'workRules.removeOne': 'Supprimer les horaires à partir du {from}',
+  'workRules.suggest.title': 'Partir de votre planning',
+  'workRules.suggest.hint':
+    'Flie peut montrer dans quels jours et heures entre votre planning des 26 dernières semaines, comme point de départ pour le formulaire ci-dessous. C’est ce qui était planifié, pas ce que dit ou peut dire votre règlement de travail.',
+  'workRules.suggest.look': 'Examiner les 26 dernières semaines',
+  'workRules.suggest.none': 'Rien n’était planifié ces 26 dernières semaines.',
+  'workRules.suggest.days': 'Postes planifiés : {count}. Par jour : {days}.',
+  'workRules.suggest.hours':
+    'De {start} à {end}. Par personne : {min} à {max} h par jour, au plus {week} h par semaine, pauses comprises.',
+  'workRules.suggest.take': 'Remplir le formulaire',
+  'workRules.suggest.taken':
+    'Rempli ci-dessous. Comparez avec votre règlement de travail, corrigez et enregistrez.',
   'workRules.addTitle': 'Saisir les horaires à partir d’une date',
   'workRules.from': 'À partir du',
   'workRules.days': 'Jours de la semaine',
@@ -521,6 +532,7 @@ export const pagesFr: PageMessages = {
   'planWorkRules.early': '{name}, {date} {time} : commence avant {limit}',
   'planWorkRules.late': '{name}, {date} {time} : finit après {limit}',
   'planWorkRules.dailyMax': '{name}, {date} : {hours} h planifiées, au-delà de {limit} h',
+  'planWorkRules.dailyMin': '{name}, {date} : {hours} h planifiées, en dessous de {limit} h',
   'planWorkRules.weeklyMax': '{name}, cette semaine : {hours} h planifiées, au-delà de {limit} h',
   'planWorkRules.next':
     'En dehors des horaires de votre règlement de travail : un horaire en dehors demande une modification du règlement de travail (loi sur les règlements de travail, art. 11 et 12) ou une dérogation.',
@@ -1214,6 +1226,47 @@ export const pagesFr: PageMessages = {
   'copy.error.rate-limited':
     'La limite du service de messagerie est atteinte ; réessayez plus tard.',
   'copy.error.unavailable': 'Le service de messagerie est injoignable ; réessayez plus tard.',
+  'catena.title': 'Comparer avec Catena (ONSS)',
+  'catena.hint':
+    'Lit les déclarations de votre entreprise auprès de l’ONSS et les compare avec la chaîne ci-dessus. Rien n’est conservé, et rien n’est déclaré ni modifié auprès de l’ONSS.',
+  'catena.mock': 'Données de test : rien ne vient de l’ONSS',
+  'catena.simulation': 'Simulation de l’ONSS',
+  'catena.fetch': 'Récupérer de Catena',
+  'catena.busy': 'Lecture…',
+  'catena.none': 'Catena ne montre aucune déclaration à laquelle votre entreprise participe.',
+  'catena.choose': 'Choisissez la déclaration de ce projet.',
+  'catena.from': 'à partir du {day}',
+  'catena.compare': 'Comparer',
+  'catena.compareWith': 'Comparer avec {reference}',
+  'catena.more':
+    'Les {shown} premières sur {total} sont affichées. Cherchez-en une autre dans le service de l’ONSS.',
+  'catena.compared': 'Comparé avec {reference}',
+  'catena.notJudged':
+    'Les entreprises sont reconnues à leur numéro d’entreprise. Chaque côté peut être dépassé ; Flie ne juge pas lequel.',
+  'catena.status': 'Statut auprès de l’ONSS : {status}.',
+  'catena.partial': 'Tout n’a pas pu être lu : une entreprise peut manquer ici.',
+  'catena.both': 'Des deux côtés',
+  'catena.same': 'aucune différence trouvée',
+  'catena.onlyCatena': 'Seulement dans Catena',
+  'catena.onlyFlie': 'Seulement dans Flie',
+  'catena.withoutNumber': 'Dans Flie sans numéro d’entreprise, donc non comparées',
+  'catena.use': 'Utiliser cette référence',
+  'catena.useFor': 'Utiliser cette référence pour {name}',
+  'catena.unnamed': 'Une entreprise sans nom ni numéro',
+  'catena.notShown': 'Catena ne montre pas de déclaration {reference} à votre entreprise.',
+  'catena.ownNumber':
+    'Ajoutez d’abord votre propre entreprise à la chaîne, avec son numéro d’entreprise.',
+  'catena.refused': 'L’ONSS a refusé la demande ({code}). Rien n’a été lu.',
+  'catena.unreadable': 'La réponse de l’ONSS n’avait pas la forme publiée : Flie n’en montre rien.',
+  'catena.unavailable': 'L’ONSS n’a pas répondu. Rien n’a été lu ; vous pouvez réessayer.',
+  'catena.noToken':
+    'L’ONSS n’a pas donné accès. La personne qui gère cette installation vérifie les réglages de Catena.',
+  'catena.differs.starts': 'Commence le {flie} dans Flie, le {catena} dans Catena.',
+  'catena.differs.ends': 'Se termine le {flie} dans Flie, le {catena} dans Catena.',
+  'catena.differs.amount':
+    '{flie} hors TVA dans Flie, {catena} dans Catena, qui ne dit pas si la TVA est comprise.',
+  'catena.differs.hiredBy':
+    'Engagée par {flie} dans Flie, par le numéro d’entreprise {catena} dans Catena.',
   'chain.title': 'Chaîne d’entreprises ({count})',
   'chain.empty': 'Aucune entreprise enregistrée. Commencez par le maître d’ouvrage.',
   'chain.own': 'notre entreprise',
@@ -2971,6 +3024,29 @@ export const pagesFr: PageMessages = {
   'coordination.person.hint':
     'Seulement si le coordinateur est déjà un travailleur ou un membre dans Flie. Le chef de chantier voit le nom, pour savoir qui contacter. Effacer la personne retire le lien ; l’entreprise reste.',
   'coordination.person.contact': 'Coordinateur à contacter sur le chantier : {name}.',
+  'siteDust.title': 'Poussière sur le chantier (Flandre)',
+  'siteDust.scope':
+    'Pour les travaux de construction, de démolition et d’infrastructure en plein air exécutés par un entrepreneur.',
+  'siteDust.oneOf':
+    'Pour concasser, sabler, polir, meuler, forer, fraiser, scier ou démolir, prenez au moins une de ces mesures, pour autant que la sécurité le permette. Cela ne vaut pas si les travaux du chantier durent moins d’un jour au total (art. 6.12.3).',
+  'siteDust.screen': 'Isoler l’endroit des travaux avec des toiles ou des bâches',
+  'siteDust.mist': 'Brumiser l’endroit des travaux',
+  'siteDust.wet': 'Humidifier à hauteur de l’appareil qui produit la poussière',
+  'siteDust.extract':
+    'Utiliser une aspiration directe sur les marteaux-piqueurs, polisseuses, disques à meuler, foreuses, fraiseuses et ponceuses',
+  'siteDust.more': 'Autres règles sur la poussière',
+  'siteDust.low': 'Limitez autant que possible la poussière des travaux.',
+  'siteDust.demolition':
+    'Démolition par temps sec, ou par un vent qui répand visiblement la poussière : brumisez ou humidifiez pour autant que la sécurité le permette, sauf si la démolition dure moins d’un jour.',
+  'siteDust.speed':
+    'Les véhicules roulent à 20 km/h au plus sur un chantier de construction. Pour les travaux routiers : 30 km/h au plus à partir de 3 500 kg de poids brut et 40 km/h au plus en dessous.',
+  'siteDust.equipment':
+    'Entretenez et contrôlez les installations qui produisent ou réduisent la poussière, et remplacez les filtres à temps.',
+  'siteDust.instructions':
+    'Donnez à votre personnel et à celui des tiers des procédures et des instructions pour les travaux poussiéreux et pour le transport, le chargement et le déchargement de matières pulvérulentes, avec les points utiles de l’annexe 6.12.',
+  'siteDust.article': '(art. {articles})',
+  'siteDust.source':
+    'VLAREM II, chapitre 6.12, obligatoire pour les entrepreneurs depuis le 1er janvier 2017, tel que lu le 23 décembre 2026. Non validé par un spécialiste. Flie n’enregistre rien ici et ne bloque rien.',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',
@@ -3705,6 +3781,11 @@ export const pagesFr: PageMessages = {
   // Advice before a payment to a counterparty (BC3, ADR 0053).
   'withholding.beforePayment':
     'Avant un paiement : ce que disent vos contrôles le jour où vous payez',
+  'paymentAdvice.earlierReading': 'Lecture des vérifications antérieures de cette entreprise…',
+  'paymentAdvice.earlierFailed':
+    'Les vérifications antérieures de cette entreprise n’ont pas pu être lues : Flie ne dit rien sur ce jour.',
+  'paymentAdvice.earlierCut':
+    'Flie a lu les {count} dernières vérifications de cette entreprise, toutes postérieures à ce jour. Une vérification plus ancienne peut exister : Flie ne dit rien sur ce jour.',
   'paymentAdvice.title': 'Avant un paiement',
   'paymentAdvice.titleFor': 'Avant un paiement à {name}',
   'paymentAdvice.hint':

@@ -5686,12 +5686,26 @@ class SubmissionTest(Fixture):
         self.assertIn("unrelated.md", files)
         self.assertIn(f"{queue.RESULTS}/{review['result']['resultFile']}", files)
 
+    def test_live_objections(self):
+        digests = {pid(n): self.digest(n) for n in (1, 2, 3)}
+        major = {"severity": "MAJOR", "resolution": "OPEN"}
+        minor = {"severity": "MINOR", "resolution": "OPEN"}
+        def found(items, blocked=()):
+            return remote.live_objections({"items": items, "blocked": list(blocked)}, digests)
+        self.assertEqual(found([item(1, self.digest(1), findings=[minor])]), [])
+        self.assertEqual(found([item(1, self.digest(1), "CORRECT")]), [pid(1)])
+        self.assertEqual(found([item(1, self.digest(1), findings=[major])]), [pid(1)])
+        self.assertEqual(found([item(1, "f" * 64, "CORRECT", [major])]), [])  # an older version of the record
+        self.assertEqual(found([], [{"propositionId": pid(2), "reason": "x"}]), [pid(2)])
+        self.assertEqual(found([], [{"propositionId": pid(2), "inputSha256": "f" * 64, "reason": "x"}]), [])
+
     def test_sync_withholds_only_reviews_with_a_changed_dependency(self):
         ex = self.runner()
         reviews = []
         for n in (1, 2):
             package, fence = self.claim(ex, [n])
             reviews.append(self.review(ex, package, fence, n))
+            self.assertEqual(reviews[-1]["status"], "OK", reviews[-1]["errors"])
         published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [r["requestId"] for r in reviews]})
         branch = published["result"]["branch"]
         paths = [f"{queue.RESULTS}/{r['result']['resultFile']}" for r in reviews]
@@ -5710,6 +5724,10 @@ class SubmissionTest(Fixture):
             self.assertEqual((response["status"], response["errors"][0]["code"]),
                              ("STALE", "PUBLICATION_EVIDENCE_BINDING_INVALID"))
             self.assertEqual(git(self.origin, "rev-parse", branch), head)
+        # Withholding must never remove an objection that readiness still has to see.
+        with mock.patch.object(remote, "live_objections", return_value=[pid(1)]):
+            self.assertEqual(sync(paths[:1])["status"], "STALE")
+        self.assertEqual(git(self.origin, "rev-parse", branch), head)
         synced = sync(paths[:1])
         self.assertEqual(synced["status"], "OK", synced["errors"])
         self.assertTrue(synced["result"]["merged"])
