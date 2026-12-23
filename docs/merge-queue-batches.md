@@ -9,7 +9,7 @@ The queue may combine up to eight existing ready, owner-authored source PRs (con
 - Same repository, non-draft, unblocked main PRs with successful CI on each exact head.
 - No unresolved conversations or outstanding changes requested. External contributors retain the ordinary review path.
 - Priority is a selection order, not a global batching veto. Search the first 24 candidates and skip at most
-  eight incompatible PRs (12 and three before 23 December 2026, when four application PRs at the front kept later legal
+  twelve incompatible PRs (12 and three before 23 December 2026, when four application PRs at the front kept later legal
   PRs out of every group). Before creating a group, the bot records each overtaking in a durable comment on the skipped
   PR. Batches may overtake a PR at most three times (once before 23 December 2026), even after worker restart or
   source-head change; `queue:priority` PRs are never overtaken.
@@ -39,7 +39,11 @@ by the exact head/base; no agent or queue process bypasses publication validatio
 The queue starts or approves CI on all prepared current heads, so their runs can overlap. A publication whose
 requested synchronization lands during a scan stays in the cohort on its new head. The queue holds main for at most 15
 minutes while a cohort prepares. Final admission repeats
-the normal exact-head-green and disjoint-path checks; stale source heads never enter a group. A refusal, timeout
+the normal exact-head-green and disjoint-path checks; stale source heads never enter a group. A publication that the
+Factory refuses to synchronize, or that becomes ineligible, leaves the cohort, and the others continue while at least
+two remain. A publication that conflicts with main only in the generated navigation index stays eligible for
+preparation, because its synchronization regenerates the index; the conflict is judged against the current main, not
+against the older base commit in the pull request's metadata. A timeout
 (10 minutes per pending preparation request), red CI or an exhausted fairness fence returns control to the ordinary queue. This is
 not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
 
