@@ -1,0 +1,446 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T15:45:19Z",
+  "executorCommit": "8e369441a1a46ea2048906f3d846a9a766d900eb",
+  "requestCommit": "6995674c2a00eb6e5ec4eb88a8de6f86051d5782",
+  "resourceUsage": {
+   "processCpuNanoseconds": 241569623,
+   "processPeakRssBytes": 785440768,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 241569363,
+   "waitedChildCpuNanoseconds": 5505000,
+   "waitedChildPeakRssBytes": 785440768
+  },
+  "runAttempt": "1",
+  "runId": "51372119074",
+  "startedAt": "2026-12-23T15:45:19Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-372284a6-199c-41f3-9ee8-d1211d43f9b7",
+ "requestSha256": "3f530dd37b7a897637270d5ad790ae07f9894054beadf43e7f2b4b0074668fea",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "063d339a07c74cb88185a666206ccb98f42b85c9f0c25191040b6e130bb07277",
+   "digestVersion": "2",
+   "executorCommit": "8e369441a1a46ea2048906f3d846a9a766d900eb",
+   "mainCommit": "8e369441a1a46ea2048906f3d846a9a766d900eb",
+   "propositionDigests": {
+    "lk-486ae3d4-ff65-45b0-969e-d76bc17de046": "3acabc5713727a30dda855d87819863425df4e716815152b7e991a11d744250b",
+    "lk-99e8ade9-067c-49b8-9429-8d0eca0867d0": "cbe60df32903b1fc87271ec81757361b7a23b5bb5bc091069c46a233bf029e74",
+    "lk-c4db21de-c974-4662-9163-303c64c1bd3b": "f743319b6e076ec9ad6e18f070afddaacc6595ae0e280cc669e15e38dc64e715",
+    "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6": "b706f98fcb84d4580cbe8fe797ae0b0d47a1d1d1b3257b8e55d59041e5331449"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "682c6aef6eb397c178c9afe7191a2722d201919d36b0421a10583510c0da6ac3",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "85fbabb382b21c417d1d5e019331bb48f657bbd0b6669cff5a27db35efb70dfd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 85fbabb382b2; this record has cbe60df32903",
+      "propositionId": "lk-99e8ade9-067c-49b8-9429-8d0eca0867d0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "cbe60df32903b1fc87271ec81757361b7a23b5bb5bc091069c46a233bf029e74",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-913fbbb3f03d7512a8f70c40",
+      "sourceId": "vat-code-art-53",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+      "sourceId": "vat-code-art-53",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+      "sourceId": "vat-code-art-53",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e4fca6f1cff90b5854bc330c",
+      "sourceId": "vat-code-art-53",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+      "sourceId": "vat-code-art-53",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f4bce07e4d4a1e9671870154",
+      "sourceId": "vat-code-art-53",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-913fbbb3f03d7512a8f70c40",
+      "sourceId": "vat-code-art-53",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+      "sourceId": "vat-code-art-53",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+      "sourceId": "vat-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+      "sourceId": "vat-act-2026-02-10",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-99e8ade9-067c-49b8-9429-8d0eca0867d0",
+    "valid": true
+   },
+   {
+    "currentDigest": "ab0e6ff29a72009428b403e75589c8cd55edc46f435558a25751e4d51489a4ed",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ab0e6ff29a72; this record has f743319b6e07",
+      "propositionId": "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f743319b6e076ec9ad6e18f070afddaacc6595ae0e280cc669e15e38dc64e715",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-56fac0efda639e5cc344e921",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c965c874ccd40bb41c06dcb6",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-83f4d94814f4700d6b956fb2",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-83f4d94814f4700d6b956fb2",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-83f4d94814f4700d6b956fb2",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-380a0c6f4d2bba3ab0964a3f",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-380a0c6f4d2bba3ab0964a3f",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0a6f2a5c5cb5a534b9367233",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0a6f2a5c5cb5a534b9367233",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-83f4d94814f4700d6b956fb2",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f8accbbebd3b15bba74c3560",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-764c6c3b3c9ace797186c718",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+    "valid": true
+   },
+   {
+    "currentDigest": "a8e89a7b2f86b4b18424bd8b9fcc22b7abf70b469b91c58e548a614968cde9c0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a8e89a7b2f86; this record has b706f98fcb84",
+      "propositionId": "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b706f98fcb84d4580cbe8fe797ae0b0d47a1d1d1b3257b8e55d59041e5331449",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-32bab221b13f5525e0fd6f06",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-32bab221b13f5525e0fd6f06",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-32bab221b13f5525e0fd6f06",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-14934ed1853f7af5150a274c",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-14934ed1853f7af5150a274c",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-14934ed1853f7af5150a274c",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-14934ed1853f7af5150a274c",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-14934ed1853f7af5150a274c",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-14934ed1853f7af5150a274c",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0397a79e945492870dc25f2a",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-0397a79e945492870dc25f2a",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0397a79e945492870dc25f2a",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b02ac756b6b83d0db22bbfa4",
+      "sourceId": "work-rules-act-1965",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+    "valid": true
+   },
+   {
+    "currentDigest": "78acaaba38fd9378adae6b0dc057646ab378cfc34826a33358c6fa0ee9da17f6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 78acaaba38fd; this record has 3acabc571372",
+      "propositionId": "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3acabc5713727a30dda855d87819863425df4e716815152b7e991a11d744250b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-05cd652aaa4b3a4292c36500",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-05cd652aaa4b3a4292c36500",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9ab7cc90974acad637eb8c05",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9ab7cc90974acad637eb8c05",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9ab7cc90974acad637eb8c05",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9ab7cc90974acad637eb8c05",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-05cd652aaa4b3a4292c36500",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-05cd652aaa4b3a4292c36500",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-332ed8e7de355e7016f93c8a",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-332ed8e7de355e7016f93c8a",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-332ed8e7de355e7016f93c8a",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ba2aad478cc481ede5624fe7",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
