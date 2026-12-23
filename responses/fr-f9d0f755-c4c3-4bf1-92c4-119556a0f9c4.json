@@ -1,0 +1,135 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T10:59:45Z",
+  "executorCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "requestCommit": "f244acbab3ebed8dfe4285366d5aa0f7ad10f348",
+  "resourceUsage": {
+   "processCpuNanoseconds": 147723683,
+   "processPeakRssBytes": 383791104,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 147723774,
+   "waitedChildCpuNanoseconds": 1197000,
+   "waitedChildPeakRssBytes": 383791104
+  },
+  "runAttempt": "1",
+  "runId": "51315019591",
+  "startedAt": "2026-12-23T10:59:45Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 3509,
+   "path": "responses/fr-f9d0f755-c4c3-4bf1-92c4-119556a0f9c4/package.json",
+   "sha256": "335b14c47cceac254edb1565450cda179675fda0d6c9ebac97c7be3b65160349"
+  },
+  {
+   "bytes": 26115,
+   "path": "responses/fr-f9d0f755-c4c3-4bf1-92c4-119556a0f9c4/reconciliation-review.json",
+   "sha256": "e6005ca5b5716fec3db7b3eeb9ba8f709424a86ac0bde4a9ba2519b5ba7b8a5e"
+  }
+ ],
+ "operation": "reconciliation.define",
+ "requestId": "fr-f9d0f755-c4c3-4bf1-92c4-119556a0f9c4",
+ "requestSha256": "c7895b645329323930f6eb74bd88195a2efce3e8126bb536cfe768861cd073e3",
+ "result": {
+  "manifestSha256": "bdf5cca69146f18dfd1eb00eb1e70e30f4ee775e8f478e0afafa03637109354f",
+  "package": {
+   "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+   "members": [
+    {
+     "digest": "84ae0d0b738a0850c458cc9da9d2373c1013021a97b999f452555d66cac7c8e5",
+     "id": "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c"
+    },
+    {
+     "digest": "ad48b0ca5aa776f14fc75f53f3222c73ffed702e90947e64646217393f49cc78",
+     "id": "lk-b39f1a7d-e8d2-4c71-9a3b-f1e7a9c20001"
+    },
+    {
+     "digest": "5262a5ffd4edd9701a264cb458a51ef4ece73c52e27beae5a41d063de1a62ade",
+     "id": "lk-bc71f0a2-a37b-4ce2-9d81-b6c21f3a0001"
+    },
+    {
+     "digest": "f876cc56f44d3dce501857170d256b88cd94e08e7e160ebfc61dd7de676ca65e",
+     "id": "lk-c2b9e1a7-a71c-4bd3-9e82-c8d2a7f10009"
+    },
+    {
+     "digest": "0b3bf8fb65c1784cb401b6da959da6d37f0d1e4a3b8afb29209e52df460e7a41",
+     "id": "lk-c71e8a4b-e8d2-4c71-9a3b-f1e7a9c20002"
+    },
+    {
+     "digest": "bc00baa21a70c9e3e95b2735462f76b9df8514f803af82e8dbd430945e4d15f3",
+     "id": "lk-d9a1f2c8-e8d2-4c71-9a3b-f1e7a9c20003"
+    },
+    {
+     "digest": "56b8cadaaedfca4a7f7feb8924b25dee5e32604d9a2f7e039b4a27fb2c4f2b00",
+     "id": "lk-eae1d8c0-5ea3-4b68-80d4-51dbde697270"
+    },
+    {
+     "digest": "35e8721a407a491857e7f15ee25289d16eb2a886962501c5a13864f8dbe7d7f0",
+     "id": "lk-f6d2a319-a37b-4ce2-9d81-b6c21f3a0002"
+    },
+    {
+     "digest": "59cf4aadf38cbe9892b2b2d662866ed76b793f913ba3a0f863957112e566cc64",
+     "id": "lk-f8c1d3a7-e8d2-4c71-9a3b-f1e7a9c20005"
+    }
+   ],
+   "packageId": "lp-dbd10b5934006a0066a4668a",
+   "protocolVersion": "1.1.0",
+   "reconciliationTargetDigests": {
+    "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c": "c0abb4ce68504645c8f7b98873de0f7cd97d6282f2d5e4f7f61ae0f6a80aaaec",
+    "lk-b39f1a7d-e8d2-4c71-9a3b-f1e7a9c20001": "53f0104abd1cd57fc26e622474a433b2d249574eff7eaa39a933a4548c9ae77d",
+    "lk-bc71f0a2-a37b-4ce2-9d81-b6c21f3a0001": "63a8e591214ee63be7b35c0c95f5214fb4fe3c393abab5680b2f6644721a3fb9",
+    "lk-c2b9e1a7-a71c-4bd3-9e82-c8d2a7f10009": "97e9ef8a5df82be2994c99c1ade7135b18d697ef1948e4404931c02f251878b8",
+    "lk-c71e8a4b-e8d2-4c71-9a3b-f1e7a9c20002": "6e75936a95b24f938d3e232e5e2d96a2d84f4f003b229de078df2ba426d3e4ed",
+    "lk-d9a1f2c8-e8d2-4c71-9a3b-f1e7a9c20003": "3963c22d2e82b89883bdceaf74a97438dbc2a338f17d9cd189b73981cd382712",
+    "lk-eae1d8c0-5ea3-4b68-80d4-51dbde697270": "1357a0bb27975294ca23562f6a147832570d12c19e657b48f334b97ac6c33813",
+    "lk-f6d2a319-a37b-4ce2-9d81-b6c21f3a0002": "739325d5a69a50624c9194748e3466eaa15445e13e88ac6f2c4b449685525c5c",
+    "lk-f8c1d3a7-e8d2-4c71-9a3b-f1e7a9c20005": "f8c12e051acac5fc8aea5ac28eac9d57584c5e1cfc76b799fa427cd94e6e6612"
+   },
+   "scope": "reconciliation:290ccda64d1a034dcc73d044e92bf29c09127b9b97a6f5b8fd24c1634f8eaf45",
+   "selectors": [
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-b39f1a7d-e8d2-4c71-9a3b-f1e7a9c20001"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-bc71f0a2-a37b-4ce2-9d81-b6c21f3a0001"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-c2b9e1a7-a71c-4bd3-9e82-c8d2a7f10009"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-c71e8a4b-e8d2-4c71-9a3b-f1e7a9c20002"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-d9a1f2c8-e8d2-4c71-9a3b-f1e7a9c20003"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-eae1d8c0-5ea3-4b68-80d4-51dbde697270"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-f6d2a319-a37b-4ce2-9d81-b6c21f3a0002"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-f8c1d3a7-e8d2-4c71-9a3b-f1e7a9c20005"
+    }
+   ],
+   "size": 9
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-rec365",
+ "status": "OK"
+}
