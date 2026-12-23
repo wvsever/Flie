@@ -195,6 +195,206 @@ describe('economic-unemployment days on the plan', () => {
   });
 });
 
+describe('economic-unemployment days for a crew or a site in one action', () => {
+  interface CrewAnswer {
+    planned: { workerId: string; days: number }[];
+    alreadyPlanned: string[];
+    leftOut: { workerId: string; reason: string; dates: string[] }[];
+  }
+  const week = (): string[] => [1, 2, 3].map((offset) => addDays(today(), offset));
+  const crew = (overrides: Record<string, unknown> = {}) => ({
+    worksiteId: HARBOUR,
+    workerIds: [ROBIN, KIM],
+    dates: week(),
+    ...overrides,
+  });
+  const plan = (body: unknown, cookie = admin) =>
+    send('POST', '/economic-unemployment/crew-days', body, cookie);
+  const economicRows = (workerId: string) =>
+    count("absences WHERE kind = 'economic_unemployment' AND worker_id = ?", workerId);
+  const crewEvents = () => count("audit_events WHERE action = 'absence.add-crew'");
+  const sorted = <T extends { workerId: string }>(rows: readonly T[]): T[] =>
+    [...rows].sort((a, b) => a.workerId.localeCompare(b.workerId));
+
+  it('plans the crew of a supervisor’s own site with one audit event per worker, once', async () => {
+    const body = crew({ reason: ' No material (demo) ' });
+    const created = await plan(body, supervisor);
+    expect(created.status).toBe(201);
+    const answer = await json<CrewAnswer>(created);
+    expect(sorted(answer.planned)).toEqual(
+      sorted([
+        { workerId: ROBIN, days: 3 },
+        { workerId: KIM, days: 3 },
+      ]),
+    );
+    expect(answer).toMatchObject({ alreadyPlanned: [], leftOut: [] });
+    expect((await read(supervisor)).days).toHaveLength(6);
+    const events = await env.DB.prepare(
+      `SELECT e.metadata, a.worker_id, a.absence_date, a.reason FROM audit_events e
+       JOIN absences a ON a.id = e.resource_id
+       WHERE e.action = 'absence.add-crew' AND e.resource_type = 'absence' ORDER BY a.worker_id`,
+    ).all<{ metadata: string; worker_id: string; absence_date: string; reason: string }>();
+    expect(events.results.map((event) => event.worker_id)).toEqual([ROBIN, KIM].sort());
+    for (const event of events.results) {
+      expect(event).toMatchObject({ absence_date: week()[2], reason: 'No material (demo)' });
+      expect(JSON.parse(event.metadata)).toEqual({
+        kind: 'economic_unemployment',
+        worksiteId: HARBOUR,
+        days: 3,
+        firstDay: week()[0],
+        lastDay: week()[2],
+      });
+    }
+
+    // The same request again writes nothing twice; one day more adds only that day.
+    const again = await plan(body, supervisor);
+    expect(again.status).toBe(200);
+    expect(await json<CrewAnswer>(again)).toEqual({
+      planned: [],
+      alreadyPlanned: [ROBIN, KIM].sort(),
+      leftOut: [],
+    });
+    expect(await economicRows(ROBIN)).toBe(3);
+    expect(await crewEvents()).toBe(2);
+    const longer = await plan(
+      crew({ workerIds: [ROBIN], dates: [...week(), addDays(today(), 4)] }),
+      supervisor,
+    );
+    expect((await json<CrewAnswer>(longer)).planned).toEqual([{ workerId: ROBIN, days: 1 }]);
+  });
+
+  it('writes each day once when the same request arrives twice at the same time', async () => {
+    const answers = await Promise.all([plan(crew()), plan(crew())]);
+    for (const answer of answers) expect([200, 201]).toContain(answer.status);
+    expect(await economicRows(ROBIN)).toBe(3);
+    expect(await economicRows(KIM)).toBe(3);
+    expect(await crewEvents()).toBe(2);
+  });
+
+  it('refuses workers, strangers and another supervisor’s site', async () => {
+    expect((await plan(crew(), employee)).status).toBe(403);
+    expect(
+      (await call('/api/v1/economic-unemployment/crew-days', { method: 'POST', body: crew() }))
+        .status,
+    ).toBe(401);
+    // A site the supervisor does not supervise answers exactly as one that does not exist.
+    const yard = await plan(crew({ worksiteId: YARD, workerIds: [yardWorker] }), supervisor);
+    const unknown = await plan(crew({ worksiteId: crypto.randomUUID() }), supervisor);
+    expect([yard.status, unknown.status]).toEqual([422, 422]);
+    expect(await reason(yard)).toBe('unknown');
+    expect(await reason(unknown)).toBe('unknown');
+    // Another site's worker, named for the supervisor's own site, is left out like an unknown one.
+    const stranger = crypto.randomUUID();
+    const mixed = await plan(crew({ workerIds: [ROBIN, yardWorker, stranger] }), supervisor);
+    expect(mixed.status).toBe(201);
+    const answer = await json<CrewAnswer>(mixed);
+    expect(answer.planned).toEqual([{ workerId: ROBIN, days: 3 }]);
+    expect(sorted(answer.leftOut)).toEqual(
+      sorted([
+        { workerId: yardWorker, reason: 'not-on-site', dates: [] },
+        { workerId: stranger, reason: 'not-on-site', dates: [] },
+      ]),
+    );
+    expect(await economicRows(yardWorker)).toBe(0);
+    expect((await plan(crew({ worksiteId: YARD, workerIds: [yardWorker] }))).status).toBe(201);
+  });
+
+  it('leaves out a worker with a shift or another absence on one of the days, and plans the rest', async () => {
+    const [first, second] = week();
+    await env.DB.prepare(
+      "INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, created_at, updated_at) VALUES (?, ?, ?, 'crew', '2026-01-05', ?, ?)",
+    )
+      .bind(crypto.randomUUID(), yardWorker, HARBOUR, AT, AT)
+      .run();
+    // A shift at any site stands in the way, as for one worker.
+    expect(
+      (
+        await send('POST', '/plan/shifts', {
+          id: crypto.randomUUID(),
+          workerId: yardWorker,
+          worksiteId: YARD,
+          date: second,
+          startsAt: '07:00',
+          endsAt: '12:00',
+        })
+      ).status,
+    ).toBe(201);
+    const leave = { ...day(KIM, first), startsAt: '08:00', endsAt: '12:00', reason: 'Leave' };
+    expect((await send('POST', '/plan/absences', leave)).status).toBe(201);
+
+    const response = await plan(crew({ workerIds: [ROBIN, KIM, yardWorker] }), supervisor);
+    expect(response.status).toBe(201);
+    const answer = await json<CrewAnswer>(response);
+    expect(answer.planned).toEqual([{ workerId: ROBIN, days: 3 }]);
+    expect(sorted(answer.leftOut)).toEqual(
+      sorted([
+        { workerId: KIM, reason: 'worker-absent', dates: [first] },
+        { workerId: yardWorker, reason: 'overlapping-shift', dates: [second] },
+      ]),
+    );
+    // None of their other days was planned either.
+    expect(await economicRows(KIM)).toBe(0);
+    expect(await economicRows(yardWorker)).toBe(0);
+    expect(await crewEvents()).toBe(1);
+
+    // Once the absence is gone, the same request plans Kim and leaves Robin as they are.
+    expect((await send('DELETE', `/plan/absences/${leave.id}`, undefined)).status).toBe(200);
+    const retried = await json<CrewAnswer>(await plan(crew(), supervisor));
+    expect(retried).toMatchObject({
+      planned: [{ workerId: KIM, days: 3 }],
+      alreadyPlanned: [ROBIN],
+    });
+  });
+
+  it('plans only the days the worker is on the site, and nobody who left the company', async () => {
+    await env.DB.batch([
+      env.DB.prepare(
+        'UPDATE assignments SET ends_on = ? WHERE worker_id = ? AND worksite_id = ?',
+      ).bind(week()[1], ROBIN, HARBOUR),
+      env.DB.prepare('UPDATE workers SET active = 0 WHERE id = ?').bind(KIM),
+    ]);
+    const answer = await json<CrewAnswer>(await plan(crew()));
+    expect(answer.planned).toEqual([{ workerId: ROBIN, days: 2 }]);
+    expect(answer.leftOut).toEqual([{ workerId: KIM, reason: 'worker-inactive', dates: [] }]);
+  });
+
+  it('refuses malformed and oversized requests', async () => {
+    const many = (n: number) => Array.from({ length: n }, () => crypto.randomUUID());
+    const days = (n: number) => Array.from({ length: n }, (_, i) => addDays(today(), i));
+    for (const bad of [
+      { worksiteId: 'harbour' },
+      { workerIds: [] },
+      { workerIds: 'all' },
+      { workerIds: ['robin'] },
+      { workerIds: many(201) },
+      { dates: [] },
+      { dates: ['2026-02-30'] },
+      { dates: days(71) },
+      { workerIds: many(29), dates: days(70) },
+      { reason: 'x'.repeat(201) },
+    ])
+      expect((await plan(crew(bad))).status, Object.keys(bad).join()).toBe(422);
+    expect(await crewEvents()).toBe(0);
+  });
+
+  it('counts every day of a large crew, past the plan’s own list limit', async () => {
+    const dates = Array.from({ length: 55 }, (_, i) => addDays(today(), i));
+    const ids = Array.from({ length: 20 }, () => crypto.randomUUID());
+    await env.DB.batch(
+      ids.flatMap((id) => [
+        env.DB.prepare(
+          "INSERT INTO workers (id, display_name, created_at, updated_at) VALUES (?, 'Crew (synthetic)', ?, ?)",
+        ).bind(id, AT, AT),
+        env.DB.prepare(
+          "INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, created_at, updated_at) VALUES (?, ?, ?, 'crew', '2026-01-05', ?, ?)",
+        ).bind(crypto.randomUUID(), id, YARD, AT, AT),
+      ]),
+    );
+    expect((await plan({ worksiteId: YARD, workerIds: ids, dates })).status).toBe(201);
+    expect((await read()).days).toHaveLength(1100);
+  });
+});
+
 describe('economic-unemployment notices', () => {
   it('records what the office states, with an audit event, and replays a repeat', async () => {
     const body = notice();
