@@ -32,7 +32,9 @@ SOFT_FILES = 120
 PREPARE_MINUTES = 10
 # Batch recovery must fit inside the preparation timeout, unlike ordinary sync.
 SYNC_WAKE_GRACE_SECONDS = 120
-# One durable bypass per skipped PR, at most eight skipped PRs and 24 inspected per batch.
+# Three durable bypasses per skipped PR, at most eight skipped PRs and 24 inspected per batch.
+# With one bypass, each application PR that had been skipped once stopped every later legal group until it merged.
+MAX_OVERTAKES = 3
 # Three skips ended the search at the fourth application PR and left later legal PRs to merge singly.
 LOOKAHEAD = 24
 MAX_DEFERRED = 8
@@ -505,6 +507,57 @@ def admission_reason(error):
     return codes.get(str(error), "OTHER_INELIGIBLE")
 
 
+# Syncs a publication may have received since its last own green CI.
+INHERITED_CI_SYNCS = 3
+
+
+def inherited_ci(q, pr, base):
+    """The earlier green head of a publication whose own CI a legal group may reuse, or None.
+
+    Owner decision of 23 December 2026: a legal publication that was green and has since only been synchronized with
+    main does not run CI alone again before a group. The group's CI and LR7 still test the exact tree that reaches
+    main. Every commit since the green head must be a merge of main (or the navigation it regenerates), the
+    publication's own files must be byte-identical, and no CI run since then may have failed. Ordinary single merges
+    never use this.
+    """
+    head, ref = pr["head"]["sha"], pr["head"]["ref"]
+    if not q.publication_id(ref) or local_store(q) is None:
+        return None
+
+    def files(base, head):
+        return {f["filename"]: f for f in comparison_for(q, base, head)["files"]}
+
+    current = files(base, head)
+    if _scope.classify(list(current)) != "legal" or comparison_for(q, base, head)["behind_by"]:
+        return None
+    if q.ci_state(q.ci_runs(head), head, ref) == "failed":
+        return None
+    commit = head
+    for _ in range(INHERITED_CI_SYNCS):
+        parents = [p["sha"] for p in q.api("GET", f"/git/commits/{commit}")["parents"]]
+        if len(parents) == 1:
+            changed = files(parents[0], commit)
+            if not changed or not set(changed) <= NAV_PATHS:
+                return None
+            parents = [p["sha"] for p in q.api("GET", f"/git/commits/{parents[0]}")["parents"]]
+        if len(parents) != 2 or comparison_for(q, base, parents[1])["ahead_by"]:
+            return None
+        commit = parents[0]
+        state = q.ci_state(q.ci_runs(commit), commit, ref)
+        if state == "failed":
+            return None
+        if state == "success":
+            def own(changes):
+                return {path: (f["status"], f["sha"]) for path, f in changes.items() if path not in NAV_PATHS}
+            return commit if own(files(base, commit)) == own(current) else None
+    return None
+
+
+def require_legal_when_inherited(cache, heads, paths):
+    require(not any(("inherited-ci", head) in cache for head in heads) or _scope.classify(paths) == "legal",
+            "source CI is not green")
+
+
 def member_changes(q, pr, owner, base, cache, preparing=False):
     if not eligible(q, pr, owner):
         batch_diagnostic(q, "eligibility", pr=pr["number"], head=pr["head"]["sha"],
@@ -551,8 +604,10 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         runs = q.ci_runs(head)
         state, runs, _ = q.ci_approval_state(pr, base, runs)
         if state != "success":
-            batch_diagnostic(q, "source_ci", pr=number, head=head, state=state)
-        require(state == "success", "source CI is not green")
+            inherited = inherited_ci(q, pr, base)
+            batch_diagnostic(q, "source_ci", pr=number, head=head, state=state, inheritedFrom=inherited)
+            require(inherited is not None, "source CI is not green")
+            cache[("inherited-ci", head)] = inherited
         cache[("workload-ci", head)] = runs
         remember_ci_duration(q, runs, head)
     require(not q.unresolved_threads(number), "source has unresolved conversations")
@@ -990,6 +1045,7 @@ def combined_changes(q, data, owner):
         require(len(changes) <= file_limit(q), "group exceeds file bound")
     require(supported_paths([c["path"] for c in changes]),
             "combined group mixes code with legal records or unsupported paths")
+    require_legal_when_inherited(cache, [head for _, head in data["members"]], [c["path"] for c in changes])
     member_dependency_check(q, members, cache)
     return tree_of(q, data["base"], cache), coalesce_changes(q, data["base"], changes, cache)
 
@@ -1052,8 +1108,8 @@ def may_defer(q, pr, skipped):
     if "queue:priority" in q.labels(pr) or len(skipped) >= MAX_DEFERRED:
         return False
     comments = q.pages(f"/issues/{pr['number']}/comments")
-    return not any((c.get("user") or {}).get("login") == BOT
-                   and (c.get("body") or "").startswith(DEFER_MARKER) for c in comments)
+    return sum((c.get("user") or {}).get("login") == BOT
+               and (c.get("body") or "").startswith(DEFER_MARKER) for c in comments) < MAX_OVERTAKES
 
 
 def record_deferrals(q, skipped):
@@ -1064,8 +1120,8 @@ def record_deferrals(q, skipped):
             return False
     for pr in skipped:
         q.api("POST", f"/issues/{pr['number']}/comments", {
-            "body": DEFER_MARKER + "\nThe queue may overtake this PR once for a compatible integration batch. "
-            "Future batches must respect its place in the queue."})
+            "body": DEFER_MARKER + f"\nA compatible integration batch overtakes this PR. That can happen at most {MAX_OVERTAKES} times; "
+            "after that, batches respect its place in the queue."})
     return True
 
 
@@ -1190,6 +1246,8 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
                 raise Ineligible("group exceeds adaptive workload budget or reduces predicted throughput")
             require(supported_paths([c["path"] for c in changes + additions]),
                     "combined group mixes code with legal records or unsupported paths")
+            require_legal_when_inherited(cache, [p["head"]["sha"] for p in selected + [pr]],
+                                         [c["path"] for c in changes + additions])
             member_dependency_check(q, members + [additions], cache)
             coalesce_changes(q, base, changes + additions, cache, preview=True)
         except (Ineligible, urllib.error.HTTPError) as error:
@@ -1598,7 +1656,8 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
             require(eligible(q, source, owner) and source["head"]["sha"] == sha
                     and not q.unresolved_threads(number)
                     and q.queue_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
-                    and q.ci_approval_state(source, data["base"], q.ci_runs(sha))[0] == "success",
+                    and (q.ci_approval_state(source, data["base"], q.ci_runs(sha))[0] == "success"
+                         or inherited_ci(q, source, data["base"]) is not None),
                     "source eligibility, CI or review changed")
         require(q.main_sha() == data["base"], "main changed before merge")
         # Same restricted review-only App; every constituent is queue-authorized.
@@ -1949,6 +2008,12 @@ def prepare(q, listed, owner, base, size):
     q._batch_pending_ci_capture = pending
     try:
         for pr in current:
+            inherited = inherited_ci(q, pr, base)
+            if inherited is not None:
+                # Do not approve the held run either: the group's CI replaces it.
+                batch_diagnostic(q, "inherited_ci", pr=pr["number"], head=pr["head"]["sha"], base=base,
+                                 greenHead=inherited)
+                continue
             state = group_ci(q, pr, "ci.yml", nonblocking=True)
             if state not in ("busy", "success"):
                 return "fallback"
