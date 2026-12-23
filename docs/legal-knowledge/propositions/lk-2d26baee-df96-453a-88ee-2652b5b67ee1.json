@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-2d26baee-df96-453a-88ee-2652b5b67ee1",
   "kind": "obligation",
-  "title": "REACH Annex II 1.3 — supplier identification and contact details",
+  "title": "REACH Annex II 1.3: the safety data sheet identifies its supplier and gives the contact details",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -25,6 +25,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Vermeld het volledige adres en het telefoonnummer van de verstrekker, evenals een e-mailadres van een bevoegde persoon die voor het veiligheidsinformatieblad verantwoordelijk is."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-127c37fec4b6ef97ddaf44bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de verstrekker niet gevestigd is in de lidstaat waar de stof of het mengsel in de handel wordt gebracht en hij voor die lidstaat een verantwoordelijke persoon heeft aangewezen, moet ook het volledige adres en het telefoonnummer van die verantwoordelijke persoon worden vermeld."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-127c37fec4b6ef97ddaf44bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een enige vertegenwoordiger werd aangewezen, mogen eveneens de contactgegevens van de fabrikant of formuleerder van buiten de Unie worden verstrekt."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-127c37fec4b6ef97ddaf44bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor registranten moet de informatie over de leverancier van het veiligheidsinformatieblad en, in voorkomend geval, over de leverancier van de stof of het mengsel overeenkomen met de in de registratie gegeven informatie over de identiteit van de fabrikant, de importeur of de enige vertegenwoordiger."
     }
   ],
   "actor": {
@@ -32,25 +62,29 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Identify the supplier and state full address, telephone and email of the competent person responsible for the sheet.",
+    "text": "Must identify the supplier of the safety data sheet, whether manufacturer, importer, only representative, downstream user or distributor; must state the full address and telephone number of that supplier, and an email address of a competent person responsible for the safety data sheet.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "If the supplier is not established in the Member State where the substance or mixture is placed on the market and has designated a responsible person for that Member State, the full address and telephone number of that responsible person must also be given. The passage does not itself require a designation.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "For registrants, the information on the supplier of the safety data sheet and, where applicable, on the supplier of the substance or mixture must match the information on the identity of the manufacturer, importer or only representative given in the registration.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Where an only representative has been designated, the contact details of the manufacturer or formulator from outside the Union may also be given. This is a permission, not a duty.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Additional requirements may apply to an appointed responsible person or registered supplier. Do not treat contact validation as legal approval.",
+    "Do not treat contact validation as legal approval. The emergency telephone number is governed by Annex II 1.4 and is not part of this record.",
     "Actual locator: Annex II, not the mechanical Art. 135 index label. Draft reading of archived Dutch consolidation of 22 June 2026; verify authentic text, amendments, scope, effective period and exceptions independently. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "5c8f7c98dd180fd9c28baddf9a3480b5752a1cd6574a99f2004f0a689b91d474",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex II point 1.3 was read with points 1.2 and 1.4 and is quoted correctly. The duty is the supplier's, but it tells a company which contact details a sheet in its product list must give."
-  }
+  "review": null
 }

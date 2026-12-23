@@ -138,9 +138,129 @@ class BatchTests(unittest.TestCase):
         data = batch.choose(q, prs, "owner", BASE, 4, deferred)
         self.assertEqual([m[0] for m in data["members"]], [2, 4, 5, 6])
         self.assertEqual([p["number"] for p in deferred], [1, 3])
-        self.assertTrue(batch.record_deferrals(q, deferred))
+        for _ in range(batch.MAX_OVERTAKES):
+            self.assertIsNotNone(batch.choose(q, prs, "owner", OLD, 4))
+            self.assertTrue(batch.record_deferrals(q, deferred))
+        self.assertEqual([len(comments[n]) for n in (1, 3)], [batch.MAX_OVERTAKES] * 2)
         self.assertFalse(batch.record_deferrals(q, deferred))
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
+
+    @patch.object(batch, "prepare_candidates")
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "group_ci", return_value="busy")
+    def test_preparation_follows_a_publication_synchronized_after_the_scan(self, ci, eligible, candidates):
+        scanned = [source(1, A, "legal-factory/publish/fr-a"), source(2, B, "legal-factory/publish/fr-b")]
+        candidates.return_value = scanned
+        live = {1: source(1, OLD, "legal-factory/publish/fr-a"), 2: scanned[1]}
+        def api(method, path):
+            if path.startswith("/pulls/"):
+                return live[int(path.split("/")[-1])]
+            return {"behind_by": 0}
+        q = SimpleNamespace(main_sha=lambda: BASE, api=api, notice=Mock(),
+                            publication_id=lambda ref: ref.startswith("legal-factory/"))
+        self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "busy")
+        self.assertEqual([c.args[1]["head"]["sha"] for c in ci.call_args_list], [OLD, B])
+        # An ordinary push is not a requested synchronization.
+        scanned[0]["head"]["ref"] = live[1]["head"]["ref"] = "claude/other"
+        self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
+        eligible.return_value = False
+        self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
+
+    def inherited(self, **changes):
+        """A publication head OLD: a merge of main BASE into the green head A."""
+        record = "docs/legal-knowledge/review/results/x.json"
+        nav = "docs/legal-knowledge/propositions/README.md"
+        world = dict(
+            ref="legal-factory/publish/fr-a", states={A: "success", OLD: "held"}, behind={}, ahead={BASE: 0},
+            parents={OLD: [A, BASE]},
+            files={OLD: {record: "1", nav: "2"}, A: {record: "1", nav: "3"}}, nav_commit={})
+        world.update(changes)
+        def compare(q, base, head):
+            rows = world["nav_commit"].get((base, head), world["files"].get(head, {}))
+            return {"files": [{"filename": p, "status": "modified", "sha": v} for p, v in rows.items()],
+                    "behind_by": world["behind"].get(head, 0), "ahead_by": world["ahead"].get(head, 1)}
+        q = SimpleNamespace(publication_id=lambda ref: ref.startswith("legal-factory/publish/"), notice=Mock(),
+                            ci_runs=lambda sha: sha, ci_state=lambda runs, sha, ref: world["states"].get(sha, "missing"),
+                            api=lambda method, path: {"parents": [{"sha": p} for p in
+                                                                   world["parents"][path.rsplit("/", 1)[1]]]})
+        with patch.object(batch, "comparison_for", side_effect=compare), \
+                patch.object(batch, "local_store", return_value=object()):
+            return batch.inherited_ci(q, source(1, OLD, world["ref"]), BASE)
+
+    def test_synchronized_legal_publication_inherits_only_its_own_green_ci(self):
+        record = "docs/legal-knowledge/review/results/x.json"
+        nav = "docs/legal-knowledge/propositions/README.md"
+        self.assertEqual(self.inherited(), A)
+        for state in ("pending", "missing", "hidden"):
+            self.assertEqual(self.inherited(states={A: "success", OLD: state}), A)
+        # Two syncs, the first of which never ran CI, and a regenerated navigation index after the merge.
+        self.assertEqual(self.inherited(parents={OLD: [B, BASE], B: [A, "e" * 40]}, ahead={BASE: 0, "e" * 40: 0}), A)
+        self.assertEqual(self.inherited(parents={OLD: [B], B: [A, BASE]}, nav_commit={(B, OLD): {nav: "2"}}), A)
+        refused = {
+            "own CI failed": dict(states={A: "success", OLD: "failed"}),
+            "earlier CI failed": dict(states={A: "failed", OLD: "held"}),
+            "an intermediate head failed": dict(states={A: "success", B: "failed", OLD: "held"},
+                                                parents={OLD: [B, BASE], B: [A, BASE]}),
+            "never green": dict(states={}, parents={OLD: [A, BASE], A: [B, BASE], B: ["f" * 40, BASE]}),
+            "an ordinary commit": dict(parents={OLD: [A]}, nav_commit={(A, OLD): {record: "1"}}),
+            "a merge of something else": dict(ahead={BASE: 1}),
+            "own record changed": dict(files={OLD: {record: "9"}, A: {record: "1"}}),
+            "extra record": dict(files={OLD: {record: "1", record + "l": "1"}, A: {record: "1"}}),
+            "behind main": dict(behind={OLD: 1}),
+            "not a publication": dict(ref="claude/project-thread"),
+            "tooling": dict(files={OLD: {"scripts/legal-index.py": "1"}, A: {"scripts/legal-index.py": "1"}}),
+            "markdown only": dict(files={OLD: {"docs/a.md": "1"}, A: {"docs/a.md": "1"}}),
+        }
+        for reason, world in refused.items():
+            with self.subTest(reason):
+                self.assertIsNone(self.inherited(**world))
+
+    def test_inherited_ci_is_limited_to_legal_groups(self):
+        record, document = "docs/legal-knowledge/review/results/x.json", "docs/legal-knowledge/notes.md"
+        batch.require_legal_when_inherited({("inherited-ci", A): B}, [A], [record, document])
+        batch.require_legal_when_inherited({}, [A], ["frontend/src/a.ts"])
+        with self.assertRaisesRegex(batch.Ineligible, "source CI is not green"):
+            batch.require_legal_when_inherited({("inherited-ci", A): B}, [OLD, A], [document, "frontend/src/a.ts"])
+
+    @patch.object(batch, "prepare_candidates")
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "group_ci", return_value="busy")
+    def test_preparation_does_not_start_or_await_inherited_ci(self, ci, eligible, candidates):
+        prs = [source(1, A, "legal-factory/publish/fr-a"), source(2, B, "legal-factory/publish/fr-b")]
+        candidates.return_value = prs
+        q = SimpleNamespace(main_sha=lambda: BASE, notice=Mock(), publication_id=lambda ref: ref,
+                            api=lambda method, path: prs[int(path.split("/")[-1]) - 1]
+                            if path.startswith("/pulls/") else {"behind_by": 0})
+        with patch.object(batch, "inherited_ci", return_value=OLD):
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "ready")
+            ci.assert_not_called()
+        with patch.object(batch, "inherited_ci", side_effect=[OLD, None]):
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
+            self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [2])
+
+    @patch.object(batch, "member_changes")
+    def test_legal_prs_behind_application_prs_form_one_batch(self, changes):
+        # 23 December 2026: four application PRs at the front ended the search and later legal PRs merged singly.
+        prs = [source(i, format(i, "040x")) for i in range(1, 30)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p, in_flight_first=lambda p: p,
+                            notice=Mock(), pages=lambda path: [])
+        q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
+        incompatible = set(range(1, 9))
+        def changed(q, pr, owner, base, cache, **kw):
+            if pr["number"] in incompatible:
+                raise batch.Ineligible("incompatible")
+            return [{"path": f"docs/{pr['number']}.md"}]
+        changes.side_effect = changed
+        deferred = []
+        data = batch.choose(q, prs, "owner", BASE, 8, deferred)
+        self.assertEqual([m[0] for m in data["members"]], list(range(9, 17)))
+        self.assertEqual([p["number"] for p in deferred], list(range(1, 9)))
+        incompatible.add(9)
+        self.assertIsNone(batch.choose(q, prs, "owner", OLD, 8))
+        incompatible = {i for i in range(1, 30) if i % 4}
+        changes.reset_mock()
+        self.assertEqual([m[0] for m in batch.choose(q, prs, "owner", BASE, 8)["members"]], [4, 8])
+        self.assertLessEqual(changes.call_count, batch.LOOKAHEAD)
 
     @patch.object(batch, "member_changes")
     def test_alternate_cohort_preserves_durable_fairness_and_reserved_head(self, changes):
@@ -170,7 +290,8 @@ class BatchTests(unittest.TestCase):
         prs[0]["labels"] = [{"name": "queue:priority"}]
         self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
         prs[0]["labels"] = []
-        self.assertTrue(batch.record_deferrals(q, deferred))
+        for _ in range(batch.MAX_OVERTAKES):
+            self.assertTrue(batch.record_deferrals(q, deferred))
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
 
     @patch.object(batch, "member_changes")
@@ -758,6 +879,52 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "fallback")
             ci.assert_not_called()
             sync.assert_not_called()
+
+    def test_history_reconciliations_batch_unless_they_share_a_target(self):
+        first = "lk-11111111-1111-4111-8111-111111111111"
+        second = "lk-22222222-2222-4222-8222-222222222222"
+        directory = "docs/legal-knowledge/review/history-reconciliations/"
+        ids = ["hr-" + c * 64 for c in "ab"]
+        a, b = ({"path": directory + i + ".json", "sha": sha} for i, sha in zip(ids, (A, B)))
+        review = {"path": "docs/legal-knowledge/review/results/new-review.json", "sha": OLD}
+        self.assertTrue(batch.supported_paths([a["path"], b["path"], review["path"]]))
+        self.assertFalse(batch.supported_paths([a["path"], "scripts/legalfactory/quality.py"]))
+
+        def check(members, blobs):
+            encoded = {sha: json.dumps(value).encode() for sha, value in blobs.items()}
+            with patch.object(batch, "exact_blobs", return_value=encoded):
+                batch.member_dependency_check(SimpleNamespace(), members, {})
+
+        def target(pid):
+            return {"target": {"propositionId": pid}}
+
+        check([[a], [b]], {A: target(first), B: target(second)})
+        # An unlisted new review of the target invalidates the pinned history, in either order.
+        about_first = {"items": [{"propositionId": first}]}
+        for members, blobs in (
+            ([[a], [b]], {A: target(first), B: target(first)}),
+            ([[a], [review]], {A: target(first), OLD: about_first}),
+            ([[review], [a]], {A: target(first), OLD: about_first}),
+            ([[a], [b]], {A: target(first), B: dict(target(second), supersedes=ids[0])}),
+        ):
+            with self.assertRaisesRegex(batch.Ineligible, "cross-member legal proposition dependency"):
+                check(members, blobs)
+        check([[a], [review]], {A: target(first), OLD: {"items": [{"propositionId": second}]}})
+        check([[a, review], [b]], {A: target(first), OLD: about_first, B: target(second)})
+        # An evidence repair pins its assessment and proposition in the same way.
+        repair = {"path": "docs/legal-knowledge/review/evidence-repairs/er-" + "c" * 64 + ".json", "sha": B}
+        repaired = {"receipt": {"proposal": {"propositionId": first}}}
+        self.assertTrue(batch.supported_paths([repair["path"], a["path"]]))
+        check([[repair], [review]], {B: repaired, OLD: {"items": [{"propositionId": second}]}})
+        for members, blobs in (([[repair], [review]], {B: repaired, OLD: about_first}),
+                               ([[a], [repair]], {A: target(first), B: repaired})):
+            with self.assertRaisesRegex(batch.Ineligible, "cross-member legal proposition dependency"):
+                check(members, blobs)
+        with self.assertRaisesRegex(batch.Ineligible, "invalid legal record in batch"):
+            check([[a], [repair]], {A: target(second), B: {"receipt": []}})
+        for broken in ({}, {"target": None}, {"target": {"propositionId": "lk-x"}}):
+            with self.assertRaisesRegex(batch.Ineligible, "invalid legal record in batch"):
+                check([[a], [b]], {A: broken, B: target(second)})
 
     def test_navigation_regenerated_from_exact_combined_propositions(self):
         first = "lk-11111111-1111-4111-8111-111111111111"
@@ -1447,8 +1614,12 @@ class BatchTests(unittest.TestCase):
         large = {"paths": ["docs/legal-knowledge/review/runs/large.jsonl"], "mode": "legal",
                  "marginal": 464, "observed": 0}
         self.assertTrue(batch.workload_admits([small], large, 63, 10000))
-        self.assertFalse(batch.workload_admits([small], large, 50, 10000))
+        # Busy runners do not split legal groups: one corpus validation replaces several.
+        self.assertTrue(batch.workload_admits([small], large, 50, 10000))
+        self.assertFalse(batch.workload_admits([small], dict(large, marginal=1000), 100, 10000))
         self.assertFalse(batch.workload_admits([small], large, 100, 1))
+        self.assertEqual([batch.workload_budget(mode, 50) for mode in ("markdown", "legal", "legal-tooling", "full")],
+                         [480, 1100, 900, 1100])
 
     def test_source_mergeability_unknown_requires_exact_proof_not_metadata(self):
         q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True,
