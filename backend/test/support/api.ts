@@ -27,6 +27,9 @@ export function execStatements(sql: string): string {
 export async function resetDatabase(): Promise<void> {
   await env.DB.batch(
     [
+      'agent_proposals',
+      'audit_events',
+      'agents',
       'snag_links',
       'snag_photos',
       'snag_changes',
@@ -59,6 +62,7 @@ export async function resetDatabase(): Promise<void> {
       'low_emission_exceptions',
       'low_emission_zone_rules',
       'low_emission_zone_sites',
+      'vehicle_paper_reminders',
       'vehicle_papers',
       'quotation_lines',
       'quotation_revisions',
@@ -78,6 +82,7 @@ export async function resetDatabase(): Promise<void> {
       'site_permits',
       'site_permit_settings',
       'company_choices',
+      'counterparty_payments',
       'withholding_checks',
       'withholding_check_settings',
       'worker_official_ids',
@@ -126,7 +131,6 @@ export async function resetDatabase(): Promise<void> {
       'projects',
       'workers',
       'employers',
-      'audit_events',
       'demo_sessions',
       'demo_reviewers',
       'sessions',
@@ -159,6 +163,7 @@ export function workerEnv(overrides: EnvOverrides = {}): Env {
     DEV_SIGN_IN: 'enabled',
     AUTH_RATE_LIMIT: UNLIMITED,
     MUTATION_RATE_LIMIT: UNLIMITED,
+    AGENT_RATE_LIMIT: UNLIMITED,
     ...overrides,
   } as Env;
 }

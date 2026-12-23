@@ -1527,7 +1527,7 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Advice before a payment to a counterparty, worked out in the browser from the recorded checks; nothing stored or blocked**
 
-**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its proposed amendment, payments recorded by hand, waits for the owner (item 177 on [decisions awaiting the owner](owner-decisions.md)).
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its amendment, payments recorded by hand, was accepted by the owner on 23 December 2026 ([D-21c2fa5e-db65-4759-96ff-50634fa2eb80](#d-21c2fa5e-db65-4759-96ff-50634fa2eb80)).
 
 **Decision and reason** — An administrator chooses a counterparty and the day of a payment; the browser takes the latest withholding check on or before that day, in the company's time zone, and shows it with advice: no check, stale after the company's period counted in calendar days, from an earlier day (the law looks at the debts on the day of each payment), an obligation reported (no amount computed), or no answer from the service; a no-obligation check that day is stated as what was recorded, not a clearance. It reads only the existing listing and stores nothing, so it changes no personal-data handling, no server rule and no access.
 
@@ -1784,3 +1784,75 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC29, BC42, B3.
 
 **Owning detail** — ADR 0050 and ADR 0064; ADR 0068 for the invoice points.
+
+## D-aef17912-3112-4b8d-9c03-be55fe4c44a2
+
+**BC32: the obligation inventory and coverage matrix ship with the release**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
+
+**Decision and reason** — One versioned list in the browser's code says, per obligation, what the register records and what Flie covers. It holds no company data, so it needs no table, route or request. What the register does not record reads *unknown*. A repository check ties the rows to the engine's rules, the register, the tickets and the ADRs, so the list cannot silently fall behind. It is no statement of compliance.
+
+**Alternatives considered** — A table each company edits; rows generated from the register's Markdown; keeping the rows inside the compliance engine.
+
+**Affected tickets** — BC32; every later ticket that changes what Flie covers updates its row.
+
+**Owning detail** — [ADR 0072](adr/0072-obligation-inventory.md).
+
+## D-21c2fa5e-db65-4759-96ff-50634fa2eb80
+
+**The owner accepts payments to counterparties recorded by hand, with the company's own retention, a CSV and early deletion**
+
+**Status** — Accepted by the project owner on 23 December 2026 ("Build payment records"), answering [owner checklist](owner-decisions.md) item 177 and the three questions it left open.
+
+**Decision and reason** — Administrators record payments to counterparties by hand, each keeping the withholding check that counted on its day. A payment to a sole trader is personal data, so the owner decided: the company sets how many years payments are kept, as its own setting; administrators can download one company's payments as CSV; administrators can delete one company's payments before the period ends, when a person asks for erasure. Nothing is blocked, and a recorded payment holds no amount withheld.
+
+**Alternatives considered** — The years chosen for withholding checks; no export; keeping payments until their period ends whatever the request. Leaving payments out of Flie, which the agent recommended.
+
+**Affected tickets** — BC3, BC34.
+
+**Owning detail** — [ADR 0053, as built](adr/0053-advice-before-a-payment.md#as-built-23-december-2026).
+
+## D-169a0cc3-e22b-4705-98c8-3a985cc4172e
+
+**The company's own agent proposes, a person decides**
+
+**Status** — Accepted by the project owner on 23 December 2026 ("Accept ADR 0071"), item 193 of the [owner's checklist](owner-decisions.md), with all three recommendations.
+
+**Decision and reason** — Flie lowers the administrative burden of construction companies, and a company uses its own AI agent to fill it in. (a) An agent only proposes; an administrator records or rejects each item. (b) Worker papers (Limosa, A1) are in the first version as a separate permission, off by default. (c) A small local MCP program comes first; assistants that only connect to a web address wait for a later decision. The agent is not a member: it has its own expiring, revocable key and its own routes. Flie contains no AI model and calls none.
+
+**Alternatives considered** — A member's session for the agent, which gives it all of that person's rights and names the person in the audit trail; draft states on every record, where one forgotten check counts a draft as real; company papers only; OAuth with a remote MCP server from the start.
+
+**Conditions** — A pilot with a real company needs separate approval. Another kind of proposal needs an amendment to the ADR. No agent approves hours, signs, files, pays or marks a paper as seen.
+
+**Affected tickets** — BC4 (the dossier).
+
+**Owning detail** — [ADR 0071](adr/0071-company-agents.md).
+
+## D-b4fd9533-628f-4c26-9410-2bdeb2d332c3
+
+**BC34, first slice: a proposed withholding on a payment, not stored**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), within what the owner allowed in [D-bf59c872-9df9-4bde-b484-8a3a0a404375](#d-bf59c872-9df9-4bde-b484-8a3a0a404375).
+
+**Decision and reason** — After a fresh check that reported an obligation, the browser proposes the RSZ, tax and RSVZ amounts from versioned rates with their source. The office confirms or changes them and downloads a list for the bank or accountant. An advance or a credit note gets no amount, because no text read covers it. Nothing is stored, so the open question on keeping payments (item 177) is untouched.
+
+**Alternatives considered** — Waiting for that answer; splitting the recorded check into three outcomes; the 50% cap as a separate rule.
+
+**Affected tickets** — BC34, BC3.
+
+**Owning detail** — [ADR 0073](adr/0073-proposed-withholding.md).
+
+## D-0cf2a34e-8154-45de-aa4c-571959003a1e
+
+**BC30, first slice: a shipped list of the collective agreements behind Flie's figures**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), within what the owner accepted in [D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776).
+
+**Decision and reason** — Twenty PC 124 agreements ship as code, each read in a text saved in `legal-sources/`. The browser works out from when each binds (Act of 5 December 1968, arts. 25, 26, 31 and 32) and warns 90 days before one ends. A repository check looks every number and date up in the saved text, so an entry cannot rest on memory. Nothing is stored and nothing is blocked.
+
+**Alternatives considered** — A table each company fills in; storing the "binds from" date; fetching agreements from FOD WASO.
+
+**Affected tickets** — BC30, BC35, BC5.
+
+**Owning detail** — [ADR 0074](adr/0074-collective-agreement-sources.md).

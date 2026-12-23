@@ -720,6 +720,8 @@ export const pagesNl: PageMessages = {
   'compliance.noProject': 'Werven zonder project',
   'compliance.counts': '{required} verplicht, {unknown} nog niet bepaald',
   'compliance.noSites': 'Geen actieve werven om na te kijken.',
+  'compliance.abroad':
+    'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus Belgische regels worden voor deze werven niet beoordeeld, en Flie controleert geen regel van het land waar het werk gebeurt.',
   'compliance.next': 'Volgende stap:',
   'compliance.toDecide': 'Om te bepalen:',
   'compliance.installation': 'Voor de hele installatie',
@@ -1048,6 +1050,17 @@ export const pagesNl: PageMessages = {
   'chain.note': 'Waarom niet verplicht (optioneel)',
   'chain.save': 'Bewaren',
   'chain.cancel': 'Annuleren',
+  'chain.clause':
+    'Deze schriftelijke overeenkomst bepaalt welke instructies de ene onderneming aan de werknemers van de andere mag geven',
+  'chain.clauseOn': 'Overeenkomst ondertekend op (optioneel)',
+  'chain.clauseReference': 'Referentie van de overeenkomst (optioneel)',
+  'chain.clauseNone': 'Instructieclausule: niet vastgelegd.',
+  'chain.clauseRecorded': 'Instructieclausule: vastgelegd.',
+  'chain.clauseRecordedWith': 'Instructieclausule: vastgelegd ({details}).',
+  'chain.recordClause': 'Instructieclausule vastleggen',
+  'chain.recordClauseFor': 'Instructieclausule vastleggen voor {name}',
+  'chain.clauseHint':
+    'Instructies geven aan werknemers van een andere werkgever mag alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). Vink de clausule aan op een overeenkomst waarbij uw onderneming partij is, en een ploegbericht aan de werknemers van die onderneming toont de opmerking niet meer. Flie leest geen overeenkomst en beslist niets; dit is niet door een specialist nagekeken.',
   'chain.recordDeclaration': 'Aangifte vastleggen',
   'chain.add': 'Bedrijf toevoegen',
   'chain.role': 'Rol',
@@ -1327,6 +1340,10 @@ export const pagesNl: PageMessages = {
   'settings.recordYears': 'Tijdsregistraties bewaren',
   'settings.recordNotSet': 'Niet ingesteld: alles bewaren',
   'settings.receiptYears': 'Besliste onkostenbonnen bewaren',
+  'settings.coordinatorLinkDays':
+    'Koppeling van de coördinator van een werf aan een persoon in Flie wissen, dagen na het archiveren van de werf',
+  'settings.coordinatorLinkHint':
+    'Van 1 tot 365 dagen; 365 tot je het wijzigt. Een langere termijn kan niet. Het bedrijf van de coördinator en de data blijven bij de werf. Wie de persoon wist, wist de koppeling meteen.',
   'settings.receiptHint':
     'Geteld vanaf het jaar van de beslissing, tot 31 december: met zeven jaar blijft een bonnetje dat in 2026 beslist is bewaard tot 31 december 2033. Bonnetjes die op een beslissing wachten, worden nooit verwijderd. Foto’s hebben hun eigen termijn onder Fotoruimte.',
   'settings.retentionLaw':
@@ -1335,7 +1352,7 @@ export const pagesNl: PageMessages = {
     'Flie bewaart een werkkopie van een bonnetje. Het is niet je factuurarchief: bewaar het papier of het origineel zoals voorheen bij je boekhouding. Valt je boekjaar niet samen met het kalenderjaar, kies dan acht jaar. Bonnetjes voor zo’n gebouw moeten soms vijftien of vijfentwintig jaar bewaard worden; geef die aan je boekhouder voor Flie ze verwijdert.',
   'settings.recordYearsOption': '{years} jaar',
   'settings.recordUnsetHint':
-    'Behalve onkostenbonnen wordt er niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
+    'Behalve onkostenbonnen en de koppeling van een werfcoördinator aan een persoon wordt er niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
   'settings.recordHint':
     'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren.',
   'settings.planYears': 'Vroegere planning bewaren',
@@ -2022,6 +2039,70 @@ export const pagesNl: PageMessages = {
   'customerInvite.expires': 'Deze uitnodiging werkt één keer, tot {date}.',
   'customerInvite.invalid':
     'Deze uitnodigingslink is niet geldig, verlopen of al gebruikt. Vraag {company} om een nieuwe.',
+  'review.title': 'Na te kijken',
+  'review.intro':
+    'Papieren die de agent van je bedrijf vond. Niets staat in het dossier tot jij het vastlegt. Open het papier zelf waar je bedrijf het bewaart en vergelijk voor je beslist.',
+  'review.none': 'Niets na te kijken. Wat een agent voorstelt, verschijnt hier.',
+  'review.waiting': 'Papieren van je agent om na te kijken: {count}',
+  'review.open': 'Nakijken',
+  'review.gone': 'Hierover is al beslist of het is ingetrokken. De lijst is opnieuw gelezen.',
+  'review.paperOf': '{paper} van {name}',
+  'review.worksFor': 'werkt voor {name}',
+  'review.by': 'voorgesteld door {name} op {date}',
+  'review.source': 'Waar de agent dit volgens hem vond:',
+  'review.current': 'Nu in het dossier, zelfde soort:',
+  'review.currentNone': 'Niets van deze soort.',
+  'review.same': 'Lijkt hetzelfde',
+  'review.check': 'Verbeter wat niet klopt en leg het dan vast.',
+  'review.unread': 'De agent kon deze datum niet lezen.',
+  'review.record': 'Vastleggen in het dossier',
+  'review.reject': 'Weigeren',
+  'review.confirmReject': '{paper} weigeren? Wat de agent voorstelde, wordt verwijderd.',
+  'review.recorded': 'Vastgelegd: {paper}.',
+  'review.rejected': 'Geweigerd: {paper}.',
+  'agents.title': 'Agents',
+  'agents.linkHint': 'een sleutel voor de eigen AI-assistent van je bedrijf',
+  'agents.back': 'Instellingen',
+  'agents.intro':
+    'Geef de eigen AI-assistent van je bedrijf een eigen sleutel in plaats van de aanmelding van een collega. Een agent leest alleen de velden hieronder en stelt papieren voor het dossier voor. Niets daarvan telt tot jij het vastlegt onder Na te kijken.',
+  'agents.active': 'Actief',
+  'agents.expired': 'Sleutel verlopen',
+  'agents.revoked': 'Ingetrokken',
+  'agents.none': 'Nog geen agents.',
+  'agents.list': 'Jullie agents',
+  'agents.until': 'sleutel werkt tot {date}',
+  'agents.lastUsed': 'laatst gebruikt op {date}',
+  'agents.neverUsed': 'nog niet gebruikt',
+  'agents.madeBy': 'gemaakt door {name}',
+  'agents.company': 'Papieren van bedrijven',
+  'agents.worker': 'Papieren van werknemers',
+  'agents.companyShares':
+    'Deelt de namen van je onderaannemers en, voor hun verzekeringen en andere papieren, de soort, naam, referentie en datums.',
+  'agents.workerShares':
+    'Deelt de namen van werknemers die nu of binnen 30 dagen aan de slag zijn, hun werkgever en, voor hun Limosa, A1, arbeidsvergunning en kwalificaties, de referentie, de datums en het land van een A1.',
+  'agents.new': 'Nieuwe agent',
+  'agents.name': 'Naam',
+  'agents.nameHint': 'Bijvoorbeeld de naam van de assistent. Ze staat in het auditspoor.',
+  'agents.may': 'Wat hij mag lezen en voorstellen',
+  'agents.days': 'Sleutel werkt gedurende',
+  'agents.daysOption': '{days} dagen',
+  'agents.confirm':
+    'Ik begrijp dat wat de agent leest naar de AI-leverancier gaat die ons bedrijf koos, en dat ons bedrijf beslist of dat mag.',
+  'agents.create': 'Agent maken',
+  'agents.key': 'Sleutel van {name}',
+  'agents.keyReady':
+    'Kopieer deze sleutel nu en bewaar hem waar je agent zijn geheimen leest. Flie toont hem alleen deze keer. Hoe je je agent verbindt, staat in docs/agent-connector.md in de repository van Flie (in het Engels).',
+  'agents.copy': 'Sleutel kopiëren',
+  'agents.keyLost':
+    'De agent bestaat, maar zijn sleutel kan niet meer getoond worden. Geef hem een nieuwe sleutel.',
+  'agents.replace': 'Nieuwe sleutel',
+  'agents.replaceFor': 'Nieuwe sleutel voor {name}',
+  'agents.confirmReplace': '{name} een nieuwe sleutel geven? De oude sleutel stopt meteen.',
+  'agents.revoke': 'Intrekken',
+  'agents.revokeFor': '{name} intrekken',
+  'agents.confirmRevoke':
+    '{name} intrekken? De sleutel stopt meteen en de agent kan niet meer gebruikt worden. Wat hij voorstelde en nog wacht, wordt verwijderd.',
+  'agents.tooMany': 'Hoogstens vijf agents. Trek er een in die je niet meer gebruikt.',
   'links.title': 'Een leeslink delen',
   'links.intro':
     'Stuur de klant voor een kleine klus een link in plaats van een uitnodiging. Die toont de bevestigde bezoeken, wat voor te bereiden en de foto’s die u voor de klant koos, verder niets, en laat geen wijzigingen toe.',
@@ -2251,6 +2332,8 @@ export const pagesNl: PageMessages = {
   'crewMessages.removeTranslation': 'Verwijderen',
   'crewMessages.removeTranslationFor': 'De versie in het {language} verwijderen',
   'crewMessages.addTranslation': 'Een versie in een andere taal toevoegen',
+  'crewMessages.instructionsNote':
+    'Ontvangers die die dag voor een andere onderneming werken: {count} ({employers}). Geen overeenkomst in de ketting van het project van deze werf waarbij uw onderneming partij is, vermeldt dat ze de instructies bepaalt die u hun mag geven. Instructies aan werknemers van een andere werkgever mogen alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). Een beheerder kan de clausule vastleggen in de ketting van het project onder Werven. U kunt het bericht toch versturen; Flie beslist niets, en dit is niet door een specialist nagekeken.',
   'crewMessages.translateHint':
     'Typ of plak elke versie zelf, of laat ze nakijken door iemand die de taal spreekt. Heeft deze browser een ingebouwde vertaler, dan kan die op dit toestel een versie voorstellen; lees en verbeter ze voor je verstuurt. Een verstuurd bericht kan niet meer veranderen.',
   'crewMessages.duplicateLanguage': 'Elke taal kan maar één versie hebben.',
@@ -2456,6 +2539,16 @@ export const pagesNl: PageMessages = {
   'dossier.kind.qualification': 'Kwalificatie',
   'dossier.kind.liability-insurance': 'Aansprakelijkheidsverzekering',
   'dossier.kind.accident-insurance': 'Arbeidsongevallenverzekering',
+  'dossier.kind.ten-year-insurance': 'Tienjarige aansprakelijkheidsverzekering',
+  'dossier.kind.recognition': 'Erkenning als aannemer',
+  'dossier.label.ten-year-insurance': 'Verzekeraar en ondernemingsnummer (optioneel)',
+  'dossier.label.recognition': 'Categorie en klasse (optioneel)',
+  'dossier.reference.ten-year-insurance': 'Polisnummer (optioneel)',
+  'dossier.reference.recognition': 'Registratienummer (optioneel)',
+  'dossier.hint.ten-year-insurance':
+    'Voor werken aan een woning waarvoor een architect nodig is, geeft de aannemer het attest vóór de start aan de bouwheer en de architect (wet van 31 mei 2017, art. 12).',
+  'dossier.hint.recognition':
+    'Bij werken voor een overheid moet elke onderaannemer voor zijn deel aan de erkenningsregels voldoen (koninklijk besluit van 14 januari 2013, art. 78/1).',
   'dossier.kind.other': 'Ander',
   'dossier.label': 'Naam',
   'dossier.country': 'Uitgereikt door (optioneel)',
@@ -2670,6 +2763,16 @@ export const pagesNl: PageMessages = {
   'coordination.risk.explosives': 'Gebruik van springstoffen',
   'coordination.risk.heavy-prefabricated':
     'Montage of demontage van zware geprefabriceerde elementen',
+  'coordination.count.button': 'Tellen uit de planning en de keten',
+  'coordination.count.plan':
+    'Hier gepland van {from} tot en met {to}: {days} werkdagen, hoogstens {peak} mensen tegelijk, {manDays} mandagen.',
+  'coordination.count.noPlan': 'Hier is niets gepland in de 36 weken vanaf {date}.',
+  'coordination.count.chain': 'Aannemers in de keten van het project: {count}.',
+  'coordination.count.noChain': 'In de keten van het project staan geen aannemers.',
+  'coordination.count.hint':
+    'Dit telt alleen wat nu in Flie staat. Verhoog de cijfers voor werk en ploegen die nog niet gepland zijn.',
+  'coordination.count.take': 'Deze cijfers invullen',
+  'coordination.count.taken': 'Hieronder ingevuld. Verbeter ze en sla op.',
   'coordination.save': 'Opslaan',
   'coordination.saved': 'Opgeslagen.',
   'coordination.person': 'Coördinator in Flie (optioneel)',
@@ -2888,6 +2991,9 @@ export const pagesNl: PageMessages = {
   'vehiclePapers.categoryOption': 'Categorie {category}',
   'vehiclePapers.categoryHint':
     'Zoals de vergunning ze vermeldt. Flie leidt uit de categorie geen geldigheid af: typ de einddatum die op de vergunning staat.',
+  // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.onBoardHint':
+    'In Wallonië moeten de vergunning en de eventuele bijlagen aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is (Waals decreet van 4 april 2019, art. 8, § 2). Flie controleert dit niet. Niet nagekeken door een specialist.',
   'vehiclePapers.item': '{name}, tot {date}',
   'vehiclePapers.itemRef': '{name} {reference}, tot {date}',
   'vehiclePapers.state.valid': 'Geldig',
@@ -2919,15 +3025,22 @@ export const pagesNl: PageMessages = {
   'sitePermits.reminderDays': 'Dagen voor de laatste dag',
   'sitePermits.settingsSaved': 'Herinnering opgeslagen.',
   // Permit reminders by e-mail (BC16, ADR 0052).
-  'permitReminders.title': 'Herinneringen voor vergunningen per e-mail',
-  'permitReminders.linkHint': 'een e-mail aan het kantoor voordat een vergunning afloopt',
+  'permitReminders.title': 'Herinneringen per e-mail',
+  'permitReminders.linkHint':
+    'een e-mail aan het kantoor voordat een vergunning of een voertuigdocument afloopt',
   'permitReminders.back': 'Instellingen',
   'permitReminders.intro':
-    'Flie kan elke nacht de eigen mailbox van het bedrijf mailen, het adres waarvan uw installatie e-mail verstuurt, één keer voor elke vergunning waarvan de laatste dag binnen de herinneringstermijn valt en waarvoor geen latere vergunning van dezelfde soort geregistreerd is. Alleen advies: het herhaalt wat het kantoor registreerde.',
+    'Flie kan elke nacht de eigen mailbox van het bedrijf mailen, het adres waarvan uw installatie e-mail verstuurt, één keer voor elke vergunning of elk voertuigdocument waarvan de laatste dag binnen de herinneringstermijn valt en waarvoor geen later document van dezelfde soort geregistreerd is. Alleen advies: het herhaalt wat het kantoor registreerde.',
   'permitReminders.settingTitle': 'Het kantoor mailen',
   'permitReminders.enable': 'Het kantoor mailen voordat een vergunning afloopt',
   'permitReminders.enableHint':
     'Eén keer per vergunning en laatste dag, ten hoogste {days} dagen vooraf, zoals ingesteld onder Instellingen. Een verlengde vergunning geeft één nieuwe herinnering.',
+  'permitReminders.enablePapers': 'Het kantoor mailen voordat een voertuigdocument afloopt',
+  'permitReminders.enablePapersHint':
+    'Een keuringsbewijs of vergunning voor uitzonderlijk vervoer van een actief voertuig, één keer per document en laatste dag, ten hoogste {days} dagen vooraf. De e-mail noemt het voertuig, het document en de laatste dag; nooit de nummerplaat of wie ermee rijdt.',
+  'permitReminders.papersLogTitle': 'Verstuurde herinneringen voor voertuigdocumenten',
+  'permitReminders.papersAdvice':
+    'Flie herhaalt de datum die van het document werd overgetypt: het berekent geen keuringstermijn of geldigheid en blokkeert geen rit.',
   'permitReminders.mail.configured':
     'Er is een mailprovider ingesteld: herinneringen gaan naar het adres waarvan uw installatie verstuurt.',
   'permitReminders.mail.notConfigured':
@@ -2935,12 +3048,12 @@ export const pagesNl: PageMessages = {
   'permitReminders.mail.demo':
     'Dit is een demo: die verstuurt nooit e-mail. De lijst hieronder is verzonnen.',
   'permitReminders.saved': 'Herinneringen per e-mail opgeslagen.',
-  'permitReminders.logTitle': 'Verstuurde herinneringen',
+  'permitReminders.logTitle': 'Verstuurde herinneringen voor vergunningen',
   'permitReminders.none': 'Er is nog geen herinnering gemaild.',
   'permitReminders.sent': 'Gemaild op {when}.',
   'permitReminders.pending': 'Wordt verstuurd.',
   'permitReminders.failed':
-    'Niet verstuurd op {when}: {reason} Flie probeert het de volgende nacht opnieuw zolang de vergunning niet afgelopen is.',
+    'Niet verstuurd op {when}: {reason} Flie probeert het de volgende nacht opnieuw tot de laatste dag voorbij is.',
   'permitReminders.failure.unauthorized': 'de mailprovider weigerde de sleutel.',
   'permitReminders.failure.rejected': 'de mailprovider weigerde het bericht.',
   'permitReminders.failure.rate-limited': 'de limiet van de mailprovider was bereikt.',
@@ -3044,8 +3157,21 @@ export const pagesNl: PageMessages = {
   'welcome.stale':
     'Iemand heeft dit intussen gewijzigd. Open de controle opnieuw en probeer nog eens.',
   'welcome.notAgency': 'Deze tewerkstelling is niet bij een uitzendbureau.',
+  'ready.code.prior-notice-missing':
+    'volgens de gegevens van deze werf lijkt een voorafgaande kennisgeving aan de arbeidsinspectie nodig (koninklijk besluit van 25 januari 2001, art. 45), en er is er geen ingevuld. Controleer de gegevens op de werfpagina, verstuur de kennisgeving als ze van toepassing is en vul de dag in. Waren 15 dagen niet mogelijk, dan vraagt art. 47 een mededeling met dezelfde gegevens, uiterlijk op de eerste dag.',
+  'ready.code.coordinator-missing':
+    'voor deze werf zijn twee of meer aannemers ingevuld, dus lijkt een veiligheidscoördinator-verwezenlijking nodig voor de werken beginnen (art. 4undecies en 16), en er is geen aanstelling ingevuld. Vul de aanstelling in op de werfpagina.',
   'ready.abroad':
     'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus voor deze werven worden er geen getoond, en Flie controleert geen regel van het land waar het werk gebeurt.',
+  'ready.months.title': 'Maanden op werven in het buitenland',
+  'ready.months.line':
+    '{name} in {country}: maanden met een geplande of gewerkte dag daar sinds {from}: {count} (nog te komen: {ahead}).',
+  'ready.months.limit':
+    'Volgens Verordening (EG) nr. 883/2004, art. 12, blijft een gedetacheerde werknemer onder de sociale zekerheid van het zendende land als de te verwachten duur van het werk niet meer dan {months} maanden bedraagt, en niet als hij wordt uitgezonden om een andere gedetacheerde persoon te vervangen.',
+  'ready.months.unknown':
+    'De grens voor een detachering is hier onbekend: de tekst ervan is niet in Flie bewaard.',
+  'ready.months.how':
+    'Flie telt kalendermaanden met een geplande dag, of een dag gewerkt in een goedgekeurde week, op een werf in dat land. De 24 maanden zijn de verwachte duur van één detachering, geen lopend totaal, dus deze telling is alleen een richtlijn. Flie weet niet waar een detachering begint of eindigt en beslist niets: vraag het je sociaal secretariaat of adviseur. Dit zijn niet de 24 maanden van een Limosa-melding, die gaat over werk in België.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',
@@ -3392,7 +3518,7 @@ export const pagesNl: PageMessages = {
   'paymentAdvice.hint':
     'Kies het bedrijf dat je gaat betalen of betaalde, en de dag van de betaling. Flie toont wat je vastgelegde controles inhoudingsplicht over die dag zeggen. Hier wordt niets opgeslagen.',
   'paymentAdvice.never':
-    'Alleen advies. Flie blokkeert of doet geen betaling, zegt nooit dat een betaling vrijgegeven is en berekent geen in te houden bedrag.',
+    'Alleen advies. Flie blokkeert of doet geen betaling en zegt nooit dat een betaling vrijgegeven is. Een in te houden bedrag is een voorstel dat jij bevestigt.',
   'paymentAdvice.paymentTitle': 'De betaling',
   'paymentAdvice.company': 'Bedrijf dat je betaalt',
   'paymentAdvice.chooseCompany': 'Kies een bedrijf',
@@ -3407,7 +3533,7 @@ export const pagesNl: PageMessages = {
   'paymentAdvice.line.other-day':
     'De laatste controle is van een eerdere dag. De wet kijkt naar de schulden van het bedrijf op de dag van elke betaling, dus een controle op de dag dat je betaalt is de voorzichtige keuze.',
   'paymentAdvice.line.obligation':
-    'De laatste controle meldde een inhoudingsplicht. Flie berekent geen bedrag: spreek de inhouding af met je boekhouder.',
+    'De laatste controle meldde een inhoudingsplicht. Na een recente controle stelt Flie hieronder de bedragen voor.',
   'paymentAdvice.line.unavailable':
     'Bij de laatste controle gaf de dienst geen antwoord. Dat is geen “geen inhoudingsplicht”: controleer opnieuw.',
   'paymentAdvice.line.same-day':
@@ -3421,6 +3547,185 @@ export const pagesNl: PageMessages = {
   'paymentAdvice.staleSetting':
     'Je bedrijf vindt een controle verouderd na {days} dagen. Wijzig dat bij Controles inhoudingsplicht; het is je eigen keuze, geen wettelijke termijn.',
   'paymentAdvice.back': 'Terug naar de controles inhoudingsplicht',
+  // A proposed withholding on a payment (BC34, ADR 0073).
+  'withholdingProposal.title': 'Voorgestelde inhouding',
+  'withholdingProposal.hint':
+    'Vul de betaling in en wat de officiële dienst toont op de dag dat je betaalt. Flie stelt de bedragen voor; jij bevestigt of wijzigt ze. Spreek ze af met je boekhouder. Er wordt niets opgeslagen, verstuurd of betaald.',
+  'withholdingProposal.kind': 'Wat je betaalt',
+  'withholdingProposal.kind.invoice': 'Een factuur of een deel ervan',
+  'withholdingProposal.kind.advance': 'Een voorschot zonder factuur',
+  'withholdingProposal.kind.credit-note': 'Een factuur met een creditnota',
+  'withholdingProposal.reference': 'Factuurnummer (optioneel)',
+  'withholdingProposal.invoice': 'Volledige factuur, zonder btw (€)',
+  'withholdingProposal.payment': 'Deze betaling, zonder btw (€)',
+  'withholdingProposal.vat': 'Btw die je meebetaalt (€)',
+  'withholdingProposal.shown': 'De dienst toont een inhoudingsplicht voor',
+  'withholdingProposal.regime.rsz': 'Sociale schulden (RSZ)',
+  'withholdingProposal.regime.tax': 'Fiscale schulden (FOD Financiën)',
+  'withholdingProposal.regime.rsvz': 'Sociale bijdragen zelfstandigen (RSVZ)',
+  'withholdingProposal.certificateDebt': 'Schuld op het attest (€, optioneel): {name}',
+  'withholdingProposal.certificateDay': 'Attest afgeleverd op: {name}',
+  'withholdingProposal.confirm': 'Inhouden (€): {name}',
+  'withholdingProposal.why': 'Voorstel: {amount}, {percent}% zonder btw. {source}.',
+  'withholdingProposal.note.limited-by-certificate': 'Beperkt tot de schuld op het attest.',
+  'withholdingProposal.note.certificate-not-valid':
+    'Het attest telt niet mee: het is 20 dagen geldig na aflevering.',
+  'withholdingProposal.note.invoice-below-certificate':
+    'Het attest telt niet mee: het geldt vanaf een factuur van € 7.143.',
+  'withholdingProposal.note.dropped-both-debts':
+    'Niets voor het RSVZ zolang sociale én fiscale schulden getoond worden.',
+  'withholdingProposal.note.before-start':
+    'Deze inhouding was nog niet begonnen op de dag van de betaling.',
+  'withholdingProposal.refusal.advance':
+    'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over voorschotten. Vraag het je boekhouder.',
+  'withholdingProposal.refusal.credit-note':
+    'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over creditnota’s. Vraag het je boekhouder.',
+  'withholdingProposal.refusal.bad-amount': 'Vul de factuur en de betaling in, zoals 1250,50.',
+  'withholdingProposal.refusal.part-exceeds-invoice':
+    'De betaling is hoger dan de volledige factuur. Kijk beide bedragen na.',
+  'withholdingProposal.refusal.none-shown': 'Vink aan wat de dienst toont.',
+  'withholdingProposal.badConfirmed':
+    'Vul elk in te houden bedrag in; samen mogen ze niet hoger zijn dan de betaling zonder btw.',
+  'withholdingProposal.rest':
+    'Ingehouden: {withheld}. Blijft voor het bedrijf: {rest}, btw inbegrepen.',
+  'withholdingProposal.download': 'Download de lijst voor je bank of boekhouder',
+  'withholdingProposal.rates':
+    'Tarieven versie {version}, uit teksten gelezen tot {day}. Geen specialist heeft ze gevalideerd.',
+  'inventory.link': 'Alle verplichtingen en wat Flie dekt',
+  'agreements.title': 'Collectieve arbeidsovereenkomsten',
+  'agreements.linkHint': 'de cao’s achter de bedragen en data van Flie, en vanaf wanneer ze binden',
+  'agreements.back': 'Instellingen',
+  'agreements.intro':
+    'De cao’s van de bouw (paritair comité 124) achter de bedragen en data die Flie voorstelt, en vanaf wanneer elke cao bindt.',
+  'agreements.never':
+    'Deze lijst is niet volledig en geen specialist heeft ze nagekeken. Je sociaal secretariaat weet welke cao’s voor je bedrijf gelden.',
+  'agreements.used': 'Gebruikt door Flie',
+  'agreements.unused': 'In de lijst, nog niet gebruikt door Flie',
+  'agreements.number': 'Nr. {number}/CO/124 van {date}',
+  'agreements.changes': 'Wijzigt nr. {number}/CO/124.',
+  'agreements.state.not-yet': 'Nog niet van kracht',
+  'agreements.state.in-force': 'Van kracht',
+  'agreements.state.ending': 'Loopt binnenkort af',
+  'agreements.state.ended': 'Afgelopen',
+  'agreements.runs': 'Loopt van {from} tot en met {until}.',
+  'agreements.runsOpen': 'Loopt vanaf {from}, zonder einddatum.',
+  'agreements.followed': 'Opgevolgd door nr. {number}/CO/124.',
+  'agreements.successorUnknown': 'Opvolger niet bekend: vraag het na bij je sociaal secretariaat.',
+  'agreements.binds.decree':
+    'Bindt elke werkgever van PC 124 vanaf {from}: koninklijk besluit van {signed}, Belgisch Staatsblad van {published}.',
+  'agreements.binds.noDecree':
+    'Koninklijk besluit dat de cao algemeen verbindend maakt: niet bekend.',
+  'agreements.binds.notice':
+    'Zonder dat besluit bindt ze werkgevers buiten de ondertekenende organisaties vanaf {from}, tenzij een individuele arbeidsovereenkomst er schriftelijk van afwijkt: bericht in het Belgisch Staatsblad van {published}.',
+  'agreements.binds.noNotice': 'Datum van het bericht in het Belgisch Staatsblad: niet bekend.',
+  'agreements.usedIn': 'Gebruikt in',
+  'agreements.law':
+    'Zo berekent Flie de data: wet van 5 december 1968, art. 25, 26, 31 en 32. Een koninklijk besluit werkt terug tot het begin van de cao, hoogstens één jaar vóór de bekendmaking. Een bericht telt vanaf vijftien dagen erna.',
+  'agreements.version': 'Lijst versie {number} van {date}.',
+  'inventory.title': 'Verplichtingen en wat Flie dekt',
+  'inventory.hint':
+    'De verplichtingen die een Belgisch bouwbedrijf kan tegenkomen, met wat Flie voor elk doet. Wat niet gedekt is, blijft uw eigen taak.',
+  'inventory.never':
+    'Dit is geen verklaring van naleving en geen juridisch advies. De lijst is niet volledig, geen specialist heeft ze gevalideerd, en ze zegt niet welke verplichtingen voor uw bedrijf gelden. ‘Onbekend’ betekent dat het project het niet heeft vastgelegd, niet dat er geen regel is.',
+  'inventory.version': 'Versie {number}, {date}',
+  'inventory.filter': 'De lijst filteren',
+  'inventory.search': 'Zoeken',
+  'inventory.coverage': 'Wat Flie doet',
+  'inventory.region': 'Waar het geldt',
+  'inventory.all': 'Alle',
+  'inventory.allRegions': 'Overal',
+  'inventory.count': '{count} van {total} verplichtingen',
+  'inventory.none': 'Geen verplichting past bij deze filters.',
+  'inventory.unknown': 'Onbekend',
+  'inventory.coverage.not-covered': 'Niet gedekt',
+  'inventory.coverage.by-hand': 'Met de hand geregistreerd',
+  'inventory.coverage.advice': 'Advies',
+  'inventory.coverage.simulation': 'Koppeling in simulatie',
+  'inventory.coverage.qualified': 'Gekwalificeerde koppeling',
+  'inventory.region.federal': 'Heel België',
+  'inventory.region.flanders': 'Vlaanderen',
+  'inventory.region.brussels': 'Brussel',
+  'inventory.region.wallonia': 'Wallonië',
+  'inventory.region.municipal': 'Per gemeente',
+  'inventory.actor.principal': 'Opdrachtgever',
+  'inventory.actor.contractor': 'Aannemer',
+  'inventory.actor.subcontractor': 'Onderaannemer',
+  'inventory.actor.employer': 'Werkgever',
+  'inventory.actor.worker': 'Werknemer',
+  'inventory.instrument': 'Wet en artikel',
+  'inventory.from': 'Van kracht vanaf',
+  'inventory.until': 'Tot en met',
+  'inventory.noEnd': 'Geen einde vastgelegd',
+  'inventory.actors': 'Wie moet handelen',
+  'inventory.trigger': 'Wanneer het geldt',
+  'inventory.deadline': 'Termijn',
+  'inventory.evidence': 'Wat toont dat het gedaan is',
+  'inventory.service': 'Officiële dienst of informatie',
+  'inventory.note': 'Opmerking',
+  'inventory.owner': 'Projectticket en beslissing',
+  'inventory.back': 'Terug naar Verplichtingen',
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  'withholding.payments': 'Betalingen die je vastlegde, met de controle achter elke betaling',
+  'payments.title': 'Betalingen aan bedrijven',
+  'payments.hint':
+    'Leg met de hand vast wat je bedrijf aan een ander bedrijf betaalde. Elke betaling bewaart de controle inhoudingsplicht die op die dag telde: de laatste van op of vóór die dag.',
+  'payments.never':
+    'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. Deze pagina berekent geen in te houden bedrag. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
+  'payments.record': 'Een betaling vastleggen',
+  'payments.recordFor': 'Betalingen aan {name}',
+  'payments.correctTitle': 'Een betaling verbeteren',
+  'payments.company': 'Bedrijf dat je betaalde',
+  'payments.amount': 'Betaald bedrag (€)',
+  'payments.amountHint': 'Wat dit bedrijf ontving, zonder wat je inhield. Bijvoorbeeld 1250,50.',
+  'payments.zeroHint': 'Vul 0 in als deze betaling niet gebeurde.',
+  'payments.invoice': 'Factuurreferentie (optioneel)',
+  'payments.save': 'Betaling bewaren',
+  'payments.cancel': 'Verbetering annuleren',
+  'payments.saved': 'Betaling bewaard.',
+  'payments.badAmount': 'Vul een bedrag boven 0 in.',
+  'payments.future': 'De dag van de betaling kan niet in de toekomst liggen.',
+  'payments.changed': 'Deze betaling werd intussen gewijzigd. De lijst toont wat nu is opgeslagen.',
+  'payments.listTitle': 'Betalingen aan {name}',
+  'payments.none': 'Geen betalingen vastgelegd voor dit bedrijf.',
+  'payments.notMade': 'Niet gebeurd (verbeterd)',
+  'payments.invoiceShown': 'Factuur: {reference}',
+  'payments.attention': 'Kijk dit na',
+  'payments.check.none': 'Op of vóór deze dag was geen controle inhoudingsplicht vastgelegd.',
+  'payments.check.stale':
+    'De laatste controle was op deze dag ouder dan de periode die je bedrijf koos.',
+  'payments.check.other-day': 'De laatste controle was van een eerdere dag.',
+  'payments.check.obligation': 'De laatste controle meldde een inhoudingsplicht.',
+  'payments.check.unavailable': 'Bij de laatste controle gaf de dienst geen antwoord.',
+  'payments.check.same-day':
+    'Een controle op deze dag meldde geen inhoudingsplicht. Dat is wat werd vastgelegd, geen vrijgave.',
+  'payments.recordedBy': 'Vastgelegd door {name}, {when}.',
+  'payments.keptUntil': 'Bewaard tot {day}.',
+  'payments.earlier': 'Eerdere invoer: {day}, {amount}, factuur {reference}, door {name}.',
+  'payments.correct': 'Verbeteren',
+  'payments.correctNamed': 'De betaling van {day}, {amount} verbeteren',
+  'payments.truncated':
+    'Alleen de 2.000 laatste invoeren worden getoond, en de download bevat alleen die.',
+  'payments.download': 'Deze betalingen downloaden (CSV)',
+  'payments.deleteTitle': 'Deze betalingen vroeger verwijderen',
+  'payments.deleteHint':
+    'Flie verwijdert betalingen vanzelf na {years} jaar. Vraagt een zelfstandige om zijn of haar gegevens te wissen, dan kun je nu alle betalingen aan die persoon verwijderen. Vraag eerst aan je boekhouder of adviseur of je bedrijf ze moet bewaren: Flie weet dat niet. Controles inhoudingsplicht en al gedownloade bestanden blijven bestaan.',
+  'payments.delete': 'Alle betalingen aan dit bedrijf verwijderen',
+  'payments.confirmDelete':
+    'Alle {count} betalingen aan {name} verwijderen? Dit kan niet ongedaan worden gemaakt, en het verband tussen elke betaling en haar controle gaat verloren.',
+  'payments.deleted': '{count} betalingen verwijderd.',
+  'choices.payments.title': 'Betalingen aan bedrijven: hoe lang bewaard',
+  'choices.payments.question':
+    'Hoeveel jaar bewaart uw bedrijf de betalingen die het met de hand vastlegt onder Controles inhoudingsplicht?',
+  'choices.payments.law':
+    'Flie heeft voor dit gegeven geen wettelijke termijn vastgesteld. Boekhoudstukken worden 7 jaar bewaard, maar een betaling die u hier vastlegt vervangt die niet. Een betaling aan een zelfstandige is een persoonsgegeven: bewaar ze niet langer dan uw bedrijf nodig heeft.',
+  'choices.payments.years': 'Elke betaling bewaren (jaar)',
+  'choices.payments.rule':
+    'Elke betaling wordt bewaard tot 31 december, {years} jaar na het jaar waarin ze gebeurde, en daarna door de nachtelijke opruiming verwijderd. De controle inhoudingsplicht achter een betaling blijft minstens even lang bewaard.',
+  'choices.payments.deletesNone':
+    'Met {years} jaar verwijdert de volgende nachtelijke opruiming geen betalingen.',
+  'choices.payments.deletes':
+    'Met {years} jaar verwijdert de nachtelijke opruiming betalingen van vóór 1 januari {year}: nu {count}, hoogstens 50 per nacht. Bewaren alleen verwijdert niets.',
+  'choices.payments.link': 'De betalingen openen',
   'signIn.microsoftHint':
     'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
   'invoiceExport.title': 'Facturen van een periode',
@@ -3550,14 +3855,38 @@ export const pagesNl: PageMessages = {
   'invoices.correct': 'Corrigeren met een creditnota',
   'invoices.print': 'Afdrukken',
   'invoices.csv': 'CSV voor de boekhouding downloaden',
-  'invoices.adviceTitle': 'Vraag het je boekhouder',
-  'invoices.advice.seller-vat-number': 'Je btw-nummer is niet ingevuld.',
-  'invoices.advice.seller-address': 'Je adres is niet ingevuld.',
-  'invoices.advice.customer-address': 'Het adres van de klant is leeg.',
+  'invoices.particulars.title': 'Wat de factuur moet vermelden',
+  'invoices.particulars.summary': 'Ontbreekt: {missing}. Zelf na te kijken: {check}.',
+  'invoices.particulars.rest': 'Toon de rest van de lijst',
+  'invoices.particulars.missing': 'Ontbreekt',
+  'invoices.particulars.check': 'Nakijken',
+  'invoices.particulars.present': 'Ingevuld',
+  'invoices.particulars.article': 'art. 5, § 1, {number}',
+  'invoices.particulars.hint':
+    'Uit het koninklijk besluit nr. 1 over de btw, art. 5, zoals Flie het leest en niet nagekeken door een specialist. Bijzondere gevallen, zoals een verkoper of klant buiten België, staan er niet in. Je kunt de factuur altijd uitreiken, en een volledige lijst betekent niet dat ze geldig is. Vraag het je boekhouder.',
+  'invoices.particular.number-and-date': 'Nummer en datum van uitreiking',
+  'invoices.particular.number-on-issue': 'Nummer en datum: Flie vult die in bij het uitreiken',
+  'invoices.particular.seller': 'Je naam en adres',
+  'invoices.particular.seller-vat-number': 'Je btw-nummer',
+  'invoices.particular.customer': 'Naam en adres van de klant',
+  'invoices.particular.customer-vat-number': 'Het btw-nummer van de klant, als die er een heeft',
+  'invoices.particular.other-date':
+    'De dag van het werk of van een voorschot, als die vaststaat en verschilt van de factuurdatum: zet die in de opmerking',
+  'invoices.particular.description': 'Wat geleverd is en hoeveel',
+  'invoices.particular.amounts':
+    'Eenheidsprijzen, het bedrag per btw-tarief, de tarieven en het totaal van de btw',
+  'invoices.particular.zero-rate':
+    'Een lijn aan 0% heeft geen vermelding waarom er geen btw wordt aangerekend. Voeg die toe aan de btw-code',
+  'invoices.particular.zero-rate-wording':
+    'De woorden voor de lijnen aan 0%: “Btw verlegd” als de klant de btw verschuldigd is, “Bijzondere vrijstellingsregeling van belasting” voor de regeling voor kleine ondernemingen, of de grond van de vrijstelling',
+  'invoices.particular.earlier-documents':
+    'Het nummer van de eerdere factuur of facturen voor hetzelfde werk',
+  'invoices.particular.earlier-documents-unknown':
+    'Eerdere facturen voor hetzelfde werk, als die er zijn: Flie vindt alleen eerdere vorderingen op het contract',
+  'invoices.particular.other-statements':
+    'Vermeldingen die andere btw-regels vragen, zoals bij het verlaagde tarief voor renovatie',
   'invoices.advice.no-due-date':
     'Er is geen betalingstermijn, dus er wordt geen vervaldag gedrukt.',
-  'invoices.advice.zero-rate-without-statement':
-    'Een lijn heeft een btw-code van 0% zonder te drukken vermelding, zoals de reden waarom geen btw wordt aangerekend.',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',
   'invoices.lines': 'Lijnen',
   'invoices.noLines': 'Nog geen lijnen.',

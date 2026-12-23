@@ -1,0 +1,85 @@
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { settle } from '../testing/settle';
+import { WithholdingProposal } from './withholding-proposal';
+
+describe('WithholdingProposal (BC34, ADR 0073)', () => {
+  let fixture: ComponentFixture<WithholdingProposal>;
+  let root: HTMLElement;
+
+  beforeEach(async () => {
+    fixture = TestBed.createComponent(WithholdingProposal);
+    fixture.componentRef.setInput('companyNumber', '0417497106');
+    fixture.componentRef.setInput('companyName', 'Facades Example (synthetic)');
+    fixture.componentRef.setInput('paymentDay', '2026-12-23');
+    fixture.componentRef.setInput('checkedAt', '2026-12-23T08:00:00.000Z');
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+  });
+
+  const field = (id: string): HTMLInputElement => {
+    const found = root.querySelector<HTMLInputElement>(`#${id}`);
+    if (found === null) throw new Error(`no #${id}`);
+    return found;
+  };
+  const fill = async (id: string, value: string): Promise<void> => {
+    const target = field(id);
+    target.value = value;
+    target.dispatchEvent(new Event(id === 'proposal-kind' ? 'change' : 'input'));
+    await settle(fixture);
+  };
+  const tick = async (index: number): Promise<void> => {
+    root.querySelectorAll<HTMLInputElement>('input[type=checkbox]')[index]?.click();
+    await settle(fixture);
+  };
+  const text = (selector: string): string =>
+    root.querySelector(selector)?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+
+  it('asks for what is missing, then proposes an amount with its rate and source', async () => {
+    expect(text('[data-refusal]')).toContain('Fill in the invoice');
+    await fill('proposal-invoice', '1000');
+    await fill('proposal-payment', '1000');
+    expect(text('[data-refusal]')).toBe('Tick what the service shows.');
+    await tick(0);
+    expect(field('confirm-rsz').value).toBe('350.00');
+    expect(text('[data-line="rsz"]')).toContain('35% without VAT. Act of 27 June 1969, art. 30bis');
+    // Below 7,143 euro no certificate is asked.
+    expect(root.querySelector('#certificate-debt-rsz')).toBeNull();
+  });
+
+  it('keeps a changed amount until the payment changes, and refuses more than the payment', async () => {
+    await fill('proposal-invoice', '1000');
+    await fill('proposal-payment', '1000');
+    await fill('proposal-vat', '210');
+    await tick(0);
+    await fill('confirm-rsz', '300');
+    expect(text('[data-rest]')).toContain('Withheld: €300.00. Left for the company: €910.00');
+    await fill('confirm-rsz', '1000.01');
+    expect(root.querySelector('[data-rest]')).toBeNull();
+    expect(root.querySelector('button')).toBeNull();
+    await fill('proposal-payment', '500');
+    expect(field('confirm-rsz').value).toBe('175.00');
+  });
+
+  it('limits the amount to a valid certificate from 7,143 euro', async () => {
+    await fill('proposal-invoice', '10000');
+    await fill('proposal-payment', '10000');
+    await tick(1);
+    await fill('certificate-debt-tax', '120');
+    await fill('certificate-day-tax', '2026-12-20');
+    expect(field('confirm-tax').value).toBe('120.00');
+    expect(text('[data-line="tax"]')).toContain('Limited to the debt on the certificate.');
+  });
+
+  it('proposes nothing for an advance, and starts empty for another company', async () => {
+    await fill('proposal-invoice', '1000');
+    await fill('proposal-payment', '1000');
+    await tick(0);
+    await fill('proposal-kind', 'advance');
+    expect(text('[data-refusal]')).toContain('nothing about advances');
+    expect(root.querySelector('[data-line]')).toBeNull();
+    fixture.componentRef.setInput('companyNumber', '0876543270');
+    await settle(fixture);
+    expect(field('proposal-payment').value).toBe('');
+    expect(root.querySelector<HTMLInputElement>('input[type=checkbox]')?.checked).toBe(false);
+  });
+});

@@ -206,6 +206,7 @@ export type RouteId =
   | 'visitFlag.resolve'
   | 'worksite.crewMessages.list'
   | 'worksite.crewMessages.create'
+  | 'worksite.crewMessages.crew'
   | 'worksite.diary.get'
   | 'worksite.diary.write'
   | 'me.crewMessages'
@@ -289,12 +290,18 @@ export type RouteId =
   | 'vehiclePapers.create'
   | 'vehiclePaper.update'
   | 'vehiclePaper.remove'
+  | 'vehiclePaperReminders.list'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
   | 'withholdingCheckRetention.preview'
   | 'withholdingCheckSettings.get'
   | 'withholdingCheckSettings.update'
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
+  | 'counterpartyPayments.list'
+  | 'counterpartyPayments.record'
+  | 'counterpartyPayments.deleteCompany'
+  | 'counterpartyPaymentRetention.preview'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -305,11 +312,32 @@ export type RouteId =
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide'
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
-  | 'readyCheck.get';
+  | 'readyCheck.get'
+  // The company's agents (ADR 0071), managed by administrators.
+  | 'agents.list'
+  | 'agents.create'
+  | 'agents.key.replace'
+  | 'agents.revoke'
+  // Agent routes: only these ids start with `agent.`, and only these accept an agent's key.
+  | 'agent.self'
+  | 'agent.papers'
+  | 'agent.proposals.list'
+  | 'agent.proposals.create'
+  | 'agent.proposal.withdraw'
+  // What agents proposed, reviewed by administrators.
+  | 'agentProposals.list'
+  | 'agentProposals.count'
+  | 'agentProposal.record'
+  | 'agentProposal.reject';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
   return route.startsWith('customer.');
+}
+
+/** A route served to the company's agents, never to members or customers (ADR 0071). */
+export function isAgentRoute(route: RouteId): boolean {
+  return route.startsWith('agent.');
 }
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -333,6 +361,20 @@ interface RouteDefinition {
 const ROUTES: readonly RouteDefinition[] = [
   { path: '/health', methods: { GET: 'health' } },
   { path: '/company', methods: { GET: 'company.get', PATCH: 'company.update' } },
+  { path: '/agents', methods: { GET: 'agents.list', POST: 'agents.create' } },
+  { path: '/agents/:id/key', methods: { POST: 'agents.key.replace' } },
+  { path: '/agents/:id/revoke', methods: { POST: 'agents.revoke' } },
+  { path: '/agent/self', methods: { GET: 'agent.self' } },
+  { path: '/agent/papers', methods: { GET: 'agent.papers' } },
+  {
+    path: '/agent/proposals',
+    methods: { GET: 'agent.proposals.list', POST: 'agent.proposals.create' },
+  },
+  { path: '/agent/proposals/:id/withdraw', methods: { POST: 'agent.proposal.withdraw' } },
+  { path: '/agent-proposals', methods: { GET: 'agentProposals.list' } },
+  { path: '/agent-proposals/count', methods: { GET: 'agentProposals.count' } },
+  { path: '/agent-proposals/:id/record', methods: { POST: 'agentProposal.record' } },
+  { path: '/agent-proposals/:id/reject', methods: { POST: 'agentProposal.reject' } },
   { path: '/session', methods: { GET: 'session.get', DELETE: 'session.delete' } },
   { path: '/auth/methods', methods: { GET: 'auth.methods' } },
   { path: '/auth/login', methods: { POST: 'auth.login' } },
@@ -463,6 +505,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/crew-messages',
     methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
   },
+  // The crew a message would reach, with employers, for the art. 31 note (ADR 0047 amendment).
+  { path: '/worksites/:id/crew-messages/crew', methods: { GET: 'worksite.crewMessages.crew' } },
   // The site diary (BC7 first slice, ADR 0051): one entry per site and day.
   {
     path: '/worksites/:id/diary',
@@ -566,6 +610,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/vehicle-papers/:id',
     methods: { PATCH: 'vehiclePaper.update', DELETE: 'vehiclePaper.remove' },
   },
+  // Their e-mailed reminders (ADR 0049 amendment of 7 December 2026); administrators only.
+  { path: '/vehicle-paper-reminders', methods: { GET: 'vehiclePaperReminders.list' } },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
   { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },
@@ -721,6 +767,20 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/withholding-check-settings',
     methods: { GET: 'withholdingCheckSettings.get', PUT: 'withholdingCheckSettings.update' },
+  },
+  // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment). Entries are never
+  // changed; a deletion covers every payment to one company, whose number stays out of the URL.
+  {
+    path: '/counterparty-payments',
+    methods: { GET: 'counterpartyPayments.list', POST: 'counterpartyPayments.record' },
+  },
+  {
+    path: '/counterparty-payment-deletions',
+    methods: { POST: 'counterpartyPayments.deleteCompany' },
+  },
+  {
+    path: '/counterparty-payment-retention',
+    methods: { GET: 'counterpartyPaymentRetention.preview' },
   },
   // Expense receipts by photo (BC14, ADR 0037).
   {

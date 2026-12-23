@@ -15,6 +15,8 @@
 
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
+- Text encoding needs review: the archived copy itself holds replacement characters, so the lost characters need a new copy. Read affected characters (accents, §, °, €) in the official text.
+
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
 |---|---|---|---|---|
 | <a id="p-df435af32a95c2ef8d7f6993"></a>p-df435af32a95c2ef8d7f6993 |  |  | text-range | [HTML line 24, block 1 — HTML line 151, block 16](../../../../legal-sources/civil-code-1804-contracts-part.html#L24) |

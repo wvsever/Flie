@@ -25,6 +25,8 @@ def render_registry_entry(source, archive_sha256):
     if source["format"] in {"html", "pdf"}:
         fields.append(("ext", source["format"]))
     fields.append(("sha256", archive_sha256))
+    if "recopyOf" in source:
+        fields.append(("recopyOf", source["recopyOf"]["sourceId"]))
     prefix, suffix = "const sources = [\n", "];\n"
     entry = "  {\n" + "".join("    " + key + ": " + ts_string(value) + ",\n"
                               for key, value in fields) + "  },\n"

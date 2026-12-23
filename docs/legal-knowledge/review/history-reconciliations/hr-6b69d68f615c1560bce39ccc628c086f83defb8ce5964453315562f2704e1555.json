@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-5fce0cb67da1f6321a986b6b08dc4e6790723729b8a6a85fc35768c6ece7457e",
+        "assessmentSha256": "5fce0cb67da1f6321a986b6b08dc4e6790723729b8a6a85fc35768c6ece7457e",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-8032cd56aa593743f1da3db3-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      },
+      {
+        "assessmentId": "qa-a90eabbbea6d52410054a1921600bcadeb8454bac456881bdc38d8f2897b3b27",
+        "assessmentSha256": "a90eabbbea6d52410054a1921600bcadeb8454bac456881bdc38d8f2897b3b27",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "482cfc2426b856f111bf9631379f55acff4093a9775898eee74bf8af3648ca2b",
+    "propositionId": "lk-9aac156d-bae7-4a74-970a-bd61a285b1eb",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:43:49.363Z",
+        "disposition": "REJECT",
+        "itemSha256": "eb446cfb4ef941ba69ec0b8acfdc2521ad233b2ca04f686f4f6d4c714d70398b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T21:49:49Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "21b754edb72909078a1df5aed48c564fef4f270fd759fd0954d7088375332416",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-8032cd56aa593743f1da3db3-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "c05fb7edb5e50ae21bfa76965375c6c7d2516d6d31b635270f48edbb587b55b7",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-93dff139f42242841c395621",
+  "fence": 788,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "SCOPE", "EVIDENCE_AVAILABILITY", "MATERIALITY"],
+  "scope": "Energiedecreet art. 13.1.7: designated network staff establish energy fraud, archived Codex version 1413953 (from 2021-01-01).",
+  "conclusion": "The article supports detection, the findings report and the transfer to VEKA for art. 13.4.11, 1° to 4°. The same article limits entry to inhabited buildings to prior written consent, or prior written authorisation of the police court and then only between 5:00 and 21:00. The record omits this. Both reviews identify these safeguards and only one turned them into a finding, so they differ in grading and in the question answered. The MAJOR coverage finding is supported by the text and stays open. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the relevance rejection and grades the missing safeguards as MAJOR. The text supports that finding.",
+    "docs/legal-knowledge/review/results/lp-8032cd56aa593743f1da3db3-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Describes the same safeguards in its notes without a finding, and withholds a pass for present force. Its silence in the findings does not weaken the MAJOR finding of the other review."
+  },
+  "evidence": [
+    {
+      "passageId": "p-b4defe7d5b5c1b4072f362bf",
+      "passageSha256": "5a5df4941d6913acb1497990c87ec7b13332e4b33acb845cc82d2136d4e952cf",
+      "provision": "Energiedecreet art. 13.1.7",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1413953"
+    }
+  ],
+  "blockers": []
+}

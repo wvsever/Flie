@@ -1,0 +1,1315 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca484110af8b1e98441d4d39",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "4af870e898d8555ff311aa9a7b644ffb8eddeba8",
+  "startedAt": "2026-12-23T08:59:54Z",
+  "completedAt": "2026-12-23T09:17:48Z",
+  "assigned": [
+    "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+    "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+    "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+    "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+    "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+    "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+    "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+    "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+    "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-45aa47c3-86de-4877-b4cf-4cc3ce57ad33",
+      "inputSha256": "e0d2ad74330dc3bb3affa78ec8243cc1d8944b25665b732eab7be5db12beedb6",
+      "outputSha256": "5cecc7569718867233d2062ba749fea808079a9bd542f6df075160f1c2cd4d98",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "missingSource": "Verify other soil-use restrictions, definitions and applicable site facts; complete official commencement/amendment chain.",
+          "evidenceIds": ["e1"],
+          "explanation": "[gpt62-20261217-vlarebo-a9 f1] The prohibition is purpose-specific: mixing different environmental-quality batches during or after excavation to obtain an otherwise disallowed use. It is not a blanket prohibition on mixing.",
+          "resolutionNote": "The action and a new condition state every element of the purpose-specific art. 160 prohibition (several batches, different environmental quality, during or after excavation, intention to obtain a use not allowed for the unmixed soil through lower concentrations) and say that mixing without that purpose is not covered; the art. 159 chapter scope (as soil, structural soil use, form-stable product) is now quoted. Use conditions of art. 161 are left to separate records.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "explanation": "[chatgpt-20261220-1724-c9e8 f1] Article 159 limits chapter scope to use as soil, structural soil use and form-stable products. Preserve that boundary and distinguish the intentional mixing prohibition from general quality thresholds.",
+          "resolutionNote": "The action and a new condition state every element of the purpose-specific art. 160 prohibition (several batches, different environmental quality, during or after excavation, intention to obtain a use not allowed for the unmixed soil through lower concentrations) and say that mixing without that purpose is not covered; the art. 159 chapter scope (as soil, structural soil use, form-stable product) is now quoted. Use conditions of art. 161 are left to separate records.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "BOUNDED",
+          "missingSource": "Authoritative amendment chain, operative Bodemdecreet provisions and Annex V version; complete applicability to intended use and material type.",
+          "evidenceIds": ["e1"],
+          "explanation": "[chatgpt-20261220-1724-c9e8 f2] The 2019 archived article version does not alone establish current temporal applicability.",
+          "resolutionNote": "The archived Codex consolidation lists art. 160 and art. 159 only in versions from 1 April 2019 without end date while holding other versions up to 23 January 2025; the limitation says so, names the Codex as non-authentic, and keeps the authentic Gazette text, later amendments and the Bodemdecreet chain unknown.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "missingSource": "Authentic commencement and amendment chain for art. 160 and enabling Bodemdecreet provisions; complete material scope and relevant permitted processing rules.",
+          "evidenceIds": ["e1"],
+          "explanation": "[gpt62-lr7c-20261220-1731-a7c9 f1] The prohibition specifically requires different environmental quality and the purpose of obtaining an otherwise prohibited use method through lower concentrations during or after excavation. The narrow claim accurately preserves these elements. Articles 159 and 161 show the distinct uses and technical conditions; legitimate soil treatment or physical separation should not be equated automatically with evasion. Authentic temporal coverage and Bodemdecreet context are still unresolved.",
+          "resolutionNote": "The action and a new condition state every element of the purpose-specific art. 160 prohibition (several batches, different environmental quality, during or after excavation, intention to obtain a use not allowed for the unmixed soil through lower concentrations) and say that mixing without that purpose is not covered; the art. 159 chapter scope (as soil, structural soil use, form-stable product) is now quoted. Use conditions of art. 161 are left to separate records.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3a53afd7249bb400305329b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec5af8153da5412d4e43dc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREBO art. 159-160 and of the Flemish Government decree of 21 September 2018",
+        "Bodemdecreet enabling provisions"
+      ],
+      "notes": "LR5 improvement 2026-12-23: art. 159 scope quoted, all elements of the art. 160 purpose test stated, archived version status and unknown temporal limits recorded."
+    },
+    {
+      "propositionId": "lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a",
+      "inputSha256": "4101ed5e10fb64068efc7e53e19ee010726e66b1abf0da284be7569890e3c5b2",
+      "outputSha256": "2950535eefa6afd48e8e629dd0d4a5959ec521fc1541467e3bde40c4b867b606",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "missingSource": "Verify scope of article 173/1 versus direct article 190 notification; independent declaration duty survives on the wording.",
+          "evidenceIds": ["e1"],
+          "explanation": "[gpt62-20261217-vlarebo-a9 f1] The quoted derogation is strictly less than 3.5 tonnes maximum authorised mass of vehicle or combination, not actual load weight; it waives notification under article 173/1 §1, not other duties.",
+          "resolutionNote": "A condition now states that the threshold is the maximum authorised mass of the vehicle or combination (strictly below 3.5 tonnes), not the actual load, and that only the § 1 transport notification is lifted.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "explanation": "[chatgpt-20261220-1724-c9e8 f1] Expressly confine the exception to the transport-notification requirement of art. 173/1 section 1; the independent technical-report, declaration and quantity-report duties are not established as waived.",
+          "resolutionNote": "Conditions now name the two § 1 situations (art. 190, § 2 route and art. 200 route) and state that § 2 does not lift art. 174/1 registration of contractor and carrier, the technical-report regime or the building owner's declaration; whether the art. 200 after-works quantity report is also lifted is recorded as unknown.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "BOUNDED",
+          "missingSource": "Current authoritative versions of arts. 173/1, 190 and 200; interaction with separate post-works quantity report and other reporting obligations.",
+          "evidenceIds": ["e1"],
+          "explanation": "[chatgpt-20261220-1724-c9e8 f2] Current operative version and related transport provisions require authoritative temporal verification.",
+          "resolutionNote": "The limitation records that art. 173/1 is archived only in Codex version 1356545 from 1 April 2019 without end date and art. 200 in version 1520657 from 23 January 2025, that the Codex is not the authentic Gazette text, and that later amendments stay unknown; the art. 200 second-paragraph interaction is kept open.",
+          "resolutionEvidence": ["e1", "e4", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "missingSource": "Authentic amendment and commencement verification; authoritative clarification of relationship between art. 173/1 §2 and art. 200 second paragraph.",
+          "evidenceIds": ["e1"],
+          "explanation": "[gpt62-lr7c-20261220-1731-a7c9 f1] The strict threshold concerns the maximum authorised mass of the vehicle or combination, not actual load. The exemption derogates from both pathways of §1, namely art. 190 §2 for delayed technical reports and art. 200 for no-report works. It does not on its own waive operator registration under art. 174/1, the building-owner declaration or the separate after-works quantity report. Explicitly delimit the exception; the latter report's interaction remains unresolved.",
+          "resolutionNote": "Conditions now name the two § 1 situations (art. 190, § 2 route and art. 200 route) and state that § 2 does not lift art. 174/1 registration of contractor and carrier, the technical-report regime or the building owner's declaration; whether the art. 200 after-works quantity report is also lifted is recorded as unknown.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that only the par. 1 notification is waived.",
+          "explanation": "[run-lr5-opus-w17-f3df-a f1] The exemption covers only the transport notification to the recognised soil management organisation under Art. 173/1 par. 1; it does not lift the technical-report or other traceability duties. The record could say so explicitly.",
+          "resolutionNote": "Conditions now name the two § 1 situations (art. 190, § 2 route and art. 200 route) and state that § 2 does not lift art. 174/1 registration of contractor and carrier, the technical-report regime or the building owner's declaration; whether the art. 200 after-works quantity report is also lifted is recorded as unknown.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition stating the two §1 situations and the §1 evidence (p-8aa9def2dcd80669b66cd5f3).",
+          "explanation": "[run-lr5-opus-w17-f3df-b f1] The derogation in §2 reaches only the notification duty of art. 173/1 §1. That duty covers works whose technical report is drawn up only after the works, at an intermediate storage site, soil-cleaning centre or sludge installation, and works needing no technical report. The record names §1 but does not state this scope.",
+          "resolutionNote": "A condition states the two § 1 situations with the § 1 quotations (p-8aa9def2dcd80669b66cd5f3).",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f7",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add EXCEPTION_TO relationships to the active art. 173/1, § 1 reporting records.",
+          "explanation": "[claude-w25-rev-a f1] The exception names art. 173/1, § 1 but has no EXCEPTION_TO link to the active atomic § 1 records (lk-8a600daa-36c3-4f97-9be4-e180f6b4565d, lk-706711d3-e828-4e53-9730-a88642876483).",
+          "resolutionNote": "Added EXCEPTION_TO relationships to the two active art. 173/1, § 1 records lk-8a600daa-36c3-4f97-9be4-e180f6b4565d and lk-706711d3-e828-4e53-9730-a88642876483, evidenced by 'In afwijking van paragraaf 1'.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f8",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: works contractor (uitvoerder van de werken) otherwise required to notify the transport under art. 173/1 par. 1; note that art. 174/1 registration of contractor and transporter is unaffected.",
+          "explanation": "[claude-w25-rev-b f1] Art. 173/1 is impersonal; the transport notification from which par. 2 derogates is made by the works contractor (uitvoerder van de werken) under art. 200 (version from 2025-01-23) and art. 173/1 par. 1, not by the transporter. The transporter keeps its separate registration duty under art. 174/1, which par. 2 does not lift.",
+          "resolutionNote": "Actor changed from the transporter to the works contractor whose transport would otherwise be notified; art. 200 names the works contractor as notifier, and art. 174/1 registration of contractor and carrier is stated as unaffected.",
+          "resolutionEvidence": ["e1", "e4", "e6"]
+        },
+        {
+          "id": "f9",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add EXCEPTION_TO relationships to the ACTIVE art. 173/1 par. 1 obligation records.",
+          "explanation": "[claude-w25-rev-b f2] This exception record has no EXCEPTION_TO relationship to the obligation records it qualifies (lk-706711d3-e828-4e53-9730-a88642876483 and lk-8a600daa-36c3-4f97-9be4-e180f6b4565d, both art. 173/1 par. 1).",
+          "resolutionNote": "Added EXCEPTION_TO relationships to the two active art. 173/1, § 1 records lk-8a600daa-36c3-4f97-9be4-e180f6b4565d and lk-706711d3-e828-4e53-9730-a88642876483, evidenced by 'In afwijking van paragraaf 1'.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f6596f4517a004d3865321",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREBO art. 173/1 and art. 200 and their amending decrees"
+      ],
+      "notes": "LR5 improvement 2026-12-23: actor works contractor; § 1 situations and mass test stated; derogation delimited against art. 174/1, the building owner's declaration and the open art. 200 quantity report; EXCEPTION_TO lk-8a600daa and lk-706711d3; schema 1.2.0 for relationships."
+    },
+    {
+      "propositionId": "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+      "inputSha256": "118bcfd9a5b1f3504cea278061a8f7c97d672502fefa840a077c3d3a87b5c912",
+      "outputSha256": "c6a106ce1521264ba8658c36711af59ff228cfcfd605c31f6ae2212190a5b585",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Record the Article 5(5) transition and category-specific scope separately from the Article 4(5) immediate-check exception; do not infer a general exemption from prompt repair or ordinary maintenance duties.",
+          "explanation": "[chatgpt-20261220-1724-lr7c-8e26e f1] Article 5(5) disapplies Article 5(1) and (6) for operators of Article 5(3)(b) and (c) mobile equipment until 12 March 2027. The record mentions immediate post-repair verification for mobile equipment but omits this material transitional qualification to its Article 5(1) trigger, which can mislead construction machinery compliance scheduling.",
+          "resolutionNote": "Added the Art. 5(5) transition (until 12 March 2027 Art. 5(1) and (6) do not apply to operators of Art. 5(3)(b) and (c) mobile equipment, so the post-repair check does not arise for them before then), named the categories, kept the immediate-check rule separate as an exception for Art. 5(3)(a)-(c) only, and recorded the Art. 4(5) certified-person wording against the Art. 5(4) training-attestation rule as an open question without substituting one for the other.",
+          "resolutionEvidence": ["e1", "e2", "e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite Article 5(1)-(5); state relevant thresholds/exemptions or link a verified scope proposition, specify mobile categories and transitional date; distinguish Article 4(5) post-repair qualification from Article 5(4).",
+          "explanation": "[chatgpt-independent-20261214-1746 f1] Article 4(5) is conditional on Article 5(1); Article 5(5) suspends that obligation for operators of Article 5(3)(b),(c) equipment until 12 March 2027. The record leaves the actual temporal scope unspecified. Article 5(3)-(4) and Article 10 also distinguish ordinary checks and training attestations; do not silently substitute the latter for Article 4(5)'s certified-person wording.",
+          "resolutionNote": "The condition now binds the Art. 5(1) trigger (5 t CO2-eq or 1 kg Annex II part 1 gases, not in foams; hermetic and switchgear exemptions) with a DEPENDS_ON link to lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e, adds the Art. 5(5) transition and the mobile categories, and keeps the Art. 4(5)/5(4) qualification interaction explicitly unknown.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "missingSource": "Current consolidated and authentic Articles 4, 5 and 10; applicable certification/training implementing measures and current Belgian certification arrangements.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind the exact Article 5 eligibility and transition, name the mobile categories, and verify the Article 4(5)/5(4)/10 qualification interaction before operational use.",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f1] The cited timing rule is accurate, but the record lacks Article 5(1) thresholds and hermetic/switchgear exemptions and Article 5(5) transition for mobile categories (b)-(c). The immediate-check exception covers only Article 5(3)(a)-(c). Article 5(4) training-attestation wording must be reconciled with the explicit Article 4(5) certified-person wording; do not silently substitute one for the other.",
+          "resolutionNote": "Added the Art. 5(5) transition (until 12 March 2027 Art. 5(1) and (6) do not apply to operators of Art. 5(3)(b) and (c) mobile equipment, so the post-repair check does not arise for them before then), named the categories, kept the immediate-check rule separate as an exception for Art. 5(3)(a)-(c) only, and recorded the Art. 4(5) certified-person wording against the Art. 5(4) training-attestation rule as an open question without substituting one for the other.",
+          "resolutionEvidence": ["e1", "e2", "e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "resolution": "BOUNDED",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f2] Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. Article 5(5) excludes operators of mobile equipment under Article 5(3)(b)-(c) from paragraphs 1 and 6 until 12 March 2027; as-of applicability cannot ignore the transition.",
+          "resolutionNote": "The limitation states that the archived source is the Dutch consolidated text of 20 February 2024 and that the authentic Official Journal text, later amendments and implementing or national rules stay unknown; the Art. 5(5) transition is now stated.",
+          "resolutionEvidence": ["e1", "e4"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add the Art. 5(5) transitional date as a limitation, with a quotation, and a DEPENDS_ON link to the Art. 5(1) leak-check trigger record.",
+          "explanation": "[claude-w25-rev-a f1] Art. 5(5): until 12 March 2027 Art. 5(1) and (6) do not apply to operators of mobile equipment under Art. 5(3)(b) and (c), which includes non-road mobile machinery used for construction; the post-repair check therefore does not arise for them before that date. The condition captures this only implicitly.",
+          "resolutionNote": "The Art. 5(5) transitional date is quoted and stated in a condition, with a DEPENDS_ON link to the Art. 5(1) trigger record.",
+          "resolutionEvidence": ["e4", "e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb099de30b055b5ccf975f9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text and amendments of Regulation (EU) 2024/573",
+        "Implementing Regulation (EU) 2024/2215 certification rules (not read for this record)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: Art. 5(1) trigger and exemptions bound, Art. 5(5) transition and mobile categories added, Art. 4(5)/5(4) qualification left open; DEPENDS_ON lk-b271f4ad; schema 1.2.0 for relationships."
+    },
+    {
+      "propositionId": "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+      "inputSha256": "bc21646bb1ab519c6ffd7e8b97f25e1986a04a829257f738183625b3201c60e6",
+      "outputSha256": "6c26059180c656f85cce299957d2a1a4dd52d0bf9e815e1944fc35918ec7c9fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that sentence as evidence.",
+          "explanation": "[run-lr5-opus-w16-a886-b f1] The duty to provide justifying evidence on request is stated but not quoted; the sentence 'In dergelijke gevallen verstrekt de gebruiker ... op verzoek bewijsmateriaal ter rechtvaardiging van het gebruik' is in the cited passage.",
+          "resolutionNote": "Quoted the Art. 13(7) sentence on the user's duty to provide justifying evidence on request (e5) and cited it for the exception; the text no longer refers to a 'surrounding provision'.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Replace virgin-only scope with exact reclaimed/recycled test and add evidence for the proof condition and user obligation on request.",
+          "explanation": "[chatgpt-independent-20261214-1746 f1] Article 13(7) restricts all SF6 not reclaimed or recycled, not merely gas described as virgin. The exception must be proved; user must supply evidence on request. The record mentions evidence but does not quote the intervening proof obligation.",
+          "resolutionNote": "Replaced 'virgin SF6' by the exact Art. 13(7) test (SF6 not reclaimed or recycled), stated that the alternatives must be shown and quoted the on-request evidence duty; the military exclusion is a separate exception.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "BOUNDED",
+          "missingSource": "Current authentic Article 13(7), amendment and derogation chain; applicable equipment definitions.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Verify the authentic current legal version, preserve the future start and exact alternatives, and identify any relevant amendments before activation.",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f1] The archived paragraph supports the 2035 restriction, technical impossibility and emergency unavailability alternatives, on-request evidence, and military exclusion. No material contradiction in that text was established. The future provision and exact current version have not been independently bound through the applicable amendment chain; do not turn it into a present prohibition.",
+          "resolutionNote": "Timing states the 1 January 2035 start and that the rule is not in force on 23 December 2026; the limitation keeps the authentic Official Journal text and later amendments unknown. No contradiction in the archived text was found.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "rootCause": "EXTRACTION",
+          "proposedCorrection": "Add that sentence of Art. 13(7) as an evidence quotation for the exception.",
+          "explanation": "[claude-w25-rev-a f1] The exception text states the user's duty to provide justifying evidence on request, but no evidence item quotes it (\"In dergelijke gevallen verstrekt de gebruiker de bevoegde autoriteit van de betrokken lidstaat of de Commissie op verzoek bewijsmateriaal ter rechtvaardiging van het gebruik.\").",
+          "resolutionNote": "Quoted the Art. 13(7) sentence on the user's duty to provide justifying evidence on request (e5) and cited it for the exception; the text no longer refers to a 'surrounding provision'.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "resolution": "RESOLVED",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Quote the Art. 13(7) evidence sentence and cite it for the exception.",
+          "explanation": "[claude-w25-rev-b f1] The record says evidence is required on request \"under surrounding provision\"; that duty is in Art. 13(7) itself (In dergelijke gevallen verstrekt de gebruiker ... op verzoek bewijsmateriaal) but is not quoted.",
+          "resolutionNote": "Quoted the Art. 13(7) sentence on the user's duty to provide justifying evidence on request (e5) and cited it for the exception; the text no longer refers to a 'surrounding provision'.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa659c85502089811022d3b2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text and amendments of Regulation (EU) 2024/573"
+      ],
+      "notes": "LR5 improvement 2026-12-23: exact Art. 13(7) reclaimed/recycled test, on-request evidence sentence quoted, military exclusion separated."
+    },
+    {
+      "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+      "inputSha256": "6383021af782890bc7e084f3dbc6b9dc37f1b8c9f20b45848d99dd585bb45e5e",
+      "outputSha256": "6ea57ac5f068256e19f0d4b9289a0ffddbe5979b02a2b9ab61320e4de5fc51fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind the listing to Article 11(1), preserve the applicable Article 11 exceptions and actual derogation requirement, and keep Article 13(19) commissioning and evidence retention separate.",
+          "explanation": "[chatgpt-20261220-1724-lr7c-8e26e f1] The action is a market restriction under Annex IV point 9(b), but the only specified exception is site safety. Article 11(1) excludes military equipment, Article 11(2) provides the qualifying ecodesign exception, and Article 11(5) allows specific implementing-act derogations. The generic instruction to assess other derogations is not an operational representation of these scope limitations.",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Article 11(1) military and repair-part derogations and the Article 11(2) ecodesign exemption as exceptions, citing Article 11.",
+          "explanation": "[run-lr5-opus-w16-a886-a f1] Article 11 adds derogations not listed in exceptions: military equipment is exempt, parts needed to repair or service existing Annex IV equipment may be placed on the market if capacity, charge and GWP do not increase (art. 11(1) second subparagraph), and art. 11(2) exempts equipment shown under ecodesign requirements to have lower lifecycle CO2-eq emissions; art. 11(1) last subparagraph requires proof of lawful earlier placing for supply more than one year after the date. The limitation flags Article 11 for verification, so this does not block.",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention footnote (1) and state the Article 11(1) placing-on-the-market prohibition; name Article 11(1) military, 11(2) ecodesign and 11(5) implementing-act exemptions.",
+          "explanation": "[run-lr5-opus-w16-a886-b f1] Annex IV footnote (1) to point 9 treats fixed heat pumps and double-duct air-conditioning equipment as 'split' (category 9); this affects which equipment falls under point 9(b) and is not mentioned. The action also says 'lists ... for restriction' rather than the Article 11(1) prohibition on placing on the market.",
+          "resolutionNote": "Added Annex IV footnote (1) to point 9 (fixed heat pumps and double-duct equipment treated as split) as a quoted condition, the split-system definition and the point 9 heading; the action now states the Article 11(1) prohibition and the Article 11 exemptions are named.",
+          "resolutionEvidence": ["e14", "e13", "e15", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "BOUNDED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite Article 11(1), explicitly distinguish placing on market from subsequent sale and commissioning; record military, ecodesign, qualifying repair-parts and Commission-authorised exemptions with their conditions. Commission Implementing Regulation (EU) 2026/2486 authorises a specific point 9(b) exemption for qualifying labelled indoor double-ducted air-to-water monoblock heat-pump systems; acquire its authentic text and verify its duration and conditions before treating the rule as complete.",
+          "explanation": "[chatgpt-independent-20261214-1746 f1] Annex IV row and date are correct, but the proposition does not bind the actual market prohibition and applicable derogations in Article 11(1), (2), (5). Commission Implementing Regulation (EU) 2026/2486 authorises a specific point 9(b) exemption for qualifying labelled indoor double-ducted air-to-water monoblock heat-pump systems; acquire its authentic text and verify its duration and conditions before treating the rule as complete.",
+          "resolutionNote": "Article 11(1), (2) and (5) exemptions are now quoted and stated. Commission Implementing Regulation (EU) 2026/2486 is not archived; the record names it as reported and listed for acquisition, keeps its point, scope, conditions and period unknown and says it is not a general derogation.",
+          "resolutionEvidence": ["e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "missingSource": "Current Annex IV 9(b) and Article 11, ecodesign determinations, applicable Article 11(5) implementing exemptions and equipment classification.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind Article 11 and express the military, ecodesign, parts and implemented exemption conditions; preserve the distinction from Article 13(19).",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f1] The equipment class, inclusive 12 kW and GWP 150 boundaries, date and site-safety exception match Annex IV. A general instruction to assess other derogations does not encode the Article 11(1) military exclusion, Article 11(2) ecodesign exception or Article 11(5) exceptional implementing exemptions. Repair/service parts have a separate restricted exception. Market placement and commissioning are distinct acts.",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "resolution": "BOUNDED",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f2] Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. Annex IV 9(b) states 1 January 2027; not in effect for this product category on 20 December 2026 according to the archive.",
+          "resolutionNote": "The limitation states that the archived source is the EUR-Lex Dutch consolidated text of 20 February 2024 with corrigenda markers and that the authentic Official Journal text and later amendments or corrigenda stay unknown; timing states the date and, where relevant, that it has not yet been reached on 23 December 2026, and names the earlier category-specific steps.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Restate the action as the Article 11(1) prohibition: from 1 January 2027 placing on the market of the products and equipment of Annex IV point 9(b), including their parts, is prohibited, and add the Article 11(1) first-subparagraph quotation as evidence. Add as exceptions, each with a quotation: military equipment (Art. 11(1)); parts needed to repair or service existing Annex IV equipment provided the repair or service does not increase capacity, F-gas quantity or GWP (Art. 11(1) second subparagraph, a-c); equipment with lower life-cycle CO2-eq emissions under Directive 2009/125/EC ecodesign requirements (Art. 11(2)); and note the Commission's time-limited implementing-act exemptions (Art. 11(5)). Keep the on-site safety exception.",
+          "explanation": "[claude-w25-rev-a f1] The record cites only the Annex IV point 9(b) list entry and its date; the binding prohibition is in Article 11(1) (\"Het in de handel brengen van de in bijlage IV vermelde producten, met inbegrip van onderdelen daarvan, en apparatuur, met een vrijstelling voor militaire apparatuur, is met ingang van de in die bijlage vastgestelde datum verboden\"), which is neither quoted nor stated, so the action only says the point 'lists' or 'restricts' equipment. As a result the record omits that parts are covered and omits the same-article exceptions: military equipment, repair/service parts for existing equipment (Art. 11(1) second subparagraph a-c) and the ecodesign life-cycle exemption (Art. 11(2)); 'assess other Article 11 derogations' does not state them.",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f8",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add the footnote (1) scope note to point 9, with a quotation, to the conditions or limitations.",
+          "explanation": "[claude-w25-rev-a f2] Annex IV footnote (1) to point 9 provides that, for the purposes of the Regulation, \"vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen\" are considered 'split' (category 9) and subject to the same requirements; the record does not mention this scope extension.",
+          "resolutionNote": "Added Annex IV footnote (1) to point 9 (fixed heat pumps and double-duct equipment treated as split) as a quoted condition, the split-system definition and the point 9 heading; the action now states the Article 11(1) prohibition and the Article 11 exemptions are named.",
+          "resolutionEvidence": ["e14", "e13", "e15", "e3"]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add Art. 11(1) evidence (first subparagraph with military exemption, second subparagraph repair/service parts with conditions a-c) and Art. 11(2); state the action as \"Do not place on the market from <date> ...\"; list the military, parts and ecodesign exceptions, mention the Art. 11(5) implementing-act exemption, and keep Art. 13(19) commissioning as a separate linked record (as done in lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b and lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009).",
+          "explanation": "[claude-w25-rev-b f1] The record is a prohibition with actor \"person placing covered equipment on market\", but cites only Annex IV point 9(b) and its date; its action merely says the point \"lists ... for restriction\". Article 11(1) first subparagraph (p-72af2cdf20072e9576b288ef) is the operative prohibition on placing on the market, with the military exemption, the repair/service-parts derogation (points a-c) and the one-year proof rule; Art. 11(2) ecodesign exclusion and Art. 11(5) Commission exemptions also apply. Annex IV alone states no prohibition and no actor. The modality, actor and the express exceptions are therefore unsupported by the evidence and the exceptions field only says \"assess other Article 11 derogations\".",
+          "resolutionNote": "Article 11(1) first and second subparagraphs, Article 11(2) and 11(5) are now quoted, the action states 'Do not place on the market from <date>', the actor rests on Article 11(1) and Article 3(6), and commissioning is kept as a separate rule (Article 13(19)).",
+          "resolutionEvidence": ["e3", "e4", "e7", "e8", "e11"]
+        },
+        {
+          "id": "f10",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add the footnote (1) scope note.",
+          "explanation": "[claude-w25-rev-b f2] Annex IV footnote (1) to point 9 treats fixed double-duct heat pumps and air-conditioning equipment as split (category 9); not mentioned.",
+          "resolutionNote": "Added Annex IV footnote (1) to point 9 (fixed heat pumps and double-duct equipment treated as split) as a quoted condition, the split-system definition and the point 9 heading; the action now states the Article 11(1) prohibition and the Article 11 exemptions are named.",
+          "resolutionEvidence": ["e14", "e13", "e15", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Commission Implementing Regulation (EU) 2026/2486 (not archived)",
+        "Authentic Official Journal text and amendments of Regulation (EU) 2024/573"
+      ],
+      "notes": "LR5 improvement 2026-12-23: rebuilt on Art. 11(1) after lk-c7a38e2d (point 9(f)) with Art. 11 exemptions, footnote (1), definitions and labelling; 2026/2486 kept unknown. Twin with the same unfixed defect: lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006 (point 9(c)), not assigned."
+    },
+    {
+      "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+      "inputSha256": "f5142a449ba41110b34b1b261d7b2f064376d084f6159793f119e3a80349e663",
+      "outputSha256": "9dc1be44397493fbd50111ebdcbc29682dfab55bd3759c5bf162571cf930dfe3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind the market listing to Article 11 and explicitly represent its material exceptions; preserve the distinct date and gas scope and separate Article 13(19) commissioning.",
+          "explanation": "[chatgpt-20261220-1724-lr7c-8e26e f1] The Annex IV point 9(d) market listing is bounded by Article 11(1) military exemption, Article 11(2) qualifying ecodesign equipment and Article 11(5) actual implementing-act exemptions. These are not explicitly represented in the exception field; the generic reference to other derogations leaves materially incomplete operational scope.",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite Article 11(1), explicitly distinguish placing on market from subsequent sale and commissioning; record military, ecodesign, qualifying repair-parts and Commission-authorised exemptions with their conditions. Annex IV footnote 1 treats fixed double-duct heat pumps and air-conditioning equipment as split equipment; cite it and the category heading.",
+          "explanation": "[chatgpt-independent-20261214-1746 f1] Annex IV row and date are correct, but the proposition does not bind the actual market prohibition and applicable derogations in Article 11(1), (2), (5). Annex IV footnote 1 treats fixed double-duct heat pumps and air-conditioning equipment as split equipment; cite it and the category heading.",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Annex IV footnote (1) category note and the Article 11(1) military-equipment exemption.",
+          "explanation": "[run-lr5-opus-w16-e180-a f1] Annex IV point 9 footnote (1) treats fixed heat pumps and double-duct air conditioning as 'split' (category 9), and Article 11(1) exempts military equipment; neither is stated, though the record defers Article 11 to later checking.",
+          "resolutionNote": "Added Annex IV footnote (1) to point 9 and the point 9 heading as quoted evidence; the Article 11(1) military exemption is stated as a separate exception.",
+          "resolutionEvidence": ["e14", "e13", "e15", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the Article 11(1) military exemption, the repair-parts derogation, the Article 11(2) ecodesign exemption, the Article 11(5) implementing-act exemption and the one-year proof rule for later supply, and refer to the Article 12(15) label for equipment placed on the market under the safety exception.",
+          "explanation": "[run-lr5-opus-w16-e180-b f1] The exception list says only 'assess other Article 11 derogations'. Article 11 itself states them: military equipment is exempt (art. 11(1) first subparagraph), parts needed to repair or service existing Annex IV equipment may still be placed on the market if capacity, charge and GWP do not increase (art. 11(1) second subparagraph), equipment with lower lifecycle CO2-equivalent emissions under ecodesign requirements is exempt (art. 11(2)), and the Commission may grant an exemption of up to four years by implementing act (art. 11(5)). One year after the Annex IV date, further supply of stock is allowed only with proof that it was lawfully placed on the market before that date (art. 11(1), C2). Article 12(15) requires the safety-exception label for point 9(d).",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "missingSource": "Current Annex IV 9(d) and Article 11; ecodesign determinations and applicable Article 11(5) implementing exemptions.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Encode Article 11 exclusions and derogations and preserve earlier Annex IV 9(b)/(c) restrictions separately from 9(d).",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f1] The inclusive 12 kW threshold, all-F-gas scope, date and safety exception are supported. The general reference to other derogations leaves material Article 11 military, ecodesign and exceptional implementing exemptions unspecified; repair/service parts are separately conditioned. Earlier GWP-specific restrictions still operate before 2035.",
+          "resolutionNote": "Article 11 exclusions and derogations are encoded as separate quoted exceptions; the timing names the earlier 9(b) (2027) and 9(c) (2029) GWP-specific steps for the same capacity class as separate records.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e7", "e8"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "resolution": "BOUNDED",
+          "missingSource": "Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Verify the authentic legislative version and any applicable intervening measures; retain explicit temporal uncertainty until verified.",
+          "explanation": "[chatgpt-20261220-lr7c-8d29b4 f2] Authentic Official Journal text, corrigenda and amendment chain through 2026-12-20; archived consolidated text is informational and its registry validity interval is unset. Archived Annex IV 9(d) states 1 January 2035; preserve distinct 2027 and 2029 category-specific earlier restrictions.",
+          "resolutionNote": "The limitation states that the archived source is the EUR-Lex Dutch consolidated text of 20 February 2024 with corrigenda markers and that the authentic Official Journal text and later amendments or corrigenda stay unknown; timing states the date and, where relevant, that it has not yet been reached on 23 December 2026, and names the earlier category-specific steps.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Restate the action as the Article 11(1) prohibition: from 1 January 2035 placing on the market of the products and equipment of Annex IV point 9(d), including their parts, is prohibited, and add the Article 11(1) first-subparagraph quotation as evidence. Add as exceptions, each with a quotation: military equipment (Art. 11(1)); parts needed to repair or service existing Annex IV equipment provided the repair or service does not increase capacity, F-gas quantity or GWP (Art. 11(1) second subparagraph, a-c); equipment with lower life-cycle CO2-eq emissions under Directive 2009/125/EC ecodesign requirements (Art. 11(2)); and note the Commission's time-limited implementing-act exemptions (Art. 11(5)). Keep the on-site safety exception.",
+          "explanation": "[claude-w25-rev-a f1] The record cites only the Annex IV point 9(d) list entry and its date; the binding prohibition is in Article 11(1) (\"Het in de handel brengen van de in bijlage IV vermelde producten, met inbegrip van onderdelen daarvan, en apparatuur, met een vrijstelling voor militaire apparatuur, is met ingang van de in die bijlage vastgestelde datum verboden\"), which is neither quoted nor stated, so the action only says the point 'lists' or 'restricts' equipment. As a result the record omits that parts are covered and omits the same-article exceptions: military equipment, repair/service parts for existing equipment (Art. 11(1) second subparagraph a-c) and the ecodesign life-cycle exemption (Art. 11(2)); 'assess other Article 11 derogations' does not state them.",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f8",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add the footnote (1) scope note to point 9, with a quotation, to the conditions or limitations.",
+          "explanation": "[claude-w25-rev-a f2] Annex IV footnote (1) to point 9 provides that, for the purposes of the Regulation, \"vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen\" are considered 'split' (category 9) and subject to the same requirements; the record does not mention this scope extension.",
+          "resolutionNote": "Added Annex IV footnote (1) to point 9 and the point 9 heading as quoted evidence; the Article 11(1) military exemption is stated as a separate exception.",
+          "resolutionEvidence": ["e14", "e13", "e15", "e3"]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add Art. 11(1) evidence (first subparagraph with military exemption, second subparagraph repair/service parts with conditions a-c) and Art. 11(2); state the action as \"Do not place on the market from <date> ...\"; list the military, parts and ecodesign exceptions, mention the Art. 11(5) implementing-act exemption, and keep Art. 13(19) commissioning as a separate linked record (as done in lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b and lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009).",
+          "explanation": "[claude-w25-rev-b f1] The record is a prohibition with actor \"person placing covered equipment on market\", but cites only Annex IV point 9(d) and its date; its action merely says the point \"lists ... for restriction\". Article 11(1) first subparagraph (p-72af2cdf20072e9576b288ef) is the operative prohibition on placing on the market, with the military exemption, the repair/service-parts derogation (points a-c) and the one-year proof rule; Art. 11(2) ecodesign exclusion and Art. 11(5) Commission exemptions also apply. Annex IV alone states no prohibition and no actor. The modality, actor and the express exceptions are therefore unsupported by the evidence and the exceptions field only says \"assess other Article 11 derogations\".",
+          "resolutionNote": "Article 11(1) first and second subparagraphs, Article 11(2) and 11(5) are now quoted, the action states 'Do not place on the market from <date>', the actor rests on Article 11(1) and Article 3(6), and commissioning is kept as a separate rule (Article 13(19)).",
+          "resolutionEvidence": ["e3", "e4", "e7", "e8", "e11"]
+        },
+        {
+          "id": "f10",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add the footnote (1) scope note.",
+          "explanation": "[claude-w25-rev-b f2] Annex IV footnote (1) to point 9 treats fixed double-duct heat pumps and air-conditioning equipment as split (category 9); not mentioned.",
+          "resolutionNote": "Added Annex IV footnote (1) to point 9 and the point 9 heading as quoted evidence; the Article 11(1) military exemption is stated as a separate exception.",
+          "resolutionEvidence": ["e14", "e13", "e15", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text and amendments of Regulation (EU) 2024/573",
+        "Any Article 11(5) implementing acts for point 9(d)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: rebuilt on Art. 11(1) with Art. 11 exemptions, footnote (1), definitions, labelling and the earlier 9(b)/9(c) steps."
+    },
+    {
+      "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+      "inputSha256": "18680a78871f505fdcb86bdcea974b6257e60aa0f2b7994038be66895e836c6c",
+      "outputSha256": "fb318b7d1aca83cdd3276ece800fa268491619322a60a0807cfed0375c618373",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite Article 11(1), explicitly distinguish placing on market from subsequent sale and commissioning; record military, ecodesign, qualifying repair-parts and Commission-authorised exemptions with their conditions. Cite the stationary chiller category heading and point 7 opening words; do not conflate the 2027 GWP threshold with the 2032 all-F-gas restriction.",
+          "explanation": "[chatgpt-independent-20261214-1746 f1] Annex IV row and date are correct, but the proposition does not bind the actual market prohibition and applicable derogations in Article 11(1), (2), (5). Cite the stationary chiller category heading and point 7 opening words; do not conflate the 2027 GWP threshold with the 2032 all-F-gas restriction.",
+          "resolutionNote": "Article 11(1), (2) and (5) exemptions are quoted and stated; the point 7 heading ('Chillers die het volgende bevatten of nodig hebben voor hun werking:') and the Article 3 chiller definition are quoted, and the timing keeps the 2027 point 7(b) GWP-150 step separate from the 2032 all-F-gas step.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "missingSource": "Latest consolidated Annex IV and Article 11 version, any Article 11(5) implementing exemptions and ecodesign measures for the specific equipment",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] The generic instruction to assess other Article 11 derogations does not encode the general military, ecodesign and time-limited implementing exceptions. Explicitly connect the dated Annex IV rule to Article 11(1), preserve the distinct 2027 restriction and do not activate the 2032 ban now.",
+          "resolutionNote": "The dated Annex IV rule is now connected to Article 11(1); the 2027 point 7(b) step is named separately and the timing says the 2032 step is not in force on 23 December 2026; Article 11(5) implementing acts are not archived and none is assumed.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State exact prohibition, event and date; distinguish equipment operation, servicing and commissioning.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-7e4c f1] The action uses the vague 'restricts' rather than the Article 11(1) prohibition on placing covered equipment on the market from the Annex IV date.",
+          "resolutionNote": "The action now states the Article 11(1) prohibition on placing on the market from 1 January 2032 instead of 'restricts'; operation, servicing and commissioning are distinguished in the limitations.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e11", "e13"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Bind relevant general derogations and case-specific implementing exemptions as distinct conditions; do not imply a blanket safety or existing-equipment exemption.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-7e4c f2] Only the site-safety exception is formally represented; the general Article 11(1),(2),(5) exceptions and limited repair-parts route materially qualify the prohibition.",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Restate the action as the Article 11(1) prohibition: from 1 January 2032 placing on the market of the products and equipment of Annex IV point 7(c), including their parts, is prohibited, and add the Article 11(1) first-subparagraph quotation as evidence. Add as exceptions, each with a quotation: military equipment (Art. 11(1)); parts needed to repair or service existing Annex IV equipment provided the repair or service does not increase capacity, F-gas quantity or GWP (Art. 11(1) second subparagraph, a-c); equipment with lower life-cycle CO2-eq emissions under Directive 2009/125/EC ecodesign requirements (Art. 11(2)); and note the Commission's time-limited implementing-act exemptions (Art. 11(5)). Keep the on-site safety exception.",
+          "explanation": "[claude-w25-rev-a f1] The record cites only the Annex IV point 7(c) list entry and its date; the binding prohibition is in Article 11(1) (\"Het in de handel brengen van de in bijlage IV vermelde producten, met inbegrip van onderdelen daarvan, en apparatuur, met een vrijstelling voor militaire apparatuur, is met ingang van de in die bijlage vastgestelde datum verboden\"), which is neither quoted nor stated, so the action only says the point 'lists' or 'restricts' equipment. As a result the record omits that parts are covered and omits the same-article exceptions: military equipment, repair/service parts for existing equipment (Art. 11(1) second subparagraph a-c) and the ecodesign life-cycle exemption (Art. 11(2)); 'assess other Article 11 derogations' does not state them.",
+          "resolutionNote": "Rebuilt on Article 11(1) with its quotation: the action is now the placing-on-the-market prohibition from the Annex IV date, parts are stated as covered, and the military exemption, the repair/service-parts derogation, the Article 11(2) ecodesign exemption and the Article 11(5) implementing-act route (with Article 12(2) labelling) are separate quoted exceptions; the unlawful-placing and one-year proof rules, Article 3(6) and 3(42) definitions, Article 12(15) labelling and the separate Article 13(19) commissioning rule are added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add Art. 11(1) evidence (first subparagraph with military exemption, second subparagraph repair/service parts with conditions a-c) and Art. 11(2); state the action as \"Do not place on the market from <date> ...\"; list the military, parts and ecodesign exceptions, mention the Art. 11(5) implementing-act exemption, and keep Art. 13(19) commissioning as a separate linked record (as done in lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b and lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009).",
+          "explanation": "[claude-w25-rev-b f1] The record is a prohibition with actor \"person placing covered equipment on market\", but cites only Annex IV point 7(c) and its date; its action merely says the point \"lists ... for restriction\". Article 11(1) first subparagraph (p-72af2cdf20072e9576b288ef) is the operative prohibition on placing on the market, with the military exemption, the repair/service-parts derogation (points a-c) and the one-year proof rule; Art. 11(2) ecodesign exclusion and Art. 11(5) Commission exemptions also apply. Annex IV alone states no prohibition and no actor. The modality, actor and the express exceptions are therefore unsupported by the evidence and the exceptions field only says \"assess other Article 11 derogations\".",
+          "resolutionNote": "Article 11(1) first and second subparagraphs, Article 11(2) and 11(5) are now quoted, the action states 'Do not place on the market from <date>', the actor rests on Article 11(1) and Article 3(6), and commissioning is kept as a separate rule (Article 13(19)).",
+          "resolutionEvidence": ["e1", "e2", "e3", "e11", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Commission Implementing Regulation (EU) 2026/286 (not archived)",
+        "Authentic Official Journal text and amendments of Regulation (EU) 2024/573"
+      ],
+      "notes": "LR5 improvement 2026-12-23: rebuilt on Art. 11(1) after lk-c71e2a9b (point 7(d)) with the point 7 heading, chiller definition, Art. 11 exemptions and labelling; 7(b) step kept separate."
+    },
+    {
+      "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+      "inputSha256": "18d8dec33cb358202adb0f0fa9c1c9b572e26771b1bfc013c4aefa9ac9f67836",
+      "outputSha256": "a31147968ddf9c5d811f4bacd240c3d5ff432122637129dbd7170639f4af3b81",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "proposedCorrection": "Quote points (a)-(c), preserve the residual category and chiller exclusion, and cover Article 11(5) with exact evidence. Distinguish GWP threshold 750 in the safety exception from the ordinary threshold 150.",
+          "explanation": "[chatgpt-independent-20261214-1746 f1] The three repair-part eligibility conditions are accurately paraphrased but e5 ends before points (a)-(c). The provision also excludes chillers under the Annex IV point 8 heading and uses a residual 'other' category. Article 11(5) exemptions remain unresolved.",
+          "resolutionNote": "Article 11(1) points a) to c) are now quoted (e11-e13) and stated in the repair-parts exception; the point 8 heading excluding chillers and the residual 8(e) scope against points 8(a) to 8(d) are quoted; Article 11(5) is quoted with Article 12(2) labelling, no implementing act for 8(e) assumed; the 750 safety limit stays distinct from the ordinary 150 threshold.",
+          "resolutionEvidence": [
+            "e5",
+            "e7",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "missingSource": "Latest consolidated Annex IV and Article 11 text, actual implementing derogations under Article 11(5), applicable ecodesign and equipment classification evidence",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Preserve the residual stationary category (exclude chillers and distinguish earlier point 8 categories) and explicitly link Article 11(5) possible granted time-limited derogations. The GWP 750 safety limit is not an unlimited exemption and the 2030 scheduled prohibition is not currently applicable.",
+          "resolutionNote": "Residual category and chiller exclusion are stated with quotations, Article 11(5) is linked as a quoted exception and the 750 safety limit is described as a raised limit, not an unlimited exemption; the 2030 date is stated as the Annex IV date.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e7", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Bind the parent heading and exclusion/category decision rules, rather than assigning 2030 to all self-contained heat pumps.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-7e4c f1] Point 8(e) is residual within stationary self-contained AC/heat pumps excluding chillers, with distinct categories in 8(a)–(d). The formal action does not delimit this boundary sufficiently for applying the 2030 date.",
+          "resolutionNote": "The point 8 heading ('met uitzondering van chillers') is quoted and a condition states that 8(e) is read as the residual category beside points 8(a) to 8(d), with those points quoted; Annex IV footnote (1) moves fixed and double-duct units to point 9.",
+          "resolutionEvidence": ["e7", "e1", "e8", "e14", "e15", "e16"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Link the separate implementing exemption mechanism and verify any actual exemption rather than presuming one.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-7e4c f2] Article 11(5) permits specific Commission implementing exemptions for up to four years under stated conditions. The record's otherwise detailed exception set omits that route.",
+          "resolutionNote": "Added the Article 11(5) implementing-act exemption route (up to four years, only once adopted) with Article 12(2) labelling as a quoted exception; no implementing act exempting point 8(e) is in the saved sources and none is assumed.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that point 8 excludes chillers and point (e) covers equipment not in points (a)-(d).",
+          "explanation": "[run-lr5-opus-w16-d86f-a f1] Point 8(e) covers self-contained equipment other than chillers and other than that in points 8(a)-(d) (in practice above 50 kW); the record does not say so.",
+          "resolutionNote": "Title, action and conditions now state that 8(e) covers self-contained air conditioning and heat pumps other than chillers and other than equipment of points 8(a) to 8(d), with the point 8 heading quoted.",
+          "resolutionEvidence": ["e7", "e1", "e14", "e15", "e16"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the point 8 heading as evidence and state in the action and title that 8(e) covers self-contained air-conditioning equipment and heat pumps other than chillers and other than those in points 8(a)-(d).",
+          "explanation": "[claude-w25-rev-a f1] Annex IV point 8 reads \"Autonoom opererende klimaatregelingsapparatuur en warmtepompen, met uitzondering van chillers:\", so 8(e) does not cover chillers, which point 7 governs separately (for chillers above 12 kW only GWP 750 or more is banned, from 2027, under 7(d)). The record neither quotes nor states the chiller exclusion, so it can wrongly prohibit chillers above 12 kW with F-gases of GWP 150 to 749 from 2030.",
+          "resolutionNote": "Title, action and conditions now state that 8(e) covers self-contained air conditioning and heat pumps other than chillers and other than equipment of points 8(a) to 8(d), with the point 8 heading quoted.",
+          "resolutionEvidence": ["e7", "e1", "e14", "e15", "e16"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add Art. 11(5) as a limitation or exception with a quotation.",
+          "explanation": "[claude-w25-rev-a f2] The Commission's time-limited implementing-act exemption under Art. 11(5) is not mentioned.",
+          "resolutionNote": "Added the Article 11(5) implementing-act exemption route (up to four years, only once adopted) with Article 12(2) labelling as a quoted exception; no implementing act exempting point 8(e) is in the saved sources and none is assumed.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f8",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that 8(e) covers self-contained AC and heat pumps (not chillers) not falling under points 8(a)-(d), and quote the point 8 heading.",
+          "explanation": "[claude-w25-rev-b f1] Point 8(e) is the residual category of point 8 (\"andere\"), which excludes chillers (point 8 heading) and equipment covered by 8(a)-(d) (in practice self-contained units above 50 kW, which have the 2027 or 2032 dates when at most 50 kW). The record does not say so, so a reader could apply the 2030 date to a 12 kW monobloc.",
+          "resolutionNote": "Title, action and conditions now state that 8(e) covers self-contained air conditioning and heat pumps other than chillers and other than equipment of points 8(a) to 8(d), with the point 8 heading quoted.",
+          "resolutionEvidence": ["e7", "e1", "e14", "e15", "e16"]
+        },
+        {
+          "id": "f9",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add a reference to possible Art. 11(5) Commission exemptions.",
+          "explanation": "[claude-w25-rev-b f2] The Art. 11(5) implementing-act exemption (up to four years) is not mentioned.",
+          "resolutionNote": "Added the Article 11(5) implementing-act exemption route (up to four years, only once adopted) with Article 12(2) labelling as a quoted exception; no implementing act exempting point 8(e) is in the saved sources and none is assumed.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text and amendments of Regulation (EU) 2024/573",
+        "Any Article 11(5) implementing acts for point 8(e)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: point 8 heading and 8(a)-(d) boundaries quoted, residual 8(e) scope stated, footnote (1), Art. 11(1) a-c and Art. 11(5) added; secondOpinions kept."
+    },
+    {
+      "propositionId": "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+      "inputSha256": "9bc621938ec9d5a50d53429eb3e0601c1d793f4606b81b3323e647d1ac5c4a33",
+      "outputSha256": "fda0c1e2594bb671ea60c94820de4d1762884fccd0736268dc564d19ef220a68",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "BOUNDED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite Article 20(4)(a), validity paragraph and (5); reconcile corrected language versions and monitor COM(2025)501 without treating proposal as binding.",
+          "explanation": "[chatgpt-independent-20261214-1746 f1] Article 22(1) refers to Article 20(4)-(5); valid Commission-validated F-gas Portal registration at import/export is the licence, not a separate licence document. Temporary storage has the UCC meaning. The archived corrected Dutch text omits 'whose functioning relies upon' present in the original English; verify the authentic corrigenda before expanding scope.",
+          "resolutionNote": "Article 20(4)(a), the validity paragraph and Article 20(5) are now quoted and linked. Other language versions of Article 22(1) are not archived and are not compared (limitation); the amending act under procedure 2025/0130(COD) is not archived and is kept unknown, not treated as binding.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 20(4)-(5) context and a DEPENDS_ON link to the portal registration record; name the article, the application date (11 March 2024) and that temporary storage is as defined in art. 5(17) of Regulation 952/2013.",
+          "explanation": "[run-lr5-opus-w16-51f5-a f1] Art. 20(5) of Regulation 2024/573 provides that a valid F-gas portal registration at the time of import or export constitutes the licence required by art. 22; without that link the record suggests a separately issued licence. A sibling record on portal registration (lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004) exists but is not linked.",
+          "resolutionNote": "Added a DEPENDS_ON relationship to the Portal registration record lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004 and the Article 20(4)-(5) quotations; the title names Article 22(1).",
+          "resolutionEvidence": ["e1", "e3", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the licence is a valid, Commission-validated F-gas portal registration (art. 20(4)-(5)).",
+          "explanation": "[run-lr5-opus-w16-51f5-b f1] Art. 20(5) of Regulation 2024/573 says the licence required by art. 22 is a valid F-gas portal registration at the time of import or export, and art. 20(4)(a) requires that registration before importing or exporting; the record does not say what the 'licence' is.",
+          "resolutionNote": "Added a DEPENDS_ON relationship to the Portal registration record lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004 and the Article 20(4)-(5) quotations; the title names Article 22(1).",
+          "resolutionEvidence": ["e1", "e3", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State 'art. 22(1)' in the title and limit the personal-belongings exception to products and equipment.",
+          "explanation": "[run-lr5-opus-w16-51f5-b f2] The personal-belongings exclusion covers products and equipment only, not bulk gases; the title lacks an article reference.",
+          "resolutionNote": "Temporary storage and personal belongings are separate exceptions; the personal-belongings exclusion is limited to products and equipment and does not cover bulk F-gases.",
+          "resolutionEvidence": ["e1", "e2", "e5"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "BOUNDED",
+          "missingSource": "Current Article 20 registration implementing rules, exact customs temporary-storage definition under Union Customs Code Article 5(17) and amendment history",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Resolve the specified material context or source-version gap before promotion.",
+          "explanation": "[chatgpt-20261220-1724-lr7c-f93b f1] Explicitly identify valid Commission-validated F-gas portal registration at import or export as the Article 22 licence. Bound the personal-effects exception to products/equipment and distinguish separate quota and export prohibition obligations.",
+          "resolutionNote": "The licence is identified as valid Portal registration and the personal-effects exception is bounded to products and equipment; quota and export-prohibition obligations are named as separate. The Article 20 implementing rules (Regulation 2024/2473), the Union Customs Code definition and later amendments are not archived and stay unknown.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e5"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Include the qualified declarant fallback at customs controls, not a universal declarant duty.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-7e4c f1] Article 23(10) expressly includes the declarant when the importer is unavailable, which the actor omits.",
+          "resolutionNote": "The actor now includes the Article 23(10) fallback: during controls the importer or, where not available, the declarant, or the exporter provides the licence; no general declarant duty is stated.",
+          "resolutionEvidence": ["e6"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Separate temporary storage and personal effects; explicitly bind the latter to products/equipment.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-7e4c f2] The personal-effects exception in Article 22(1) applies to products and equipment, not indiscriminately to all fluorinated gas imports or exports.",
+          "resolutionNote": "Temporary storage and personal belongings are separate exceptions; the personal-belongings exclusion is limited to products and equipment and does not cover bulk F-gases.",
+          "resolutionEvidence": ["e1", "e2", "e5"]
+        },
+        {
+          "id": "f8",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link validated registration and validity at the transaction time, retaining the legal licence wording.",
+          "explanation": "[chatgpt-lr7c-20261220-1725-7e4c f3] Article 20(5) defines the required licence as valid F-gas Portal registration at import/export. The action omits this central operational fact despite Article 22's cross-reference.",
+          "resolutionNote": "The licence is identified as a valid Commission-validated F-gas Portal registration at the time of import or export (Article 20(4)-(5)) and the legal 'licence' wording is retained; quota, the Article 22(3) export prohibition and Article 23 customs data are named as separate obligations.",
+          "resolutionEvidence": ["e1", "e3", "e4"]
+        },
+        {
+          "id": "f9",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add Art. 20(5) as a quoted condition or limitation and a DEPENDS_ON link to lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004.",
+          "explanation": "[claude-w25-rev-a f1] Art. 22(1) requires the licence 'op grond van artikel 20, leden 4 en 5'; under Art. 20(5) a valid F-gas portal registration at the time of import or export is that licence. The record does not say so and has no DEPENDS_ON link to the Art. 20(4) registration record lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004.",
+          "resolutionNote": "The action now states that under Article 20(5) a valid F-gas Portal registration at the time of import or export is the Article 22 licence; a condition quotes the Article 20(4) validity rule and Article 20(4)(a) with the reference to temporary storage under Article 5(17) of Regulation 952/2013, and a DEPENDS_ON link to lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004 is added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f10",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the licence is a valid, Commission-validated F-gas Portal registration (Art. 20(4)-(5)) and link lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004.",
+          "explanation": "[claude-w25-rev-b f1] Art. 20(5) provides that a valid F-gas Portal registration at the time of import or export constitutes the Art. 22 licence, and Art. 20(4)(a) refers to temporary storage as defined in Art. 5(17) of Regulation (EU) 952/2013; the record does not explain what the \"licence\" is.",
+          "resolutionNote": "The action now states that under Article 20(5) a valid F-gas Portal registration at the time of import or export is the Article 22 licence; a condition quotes the Article 20(4) validity rule and Article 20(4)(a) with the reference to temporary storage under Article 5(17) of Regulation 952/2013, and a DEPENDS_ON link to lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004 is added.",
+          "resolutionEvidence": ["e1", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d69e94f822684243af53b00b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-379dcb4c6dcc4cfd904b424d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60938ae851225d69f19cce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47831c3dfbd6377bff4ab8d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b108ad28af82be5833c0044f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending regulation under procedure 2025/0130(COD) changing Article 20(4)(a) (not archived)",
+        "Implementing Regulation (EU) 2024/2473 (not archived)",
+        "Regulation (EU) No 952/2013 Article 5(17) (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-23: licence identified as valid Portal registration (Art. 20(4)-(5)), Art. 23(10) declarant fallback, personal-belongings exclusion limited to products and equipment; DEPENDS_ON lk-a20c8b7e; schema 1.2.0 for relationships."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8574 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8574 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-97dd1e08-63eb-4b53-ae73-b36b3db84a30 and validate.history fr-50349ac5-6978-425b-a88b-b000ed7e2de7",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true; history requires an IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Findings-only improvement routed by improvement.plan fr-86cf8043-9275-4146-b69a-d41f1689fb7c for parent package lp-04502c0331bf22821b5402a6; nine records edited, no splits. Findings copied from the published results named in the plan and from the unpublished Opus INITIAL_REVIEW results of claude-w25-rev-a and claude-w25-rev-b."
+}
