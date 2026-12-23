@@ -6288,7 +6288,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [from, to, complete, requests, orders]
+                required: [from, to, complete, requests, orders, invoices]
                 properties:
                   from: { type: string, format: date }
                   to: { type: string, format: date }
@@ -6296,6 +6296,10 @@ paths:
                   requests:
                     type: array
                     items: { $ref: '#/components/schemas/PurchaseRequest' }
+                  invoices:
+                    type: array
+                    description: The invoices matched to these orders; empty for a supervisor.
+                    items: { $ref: '#/components/schemas/OrderInvoice' }
                   orders:
                     type: array
                     items: { $ref: '#/components/schemas/PurchaseOrder' }
@@ -10177,6 +10181,96 @@ paths:
         '200': { description: The project it is now linked to. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices/{id}/order:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSupplierInvoiceOrder
+      summary: The purchase order a received invoice belongs to, compared with what arrived (administrators, BC13, ADR 0086).
+      responses:
+        '200':
+          description: The document, its order and the comparison as they now are.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceMatch' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: matchSupplierInvoice
+      summary: Choose the order and the quantities invoiced or credited per line (administrators, BC13).
+      description: >-
+        Version 0 for a document without an order yet. A change opens an approved document again.
+        An identical resend replays; another version is 409 version-mismatch.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderId, version, lines]
+              properties:
+                orderId: { type: string, format: uuid }
+                version: { type: integer, minimum: 0 }
+                lines:
+                  type: array
+                  minItems: 1
+                  maxItems: 30
+                  items: { $ref: '#/components/schemas/InvoicedLine' }
+      responses:
+        '200':
+          description: The document, its order and the comparison as they now are.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceMatch' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: unmatchSupplierInvoice
+      summary: Take a received invoice off its order (administrators, BC13).
+      parameters:
+        - { name: version, in: query, required: true, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: The document, its order and the comparison as they now are.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceMatch' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices/{id}/approval:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: decideSupplierInvoice
+      summary: Approve a matched invoice, or take the approval back (administrators, BC13).
+      description: >-
+        When more was invoiced than arrived, or the amount differs from the order's prices,
+        approving without a reason is 422 with reason differs. A document without an order is 409
+        no-order. Approving pays and books nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, version]
+              properties:
+                action: { type: string, enum: [approve, reopen] }
+                version: { type: integer, minimum: 1 }
+                reason: { type: [string, 'null'], maxLength: 300 }
+      responses:
+        '200':
+          description: The document, its order and the comparison as they now are.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceMatch' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /withholding-check-retention:
     get:
@@ -15674,6 +15768,77 @@ components:
         deliveries:
           type: array
           items: { $ref: '#/components/schemas/PurchaseDelivery' }
+    InvoicedLine:
+      type: object
+      required: [orderLine, quantityThousandths]
+      properties:
+        orderLine: { type: integer, minimum: 1, maximum: 30 }
+        quantityThousandths: { type: integer, minimum: 1, maximum: 1000000000 }
+    OrderInvoice:
+      type: object
+      description: A received invoice or credit note matched to a purchase order (BC13, ADR 0086).
+      required:
+        [
+          invoiceId,
+          orderId,
+          kind,
+          number,
+          issuedOn,
+          netCents,
+          state,
+          reason,
+          approvedByName,
+          approvedAt,
+          version,
+          lines,
+        ]
+      properties:
+        invoiceId: { type: string, format: uuid }
+        orderId: { type: string, format: uuid }
+        kind: { type: string, enum: [invoice, credit-note] }
+        number: { type: string }
+        issuedOn: { type: string, format: date }
+        netCents: { type: integer }
+        state: { type: string, enum: [open, approved] }
+        reason: { type: [string, 'null'] }
+        approvedByName: { type: [string, 'null'] }
+        approvedAt: { type: [string, 'null'], format: date-time }
+        version: { type: integer }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/InvoicedLine' }
+    InvoiceMatch:
+      type: object
+      required: [invoice, match, order, others, comparison]
+      properties:
+        invoice: { $ref: '#/components/schemas/SupplierInvoice' }
+        match:
+          oneOf: [{ $ref: '#/components/schemas/OrderInvoice' }, { type: 'null' }]
+        order:
+          oneOf: [{ $ref: '#/components/schemas/PurchaseOrder' }, { type: 'null' }]
+        others:
+          type: array
+          items: { $ref: '#/components/schemas/OrderInvoice' }
+        comparison:
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [lines, expectedCents, amountDiffers]
+              properties:
+                lines:
+                  type: array
+                  description: Order lines of which more was invoiced, less what was credited, than arrived.
+                  items:
+                    type: object
+                    required: [orderLine, invoicedThousandths, receivedThousandths]
+                    properties:
+                      orderLine: { type: integer }
+                      invoicedThousandths: { type: integer }
+                      receivedThousandths: { type: integer }
+                expectedCents:
+                  type: [integer, 'null']
+                  description: The quantities at the order's prices; null while a price is missing.
+                amountDiffers: { type: boolean }
     PurchaseDelivery:
       type: object
       description: What arrived for an order on one day; a withdrawn one no longer counts.

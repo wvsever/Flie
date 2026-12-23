@@ -128,6 +128,7 @@ import { bookMaterial, listMaterials, type MaterialDeps } from '../application/m
 import { D1MaterialStore } from './adapters/d1-material-store';
 import * as expenseReceipts from '../application/expense-receipts';
 import * as purchases from '../application/purchases';
+import { D1PurchaseInvoiceStore } from './adapters/d1-purchase-invoice-store';
 import { D1PurchaseStore } from './adapters/d1-purchase-store';
 import { D1ExpenseReceiptStore } from './adapters/d1-expense-receipt-store';
 import { addChainParty, listChain, updateChainParty, type ChainDeps } from '../application/chain';
@@ -220,6 +221,7 @@ import * as withholdingChecks from '../application/withholding-checks';
 import { consultRetainment } from '../application/bill-retainment';
 import { billRetainmentReader } from './bill-retainment-reader';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
+import * as purchaseInvoices from '../application/purchase-invoices';
 import * as supplierInvoices from '../application/supplier-invoices';
 import { D1SupplierInvoiceStore } from './adapters/d1-supplier-invoice-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
@@ -2167,7 +2169,37 @@ function supplierInvoiceDeps(c: Context): supplierInvoices.SupplierInvoiceDeps {
   };
 }
 
+/** Matching a received invoice to its purchase order (BC13, ADR 0086 amendment). */
+function purchaseInvoiceDeps(c: Context): purchaseInvoices.PurchaseInvoiceDeps {
+  return {
+    purchaseInvoices: new D1PurchaseInvoiceStore(c.env.DB),
+    supplierInvoices: new D1SupplierInvoiceStore(c.env.DB),
+    purchases: c.sites.purchases,
+    clock: c.sites.clock,
+  };
+}
+
 const SUPPLIER_INVOICE_HANDLERS = {
+  'supplierInvoice.order': siteRead(
+    (c) => purchaseInvoices.readInvoiceOrder(purchaseInvoiceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'supplierInvoice.match': siteMutation((c, b) =>
+    purchaseInvoices.matchInvoice(purchaseInvoiceDeps(c), c.actor, id(c), b),
+  ),
+  'supplierInvoice.unmatch': siteRead(
+    (c) =>
+      purchaseInvoices.clearInvoiceOrder(
+        purchaseInvoiceDeps(c),
+        c.actor,
+        id(c),
+        Number(c.url.searchParams.get('version')),
+      ),
+    (value) => value,
+  ),
+  'supplierInvoice.decide': siteMutation((c, b) =>
+    purchaseInvoices.decideInvoice(purchaseInvoiceDeps(c), c.actor, id(c), b),
+  ),
   'supplierInvoices.list': siteRead(
     (c) => supplierInvoices.listSupplierInvoices(supplierInvoiceDeps(c), c.actor),
     (value) => value,
@@ -3816,6 +3848,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     materials: new D1MaterialStore(env.DB),
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),
     purchases: new D1PurchaseStore(env.DB),
+    purchaseInvoices: new D1PurchaseInvoiceStore(env.DB),
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
     agencyInvoices: new D1AgencyInvoiceStore(env.DB),
