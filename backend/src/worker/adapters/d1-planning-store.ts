@@ -126,6 +126,19 @@ export class D1PlanningStore implements PlanningStore {
     return rows.results.map(toShift);
   }
 
+  async shiftsAtSites(siteIds: readonly string[], from: string): Promise<PlannedShift[]> {
+    if (siteIds.length === 0) return [];
+    // No LIMIT: the callers count days over months, and a cut would drop the newest ones unseen.
+    const rows = await this.db
+      .prepare(
+        `SELECT * FROM shifts WHERE worksite_id IN (SELECT value FROM json_each(?))
+         AND shift_date >= ? ORDER BY shift_date, starts_at`,
+      )
+      .bind(JSON.stringify(siteIds), from)
+      .all<ShiftRow>();
+    return rows.results.map(toShift);
+  }
+
   async shiftsOn(workerId: string, date: string): Promise<PlannedShift[]> {
     const rows = await this.db
       .prepare('SELECT * FROM shifts WHERE shift_date = ? AND worker_id = ?')

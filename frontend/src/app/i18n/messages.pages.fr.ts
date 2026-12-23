@@ -3577,6 +3577,14 @@ export const pagesFr: PageMessages = {
     'La limite d’un détachement est inconnue ici : son texte n’est pas conservé dans Flie.',
   'ready.months.how':
     'Flie compte les mois civils avec un jour planifié, ou un jour travaillé dans une semaine approuvée, sur un chantier de ce pays. Les 24 mois sont la durée prévisible d’un seul détachement, pas un total cumulé : ce décompte n’est donc qu’une indication. Flie ne sait pas où un détachement commence ou se termine et ne décide rien : demandez à votre secrétariat social ou à votre conseiller. Ce ne sont pas les 24 mois d’une déclaration Limosa, qui concerne le travail effectué en Belgique.',
+  'ready.replace.title': 'Remplacement possible d’un travailleur détaché',
+  'ready.replace.line':
+    'Le premier jour planifié ou presté de {name} à {site} est le {first}, après le dernier jour planifié de {earlier} sur ce chantier ({last}).',
+  'ready.replace.rule':
+    'S’il s’agit d’un remplacement, demandez conseil à votre secrétariat social ou à votre conseiller avant le début du travail : selon l’art. 12 du règlement (CE) n° 883/2004, tel qu’il s’applique aux détachements commencés avant le 2 novembre 2028, un travailleur envoyé en remplacement d’une autre personne détachée ne reste pas soumis à la sécurité sociale du pays d’envoi. Le planning ne dit pas qui remplace qui ; Flie compare seulement ces jours et ne décide rien. Non vérifié par un spécialiste.',
+  'ready.a1.request':
+    'Un employeur demande une attestation A1 à l’ONSS via le service en ligne de l’ONSS, avec une connexion sécurisée. Flie ne demande rien.',
+  'ready.a1.link': 'ONSS : travailler à l’étranger',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
