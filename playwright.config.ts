@@ -17,6 +17,9 @@ export default defineConfig({
   workers: workerCount,
   forbidOnly: process.env['CI'] !== undefined,
   retries: 0,
+  // The longest tests walk several people through one story with accessibility checks: 14 to 21
+  // seconds on a normal CI runner, and over Playwright's default of 30 on a slow one.
+  timeout: 60_000,
   reporter: process.env['CI'] === undefined ? 'list' : [['list'], ['html', { open: 'never' }]],
   // Beside the demo walk's folder (playwright.demo.config.ts): each run empties only its own.
   outputDir: 'test-results/e2e',
