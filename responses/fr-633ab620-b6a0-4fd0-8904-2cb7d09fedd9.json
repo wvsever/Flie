@@ -1,0 +1,681 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T16:49:14Z",
+  "executorCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+  "requestCommit": "6d681c18bd60bbcb0bcad2e0744d710219b091ca",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1184843630,
+   "processPeakRssBytes": 712994816,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1184843600,
+   "waitedChildCpuNanoseconds": 1320442000,
+   "waitedChildPeakRssBytes": 712994816
+  },
+  "runAttempt": "1",
+  "runId": "51385989598",
+  "startedAt": "2026-12-23T16:49:12Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-633ab620-b6a0-4fd0-8904-2cb7d09fedd9",
+ "requestSha256": "f87713f5a1102ebffa52494098607268a37c2feb7850a3708f0c7d8f931ccd49",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "9a18d125bb63f13b7247be43c62377b369b70acc7fc833edcf3c35b712f31f20",
+   "digestVersion": "2",
+   "executorCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+   "mainCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+   "propositionDigests": {
+    "lk-03c3850a-79e4-437e-bb3d-23c42d7f0580": "20f7cedc091f95135db756f899c79f1a3b95c90c4683331017e57f9aae3a99ed",
+    "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004": "3b9459172dd398e91054d84162e89d8d787daff73ab416d5dcc5fd69c57a5a7f",
+    "lk-2e436e67-e4bb-489c-a2c0-205d97b60746": "00da2d3e29abae3271433ce76f44ac715de828e8318d752ff0a8c1ae4ec84576",
+    "lk-5596f916-b0d7-4e74-a871-537807035b73": "1dd3c3a6e19b57348f5610136d0208fefd3e0fc9b8faea6b002ea59ffd6a946c",
+    "lk-5686ab17-d190-4e42-a335-0be939870caf": "5f5228e5d9f5c394735ad2406f6107919c0f78b7a3ba67d3f868577958d578ec",
+    "lk-6a2f147d-a39d-4c72-9b56-8e21d4f9a015": "f67183b591f419994be36245d88178ed8f99d1ccd04216b5a4abb902fdca2933",
+    "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004": "aeb834297048e5d0aa890607c5cca36a27436627999725904531b594bbba360b",
+    "lk-c7a6d9e3-c48a-49e1-8d72-b7c1a6e20003": "0cc0bc74a21512da9376c50e72b917d48f15129e000e34a21acac9c036c78afb",
+    "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005": "26bbf718c6b6d4de4956e6ef8360b0374666b38a514e2041d0acaaa3a43f0903"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "4cb9f120ef90e28f2d725d43347a87905b57c317381eaf6b345e633eebf3abc7",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "3e7a8d71ff95f02e8c19d9ebdbc59c9618a33668fad3899c7819e7132eb3b7b9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3e7a8d71ff95; this record has 3b9459172dd3",
+      "propositionId": "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3b9459172dd398e91054d84162e89d8d787daff73ab416d5dcc5fd69c57a5a7f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d445853fecedb4d36358a8b3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d445853fecedb4d36358a8b3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d5b0479adce21af9418bb085",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5c2c7843493d81204bde08b6",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004",
+    "valid": true
+   },
+   {
+    "currentDigest": "3666eb78f68a70c812c922702ebb1a54b4b9d974c79b538b3df57d4a6b7b740a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3666eb78f68a; this record has aeb834297048",
+      "propositionId": "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "aeb834297048e5d0aa890607c5cca36a27436627999725904531b594bbba360b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-025f9c0332917d7a8d92208c",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-025f9c0332917d7a8d92208c",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ce4a6f566c1dcc4e210af04e",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004",
+    "valid": true
+   },
+   {
+    "currentDigest": "b63d1d4fbb32c7376148fa67fd850c7be68c162f02e990a1d48adb06d99125d1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b63d1d4fbb32; this record has 0cc0bc74a215",
+      "propositionId": "lk-c7a6d9e3-c48a-49e1-8d72-b7c1a6e20003",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0cc0bc74a21512da9376c50e72b917d48f15129e000e34a21acac9c036c78afb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c7a6d9e3-c48a-49e1-8d72-b7c1a6e20003",
+    "valid": true
+   },
+   {
+    "currentDigest": "33e3a6f5bb107610875becc29c167bdf7e5e2482d4c1a77e866e7a9fd8db02df",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 33e3a6f5bb10; this record has 26bbf718c6b6",
+      "propositionId": "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "26bbf718c6b6d4de4956e6ef8360b0374666b38a514e2041d0acaaa3a43f0903",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b6516009617b218514f78b9a",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a64c4fd7451e46c5aa055a30",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d5b0479adce21af9418bb085",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005",
+    "valid": true
+   },
+   {
+    "currentDigest": "0296c04cd92ffbe80cf6a41d929f9e7c5cd14921891411788ad7eec81343af4c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0296c04cd92f; this record has f67183b591f4",
+      "propositionId": "lk-6a2f147d-a39d-4c72-9b56-8e21d4f9a015",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f67183b591f419994be36245d88178ed8f99d1ccd04216b5a4abb902fdca2933",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c916cc9bf09ef413d5277737",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c916cc9bf09ef413d5277737",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c916cc9bf09ef413d5277737",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c916cc9bf09ef413d5277737",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c916cc9bf09ef413d5277737",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cea84b88bd5c12f44172a338",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-682550577e12b75390a5819a",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d072b41dd7eb81ac3a8e47cf",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6a2f147d-a39d-4c72-9b56-8e21d4f9a015",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "20f7cedc091f95135db756f899c79f1a3b95c90c4683331017e57f9aae3a99ed",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b196152b124e0262551535e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b196152b124e0262551535e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-4b433aad6f1dd344db8bc976",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-03c3850a-79e4-437e-bb3d-23c42d7f0580",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "00da2d3e29abae3271433ce76f44ac715de828e8318d752ff0a8c1ae4ec84576",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b196152b124e0262551535e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2e436e67-e4bb-489c-a2c0-205d97b60746",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "1dd3c3a6e19b57348f5610136d0208fefd3e0fc9b8faea6b002ea59ffd6a946c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b196152b124e0262551535e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b196152b124e0262551535e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5596f916-b0d7-4e74-a871-537807035b73",
+    "valid": true
+   },
+   {
+    "currentDigest": "4f7a5c63e189b9f19c60c8873738e85ddaa245c0d9ada5b42aa2f9450433188f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4f7a5c63e189; this record has 5f5228e5d9f5",
+      "propositionId": "lk-5686ab17-d190-4e42-a335-0be939870caf",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5f5228e5d9f5c394735ad2406f6107919c0f78b7a3ba67d3f868577958d578ec",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b196152b124e0262551535e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5686ab17-d190-4e42-a335-0be939870caf",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 6
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 6,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 9,
+   "valid": 9
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b29-im3",
+ "status": "OK"
+}
