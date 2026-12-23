@@ -1,0 +1,804 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-998ceaab87c469cab742e3d6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv1"
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "startedAt": "2026-12-23T10:48:25Z",
+  "completedAt": "2026-12-23T10:56:13Z",
+  "assigned": [
+    "lk-8e94a081-a3d8-4272-8a67-22b0f313962c",
+    "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+    "lk-b9e71b19-a8c0-4715-81e5-2de36e0fdca8",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000002",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000003",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000005",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000006",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000007",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000008"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8e94a081-a3d8-4272-8a67-22b0f313962c",
+      "inputSha256": "46c26cd12e7c2115337e61a8ee6bc60782ebb5f41557f526759f6a4e23eb22ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/kind",
+          "explanation": "The text is a permission (\"kan\") on how to fill in the \"…\" of P352. The schema has no \"permission\" kind; \"exception\" is acceptable but P352 itself is not derogated from.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The relevant hazard classes are not listed. The passage gives acute dermal toxicity 1-4 (quoted), skin irritation 2 and skin sensitisation 1, 1A, 1B.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition listing the three classes with their categories.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32063df0c5d5f81a557f9b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b61c16bc80b24b5b2bcc4854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f20964fac466c180cf8beac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-408b56968f0120fe50c6f5b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68bcdb43a8b64e7b311550e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": "Both alternatives (cleaning agent where appropriate; alternative only exceptionally and where water is clearly unsuitable) and the \"may\" modality match column 5. Annex IV introduction confirms that \"…\" in column 2 refers to column 5. P302+P352 carries the same text. Negative case: mere preference for another agent where water is suitable does not permit an alternative.",
+      "attestation": {
+        "propositionSha256": "46c26cd12e7c2115337e61a8ee6bc60782ebb5f41557f526759f6a4e23eb22ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+      "inputSha256": "1b45cba1372d32743e14b6f388889a4385b14ddb63f153947033188b91cf4622",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0/quote",
+          "explanation": "The quotation stops after the first row (skin corrosion 1, 1A, 1B, 1C). The same entry continues with serious eye damage/eye irritation (3.3) category 1 and eye irritation (3.3) category 2, the hazard classes this eye statement mainly serves; Annex I table 3.3.5 confirms both. The record sends the reader to \"the listed classes and categories\" but shows only skin corrosion, so the scope of the statement is materially incomplete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the two following rows as well and list all three class/category sets in conditions.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The entry is not a legal definition but a precautionary statement with selection criteria (Art. 22(3), Annex IV part 1).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use kind \"reference\".",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258151f0bea1dd32bd5e8320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc5fee5e8938c8fafc83f917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a0d20632333fecef5936a43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2feeb3bed86c4ad02a9375ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": "The statement wording itself is quoted correctly."
+    },
+    {
+      "propositionId": "lk-b9e71b19-a8c0-4715-81e5-2de36e0fdca8",
+      "inputSha256": "3215a248147230e0213635fc3be05844b10ac6cd897bc9d3633e49c06c1bad74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "The duty to specify the source arises when P342+P311 is selected for the label (Art. 22 and 28); the action implies this by tying the duty to the statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-991f0a8887b48f54dadb0b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-408b56968f0120fe50c6f5b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258151f0bea1dd32bd5e8320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68bcdb43a8b64e7b311550e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": "\"moet\" supports the obligation; class and categories match column 3/4 and Annex I table 3.4.7. Negative case: skin sensitisation alone does not carry P342+P311 in table 3.4.7.",
+      "attestation": {
+        "propositionSha256": "3215a248147230e0213635fc3be05844b10ac6cd897bc9d3633e49c06c1bad74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+      "inputSha256": "c2dd408f04f717d1253a37e69c733b253fddc64536d55f56c520bb7df57048db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0/quote",
+          "explanation": "The action refers to P371 and \"its listed hazard categories\", but the quotation holds only oxidising liquids category 1. The entry also lists oxidising solids (2.14) category 1 and desensitised explosives (2.17) category 4. Two of the three hazard classes are missing from the evidence and are not named anywhere in the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the complete P371 entry and list the three classes and categories in conditions.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "P371 is only an opening phrase (\"In geval van grote brand en grote hoeveelheden:\"). Annex IV table 6.3 gives the combination P371 + P380 + P375, and the Annex I table for oxidising liquids uses that combination.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that P371 is used in the combination P371 + P380 + P375.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4858eb448e92a5557dd8b977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f20964fac466c180cf8beac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0820b479ce8cfc03bd5bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7335a09750685a3b206c495c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": ""
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000002",
+      "inputSha256": "b6f1a3ce2148ea4d3b2b0fc3e21fc4c1610ef2ccdbfb39676a2ae143fbd0dbc8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record is an obligation without its trigger: conditions are empty and the action says only \"applicable\". The quoted entry limits P308+P311 to specific target organ toxicity after single exposure (3.8), categories 1 and 2; Annex I table 3.8.4 confirms this and gives category 3 other statements. Without this a reader cannot tell which products the duty concerns.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: STOT single exposure category 1 or 2, where P308+P311 is selected for the label under Art. 22 and 28.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-408b56968f0120fe50c6f5b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e8df47803097d7a4dbd92c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-991f0a8887b48f54dadb0b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea07afca17f0c50500d3a31",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": "The duty itself (\"moet ... specificeren\") is correct."
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000003",
+      "inputSha256": "149e36fb711761ab89ca521cff47082e670be7a80921987846709125fba352b1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action ties the condition \"indien water het risico vergroot\" to the flammable-liquid row only. The archived copy is a plain-text conversion that prints a column 5 text once, on the first row of an entry. In this same cell stands the instruction to specify suitable media, which must serve every row because the \"…\" in column 2 is common to all classes. The text therefore does not support limiting the water condition to flammable liquids; whether the cell spans all rows must be checked in the original table layout.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Do not assign the water condition to flammable liquids alone. Check the cell span in the Official Journal or EUR-Lex table, then state its scope; until then record it as unresolved.",
+          "rootCause": "EXTRACTION",
+          "missingSource": "Original table layout (row spans) of Annex IV table 6.3, P370 + P378, as replaced by Regulation (EU) 2016/918"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The hazard classes for which P370+P378 is listed are absent: flammable liquids 1-3, flammable solids 1-2, self-reactive types C-F, pyrophoric liquids 1 and solids 1, water-reactive 1-3, oxidising liquids 1-3 and solids 1-3, organic peroxides types C-F. Only the first is quoted, so the obligation has no stated trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the complete entry and list the classes and categories in conditions.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-258151f0bea1dd32bd5e8320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-991f0a8887b48f54dadb0b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0820b479ce8cfc03bd5bf42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": "The duty to specify suitable media is correct."
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000005",
+      "inputSha256": "d02d17ff45e3b2174b8f655cfc2a610367d7b194e64f295db9b3fa74ae70b0ae",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two different statements: the Dutch text of P101 and the English and French texts of P102. The title names neither, and the Dutch text is not identified as P101 although the preceding passage gives that heading. A reader could take the Dutch medical-advice text and the English/French children text for translations of one statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record for P101 and one for P102, each with its code in the title, the \"P101 | Taal\" or \"P102 | Taal\" heading as evidence and the matching NL, FR and EN lines.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Part 1 table 6.1 of the same archive words P101 and P102 differently in Dutch (\"de verpakking of het etiket meenemen\"; \"Buiten bereik van kinderen houden\"). Art. 22(4) points to part 2 for the text to use. The record does not mention the difference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the difference and that Art. 22(4) refers to part 2.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Preserve the archived wording\" omits that the Annex IV introduction allows slight deviations that help communication and do not weaken the safety advice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Mention the permitted deviations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor \"Label localisation implementer\" is not a role in CLP. Label duties lie with the supplier (Art. 4(4); Art. 2(26)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the supplier (manufacturer, importer, downstream user or distributor placing the product on the market) and mention localisation work only as product context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1902055f643e6dd7d03e298",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4be11a0cf21bf10898bda2e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47634e71efa6cfd6a482a210",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": "The quotations are exact."
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000006",
+      "inputSha256": "93f412f5620efd65c62838091ef7c2567966be5e2f67fc5f708b47ad299f64ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record does not say which statement it covers (\"this precautionary text range\") and leaves the identifier to be verified. The archive settles it: the heading \"P212\" stands in the preceding passage p-6fff5263bc2b08756e7764de, and part 1 gives the same Dutch sentence under P212 for desensitised explosives (2.17) categories 1-4. Without the code the wording cannot be mapped or used.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Name P212 in title and action, cite the \"P212 | Language\" heading as evidence, and remove the instruction to verify the identifier.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor \"Label localisation implementer\" is not a role in CLP. Label duties lie with the supplier (Art. 4(4); Art. 2(26)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the supplier (manufacturer, importer, downstream user or distributor placing the product on the market) and mention localisation work only as product context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32096663bd6cb37ff2541aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fff5263bc2b08756e7764de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39562b6c55788ce061ce5393",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c946bf293af6800b68d8551",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": "The three quotations are exact."
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000007",
+      "inputSha256": "578f4314b670f377753908196b32cbad35c088951c880d431061bfc652501175",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor \"Label localisation implementer\" is not a role in CLP. Label duties lie with the supplier (Art. 4(4); Art. 2(26)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the supplier (manufacturer, importer, downstream user or distributor placing the product on the market) and mention localisation work only as product context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-031de7e92e38c98ccdaa4db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a6d5e031295d00f09a6ddc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80f6d410add0d2bf97c736c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0820b479ce8cfc03bd5bf42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": "Code heading and both language lines are quoted and stand in one block. The disclaimer that a translation sets no applicability agrees with Art. 22(3)-(4): part 1 governs selection, part 2 the text.",
+      "attestation": {
+        "propositionSha256": "578f4314b670f377753908196b32cbad35c088951c880d431061bfc652501175",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000008",
+      "inputSha256": "2d2c83837ae54b6b9c4665451c282e9f27d7b3bfd50b232660be75e04d1d17d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The cited passage does not contain the code P377; the heading is in the preceding passage p-031de7e92e38c98ccdaa4db1. The action says so openly and the adjacent text confirms it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the quotation \"P377 | Taal\" from the preceding passage.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor \"Label localisation implementer\" is not a role in CLP. Label duties lie with the supplier (Art. 4(4); Art. 2(26)).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the supplier (manufacturer, importer, downstream user or distributor placing the product on the market) and mention localisation work only as product context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c80f6d410add0d2bf97c736c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-417778be035ac2f740483f60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d888a7efaf28becda4cd1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-031de7e92e38c98ccdaa4db1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cc20957eedf3667c063d726",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0820b479ce8cfc03bd5bf42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts for Annex IV: not archived; the consolidated copy states that it is not legally binding.",
+        "EUR-Lex HTML original of the consolidated text (table row spans): the network settings of this session refused publications.europa.eu."
+      ],
+      "notes": "The block P377 runs across the two passages without another heading, and part 1 gives the same Dutch sentence under P377 for flammable gases 1A, 1B, 2.",
+      "attestation": {
+        "propositionSha256": "2d2c83837ae54b6b9c4665451c282e9f27d7b3bfd50b232660be75e04d1d17d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.0
+    }
+  ]
+}

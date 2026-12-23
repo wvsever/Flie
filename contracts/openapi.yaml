@@ -1577,8 +1577,8 @@ paths:
       description: >-
         Administrators only. Exactly one of workerId and employerId (422 one-subject); an unknown one answers 404.
         A worker's kinds are limosa, a1, work-permit and qualification; an employer's liability-insurance,
-        accident-insurance and other (422). A qualification and another document need a label; only an A1 has an
-        issuing country. At most 20 current documents per worker or employer (409 too-many-documents). The id is
+        accident-insurance, ten-year-insurance, recognition and other (422). A qualification and another document
+        need a label, a ten-year insurance and a recognition may have one, and only an A1 has an issuing country. At most 20 current documents per worker or employer (409 too-many-documents). The id is
         chosen by the client: the same request again answers 200.
       requestBody:
         required: true
@@ -6219,6 +6219,8 @@ paths:
                               qualification,
                               liability-insurance,
                               accident-insurance,
+                              ten-year-insurance,
+                              recognition,
                               other,
                             ]
                         label:
@@ -9397,7 +9399,17 @@ components:
         kind:
           type: string
           enum:
-            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+            [
+              limosa,
+              a1,
+              work-permit,
+              qualification,
+              liability-insurance,
+              accident-insurance,
+              ten-year-insurance,
+              recognition,
+              other,
+            ]
         label: { type: [string, 'null'], maxLength: 60 }
         reference: { type: [string, 'null'], maxLength: 40 }
         issuingCountry:
@@ -9627,7 +9639,17 @@ components:
         kind:
           type: string
           enum:
-            [limosa, a1, work-permit, qualification, liability-insurance, accident-insurance, other]
+            [
+              limosa,
+              a1,
+              work-permit,
+              qualification,
+              liability-insurance,
+              accident-insurance,
+              ten-year-insurance,
+              recognition,
+              other,
+            ]
         label: { type: [string, 'null'] }
         reference: { type: [string, 'null'] }
         issuingCountry: { type: [string, 'null'] }
