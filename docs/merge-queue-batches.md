@@ -1,25 +1,29 @@
 # Guarded multi-merge
 
 Flie's personal repository uses an integration pull request, not GitHub's organization-only native merge queue.
-The queue may combine up to four existing ready, owner-authored source PRs (configuration:
+The queue may combine up to eight existing ready, owner-authored source PRs (configuration:
 `FLIE_MERGE_QUEUE_BATCH_SIZE`, 1 disables new batches, 2–8 sets the bound).
 
 ## Admission
 
 - Same repository, non-draft, unblocked main PRs with successful CI on each exact head.
 - No unresolved conversations or outstanding changes requested. External contributors retain the ordinary review path.
-- Priority is a selection order, not a global batching veto. Search the first twelve candidates and skip at most
-  three incompatible PRs. Before creating a group, a bot-authored durable comment reserves each skipped PR's
-  next turn; no subsequent batch may overtake it, even after worker restart or source-head change.
+- Priority is a selection order, not a global batching veto. Search the first 24 candidates and skip at most
+  eight incompatible PRs (12 and three before 23 December 2026, when four application PRs at the front kept later legal
+  PRs out of every group). Before creating a group, the bot records each overtaking in a durable comment on the skipped
+  PR. Batches may overtake a PR at most three times (once before 23 December 2026), even after worker restart or
+  source-head change; `queue:priority` PRs are never overtaken.
 - Normal added/modified Markdown, authored legal records, and narrowly scoped frontend/backend application
   source files are eligible, up to 100 total. Application changes require full combined CI.
 - Overlapping paths are refused except for deterministic, nonoverlapping UTF-8 line edits to
   `docs/texts-to-download.md` against the exact current main blob. Competing edits or insertion boundaries
   are refused. No deletions of files, renames, executable files, symlinks, generated JSON, test source,
   workflow, dependency or Factory executor code.
-- History reconciliations (`hr-*.json`) are authored legal records. Two source PRs are refused when one reconciles
-  a proposition that another writes, reviews, assesses, attests or reconciles: the reconciliation pins every current
-  review of its target, so the other record would make it stale.
+- Busy runners shrink groups that need application or tooling CI, not legal or Markdown groups: one corpus validation
+  replaces a run per PR. The fixed workload and file limits still apply.
+- History reconciliations (`hr-*.json`) and evidence repairs (`er-*.json`) are authored legal records. Two source PRs
+  are refused when one reconciles or repairs the evidence of a proposition that another writes, reviews, assesses, attests or reconciles: these records pin the
+  reviews they build on, so the other record could make them stale.
 - A source path must be unchanged in main since its merge base. Factory publications must include current main
   before final admission. The preparation phase below may synchronize several stale Factory publications together.
 
@@ -32,7 +36,9 @@ a mismatched base or head before running publication checks and verifies both ag
 unbound request contract remains unchanged for individual processing. Requests are separately idempotent and fenced
 by the exact head/base; no agent or queue process bypasses publication validation.
 
-The queue starts or approves CI on all prepared current heads, so their runs can overlap. Final admission repeats
+The queue starts or approves CI on all prepared current heads, so their runs can overlap. A publication whose
+requested synchronization lands during a scan stays in the cohort on its new head. The queue holds main for at most 15
+minutes while a cohort prepares. Final admission repeats
 the normal exact-head-green and disjoint-path checks; stale source heads never enter a group. A refusal, timeout
 (10 minutes per pending preparation request), red CI or an exhausted fairness fence returns control to the ordinary queue. This is
 not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
@@ -43,7 +49,13 @@ The queue constructs the exact union tree on the current main tree (including th
 shared-backlog line merge if applicable), with a commit whose ordered parents are main
 and every exact source head. Its deterministic integration branch and PR body bind the base and source heads.
 The branch is not admitted to the ordinary queue. Fresh required CI runs on the combined tree; the LR7 pipeline
-also passes for relevant legal data. Existing source PR checks are not replaced by a green group check.
+also passes for relevant legal data. Existing source PR checks are not replaced by a green group check, with one
+exception decided by the owner on 23 December 2026: a legal Factory publication that passed CI and has since only been
+synchronized with main (at most three times) does not run CI alone again. The queue verifies that each later commit
+merges main or regenerates the navigation index, that the publication's own files are byte-identical to the green
+head, and that no later run failed. The exception applies only inside a group whose files are all legal records or
+documents; its CI and LR7 test the exact tree that reaches main. A publication that merges singly still needs its own
+green CI.
 
 Before merging, the queue revalidates source identities, labels, heads, reviews, CI, main ancestry and the exact
 combined tree and parents. The existing review-only App may merge the bot integration PR only because every

@@ -1,0 +1,1174 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3def5074889707b34fdc1415",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-rv2b"
+  },
+  "baseCommit": "3a6d87cce5b1e75de37cf7f04702ef0f1a07565b",
+  "startedAt": "2026-12-23T11:35:26Z",
+  "completedAt": "2026-12-23T11:49:23Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+    }
+  ],
+  "assigned": [
+    "lk-b388b265-a2f5-4add-a6f2-dd11d49f546d",
+    "lk-b3ec5558-3ee1-4de7-89c3-73431c92e0a8",
+    "lk-b6b84d1f-40b7-40e0-b1e0-d8501684c712",
+    "lk-b8da3f17-0a74-4b7f-b200-91d7041a3812",
+    "lk-b9860b27-f1e4-4416-8fd2-b0bdcedacb95",
+    "lk-c55228af-8353-42b3-85a0-8de8bf50d620",
+    "lk-c6f284f3-f5f6-4d47-bd83-be86e8ea91fb",
+    "lk-c7a8b27b-5dcd-42e5-b10d-285c86ed75db",
+    "lk-c8256029-bab7-4d1c-959c-d17ef2f3e2ac",
+    "lk-d1543d87-ced5-4a05-ae7e-bf4b22288e39",
+    "lk-d231b7e9-9643-422f-b246-e4b31a0b4164",
+    "lk-d3702778-5526-4513-b5be-9372d30c352a",
+    "lk-d834f2a6-17e0-4623-90e7-124a3cdadfc5",
+    "lk-d89b9b77-59d6-4b76-bafc-5b9423ab9d2d",
+    "lk-db025104-4dc2-417c-93c0-69111e7fc95d",
+    "lk-dc16ba8a-3379-49a5-aab3-a087a5915ce6",
+    "lk-de4332ca-e6a5-4fcb-909c-f8d335bb6214",
+    "lk-df599afe-dc3c-4d02-bbcd-d88683037285",
+    "lk-e081d3b5-40e6-41b6-a46b-54bb6ff9adda",
+    "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b388b265-a2f5-4add-a6f2-dd11d49f546d",
+      "inputSha256": "b2167e3dc480de3c28ac36caff91997663631dd40d3372433168111c9f1a6ae1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "Art. 6.3.11 governs an authorisation granted in first instance: its two-year period starts the day after notification of the decision \"vermeld in artikel 6.3.6, 1°\". Quotation e2 stops before those words, and the record speaks of every heritage authorisation. For an authorisation granted on administrative appeal art. 6.3.26 applies: the period starts the day after notification of the appeal decision under art. 6.3.21, and that article contains no suspension while a premium is pending. The record therefore gives a suspension and a starting point that the text does not provide for appeal authorisations.",
+          "proposedCorrection": "Limit title, actor and timing to authorisations decided in first instance under art. 6.3.5, extend quotation e2 to \"vermeld in artikel 6.3.6, 1°\", and record art. 6.3.26 separately (same two-year and three-year limits, start after notification under art. 6.3.21, no premium suspension in the text).",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The text says that the authorisation lapses (\"vervalt\"); it imposes no duty to \"track expiry\". The legal consequence is only implied.",
+          "proposedCorrection": "State: \"The authorisation lapses if the works have not started two years after it was granted or are interrupted for more than three consecutive years.\"",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-078f045e024698a1f0044d62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1721cecfcdfce2c634b8190",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad4bc4e97ba54c7fbfa8d03f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bf5c0cb421b99248dfff61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56ef9772534674be67adca13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77f01e3be6e73ec8d363d6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0cdeb3df3fe6aa0e2e4f79a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the 2019 version of the cited article, authentic text and transitional articles: not archived. Effect: read in the Codex consolidation only; any transition for older files is UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-b3ec5558-3ee1-4de7-89c3-73431c92e0a8",
+      "inputSha256": "202c2aa1b0944096ed07799b2e9384f3c113c42cb7fd3c3e386288e063dc9e99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e68750678e83e6e09b72a20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b1c23c70f605c9738c01671",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e28d4a398788ec2d5d37b1d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ae5f6c32477cf0890e7c1c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ea35751af85196c00497264",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d65c661d9a099d1dbae5617",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ead9b535dee7b476e253736",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the 2019 version of the cited article, authentic text and transitional articles: not archived. Effect: read in the Codex consolidation only; any transition for older files is UNKNOWN.",
+        "Flemish Government decree of 14 July 2017 on nature management plans, cited by the article for the evaluation of nature sites: not read. No effect on the reporting duty itself."
+      ],
+      "attestation": {
+        "propositionSha256": "202c2aa1b0944096ed07799b2e9384f3c113c42cb7fd3c3e386288e063dc9e99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty lies on the rights holder, user or authorised representative of a site with an approved integrated management plan, not on a contractor as such.",
+        "blind": true
+      },
+      "notes": "Monitoring and six-yearly reporting stand in one sentence with one actor and one plan; no split needed."
+    },
+    {
+      "propositionId": "lk-b6b84d1f-40b7-40e0-b1e0-d8501684c712",
+      "inputSha256": "a2de8783dc0957b65339fab158e0a8ef9b3ad09656e445d0d702a4376f26c585",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9ff0c2fda25ee176a8890ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da82019de8efe7b13f5c36e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d30d097e1e11ce7d3a2d0d07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642c44062755c9113d630f8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ead9b535dee7b476e253736",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the decree of 16 May 2014: only the Codex consolidation is archived; no effect found."
+      ],
+      "attestation": {
+        "propositionSha256": "a2de8783dc0957b65339fab158e0a8ef9b3ad09656e445d0d702a4376f26c585",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the person who commissions and pays for works with a heritage premium (art. 2, 22°); a contractor is concerned as the executor of the approved file.",
+        "blind": true
+      },
+      "notes": "The prior-approval sentence is the only way to deviate from the first sentence, so the record is one rule. It covers the standard and the call procedure (general subdivision 7)."
+    },
+    {
+      "propositionId": "lk-b8da3f17-0a74-4b7f-b200-91d7041a3812",
+      "inputSha256": "f4f13bbb39805f9227edf90176a756bfdd607c435261d6c763d46a3f63e47c2c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The permission to file together with the recognition application comes from the second paragraph of art. 10.1.18, which quotation e1 does not contain. It is a permission, not part of the deadline.",
+          "proposedCorrection": "Add the quotation \"De aanvrager kan de subsidieaanvraag gelijktijdig indienen met de aanvraag tot erkenning als onroerenderfgoeddepot, vermeld in artikel 3.4.3.\" or move the permission to its own record.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20eeee870f79c3af01914d7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb5d991a06f3a0e0451095f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05a3d3bf92be270be885e6b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5c78c37a7f6e849c665a572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b04351cc134c37f81c37951e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f4f13bbb39805f9227edf90176a756bfdd607c435261d6c763d46a3f63e47c2c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Only an applicant for the subsidy for a recognised heritage depot is addressed; an ordinary construction company is not.",
+        "blind": true
+      },
+      "notes": "Date checked in art. 56 of the decree of 2 September 2022 (in force 1 January 2023), which replaced \"vanaf 1 januari tot 1 juli\"."
+    },
+    {
+      "propositionId": "lk-b9860b27-f1e4-4416-8fd2-b0bdcedacb95",
+      "inputSha256": "3cbd5fe1779f1890ddb7ae410e28d0356604553dce344e1fcdd4d7978b717d0b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Art. 10.3.18 contains two duties with different triggers and content: (a) for every activity linked to the project, clearly mention the support of the Flemish authorities; (b) on every publication distributed for the project, also place the logo \"Met steun van de Vlaamse overheid\", clearly and in reasonable proportion to other supporters' logos. They stand in separate sentences and can be amended separately.",
+          "proposedCorrection": "Make two successors: one for the mention with each activity (e1) and one for the logo on each publication (e2), with the exact logo wording.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The article is written in the passive and names no debtor; the actor is inferred from its place among the project subsidies of chapter 10, section 3. Since 15 April 2026 art. 10.3.19 § 7 also applies it to project subsidies for exceptional, unforeseen or urgent projects.",
+          "proposedCorrection": "State that the actor is inferred (beneficiary of a project subsidy) and name both kinds of project subsidy.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cfd0e8b0c92fd3ee7f5a1f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c0796130eaae9329b26b044",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87004910a82fcf2a1e863270",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f711f36dd8a991feffb13f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6494cb0507b74b5a1c9b1320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f9810c74fc1742a3ef2d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a60d94269add89c9e541fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c55228af-8353-42b3-85a0-8de8bf50d620",
+      "inputSha256": "cc621e3990d4533432a321e6bfaf4f1e4f384d7869547a0ebf3f17ca24c31068",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The request must be made in writing or through the designated digital platform. A beneficiary who does not ask for payment within three years, counted from the day after the award decision of art. 11.2.20, is deemed to waive the premium, unless the period is extended once by at most three years (art. 11.2.26). The record mentions neither.",
+          "proposedCorrection": "Add the form of the request, and refer to the three-year period of art. 11.2.26 or link a record on it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23f7b6b1cba91cf89d82053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c2c16004c48336cd251d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1e86a90b94ed025eb06d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f31a7d404c83790e195858ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the version of 15 December 2020 (the Codex contents page names a decree of 11 December 2020 for this chapter), authentic text and transitional articles: not archived. Effect: the wording was read in the Codex consolidation only; whether older files keep earlier rules is UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "cc621e3990d4533432a321e6bfaf4f1e4f384d7869547a0ebf3f17ca24c31068",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the person who commissions and pays for works under the standard-procedure heritage premium; a contractor supplies the invoices and proof of the works.",
+        "blind": true
+      },
+      "notes": "Overview, request and proof form one payment file with one trigger. Art. 11.2.23 is in subdivision 9 (standard procedure), as the title says; the call procedure has art. 11.2.37."
+    },
+    {
+      "propositionId": "lk-c6f284f3-f5f6-4d47-bd83-be86e8ea91fb",
+      "inputSha256": "1f6737572f5d2bd9086b578ca7aad35a84308a0345f1e89ab819a13d87c955d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "The date of 1 November applies in art. 10.1.9 from 1 January 2026 (arts. 50 and 94 of the decree of 2 September 2022). Art. 92 of that decree keeps, until 1 January 2027, the former rules on recognition and subsidies for intermunicipal services recognised before 1 January 2026 or with a running cooperation agreement concluded before that date. For them the signature date was 15 October (art. 50, 1° shows the replaced date). The record gives 1 November without this transition.",
+          "proposedCorrection": "Add the exception with a quotation of art. 92, state the former date of 15 October from art. 50, 1°, and give 1 January 2026 as the start of the new date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Only the recognised service to which the subsidy was granted signs (\"waaraan de subsidie is toegekend\").",
+          "proposedCorrection": "Add \"to which the subsidy has been granted\" to the actor or as a condition.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74b10038dce24cfd9db04557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-798bdbf3d81c48168e9818bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-703e5af54f6932e46926809c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a9477eef7b5422f448b026e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c23cdf510e2307dde0886",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 14 December 2018 (former wording of art. 10.1.9): not archived. Effect: the former date is known only through the replacement clause of art. 50 of the decree of 2 September 2022."
+      ],
+      "notes": "The reviewer instructions named the transitional articles of the amending decrees in general as a point to check, without naming a record; art. 92 was then read in the archived text."
+    },
+    {
+      "propositionId": "lk-c7a8b27b-5dcd-42e5-b10d-285c86ed75db",
+      "inputSha256": "7edc893fdfe2b6406e11210d1763b66bc9494975ec7e896d448d8960f490f901",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Only a project that the minister selected in the preselection round may file this dossier. Art. 11.2.27, first paragraph: \"Projecten worden geselecteerd via een preselectieronde met een jury waarna de geselecteerden een premiedossier kunnen indienen\"; art. 11.2.27/5, last paragraph: the minister decides which projects are selected to file a premium dossier under art. 11.2.28. The record addresses every applicant under the call and so omits the condition that opens this step.",
+          "proposedCorrection": "Add the condition \"the project was selected by the minister after the preselection round (arts. 11.2.27 and 11.2.27/5)\" with quotations, and link the preselection record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4bfb23d3c2d746b86d67265e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac0c9d5859e2ebfe4c8210b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1215e3a1308454601fa32964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree behind the version of 3 December 2026 (title, date and transitional articles): not archived. Effect: whether calls launched before 3 December 2026 keep the earlier rules is UNKNOWN; the archived decree of 3 April 2026 (art. 30) settles this only for project subsidy calls."
+      ]
+    },
+    {
+      "propositionId": "lk-c8256029-bab7-4d1c-959c-d17ef2f3e2ac",
+      "inputSha256": "6c325fb48a3a8560ed68d4a5aba87003498a17fc1149203c419a2c698e80e9c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c5171548188f49d7b1cf2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a9b4efaee3e326644b3af5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede71d81db053b0529393fd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c0161bffb97475ff4daa88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Code of good practice for archaeology, which governs the final report: not read. No effect on the 180-day period.",
+        "Amending decree behind the 2019 version of the cited article, authentic text and transitional articles: not archived. Effect: read in the Codex consolidation only; any transition for older files is UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "6c325fb48a3a8560ed68d4a5aba87003498a17fc1149203c419a2c698e80e9c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty lies on the recognised archaeologist; a construction company is not the debtor, though it may commission the excavation.",
+        "blind": true
+      },
+      "notes": "180 days from the day after delivery to the agency; the identity rule fixes the content of the same publication, so no split. Limited to reports under art. 5.4.21, as the title says."
+    },
+    {
+      "propositionId": "lk-d1543d87-ced5-4a05-ae7e-bf4b22288e39",
+      "inputSha256": "dfab02d2370b79fde219060b2af4c5f52b89a02cd729c2b792c20a4b8c054946",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The text is limited to the recognised depot to which the subsidy was granted; the record leaves this to the words \"approval year\".",
+          "proposedCorrection": "Add \"to which the subsidy has been granted\".",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05a3d3bf92be270be885e6b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88d1ea528aeab3aa6e4a394b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09a3ae04210ae970cfde3361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20eeee870f79c3af01914d7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d5ed54e46ed25cff91ca41e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "dfab02d2370b79fde219060b2af4c5f52b89a02cd729c2b792c20a4b8c054946",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addresses the heritage agency and subsidised recognised depots only.",
+        "blind": true
+      },
+      "notes": "1 November replaced 15 October from 1 January 2023 (art. 58 of the decree of 2 September 2022); the transition of art. 92 covers intermunicipal services only."
+    },
+    {
+      "propositionId": "lk-d231b7e9-9643-422f-b246-e4b31a0b4164",
+      "inputSha256": "a53b83adae1d4e091c832e395e3c4fd352bbff336231f72d926b19635525a803",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Two actors have two duties: the minister decides on the award by 30 April (first paragraph), and the agency notifies the recognised heritage municipality in writing (second paragraph). Only the first has a date. They can be amended separately, and \"Minister and agency\" as one actor hides who owes what.",
+          "proposedCorrection": "Make two successors: the ministerial decision with its date (e1), and the written notification by the agency, for which the article sets no period (e2).",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b83b95e7963ac2c938c4ffa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48568e1fc3795054c9f1cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8de9272c119e2af27b3cfbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8206755bd00c21209306e2af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d3702778-5526-4513-b5be-9372d30c352a",
+      "inputSha256": "57df610c9f7757fbb409a268099adc27e1aa3421371e9268bfbcf52445c193fb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Two actors have two duties: the minister decides on the award and the amount by 30 April (first paragraph), and the agency notifies the recognised depot in writing (second paragraph). Only the first has a date. They can be amended separately.",
+          "proposedCorrection": "Make two successors: the ministerial decision on award and amount with its date (e1), and the written notification by the agency, for which the article sets no period (e2).",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fb5d991a06f3a0e0451095f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05a3d3bf92be270be885e6b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d1ea528aeab3aa6e4a394b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5c78c37a7f6e849c665a572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cc59df7c350d2a14fd4ea8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d834f2a6-17e0-4623-90e7-124a3cdadfc5",
+      "inputSha256": "8f86f79740c6ff3aa7be7d8a3704acae8ca65799f223e7e09fff5d88ae99811c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 6.3.2 concerns the application \"vermeld in artikel 6.3.1, tweede lid\": the separate authorisation, where no environmental permit and no permit, authorisation, exemption or derogation under the Forest Decree or the Nature Decree is required. Where such a permit is required, art. 6.3.1, first paragraph, sends the application through art. 6.4.4 §§ 2 and 3 of the Heritage Decree (advice inside the permit procedure). The record presents the five elements as the minimum file for every authorisation on protected property, which is wrong for works that need an environmental permit.",
+          "proposedCorrection": "Add the condition that no permit named in art. 6.3.1, first paragraph, is required, quote the first paragraph of art. 6.3.2 and art. 6.3.1, second paragraph, and name art. 6.4.4 §§ 2 and 3 as the other route.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdd17017c1f2f5d86bccb926",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae70e6a17960a6029a6dd71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805fbfb4f46c6145ebb86833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5a990d3a474372ddb8b232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4e7c7b945e986d367a33cf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-100455ed9a8bc7a3a0d9da3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-491309badacaa5cd956c6351",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the version of 15 December 2020 (the Codex contents page names a decree of 11 December 2020 for this chapter), authentic text and transitional articles: not archived. Effect: the wording was read in the Codex consolidation only; whether older files keep earlier rules is UNKNOWN."
+      ],
+      "notes": "The five listed elements themselves match the text."
+    },
+    {
+      "propositionId": "lk-d89b9b77-59d6-4b76-bafc-5b9423ab9d2d",
+      "inputSha256": "9d14b7f5f303e6c30ad9e95669e2e56ffe1a28499faac0cb1d6f062ad7e322d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The limit works per category, but the record neither names nor quotes the categories; quotation e1 ends at the colon. In the version of 1 January 2025 they are: 2° historical, archival, structural, material or stability research, or archaeological preliminary research; 3° research on woody planting with heritage value; 4° research into use or new use; 5° an energy audit of a protected monument. Point 1° is empty. Point 4° also limits Roman Catholic church buildings, other than cathedrals, to those designated for secondary use or conversion in a current church policy plan. Without this the threshold cannot be applied.",
+          "proposedCorrection": "Quote points 2° to 5° and list the four categories; add the church building limit of point 4° as a condition or a linked record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e852d30840138a812c833e22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8860d0190905c1e2f89a303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5fe1719a41a30b19368126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ead9b535dee7b476e253736",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the version of 1 January 2025 (probably that of 20 December 2024, named in the archived decree of 3 April 2026), authentic text and transitional articles: not archived. Effect: which version governs applications filed before 1 January 2025 is UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-db025104-4dc2-417c-93c0-69111e7fc95d",
+      "inputSha256": "a163f5581c75c463445ad3236b23839f8786dceeecd8b18e4b0c4d89f3a6e6a5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "explanation": "The list of dossier contents is incomplete and partly without a quotation. The reasons for the works are point 4°, which is not quoted. Missing are point 5° (cost estimate itemised per post, or a detailed reference to the minister's list of flat-rate works), 6° (church policy plan for monuments of Roman Catholic worship), 7° (extract of the maintenance log for the supplementary premium) and 8° (documents of a foundation or association). The cost estimate is the basis on which the premium is calculated (art. 11.2.7), so its absence is material.",
+          "proposedCorrection": "Quote points 4° to 8° and add them to the action, each with its own \"where applicable\" condition; add that the minister may set further rules on the contents.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d77919e2dd92b0c4e63bd22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e852d30840138a812c833e22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8860d0190905c1e2f89a303",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc60617f9b73de5640e9f8f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the version of 1 January 2025 (probably that of 20 December 2024, named in the archived decree of 3 April 2026), authentic text and transitional articles: not archived. Effect: which version governs applications filed before 1 January 2025 is UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-dc16ba8a-3379-49a5-aab3-a087a5915ce6",
+      "inputSha256": "ba8391bbaf5159fe710ddf8c6231647a7f7aca52f8b16b731331342c577e7ee2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 88 of the decree of 2 September 2022, which introduced this premium, limits it: research qualifies only if its fieldwork starts after 1 January 2023 (\"als het veldwerk van dat onderzoek aanvangt na 1 januari 2023\"). The rule is not in the consolidated chapter and no record of the corpus was found that carries it. Since a final report may follow up to two years after the excavation ends, the record suggests an application window for excluded excavations.",
+          "proposedCorrection": "Add the condition with a quotation of art. 88, and link the eligibility conditions of art. 11.11.2 (excavation under art. 5.4.1 of the Heritage Decree, no heritage offence in ten years, calculated premium of at least EUR 25,000).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The final report is delivered by the recognised archaeologist (Heritage Decree art. 5.4.21), not by the premium applicant. The record does not say whose submission opens the window.",
+          "proposedCorrection": "State \"from delivery of the final report by the recognised archaeologist to the agency\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5d00cf930189d65e9caa435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ff5b0d8b5b23158c49edce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9a2cba640566331b10c008a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c0161bffb97475ff4daa88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af0d4f696b2d05997e535a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules on the application file (art. 11.11.6): not archived. Effect: further file requirements are UNKNOWN; the 120-day window is not affected."
+      ]
+    },
+    {
+      "propositionId": "lk-de4332ca-e6a5-4fcb-909c-f8d335bb6214",
+      "inputSha256": "edb2d213488fb03baee51c3fd5a2315eb6d3c5111bb0756580bc813f74158856",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c48b2235859a31d683b88d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-292410884955fab14f0c7f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8206755bd00c21209306e2af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "edb2d213488fb03baee51c3fd5a2315eb6d3c5111bb0756580bc813f74158856",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A power of the minister towards recognised heritage municipalities; a construction company is neither party.",
+        "blind": true
+      },
+      "notes": "Discretionary power (\"kan\"), budget limit, recognised municipality and cooperation agreement all match. Art. 63 of the decree of 2 September 2022 inserted the article from 1 January 2023."
+    },
+    {
+      "propositionId": "lk-df599afe-dc3c-4d02-bbcd-d88683037285",
+      "inputSha256": "560d56625b8addb9bbbad635fe99af2fb7b0860aa700f6b89d4b0db3e614e8d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The second paragraph shows that the dossier needs approval: the agency states how an incomplete or insufficient dossier must be changed \"om voor goedkeuring in aanmerking te komen\", and a new application must meet those remarks. The record stops at submission.",
+          "proposedCorrection": "Add the second paragraph, or link a record on the agency's agreement (art. 11.4.9, fourth paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b57fbc51dc9ede74e036a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65e93c7f5b1092360d61f2f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09e529ee3ec0e2e28b53ae70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5688819d0cb2218d1ff3f899",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1b1e708a57b1e7d67d86582",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the version of 15 December 2020 (the Codex contents page names a decree of 11 December 2020 for this chapter), authentic text and transitional articles: not archived. Effect: the wording was read in the Codex consolidation only; whether older files keep earlier rules is UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "560d56625b8addb9bbbad635fe99af2fb7b0860aa700f6b89d4b0db3e614e8d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the client who is party to a multi-year premium agreement; a contractor must wait for the phase dossier before works of that phase start.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e081d3b5-40e6-41b6-a46b-54bb6ff9adda",
+      "inputSha256": "6885d209f75f97136cd0c5f26e4c0c1152faf52c064c2b8d702a813fc155d6e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24554707c56825446098b599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c365593bfe7aae58948ea4f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d546517aea8fa571e25eedca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c5fe1719a41a30b19368126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ead9b535dee7b476e253736",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the version of 15 December 2020 (the Codex contents page names a decree of 11 December 2020 for this chapter), authentic text and transitional articles: not archived. Effect: the wording was read in the Codex consolidation only; whether older files keep earlier rules is UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "6885d209f75f97136cd0c5f26e4c0c1152faf52c064c2b8d702a813fc155d6e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the person who commissions and pays for research or related works with a research premium (art. 2, 22° and 27°).",
+        "blind": true
+      },
+      "notes": "The prior-approval sentence is the only way to deviate from the first sentence, so the record is one rule."
+    },
+    {
+      "propositionId": "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b",
+      "inputSha256": "398c1fcaeccd54f725cc528b046088a8f7abd619a8c5e9a07edcede195483321",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Art. 6.2.5 is subdivision 4 of chapter 6, section 2. Art. 6.2.1 provides that a protection order made under the Heritage Decree contains its own list of acts and that subdivisions 2 to 7 \"zijn niet van toepassing op deze beschermde goederen\". For a townscape or village view protected by such an order the general list, and so \"structural elements\" of point 2°, does not apply; the list in the order decides, and art. 6.3.12 covers the acts named in \"het beschermingsbesluit\". The record applies art. 6.2.5 to every protected townscape.",
+          "proposedCorrection": "Add the exception with a quotation of art. 6.2.1: where the protection order has its own list under the Heritage Decree, use that list instead of art. 6.2.5; the notification procedure of art. 6.3.12 then applies to the listed acts.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ddc6951825e94bc7e019cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c287c84370d725990e92141d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b31cb4cab469d51deb5f5793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c82bf749c3857115034677b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77f01e3be6e73ec8d363d6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4e7c7b945e986d367a33cf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f111b6cde5f7ee1fe48ea4be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e283504d6da9fccb48f70a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42aa173faa968871440d7e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bf7b174dcee510fb97a0a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b566d6c40db3b1ec5fca8f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35603d55157c07652413cd83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5a990d3a474372ddb8b232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c288810b44054b1e699c645e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38697db666415bc9d6471f53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The individual protection order of the townscape concerned: not read. Effect: whether art. 6.2.5 or the order's own list applies depends on it."
+      ],
+      "notes": "Visibility condition, management-plan exemption, double protection and the separate demolition or building route were checked and match arts. 6.2.5, 6.3.12, 6.4.4 § 1 and 6.4.7."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3a6d87cce5b1e75de37cf7f04702ef0f1a07565b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3a6d87cce5b1e75de37cf7f04702ef0f1a07565b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ]
+}
