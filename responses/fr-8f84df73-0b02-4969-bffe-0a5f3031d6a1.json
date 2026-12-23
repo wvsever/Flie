@@ -1,0 +1,107 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T15:00:42Z",
+  "executorCommit": "f7bb6791c566f22b119011d87b05871b85023a2e",
+  "requestCommit": "6cfbb64232992a2499e4d55c9977cac1bbb41ed2",
+  "resourceUsage": {
+   "processCpuNanoseconds": 3649328602,
+   "processPeakRssBytes": 391000064,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 3649328080,
+   "waitedChildCpuNanoseconds": 4608000,
+   "waitedChildPeakRssBytes": 391000064
+  },
+  "runAttempt": "1",
+  "runId": "51362756098",
+  "startedAt": "2026-12-23T15:00:39Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-8f84df73-0b02-4969-bffe-0a5f3031d6a1",
+ "requestSha256": "f04df1e000af8ef046ec721d21ac59937843737e9405ad65f0f56e119a17370c",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "fb2140edca911f64a66c33f3ab78979006a13645c5ba2f525bd05def40f85701",
+   "digestVersion": "2",
+   "executorCommit": "f7bb6791c566f22b119011d87b05871b85023a2e",
+   "mainCommit": "f7bb6791c566f22b119011d87b05871b85023a2e",
+   "propositionDigests": {
+    "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e": "a539643694ec85fec4ca82e069a2dbb400a7c099fa997c3e4b393f89d37ecb2d",
+    "lk-2459b341-61ec-4221-8c61-a9434a0eebd4": "9734f58cc26955847fac6c0e6c077d771d5ab0db220408976bbbde320c201c4a",
+    "lk-a6750baf-7438-4b82-93de-b90df731c9ab": "e2c9f00d23f05fd242531a6dfcd698d145b3d3513117ffccf8ec8fc9446ddb1b",
+    "lk-df018c77-af11-41cb-8d6b-fc47c68560c7": "9503caa79dd3b2b0d1f350e418abcc1ac0208f0d84bd0d8f32381ccb68a6baec",
+    "lk-f55b626d-3033-44ed-8e1b-583cfce84d88": "5e20bb219ceaefe3fd0579e2f6d0da8ce1880d7f2c7b628a01afccf442c11a95"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "b58704c371034134a11cc95c11ac216e8099ca3e0193bb4f4ddde3e9a5858f91",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "72a1a573312833a775840f9336fb9cc096e589364aaacfe672f1aaf61c623de3",
+    "diagnostics": [],
+    "digest": "a539643694ec85fec4ca82e069a2dbb400a7c099fa997c3e4b393f89d37ecb2d",
+    "evidence": [],
+    "propositionId": "lk-0e36440c-21fd-4a27-816b-95aec6f18c8e",
+    "valid": true
+   },
+   {
+    "currentDigest": "5e08978a0725239cf83c6316d201b1188146b42c3d708927a7ace0c5912eebe4",
+    "diagnostics": [],
+    "digest": "9734f58cc26955847fac6c0e6c077d771d5ab0db220408976bbbde320c201c4a",
+    "evidence": [],
+    "propositionId": "lk-2459b341-61ec-4221-8c61-a9434a0eebd4",
+    "valid": true
+   },
+   {
+    "currentDigest": "06a247a8c768218649328fd84e5667fa258c8fada84829144215f42a03bbcf18",
+    "diagnostics": [],
+    "digest": "e2c9f00d23f05fd242531a6dfcd698d145b3d3513117ffccf8ec8fc9446ddb1b",
+    "evidence": [],
+    "propositionId": "lk-a6750baf-7438-4b82-93de-b90df731c9ab",
+    "valid": true
+   },
+   {
+    "currentDigest": "3470a939d5b5e473336809d6ef07a675c3a95d218bb6282732170274a46870c1",
+    "diagnostics": [],
+    "digest": "9503caa79dd3b2b0d1f350e418abcc1ac0208f0d84bd0d8f32381ccb68a6baec",
+    "evidence": [],
+    "propositionId": "lk-df018c77-af11-41cb-8d6b-fc47c68560c7",
+    "valid": true
+   },
+   {
+    "currentDigest": "84b8667b53c8150605df373458535246575e3a2d6102ceaa9520ee49a1a0ffd9",
+    "diagnostics": [],
+    "digest": "5e20bb219ceaefe3fd0579e2f6d0da8ce1880d7f2c7b628a01afccf442c11a95",
+    "evidence": [],
+    "propositionId": "lk-f55b626d-3033-44ed-8e1b-583cfce84d88",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {},
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 5,
+   "valid": 5
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-im10",
+ "status": "OK"
+}
