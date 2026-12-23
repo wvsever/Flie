@@ -1,0 +1,463 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-b150c90c-7875-47b2-a67a-f5d34406ae4d",
+ "sessionId": "claude-20261223-fr1299b",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 984,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-5c319954c6381d6287a5df0e",
+   "phase": "FINAL_REVIEW",
+   "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299b"
+   },
+   "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+   "startedAt": "2026-12-23T16:50:24Z",
+   "completedAt": "2026-12-23T17:09:46Z",
+   "assigned": [
+    "lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053",
+    "lk-06568953-81fa-433e-a50f-d0e96f0af424",
+    "lk-32889860-54a3-4ce6-9144-7fe8bef704bc",
+    "lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1",
+    "lk-55b655d1-a9f9-4c56-9c17-617d93224ba7",
+    "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+    "lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea",
+    "lk-d089d470-fc13-4907-9a6c-dc29d9598565",
+    "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+    "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053",
+     "inputSha256": "f6f249f3a6568d6abb2ed3cb5249692ecef2f1157f0752311477ea5c06a8635d",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-b42e1df68b467648f98073f6",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "f6f249f3a6568d6abb2ed3cb5249692ecef2f1157f0752311477ea5c06a8635d",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-06568953-81fa-433e-a50f-d0e96f0af424",
+     "inputSha256": "594cd9b1f90277e59b94d504726fadd1eb73268a808a226aad0cbe5565821878",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "EVIDENCE",
+       "severity": "MINOR",
+       "path": "/limitations",
+       "explanation": "A limitation still quotes an older wording of the exception that the record no longer contains.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Remove the outdated note.",
+       "rootCause": "STALE_NOTE"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-b42e1df68b467648f98073f6",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "594cd9b1f90277e59b94d504726fadd1eb73268a808a226aad0cbe5565821878",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-32889860-54a3-4ce6-9144-7fe8bef704bc",
+     "inputSha256": "ac44e453fc77b0a05ecaac6fe53c08c43572aaa3153821f211963d245584ff32",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "TIME",
+       "severity": "MINOR",
+       "path": "/timing",
+       "explanation": "The entry into force shown in the archived consolidation (1 July 2024) is not in the claims.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Add it with a quotation.",
+       "rootCause": "MISSING_CONTEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-9c7e2fe3480e3f5880bc0977",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-05ed469a1c177d64c9678e04",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "ac44e453fc77b0a05ecaac6fe53c08c43572aaa3153821f211963d245584ff32",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1",
+     "inputSha256": "0591f268fcb383bdac9459d16cc16bede14a598e730ad0e0d37cbf87a11566c8",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ATOMICITY",
+       "severity": "MINOR",
+       "path": "/actor/text",
+       "explanation": "Art. 78 § 1 (companies, working partners) and § 2 (self-employed persons, helpers) are separate duties. They share one deadline that has passed, and the record keeps the two scopes apart, so no reader is misled.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Split only if the record is revised for another reason.",
+       "rootCause": "COMPOUND"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-5294aead765ac16d3fcd1313",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ab88a441f6e72d3673616af4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-79e03f34c9e05ef215393aee",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "0591f268fcb383bdac9459d16cc16bede14a598e730ad0e0d37cbf87a11566c8",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     },
+     "dependencyDigests": {
+      "lk-85e730cb-2391-4fba-b812-63f2c58e0cab": "f0cf27efc7fc5af078eebe27511a02037b5577ec8f17cb232d084d9c5f79ce18",
+      "lk-e56a6027-9a83-4511-8447-c6457d227bc3": "756c6ac284e672f2ad9351627f28c69235debbddb9575304a405f9d0f671073a",
+      "lk-eaed5143-e23d-4a30-8b76-016ae9e6b671": "70f0b50024fbac1ee38f112ab307f67f6fdf1f5a48790d644050071e8a420070"
+     }
+    },
+    {
+     "propositionId": "lk-55b655d1-a9f9-4c56-9c17-617d93224ba7",
+     "inputSha256": "43f717319851fd5cd4f140bdd63f7503229b13f557e5d5afc49e2d96dd32ead0",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "TIME",
+       "severity": "MINOR",
+       "path": "/timing",
+       "explanation": "The entry into force shown in the archived consolidation (1 July 2024) is not in the claims.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Add it with a quotation.",
+       "rootCause": "MISSING_CONTEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-8f6c836319f6e8f6c5f0ddba",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "43f717319851fd5cd4f140bdd63f7503229b13f557e5d5afc49e2d96dd32ead0",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+     "inputSha256": "6ffac41d6b9cdbb81e3a7a4832652874aa18baf161bf07ddf4cd9bbf76253813",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ATOMICITY",
+       "severity": "MINOR",
+       "path": "/actor/text",
+       "explanation": "The record joins the principal (§ 6, first paragraph) and the contractor (second paragraph). The per-payer records lk-9fc8bb3d and lk-839a70e4 exist, and the record itself says that no canonical record has been chosen. The duty, rate and trigger are the same, and both payers are described correctly.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Choose the canonical record or records and mark the others as duplicates.",
+       "rootCause": "COMPOUND"
+      },
+      {
+       "id": "f2",
+       "code": "TIME",
+       "severity": "MINOR",
+       "path": "/timing",
+       "explanation": "The entry into force shown in the archived consolidation of royal decree no. 38 (1 July 2024) stands only in a limitation.",
+       "resolution": "OPEN",
+       "proposedCorrection": "State it in timing with a quotation.",
+       "rootCause": "MISSING_CONTEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-79932ee0d71129741260fe12",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b318df032fa7a5a808cf9e5c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d1fd1bc5f33efbce48d7361d",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-128cadafd96d426933a3f9ca",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d12402609870d65fa559f543",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2568cc1f49a6be9966f4b97e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-598ed73ca5f65638c93131da",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d4fe553620b0324611b8bafb",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9821f76d7f3ab432c9559aba",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "6ffac41d6b9cdbb81e3a7a4832652874aa18baf161bf07ddf4cd9bbf76253813",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea",
+     "inputSha256": "a2101f67572d6883a1fdf26c1ea3f3fb43abd38122f38f3bf94a85351effb4bc",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-094699b71f8780533071e873",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c4ef53d2a8c759701a341dd7",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "a2101f67572d6883a1fdf26c1ea3f3fb43abd38122f38f3bf94a85351effb4bc",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-d089d470-fc13-4907-9a6c-dc29d9598565",
+     "inputSha256": "e97bcfa694f03f0b155b11b4fa1f867b7c401e25bd8dcd695554f6be38e29f98",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-2f60489d86e2dd052591fb51",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-208acd46ffd21d473da3ab4b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-fe9ac2239ddf70d6ee072771",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c914e5478faa290b77caf5bb",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-8143d1ede4506f37b66e30ed",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "e97bcfa694f03f0b155b11b4fa1f867b7c401e25bd8dcd695554f6be38e29f98",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+     "inputSha256": "74f4e42963aea9b0f37ffb28d9f437149433e48fac5b6bf6e073f488e40bdb94",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-08e7192b9c52777d0f568d10",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "74f4e42963aea9b0f37ffb28d9f437149433e48fac5b6bf6e073f488e40bdb94",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+     "inputSha256": "2c741f335791fb6f00c85d4b04d85c8c04a5abba70551ce95009b26e178e3374",
+     "digestVersion": "2",
+     "disposition": "SPLIT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ATOMICITY",
+       "severity": "MAJOR",
+       "path": "/action/text",
+       "explanation": "The record joins two rules. One defines when an employer has own social debts and is a debtor (§ 3, seventh paragraph, and § 3/1). The other lists a jointly liable contractor or principal in the public database when it does not pay within thirty days after formal notice (§ 3, fifth and sixth paragraphs). They have different actors, triggers and effects, and the exceptions of § 3/1 belong only to the first.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e1",
+        "e3",
+        "e5",
+        "e20"
+       ],
+       "proposedCorrection": "Split into a record on the notion of debtor, with § 3/1 and the payment-plan rule, and a record on the listing after thirty days.",
+       "rootCause": "COMPOUND"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-2e81f493b150b2b7a3791242",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-07a31f6a647d23be01194a45",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-62f5b1b07e136da829f175aa",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "dependencyDigests": {
+      "lk-9631fe56-5fad-4ded-a28e-4db3142ba139": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3"
+     }
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "python3 scripts/legal-review.py check --blind",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "EVIDENCE",
+     "result": "PASS",
+     "seconds": 11.0
+    },
+    {
+     "command": "python3 scripts/legal-factory.py graph",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "GRAPH",
+     "result": "PASS",
+     "seconds": 4.7
+    }
+   ],
+   "sourceSnapshot": [
+    {
+     "sourceId": "programme-act-2023-12-22",
+     "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6"
+    },
+    {
+     "sourceId": "programme-act-2026-05-30-justel",
+     "sourceSha256": "3e4502a6891edf56c6fe046e69185e075169e8dfa37a80f2ef561cb474b8244c"
+    },
+    {
+     "sourceId": "royal-decree-2014-02-11",
+     "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c"
+    },
+    {
+     "sourceId": "royal-decree-38-1967",
+     "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+     "sourceId": "rsvz-withholding-press-release-2026-09-28",
+     "sourceSha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f"
+    },
+    {
+     "sourceId": "social-security-act-1969",
+     "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+     "sourceId": "welfare-act-1996",
+     "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+    }
+   ],
+   "notes": "Second independent final review of the revisions published by PR #1299. The reviewer did not open any submission of another session. The text of the records attested as non-blind contains comments on reviews of earlier revisions, which the reviewer saw while reading them. Limitations of some other records mention findings that led to earlier corrections."
+  }
+ },
+ "baseCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+ "createdAt": "2026-12-23T17:09:48Z",
+ "actor": {
+  "family": "Opus"
+ }
+}

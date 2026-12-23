@@ -1,0 +1,604 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-b4a62386-14d1-4442-8480-7ea96222eaed",
+ "sessionId": "claude-20261223-fr1299b",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 981,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-9842a7ee3a4738e4330c1b64",
+   "phase": "FINAL_REVIEW",
+   "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299b"
+   },
+   "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+   "startedAt": "2026-12-23T16:50:24Z",
+   "completedAt": "2026-12-23T17:09:46Z",
+   "assigned": [
+    "lk-e3535fea-65e8-49d5-842e-95019cfa7b82",
+    "lk-2c3c9576-cd77-4bcc-bc6e-9760bba2aa29",
+    "lk-fe69c734-cfe8-414c-8b1e-836d986c038c",
+    "lk-cc8ee435-4894-407d-942e-a2125643734b",
+    "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+    "lk-c8aef8b9-2806-47b0-b57d-6d5b0b8ea6a0",
+    "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+    "lk-dd6ff8da-5af0-4b61-9ba5-da6c7370e6cf",
+    "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753",
+    "lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-e3535fea-65e8-49d5-842e-95019cfa7b82",
+     "inputSha256": "8ea3d1297eb1fa65705b2aa6d6437441fef37eb4f00c6ccad6d8a0b627c4f822",
+     "digestVersion": "2",
+     "disposition": "SPLIT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ATOMICITY",
+       "severity": "MAJOR",
+       "path": "/conditions",
+       "explanation": "The record joins rules with different actors, triggers and consequences: the user's proof of the need for flexibility with the agency's indemnity (art. 8bis; agreement no. 108, art. 33); the user's duty to inform every semester and consult every year (art. 34); and the ban on one-day contracts in construction with an open-ended contract and a 12-month exclusion (PC 124 agreement, arts. 11 and 15; agreement no. 108, art. 11 § 1). The last two are recorded as conditions of the first, which they are not.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e1",
+        "e7",
+        "e8",
+        "e13",
+        "e15",
+        "e17"
+       ],
+       "proposedCorrection": "Split off the information and consultation duty. Keep the construction ban in its own record (compare lk-077899a7-dee1-4cd0-a5bf-de027c56ea6e) and link it.",
+       "rootCause": "COMPOUND"
+      },
+      {
+       "id": "f2",
+       "code": "ACTOR",
+       "severity": "MINOR",
+       "path": "/actor/text",
+       "explanation": "The indemnity is owed by the agency, but the actor field names only the user.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e3"
+       ],
+       "proposedCorrection": "Name both roles."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-e5de4690e307dfe89bd5fd83",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-6d469053bd19b9c942a87a5d",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2eddfc6f108e84c0434cd3f5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f5954f81477001ba9dd045d4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a4066e06c352bcce4773202e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-37146261ce389e1db803172b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-75f5345b229089a1227b6c91",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1cd564fa59dba156d3fc16d6",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3f42e6502d22a659f9a8bdda",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-67701f441734aac36ce69e8a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-eb1a2c6b090bff4f7867db71",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-bf832ee93274ab41773eabfd",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-2c3c9576-cd77-4bcc-bc6e-9760bba2aa29",
+     "inputSha256": "0dd7fe927272dccaed35318094d5c376d5de3cc0cf369234a8ce94e963ca55da",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-c3a5d10aed5edf6ffc7b318a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-dacbaa59b1ff199b163302fa",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1ae061e0838f27ad45322ee4",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "0dd7fe927272dccaed35318094d5c376d5de3cc0cf369234a8ce94e963ca55da",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-fe69c734-cfe8-414c-8b1e-836d986c038c",
+     "inputSha256": "f45f622526a1f1b45b63e28a11baacc008a24879a00652a359f1c1cf0ebd92e2",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-dd5bfa3ae394f4a5c55fe2fc",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ac15830d76dc2fd49eb069c9",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cdea923da86d7c383b886656",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-982b17d48e7c0eaa396f3d53",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "f45f622526a1f1b45b63e28a11baacc008a24879a00652a359f1c1cf0ebd92e2",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-cc8ee435-4894-407d-942e-a2125643734b",
+     "inputSha256": "ae110aa5d4e6176cf8975bf395701062efcf89c82d7f152283d9b54f8f2a8ef3",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "EXCEPTIONS",
+       "severity": "MAJOR",
+       "path": "/conditions/0/text",
+       "explanation": "The record caps the replacement option at six months. The next paragraph of art. 52bis § 1 (same passage) extends the right once by at most six more months for an unemployed person who started training for a shortage occupation in the first three months and completes it successfully. The record does not mention this. It also leaves out that the six months are limited to the period for which the right was acquired under art. 63 § 2 or art. 114 § 1.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e5"
+       ],
+       "proposedCorrection": "Add the extension and the limit, with quotations.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "ATOMICITY",
+       "severity": "MINOR",
+       "path": "/action/text",
+       "explanation": "The exclusion for 4 to 52 weeks (§ 1) and the loss of the right (§ 2) have different triggers and effects.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e1",
+        "e11"
+       ],
+       "proposedCorrection": "Consider separate records.",
+       "rootCause": "COMPOUND"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-bd23f0e5275d4015ed91024a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-bda56b4668a578b4f09f46c6",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f160718850a5fbc60d2b2d9e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-8349ff01b7b8f63703482921",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-04b99fcf9255da731af3644c",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+     "inputSha256": "1139cf36730d715a5d0f7059957a39f589d3a2ede3d580ef006b2998dc99208a",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MAJOR",
+       "path": "/action/text",
+       "explanation": "The record allows 'horticulture and agriculture seasonal work'. Item 5° covers horticulture only within the joint committee for horticulture and expressly excludes mushroom growing and the planting and maintenance of parks and gardens. The record states neither limit, so it presents excluded landscaping work as allowed.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e6"
+       ],
+       "proposedCorrection": "Add the limits of item 5° with a full quotation.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "CONDITIONS",
+       "severity": "MINOR",
+       "path": "/conditions/0/text",
+       "explanation": "The regular-labour-circuit condition covers items 3°, 4° and 6° only. The record applies it to all activities for local authorities, which would include the city watch of item 2°.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e7"
+       ],
+       "proposedCorrection": "Name items 3°, 4° and 6°."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-091f2ff427eb51c8ffb3598b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-e6700de650fb39b7273ac7e5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d13d23dfb8956ebdd57e2157",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-89d8ac88c232e05d48a5d32e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-118839aca43a2b1cecc96324",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9ed12691025f1ef4842e925e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-10523f7b748b47e05a62ce8e",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-c8aef8b9-2806-47b0-b57d-6d5b0b8ea6a0",
+     "inputSha256": "2a7e97ff604f1ba562cd12759d3ced3e68b7497fd033326aa2fc0dc29bd93072",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ACTOR",
+       "severity": "MINOR",
+       "path": "/actor/text",
+       "explanation": "The text also admits non-profit associations and public administrations as host; the record names only a company.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e2",
+        "e11"
+       ],
+       "proposedCorrection": "Name the three kinds of host."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-1035a3c8d3a022af52494d40",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-07e06e180e74d67176f1586a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-963d2a1eedd8c5199dbdfcf7",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b925974fee29a22ec4043a19",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d34b96d371323ae958f715d4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-118839aca43a2b1cecc96324",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9ed12691025f1ef4842e925e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-10523f7b748b47e05a62ce8e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-34046fd5a0905744b0857258",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "2a7e97ff604f1ba562cd12759d3ced3e68b7497fd033326aa2fc0dc29bd93072",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+     "inputSha256": "6317345db20fd848dca406adc882889b8c322b6a45bdecc2aceb685118cf44da",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CONDITIONS",
+       "severity": "MINOR",
+       "path": "/action/text",
+       "explanation": "For activity for a third party, art. 45, 2° speaks of a wage or benefit that can contribute to the subsistence of the worker or the family. The claim leaves that out, although the quotation has it.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e3"
+       ],
+       "proposedCorrection": "Add the qualifier."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-84f2f66f75d40a683bcd6e10",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3ea12490a08480f257e205d9",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3307f104f5ebc0f2e7d7b0b5",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "6317345db20fd848dca406adc882889b8c322b6a45bdecc2aceb685118cf44da",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-dd6ff8da-5af0-4b61-9ba5-da6c7370e6cf",
+     "inputSha256": "854d24da242367372606b4b67f69c953c6810ed2e832ee75d6ddd757cfae5fb2",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CONDITIONS",
+       "severity": "MAJOR",
+       "path": "/conditions/1/text",
+       "explanation": "Art. 37 § 2 requires at least three months of work as an employee under the Belgian scheme completed after the work abroad ('na de in het buitenland verrichte arbeid'). The record says 'after at least three months of Belgian salaried work', which reads as Belgian work before the work abroad, and the quotation stops before that part.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e8"
+       ],
+       "proposedCorrection": "Write that the worker must have completed at least three months of Belgian salaried work after the work abroad, and extend the quotation.",
+       "rootCause": "MISREAD_TEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-630609f8f0500581af69a94f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-91ca336f898d1309dc37b3c6",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a48d7b463b579f023ff88acf",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-145af015f50c2b846f46d071",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-4b3fd2bdf70af1226cbb3f35",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-da09357910d233b4492d5997",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-161fca46-4a7c-40bb-9d86-c2f1d026f753",
+     "inputSha256": "5d6a9b5948a76c222d8f99bc96f39211ec88d96d12f3e4bd9884c56c9b6a3cf6",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CONDITIONS",
+       "severity": "MINOR",
+       "path": "/conditions/3/text",
+       "explanation": "The last sentence of § 1, fifth paragraph is missing: the guardian may not extend the activity unless exempt from condition 2°.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e11"
+       ],
+       "proposedCorrection": "Add the sentence."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-1503d0c06c0022702c8ec161",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-84f2f66f75d40a683bcd6e10",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d43c7e791ffe730992f67682",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "5d6a9b5948a76c222d8f99bc96f39211ec88d96d12f3e4bd9884c56c9b6a3cf6",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     },
+     "dependencyDigests": {
+      "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd": "60680ea821c3b149d992e01c7449fccda0f44f43d436a945c5e79d307c51ef2a",
+      "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73": "ae7f250a51acefe5f10dfdc2d0f2bf4b1849b3ecd938cc894c497b748860e907"
+     }
+    },
+    {
+     "propositionId": "lk-20b09f2a-34b8-42b4-8639-e3b23f530ce4",
+     "inputSha256": "126d8eb0fe58b58661636f00ae1a94a97574138d8b0f985e5e7396849cd5837f",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-d43c7e791ffe730992f67682",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1503d0c06c0022702c8ec161",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "126d8eb0fe58b58661636f00ae1a94a97574138d8b0f985e5e7396849cd5837f",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "python3 scripts/legal-review.py check --blind",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "EVIDENCE",
+     "result": "PASS",
+     "seconds": 11.0
+    },
+    {
+     "command": "python3 scripts/legal-factory.py graph",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "GRAPH",
+     "result": "PASS",
+     "seconds": 4.7
+    }
+   ],
+   "sourceSnapshot": [
+    {
+     "sourceId": "nar-cao-108-3-temporary-agency-work-2022",
+     "sourceSha256": "80f337e4fb73c83fe3e6a02c0c703cb4c7ff0993c5da2935653c524c0fab1174"
+    },
+    {
+     "sourceId": "nar-cao-108-temporary-work-coordinated",
+     "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+     "sourceId": "pc124-agency-work-binding-2015-10-26",
+     "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+     "sourceId": "programme-act-2025-07-18",
+     "sourceSha256": "285f1f74b665807e81ffec4a26c47557ad2ef6c3aadf671bd2cbcede71c33810"
+    },
+    {
+     "sourceId": "regulation-883-2004",
+     "sourceSha256": "3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb"
+    },
+    {
+     "sourceId": "regulation-883-2004-consolidated-2026-11-01",
+     "sourceSha256": "46382adbd8a6753199935856ceb2818d619881371591caf944c60da56d87b72f"
+    },
+    {
+     "sourceId": "special-act-institutional-reform-1980-08-08",
+     "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    },
+    {
+     "sourceId": "temporary-work-act-1987",
+     "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+     "sourceId": "ten-year-liability-insurance-act-2017",
+     "sourceSha256": "da2461a6dbb2264cd9877a3230cdcab4552b2b483a356782d7e98f0acc09b81c"
+    },
+    {
+     "sourceId": "unemployment-ministerial-decree-1991",
+     "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+     "sourceId": "unemployment-royal-decree-1991",
+     "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+   ],
+   "notes": "Second independent final review of the revisions published by PR #1299. The reviewer did not open any submission of another session. The text of the records attested as non-blind contains comments on reviews of earlier revisions, which the reviewer saw while reading them. Limitations of some other records mention findings that led to earlier corrections."
+  }
+ },
+ "baseCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+ "createdAt": "2026-12-23T17:09:48Z",
+ "actor": {
+  "family": "Opus"
+ }
+}

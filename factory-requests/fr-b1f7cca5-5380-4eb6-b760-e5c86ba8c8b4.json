@@ -1,0 +1,475 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-b1f7cca5-5380-4eb6-b760-e5c86ba8c8b4",
+ "sessionId": "claude-20261223-fr1299b",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 983,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-84a85ecc7925bd0ef945d0f4",
+   "phase": "FINAL_REVIEW",
+   "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299b"
+   },
+   "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+   "startedAt": "2026-12-23T16:50:24Z",
+   "completedAt": "2026-12-23T17:09:46Z",
+   "assigned": [
+    "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+    "lk-99e8ade9-067c-49b8-9429-8d0eca0867d0",
+    "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+    "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+    "lk-83dfe980-c30e-483e-b95a-086a252d2f25",
+    "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+    "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+    "lk-486ae3d4-ff65-45b0-969e-d76bc17de046"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+     "inputSha256": "060ced7ebe955f90dff3d96ca07f2501f1d86e7294592c68cc70d0bfb1bcdd1b",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-24a64b2365912b40aca3efb1",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "060ced7ebe955f90dff3d96ca07f2501f1d86e7294592c68cc70d0bfb1bcdd1b",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-99e8ade9-067c-49b8-9429-8d0eca0867d0",
+     "inputSha256": "cbe60df32903b1fc87271ec81757361b7a23b5bb5bc091069c46a233bf029e74",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MAJOR",
+       "path": "/conditions/0/text",
+       "explanation": "The record says that from 20 February 2026 only customers that must give a VAT number under art. 50 § 1, first paragraph, 1° are covered. The first paragraph, 1°, b) of § 2bis, which the Act of 10 February 2026 did not change, also covers a VAT unit whose member must give a sub-VAT number under art. 50 § 1, first paragraph, 6°. The word 'only' leaves these customers out.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e5",
+        "e9"
+       ],
+       "proposedCorrection": "Limit the statement to item a) and add item b) with a quotation.",
+       "rootCause": "OVERGENERALISED"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-913fbbb3f03d7512a8f70c40",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-e4fca6f1cff90b5854bc330c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f4bce07e4d4a1e9671870154",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+     "inputSha256": "f743319b6e076ec9ad6e18f070afddaacc6595ae0e280cc669e15e38dc64e715",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ATOMICITY",
+       "severity": "MINOR",
+       "path": "/action/text",
+       "explanation": "The correction of a material error (§ 4) is a separate rule from the filing deadlines (§§ 1 to 3).",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e8",
+        "e9"
+       ],
+       "proposedCorrection": "Consider a separate record.",
+       "rootCause": "COMPOUND"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-56fac0efda639e5cc344e921",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c965c874ccd40bb41c06dcb6",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-83f4d94814f4700d6b956fb2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-380a0c6f4d2bba3ab0964a3f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-0a6f2a5c5cb5a534b9367233",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f8accbbebd3b15bba74c3560",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-764c6c3b3c9ace797186c718",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "f743319b6e076ec9ad6e18f070afddaacc6595ae0e280cc669e15e38dc64e715",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+     "inputSha256": "b706f98fcb84d4580cbe8fe797ae0b0d47a1d1d1b3257b8e55d59041e5331449",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-32bab221b13f5525e0fd6f06",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-14934ed1853f7af5150a274c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-0397a79e945492870dc25f2a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b02ac756b6b83d0db22bbfa4",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "b706f98fcb84d4580cbe8fe797ae0b0d47a1d1d1b3257b8e55d59041e5331449",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-83dfe980-c30e-483e-b95a-086a252d2f25",
+     "inputSha256": "e3611930428da025554c8a086115b8850ab40a82bb26093274afd909cd867909",
+     "digestVersion": "2",
+     "disposition": "SPLIT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ATOMICITY",
+       "severity": "MAJOR",
+       "path": "/exceptions",
+       "explanation": "The record defines normal actual work (art. 12), but also carries separate rules on overtime pay (Labour Act art. 29), voluntary overtime (art. 25bis), conversion into rest (art. 29 § 4) and the construction scheme (royal decree no. 213, art. 7). Art. 25bis and art. 29 § 4 are recorded as exceptions to the definition. No cited text says that, and the record itself says that arts. 13 to 15 do not mention art. 25bis.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e1",
+        "e16",
+        "e18",
+        "e20"
+       ],
+       "proposedCorrection": "Keep art. 12 with the definitions of arts. 13 to 15 and move the other rules to their own records with links.",
+       "rootCause": "COMPOUND"
+      },
+      {
+       "id": "f2",
+       "code": "QUANTITY",
+       "severity": "MINOR",
+       "path": "/conditions/3/text",
+       "explanation": "The condition on art. 7 of royal decree no. 213 leaves out the limits of 180 hours a calendar year and one and a half hours a day.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e13"
+       ],
+       "proposedCorrection": "Add the limits or refer to the record that holds them."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-78fab3dd20fbb2c9120fbab0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-e51c226f33daf4fc40a64a83",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-13c143207afd57d27809decd",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b1cad0f7818ebb8c9a53a793",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1457fc4996abf1e76d9c1b92",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-20dca576856104e5d0c74265",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-51ce779de9f4a93954cf8def",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+     "inputSha256": "13f64883b207ec6cf8e6628e84fbc72a9176292d8fd3c69a48cce6a7a302db7f",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-552098d552bba887c88bed4a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-58507b0d92d4972d5cb7cae8",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-dbe47cd5b70a99de4907cc79",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-eaa5a941b4d0181223921aff",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "13f64883b207ec6cf8e6628e84fbc72a9176292d8fd3c69a48cce6a7a302db7f",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+     "inputSha256": "3a4ee7d138206862f0ed4cba5890b14c9feae352f6bded9bb51f3bf319710137",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/actor/text",
+       "explanation": "Art. 1 § 2 also treats as employees and employers the persons brought under the scheme by art. 1, § 1, second paragraph of the Act of 27 June 1969. The record names only parties to an employment contract.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e5"
+       ],
+       "proposedCorrection": "Add the assimilated persons.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "AUTHORITY",
+       "severity": "MINOR",
+       "path": "/conditions/0/text",
+       "explanation": "RSZ guidance stands among the conditions, although the record says that it is not a condition of the decree.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e11"
+       ],
+       "proposedCorrection": "Move it to a separate guidance record.",
+       "rootCause": "GUIDANCE_AS_LAW"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-8f8c9cd6ff9171d075425776",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-02c9c0178dd6473ace0dd9b4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-847b83319552133cb977c80f",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-35f3e7f1003edaec5652d066",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d5e68ef60a65925295f74e91",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1b994f21f1c9887cb802b504",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "3a4ee7d138206862f0ed4cba5890b14c9feae352f6bded9bb51f3bf319710137",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    },
+    {
+     "propositionId": "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+     "inputSha256": "3acabc5713727a30dda855d87819863425df4e716815152b7e991a11d744250b",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-05cd652aaa4b3a4292c36500",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9ab7cc90974acad637eb8c05",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-332ed8e7de355e7016f93c8a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ba2aad478cc481ede5624fe7",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "3acabc5713727a30dda855d87819863425df4e716815152b7e991a11d744250b",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": false
+     }
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "python3 scripts/legal-review.py check --blind",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "EVIDENCE",
+     "result": "PASS",
+     "seconds": 11.0
+    },
+    {
+     "command": "python3 scripts/legal-factory.py graph",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "GRAPH",
+     "result": "PASS",
+     "seconds": 4.7
+    }
+   ],
+   "sourceSnapshot": [
+    {
+     "sourceId": "labour-act-1971",
+     "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+     "sourceId": "royal-decree-1974-04-18",
+     "sourceSha256": "98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598"
+    },
+    {
+     "sourceId": "royal-decree-213-1983",
+     "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813"
+    },
+    {
+     "sourceId": "rsz-dmfa-working-time-codification",
+     "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30"
+    },
+    {
+     "sourceId": "unemployment-royal-decree-1991",
+     "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    },
+    {
+     "sourceId": "vat-act-2026-02-10",
+     "sourceSha256": "7ebe749abba7f864283644c9a0677ebc1672f9d90cb50b1c938afb48713e0a87"
+    },
+    {
+     "sourceId": "vat-code-art-53",
+     "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca"
+    },
+    {
+     "sourceId": "vat-royal-decree-2025-12-17",
+     "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32"
+    },
+    {
+     "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+     "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472"
+    },
+    {
+     "sourceId": "work-rules-act-1965",
+     "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b"
+    },
+    {
+     "sourceId": "working-time-definitions-royal-decree-2001",
+     "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432"
+    }
+   ],
+   "notes": "Second independent final review of the revisions published by PR #1299. The reviewer did not open any submission of another session. The text of the records attested as non-blind contains comments on reviews of earlier revisions, which the reviewer saw while reading them. Limitations of some other records mention findings that led to earlier corrections."
+  }
+ },
+ "baseCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+ "createdAt": "2026-12-23T17:09:48Z",
+ "actor": {
+  "family": "Opus"
+ }
+}
