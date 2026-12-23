@@ -1,0 +1,1018 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-25de52ec-6b73-474a-886e-21bd1170de84",
+  "sessionId": "claude-20261223-b29-rv1",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 753,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-cec1da1cf76c6ec1979221dd",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b29-rv1"
+      },
+      "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+      "startedAt": "2026-12-23T10:48:28Z",
+      "completedAt": "2026-12-23T10:56:36Z",
+      "assigned": [
+        "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+        "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+        "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+        "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+        "lk-e90c43ab-a8d1-42b7-9c3e-ace8f13b0003",
+        "lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000",
+        "lk-ea564b13-e25a-4b13-8c40-8df9b31c0004",
+        "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+        "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+        "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+          "inputSha256": "c6a106ce1521264ba8658c36711af59ff228cfcfd605c31f6ae2212190a5b585",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "The condition refers to 'the stationary and mobile types listed in Article 5(2) and (3)', but no evidence item quotes Article 5(2) or the Article 5(3) opening words; only the linked trigger record quotes them.",
+              "proposedCorrection": "Quote the opening words of Article 5(2) and 5(3), or refer to the dependency for this element.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "INFO",
+              "path": "/conditions/2/text",
+              "evidenceIds": [
+                "e1",
+                "e7"
+              ],
+              "explanation": "Article 10(1), second subparagraph, point (c), names leak checks on Article 5(3)(c) equipment among the activities for which a training attestation is the minimum. It bears on the open qualification question but does not settle it, because Article 4(5) says 'overeenkomstig artikel 10 gecertificeerde natuurlijke persoon'. Keeping it unknown is correct.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-148573fc74f6737e62e4608b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eb099de30b055b5ccf975f9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-390bfea214050a4fa659cf79",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6975987d39b50a9d12797e28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d7c1328bc6c06cbbe632c931",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4ca3b8d70386e4cece29d0cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7cd27c8d5630b49354d15a64",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text, other language versions and any amendments of Regulation (EU) 2024/573 after the archived Dutch consolidation (corrigenda C1 to C3): not archived.",
+            "Belgian regional implementation of the certification rules: not examined."
+          ],
+          "notes": "Negative scenario: a leak repaired on labelled hermetically sealed equipment below the Article 5(1) exemption limits does not trigger the Article 4(5) check.",
+          "dependencyDigests": {
+            "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e": "e71bd125620d1d698b92b794fee12e8033b430fdfa0d737043051a0753aeccda"
+          },
+          "attestation": {
+            "propositionSha256": "c6a106ce1521264ba8658c36711af59ff228cfcfd605c31f6ae2212190a5b585",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-ab9128cd-a8d1-42b7-9c3e-ace8f13b0007",
+          "inputSha256": "6c26059180c656f85cce299957d2a1a4dd52d0bf9e815e1944fc35918ec7c9fc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "The title states without qualification that the SF6 'must be reclaimed or recycled'; Article 13(7) allows other SF6 where technical impossibility, or unavailability in an emergency repair, is shown. The exceptions field states this correctly.",
+              "proposedCorrection": "Add 'unless technically impossible or unavailable in an emergency repair' to the title.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "INFO",
+              "path": "/timing/0/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "'Not in force on 23 December 2026' is loose: the Regulation is in force; the paragraph 7 prohibition only starts on 1 January 2035.",
+              "proposedCorrection": "Write 'the prohibition does not yet apply'.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-56118404186f6e72f43aa26b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa659c85502089811022d3b2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0544b893f398c4d415cb59fa",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text, other language versions and any amendments of Regulation (EU) 2024/573 after the archived Dutch consolidation (corrigenda C1 to C3): not archived."
+          ],
+          "notes": "Negative scenario: servicing switchgear with recycled SF6 after 1 January 2035 is not prohibited by Article 13(7).",
+          "attestation": {
+            "propositionSha256": "6c26059180c656f85cce299957d2a1a4dd52d0bf9e815e1944fc35918ec7c9fc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+          "inputSha256": "6ea57ac5f068256e19f0d4b9289a0ffddbe5979b02a2b9ab61320e4de5fc51fc",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/1/text",
+              "evidenceIds": [
+                "e14",
+                "e13"
+              ],
+              "explanation": "The record says 'Fixed heat pumps and double-duct air conditioning equipment are treated as split'. The Dutch footnote reads 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; 'met twee luchtkanalen' can grammatically qualify both nouns. Reading it as covering every fixed heat pump cannot be squared with Annex IV point 8 itself, which stands under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and lists 'autonoom opererende warmtepompen' in 8(b) and 8(c) and heat pumps in 8(d) and 8(e): those entries would have no object. For this record it would move every fixed air-to-water heat pump, including self-contained monoblocks governed by points 8(b) and 8(c), into point 9(b). The project's own record lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008 keeps this same question open.",
+              "proposedCorrection": "State that footnote 1 treats as split 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; do not assert that all fixed heat pumps are split; say that the archived context (point 8 lists stationary self-contained heat pumps) points to double-duct heat pumps and air conditioners, and that the exact reach stays unknown until another language version is archived.",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e13"
+              ],
+              "explanation": "Annex IV places this point under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN', and Article 3(20)/(21) distinguish stationary from mobile equipment. Title, action and conditions never say that only stationary equipment is covered, so mobile equipment appears to be covered.",
+              "proposedCorrection": "Quote the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and limit title, action and conditions to stationary equipment (Article 3(20): normally not in motion during operation).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e11"
+              ],
+              "explanation": "'An undertaking that imports them' is broader than Article 3(6): placing on the market is release for free circulation, not import as such (Article 3(7) also counts temporary storage and special customs procedures as import).",
+              "proposedCorrection": "Write 'releases them for free circulation in the Union'.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/exceptions/4/text",
+              "evidenceIds": [
+                "e8",
+                "e9"
+              ],
+              "explanation": "The exceptions field reports what 'a GPT-6.2 review' says about unarchived Implementing Regulation (EU) 2026/2486. A reviewer's report is not evidence of an exception.",
+              "proposedCorrection": "Move this to limitations as an unread source, without the reviewer attribution as content of the exception.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-140fd374db944886d9764c84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914440b6dda2ae9adfd58536",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e7c29188ad0368c69169cf2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f7515f155a04f1275352373",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ac496983029ac0ca5674d0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c435cb474bc7423307c85687",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0fca0f4b54f5ff5442746b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56118404186f6e72f43aa26b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4950824e32a38882a68b9c0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b417e7a7994f83a2f9fc73a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94a5840cd3e622a298e83846",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-148573fc74f6737e62e4608b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a78c1685ac2239c6e6427d12",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e518f234a01eae22fa00e0f9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text, other language versions and any amendments of Regulation (EU) 2024/573 after the archived Dutch consolidation (corrigenda C1 to C3): not archived.",
+            "Commission Implementing Regulation (EU) 2026/2486: listed in docs/texts-to-download.md, not archived; its scope and period are unknown."
+          ]
+        },
+        {
+          "propositionId": "lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007",
+          "inputSha256": "9dc1be44397493fbd50111ebdcbc29682dfab55bd3759c5bf162571cf930dfe3",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/1/text",
+              "evidenceIds": [
+                "e14",
+                "e13"
+              ],
+              "explanation": "The record says 'Fixed heat pumps and double-duct air conditioning equipment are treated as split'. The Dutch footnote reads 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; 'met twee luchtkanalen' can grammatically qualify both nouns. Reading it as covering every fixed heat pump cannot be squared with Annex IV point 8 itself, which stands under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and lists 'autonoom opererende warmtepompen' in 8(b) and 8(c) and heat pumps in 8(d) and 8(e): those entries would have no object. For this record the consequence is a wrong date: a stationary self-contained heat pump up to 12 kW falls under point 8(c), which prohibits any F-gas from 1 January 2032, not 2035. The project's own record lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008 keeps this same question open.",
+              "proposedCorrection": "State that footnote 1 treats as split 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; do not assert that all fixed heat pumps are split; say that the archived context (point 8 lists stationary self-contained heat pumps) points to double-duct heat pumps and air conditioners, and that the exact reach stays unknown until another language version is archived.",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e13"
+              ],
+              "explanation": "Annex IV places this point under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN', and Article 3(20)/(21) distinguish stationary from mobile equipment. Title, action and conditions never say that only stationary equipment is covered, so any split system up to 12 kW, including mobile air conditioning, appears to be covered.",
+              "proposedCorrection": "Quote the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and limit title, action and conditions to stationary equipment (Article 3(20): normally not in motion during operation).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e11"
+              ],
+              "explanation": "'An undertaking that imports them' is broader than Article 3(6): placing on the market is release for free circulation, not import as such (Article 3(7) also counts temporary storage and special customs procedures as import).",
+              "proposedCorrection": "Write 'releases them for free circulation in the Union'.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-140fd374db944886d9764c84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914440b6dda2ae9adfd58536",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e7c29188ad0368c69169cf2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f7515f155a04f1275352373",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ac496983029ac0ca5674d0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c435cb474bc7423307c85687",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0fca0f4b54f5ff5442746b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56118404186f6e72f43aa26b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4950824e32a38882a68b9c0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b417e7a7994f83a2f9fc73a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94a5840cd3e622a298e83846",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-148573fc74f6737e62e4608b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a78c1685ac2239c6e6427d12",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e518f234a01eae22fa00e0f9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text, other language versions and any amendments of Regulation (EU) 2024/573 after the archived Dutch consolidation (corrigenda C1 to C3): not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-e90c43ab-a8d1-42b7-9c3e-ace8f13b0003",
+          "inputSha256": "68b187450294617fb316d23df43f8806867de90de596e04e67a40c074da0b757",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "'Substantially modifies' is a defined term (Article 3(30): a change after placing on the market that affects conformity with Annex I part I or changes the intended purpose assessed). The record neither quotes nor cites the definition; it only says that routine repair is not automatically a substantial modification.",
+              "proposedCorrection": "Quote Article 3(30).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/relationships",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "Article 22 (other persons who substantially modify a product) is recorded in lk-109ab7f2-a8d1-42b7-9c3e-ace8f13b0004; the record mentions Article 22 but not that record.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-429321872cd9df13cd0e37d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eaa4f3e5c048ef61db54fb1c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d445853fecedb4d36358a8b3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b488b4dd223d28584ceeb1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ea3848bfd46c583fe14ae28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90b34054b794b3e4673b4c87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce4a6f566c1dcc4e210af04e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-527f15ce20b8758644038fb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba1646247e866b97c7381d0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6750d9992e113273747a6a66",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b6516009617b218514f78b9a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c2c7843493d81204bde08b6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ],
+          "notes": "Negative scenario: a distributor who resells a product unchanged under the manufacturer’s name is not treated as manufacturer by Article 21.",
+          "attestation": {
+            "propositionSha256": "68b187450294617fb316d23df43f8806867de90de596e04e67a40c074da0b757",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-e9d1c731-73d2-48b6-9fa1-fc7ab2e10000",
+          "inputSha256": "326cf2ad21937ee4642928f2da3433739bec2258f092a41596012960f9dfc7e5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06e14e157108e240e7387bd8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6750d9992e113273747a6a66",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b488b4dd223d28584ceeb1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ea3848bfd46c583fe14ae28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90b34054b794b3e4673b4c87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce4a6f566c1dcc4e210af04e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-527f15ce20b8758644038fb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba1646247e866b97c7381d0d",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ],
+          "notes": "Negative scenario: a functionally equivalent part made to other specifications is not covered by the Article 2(6) exclusion.",
+          "attestation": {
+            "propositionSha256": "326cf2ad21937ee4642928f2da3433739bec2258f092a41596012960f9dfc7e5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-ea564b13-e25a-4b13-8c40-8df9b31c0004",
+          "inputSha256": "7cec91c339ac4253c83ba542229cce09b6829f919ccf9b4f540a8abc7d2b306f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-163ade5495d7e55935bb6611",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6b5a9e609d737f4bb54f81cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-66230cc8552216358194c877",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b488b4dd223d28584ceeb1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ea3848bfd46c583fe14ae28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90b34054b794b3e4673b4c87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce4a6f566c1dcc4e210af04e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-527f15ce20b8758644038fb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba1646247e866b97c7381d0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6750d9992e113273747a6a66",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b6516009617b218514f78b9a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c2c7843493d81204bde08b6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of Regulation (EU) 2024/2847 after the archived Dutch consolidation (corrigenda C1 and C2): not established."
+          ],
+          "notes": "Negative scenario: a buyer of a product already placed on the Union market is not its importer under Article 3(16) and 3(21).",
+          "attestation": {
+            "propositionSha256": "7cec91c339ac4253c83ba542229cce09b6829f919ccf9b4f540a8abc7d2b306f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006",
+          "inputSha256": "fb318b7d1aca83cdd3276ece800fa268491619322a60a0807cfed0375c618373",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e13"
+              ],
+              "explanation": "Annex IV places this point under the heading 'STATIONAIRE CHILLERS', and Article 3(20)/(21) distinguish stationary from mobile equipment. Title, action and conditions never say that only stationary equipment is covered, so any chiller up to 12 kW, including one in a vehicle or mobile machine, appears to be covered.",
+              "proposedCorrection": "Quote the heading 'STATIONAIRE CHILLERS' and limit title, action and conditions to stationary equipment (Article 3(20): normally not in motion during operation).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/timing/0/text",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "explanation": "The statement that point 7(b) prohibits chillers up to 12 kW with GWP 150 or more from 1 January 2027 is correct in passage p-e8c5f27562e6df05f06534a0 but is supported by neither cited item (e2 is the 2032 date, e3 is Article 11(1)).",
+              "proposedCorrection": "Quote point 7(b) and its date.",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e11"
+              ],
+              "explanation": "'An undertaking that imports them' is broader than Article 3(6): placing on the market is release for free circulation, not import as such (Article 3(7) also counts temporary storage and special customs procedures as import).",
+              "proposedCorrection": "Write 'releases them for free circulation in the Union'.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914440b6dda2ae9adfd58536",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e7c29188ad0368c69169cf2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f7515f155a04f1275352373",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ac496983029ac0ca5674d0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c435cb474bc7423307c85687",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f0fca0f4b54f5ff5442746b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56118404186f6e72f43aa26b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4950824e32a38882a68b9c0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-746bc4119f4312cbc71dfbb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b417e7a7994f83a2f9fc73a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94a5840cd3e622a298e83846",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-148573fc74f6737e62e4608b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c80839fd87006e9be3cee09",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text, other language versions and any amendments of Regulation (EU) 2024/573 after the archived Dutch consolidation (corrigenda C1 to C3): not archived.",
+            "Commission Implementing Regulation (EU) 2026/286: listed in docs/texts-to-download.md, not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b",
+          "inputSha256": "a31147968ddf9c5d811f4bacd240c3d5ff432122637129dbd7170639f4af3b81",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/1/text",
+              "evidenceIds": [
+                "e8",
+                "e7"
+              ],
+              "explanation": "The record says 'Fixed heat pumps and double-duct air conditioning equipment are treated as split'. The Dutch footnote reads 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; 'met twee luchtkanalen' can grammatically qualify both nouns. Reading it as covering every fixed heat pump cannot be squared with Annex IV point 8 itself, which stands under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and lists 'autonoom opererende warmtepompen' in 8(b) and 8(c) and heat pumps in 8(d) and 8(e): those entries would have no object. Here the record draws the conclusion 'so such equipment falls under point 9 rather than point 8(e)', which contradicts its own title and action: both say that point 8(e) covers heat pumps. The project's own record lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008 keeps this same question open.",
+              "proposedCorrection": "State that footnote 1 treats as split 'vaste warmtepompen en klimaatregelingsapparatuur met twee luchtkanalen'; do not assert that all fixed heat pumps are split; say that the archived context (point 8 lists stationary self-contained heat pumps) points to double-duct heat pumps and air conditioners, and that the exact reach stays unknown until another language version is archived.",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e7"
+              ],
+              "explanation": "Annex IV places this point under the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN', and Article 3(20)/(21) distinguish stationary from mobile equipment. Title, action and conditions never say that only stationary equipment is covered, so mobile self-contained air conditioning appears to be covered.",
+              "proposedCorrection": "Quote the heading 'STATIONAIRE KLIMAATREGELINGSAPPARATUUR EN STATIONAIRE WARMTEPOMPEN' and limit title, action and conditions to stationary equipment (Article 3(20): normally not in motion during operation).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e4"
+              ],
+              "explanation": "Not stated: the Article 11(1) third subparagraph (unlawfully marketed equipment may not be used, supplied or exported), the rule on proof one year after the Annex IV date, and the Article 12(15) label for equipment sold under the point 8(b) to 8(e) safety exception. The sibling Annex IV records state these.",
+              "proposedCorrection": "Add the three rules or name them as not stated in limitations.",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e8c5f27562e6df05f06534a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-010a59e2abf22e1aefe376c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-751c2ba6c5c0a785af812f11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914440b6dda2ae9adfd58536",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-72af2cdf20072e9576b288ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d86417ec4d5d718aa243d0c4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-140fd374db944886d9764c84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a78c1685ac2239c6e6427d12",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e518f234a01eae22fa00e0f9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e7c29188ad0368c69169cf2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f7515f155a04f1275352373",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ac496983029ac0ca5674d0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c435cb474bc7423307c85687",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text, other language versions and any amendments of Regulation (EU) 2024/573 after the archived Dutch consolidation (corrigenda C1 to C3): not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-fa91d5c3-a72c-4bd9-8e61-dc39a7b20005",
+          "inputSha256": "fda0c1e2594bb671ea60c94820de4d1762884fccd0736268dc564d19ef220a68",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e6"
+              ],
+              "explanation": "Article 23(2) identifies who must be the Portal-registered undertaking: the importer for release for free circulation, the declarant holding the licence for special procedures other than transit, the holder of the procedure for transit, and the exporter for export. The record names only importer and exporter, with the declarant as a fallback during controls.",
+              "proposedCorrection": "Add the Article 23(2) allocation as evidence or name it in limitations.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2071a4eeb35607c0ab541495",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d69e94f822684243af53b00b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0296d85f93483ea16f598fb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b60938ae851225d69f19cce3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-379dcb4c6dcc4cfd904b424d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d683eef18976729a43ce29ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b108ad28af82be5833c0044f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47831c3dfbd6377bff4ab8d6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-497598a68edaaeee9122ed45",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text, other language versions and any amendments of Regulation (EU) 2024/573 after the archived Dutch consolidation (corrigenda C1 to C3): not archived.",
+            "Final act of procedure 2025/0130(COD) amending Article 20(4)(a): not archived; publication and application dates unknown.",
+            "Commission Implementing Regulation (EU) 2024/2473 (Portal registration procedure): not archived.",
+            "Regulation (EU) No 952/2013, Article 5(17) and 15: not read."
+          ],
+          "notes": "Negative scenario: buying equipment from a supplier inside the Union is neither import nor export and does not require this licence.",
+          "dependencyDigests": {
+            "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004": "cd40f8921abb5072f9adc0d5477407df4c77a9778b92f034bb2d5a7689a986db"
+          },
+          "attestation": {
+            "propositionSha256": "fda0c1e2594bb671ea60c94820de4d1762884fccd0736268dc564d19ef220a68",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.2
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.0
+        }
+      ],
+      "notes": "Final review of the 2026-12-23 improvement. Records and archived provisions were judged first; earlier findings were read afterwards, so no item claims blindness. The footnote 1 reading also occurs in lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008 and lk-a19c3b72-e31c-46a9-8db7-d31a6f2c000a, which are outside this package."
+    }
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "createdAt": "2026-12-23T10:56:37Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
