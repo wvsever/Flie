@@ -120,6 +120,11 @@ class PreparationTests(unittest.TestCase):
             m.checked_index([dict(row, passages=0)], {"act-a": "a" * 64})
         with self.assertRaisesRegex(ValueError, "INDEX_SOURCE_BINDING_INVALID"):
             m.checked_index([row], {"act-a": "b" * 64})
+        gaps = dict(row, extraction="EXTRACTED_WITH_GAPS")
+        with self.assertRaisesRegex(ValueError, "INDEX_SOURCE_BINDING_INVALID"):
+            m.checked_index([gaps], {"act-a": "a" * 64})
+        reviewed = {"act-a": "EXTRACTED_WITH_GAPS"}
+        self.assertEqual(m.checked_index([gaps], {"act-a": "a" * 64}, reviewed)[0]["passages"], 2)
 
 
 if __name__ == "__main__":
