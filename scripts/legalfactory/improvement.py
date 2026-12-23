@@ -1,5 +1,6 @@
 """Conservative, read-only routing of improvement work. Never changes the review gate."""
-from . import claims, pilot, protocol, queue, quality, rejection_inventory, source_recheck
+from . import (claims, history_reconciliation, pilot, protocol, queue, quality, rejection_inventory, source_recheck,
+               temporal_restoration)
 
 
 def plan(snap, package, follow_up=()):
@@ -75,19 +76,30 @@ def plan(snap, package, follow_up=()):
                        for route in ("IMPROVE", "NO_EDIT", "RECHECK", "EXCLUDED")}}
 
 
-def source_blockers(sidecar, item):
+def planning_values(sidecars, name):
+    """Known values of one dimension; UNKNOWN never establishes anything."""
+    dimensions = [s["productRelevance"].get(name) if name == "construction" else s["dimensions"].get(name)
+                  for s in sidecars]
+    return {d["value"] for d in dimensions if d and d.get("value", "UNKNOWN") != "UNKNOWN"}
+
+
+def source_blockers(sidecar, item, explained=False):
     """Classify explicit source gaps by their attested scope, never by guessed intent.
 
     Only gaps exclusively attributed to a future product domain are nonblocking
     for an otherwise independently authorized construction correction. A core,
     construction, unread or open-finding reference to the same source overrides
     that exception. Free-text gaps have no finer safe classification.
+
+    The gaps of an explained review do not block planning, because reading those
+    sources is part of the correction. They stay listed for the improver and the
+    final reviewer; planning never records them as read or resolved.
     """
     refs = {}
     def add(source, category, scope, blocks):
         key = (source, category, scope)
         refs[key] = {"source": source, "category": category, "scope": scope,
-                     "blocksConstructionCorrection": blocks,
+                     "blocksConstructionCorrection": blocks and not explained,
                      "requiresIndependentReview": True}
     for scope, dimension in sidecar["dimensions"].items():
         for source in dimension["missingSources"]:
@@ -223,9 +235,51 @@ def index_review_blockers(results, selected):
     return by_id
 
 
-def review_blocker_reasons(index, pid, digest, rechecked):
+def review_blocker_reasons(index, pid, digest, rechecked, explained=frozenset()):
+    """An explanation clears only an explained REJECT or INCOMPLETE, never an escalation."""
     return {reason for ref, row, reason in index.get(pid, [])
-            if ref not in rechecked and row.get("inputSha256", digest) == digest}
+            if ref not in rechecked and row.get("inputSha256", digest) == digest
+            and not (reason == "UNRESOLVED_REVIEW_DISPOSITION" and ref in explained
+                     and row["disposition"] in EXPLAINABLE)}
+
+
+# Dispositions that a verified reconciliation may explain for correction planning.
+# CONFLICT, NEEDS_HUMAN and blocked reviews always keep their own route.
+EXPLAINABLE = frozenset({"REJECT", "INCOMPLETE"})
+
+
+def explained_results(projection, read_record):
+    """Map each proposition digest to the reviews whose disagreement is explained.
+
+    Only authenticated, current and undisputed reconciliations count. Without
+    publication authentication (offline and in CI) nothing is explained.
+    """
+    groups = {}
+    for entry in projection.get("historyReconciliations", {}).get("entries", []):
+        if entry["authenticated"] and entry["current"]:
+            groups.setdefault(entry["targetSha256"], []).append(entry)
+    explained = {}
+    for entries in groups.values():
+        records = [read_record(f"{history_reconciliation.DIRECTORY}/{e['id']}.json") for e in entries]
+        if (len({(r["outcome"], r["conclusion"]) for r in records}) != 1
+                or records[0]["outcome"] not in ("JUSTIFIED_DIFFERENCE", "VERIFIED_RECONCILIATION")):
+            continue
+        target = records[0]["target"]
+        refs = explained.setdefault((target["propositionId"], target["propositionDigest"]), {})
+        for result in target["results"]:
+            refs.setdefault(result["reference"], set()).update(e["id"] for e in entries)
+    return explained
+
+
+def planning_assessment(entry, as_of, explained):
+    """Accept an explained older assessment as a reason to correct, never as a current legal conclusion.
+
+    Missing legal dates may be its only stale reason. A changed proposition,
+    source, dependency or policy and a passed legal date still exclude it.
+    """
+    reasons = set(entry["staleReasons"]) | set((entry.get("temporalValidity") or {}).get("reasons", []))
+    return (entry["resultReference"] in explained and entry["asOf"] <= as_of
+            and bool(reasons) and reasons <= temporal_restoration.REPAIRABLE)
 
 
 class ReviewResultIndex:
@@ -300,11 +354,14 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
     candidate_index = source_recheck.CandidateIndex(snap.get("sources", {}), indexed_sources)
     result_index = ReviewResultIndex(read_record)
     review_blockers = index_review_blockers(snap["results"], selected)
+    explanations = explained_results(projection, read_record)
     items = []
     for pid in sorted(selected):
         rec, q, inv = snap["records"].get(pid), projected.get(pid), rejected.get(pid)
         digest = rec["digest"] if rec else None
         reasons, findings, blockers, targets = [], [], [], []
+        explained = explanations.get((pid, digest), {})
+        planning = []
         if not rec or not q or digest != pins[pid] or q["propositionDigest"] != digest:
             reasons.append("STALE_OR_MISSING_REVISION")
         elif rec["lifecycle"] != "ACTIVE" or rec["status"] != "REJECTED" or not inv:
@@ -320,12 +377,19 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                 reasons.append("UNRESOLVED_REFERENCES")
             if q["conflicts"] or q["dimensions"]["correctness"] == "DISPUTED":
                 reasons.append("ASSESSMENT_CONFLICT")
-            if q["productRelevance"]["construction"] == "UNKNOWN":
-                reasons.append("CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED")
             current = [a for a in q["assessments"] if quality.assessment_current(a, projection["asOf"])]
+            planning = [a for a in q["assessments"] if a not in current
+                        and planning_assessment(a, projection["asOf"], explained)]
+            unexplained = [a for a in current if a["resultReference"] not in explained]
+            current += planning
             if not current:
                 reasons.append("NO_CURRENT_ASSESSMENT")
             sidecars = {a["id"]: read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json") for a in current}
+            if planning and unexplained and len(planning_values(sidecars.values(), "correctness")) > 1:
+                reasons.append("ASSESSMENT_CONFLICT")
+            if (q["productRelevance"]["construction"] == "UNKNOWN"
+                    and not planning_values([sidecars[a["id"]] for a in planning], "construction")):
+                reasons.append("CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED")
             verified_links = [link for sidecar in sidecars.values() for link in sidecar.get("sourceRechecks", [])]
             rechecked = set()
             for link in verified_links:
@@ -345,11 +409,12 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                 item = result_index.item(result_ref, pid, digest)
                 if a["resultReference"] in rechecked:
                     continue  # explicit independent recheck accounts for all old material findings
-                gaps = source_blockers(sidecar, item)
+                gaps = source_blockers(sidecar, item, explained=result_ref in explained)
                 blockers.extend(dict(g, assessmentId=a["id"]) for g in gaps)
                 if any(g["blocksConstructionCorrection"] for g in gaps):
                     reasons.append("MISSING_OR_UNREAD_SOURCE")
-                if item["disposition"] in ("CONFLICT", "INCOMPLETE", "NEEDS_HUMAN", "REJECT"):
+                if (item["disposition"] in ("CONFLICT", "INCOMPLETE", "NEEDS_HUMAN", "REJECT")
+                        and not (result_ref in explained and item["disposition"] in EXPLAINABLE)):
                     reasons.append("UNRESOLVED_REVIEW_DISPOSITION")
                 if item["disposition"] not in ("CORRECT", "SPLIT", "MERGE", "SUPERSEDE"):
                     continue
@@ -363,7 +428,8 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                                          "resultSha256": sidecar["resultSha256"],
                                          "findingSha256": queue.sha(detail), "finding": detail})
             # Also respect current blockers and disputed reviews not linked by a sidecar.
-            reasons.extend(sorted(review_blocker_reasons(review_blockers, pid, digest, rechecked)))
+            reasons.extend(sorted(review_blocker_reasons(
+                review_blockers, pid, digest, rechecked, explained)))
             if not findings:
                 reasons.append("NO_LINKED_MATERIAL_REMEDIATION_FINDING")
             # Historical sidecars may be stale precisely because their sources changed.
@@ -392,6 +458,8 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                       "reasons": sorted(set(reasons)), "findings": findings,
                       "constructionRelevance": q["productRelevance"]["construction"] if q else "UNKNOWN",
                       "retrievalPromotionAuthorized": False,
+                      "planningOnlyAssessments": sorted(a["id"] for a in planning),
+                      "historyReconciliations": sorted(set().union(*explained.values())),
                       "recheckTargets": sorted(targets, key=lambda x: x["assessmentId"]),
                       "sourceBlockers": sorted(blockers, key=lambda b: (b["assessmentId"], b["source"],
                                                                         b["category"], b["scope"]))})
@@ -440,7 +508,7 @@ class RunReports:
         self._projection = None
         self._as_of = None
 
-    def get(self, root, snap, as_of):
+    def get(self, root, snap, as_of, authenticate_reconciliation=None):
         root = root.resolve()
         base = snap["baseCommit"]
         if not base or queue.base_commit(root) != base:
@@ -455,7 +523,7 @@ class RunReports:
             self._inventory = inventory
             self._key = key
         if self._projection is None or self._as_of != as_of:
-            projection = quality.build(root, as_of)
+            projection = quality.build(root, as_of, authenticate_reconciliation=authenticate_reconciliation)
             if projection["baseCommit"] != base or projection["asOf"] != as_of:
                 raise ValueError("quality projection checkout or date mismatch")
             self._projection = projection
@@ -463,13 +531,14 @@ class RunReports:
         return self._projection, self._inventory
 
 
-def plan_rejected(root, snap, package, selected, as_of, ledger, now, *, run_reports=None):
+def plan_rejected(root, snap, package, selected, as_of, ledger, now, *, run_reports=None,
+                  authenticate_reconciliation=None):
     """Build authoritative inputs; do not accept caller-supplied assessments."""
     if run_reports is None:
-        projection = quality.build(root, as_of)
+        projection = quality.build(root, as_of, authenticate_reconciliation=authenticate_reconciliation)
         inventory = rejection_inventory.build(root, snap["baseCommit"])
     else:
-        projection, inventory = run_reports.get(root, snap, as_of)
+        projection, inventory = run_reports.get(root, snap, as_of, authenticate_reconciliation)
     return plan_from_reports(root, snap, package, selected, projection, inventory, ledger, now)
 
 
