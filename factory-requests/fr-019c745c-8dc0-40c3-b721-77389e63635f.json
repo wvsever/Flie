@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-019c745c-8dc0-40c3-b721-77389e63635f",
+  "sessionId": "claude-20261223-b26-orch",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "REPORT",
+    "component": "publish.sync",
+    "defectKey": "bulk-publication-stranded-by-one-stale-result",
+    "title": "One stale review result permanently strands every other result in a bulk publication",
+    "expected": "When main changes a dependency bound by one staged result, the other, still valid results of the same bulk publication remain publishable through a supported Factory operation, while the stale result stays excluded and preserved.",
+    "actual": "publish.sync refuses the whole publication (STALE, PUBLICATION_EVIDENCE_BINDING_INVALID) and publish.prepare refuses each unaffected submission (CONFLICT, ALREADY_PUBLISHED) because of its publication marker. No operation publishes the unaffected results, so the pull request stays queue:blocked.",
+    "reproduction": "1. Bulk-publish several complete reviews; one binds the digest of dependency D. 2. Before that pull request merges, merge a correction of D. 3. The queue files publish.sync: refused, with blockers only from the one result. 4. Send publish.prepare with only an unaffected submission of that publication: refused ALREADY_PUBLISHED. Observed on pull request 1273, where 1 of 12 results is stale.",
+    "impact": "Eleven valid independent review results cannot reach main, which also holds back the corrections that depend on them. The only known way out is to repeat the reviews.",
+    "evidenceRequestIds": [
+      "fr-70877226-9633-4095-b916-5a0ab9d6df09"
+    ]
+  },
+  "baseCommit": "503d431a7ab7fa62d660e838cb6f9d4b19fa28b8",
+  "createdAt": "2026-12-23T16:14:02Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
