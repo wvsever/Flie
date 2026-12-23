@@ -1,0 +1,859 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-a997c146-5306-4d48-9ca9-b51394847648",
+  "sessionId": "claude-20261223-b29-rv7",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 934,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-9831c65ba91347bfae1b51f2",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b29-rv7"
+      },
+      "baseCommit": "84f03d59ccb6235d9b52f3d41c6c0dccec2cd2f0",
+      "startedAt": "2026-12-23T15:44:12Z",
+      "completedAt": "2026-12-23T15:52:29Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-driving-times-regulation-561-2006",
+          "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+        },
+        {
+          "sourceId": "eu-machinery-directive-2006-42",
+          "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        },
+        {
+          "sourceId": "tachograph-royal-decree-2016",
+          "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+        }
+      ],
+      "assigned": [
+        "lk-065e7f8f-dfd3-4304-a957-7aeb65b5f458",
+        "lk-4429838a-75a4-4c68-8a97-9d4068d87404",
+        "lk-4f28e9a1-73d2-48b6-9fa1-fc7ab2e10004",
+        "lk-62fd14ae-a16b-46c8-8d3f-7c9e24b1000b",
+        "lk-9579b526-8b0e-4c6e-99c1-c55e8ef7515f",
+        "lk-b55d03ac-e16a-4db8-9ac3-d0a3b7c10009",
+        "lk-b9e71d3a-e5a1-4bd7-9c32-a9c7d1b20003",
+        "lk-f8fa5f50-06fd-4264-be16-3d327eb0d832"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-065e7f8f-dfd3-4304-a957-7aeb65b5f458",
+          "inputSha256": "ea0318346d9b1c9bf9475b0f7661b57c00d716c9e182108028c516802f4edf9b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The record speaks of \"machinery\" without saying that the Directive covers only the products in Article 1(1) and excludes those in Article 1(2) (for example agricultural and forestry tractors and type-approved motor vehicles, except machinery mounted on them, and mine winding gear). No false statement follows, because the title is tied to the Directive.",
+              "proposedCorrection": "Add a limitation that the products must fall within Article 1(1) and not be excluded by Article 1(2) (p-3a09de13039dee41d7ffe552 and following).",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/timing/0/text",
+              "evidenceIds": [
+                "e6"
+              ],
+              "explanation": "The clause \"some of its articles apply on other dates (Art. 54)\" is correct, but the quotation gives only the general application date. The sentence that introduces the other dates is in the same passage and is not quoted; the list continues in p-675aef8eeba53e2d08597e00 and p-8dbdb43dfa2c698735a02715.",
+              "proposedCorrection": "Extend the quotation with \"De volgende artikelen zijn evenwel van toepassing met ingang van de volgende data:\".",
+              "rootCause": "EXTRACTION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cf7e10c38af4cbed54665323",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-438178ace560d7657e1cf38e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aaf5961641093c7dc6fe1966",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5da66a28f104979cea5df6aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b34c4e51d6670b2128d3835",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-62d69c2fe0bee7b26a22ae0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b7f77a2ad009a379beb969b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dbdb43dfa2c698735a02715",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a09de13039dee41d7ffe552",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "New split successor. Point 1.1.7, second paragraph: both triggers are alternatives, the double result (good working conditions; protection against all foreseeable hazards) and \"appropriate means\" match the text. The predecessor findings on atomicity, triggers, general principles and repeal are resolved. The cabin paragraph is honestly bounded in a limitation. Negative scenario: a machine neither intended for nor creating a hazardous environment is not covered.",
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not in the archive; searched legal-sources, not found."
+          ],
+          "attestation": {
+            "propositionSha256": "ea0318346d9b1c9bf9475b0f7661b57c00d716c9e182108028c516802f4edf9b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-4429838a-75a4-4c68-8a97-9d4068d87404",
+          "inputSha256": "3f0859286fd72204ac6a27db2c872085fde26bf470c1c4b1de2effc7c0ba54b2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/exceptions/0/text",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "Letter o) of the Belgian list (electric goods vehicles up to 4,250 kg in the pilot project) states that it applies until 31 August 2026. On the archived text that letter has lapsed at the review date. The record refers to the list without naming letters, so nothing in it is wrong.",
+              "proposedCorrection": "Optionally note that letter o) applied until 31 August 2026."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4455dd00a60f7c85e5ad38fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e617ee7b741313f1d1130d7b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-031606a623d029d7b553eb17",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6316fc95ea0abb21d980d630",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c229ad25139764327c724ff8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6569e28506651d81ff2aa429",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aad2f7fedae942cb597b69da",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "New split successor. Article 8(8) second subparagraph: actor (employer), modality and \"any costs\" are entailed. The link to normal and long compensatory weekly rests follows from the first subparagraph of the same paragraph. The dependency lk-f8fa5f50 was read at the bound digest. Negative scenario: a reduced weekly rest taken in the vehicle.",
+          "unreadSources": [
+            "AETR agreement and amendments to Regulation 561/2006 later than the archived consolidation of 31 December 2024: not archived.",
+            "Belgian amendments to the royal decree of 17 October 2016 later than the archived text (updated to 19 March 2025): not archived."
+          ],
+          "dependencyDigests": {
+            "lk-f8fa5f50-06fd-4264-be16-3d327eb0d832": "95a85a31345a79a5b3d4751480dfba45ff0a84cb765e5e42b73fe35e9bdbb5f5"
+          },
+          "attestation": {
+            "propositionSha256": "3f0859286fd72204ac6a27db2c872085fde26bf470c1c4b1de2effc7c0ba54b2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-4f28e9a1-73d2-48b6-9fa1-fc7ab2e10004",
+          "inputSha256": "da0d71751e48667607767b728e400de5a7bd4d6f283eb0aeb50cfc6b25c50947",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The title gives the 100 km radius but not the equally necessary condition that driving is not the driver's main activity. Read alone it suggests a wider category. The condition is stated in /conditions/0.",
+              "proposedCorrection": "Add \"if driving is not the driver's main activity\" to the title.",
+              "rootCause": "OVERGENERALISED"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/2",
+              "explanation": "Article 3(aa) (\"a bis\") takes some transport of materials, equipment or machinery that the driver needs for their work (up to 7.5 tonnes, within 100 km, not for hire or reward, driving not the main activity) outside the Regulation altogether, without any national derogation. The record points to Article 3 only in general.",
+              "proposedCorrection": "Name Article 3(aa) in the limitation as a possible separate route (p-6569e28506651d81ff2aa429)."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-57ee29088d55ec48907a3ce9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-97ac278373b7685ed5c1a7d8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71b967d8dfaff042ea5d87b4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-09a4cf69ec9516bcb5d89211",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bc58449cd239f4a6ffd73dcd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6316fc95ea0abb21d980d630",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c229ad25139764327c724ff8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6569e28506651d81ff2aa429",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aad2f7fedae942cb597b69da",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Opening words of Article 13(1) and letter q) read; faculty, territory, special conditions and Article 1 proviso are correct. The MAJOR evidence finding is resolved. I read Art. 40 letters a) to o) in full: there is no category for construction machinery, and the word \"bouwmachine\" occurs nowhere in the archived decree. The conclusion is limited to that text and later amendments stay UNKNOWN.",
+          "unreadSources": [
+            "AETR agreement and amendments to Regulation 561/2006 later than the archived consolidation of 31 December 2024: not archived.",
+            "Belgian amendments to the royal decree of 17 October 2016 later than the archived text (updated to 19 March 2025): not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "da0d71751e48667607767b728e400de5a7bd4d6f283eb0aeb50cfc6b25c50947",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-62fd14ae-a16b-46c8-8d3f-7c9e24b1000b",
+          "inputSha256": "e25e7d348d7d2ff5479de8bb28a1ce0b27b0209724d8914e98b8d4ac1721bbb5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The record speaks of \"machinery\" without saying that the Directive covers only the products in Article 1(1) and excludes those in Article 1(2) (for example agricultural and forestry tractors and type-approved motor vehicles, except machinery mounted on them, and mine winding gear). No false statement follows, because the title is tied to the Directive.",
+              "proposedCorrection": "Add a limitation that the products must fall within Article 1(1) and not be excluded by Article 1(2) (p-3a09de13039dee41d7ffe552 and following).",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/timing/0/text",
+              "evidenceIds": [
+                "e11"
+              ],
+              "explanation": "The clause \"some of its articles apply on other dates (Art. 54)\" is correct, but the quotation gives only the general application date. The sentence that introduces the other dates is in the same passage and is not quoted; the list continues in p-675aef8eeba53e2d08597e00 and p-8dbdb43dfa2c698735a02715.",
+              "proposedCorrection": "Extend the quotation with \"De volgende artikelen zijn evenwel van toepassing met ingang van de volgende data:\".",
+              "rootCause": "EXTRACTION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0e1800d9f796e8464e77d84d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06b60c2787da4c26788d3313",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-83e0879684a386f15cd6a26a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2cb9fcd940e7ce337e75082a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cf7e10c38af4cbed54665323",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-438178ace560d7657e1cf38e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-62d69c2fe0bee7b26a22ae0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b7f77a2ad009a379beb969b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dbdb43dfa2c698735a02715",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a09de13039dee41d7ffe552",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Point 1.6.3 read in full. Both locking cases, the plug exception with its proviso and the derogation for certain circuits with special precautions match. The MAJOR finding on general principles 2 and 3 is resolved with correct quotations; the residual-energy rule is named in a limitation and that record exists.",
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not in the archive; searched legal-sources, not found."
+          ],
+          "attestation": {
+            "propositionSha256": "e25e7d348d7d2ff5479de8bb28a1ce0b27b0209724d8914e98b8d4ac1721bbb5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-9579b526-8b0e-4c6e-99c1-c55e8ef7515f",
+          "inputSha256": "516a3cfff2470cb0cc98c028b58dfc8dc7ac4b4cbb15f55f9b423a286c72bb06",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The record speaks of \"machinery\" without saying that the Directive covers only the products in Article 1(1) and excludes those in Article 1(2) (for example agricultural and forestry tractors and type-approved motor vehicles, except machinery mounted on them, and mine winding gear). No false statement follows, because the title is tied to the Directive.",
+              "proposedCorrection": "Add a limitation that the products must fall within Article 1(1) and not be excluded by Article 1(2) (p-3a09de13039dee41d7ffe552 and following).",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/timing/0/text",
+              "evidenceIds": [
+                "e6"
+              ],
+              "explanation": "The clause \"some of its articles apply on other dates (Art. 54)\" is correct, but the quotation gives only the general application date. The sentence that introduces the other dates is in the same passage and is not quoted; the list continues in p-675aef8eeba53e2d08597e00 and p-8dbdb43dfa2c698735a02715.",
+              "proposedCorrection": "Extend the quotation with \"De volgende artikelen zijn evenwel van toepassing met ingang van de volgende data:\".",
+              "rootCause": "EXTRACTION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cf7e10c38af4cbed54665323",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-438178ace560d7657e1cf38e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aaf5961641093c7dc6fe1966",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5da66a28f104979cea5df6aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b34c4e51d6670b2128d3835",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-62d69c2fe0bee7b26a22ae0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b7f77a2ad009a379beb969b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dbdb43dfa2c698735a02715",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a09de13039dee41d7ffe552",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "New split successor. Point 1.1.7, first paragraph, is stated exactly (\"ieder risico ... wordt vermeden\"), with general principles 2 and 3 as limits. Negative scenario: a machine on which no exhaust or oxygen hazard exists in intended or foreseeable abnormal use.",
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not in the archive; searched legal-sources, not found."
+          ],
+          "attestation": {
+            "propositionSha256": "516a3cfff2470cb0cc98c028b58dfc8dc7ac4b4cbb15f55f9b423a286c72bb06",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b55d03ac-e16a-4db8-9ac3-d0a3b7c10009",
+          "inputSha256": "8579e7d9c3e0e4ea302cf50ad6c72a9000ad39b1ffa26179e923db98a4560f07",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The record speaks of \"machinery\" without saying that the Directive covers only the products in Article 1(1) and excludes those in Article 1(2) (for example agricultural and forestry tractors and type-approved motor vehicles, except machinery mounted on them, and mine winding gear). No false statement follows, because the title is tied to the Directive.",
+              "proposedCorrection": "Add a limitation that the products must fall within Article 1(1) and not be excluded by Article 1(2) (p-3a09de13039dee41d7ffe552 and following).",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/timing/0/text",
+              "evidenceIds": [
+                "e6"
+              ],
+              "explanation": "The clause \"some of its articles apply on other dates (Art. 54)\" is correct, but the quotation gives only the general application date. The sentence that introduces the other dates is in the same passage and is not quoted; the list continues in p-675aef8eeba53e2d08597e00 and p-8dbdb43dfa2c698735a02715.",
+              "proposedCorrection": "Extend the quotation with \"De volgende artikelen zijn evenwel van toepassing met ingang van de volgende data:\".",
+              "rootCause": "EXTRACTION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-20520b6d24ae42a35cadf1e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-16a28afd3f696c8d86e21d8f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c0a365b109f5faf60889055",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cf7e10c38af4cbed54665323",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-438178ace560d7657e1cf38e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-62d69c2fe0bee7b26a22ae0a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b7f77a2ad009a379beb969b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dbdb43dfa2c698735a02715",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a09de13039dee41d7ffe552",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Point 1.3.7, first paragraph. The MAJOR finding is resolved: the wording now follows \"aanraking waardoor zich ongelukken zouden kunnen voordoen\" and no longer narrows the duty to accidental contact. Points 1.3.7 (blocking) and 1.3.8 are named as not covered.",
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not in the archive; searched legal-sources, not found."
+          ],
+          "attestation": {
+            "propositionSha256": "8579e7d9c3e0e4ea302cf50ad6c72a9000ad39b1ffa26179e923db98a4560f07",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b9e71d3a-e5a1-4bd7-9c32-a9c7d1b20003",
+          "inputSha256": "0aa30866948d7455fd9c7396e107b6405f7a5c04228d7d5ee27795777a014e48",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/timing/0/text",
+              "evidenceIds": [
+                "e4"
+              ],
+              "explanation": "The clause \"some of its articles apply on other dates (Art. 54)\" is correct, but the quotation gives only the general application date. The sentence that introduces the other dates is in the same passage and is not quoted; the list continues in p-675aef8eeba53e2d08597e00 and p-8dbdb43dfa2c698735a02715.",
+              "proposedCorrection": "Extend the quotation with \"De volgende artikelen zijn evenwel van toepassing met ingang van de volgende data:\".",
+              "rootCause": "EXTRACTION"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bcaa06f19095a013db244e84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cea84b88bd5c12f44172a338",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58f086783b2cfe1429105f78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab77056e3d31317fb839b4f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-675aef8eeba53e2d08597e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8dbdb43dfa2c698735a02715",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a09de13039dee41d7ffe552",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "Article 2(d) checked element by element: not attached, for lifting a load, placement alternatives (between, on the load, or intended as integral part), separate placing on the market, slings and their components. The MAJOR finding (missing purpose element, circular wording) is resolved. The definition in Regulation (EU) 2023/1230 is stated as not compared.",
+          "unreadSources": [
+            "Belgian transposition of Directive 2006/42/EC: not in the archive; searched legal-sources, not found."
+          ],
+          "attestation": {
+            "propositionSha256": "0aa30866948d7455fd9c7396e107b6405f7a5c04228d7d5ee27795777a014e48",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f8fa5f50-06fd-4264-be16-3d327eb0d832",
+          "inputSha256": "95a85a31345a79a5b3d4751480dfba45ff0a84cb765e5e42b73fe35e9bdbb5f5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0/text",
+              "evidenceIds": [
+                "e4"
+              ],
+              "explanation": "The first sentence says that \"the rest\" of the accompanying driver may be interrupted. Article 9(1) allows this only if the driver takes a normal daily rest or a reduced weekly rest, and requires access to a sleeper cabin, bunk or couch during it. Both conditions are in the quotation but not in the text. They concern rests outside this prohibition; the rule for the normal weekly rest is stated correctly.",
+              "proposedCorrection": "Write \"a normal daily rest or a reduced weekly rest ... may be interrupted ..., with access to a sleeper cabin, bunk or couch\".",
+              "rootCause": "OVERGENERALISED"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4455dd00a60f7c85e5ad38fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e617ee7b741313f1d1130d7b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-031606a623d029d7b553eb17",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5037a783b310e8cc0e78f73a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cf6e18a7d42caaa88f745d5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6d594c922620a5b29238f4c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4c562f964167e98419e6f45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8d96c1641e3841350bc57929",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce5e81358f8ce5add6295ef0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6316fc95ea0abb21d980d630",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c229ad25139764327c724ff8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6569e28506651d81ff2aa429",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aad2f7fedae942cb597b69da",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "notes": "New split successor. Article 8(8) first subparagraph, the definition in Article 4(h) and Article 9(1) read. The two kinds of rest, the prohibition and the accommodation sentence are entailed; the record does not claim that Article 9(1) allows rest in the vehicle and keeps the compensatory rest as UNKNOWN. The prohibition and the accommodation sentence share one actor and trigger, so no further split is needed. Negative scenario: a reduced weekly rest of 24 to under 45 hours.",
+          "unreadSources": [
+            "AETR agreement and amendments to Regulation 561/2006 later than the archived consolidation of 31 December 2024: not archived.",
+            "Belgian amendments to the royal decree of 17 October 2016 later than the archived text (updated to 19 March 2025): not archived."
+          ],
+          "attestation": {
+            "propositionSha256": "95a85a31345a79a5b3d4751480dfba45ff0a84cb765e5e42b73fe35e9bdbb5f5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 13.0,
+          "detail": "run by the remote factory executor at 84f03d59ccb6235d9b52f3d41c6c0dccec2cd2f0"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 5.6,
+          "detail": "run by the remote factory executor at 84f03d59ccb6235d9b52f3d41c6c0dccec2cd2f0"
+        }
+      ],
+      "notes": "Final review of corrected and split records. Each record was judged on its text first; the improvement result lp-338838f234191f2485cb9fde (b29-im2) and the findings it answered were read afterwards. Its MAJOR findings are resolved. Regulation (EU) 2023/1230, Articles 51 to 54, was also read in the archived consolidation of 27 July 2026: its latest amendment does not touch these articles. Art. 41 of the royal decree was read and does not affect these records."
+    }
+  },
+  "baseCommit": "84f03d59ccb6235d9b52f3d41c6c0dccec2cd2f0",
+  "createdAt": "2026-12-23T15:52:30Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
