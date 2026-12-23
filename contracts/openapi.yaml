@@ -3180,6 +3180,49 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/crew-messages/crew:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readCrewMessageCrew
+      summary: The crew a message would reach today or tomorrow, with employers (BC26, ADR 0047 amendment).
+      description: >-
+        For the sender's art. 31 note (Act of 24 July 1987): one entry per worker a message sent now would reach,
+        except the caller, with the employer of their engagement that day but not who they are, and whether the site's project chain records the
+        instructions clause on a contract the company itself is party to (false without a project, a chain or the
+        company in it). The chain itself is not returned. The browser decides whether to show the note; nothing here
+        blocks a message. The same senders as the messages: administrators for every site, a supervisor for a site
+        they supervise today, 404 otherwise; workers get 403. 422 for a day other than today or tomorrow.
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: { $ref: '#/components/schemas/LocalDate' }
+      responses:
+        '200':
+          description: The crew and the clause.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [date, crew, instructionsClauseRecorded]
+                properties:
+                  date: { $ref: '#/components/schemas/LocalDate' }
+                  crew:
+                    type: array
+                    items:
+                      type: object
+                      required: [employerId, employerName, ownCompany, temporaryAgency]
+                      properties:
+                        employerId: { type: string, format: uuid }
+                        employerName: { type: string }
+                        ownCompany: { type: boolean }
+                        temporaryAgency: { type: boolean }
+                  instructionsClauseRecorded: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/diary:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -6971,7 +7014,7 @@ paths:
       summary: How long time records, plans, accepted work orders and audit events are kept (administrators).
       responses:
         '200':
-          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted; receiptYears is always set, 7 until changed.
+          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted; receiptYears is always set, 7 until changed, and coordinatorLinkDays, 365 until changed.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RetentionPolicy' }
@@ -6991,6 +7034,8 @@ paths:
         vehicle trips dated more than that many years ago, with their corrections and audit events. With receiptYears (1 to 30, never null, 7 by
         default) it deletes approved and rejected expense receipts after 31 December of the year that many years after the year of their decision,
         in the company's time zone, with their photo, rejection history and audit events; a waiting receipt is never deleted by age.
+        With coordinatorLinkDays (1 to 365, never null, 365 by default) it clears a site coordinator's link to a worker or member
+        that many days after the site was archived, keeping the coordinator's company and dates (ADR 0012 amendment of 7 December 2026).
         null stops deletion of that kind. A field left out
         keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
@@ -7009,6 +7054,7 @@ paths:
                 officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 receiptYears: { type: integer, minimum: 1, maximum: 30 }
+                coordinatorLinkDays: { type: integer, minimum: 1, maximum: 365 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -7669,7 +7715,8 @@ paths:
       summary: The permit reminder settings and whether e-mail can leave at all (administrators).
       description: >-
         How many days before a permit's last day the Overview reminds the office, and whether the nightly run also
-        e-mails the company's own mailbox (BC16, ADR 0052). `mail` says whether the installation configured a mail
+        e-mails the company's own mailbox (BC16, ADR 0052) before a permit or a vehicle paper ends (BC45, ADR 0049
+        amendment of 7 December 2026), each with its own switch. `mail` says whether the installation configured a mail
         provider; a demo answers `demo` and never sends.
       responses:
         '200':
@@ -7698,6 +7745,7 @@ paths:
               properties:
                 reminderDays: { type: integer, minimum: 1, maximum: 90 }
                 emailReminders: { type: boolean }
+                vehiclePaperEmailReminders: { type: boolean }
                 version: { type: integer }
       responses:
         '200':
@@ -7727,6 +7775,28 @@ paths:
                   reminders:
                     type: array
                     items: { $ref: '#/components/schemas/SitePermitReminder' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /vehicle-paper-reminders:
+    get:
+      operationId: listVehiclePaperReminders
+      summary: The vehicle paper reminders the nightly run e-mailed, newest first (administrators; BC45).
+      description: >-
+        ADR 0049 amendment of 7 December 2026. At most 100, for papers that still exist. Each names the paper, its
+        vehicle, kind and the last day it reminded of, and the provider's answer. No address, reference, category or
+        text. Supervisors and workers get 403.
+      responses:
+        '200':
+          description: The reminders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reminders]
+                properties:
+                  reminders:
+                    type: array
+                    items: { $ref: '#/components/schemas/VehiclePaperReminder' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /ready-check:
@@ -7761,6 +7831,7 @@ paths:
                     safety,
                     welcome,
                     groundWorks,
+                    coordination,
                   ]
                 properties:
                   date: { type: string, format: date }
@@ -7921,6 +7992,67 @@ paths:
                         country:
                           { type: string, description: ISO code of the site's country (BC28). }
                         plansReceived: { type: boolean }
+                  coordination:
+                    description: >-
+                      The planned sites' prior notice and coordination facts, where any were saved (BC23, ADR 0046 amendment
+                      of 7 December 2026): what decides and dates the advice and whether a notice and an appointment are
+                      recorded, never the notice's reference, the coordinator's company or a linked person.
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          worksiteId,
+                          startsOn,
+                          surface,
+                          annexV,
+                          riskActivities,
+                          workingDays,
+                          peakWorkers,
+                          manDays,
+                          contractors,
+                          noticeSentOn,
+                          coordinatorAppointedOn,
+                        ]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        startsOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                        surface: { $ref: '#/components/schemas/SiteSurface' }
+                        annexV: { type: [boolean, 'null'] }
+                        riskActivities:
+                          {
+                            type: [array, 'null'],
+                            items: { $ref: '#/components/schemas/RiskActivity' },
+                          }
+                        workingDays: { type: [integer, 'null'] }
+                        peakWorkers: { type: [integer, 'null'] }
+                        manDays: { type: [integer, 'null'] }
+                        contractors: { type: [integer, 'null'] }
+                        noticeSentOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                        coordinatorAppointedOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                  abroad:
+                    type: object
+                    description: >-
+                      Administrators only (BC28, ADR 0048 amendment of 7 December 2026): for each own worker planned that
+                      day on a site outside Belgium, the days planned (draft plan) or worked (a start in a week approved
+                      now) on any site outside Belgium from `from`, the first day of the month 23 months before the day's,
+                      with the site's country only. The browser counts the months. Absent for a supervisor.
+                    required: [from, days]
+                    properties:
+                      from: { type: string, format: date }
+                      days:
+                        type: array
+                        items:
+                          type: object
+                          required: [workerId, country, date, source]
+                          properties:
+                            workerId: { type: string, format: uuid }
+                            country: { type: string, pattern: '^[A-Z]{2}$' }
+                            date: { type: string, format: date }
+                            source: { type: string, enum: [planned, worked] }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -9251,6 +9383,7 @@ components:
               [
                 worksiteId,
                 worksiteLabel,
+                country,
                 projectId,
                 projectLabel,
                 inputs,
@@ -9261,6 +9394,13 @@ components:
             properties:
               worksiteId: { type: string, format: uuid }
               worksiteLabel: { type: string }
+              country:
+                type: string
+                pattern: '^[A-Z]{2}$'
+                description: >-
+                  The site's country, BE unless recorded otherwise (BC28, ADR 0048 amendment of 7 December 2026). The
+                  catalogue's rules are written for sites in Belgium: a site elsewhere has no evaluations, for the
+                  company or for the people on it, and keeping one is 422 worksiteId outside-belgium.
               projectId: { type: [string, 'null'], format: uuid }
               projectLabel: { type: [string, 'null'] }
               inputs: { $ref: '#/components/schemas/ComplianceInputs' }
@@ -9438,6 +9578,15 @@ components:
             of 4 December 2026).
         declaredOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         declarationNote: { type: [string, 'null'], maxLength: 160 }
+        instructionsClause:
+          type: boolean
+          description: >-
+            Ticked by an administrator: the written contract with the party that hired this one lists the
+            instructions the user company may give the other company's workers (Act of 24 July 1987, art. 31; ADR
+            0047 amendment of 7 December 2026). Ignored for the client. Unticking clears the day and the reference.
+        instructionsClauseOn:
+          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        instructionsClauseReference: { type: [string, 'null'], maxLength: 40 }
     DossierDocumentInput:
       type: object
       properties:
@@ -9725,6 +9874,9 @@ components:
           declarationReference,
           declaredOn,
           declarationNote,
+          instructionsClause,
+          instructionsClauseOn,
+          instructionsClauseReference,
           version,
         ]
       properties:
@@ -9745,6 +9897,11 @@ components:
         declarationReference: { type: [string, 'null'] }
         declaredOn: { type: [string, 'null'] }
         declarationNote: { type: [string, 'null'] }
+        instructionsClause:
+          type: boolean
+          description: What an administrator recorded (art. 31); false for the client. Flie reads no contract.
+        instructionsClauseOn: { type: [string, 'null'] }
+        instructionsClauseReference: { type: [string, 'null'] }
         version: { type: integer, minimum: 1 }
     MaterialUnit:
       type: string
@@ -10683,6 +10840,7 @@ components:
           officialSubmissionYears,
           mileageYears,
           receiptYears,
+          coordinatorLinkDays,
           version,
         ]
       properties:
@@ -10700,6 +10858,13 @@ components:
             maximum: 30,
             description: Whole years after the year a receipt was decided; 7 until an administrator changes it.,
           }
+        coordinatorLinkDays:
+          description: >-
+            Days after a site was archived that its coordinator's link to a worker or member is kept (ADR 0012 amendment
+            of 7 December 2026); 365 until an administrator changes it.
+          type: integer
+          minimum: 1
+          maximum: 365
         version: { type: integer, minimum: 0 }
     OdometerUnit:
       type: string
@@ -11919,11 +12084,14 @@ components:
         replayed: { type: boolean }
     SitePermitSettings:
       type: object
-      required: [reminderDays, emailReminders, version]
+      required: [reminderDays, emailReminders, vehiclePaperEmailReminders, version]
       properties:
         reminderDays: { type: integer, minimum: 1, maximum: 90 }
         emailReminders:
           { type: boolean, description: The nightly run e-mails the company mailbox (ADR 0052). }
+        vehiclePaperEmailReminders:
+          type: boolean
+          description: The nightly run also e-mails it before a vehicle paper ends (BC45, ADR 0049 amendment).
         version: { type: integer, description: 0 until first saved. }
     SitePermitReminder:
       type: object
@@ -12017,6 +12185,40 @@ components:
         entries: { type: array, items: { $ref: '#/components/schemas/CounterpartyPaymentEntry' } }
         truncated: { type: boolean }
         years: { type: integer, minimum: 1, maximum: 30 }
+    VehiclePaperReminder:
+      type: object
+      required:
+        [
+          id,
+          paperId,
+          vehicleId,
+          kind,
+          validUntil,
+          sendKey,
+          state,
+          failure,
+          provider,
+          providerMessageId,
+          attempts,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        paperId: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        kind: { type: string, enum: [inspection-certificate, exceptional-transport] }
+        validUntil: { type: string, format: date, description: The last day it reminded of. }
+        sendKey: { type: string, description: The idempotency key given to the provider. }
+        state: { type: string, enum: [pending, sent, failed] }
+        failure:
+          type: [string, 'null']
+          enum: [unauthorized, rejected, rate-limited, unavailable, null]
+        provider: { type: [string, 'null'] }
+        providerMessageId: { type: [string, 'null'] }
+        attempts: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
     WithholdingCheckOutcome:
       type: string
       enum: [obligation, no-obligation, unavailable]

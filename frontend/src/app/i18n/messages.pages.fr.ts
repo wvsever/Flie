@@ -734,6 +734,8 @@ export const pagesFr: PageMessages = {
   'compliance.noProject': 'Chantiers sans projet',
   'compliance.counts': '{required} obligatoires, {unknown} pas encore déterminées',
   'compliance.noSites': 'Aucun chantier actif à vérifier.',
+  'compliance.abroad':
+    'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; les règles belges ne sont donc pas évaluées pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
   'compliance.next': 'Étape suivante :',
   'compliance.toDecide': 'Pour décider :',
   'compliance.installation': 'Pour toute l’installation',
@@ -1068,6 +1070,17 @@ export const pagesFr: PageMessages = {
   'chain.note': 'Pourquoi non requise (facultatif)',
   'chain.save': 'Enregistrer',
   'chain.cancel': 'Annuler',
+  'chain.clause':
+    'Ce contrat écrit détermine les instructions qu’une entreprise peut donner aux travailleurs de l’autre',
+  'chain.clauseOn': 'Contrat signé le (facultatif)',
+  'chain.clauseReference': 'Référence du contrat (facultatif)',
+  'chain.clauseNone': 'Clause d’instructions : non enregistrée.',
+  'chain.clauseRecorded': 'Clause d’instructions : enregistrée.',
+  'chain.clauseRecordedWith': 'Clause d’instructions : enregistrée ({details}).',
+  'chain.recordClause': 'Enregistrer la clause d’instructions',
+  'chain.recordClauseFor': 'Enregistrer la clause d’instructions pour {name}',
+  'chain.clauseHint':
+    'Donner des instructions aux travailleurs d’un autre employeur n’est permis que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Cochez la clause sur un contrat auquel votre entreprise est partie, et un message à l’équipe adressé aux travailleurs de cette entreprise n’affiche plus la remarque. Flie ne lit aucun contrat et ne décide rien ; ceci n’a pas été vérifié par un spécialiste.',
   'chain.recordDeclaration': 'Enregistrer la déclaration',
   'chain.add': 'Ajouter une entreprise',
   'chain.role': 'Rôle',
@@ -1351,6 +1364,10 @@ export const pagesFr: PageMessages = {
   'settings.recordYears': 'Conserver les relevés de temps',
   'settings.recordNotSet': 'Non défini : tout conserver',
   'settings.receiptYears': 'Conserver les notes de frais décidées',
+  'settings.coordinatorLinkDays':
+    'Délier le coordinateur d’un chantier d’une personne dans Flie, jours après l’archivage du chantier',
+  'settings.coordinatorLinkHint':
+    'De 1 à 365 jours ; 365 tant que vous ne le changez pas. Une durée plus longue n’est pas proposée. L’entreprise du coordinateur et les dates restent avec le chantier. Effacer la personne supprime le lien aussitôt.',
   'settings.receiptHint':
     'Compté à partir de l’année de la décision, jusqu’au 31 décembre : avec sept ans, un ticket décidé en 2026 est conservé jusqu’au 31 décembre 2033. Les tickets en attente de décision ne sont jamais supprimés. Les photos ont leur propre durée sous Stockage des photos.',
   'settings.retentionLaw':
@@ -1359,7 +1376,7 @@ export const pagesFr: PageMessages = {
     'Flie conserve une copie de travail d’un ticket. Ce n’est pas votre archive de factures : gardez le papier ou l’original avec votre comptabilité, comme avant. Si votre exercice comptable ne correspond pas à l’année civile, choisissez huit ans. Les tickets relatifs à un tel bâtiment peuvent devoir être conservés quinze ou vingt-cinq ans ; remettez-les à votre comptable avant que Flie ne les supprime.',
   'settings.recordYearsOption': '{years} an(s)',
   'settings.recordUnsetHint':
-    "Hormis les notes de frais, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
+    "Hormis les notes de frais et le lien du coordinateur d'un chantier vers une personne, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
   'settings.recordHint':
     "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail.",
   'settings.planYears': 'Conserver les plannings passés',
@@ -2349,6 +2366,8 @@ export const pagesFr: PageMessages = {
   'crewMessages.removeTranslation': 'Retirer',
   'crewMessages.removeTranslationFor': 'Retirer la version en {language}',
   'crewMessages.addTranslation': 'Ajouter une version dans une autre langue',
+  'crewMessages.instructionsNote':
+    'Destinataires qui travaillent ce jour-là pour une autre entreprise : {count} ({employers}). Aucun contrat de la chaîne du projet de ce chantier auquel votre entreprise est partie n’indique qu’il détermine les instructions que vous pouvez leur donner. Les instructions aux travailleurs d’un autre employeur ne sont permises que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Un administrateur peut enregistrer la clause dans la chaîne du projet sous Chantiers. Vous pouvez quand même envoyer le message ; Flie ne décide rien, et ceci n’a pas été vérifié par un spécialiste.',
   'crewMessages.translateHint':
     'Tapez ou collez chaque version vous-même, ou faites-la vérifier par quelqu’un qui parle la langue. Si ce navigateur a un traducteur intégré, il peut proposer une version sur cet appareil ; relisez-la et corrigez-la avant l’envoi. Un message envoyé ne peut plus être modifié.',
   'crewMessages.duplicateLanguage': 'Chaque langue ne peut avoir qu’une version.',
@@ -3009,6 +3028,9 @@ export const pagesFr: PageMessages = {
   'vehiclePapers.categoryOption': 'Catégorie {category}',
   'vehiclePapers.categoryHint':
     'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
+  // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.onBoardHint':
+    'En Wallonie, l’autorisation et ses annexes éventuelles sont conservées à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un (décret wallon du 4 avril 2019, art. 8, § 2). Flie ne le vérifie pas. Non vérifié par un spécialiste.',
   'vehiclePapers.item': '{name}, jusqu’au {date}',
   'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
   'vehiclePapers.state.valid': 'Valable',
@@ -3041,15 +3063,22 @@ export const pagesFr: PageMessages = {
   'sitePermits.reminderDays': 'Jours avant le dernier jour',
   'sitePermits.settingsSaved': 'Rappel enregistré.',
   // Permit reminders by e-mail (BC16, ADR 0052).
-  'permitReminders.title': 'Rappels d’autorisations par e-mail',
-  'permitReminders.linkHint': 'un e-mail au bureau avant la fin d’une autorisation',
+  'permitReminders.title': 'Rappels par e-mail',
+  'permitReminders.linkHint':
+    'un e-mail au bureau avant la fin d’une autorisation ou d’un document de véhicule',
   'permitReminders.back': 'Paramètres',
   'permitReminders.intro':
-    'Chaque nuit, Flie peut écrire à la boîte de l’entreprise, l’adresse d’où votre installation envoie les e-mails, une seule fois pour chaque autorisation dont le dernier jour tombe dans le délai de rappel sans autorisation ultérieure du même type enregistrée. Simple conseil : il reprend ce que le bureau a enregistré.',
+    'Chaque nuit, Flie peut écrire à la boîte de l’entreprise, l’adresse d’où votre installation envoie les e-mails, une seule fois pour chaque autorisation ou document de véhicule dont le dernier jour tombe dans le délai de rappel sans document ultérieur du même type enregistré. Simple conseil : il reprend ce que le bureau a enregistré.',
   'permitReminders.settingTitle': 'Écrire au bureau',
   'permitReminders.enable': 'Écrire au bureau avant la fin d’une autorisation',
   'permitReminders.enableHint':
     'Une fois par autorisation et par dernier jour, au plus {days} jours à l’avance, comme réglé dans Paramètres. Une autorisation prolongée donne un nouveau rappel.',
+  'permitReminders.enablePapers': 'Écrire au bureau avant la fin d’un document de véhicule',
+  'permitReminders.enablePapersHint':
+    'Un certificat de contrôle technique ou une autorisation de transport exceptionnel d’un véhicule actif, une fois par document et par dernier jour, au plus {days} jours à l’avance. L’e-mail nomme le véhicule, le document et son dernier jour ; jamais la plaque ni qui le conduit.',
+  'permitReminders.papersLogTitle': 'Rappels de documents de véhicule envoyés',
+  'permitReminders.papersAdvice':
+    'Flie reprend la date recopiée du document : il ne calcule aucun délai de contrôle ni aucune validité, et ne bloque aucun trajet.',
   'permitReminders.mail.configured':
     'Un fournisseur d’e-mail est configuré : les rappels vont à l’adresse d’où votre installation envoie.',
   'permitReminders.mail.notConfigured':
@@ -3057,12 +3086,12 @@ export const pagesFr: PageMessages = {
   'permitReminders.mail.demo':
     'Ceci est une démo : elle n’envoie jamais d’e-mail. La liste ci-dessous est inventée.',
   'permitReminders.saved': 'Rappels par e-mail enregistrés.',
-  'permitReminders.logTitle': 'Rappels envoyés',
+  'permitReminders.logTitle': 'Rappels d’autorisations envoyés',
   'permitReminders.none': 'Aucun rappel n’a été envoyé.',
   'permitReminders.sent': 'Envoyé le {when}.',
   'permitReminders.pending': 'En cours d’envoi.',
   'permitReminders.failed':
-    'Non envoyé le {when} : {reason} Flie réessaie la nuit suivante tant que l’autorisation n’est pas terminée.',
+    'Non envoyé le {when} : {reason} Flie réessaie la nuit suivante jusqu’à ce que le dernier jour soit passé.',
   'permitReminders.failure.unauthorized': 'le fournisseur d’e-mail a refusé la clé.',
   'permitReminders.failure.rejected': 'le fournisseur d’e-mail a refusé le message.',
   'permitReminders.failure.rate-limited': 'la limite du fournisseur d’e-mail était atteinte.',
@@ -3163,8 +3192,21 @@ export const pagesFr: PageMessages = {
   'welcome.erased': 'Les données de ce travailleur ont été effacées.',
   'welcome.stale': 'Quelqu’un a modifié ceci entre-temps. Rouvrez le contrôle et réessayez.',
   'welcome.notAgency': 'Cet engagement n’est pas auprès d’une agence d’intérim.',
+  'ready.code.prior-notice-missing':
+    'd’après les données de ce chantier, un avis préalable à l’inspection du travail semble nécessaire (arrêté royal du 25 janvier 2001, art. 45), et aucun n’est enregistré. Vérifiez les données sur la page du chantier, envoyez l’avis s’il s’applique et enregistrez-en le jour. Si 15 jours n’étaient pas possibles, l’art. 47 demande une communication avec les mêmes données au plus tard le premier jour.',
+  'ready.code.coordinator-missing':
+    'deux entrepreneurs ou plus sont enregistrés pour ce chantier : un coordinateur-réalisation semble donc nécessaire avant le début des travaux (art. 4undecies et 16), et aucune désignation n’est enregistrée. Enregistrez la désignation sur la page du chantier.',
   'ready.abroad':
     'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
+  'ready.months.title': 'Mois sur des chantiers à l’étranger',
+  'ready.months.line':
+    '{name} ({country}) : mois avec un jour planifié ou travaillé dans ce pays depuis {from} : {count} (encore à venir : {ahead}).',
+  'ready.months.limit':
+    'Selon le règlement (CE) n° 883/2004, art. 12, un travailleur détaché reste soumis à la sécurité sociale du pays d’envoi si la durée prévisible du travail n’excède pas {months} mois, et pas s’il est envoyé en remplacement d’une autre personne détachée.',
+  'ready.months.unknown':
+    'La limite d’un détachement est inconnue ici : son texte n’est pas conservé dans Flie.',
+  'ready.months.how':
+    'Flie compte les mois civils avec un jour planifié, ou un jour travaillé dans une semaine approuvée, sur un chantier de ce pays. Les 24 mois sont la durée prévisible d’un seul détachement, pas un total cumulé : ce décompte n’est donc qu’une indication. Flie ne sait pas où un détachement commence ou se termine et ne décide rien : demandez à votre secrétariat social ou à votre conseiller. Ce ne sont pas les 24 mois d’une déclaration Limosa, qui concerne le travail effectué en Belgique.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
