@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0a464e13-6212-443b-8cd3-58c3f3e4acf6",
   "kind": "reference",
   "title": "Flemish Environmental Permit Government Decree 2015, art. 35, § 3 (version from 1 December 2025) and art. 37, § 14 (version from 20 September 2024): the Flemish heritage agency gives advice on permit applications concerning land in provisionally or definitively protected archaeological sites, monuments, cultural-historical landscapes or townscapes (including transition zones), on listed cases in heritage landscapes, on goods on the world heritage list and parcels in its buffer zone (within 100 m, or beyond 100 m for constructions of more than 15 m), and on classified installations in or at protected heritage; on appeal raising grounds about that advice, the Flemish Heritage Commission advises",
@@ -104,6 +104,7 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); art. 35 is shown in its version from 1 December 2025 and art. 37 in its version from 20 September 2024. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
     "This is an advisory competence of an authority, not a duty of the contractor; whether a given site is protected was not checked. Separate heritage permissions (toelatingen) under the Immovable Heritage Decree were not examined.",
+    "LR5 improvement 2026-12-23: split into lk-e1e73c04-7d98-49ed-b19f-a2a910cde4a9 (art. 35, § 3) and lk-ee791d3b-6797-4ff4-a48c-9e2e79f74fea (art. 37, § 14, with its own second-paragraph derogation); this record is kept unchanged as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -120,14 +121,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "6babffc3aad9aa94e0a4567f6a8dac0ad5dafc5741220d1a5b296fb05cc5b30a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 35 §§ 1 and 3 and art. 37 §§ 1 and 14; the heritage agency's advice cases, the 100 m and 15 m limits and the role of the Flemish Heritage Commission on appeal are as stated. Corrected first: art. 35 § 3 covers land lying in protected heritage and only art. 37 § 14 says 'in or at', and the world heritage list case is now quoted. It applies to a company as context for a permit on a protected site; the advice is the authority's task."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two independently amendable advisory rules of different articles with different triggers (art. 35, § 3 on urban-development acts and parcelling; art. 37, § 14 on classified installations), each with its own Heritage Commission derogation; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-f8c491698baa510100a427c0) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-e1e73c04-7d98-49ed-b19f-a2a910cde4a9",
+      "lk-ee791d3b-6797-4ff4-a48c-9e2e79f74fea"
+    ]
   }
 }
