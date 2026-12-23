@@ -1,0 +1,734 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ae7ad2b7-ae3b-43dc-867e-5ad7b64e3cbc",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 894,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-96f520be1ff6b4f4cc1b16f8",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "startedAt": "2026-12-23T13:17:57Z",
+      "completedAt": "2026-12-23T13:25:04Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+          "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+        }
+      ],
+      "assigned": [
+        "lk-af3a4591-80ce-448e-a993-7d413b2634f1",
+        "lk-b0457a31-1546-4395-9b54-bfe2aa08497f",
+        "lk-b0f630f4-581d-4cc2-a15c-c9a891a8266c",
+        "lk-b15f4c20-45c9-40d9-b549-ba80e82ae409",
+        "lk-b2cc912c-8cf7-4afd-bdc9-3a1344094f0c",
+        "lk-b2fcdcdb-7eb5-42bf-93bb-2d5a3279d78b",
+        "lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d",
+        "lk-bb590064-21a2-48c1-a13f-4500e422c68e",
+        "lk-bd46f66e-0b59-477d-a37f-9db270fe2f26",
+        "lk-bd62db85-b202-47f2-be85-d3ba2b67c161"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-af3a4591-80ce-448e-a993-7d413b2634f1",
+          "inputSha256": "037d6d05468fa8e0b0c3d9d9446b523abdbcd25997cc223e07acb88584443c9b",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Art. 5.53.6.3.3 (version from 6 October 2024, same chapter 5.53, subsection 5.53.6.3 on groundwater extraction for public water supply) applies 'in afwijking van artikel 5.53.2.3': for public-supply wells re-drilling and drilling reserve wells is allowed on different conditions (new installations on the permitted plots and inside the delineated water-catchment area or protection zone type I; the less-than-10-m test applies only where neither is delineated). The record states the 10 m condition as universal and does not mention this derogation.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Add an exception (or a linked EXCEPTION_TO record) for public water supply extractions under art. 5.53.6.3.3, quoting passage p-05083acc619310cdc321c2d7, and limit the 10 m condition to extractions outside that subsection.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3527c6381cada72deb9a4db9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05083acc619310cdc321c2d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-495056c89be37053114ea341",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c4900c5dfba2e50eeca4794",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c72543cbe603ddb9a990141e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37693d879125ce572552bf9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-846bb2ff64bc429ad8f7c223",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 5.53.1 code of good practice (archived only as untranscribed scanned Gazette images) not read; the 'afdekken en opvullen' wording of 5\u00b0 refers to art. 5.53.5.1, whose current text points to that annex."
+          ],
+          "attestation": {
+            "propositionSha256": "037d6d05468fa8e0b0c3d9d9446b523abdbcd25997cc223e07acb88584443c9b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Well-drilling and groundwater contractors in Flanders re-drill extraction wells under rubric 53 permits.",
+            "blind": false
+          },
+          "notes": "Quotes e1-e6 verified verbatim against art. 5.53.2.3 (version from 4 October 2014). Compared with the later archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): wording unchanged. Scope art. 5.53.1.1 \u00a7 1 read; \u00a7 2 is '...' in Codex. Not blind: member listed in knownReviewExposure; law verified independently."
+        },
+        {
+          "propositionId": "lk-b0457a31-1546-4395-9b54-bfe2aa08497f",
+          "inputSha256": "bea3b04df05a231b82da220ee63c93603ad6a3456e1361ee458409c007a49bb2",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The rubric 17 heading, in the same passage as e2 (p-0bf3607738fe4984153fafef), says that aerosols carrying at least one hazard pictogram always fall under rubric 17 but 'worden alleen ingedeeld in rubriek 17.1.1 en, in voorkomend geval, ook in rubriek 17.2'. Aerosols (spray paints, foams, sprays common on building sites) are therefore never classified under rubric 17.4, whatever their packaging size. The record omits this exclusion, and its actor names paints and sealants without excluding aerosol forms.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Add an exception quoting the aerosol sentences of the rubric 17 heading: hazard-pictogram aerosols are classified only under rubric 17.1.1 (and, where applicable, 17.2), not under 17.4.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The heading also defines 'gevaarlijke producten' as the substances and mixtures referred to in the CLP Regulation; worth stating with the pictogram condition.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Mention the CLP substances/mixtures definition from the rubric 17 heading."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-afccabccf53dbfaff318e710",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0bf3607738fe4984153fafef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4dbfe22fa7a2198b2b48bf1",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "bea3b04df05a231b82da220ee63c93603ad6a3456e1361ee458409c007a49bb2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies keep small packagings of hazardous products in depots and site stores in Flanders.",
+            "blind": true
+          },
+          "notes": "Rubric 17.4 row and class 3 verified verbatim; also read in flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03 (StartDatum 2026-11-03, no end date) and the 13 December 2026 Codex copy, unchanged. No duplicate found in propositions."
+        },
+        {
+          "propositionId": "lk-b0f630f4-581d-4cc2-a15c-c9a891a8266c",
+          "inputSha256": "5c39e7d20eba202764b258a115bb1489a9c611e76a5853f1c70a512f942dde20",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "Art. 5.6.2.1.5 \u00a7 2 also requires the operator of the assembly-line system, without prejudice to other rules, to take the necessary protective measures against fire, explosion and pollution; the record gives only the bund requirement.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Add the protective-measures sentence of \u00a7 2 to the exception text."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-78afe8f1b35fb5ef045aa0f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-40efb4f0aa966d6e8f616849",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b40717bc7250153cd987255d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b7bb40509e778f8fc5bc94f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-02db2e97d81049b9126f7286",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "5c39e7d20eba202764b258a115bb1489a9c611e76a5853f1c70a512f942dde20",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies build and operate refuelling stands of rubric 6.5 depot pumps; limitation on diesel flash point correctly bounds group 1 applicability.",
+            "blind": false
+          },
+          "notes": "Quotes verified verbatim; scope art. 5.6.2.1.1 \u00a7 1 (rubric 6.5) read; group 1/2 definitions verified in art. 1.1.2 versions of 11 and 12 December 2026. Compared with the later archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): wording unchanged. Not blind: member listed in knownReviewExposure; law verified independently."
+        },
+        {
+          "propositionId": "lk-b15f4c20-45c9-40d9-b549-ba80e82ae409",
+          "inputSha256": "6568ac324ca98c93a18a0335a842bb5cfba48859456383120b65fb8755b3473b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The own-fill-pipe duty (first paragraph, every fixed tank of the installation) and the location rules for the group 1 fill point are two related requirements of one short article; acceptable together, but the record could state that only the location rules are limited to group 1.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Optionally state explicitly that the own-fill-pipe duty is not limited to group 1 liquids."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4aac447d9d3afb55857db8ca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b7bb40509e778f8fc5bc94f2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b40717bc7250153cd987255d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a4a04e8aeeb96b4082e0b5e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "6568ac324ca98c93a18a0335a842bb5cfba48859456383120b65fb8755b3473b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Installers of construction-depot fuel dispensing installations (rubric 6.5) place tank fill points.",
+            "blind": false
+          },
+          "notes": "Quotes verified verbatim against art. 5.6.2.1.6 (version from 1 June 2015). Compared with the later archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): wording unchanged. Not blind: member listed in knownReviewExposure; law verified independently."
+        },
+        {
+          "propositionId": "lk-b2cc912c-8cf7-4afd-bdc9-3a1344094f0c",
+          "inputSha256": "e8180dfc3c9cb0c0be307c097c6d403228c2f3afdbab8271561d32b109b6ac92",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "\u00a7 1 says that preference is given ('de voorkeur gegeven aan') to the processing methods in decreasing priority, for processing other than collection, sorting and transport, and is 'met behoud van' other legal provisions and permit conditions; the title's 'is processed in this order of priority' reads slightly stronger and drops the saving clause.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "proposedCorrection": "Say 'preference is given, in decreasing priority, to ...' and add the saving clause of \u00a7 1."
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "The general prevention sentence of \u00a7 1 is a separate aim; the operative duty (action) is the \u00a7 2 separate-collection duty, for which the hierarchy is context. Acceptable, but the title could centre on \u00a7 2.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e6"
+              ],
+              "proposedCorrection": "Optionally retitle around the \u00a7 2 separation duty with \u00a7 1 as the referenced hierarchy."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0a8e787ee861544417c3f013",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6062f4fe35b8a4bbcd18f141",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dee5b1d0e8aca36fd2252012",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8fd9bf1f5938e6455e0a5c59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f5d820cbdf247c4823fea65f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish government decree of 16 May 2014 (which replaced \u00a7 1) is not archived; wording rests on the Codex consolidation, as the record says."
+          ],
+          "attestation": {
+            "propositionSha256": "e8180dfc3c9cb0c0be307c097c6d403228c2f3afdbab8271561d32b109b6ac92",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction yards and other classified installations of construction companies produce mixed waste streams.",
+            "blind": false
+          },
+          "notes": "Quotes verified verbatim against art. 4.1.6.2 (version from 23 February 2017) and art. 3.1.1 \u00a7 1. Compared with the later archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): wording unchanged. Not blind: member listed in knownReviewExposure; law verified independently."
+        },
+        {
+          "propositionId": "lk-b2fcdcdb-7eb5-42bf-93bb-2d5a3279d78b",
+          "inputSha256": "561d1243984b5fe72f73bdc83c6140867e79f57ee93ebd068253851c3a6b0f5d",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins several separate rules of annex 5.17.7 points 3.1 and 3.3: (a) liquid-tight standing place for loading operations draining to a collection system, (b) removal of collected liquids under the waste rules, (c) rainwater on liquid-tight floors through a separator or other system, (d) closing direct connections to the rainwater sewer or surface water during loading, with automatic or manual shut-off and manual-only reopening after a pollution check, and (e) the unsuitability of separators for other pollutants with alternatives required. They have different subjects and triggers and cannot be assessed as one rule.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "proposedCorrection": "Split into at least: liquid-tight loading area with collection (3.1, keeping the limitation that it is worded as the most suitable means); rainwater treatment on liquid-tight floors incl. separator unsuitability (3.1/3.3); closing the sewer/surface-water connection during loading with manual reopening (3.1/3.3).",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-54ff44ac08f26944db24fb6e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ed01e47fe7b27bb9dc23111",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4be669dc62386a80440ae33e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e4620d838f664fc18710ea44",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "561d1243984b5fe72f73bdc83c6140867e79f57ee93ebd068253851c3a6b0f5d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies build and operate depot refuelling pads covered by annex 5.17.7.",
+            "blind": true
+          },
+          "notes": "Quotes verified verbatim against annex 5.17.7 (version from 1 January 2025). Compared with the later archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): wording unchanged. No duplicate found."
+        },
+        {
+          "propositionId": "lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d",
+          "inputSha256": "4ddbc491bfd136ebba62e54a8ce0a0966cb2f5e3990c11d8b63881d13a6eb68d",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record joins six separate design requirements of art. 5.32.8.2.1.2 (grab rail from 1.35 m, depth marking, maximum 1.5 m therapy-bath depth, no dead corners, at least 30% recycling via the top outlet, drain at the deepest point with its own pre-1 July 2014 exception), each with its own condition or transitional rule.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "proposedCorrection": "Split into one record per requirement (or per paragraph), each keeping the rubric 32.8 scope condition and its own exception or transitional date.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "\u00a7 1 and \u00a7 3, 1\u00b0 apply from 1 October 2022 to indoor pools/therapy baths (\u00a7 1) and therapy baths (\u00a7 3, 1\u00b0) first permitted before 1 October 2019; the record notes them only as not analysed. The dates have passed, so they matter only historically.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "State the transitional dates in the successor records."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1ca963a84c7bc9fb9dbc9d02",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c7852cc8c59ebee2e49227c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0ab3a78ce993e442259a040",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-324cd789d45b6f698ef64d1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-375bf48a47d8423da93e5437",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3bb42b0e213471dd661c5486",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7abf0e23b10167dd5dc7bc9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b1247c6feb969ab80e2f4e4b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a524a4fb5ada49b4727ecf03",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "4ddbc491bfd136ebba62e54a8ce0a0966cb2f5e3990c11d8b63881d13a6eb68d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies build and renovate classified swimming pools that must meet these design rules.",
+            "blind": false
+          },
+          "notes": "Quotes verified verbatim. Compared with the later archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): wording unchanged. Not blind: member listed in knownReviewExposure; law verified independently."
+        },
+        {
+          "propositionId": "lk-bb590064-21a2-48c1-a13f-4500e422c68e",
+          "inputSha256": "c0f6c303c92170aee3ed47a85b707910377181d6e7f8361bfa5adc7a0d9e640f",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins separate rules of annex 5.17.7 points 3.2 and 3.4 with different actors, timing and evidence: separator required with a coalescence filter for surface-water discharge; European standards and CE marking; sizing calculation before installation; installation requirements (manufacturer instructions, pipework, inspectability, sampling point, alarm); six-yearly internal inspection with the double-wall exemption; operator logbook and document keeping; and the 1 January 2028 transitional deadline.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e8",
+                "e9",
+                "e10",
+                "e11"
+              ],
+              "proposedCorrection": "Split at least into: requirement and design of the separator (3.2 incl. CE marking and sizing); installation requirements (3.2.2); internal inspection and exemption (3.2.3); operator logbook and documents (3.2.3); each carrying the 1 January 2028 deadline of 3.4 and the saving clause on art. 4.2.3bis.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-54ff44ac08f26944db24fb6e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ed01e47fe7b27bb9dc23111",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4be669dc62386a80440ae33e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e4620d838f664fc18710ea44",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 5.3.2 points 52-53 not read."
+          ],
+          "attestation": {
+            "propositionSha256": "c0f6c303c92170aee3ed47a85b707910377181d6e7f8361bfa5adc7a0d9e640f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction depots with refuelling or wash areas operate hydrocarbon separators.",
+            "blind": true
+          },
+          "notes": "Quotes verified verbatim against annex 5.17.7 (version from 1 January 2025); art. 4.2.3bis.1-3 read in the 13 December 2026 copy. Compared with the later archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): wording unchanged. Not a duplicate of the art. 4.2.3bis record lk-6dae2550-2efe-4010-974f-b8bb62fc12a2 (different provision)."
+        },
+        {
+          "propositionId": "lk-bd46f66e-0b59-477d-a37f-9db270fe2f26",
+          "inputSha256": "36d64e387fa5ef153a2f5e60790ddcca632dbfaca40882e4280b67f4b447344f",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Art. 6.5.4.1/1 (tank manufactured under a code of good practice of annex 5.17.2, construction control and the operator's report or declaration of conformity) and art. 6.5.4.2 (only certified or tested products and parts; manufacturer's declaration for prefabricated concrete cylinders) are two separate obligations with different objects; art. 6.5.6.1 is a definition supporting 6.5.4.2.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e6",
+                "e7",
+                "e9"
+              ],
+              "proposedCorrection": "Split into a record for art. 6.5.4.1/1 and one for art. 6.5.4.2 carrying the art. 6.5.6.1 definition.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Art. 6.5.7.1 (same chapter) excludes existing tanks (first filled before 1 August 1995) from the chapter's construction and installation rules, while a replacement tank must comply; not mentioned.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention art. 6.5.7.1 (passage p-ad2057b3fb29f367f1e29850) in the successors."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-57f9242f2f2c88889da5e59f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6afd0505d69ba0ef67324c24",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bf6830a23512227aff866b4e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8c947bf759a4d40ece351b1a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a415c60624b0f3d74a573ed0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a430c144d87dbdee2cd50dd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad2057b3fb29f367f1e29850",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0f774482b41e248fe316019b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 5.17.2 code of good practice contents not read for this review."
+          ],
+          "attestation": {
+            "propositionSha256": "36d64e387fa5ef153a2f5e60790ddcca632dbfaca40882e4280b67f4b447344f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Heating installers and renovation contractors install private heating-oil tanks under chapter 6.5.",
+            "blind": true
+          },
+          "notes": "Quotes verified verbatim (versions from 1 January 2025); scope art. 6.5.1.1 read. Compared with the later archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): wording unchanged."
+        },
+        {
+          "propositionId": "lk-bd62db85-b202-47f2-be85-d3ba2b67c161",
+          "inputSha256": "9ea236ab19f97b0d3ae845fde3042d400ac0b5bbfbcf4661bc30139834c19ad4",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Art. 4.2.1.3 \u00a7 4 (full separation of wastewater and rainwater when a separated sewer is laid or relaid, with its permit/implementation-plan and existing-building exceptions) and \u00a7 5 (order of preference for rainwater disposal, public sewer only when BAT allow none of the others) are two independent rules with different triggers and exceptions.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "Split into one record for \u00a7 4 (with its two exceptions and the existing-building definition) and one for \u00a7 5 (with its saving clause).",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1a4c4b4a236960aa177e98a8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bac9655d73b7a06f5f25f927",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d5ecdb1b1193f4e9643fb90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f7cbb6acb8603031a222b6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e2c17a683d18253824b0bf2e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "attestation": {
+            "propositionSha256": "9ea236ab19f97b0d3ae845fde3042d400ac0b5bbfbcf4661bc30139834c19ad4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors build drainage for classified installations and operate classified yards.",
+            "blind": false
+          },
+          "notes": "Quotes verified verbatim against art. 4.2.1.3 (version from 1 October 2019). Compared with the later archived Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): wording unchanged. Not a duplicate of lk-834e357f-bfd2-480b-9494-36b9d7eb7d9c (art. 6.2.2.1.2, part 6, non-classified). Not blind: member listed in knownReviewExposure; law verified independently."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.7
+        }
+      ],
+      "notes": "Blind attestation false for the six members in knownReviewExposure; true for the other four."
+    }
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "createdAt": "2026-12-23T13:25:18Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
