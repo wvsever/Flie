@@ -1436,6 +1436,22 @@ class QueueSimulation(unittest.TestCase):
         self.sweep()
         self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
 
+    def test_open_conversation_defers_synchronization_until_resolved(self):
+        # #1323 (23 Dec 2026): every merge to main synchronized it and ran its full CI again, for four
+        # hours, while an open review conversation kept it from merging.
+        self.gh.add(1, behind=1)
+        self.gh.add(2, behind=1)
+        self.gh.main = "m1"
+        self.gh.threads[1] = 1
+        self.sweep()
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+        self.assertEqual(self.decisions(1)[0][0], "queue:blocked")
+        self.assertIn("1 unresolved review conversation(s)", self.decisions(1)[0][1])
+        self.gh.pulls[1]["labels"].append({"name": "queue:blocked"})
+        self.gh.threads[1] = 0
+        self.assertEqual(q.consider(self.gh.pulls[1], OWNER, "app", True, None, sync_blocked=set()), "busy")
+        self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch", "/pulls/1/update-branch"])
+
     def test_unknown_mergeability_is_not_a_conflict(self):
         # GitHub answers mergeable: null until it has computed it; that is not a conflict.
         self.gh.add(1, behind=1, mergeable=None, files=("docs/legal-knowledge/propositions/lk-x.json",))
