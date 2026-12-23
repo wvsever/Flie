@@ -119,4 +119,33 @@ describe('WorkRulesHoursPage (BC41)', () => {
     await settle(fixture);
     expect(root().querySelector('[role="alert"]')?.textContent).toContain('Tick at least one day.');
   });
+
+  it('fills the form from the plan of the last 26 weeks, without names and without saving', async () => {
+    await open([]);
+    type('work-rules-normal-week', '40');
+    const press = async (text: string): Promise<void> => {
+      [...root().querySelectorAll('button')].find((b) => b.textContent.includes(text))?.click();
+      await settle(fixture);
+    };
+    await press('Look at the last 26 weeks');
+    const plans = http.match((request) => request.url.startsWith('/api/v1/plan?'));
+    expect(plans).toHaveLength(3);
+    const shift = { workerId: 'w1', workerName: 'Ada Synthetic', date: '2026-12-07' };
+    plans.forEach((plan, index) => {
+      plan.flush({
+        shifts: index === 0 ? [{ ...shift, startsAt: '07:00', endsAt: '15:30' }] : [],
+      });
+    });
+    await settle(fixture);
+    expect(root().textContent).toContain('Shifts planned: 1. Per day: Monday 1.');
+    expect(root().textContent).not.toContain('Ada Synthetic');
+    await press('Fill in the form');
+    const value = (id: string): string | undefined =>
+      root().querySelector<HTMLInputElement>(`#${id}`)?.value;
+    expect(value('work-rules-start')).toBe('07:00');
+    expect(value('work-rules-end')).toBe('15:30');
+    expect(value('work-rules-max-day')).toBe('8.5');
+    expect(value('work-rules-normal-week')).toBe('40');
+    // afterEach verifies that nothing was sent.
+  });
 });

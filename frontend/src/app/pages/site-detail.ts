@@ -28,6 +28,7 @@ import { SnagLinks } from './snag-links';
 import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteDossierCard } from './site-dossier';
+import { hasDustRules, SiteDustCard } from './site-dust';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
@@ -47,6 +48,7 @@ import { localToday } from '../shared/today';
     SnagLinks,
     SiteDeclarations,
     SiteDossierCard,
+    SiteDustCard,
     SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
@@ -148,6 +150,8 @@ import { localToday } from '../shared/today';
             [projectId]="site.projectId"
             [canManage]="admin() && site.state === 'active'"
           />
+
+          <flie-site-dust [site]="site" />
 
           <flie-site-dossier [siteId]="site.id" />
 
@@ -276,6 +280,9 @@ export class SiteDetail implements OnInit {
       { id: 'site-messages-heading', label: 'crewMessages.siteTitle' },
       { id: 'site-safety-heading', label: 'siteSafety.title' },
       { id: 'site-coordination-heading', label: 'coordination.title' },
+      ...(hasDustRules(site)
+        ? [{ id: 'site-dust-heading', label: 'siteDust.title' as const }]
+        : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },
       { id: `snags-heading-${site.id}`, label: 'snags.title' },

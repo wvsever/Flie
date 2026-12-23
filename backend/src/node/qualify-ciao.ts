@@ -23,7 +23,8 @@ import {
   qualify,
   type CaseOutcome,
 } from '../integrations/ciao/ciao-qualification';
-import { CiaoTokens } from '../integrations/ciao/ciao-tokens';
+import { CIAO_SCOPE } from '../integrations/ciao/ciao-contract';
+import { RszTokens } from '../integrations/rsz/rsz-tokens';
 
 const { values } = parseArgs({
   options: {
@@ -35,14 +36,14 @@ const { values } = parseArgs({
 });
 
 /** The company's token client, or null with no request made while a setting is missing. */
-function tokensFromEnvironment(): CiaoTokens | null {
+function tokensFromEnvironment(): RszTokens | null {
   const clientId = process.env['CIAO_CLIENT_ID']?.trim() ?? '';
   const algorithm = process.env['CIAO_KEY_ALGORITHM'];
   const keyFile = process.env['CIAO_PRIVATE_KEY_FILE'] ?? '';
   if (clientId === '' || keyFile === '' || (algorithm !== 'RS256' && algorithm !== 'ES384'))
     return null;
-  return new CiaoTokens(
-    { clientId, algorithm, privateKeyPem: readFileSync(keyFile, 'utf8') },
+  return new RszTokens(
+    { clientId, algorithm, privateKeyPem: readFileSync(keyFile, 'utf8'), scope: CIAO_SCOPE },
     fetch,
   );
 }
