@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-7752db11ddd62beef5514ae1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr-rq1a"
+  },
+  "baseCommit": "85f8d88495a317c1e77cb2837ce205e73eaac3e0",
+  "startedAt": "2026-12-23T16:42:30Z",
+  "completedAt": "2026-12-23T16:53:21Z",
+  "policyVersion": "2.1.0",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    }
+  ],
+  "assigned": [
+    "lk-6e336f4e-29f5-4926-b0b8-48fb076d3d2e",
+    "lk-766bc02f-0305-4a79-92e1-9460925d1c16",
+    "lk-93297964-31d7-488b-b4b3-b784a9acadcf",
+    "lk-99e1de2a-52eb-4afe-8db4-244164adcb27",
+    "lk-a2c661ce-ce3d-4db1-a43d-12c133e06830",
+    "lk-ac1f7adc-23b8-4030-bc88-006026a6590b",
+    "lk-bea1a633-0cf2-4fd2-9b86-8632dbb90247",
+    "lk-c1c48b9f-6b09-464d-9ef8-2d842ea17e31",
+    "lk-efaf6103-79c0-4181-9210-30ee630290d2",
+    "lk-f5745b27-5b16-4d8b-812b-a0730c118e2a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6e336f4e-29f5-4926-b0b8-48fb076d3d2e",
+      "inputSha256": "2a0c4a8062bedfb8d8d0364301d8655398a5eab2b61e5dfa7ccb6b3a72495ba3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "COBRACE arts. 2.2.8 to 2.2.10 join the start notice, the supply of data and access, the recalculation, the declaration and the five-year retention. The responsible parties, triggers and terms differ.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split per duty, each with its own responsible party, trigger and term.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3eeee1ed92ccf89523e8a19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8370bc61bc79b883f4bbefa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa5fc6e4a25dd0246870a0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb5ca319102f305c092fca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cc1afaef22c59eee8353d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-766bc02f-0305-4a79-92e1-9460925d1c16",
+      "inputSha256": "a4e7d85a49de78dcbed7aed820c132560ad0d16c61ee70152e439bb6aa3e11a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The § 3 duty of the representatives of a legal person is recorded together with the main rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider an own record for § 3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-711776a812fb9497d0747af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1716ac5cc80dced0f6897aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6afc8fd670db5e6fa3bd5283",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a4e7d85a49de78dcbed7aed820c132560ad0d16c61ee70152e439bb6aa3e11a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-93297964-31d7-488b-b4b3-b784a9acadcf",
+      "inputSha256": "2c744aebcdd8db64138b8464a24135c21ad4c3b8b8a0d4c338e7dfe7ba5f335d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "COBRACE art. 2.2.11 joins the declaration, the calculation file, the certificate within 30 days and the rule for later changes (§ 5). The responsible parties and triggers differ.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split per duty, including § 5 on later changes.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-480c8c445af5c648fba1ccdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-99e1de2a-52eb-4afe-8db4-244164adcb27",
+      "inputSha256": "94547fcac1a0f03dcdd08afb575ef59b26b6910c626f26bec7d059280dcafff2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 2.2.4/2 binds holders of rights in rem and art. 2.2.4/3 binds associations of co-owners. These are different duties of different parties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split art. 2.2.4/2 from art. 2.2.4/3.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-daf1d9468df417740f8d87f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4a03928845958190939f3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78a0d187cd956a6a0405c235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e36f739df380ac4fccb6c14",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a2c661ce-ce3d-4db1-a43d-12c133e06830",
+      "inputSha256": "d617b81017b519fcd440e121722e56979fe01bde4c66cacb2d20fd82456fa42b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "COBRACE arts. 2.5.1 to 2.5.5 join approval, the fee, the quality framework for contractors and the appeal. Each has its own addressee, trigger and term.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into approval, fee, contractor quality framework and appeal.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0280702f5aae16dae6e8638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-904f02300d0dac2ec4af7a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c2964c037eaab92d456ab7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-008d2d314f2a415b4a60c865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4aeea2df51ca56fb27ee22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49d2ab5f12ff3e1dbc031d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a9a8b0d5369ea352cf3ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8932016a17c90f3c42477ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ac1f7adc-23b8-4030-bc88-006026a6590b",
+      "inputSha256": "440fae994d06554cb84c9b3097b9cd36bb00aecb7f23f304c9ff899a8316404f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record leaves out the prior full or partial derogation from the EPB requirements where compliance is technically, functionally or economically not feasible (COBRACE art. 2.2.4 §§ 1-2), although the archived passage states it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the derogation with its conditions, or link the record that owns it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dfd44d16140fb54ded6604c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b351b6cae18f3f71ec40ac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c0ccfba0629ed69f254b5a4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bea1a633-0cf2-4fd2-9b86-8632dbb90247",
+      "inputSha256": "41ef2e9164463091bb74efbdc65fbeda0376b3b966449423c286e49570420c21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The § 4 duty of the design team is recorded together with the main rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider an own record for § 4."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0535a6b225d16a5b4ca866d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3eeee1ed92ccf89523e8a19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc8d884dd5121ab7d2c7d0e8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "41ef2e9164463091bb74efbdc65fbeda0376b3b966449423c286e49570420c21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c1c48b9f-6b09-464d-9ef8-2d842ea17e31",
+      "inputSha256": "d2661a29c071b360ff0549447e265d2d74056f78daf23d4045a48677b7993457",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d0cf4dedf8512d0ccad99de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc381cf4484761ac2c48e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0634cd19e3681d8de4af853d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d2661a29c071b360ff0549447e265d2d74056f78daf23d4045a48677b7993457",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-efaf6103-79c0-4181-9210-30ee630290d2",
+      "inputSha256": "7d86fc72e2adf58ac4cb409ab51bf4aeb3dae9721bb668be38d774bbfde45107",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1dfd44d16140fb54ded6604c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66b43cfa6486f437b0e49556",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c0ccfba0629ed69f254b5a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b351b6cae18f3f71ec40ac3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7d86fc72e2adf58ac4cb409ab51bf4aeb3dae9721bb668be38d774bbfde45107",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f5745b27-5b16-4d8b-812b-a0730c118e2a",
+      "inputSha256": "ea0a49792297fccc6726f48637cc76dfadbf930581bb75c6e784f8f849b1188d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 2.2.12 (the buyer becomes the declarant) and art. 2.2.13 (duties of the seller) are different duties of different parties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split art. 2.2.12 from art. 2.2.13.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-031f6ebc06af6d04962d24bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a1d8c74795ebf43f2e33cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643eb5bce24d78685895a834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a4204438725e90e66907948",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 85f8d88495a317c1e77cb2837ce205e73eaac3e0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 85f8d88495a317c1e77cb2837ce205e73eaac3e0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.0
+    }
+  ]
+}
