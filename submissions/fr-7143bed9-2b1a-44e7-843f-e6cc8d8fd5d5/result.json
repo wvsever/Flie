@@ -1,0 +1,611 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-84809a7d8277837d95549b44",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv4"
+  },
+  "baseCommit": "a6e52ca9f271bd012e63cb070922e967ca7250ec",
+  "startedAt": "2026-12-23T11:28:44Z",
+  "completedAt": "2026-12-23T11:31:23Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": [
+    "lk-03ab801d-b19c-4c57-b16f-81208327df37",
+    "lk-33a8d6ac-8a09-4e16-a1fc-89a8deac9d3e",
+    "lk-4c216ce8-4270-4ee1-bb88-6ee35e871197",
+    "lk-4d88afc6-dd18-4f85-956e-be5ec975f801",
+    "lk-534f28e4-cfb4-458f-8aa4-73195ae1b2ce",
+    "lk-83126eb8-44c5-44fd-86db-1dc66cedc8de",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000003",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000004",
+    "lk-db3482ba-b1a3-4f1b-a984-85c2dd4dd723",
+    "lk-f8a39f8e-9f2d-4836-b58a-0052140d573c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03ab801d-b19c-4c57-b16f-81208327df37",
+      "inputSha256": "ef3f1bf46dac172d59fbfda21fa808dbed615122f091fde0da409fe35e1e9ece",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Two unrelated actors are joined. The quoted text gives the Commission a duty (adopt the implementing act without delay once the standard qualifies), which the action does not state; economic operators are not named in it.",
+          "proposedCorrection": "Name the user of the timing rule as actor, or record the Commission's duty separately.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Article 95(9) gives the operator obligations for the product family the same one-year rule, but allows voluntary use from the 'inwerkingtreding' (entry into force) of the specification, while Article 5(8) says from the 'vaststelling' (adoption) of the act. The record states only the Article 5(8) reading.",
+          "proposedCorrection": "Cite Article 95(9) and note the different start of voluntary use.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-320a8505a42e5bb00e5bee08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beeea5eba69581b7c5cfa682",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cec8bf166c51c191bf282e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family implementing acts under Article 5(8) or 6(1) (they set the family-specific application date under Article 95(9)) are not in the archive; no family's application date was verified."
+      ],
+      "notes": "Second subparagraph read: the Commission may also make a standard mandatory with restrictions. Existing harmonised standards under Regulation 305/2011 follow Article 95(3) and (8), not this timing.",
+      "attestation": {
+        "propositionSha256": "ef3f1bf46dac172d59fbfda21fa808dbed615122f091fde0da409fe35e1e9ece",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-33a8d6ac-8a09-4e16-a1fc-89a8deac9d3e",
+      "inputSha256": "b4b6a472201eba899a4ce7a4048381d1b04d66adc5bc1eb7a5e2ca3d2e646bfc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The exemption depends entirely on Article 14, whose cumulative conditions (a)(i-iv) or heritage case (b) and the manufacturer's choice to use it are neither cited nor linked. A manufacturer using the Article 61 alternative instead is not exempted by this text.",
+          "proposedCorrection": "Cite Article 14 or link the record that states its conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The passport duty rests on the manufacturer (Article 22(7)); 'economic operator supplying exempt products' is wider than the duty being lifted.",
+          "proposedCorrection": "Use 'Manufacturer of a product covered by the Article 14 exemption' and cite Article 22(7).",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32ffde030c717707203b6f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f2e520caaf4f4752866a3d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdda08d5f4ea468f5408a29f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72d6e65c487b00ab20cc3034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f3ee3865f2d1a4a0361aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45c6a694aaa9c18704fec33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Article 75(1) delegated act setting up the construction digital product passport system was not found in the archive; whether it has entered into force is unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "b4b6a472201eba899a4ce7a4048381d1b04d66adc5bc1eb7a5e2ca3d2e646bfc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4c216ce8-4270-4ee1-bb88-6ee35e871197",
+      "inputSha256": "9c3c9ea35744ebc14fab93f665770294f121f0f9bef5e498df96c2850312a209",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d280928a2a8c580ab0ff56da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b42960d84f0e265c4c0031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6e992fbe69df93d9286223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Both definitions match, including the used-product branch. Excluded scenario: supply outside a commercial activity is not 'making available'.",
+      "attestation": {
+        "propositionSha256": "9c3c9ea35744ebc14fab93f665770294f121f0f9bef5e498df96c2850312a209",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4d88afc6-dd18-4f85-956e-be5ec975f801",
+      "inputSha256": "fa6212644939fd81b332bb71f8c03dd72ea84c67438611bda2cd1ac3ece7d945",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Article 20 and Article 95(9) concern economic operators, not contact points; Article 72(5) also extends paragraphs 1 to 4 to products not yet covered by harmonised technical specifications.",
+          "proposedCorrection": "Mention Article 72(5) and drop the Article 20 caveat for this actor.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e9deff50296db605ec5fcbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162dbb1e3f90e1631d43bc9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Fifteen working days from receipt and no charge confirmed; the text does not define working days.",
+      "attestation": {
+        "propositionSha256": "fa6212644939fd81b332bb71f8c03dd72ea84c67438611bda2cd1ac3ece7d945",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-534f28e4-cfb4-458f-8aa4-73195ae1b2ce",
+      "inputSha256": "23261b4bc9ebd35a632ebab7412359aab00e9f55fb84ee0790f51802bb6e6fbc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "The duty in Article 72(2) is to provide 'alle nuttige informatie over producten, zoals' (all useful information on products, such as) the listed items. The action turns the non-exhaustive examples into the whole duty.",
+          "proposedCorrection": "State: provide all useful information on products, for example the national technical rules and administrative procedures, prior authorisation requirements and rules on incorporation, assembly or installation.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The second subparagraph of Article 72(2), a separate duty to provide information on the product-related provisions of this Regulation and acts adopted under it, is omitted and not flagged.",
+          "proposedCorrection": "Add it with its quote or record it separately.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Article 72(5) extends the duty to products not yet covered by harmonised technical specifications.",
+          "proposedCorrection": "Optionally add Article 72(5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e9deff50296db605ec5fcbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162dbb1e3f90e1631d43bc9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-83126eb8-44c5-44fd-86db-1dc66cedc8de",
+      "inputSha256": "67fcaa1d199db7a15949cc353cb22be886adcb6dfe2ba0043849111b715f31e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The trigger is stated only as 'within the Article 65 procedure'. Article 65(1) makes it concrete: a market surveillance authority has found that a product covered by a harmonised technical specification or European technical assessment, or its manufacturer, does not comply, and requires corrective action. That paragraph is not cited.",
+          "proposedCorrection": "Quote Article 65(1), second subparagraph, as the trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37b0cf6fc8ce2140bab2dd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bb58ce0888079b5b737c8d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b850d9f0523de12e89b66034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family implementing acts under Article 5(8) or 6(1) (they set the family-specific application date under Article 95(9)) are not in the archive; no family's application date was verified."
+      ],
+      "notes": "'All appropriate measures', 'all products concerned' and 'in the Union' confirmed. Excluded scenario: compliant products presenting a risk follow Article 67(2).",
+      "attestation": {
+        "propositionSha256": "67fcaa1d199db7a15949cc353cb22be886adcb6dfe2ba0043849111b715f31e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000003",
+      "inputSha256": "2249505df8ef297bf6fd2427a2c1f29872db366c2bdb942bc1af255858aa6149",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "Article 87 applies only if the Commission has adopted an implementing act for construction products under Article 28 of Regulation (EU) 2024/2747, to products designated as crisis-relevant goods and during an activated emergency phase (Article 85(1) to (3)). This gate is neither stated nor cited.",
+          "proposedCorrection": "Add Article 85(1) to (3) as conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37d727bb2e8ceb1b03a25814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f52af77e53fa61cfd3e430d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-041fd1d1da491d4bfe3b55a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d793d08b8353273df8b48b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission implementing acts under Article 87(1) and Article 28 of Regulation (EU) 2024/2747, and that Regulation itself, were not read; whether an internal market emergency phase or crisis standard exists was not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "2249505df8ef297bf6fd2427a2c1f29872db366c2bdb942bc1af255858aa6149",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000004",
+      "inputSha256": "ed8b25a0de93ec606c5ac6985ba85e8d92fe8331e3751ea288a2820d7e62f404",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-37d727bb2e8ceb1b03a25814",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f52af77e53fa61cfd3e430d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-041fd1d1da491d4bfe3b55a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d793d08b8353273df8b48b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission implementing acts under Article 87(1) and Article 28 of Regulation (EU) 2024/2747, and that Regulation itself, were not read; whether an internal market emergency phase or crisis standard exists was not verified."
+      ],
+      "notes": "Both exceptions (health or safety risk; declared performance not achieved) are alternatives, as the record states. Excluded scenario: new declarations after the phase ends fall under Article 87(5).",
+      "attestation": {
+        "propositionSha256": "ed8b25a0de93ec606c5ac6985ba85e8d92fe8331e3751ea288a2820d7e62f404",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-db3482ba-b1a3-4f1b-a984-85c2dd4dd723",
+      "inputSha256": "6d8c0c542dd024aa3211d3a8efa36a2ca6c25a8b0371fde1f7a37ec878bc8d9c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The statement that these are requirements for the Article 75 delegated act rests on Article 75(1) and the opening of Article 75(2), which are not quoted.",
+          "proposedCorrection": "Quote Article 75(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The text does not say from when the operator's minimum of 10 years runs; the 25 years run from placing the last product of the type on the market.",
+          "proposedCorrection": "State that the start of the 10-year period is not specified in this provision.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-418f9e14c191e83b8c4fbe7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca0b2b5c209728695bbf2364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45c6a694aaa9c18704fec33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f3ee3865f2d1a4a0361aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Article 75(1) delegated act setting up the construction digital product passport system was not found in the archive; whether it has entered into force is unverified."
+      ],
+      "attestation": {
+        "propositionSha256": "6d8c0c542dd024aa3211d3a8efa36a2ca6c25a8b0371fde1f7a37ec878bc8d9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f8a39f8e-9f2d-4836-b58a-0052140d573c",
+      "inputSha256": "1d7957375ea051640ec5f27bb7789111d9169d30578d3cdf1326614d5f23f1ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The provision operates only where the manufacturer has chosen the Article 61(1) alternative for a product meeting Article 14(a). The action mentions Article 61(1) obligations but the condition list omits this.",
+          "proposedCorrection": "Add the Article 61(1) choice as a condition and quote it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72d6e65c487b00ab20cc3034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4676111a529899e1412e58ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c3f5c07c3631fd46730dc3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Product-family implementing acts under Article 5(8) or 6(1) (they set the family-specific application date under Article 95(9)) are not in the archive; no family's application date was verified.",
+        "Annex IX (assessment and verification systems) was not read for this item, so which systems include notified-body performance assessment was not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "1d7957375ea051640ec5f27bb7789111d9169d30578d3cdf1326614d5f23f1ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a6e52ca9f271bd012e63cb070922e967ca7250ec",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a6e52ca9f271bd012e63cb070922e967ca7250ec",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.9
+    }
+  ],
+  "notes": "CPR articles read in full for this package: 5, 6, 14, 57-69, 72-77, 79, 80, 84-93, 95 and 96, plus the Article 3 definitions, in the archived Official Journal text. Applicability was not verified for any product family, emergency phase or delegated act."
+}
