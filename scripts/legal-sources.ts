@@ -8002,6 +8002,21 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62',
   },
   {
+    id: 'arei-amendment-royal-decree-2026-07-20-gazette',
+    title:
+      'Royal decree of 20 July 2026 amending Book 3 chapter 7.1 of the electrical installations rules (AREI), Dutch and French, as published in the Belgian Official Gazette of 10 August 2026 with the tables that Justel leaves out (excerpt: PDF pages 13 to 26 of a copy of the issue hosted by Unia)',
+    url: 'https://www.unia.be/files/Publicatie-BS-SWP-Dts-10.08.26-p.174.pdf#page=13',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'SECONDARY_SOURCE',
+    excerptOf: {
+      originalSha256: '4d8aeaa01b7ce9b1541662acbcfb9d5243fa2d86b1c4424949b964404a0044d6',
+      pages: '13-26',
+    },
+    ext: 'pdf',
+    sha256: '4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c',
+  },
+  {
     id: 'arei-amendment-royal-decree-2026-08-13',
     title:
       'Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)',

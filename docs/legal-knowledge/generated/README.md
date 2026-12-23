@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1382. Passage ranges: 168371.
+Sources: 1383. Passage ranges: 168435.
 
 ## Extraction status
 
-- EXTRACTED: 1351
+- EXTRACTED: 1352
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -485,6 +485,7 @@ Sources: 1382. Passage ranges: 168371.
 | [Royal decree of 16 December 1971 setting the works and acts exempt from the cooperation of an architect, from the building permit or from the binding advice of the delegated official, Justel page (title and amendment list only; repealed for Brussels by the decree of 29 June 1992 and for Flanders by the decree of 23 May 2003)](sources/architect-exemption-royal-decree-1971-12-16.md) | VERIFIED | EXTRACTED | 7 |
 | [Act of 20 February 1939 on the protection of the title and profession of architect](sources/architect-profession-act-1939-02-20.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 20 July 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 3 chapter 7.1)](sources/arei-amendment-royal-decree-2026-07-20.md) | VERIFIED | EXTRACTED | 47 |
+| [Royal decree of 20 July 2026 amending Book 3 chapter 7.1 of the electrical installations rules (AREI), Dutch and French, as published in the Belgian Official Gazette of 10 August 2026 with the tables that Justel leaves out (excerpt: PDF pages 13 to 26 of a copy of the issue hosted by Unia)](sources/arei-amendment-royal-decree-2026-07-20-gazette.md) | SECONDARY_SOURCE | EXTRACTED | 64 |
 | [Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)](sources/arei-amendment-royal-decree-2026-08-13.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 19 December 2025 amending the Codex on well-being at work with regard to asbestos](sources/asbestos-codex-amendment-royal-decree-2025-12-19.md) | VERIFIED | EXTRACTED | 113 |
 | [Royal decree of 11 May 2007 implementing chapter VI of title IV of the Programme Act (I) of 27 December 2006 establishing the Asbestos Fund, Justel consolidated text](sources/asbestos-fund-royal-decree-2007-05-11.md) | VERIFIED | EXTRACTED | 59 |
