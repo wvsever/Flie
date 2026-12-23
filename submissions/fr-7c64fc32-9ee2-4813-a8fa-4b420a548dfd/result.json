@@ -1,0 +1,707 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-894bec508c30298667670921",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299a"
+  },
+  "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+  "startedAt": "2026-12-23T16:54:59Z",
+  "completedAt": "2026-12-23T16:59:08Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    }
+  ],
+  "assigned": [
+    "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+    "lk-64b49540-c033-409d-b884-0088894ec8db",
+    "lk-6805c1ec-ee05-485e-99ec-9a0563780cb9",
+    "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+    "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+    "lk-7af48f70-ab98-4e18-a9ea-4622baec4845",
+    "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+    "lk-8dc96bfd-17e5-4667-9bb2-f63d346f18b0",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000c",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000d",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000f",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270010",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270011",
+    "lk-9d842d55-f914-4555-907d-9084fca6c153",
+    "lk-9ec43d67-7a8b-4d21-a6b8-f1e29503c47d",
+    "lk-a8662c98-97d2-48bc-8ab6-8a5e47b79bbd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+      "inputSha256": "fca99d3a639c1caf06edac91359e3fb3063e1799ad419f986c7e3dbc904a7125",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fca99d3a639c1caf06edac91359e3fb3063e1799ad419f986c7e3dbc904a7125",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-64b49540-c033-409d-b884-0088894ec8db",
+      "inputSha256": "cba22c78a6b61ef1f95a2702c5826c5e0c4d8e5ed5fe488a5d30608239ebd59b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e4"
+          ],
+          "explanation": "Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": [],
+          "explanation": "The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-6805c1ec-ee05-485e-99ec-9a0563780cb9",
+      "inputSha256": "121f393043e486967fb9bfae5c4a09051e502718ade92f3cb7126f9389b6f28a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "121f393043e486967fb9bfae5c4a09051e502718ade92f3cb7126f9389b6f28a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "4715ba5bc4fb24a7fb634b1976fccdc780f12ca712019fb074d3269386011fb6"
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+      "inputSha256": "8b82a861f70bea18816adf66f603f2d854f2f94d6c3f684909ba4f9ee053054a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8b82a861f70bea18816adf66f603f2d854f2f94d6c3f684909ba4f9ee053054a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+      "inputSha256": "e6edce88380681c653641a232ad996558c34de9146d3dd7af7d0ed2c949f9579",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [],
+          "explanation": "Point 4.2 is neither quoted nor stated. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": [],
+          "explanation": "The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-7af48f70-ab98-4e18-a9ea-4622baec4845",
+      "inputSha256": "0682788ccd380f3abf4eaeb63c3e3bfad06642900252d925bfb545ff580450f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0682788ccd380f3abf4eaeb63c3e3bfad06642900252d925bfb545ff580450f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "4715ba5bc4fb24a7fb634b1976fccdc780f12ca712019fb074d3269386011fb6"
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+      "inputSha256": "42b9a0edbc691daad8bbef61853219e218e93eb96157ec6942d2265e8eba90fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "Point 4.2 is quoted in the evidence, but no condition states what it limits. Chapter 4 of annex 7 applies only to the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1; industrial buildings (annex 6) are not named there. The record only speaks of 'covered' or in-scope rooms. It also leaves out that the basic standards apply to new buildings and extensions (art. 1) and that these provisions apply from 1 July 2022 (royal decree of 20 May 2022, art. 52). A reader would apply the rule to every such room.",
+          "proposedCorrection": "State the point 4.2 scope, art. 1 and the start date as conditions and timing, each with its quotation, as lk-681d55c9 and lk-9d842d55 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": [],
+          "explanation": "The statements cite all evidence IDs together, so the text supporting each one cannot be told apart.",
+          "proposedCorrection": "Link each statement only to the quotations that support it.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-8dc96bfd-17e5-4667-9bb2-f63d346f18b0",
+      "inputSha256": "0631e88dddc0cd1dec9cf15e714453212b7c5536e4ccc0267e332655cab0acb8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f34daf29b79eeea15044877",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0631e88dddc0cd1dec9cf15e714453212b7c5536e4ccc0267e332655cab0acb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000c",
+      "inputSha256": "2bda438910807521d621f289dcd0b28cc2011c3ee05afbdaec92efc855612dc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd457bd8be7f722ea44c74fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c908d86969acde3ab2424a1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2bda438910807521d621f289dcd0b28cc2011c3ee05afbdaec92efc855612dc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000d",
+      "inputSha256": "e07dca95955e4e61b31fb6ce7df79adc36750e030c1d800824a098acda1b4ddb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-50da9d75fd857cc05738c05e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e07dca95955e4e61b31fb6ce7df79adc36750e030c1d800824a098acda1b4ddb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000f",
+      "inputSha256": "73c484b7f7e56c87798a6622892a5cf8729912edf21568ccc5b4c7675b9c9488",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc0fa5eed8ce0646df3db43c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b95eb3db7ca40a567fe7f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "73c484b7f7e56c87798a6622892a5cf8729912edf21568ccc5b4c7675b9c9488",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270010",
+      "inputSha256": "19ea445c42e558020a505daa28d7e9ac7950c43a9263835786a39c090ac6cb14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6b95eb3db7ca40a567fe7f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "19ea445c42e558020a505daa28d7e9ac7950c43a9263835786a39c090ac6cb14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270011",
+      "inputSha256": "e1bcc4671b8c9c32ef60aba7a709f54bf00ecb666e94e71992a6044337fc88ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e1bcc4671b8c9c32ef60aba7a709f54bf00ecb666e94e71992a6044337fc88ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-9d842d55-f914-4555-907d-9084fca6c153",
+      "inputSha256": "cb74ee1b09baa0d8613e72cdd6bfed0805245838ce61f5458f59b0bdb79cd07b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb74ee1b09baa0d8613e72cdd6bfed0805245838ce61f5458f59b0bdb79cd07b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-9ec43d67-7a8b-4d21-a6b8-f1e29503c47d",
+      "inputSha256": "bb16f8cc0a9f3674f6f2ba895514ed49d0f75acf7f350d9e7aff2f818558839e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "explanation": "The record is an 'obligation', but art. 1 sets the material scope of the annexes and imposes no duty by itself.",
+          "proposedCorrection": "Use the kind for a scope or definition rule.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb16f8cc0a9f3674f6f2ba895514ed49d0f75acf7f350d9e7aff2f818558839e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    },
+    {
+      "propositionId": "lk-a8662c98-97d2-48bc-8ab6-8a5e47b79bbd",
+      "inputSha256": "f791c132716784cafa19e6439cffc1b16627a0091e821eeb2c45d107f992746e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f791c132716784cafa19e6439cffc1b16627a0091e821eeb2c45d107f992746e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Whole record checked against the archived passages, including the repaired quotations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2"
+    }
+  ],
+  "notes": "Independent final review after the quotation repair of PR #1299. This session wrote none of these records."
+}
