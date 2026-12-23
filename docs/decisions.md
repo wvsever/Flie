@@ -128,3 +128,4 @@
 | [D-9fc9849c-d9fa-4585-934b-ae6dfa26d495](decisions-details.md#d-9fc9849c-d9fa-4585-934b-ae6dfa26d495) | The owner accepts recording wage category and daily travel per worker for payroll (ADR 0077) |
 | [D-64ee91a8-7d57-4d91-80e5-b8815ac028c8](decisions-details.md#d-64ee91a8-7d57-4d91-80e5-b8815ac028c8) | BC40, first slice: a checklist per project of the certificates others issue, by reference (ADR 0079) |
 | [D-6d79312d-1fae-4e12-889b-41d46bdd405a](decisions-details.md#d-6d79312d-1fae-4e12-889b-41d46bdd405a) | BC38: received invoices, read from their file in the browser and recorded once by their main facts (ADR 0080) |
+| [D-1a4c691f-d643-44a0-923e-12dcfaebefcb](decisions-details.md#d-1a4c691f-d643-44a0-923e-12dcfaebefcb) | BC34: an administrator asks RSZ's BillRetainment about one company and records the answer as a check; off by default (ADR 0081) |

@@ -3,8 +3,9 @@
  * compares with the chain typed in Flie: no contact persons, coordinators or addresses of people.
  */
 import type { LocalDate } from '../domain/dates';
+import type { RszAnswer, RszFailure, RszMode } from './rsz-ports';
 
-export type CatenaMode = 'mock' | 'simulation' | 'production';
+export type CatenaMode = RszMode;
 
 export interface CatenaCompany {
   /** As Catena gives it; null when it gives none. */
@@ -55,16 +56,8 @@ export interface CatenaPage<T> {
   readonly total: number | null;
 }
 
-/** Why nothing could be read. `code` is the last part of RSZ's problem type, never its text. */
-export type CatenaFailure =
-  | { readonly kind: 'refused'; readonly code: string }
-  | {
-      readonly kind: 'unavailable';
-      readonly note: 'no-token' | 'timeout' | 'transport-error' | 'server-error';
-    }
-  | { readonly kind: 'unreadable' };
-
-export type CatenaAnswer<T> = { readonly kind: 'read'; readonly value: T } | CatenaFailure;
+export type CatenaFailure = RszFailure;
+export type CatenaAnswer<T> = RszAnswer<T>;
 
 export interface CatenaChain {
   readonly declaration: CatenaDeclaration;

@@ -87,6 +87,17 @@ export interface Env {
   /** Secret. */
   readonly CATENA_PRIVATE_KEY?: string;
   /**
+   * RSZ's BillRetainment, consulting only (ADR 0081): off unless "enabled", with the same kind of
+   * settings: BILLRETAINMENT_ENVIRONMENT, BILLRETAINMENT_CLIENT_ID, BILLRETAINMENT_KEY_ALGORITHM
+   * and the secret BILLRETAINMENT_PRIVATE_KEY. No configuration in the repository sets any of them.
+   */
+  readonly BILLRETAINMENT_ADAPTER?: string;
+  readonly BILLRETAINMENT_ENVIRONMENT?: string;
+  readonly BILLRETAINMENT_CLIENT_ID?: string;
+  readonly BILLRETAINMENT_KEY_ALGORITHM?: string;
+  /** Secret. */
+  readonly BILLRETAINMENT_PRIVATE_KEY?: string;
+  /**
    * Secret: 32 random bytes in base64, the AES-GCM key that seals national numbers at rest
    * (ADR 0019). Without it, national numbers can be neither stored nor read.
    */

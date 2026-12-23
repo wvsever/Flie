@@ -2,7 +2,7 @@
  * Counterparty withholding-obligation checks (BC3, ADR 0041). Administrators record what the
  * official service reported for a counterparty, with its evidence; supervisors and workers are
  * refused. The records are append-only: a mistake is answered by a later check, never by
- * changing one. Flie calls no service, computes no amount and never says a payment is cleared.
+ * changing one. Nothing here computes an amount or says that a payment is cleared.
  * The latest check per counterparty, its age and whether it is stale are worked out in the
  * browser; the server keeps the records, their scope and their audit.
  */

@@ -175,6 +175,8 @@ import {
 import * as siteCoordination from '../application/site-coordination';
 import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as withholdingChecks from '../application/withholding-checks';
+import { consultRetainment } from '../application/bill-retainment';
+import { billRetainmentReader } from './bill-retainment-reader';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as supplierInvoices from '../application/supplier-invoices';
 import { D1SupplierInvoiceStore } from './adapters/d1-supplier-invoice-store';
@@ -1714,14 +1716,25 @@ function withholdingCheckDeps(c: Context): withholdingChecks.WithholdingCheckDep
 }
 
 const WITHHOLDING_CHECK_HANDLERS = {
-  'withholdingChecks.list': siteRead(
-    (c) =>
-      withholdingChecks.listWithholdingChecks(
+  'withholdingChecks.list': async (c) =>
+    respond(
+      c,
+      await withholdingChecks.listWithholdingChecks(
         withholdingCheckDeps(c),
         c.actor,
         c.url.searchParams.get('companyNumber'),
       ),
-    (value) => value,
+      (value) => ({
+        ...value,
+        service: billRetainmentReader(c.env, c.url.hostname)?.mode ?? null,
+      }),
+    ),
+  'withholdingChecks.consult': siteMutation((c, b) =>
+    consultRetainment(
+      { service: billRetainmentReader(c.env, c.url.hostname), clock: c.sites.clock },
+      c.actor,
+      b,
+    ),
   ),
   'withholdingChecks.record': (c) =>
     withJson(c, async (body) => {

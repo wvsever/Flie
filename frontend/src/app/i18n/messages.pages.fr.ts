@@ -3555,6 +3555,35 @@ export const pagesFr: PageMessages = {
     'Enregistrez ce que le service officiel de l’obligation de retenue a indiqué pour une entreprise que vous payez. Un contrôle n’est jamais modifié : enregistrez-en un nouveau pour corriger une erreur.',
   'withholding.never':
     'Flie ne consulte pas le service, ne calcule aucun montant à retenir et ne dit pas qu’un paiement peut être fait. Il montre ce qui a été enregistré ici et depuis quand.',
+  'withholding.neverService':
+    'Flie n’interroge le service que lorsque vous appuyez sur le bouton. Cette page ne calcule aucun montant à retenir et ne dit pas qu’un paiement peut être fait.',
+  'withholdingConsult.title': 'Interroger le service de l’ONSS',
+  'withholdingConsult.hint':
+    'N’envoie que ce numéro d’entreprise à l’ONSS. Interrogez uniquement une entreprise avec laquelle vous avez ou envisagez un contrat.',
+  'withholdingConsult.ask': 'Interroger le service',
+  'withholdingConsult.busy': 'Demande en cours…',
+  'withholdingConsult.numberFirst': 'Indiquez d’abord un numéro d’entreprise valable.',
+  'withholdingConsult.answer': 'Réponse pour {number}, {when}',
+  'withholdingConsult.social': 'Dettes sociales (ONSS et INASTI)',
+  'withholdingConsult.tax': 'Dettes fiscales',
+  'withholdingConsult.obligation': 'obligation de retenue, {percentage} %',
+  'withholdingConsult.no-obligation': 'pas d’obligation',
+  'withholdingConsult.not-in-domain': 'hors du champ d’application du service (gris)',
+  'withholdingConsult.until': 'selon le service jusqu’au {day}',
+  'withholdingConsult.reference': 'Référence {reference}',
+  'withholdingConsult.use': 'Reprendre cette réponse',
+  'withholdingConsult.useHint':
+    'Rien n’est enregistré tant que vous n’enregistrez pas le contrôle.',
+  'withholdingConsult.mock': 'Données de test : rien ne vient de l’ONSS',
+  'withholdingConsult.simulation':
+    'Simulation de l’ONSS : données inventées, à ne pas enregistrer comme contrôle',
+  'withholdingConsult.refused': 'L’ONSS a refusé la demande ({code}). Il n’y a pas de réponse.',
+  'withholdingConsult.unreadable':
+    'La réponse de l’ONSS n’avait pas la forme publiée : Flie n’en montre rien. Consultez vous-même le service.',
+  'withholdingConsult.unavailable':
+    'L’ONSS n’a pas répondu. Cela ne signifie pas « pas d’obligation » : réessayez ou consultez vous-même le service.',
+  'withholdingConsult.noToken':
+    'L’ONSS n’a pas donné accès. La personne qui gère cette installation vérifie les réglages de BillRetainment.',
   'withholding.service': 'Ouvrir le service officiel de l’obligation de retenue',
   'withholding.counterparties': 'Entreprises que vous payez',
   'withholding.staleRule':

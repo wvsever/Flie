@@ -107,6 +107,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Wage categories in the payroll file decision | [docs/adr/0077-wage-categories.md](adr/0077-wage-categories.md) |
 | Certificate checklist per project decision | [docs/adr/0079-project-certificates.md](adr/0079-project-certificates.md) |
 | Supplier invoices decision | [docs/adr/0080-supplier-invoices.md](adr/0080-supplier-invoices.md) |
+| Asking RSZ's withholding service | [docs/adr/0081-billretainment-consultation.md](adr/0081-billretainment-consultation.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
 | Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |

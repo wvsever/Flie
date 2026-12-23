@@ -3,7 +3,8 @@ import { expectNoAxeViolations, openFromMore, signInAs } from './support';
 
 // BC3, ADR 0041: counterparty withholding checks recorded by hand. The office records what the
 // official service reported, with optional evidence; supervisors and workers are refused. Flie
-// consults no service, computes no amount and never says a payment is cleared.
+// computes no amount here and never says a payment is cleared. The local mock of RSZ's service
+// (BC34, ADR 0081) answers with invented data; nothing is sent to RSZ.
 
 /** A valid synthetic company number of its own, so the browser projects do not meet. */
 function companyNumber(): string {
@@ -23,10 +24,8 @@ test('an administrator records a check from the dossier and sees it as checked, 
   await expect(page).toHaveURL(/\/withholding-checks$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Withholding checks' })).toBeVisible();
   await expect(
-    page.getByRole('note').filter({ hasText: 'Flie does not consult the service' }),
-  ).toContainText(
-    'Flie does not consult the service, compute an amount to withhold or say that a payment may be made.',
-  );
+    page.getByRole('note').filter({ hasText: 'Flie asks the service only when' }),
+  ).toContainText('does not say that a payment may be made.');
 
   const form = page.getByRole('form', { name: 'Record a check' });
   await form.getByLabel('Company number').fill(number);

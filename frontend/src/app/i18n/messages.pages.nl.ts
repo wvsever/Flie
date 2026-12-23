@@ -3520,6 +3520,34 @@ export const pagesNl: PageMessages = {
     'Leg vast wat de officiële dienst voor de inhoudingsplicht meldde voor een bedrijf dat je betaalt. Controles worden nooit gewijzigd: leg een nieuwe vast om een fout recht te zetten.',
   'withholding.never':
     'Flie raadpleegt de dienst niet, berekent geen in te houden bedrag en zegt niet dat een betaling mag gebeuren. Het toont wat hier werd vastgelegd en hoe oud het is.',
+  'withholding.neverService':
+    'Flie bevraagt de dienst alleen wanneer je op de knop drukt. Deze pagina berekent geen in te houden bedrag en zegt niet dat een betaling mag gebeuren.',
+  'withholdingConsult.title': 'De dienst van de RSZ bevragen',
+  'withholdingConsult.hint':
+    'Stuurt alleen dit ondernemingsnummer naar de RSZ. Vraag alleen een bedrijf op waarmee je een contract hebt of overweegt.',
+  'withholdingConsult.ask': 'Bevraag de dienst',
+  'withholdingConsult.busy': 'Bezig met vragen…',
+  'withholdingConsult.numberFirst': 'Vul eerst een geldig ondernemingsnummer in.',
+  'withholdingConsult.answer': 'Antwoord voor {number}, {when}',
+  'withholdingConsult.social': 'Sociale schulden (RSZ en RSVZ)',
+  'withholdingConsult.tax': 'Fiscale schulden',
+  'withholdingConsult.obligation': 'inhoudingsplicht, {percentage}%',
+  'withholdingConsult.no-obligation': 'geen inhoudingsplicht',
+  'withholdingConsult.not-in-domain': 'niet in het toepassingsgebied van de dienst (grijs)',
+  'withholdingConsult.until': 'volgens de dienst tot {day}',
+  'withholdingConsult.reference': 'Referentie {reference}',
+  'withholdingConsult.use': 'Vul dit antwoord in',
+  'withholdingConsult.useHint': 'Er wordt niets vastgelegd tot je de controle opslaat.',
+  'withholdingConsult.mock': 'Testgegevens: niets komt van de RSZ',
+  'withholdingConsult.simulation':
+    'Simulatie van de RSZ: verzonnen gegevens, dus niet vast te leggen als controle',
+  'withholdingConsult.refused': 'De RSZ weigerde de vraag ({code}). Er is geen antwoord.',
+  'withholdingConsult.unreadable':
+    'Het antwoord van de RSZ had niet de gepubliceerde vorm, dus Flie toont er niets van. Raadpleeg de dienst zelf.',
+  'withholdingConsult.unavailable':
+    'De RSZ gaf geen antwoord. Dat is niet “geen inhoudingsplicht”: probeer opnieuw of raadpleeg de dienst zelf.',
+  'withholdingConsult.noToken':
+    'De RSZ gaf geen toegang. Wie deze installatie beheert, kijkt de instellingen van BillRetainment na.',
   'withholding.service': 'Open de officiële dienst voor de inhoudingsplicht',
   'withholding.counterparties': 'Bedrijven die je betaalt',
   'withholding.staleRule':

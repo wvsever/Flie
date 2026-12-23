@@ -8336,8 +8336,8 @@ paths:
       description: >-
         Without companyNumber, the latest check of every counterparty (by checkedAt, then recordedAt); with it, that
         counterparty's checks, newest first, at most 200. Always with the companies the company itself hired in a
-        project's chain and the stale setting. Flie consults no service, computes no amount and never says a payment is
-        cleared; the browser works out each check's age and whether it is stale. Supervisors and workers get 403.
+        project's chain, the stale setting and whether this installation can ask RSZ's service (ADR 0081). It computes
+        no amount and never says a payment is cleared; the browser works out each check's age and whether it is stale. Supervisors and workers get 403.
       parameters:
         - {
             name: companyNumber,
@@ -8401,6 +8401,35 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/WithholdingCheckAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /withholding-consultations:
+    post:
+      operationId: consultWithholdingService
+      summary: Asks RSZ's BillRetainment about one company (administrators, BC34, ADR 0081).
+      description: >-
+        Sends the company number to RSZ and returns the status per part. Nothing is stored: the
+        administrator records the check with POST /withholding-checks. 409 billretainment-off where
+        the installation has not configured the service. A refusal, a lost answer or an answer in
+        another form is a 200 with the outcome failed; it holds no part of RSZ's text and never
+        stands for no obligation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [companyNumber]
+              properties:
+                companyNumber: { type: string }
+      responses:
+        '200':
+          description: What the service answered, or why there is no answer.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RetainmentReading' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
@@ -12701,10 +12730,48 @@ components:
       properties:
         check: { $ref: '#/components/schemas/WithholdingCheck' }
         replayed: { type: boolean }
+    RetainmentPart:
+      type: object
+      required: [situation, percentage, validUntil]
+      properties:
+        situation: { type: string, enum: [obligation, no-obligation, not-in-domain] }
+        percentage: { type: integer, enum: [0, 15, 35, 50] }
+        validUntil:
+          type: [string, 'null']
+          format: date
+          description: How long the service says a status without obligation holds.
+    RetainmentReading:
+      type: object
+      required: [mode, companyNumber, consultedAt, outcome]
+      properties:
+        mode: { type: string, enum: [mock, simulation, production] }
+        companyNumber: { type: string, pattern: '^[01][0-9]{9}$' }
+        consultedAt: { type: string, format: date-time }
+        outcome: { type: string, enum: [read, failed] }
+        status:
+          type: object
+          description: Only with the outcome read.
+          required: [reference, social, tax]
+          properties:
+            reference: { type: [string, 'null'] }
+            social: { $ref: '#/components/schemas/RetainmentPart' }
+            tax: { $ref: '#/components/schemas/RetainmentPart' }
+        failure:
+          type: object
+          description: Only with the outcome failed.
+          required: [kind]
+          properties:
+            kind: { type: string, enum: [refused, unavailable, unreadable] }
+            code: { type: string, description: The last part of RSZ's problem type. }
+            note: { type: string, enum: [no-token, timeout, transport-error, server-error] }
     WithholdingCheckListing:
       type: object
-      required: [checks, counterparties, projects, staleAfterDays, settingsVersion]
+      required: [checks, counterparties, projects, staleAfterDays, settingsVersion, service]
       properties:
+        service:
+          description: Whether this installation can ask RSZ's BillRetainment (ADR 0081); null when off.
+          type: [string, 'null']
+          enum: [mock, simulation, production, null]
         checks: { type: array, items: { $ref: '#/components/schemas/WithholdingCheck' } }
         counterparties:
           type: array

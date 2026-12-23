@@ -2728,3 +2728,17 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Reading and screen:** `supplier-invoice-file.spec.ts` and `supplier-invoices.spec.ts`: facts, missing particulars, totals and refused files; nothing sent before saving; the step to the payment.
 - **Browser:** `tests/e2e/supplier-invoices.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a file from a real access point or accounting package; a specialist's or a native speaker's review.
+
+## EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616
+
+**Asking RSZ's withholding service (BC34)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, with invented answers shaped like the published contract. Hosted CI for the pull request is the authoritative result. **Nothing was sent to RSZ and no company has qualified the adapter.**
+
+- **Reading and asking:** `backend/test/integrations/billretainment-reader.test.ts`: both parts, answers that contradict themselves or name another company, refusals, timeouts, no token, and the settings.
+- **Server:** `backend/test/worker/withholding-checks-api.test.ts`: off by default, one company, nothing stored, refused roles and numbers.
+- **Screen:** `withholding-consult.spec.ts`: asks only when pressed, never offers a simulation answer, and says why there is none.
+- **Browser:** `tests/e2e/withholding-consult.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** RSZ's simulation, its access procedure and token endpoint; a specialist's or a native speaker's review.

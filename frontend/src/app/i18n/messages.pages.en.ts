@@ -3463,6 +3463,34 @@ export const pagesEn = {
     'Record what the official withholding-obligation service reported for a company you pay. Checks are never changed: record a new one to correct a mistake.',
   'withholding.never':
     'Flie does not consult the service, compute an amount to withhold or say that a payment may be made. It shows what was recorded here and how old it is.',
+  'withholding.neverService':
+    'Flie asks the service only when you press the button. This page computes no amount to withhold and does not say that a payment may be made.',
+  'withholdingConsult.title': 'Ask RSZ’s service',
+  'withholdingConsult.hint':
+    'Sends only this company number to RSZ. Ask only about a company you have or are considering a contract with.',
+  'withholdingConsult.ask': 'Ask the service',
+  'withholdingConsult.busy': 'Asking…',
+  'withholdingConsult.numberFirst': 'Fill in a valid company number first.',
+  'withholdingConsult.answer': 'Answer for {number}, {when}',
+  'withholdingConsult.social': 'Social debts (RSZ and RSVZ)',
+  'withholdingConsult.tax': 'Tax debts',
+  'withholdingConsult.obligation': 'obligation to withhold, {percentage}%',
+  'withholdingConsult.no-obligation': 'no obligation',
+  'withholdingConsult.not-in-domain': 'not in the service’s scope (grey)',
+  'withholdingConsult.until': 'the service says until {day}',
+  'withholdingConsult.reference': 'Reference {reference}',
+  'withholdingConsult.use': 'Fill in this answer',
+  'withholdingConsult.useHint': 'Nothing is recorded until you save the check.',
+  'withholdingConsult.mock': 'Test data: nothing comes from RSZ',
+  'withholdingConsult.simulation':
+    'RSZ simulation: invented data, so it cannot be recorded as a check',
+  'withholdingConsult.refused': 'RSZ refused the request ({code}). There is no answer.',
+  'withholdingConsult.unreadable':
+    'RSZ’s answer was not in the published form, so Flie shows none of it. Consult the service yourself.',
+  'withholdingConsult.unavailable':
+    'RSZ gave no answer. That is not “no obligation”: try again or consult the service yourself.',
+  'withholdingConsult.noToken':
+    'RSZ gave no access. Whoever manages this installation checks the BillRetainment settings.',
   'withholding.service': 'Open the official withholding service',
   'withholding.counterparties': 'Companies you pay',
   'withholding.staleRule':
