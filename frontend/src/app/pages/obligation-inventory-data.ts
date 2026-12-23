@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 11, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 12, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -2313,16 +2313,16 @@ export const INVENTORY: readonly Obligation[] = [
       'Les données des matériaux et installations réellement utilisés.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     note: text(
-      'The start date is that of the version read.',
-      'De begindatum is die van de gelezen versie.',
-      'La date de début est celle de la version lue.',
+      'The start date is that of the version read. Once the company switches it on, Flie shows this beside the certificates of a project with a site in the region. Flie calculates and sends nothing.',
+      'De begindatum is die van de gelezen versie. Zodra het bedrijf het aanzet, toont Flie dit bij de attesten van een project met een werf in het gewest. Flie berekent en verstuurt niets.',
+      'La date de début est celle de la version lue. Une fois activé par l’entreprise, Flie le montre avec les certificats d’un projet dont un chantier est dans la région. Flie ne calcule et n’envoie rien.',
     ),
     rules: [],
     registers: ['REG-4819b631-7f3c-4896-8dbc-69b6f477665c'],
     tickets: ['BC39', 'BC40'],
-    adrs: [],
+    adrs: ['0079', '0093'],
   },
   {
     id: 'OBL-8c928df1-49cd-4faa-aea7-4e002c5fe43d',
@@ -2331,12 +2331,16 @@ export const INVENTORY: readonly Obligation[] = [
       'De definitieve EPB-aangifte indienen (Wallonië)',
       'Introduire la déclaration PEB finale (Wallonie)',
     ),
-    instruments: ['Walloon PEB decree of 28 November 2013'],
+    instruments: ['Walloon PEB decree of 28 November 2013, arts. 20, 24 and 26'],
     from: null,
     until: null,
     region: 'wallonia',
     actors: [],
-    trigger: null,
+    trigger: text(
+      'A new building or a major renovation with a permit.',
+      'Een nieuw gebouw of een ingrijpende renovatie met vergunning.',
+      'Un bâtiment neuf ou une rénovation importante avec permis.',
+    ),
     deadline: text(
       'Within twelve months of the completion of the works.',
       'Binnen twaalf maanden na de voltooiing van de werken.',
@@ -2344,16 +2348,53 @@ export const INVENTORY: readonly Obligation[] = [
     ),
     evidence: null,
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     note: text(
-      'The Brussels rules have not been read.',
-      'De regels van Brussel zijn niet gelezen.',
-      'Les règles de Bruxelles n’ont pas été lues.',
+      'The client files it; the contractor gives the PEB manager every document needed. Once the company switches it on, Flie shows this beside the certificates of a project with a site in the region. Flie calculates and sends nothing.',
+      'De aangever dient ze in; de aannemer geeft de EPB-verantwoordelijke elk nodig document. Zodra het bedrijf het aanzet, toont Flie dit bij de attesten van een project met een werf in het gewest. Flie berekent en verstuurt niets.',
+      'Le déclarant l’introduit ; l’entrepreneur donne au responsable PEB tout document nécessaire. Une fois activé par l’entreprise, Flie le montre avec les certificats d’un projet dont un chantier est dans la région. Flie ne calcule et n’envoie rien.',
     ),
     rules: [],
     registers: ['REG-4819b631-7f3c-4896-8dbc-69b6f477665c'],
     tickets: ['BC39', 'BC40'],
-    adrs: [],
+    adrs: ['0079', '0093'],
+  },
+  {
+    id: 'OBL-aae1d278-3885-4ba1-9011-17b4e285d748',
+    title: text(
+      'Notify the start of works and file the PEB declaration (Brussels)',
+      'De start van de werken melden en de EPB-aangifte indienen (Brussel)',
+      'Notifier le début des travaux et introduire la déclaration PEB (Bruxelles)',
+    ),
+    instruments: [
+      'Brussels Air, Climate and Energy Code of 2 May 2013, arts. 2.2.8, 2.2.9 and 2.2.11',
+    ],
+    from: null,
+    until: null,
+    region: 'brussels',
+    actors: ['principal'],
+    trigger: text(
+      'Works on a new or heavily renovated unit.',
+      'Werken aan een nieuwe of zwaar gerenoveerde eenheid.',
+      'Des travaux sur une unité neuve ou rénovée lourdement.',
+    ),
+    deadline: text(
+      'Notice at the latest eight days before the start; declaration at the latest two months after the works end or after provisional acceptance.',
+      'De melding uiterlijk acht dagen voor de start; de aangifte uiterlijk twee maanden na het einde van de werken of na de voorlopige oplevering.',
+      'La notification au plus tard huit jours avant le début ; la déclaration au plus tard deux mois après la fin des travaux ou la réception provisoire.',
+    ),
+    evidence: null,
+    service: null,
+    coverage: 'advice',
+    note: text(
+      'Once the company switches it on, Flie shows this beside the certificates of a project with a site in the region. Flie calculates and sends nothing.',
+      'Zodra het bedrijf het aanzet, toont Flie dit bij de attesten van een project met een werf in het gewest. Flie berekent en verstuurt niets.',
+      'Une fois activé par l’entreprise, Flie le montre avec les certificats d’un projet dont un chantier est dans la région. Flie ne calcule et n’envoie rien.',
+    ),
+    rules: [],
+    registers: ['REG-4819b631-7f3c-4896-8dbc-69b6f477665c'],
+    tickets: ['BC40'],
+    adrs: ['0079', '0093'],
   },
   {
     id: 'OBL-e0d4035c-9751-486c-9792-e35beab0926c',

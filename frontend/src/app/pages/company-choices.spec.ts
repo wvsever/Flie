@@ -158,6 +158,7 @@ describe('CompanyChoicesPage', () => {
       'regionalFlemishCrusher',
       'regionalBrusselsWaste',
       'regionalGasProof',
+      'regionalEnergyPapers',
       'federalAsbestos',
       'federalElectricalCheck',
     ]);
@@ -183,6 +184,7 @@ describe('CompanyChoicesPage', () => {
       'Flanders: rubble crusher on site',
       'Brussels: construction waste',
       'New gas installation: what the network operator asks',
+      'Energy performance: what the contractor hands over',
       'Belgium: asbestos before and during works',
       'Belgium: check of an electrical installation before use',
     ]);
@@ -211,6 +213,7 @@ describe('CompanyChoicesPage', () => {
       'regionalFlemishCrusher',
       'regionalBrusselsWaste',
       'regionalGasProof',
+      'regionalEnergyPapers',
       'federalAsbestos',
       'federalElectricalCheck',
     ])
@@ -260,6 +263,7 @@ describe('CompanyChoicesPage', () => {
       regionalFlemishCrusher: true,
       regionalBrusselsWaste: true,
       regionalGasProof: true,
+      regionalEnergyPapers: true,
       federalAsbestos: true,
       federalElectricalCheck: true,
       version: 0,

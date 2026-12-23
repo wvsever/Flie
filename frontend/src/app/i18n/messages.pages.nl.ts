@@ -1404,6 +1404,20 @@ export const pagesNl: PageMessages = {
     'Daarna: om de 25 jaar voor woningen, elk jaar voor tijdelijke installaties, om de 5 jaar voor de meeste andere (6.5.2).',
   'certificates.electrical.note':
     'AREI, Boek 1, versie 07 van 15 september 2026. Een selectie: buiten woningen bestaan er uitzonderingen voor dwingende bedrijfsvereisten. Niet gevalideerd door een specialist. Flie controleert en verstuurt niets.',
+  'certificates.energy.title': 'EPB-aangifte (energieprestatie)',
+  'certificates.energy.flanders':
+    'Vlaanderen: de werken starten pas nadat de verslaggever de startverklaring heeft ingediend. Vraagt de aangifteplichtige, uw klant, gegevens over de materialen en installaties die echt gebruikt zijn, geef ze dan meteen. Voor een nieuw gebouw moet de aangifte er zijn binnen twaalf maanden na de ingebruikname of het einde van de werken, en ten laatste zes jaar na de vergunning; voor andere werken binnen zes jaar na de vergunning.',
+  'certificates.energy.flanders.source':
+    'Energiedecreet van 8 mei 2009, art. 11.1.7, 11.1.8 en 11.1.11',
+  'certificates.energy.wallonia':
+    'Wallonië: u moet de EPB-verantwoordelijke elk document of gegeven geven dat nodig is, en toegang tot de werf. Voor een nieuw gebouw of een ingrijpende renovatie moet de definitieve aangifte er zijn binnen twaalf maanden na het einde van de werken; bij een nieuw gebouw kan die termijn ook starten bij de bewoning.',
+  'certificates.energy.wallonia.source': 'Decreet van 28 november 2013, art. 20, 24 en 26',
+  'certificates.energy.brussels':
+    'Brussel: de EPB-adviseur heeft vrije toegang tot de werf en krijgt elke wijziging aan het project schriftelijk. Voor nieuwe eenheden en zware renovaties meldt de aangever de start uiterlijk acht dagen vooraf, en dient die de aangifte in uiterlijk twee maanden na het einde van de werken of na de voorlopige oplevering.',
+  'certificates.energy.brussels.source':
+    'Brussels Wetboek van Lucht, Klimaat en Energiebeheersing (BWLKE), art. 2.2.8, 2.2.9 en 2.2.11',
+  'certificates.energy.note':
+    'Gelezen op 23 december 2026 en niet gevalideerd door een specialist. Niet elk project heeft een aangifte nodig, en er zijn uitzonderingen: vraag het aan de verslaggever, verantwoordelijke of adviseur. Flie berekent en verstuurt niets.',
   'certificates.gas.title': 'Nieuwe gasinstallatie',
   'certificates.gas.flanders':
     'Vlaanderen: voor een geheel of gedeeltelijk nieuwe binneninstallatie in gebruik gaat, geeft de netgebruiker de netbeheerder een conformiteitsattest. Daaruit blijkt dat de installatie aan de geldende NBN-normen voldoet. Het besluit zegt niet wie het attest opstelt.',
@@ -5088,10 +5102,11 @@ export const pagesNl: PageMessages = {
   'choices.regional.flemishCrusher': 'Vlaanderen: puinbreker op de werf',
   'choices.regional.brusselsWaste': 'Brussel: bouwafval',
   'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
+  'choices.regional.energyPapers': 'Energieprestatie: wat de aannemer bezorgt',
   'choices.regional.asbestos': 'België: asbest voor en tijdens de werken',
   'choices.regional.electrical': 'België: keuring van een elektrische installatie vóór gebruik',
   'choices.regional.note':
-    'Beheerders en de werfleiders van de werf zien de werfregels op de pagina van een actieve werf: de gewestelijke als dat gewest is vastgelegd, die over asbest op elke werf in België. De regels over gas en elektriciteit staan bij de attesten van een project, alleen voor beheerders. Het is advies: er wordt niets vastgelegd of geblokkeerd.',
+    'Beheerders en de werfleiders van de werf zien de werfregels op de pagina van een actieve werf: de gewestelijke als dat gewest is vastgelegd, die over asbest op elke werf in België. De regels over gas, elektriciteit en energieprestatie staan bij de attesten van een project, alleen voor beheerders. Het is advies: er wordt niets vastgelegd of geblokkeerd.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',
   'choices.diary.question': 'Wat biedt het werfdagboek aan?',
   'choices.diary.temperature':

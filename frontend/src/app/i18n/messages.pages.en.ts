@@ -1381,6 +1381,20 @@ export const pagesEn = {
     'After that: every 25 years for homes, every year for temporary installations, every 5 years for most others (6.5.2).',
   'certificates.electrical.note':
     'AREI, Book 1, version 07 of 15 September 2026. A selection: outside homes there are exceptions for urgent operating needs. Not validated by a specialist. Flie checks and sends nothing.',
+  'certificates.energy.title': 'Energy performance declaration (EPB / PEB)',
+  'certificates.energy.flanders':
+    'Flanders: works start only after the reporter has filed the start declaration. When the client, who owes the declaration, asks for data on the materials and installations really used, give them at once. For a new building the declaration is due within twelve months of first use or the end of the works, and at the latest six years after the permit; for other works, within six years of the permit.',
+  'certificates.energy.flanders.source':
+    'Energy Decree of 8 May 2009, arts. 11.1.7, 11.1.8 and 11.1.11',
+  'certificates.energy.wallonia':
+    'Wallonia: you must give the PEB manager every document or detail that person needs, and let them onto the site. For a new building or a major renovation, the final declaration is due within twelve months of the end of the works; for a new building, first occupation can also start that period.',
+  'certificates.energy.wallonia.source': 'Decree of 28 November 2013, arts. 20, 24 and 26',
+  'certificates.energy.brussels':
+    'Brussels: the PEB adviser has free access to the site and is told in writing of every change to the project. For new units and major renovations, the client gives notice at the latest eight days before the works start, and files the declaration at the latest two months after the works end or after provisional acceptance.',
+  'certificates.energy.brussels.source':
+    'Air, Climate and Energy Code (COBRACE), arts. 2.2.8, 2.2.9 and 2.2.11',
+  'certificates.energy.note':
+    'Read on 23 December 2026 and not validated by a specialist. Not every project needs a declaration, and exceptions exist: ask the reporter, manager or adviser. Flie calculates and sends nothing.',
   'certificates.gas.title': 'New gas installation',
   'certificates.gas.flanders':
     'Flanders: before a wholly or partly new indoor installation is used, the network user gives the network operator a conformity certificate. It shows that the installation meets the NBN standards in force. The decree doesn’t say who issues it.',
@@ -4994,10 +5008,11 @@ export const pagesEn = {
   'choices.regional.flemishCrusher': 'Flanders: rubble crusher on site',
   'choices.regional.brusselsWaste': 'Brussels: construction waste',
   'choices.regional.gasProof': 'New gas installation: what the network operator asks',
+  'choices.regional.energyPapers': 'Energy performance: what the contractor hands over',
   'choices.regional.asbestos': 'Belgium: asbestos before and during works',
   'choices.regional.electrical': 'Belgium: check of an electrical installation before use',
   'choices.regional.note':
-    'Administrators and the site’s supervisors see the site rules on the page of an active site: the regional ones when that region is recorded, the one on asbestos on every site in Belgium. The lines on gas and electricity are beside a project’s certificates, for administrators only. They are advice: nothing is recorded or blocked.',
+    'Administrators and the site’s supervisors see the site rules on the page of an active site: the regional ones when that region is recorded, the one on asbestos on every site in Belgium. The lines on gas, electricity and energy performance are beside a project’s certificates, for administrators only. They are advice: nothing is recorded or blocked.',
   'choices.diary.title': 'Site diary: cold and hot days',
   'choices.diary.question': 'What does the site diary offer?',
   'choices.diary.temperature': 'A tick list of measures for a day marked as cold or hot',

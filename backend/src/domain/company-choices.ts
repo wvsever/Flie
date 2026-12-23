@@ -131,6 +131,8 @@ export interface CompanyChoiceValues {
   /** When an electrical installation is checked, beside a project's certificates (BC40). */
   readonly federalElectricalCheck: boolean;
   readonly regionalBrusselsWaste: boolean;
+  /** Per region, the papers for the energy performance declaration, beside the certificates (BC40). */
+  readonly regionalEnergyPapers: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -263,6 +265,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   federalAsbestos: false,
   federalElectricalCheck: false,
   regionalBrusselsWaste: false,
+  regionalEnergyPapers: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -393,6 +396,8 @@ export function readChoiceValues(
   if (typeof electrical !== 'boolean') return { ok: false, field: 'federalElectricalCheck' };
   const brusselsWaste = body['regionalBrusselsWaste'] ?? current.regionalBrusselsWaste;
   if (typeof brusselsWaste !== 'boolean') return { ok: false, field: 'regionalBrusselsWaste' };
+  const energyPapers = body['regionalEnergyPapers'] ?? current.regionalEnergyPapers;
+  if (typeof energyPapers !== 'boolean') return { ok: false, field: 'regionalEnergyPapers' };
   return {
     ok: true,
     values: {
@@ -425,6 +430,7 @@ export function readChoiceValues(
       federalAsbestos: asbestos,
       federalElectricalCheck: electrical,
       regionalBrusselsWaste: brusselsWaste,
+      regionalEnergyPapers: energyPapers,
     },
   };
 }
@@ -458,7 +464,8 @@ export function changedCards(
   if (
     REGIONAL_RULE_FIELDS.some((field) => before[field] !== after[field]) ||
     before.regionalGasProof !== after.regionalGasProof ||
-    before.federalElectricalCheck !== after.federalElectricalCheck
+    before.federalElectricalCheck !== after.federalElectricalCheck ||
+    before.regionalEnergyPapers !== after.regionalEnergyPapers
   )
     changed.push('regionalRules');
   if (before.groundPlansNote !== after.groundPlansNote) changed.push('groundPlansNote');

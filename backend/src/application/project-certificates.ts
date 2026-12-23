@@ -15,12 +15,12 @@ import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 
-/** A region whose rule for a new indoor gas installation the checklist shows (BC40). */
-export type GasRegion = 'flanders' | 'wallonia' | 'brussels';
+/** A region whose papers for gas or energy performance the checklist explains (BC40). */
+export type CertificateRegion = 'flanders' | 'wallonia' | 'brussels';
 
 export interface ProjectCertificateStore {
   /** The regions recorded on the project's active sites, once each. */
-  siteRegions(projectId: string): Promise<GasRegion[]>;
+  siteRegions(projectId: string): Promise<CertificateRegion[]>;
   /** Whether an active site of the project is in Belgium. */
   inBelgium(projectId: string): Promise<boolean>;
   /** The project's lines, by kind and name. */
@@ -55,16 +55,26 @@ export async function listCertificates(
   actor: Actor | null,
   projectId: string,
 ): Promise<
-  Result<{ certificates: ProjectCertificate[]; gasRegions: GasRegion[]; electricalCheck: boolean }>
+  Result<{
+    certificates: ProjectCertificate[];
+    gasRegions: CertificateRegion[];
+    energyRegions: CertificateRegion[];
+    electricalCheck: boolean;
+  }>
 > {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   if (!UUID.test(projectId) || (await deps.store.getProject(projectId)) === null)
     return fail({ kind: 'not-found' });
-  const { regionalGasProof, federalElectricalCheck } = await currentChoices(deps.choices);
+  const { regionalGasProof, regionalEnergyPapers, federalElectricalCheck } = await currentChoices(
+    deps.choices,
+  );
+  const regions =
+    regionalGasProof || regionalEnergyPapers ? await deps.certificates.siteRegions(projectId) : [];
   return ok({
     certificates: await deps.certificates.list(projectId),
-    gasRegions: regionalGasProof ? await deps.certificates.siteRegions(projectId) : [],
+    gasRegions: regionalGasProof ? regions : [],
+    energyRegions: regionalEnergyPapers ? regions : [],
     electricalCheck: federalElectricalCheck && (await deps.certificates.inBelgium(projectId)),
   });
 }

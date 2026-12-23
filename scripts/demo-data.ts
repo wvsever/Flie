@@ -2811,6 +2811,7 @@ async function companyChoices(): Promise<{
     federalAsbestos: true,
     federalElectricalCheck: true,
     regionalBrusselsWaste: true,
+    regionalEnergyPapers: true,
     version: 0,
   });
 }

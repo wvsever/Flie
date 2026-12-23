@@ -45,6 +45,7 @@ const DEFAULTS = {
   federalAsbestos: false,
   federalElectricalCheck: false,
   regionalBrusselsWaste: false,
+  regionalEnergyPapers: false,
 };
 
 let admin = '';
@@ -214,6 +215,7 @@ describe('company choices (ADR 0045)', () => {
         federalAsbestos: 0,
         federalElectricalCheck: 0,
         regionalBrusselsWaste: 0,
+        regionalEnergyPapers: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -253,6 +255,7 @@ describe('company choices (ADR 0045)', () => {
         federalAsbestos: 0,
         federalElectricalCheck: 0,
         regionalBrusselsWaste: 0,
+        regionalEnergyPapers: 0,
       },
     ]);
   });

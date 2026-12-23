@@ -685,6 +685,8 @@ Proposed, not built ([BC40](belgian-construction-plan.md#ticket-bc40), [BC27](be
 
 The Brussels code was not read for this entry. Proposed, not built: per site, a list of the technical sheets and photos the reporter asks for. Flie does not calculate energy performance. Status: research candidate; Flanders and Wallonia read in part; no rule.
 
+**Progress:** 23 December 2026: the Brussels code was read for this entry (arts. 2.2.8 to 2.2.11), and Walloon art. 20 on what the contractor gives the PEB manager. What each region asks is shown as advice beside a project's certificates when the company switches it on ([ADR 0079](adr/0079-project-certificates.md#amendment-23-december-2026-papers-for-the-energy-performance-declaration)). **Correction to the Flemish note above:** the term of twelve months, with six years as its limit, is for new buildings; for other works the term is six years after the permit or notification (art. 11.1.8, § 1/1, version from 1 March 2026). No engine rule, not validated by a specialist.
+
 ## REG-632154b9-1590-46b5-90ea-d48b126b1246
 
 **Fire safety (P1)**

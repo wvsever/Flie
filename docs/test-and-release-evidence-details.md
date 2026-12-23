@@ -96,3 +96,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-096f1a4d-2f6d-476f-8569-a941406261da"></a>[Asbestos before and during works on a site (BC39)](evidence/ev-096f1a4d-2f6d-476f-8569-a941406261da.md)
 - <a id="ev-530a3197-7ec5-4b81-a6a6-290221e34646"></a>[The check of an electrical installation beside a project's certificates (BC40)](evidence/ev-530a3197-7ec5-4b81-a6a6-290221e34646.md)
 - <a id="ev-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8"></a>[Construction waste on a Brussels site (BC39)](evidence/ev-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8.md)
+- <a id="ev-374d7e20-e683-48bd-9a6e-3f11ba597596"></a>[Papers for the energy performance declaration per region (BC40)](evidence/ev-374d7e20-e683-48bd-9a6e-3f11ba597596.md)

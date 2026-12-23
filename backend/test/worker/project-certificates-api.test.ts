@@ -125,6 +125,23 @@ describe('project certificates', () => {
     const { changes } = await json<{ changes: { regionalRules: unknown } }>(saved);
     expect(changes.regionalRules).not.toBeNull();
     expect(await regions()).toEqual(['flanders', 'wallonia']);
+    // The energy papers have a choice of their own, for the same regions.
+    const energy = async () =>
+      (await json<{ energyRegions: unknown }>(await call(PATH, { cookie: admin }))).energyRegions;
+    expect(await energy()).toEqual([]);
+    const next = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...next, regionalGasProof: false, regionalEnergyPapers: true },
+    });
+    expect([await regions(), await energy()]).toEqual([[], ['flanders', 'wallonia']]);
+    const last = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...last, regionalGasProof: true },
+    });
     await place(two, 'wallonia');
     expect(await regions()).toEqual(['wallonia']);
     await place(one, null);

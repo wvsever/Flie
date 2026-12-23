@@ -1422,6 +1422,20 @@ export const pagesFr: PageMessages = {
     'Ensuite : tous les 25 ans pour les habitations, chaque année pour les installations temporaires, tous les 5 ans pour la plupart des autres (6.5.2).',
   'certificates.electrical.note':
     'RGIE, Livre 1, version 07 du 15 septembre 2026, lu en néerlandais. Une sélection : hors habitations, il existe des exceptions pour des impératifs d’exploitation. Non validé par un spécialiste. Flie ne contrôle et n’envoie rien.',
+  'certificates.energy.title': 'Déclaration PEB (performance énergétique)',
+  'certificates.energy.flanders':
+    'Flandre : les travaux ne commencent qu’après le dépôt de la déclaration de commencement par le rapporteur. Si le déclarant, votre client, demande les données des matériaux et installations réellement utilisés, donnez-les immédiatement. Pour un bâtiment neuf, la déclaration est due dans les douze mois de la mise en usage ou de la fin des travaux, et au plus tard six ans après le permis ; pour les autres travaux, dans les six ans du permis.',
+  'certificates.energy.flanders.source':
+    'Décret flamand sur l’énergie du 8 mai 2009, art. 11.1.7, 11.1.8 et 11.1.11',
+  'certificates.energy.wallonia':
+    'Wallonie : vous devez donner au responsable PEB tout document ou renseignement nécessaire, et l’accès au chantier. Pour un bâtiment neuf ou une rénovation importante, la déclaration finale est due dans les douze mois de la fin des travaux ; pour un bâtiment neuf, l’occupation peut aussi faire courir ce délai.',
+  'certificates.energy.wallonia.source': 'Décret du 28 novembre 2013, art. 20, 24 et 26',
+  'certificates.energy.brussels':
+    'Bruxelles : le conseiller PEB a libre accès au chantier et est informé par écrit de chaque modification du projet. Pour les unités neuves et les rénovations lourdes, le déclarant notifie le début au plus tard huit jours avant, et introduit la déclaration au plus tard deux mois après la fin des travaux ou après la réception provisoire.',
+  'certificates.energy.brussels.source':
+    'Code bruxellois de l’air, du climat et de la maîtrise de l’énergie (COBRACE), art. 2.2.8, 2.2.9 et 2.2.11',
+  'certificates.energy.note':
+    'Lu le 23 décembre 2026 et non validé par un spécialiste. Tous les projets n’ont pas besoin d’une déclaration, et des exceptions existent : demandez au rapporteur, responsable ou conseiller. Flie ne calcule et n’envoie rien.',
   'certificates.gas.title': 'Nouvelle installation de gaz',
   'certificates.gas.flanders':
     'Flandre : avant la mise en service d’une installation intérieure entièrement ou partiellement neuve, l’utilisateur du réseau remet au gestionnaire de réseau une attestation de conformité. Elle montre que l’installation répond aux normes NBN en vigueur. L’arrêté ne dit pas qui l’établit.',
@@ -5131,10 +5145,11 @@ export const pagesFr: PageMessages = {
   'choices.regional.brusselsWaste': 'Bruxelles : déchets de construction',
   'choices.regional.gasProof':
     'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
+  'choices.regional.energyPapers': 'Performance énergétique : ce que l’entrepreneur transmet',
   'choices.regional.asbestos': 'Belgique : amiante avant et pendant les travaux',
   'choices.regional.electrical': 'Belgique : contrôle d’une installation électrique avant usage',
   'choices.regional.note':
-    'Les administrateurs et les responsables du chantier voient les règles de chantier sur la page d’un chantier actif : les règles régionales si cette région est enregistrée, celle sur l’amiante sur chaque chantier en Belgique. Les règles sur le gaz et l’électricité figurent avec les certificats d’un projet, pour les administrateurs seulement. Ce sont des conseils : rien n’est enregistré ni bloqué.',
+    'Les administrateurs et les responsables du chantier voient les règles de chantier sur la page d’un chantier actif : les règles régionales si cette région est enregistrée, celle sur l’amiante sur chaque chantier en Belgique. Les règles sur le gaz, l’électricité et la performance énergétique figurent avec les certificats d’un projet, pour les administrateurs seulement. Ce sont des conseils : rien n’est enregistré ni bloqué.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',
   'choices.diary.question': 'Que propose le journal de chantier ?',
   'choices.diary.temperature':

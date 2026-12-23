@@ -766,6 +766,7 @@ test('Kevin Vermeulen reads which gas papers the flats’ region asks', async ({
     .first();
   await flats.getByText('Attesten en waarborgen').click();
   await expect(flats.locator('[data-electrical]')).toContainText('erkend organisme');
+  await expect(flats.locator('[data-energy]')).toContainText('startverklaring');
   const gas = flats.locator('[data-gas]');
   await expect(gas).toContainText('Vlaanderen');
   await expect(gas).toContainText('art. 72');

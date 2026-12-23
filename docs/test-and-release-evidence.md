@@ -86,3 +86,4 @@
 | [EV-096f1a4d-2f6d-476f-8569-a941406261da](evidence/ev-096f1a4d-2f6d-476f-8569-a941406261da.md#ev-096f1a4d-2f6d-476f-8569-a941406261da) | Asbestos before and during works on a site (BC39) |
 | [EV-530a3197-7ec5-4b81-a6a6-290221e34646](evidence/ev-530a3197-7ec5-4b81-a6a6-290221e34646.md#ev-530a3197-7ec5-4b81-a6a6-290221e34646) | The check of an electrical installation beside a project's certificates (BC40) |
 | [EV-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8](evidence/ev-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8.md#ev-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8) | Construction waste on a Brussels site (BC39) |
+| [EV-374d7e20-e683-48bd-9a6e-3f11ba597596](evidence/ev-374d7e20-e683-48bd-9a6e-3f11ba597596.md#ev-374d7e20-e683-48bd-9a6e-3f11ba597596) | Papers for the energy performance declaration per region (BC40) |

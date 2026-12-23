@@ -50,3 +50,14 @@ Read in the AREI, Book 1, version 07 of 15 September 2026 (`electrical-installat
 - **What it leaves out, and says so:** outside homes, use without or before the check for urgent operating needs (at most 48 hours for a temporary installation, a check within 30 days for a major change), each on conditions. It also leaves out Books 2 and 3 and the BA4 and BA5 competences.
 - **No next visit is calculated.** Flie does not know the kind of installation, so it shows the intervals and reminds nobody.
 - **The card on Company choices** is now called "Rules per region and for Belgium", because two of its rules are federal.
+
+## Amendment, 23 December 2026: papers for the energy performance declaration
+
+Status: accepted by the agent on the terms of [ADR 0093](0093-regional-rules-as-choices.md): advice behind one more company choice, `regional_energy_papers` (migration 0138), off until the administrator switches it on. Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+- **What it shows.** Below a project's checklist, for each region recorded on its active sites, what the contractor hands over and when the declaration is due, with the articles. Nothing appears for an unknown region, or when energy performance is marked *not applicable*.
+- **Flanders** (`flemish-energy-decree-2009`, arts. 11.1.7, 11.1.8 and 11.1.11, in the versions in force on 23 December 2026): no works before the start declaration, data on the materials really used on first request, and the terms for new and other buildings.
+- **Wallonia** (`walloon-peb-decree-2013`, arts. 20, 24 and 26): every document or detail the PEB manager needs, access to the site, and twelve months for the final declaration.
+- **Brussels** (`brussels-air-climate-energy-code-2013`, arts. 2.2.8, 2.2.9 and 2.2.11): access for the PEB adviser, changes in writing, notice eight days before, and the declaration within two months.
+- **Who owes what.** The declaration is the client's duty in all three regions; the card says so and puts the contractor's part first where the text gives the contractor one. The Brussels articles read name the declarant, not the contractor, so the card claims no separate contractor's duty there.
+- **What stays open:** which works need a declaration, simple renovations, exceptions, fines, and the implementing decrees. Flie counts no term, because it does not know the permit date or the first use.
