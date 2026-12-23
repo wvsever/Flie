@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-03a2dea2-e1d6-402f-b749-d5a4366d9eac",
   "kind": "obligation",
   "title": "GIPOD decree of 4 April 2014, art. 9/3 (version from 1 January 2022): the municipality or its designee enters in GIPOD the hindrance caused by a planned occupation (a lane taken, part of a lane taken with alternating priority or temporary traffic lights, one-way traffic changed, a street closed or a detour) with a clear description of the hindrance, hindrance zone and consequences drawn on the GRB, and the initiator or its designee applies for the signalisation permit with the data required by arts. 8, § 5 and 9, § 3",
@@ -73,6 +73,7 @@
     "Archived Codex Vlaanderen open-data version of the GIPOD decree of 4 April 2014 (SHA-256 fd37a1c0…); the quoted article version is dated as shown in the archive. Later amendments after the archive date were not checked.",
     "The hindrance entry is the municipality's duty, not the contractor's.",
     "Flie does not connect to GIPOD; a site record could remind the office of these GIPOD and permit deadlines as the company's own planning aid, never as confirmation that the entry or permit exists.",
+    "LR5 improvement 2026-12-17: retained as SPLIT after two blind Opus initial reviews (run-lr5-opus-w24-36f6-a and -b, package lp-36f6a23b7b0194829ef02e47): the record joins two duties of different actors in art. 9/3: the municipality's hindrance entry (first to third paragraphs, conditioned on the five hindrance situations) and the initiator's signalisation-permit application (fourth paragraph, which has no such condition). Successors: lk-c71b1526 (municipality) and lk-e73145bd (initiator, DEPENDS_ON lk-72c24059). The successors also state that art. 9/3 version 1440060 is the latest in the archived consolidated text. This record's own text is kept unchanged as history; use the successors.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -83,5 +84,13 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record split after two blind Opus initial reviews (run-lr5-opus-w24-36f6-a and -b, package lp-36f6a23b7b0194829ef02e47); the original text and history are kept unchanged.",
+    "successorIds": [
+      "lk-c71b1526-db98-4da5-8584-916ec62a9a33",
+      "lk-e73145bd-8fe0-4d7b-9c44-3a22b20687c2"
+    ]
+  }
 }
