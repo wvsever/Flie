@@ -54,6 +54,12 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // The company's contractor recognitions (BC31, ADR 0083), linked from Settings and from a
+  // public works contract.
+  {
+    path: 'settings/recognitions',
+    loadComponent: () => import('./company-recognitions').then((m) => m.CompanyRecognitions),
+  },
   // The company's working-time arrangements (BC22, ADR 0044 amendment), linked from Settings
   // and from the working-time notes on Hours.
   {

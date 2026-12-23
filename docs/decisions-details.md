@@ -1936,3 +1936,13 @@ This generalises how the Check in and out at work start date is already handled 
 **Decision and reason** — The server keeps the facts and the browser works out every period, so a corrected day corrects its deadlines. Administrators only in this slice. Days are calendar days and never moved, no interest is computed, and a passed deadline refuses nothing.
 
 **Owning detail** — [ADR 0082](adr/0082-public-works-contracts.md).
+
+## D-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1
+
+**Contractor recognition and the chain on a public works contract**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 6 December 2026.
+
+**Decision and reason** — The office types its recognitions and the contract's category; the browser compares. No class is judged for a subcontractor, because the category of its share is not known, and the printed list leaves contacts and representatives blank so that no new personal data is stored.
+
+**Owning detail** — [ADR 0083](adr/0083-contractor-recognition.md).

@@ -13,6 +13,7 @@ interface ContractRow {
   completed_on: string | null;
   provisional_on: string | null;
   final_on: string | null;
+  category: string | null;
   version: number;
 }
 interface ClaimRow {
@@ -40,6 +41,7 @@ const toContract = (r: ContractRow): PublicContract => ({
   completedOn: r.completed_on,
   provisionalOn: r.provisional_on,
   finalOn: r.final_on,
+  category: r.category,
   version: r.version,
 });
 const toClaim = (r: ClaimRow): PublicClaim => ({
@@ -104,15 +106,15 @@ export class D1PublicContractStore implements PublicContractStore {
       .prepare(
         `INSERT INTO public_contracts (project_id, authority, reference, guarantee_basis_points,
            warranty_months, processing_days, estimated_value_cents, ordered_on, completed_on,
-           provisional_on, final_on, version, updated_at)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13
+           provisional_on, final_on, version, updated_at, category)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14
          WHERE ?12 = 1 OR EXISTS (SELECT 1 FROM public_contracts WHERE project_id = ?1)
          ON CONFLICT (project_id) DO UPDATE SET authority = excluded.authority,
            reference = excluded.reference, guarantee_basis_points = excluded.guarantee_basis_points,
            warranty_months = excluded.warranty_months, processing_days = excluded.processing_days,
            estimated_value_cents = excluded.estimated_value_cents, ordered_on = excluded.ordered_on,
            completed_on = excluded.completed_on, provisional_on = excluded.provisional_on,
-           final_on = excluded.final_on, version = excluded.version, updated_at = excluded.updated_at
+           final_on = excluded.final_on, category = excluded.category, version = excluded.version, updated_at = excluded.updated_at
          WHERE public_contracts.version = excluded.version - 1`,
       )
       .bind(
@@ -129,6 +131,7 @@ export class D1PublicContractStore implements PublicContractStore {
         value.finalOn,
         value.version,
         at,
+        value.category,
       );
     const { projectId, version } = value;
     return this.write(

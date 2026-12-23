@@ -1200,6 +1200,81 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/recognitions:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listChainRecognitions
+      summary: Recognitions recorded for the companies in a project's chain (administrators, BC31).
+      description: >-
+        The recognition documents in the dossier, not withdrawn, matched on the company number.
+        Nothing is looked up in the official list.
+      responses:
+        '200':
+          description: The documents by party, latest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [recognitions]
+                properties:
+                  recognitions:
+                    type: array
+                    items:
+                      type: object
+                      required: [partyId, label, reference, validFrom, validUntil]
+                      properties:
+                        partyId: { type: string, format: uuid }
+                        label: { type: [string, 'null'] }
+                        reference: { type: [string, 'null'] }
+                        validFrom: { type: string, format: date }
+                        validUntil: { type: [string, 'null'], format: date }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /company-recognitions:
+    get:
+      operationId: listCompanyRecognitions
+      summary: The company's own contractor recognitions (administrators, BC31, ADR 0083).
+      responses:
+        '200':
+          description: The lines, by category.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [recognitions]
+                properties:
+                  recognitions:
+                    type: array
+                    items: { $ref: '#/components/schemas/CompanyRecognition' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addCompanyRecognition
+      summary: Record a recognition (administrators, BC31).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. A second line for a category is 409 category-taken.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CompanyRecognition' }
+      responses:
+        '200': { description: A replay of the same line. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /company-recognitions/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeCompanyRecognition
+      summary: Remove a recognition (administrators, BC31).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /public-claims/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -10751,6 +10826,21 @@ components:
       description: >-
         PC 124 agreement of 12 June 2014 on worker categories, arts. 4 to 9; foreman is the meestergast of art.
         13. Null states no category from this date.
+    CompanyRecognition:
+      type: object
+      required: [id, category, recognitionClass, provisional]
+      properties:
+        id: { type: string, format: uuid }
+        category:
+          type: string
+          description: A code of the royal decree of 26 September 1991, art. 4, such as D or D13.
+        recognitionClass: { type: integer, minimum: 1, maximum: 8 }
+        registerNumber: { type: [string, 'null'], maxLength: 40 }
+        provisional: { type: boolean }
+        validUntil:
+          type: [string, 'null']
+          format: date
+          description: The last day; required for a provisional recognition.
     PublicContractFields:
       type: object
       required: [version, authority, guaranteeBasisPoints, warrantyMonths, processingDays]
@@ -10779,6 +10869,9 @@ components:
           description: The day of completion, or on which the authority received the request for acceptance.
         provisionalOn: { type: [string, 'null'], format: date }
         finalOn: { type: [string, 'null'], format: date }
+        category:
+          type: [string, 'null']
+          description: The recognition category or subcategory the contract documents name, such as D or D13.
     PublicContract:
       allOf:
         - $ref: '#/components/schemas/PublicContractFields'

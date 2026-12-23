@@ -1229,6 +1229,76 @@ export const pagesFr: PageMessages = {
     'Travaux terminés, ou demande de réception reçue (facultatif)',
   'publicContract.field.provisionalOn': 'Réception provisoire (facultatif)',
   'publicContract.field.finalOn': 'Réception définitive (facultatif)',
+  'recognitions.title': 'Agréations d’entrepreneur',
+  'recognitions.linkHint':
+    'Vos catégories et classes, comparées à ce qu’un marché public de travaux demande.',
+  'recognitions.intro':
+    'Reprenez-les de votre certificat. Flie ne les cherche pas dans la liste officielle et ne décide pas à quelle catégorie des travaux appartiennent.',
+  'recognitions.list': 'Agréations enregistrées',
+  'recognitions.none': 'Aucune agréation enregistrée.',
+  'recognitions.one': '{category}, classe {class}',
+  'recognitions.provisional': 'Provisoire',
+  'recognitions.validUntil': 'Valable jusqu’au {date}',
+  'recognitions.ended': 'Terminée le {date}',
+  'recognitions.renewBy':
+    'Demandez la prolongation au plus tard le {date}, trois mois avant la fin.',
+  'recognitions.remove': 'Supprimer',
+  'recognitions.removeOne': 'Supprimer {name}',
+  'recognitions.removed': '{name} supprimée.',
+  'recognitions.add': 'Enregistrer une agréation',
+  'recognitions.category': 'Catégorie ou sous-catégorie',
+  'recognitions.class': 'Classe',
+  'recognitions.number': 'Numéro d’enregistrement (facultatif)',
+  'recognitions.until': 'Dernier jour (obligatoire si provisoire)',
+  'recognitions.isProvisional': 'C’est une agréation provisoire',
+  'recognitions.record': 'Enregistrer',
+  'recognitions.recorded': '{name} enregistrée.',
+  'recognitions.taken':
+    'Cette catégorie est déjà enregistrée. Supprimez-la d’abord pour la modifier.',
+  'recognitions.untilNeeded': 'Indiquez le dernier jour d’une agréation provisoire.',
+  'recognitions.law':
+    'Loi du 20 mars 1991, art. 10 ; arrêté royal du 26 septembre 1991, art. 3, 4, 5 et 14. Aucun spécialiste ne l’a vérifié.',
+  'publicChain.title': 'Agréation et sous-traitants',
+  'publicChain.own': 'Vos agréations',
+  'publicChain.share':
+    'Un sous-traitant doit respecter les règles d’agréation pour sa propre part. Flie ne connaît pas la catégorie de cette part.',
+  'publicChain.print': 'Imprimer la liste des sous-traitants',
+  'publicChain.noSubcontractors': 'Aucun sous-traitant dans la chaîne d’entreprises de ce projet.',
+  'publicChain.source':
+    'Loi du 20 mars 1991, art. 3 ; arrêté royal du 26 septembre 1991, art. 2 à 5 ; arrêté royal du 14 janvier 2013, art. 12/1, 12/3 et 78/1. La limite des niveaux vaut pour les marchés dans un secteur sensible à la fraude passés par un pouvoir adjudicateur. Les fournisseurs sans installation, les organismes de contrôle et les agences d’intérim n’y comptent pas comme sous-traitants. Aucun spécialiste ne l’a vérifié.',
+  'publicChain.tooDeep':
+    'Plus de {max} niveaux. Un niveau de plus est possible avec l’accord écrit préalable de l’autorité, ou après des circonstances imprévisibles signalées par écrit dans les trente jours.',
+  'publicChain.levelOf': 'niveau {level}',
+  'publicChain.levelUnknown': 'niveau inconnu : enregistrez qui a engagé cette entreprise',
+  'publicChain.notRecorded': 'agréation non enregistrée',
+  'publicChain.recorded': 'agréation enregistrée : {label}',
+  'publicChain.endedOne': 'agréation terminée le {date} : {label}',
+  'publicChain.unnamed': 'sans catégorie',
+  'publicChain.listTitle': 'Liste des sous-traitants',
+  'publicChain.name': 'Entreprise',
+  'publicChain.level': 'Niveau',
+  'publicChain.hiredBy': 'Engagée par',
+  'publicChain.contact': 'Coordonnées',
+  'publicChain.representatives': 'Représentants légaux',
+  'publicChain.listDate':
+    'Établie le {date}. L’autorité reçoit cette liste au plus tard au début de l’exécution (arrêté royal du 14 janvier 2013, art. 12/1).',
+  'publicChain.class.no-category':
+    'Choisissez la catégorie dans les documents du marché pour voir la classe nécessaire.',
+  'publicChain.class.no-value':
+    'Indiquez la valeur du contrat dans l’étendue du projet pour voir la classe nécessaire.',
+  'publicChain.class.older':
+    'Flie ne connaît que les montants des classes depuis le 1er juin 2024. Vérifiez vous-même la classe de ce marché plus ancien.',
+  'publicChain.class.below':
+    'Pas d’agréation nécessaire en {category} jusqu’à une valeur estimée de {amount}.',
+  'publicChain.class.covered':
+    'Classe {needed} ou plus nécessaire en {category} pour {amount} ; enregistrée : classe {held}.',
+  'publicChain.class.not-covered':
+    'Classe {needed} ou plus nécessaire en {category} pour {amount} ; enregistrée : classe {held}. Ce n’est pas suffisant.',
+  'publicChain.class.none':
+    'Classe {needed} ou plus nécessaire en {category} pour {amount} ; aucune agréation valable enregistrée pour celle-ci.',
+  'publicContract.field.category':
+    'Catégorie d’agréation dans les documents du marché (facultatif)',
+  'publicContract.categoryNone': 'Non enregistrée',
   'chain.title': 'Chaîne d’entreprises ({count})',
   'chain.empty': 'Aucune entreprise enregistrée. Commencez par le maître d’ouvrage.',
   'chain.own': 'notre entreprise',

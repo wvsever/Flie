@@ -1194,6 +1194,73 @@ export const pagesEn = {
     'Works completed, or request for acceptance received (optional)',
   'publicContract.field.provisionalOn': 'Provisional acceptance (optional)',
   'publicContract.field.finalOn': 'Final acceptance (optional)',
+  'recognitions.title': 'Contractor recognitions',
+  'recognitions.linkHint':
+    'Your categories and classes, compared with what a public works contract needs.',
+  'recognitions.intro':
+    'Type them from your certificate. Flie does not look them up in the official list and does not decide which category works belong to.',
+  'recognitions.list': 'Recorded recognitions',
+  'recognitions.none': 'No recognition recorded.',
+  'recognitions.one': '{category}, class {class}',
+  'recognitions.provisional': 'Provisional',
+  'recognitions.validUntil': 'Valid until {date}',
+  'recognitions.ended': 'Ended on {date}',
+  'recognitions.renewBy': 'Ask for the extension by {date}, three months before it ends.',
+  'recognitions.remove': 'Remove',
+  'recognitions.removeOne': 'Remove {name}',
+  'recognitions.removed': '{name} removed.',
+  'recognitions.add': 'Record a recognition',
+  'recognitions.category': 'Category or subcategory',
+  'recognitions.class': 'Class',
+  'recognitions.number': 'Register number (optional)',
+  'recognitions.until': 'Last day (required if provisional)',
+  'recognitions.isProvisional': 'This is a provisional recognition',
+  'recognitions.record': 'Record',
+  'recognitions.recorded': '{name} recorded.',
+  'recognitions.taken': 'This category is already recorded. Remove it first to change it.',
+  'recognitions.untilNeeded': 'Fill in the last day of a provisional recognition.',
+  'recognitions.law':
+    'Act of 20 March 1991, art. 10; royal decree of 26 September 1991, arts. 3, 4, 5 and 14. No specialist has checked this.',
+  'publicChain.title': 'Recognition and subcontractors',
+  'publicChain.own': 'Your recognitions',
+  'publicChain.share':
+    'A subcontractor must meet the recognition rules for its own share. Flie does not know the category of that share.',
+  'publicChain.print': 'Print the list of subcontractors',
+  'publicChain.noSubcontractors': 'No subcontractors in this project’s chain of companies.',
+  'publicChain.source':
+    'Act of 20 March 1991, art. 3; royal decree of 26 September 1991, arts. 2 to 5; royal decree of 14 January 2013, arts. 12/1, 12/3 and 78/1. The limit on levels is for contracts in a fraud-sensitive sector placed by a contracting authority. Suppliers without installation, inspection bodies and temporary work agencies do not count as subcontractors there. No specialist has checked this.',
+  'publicChain.tooDeep':
+    'Deeper than {max} levels. One more level is possible with the authority’s prior written consent, or after unforeseeable circumstances reported to it in writing within thirty days.',
+  'publicChain.levelOf': 'level {level}',
+  'publicChain.levelUnknown': 'level not known: record who hired this company',
+  'publicChain.notRecorded': 'recognition not recorded',
+  'publicChain.recorded': 'recognition recorded: {label}',
+  'publicChain.endedOne': 'recognition ended on {date}: {label}',
+  'publicChain.unnamed': 'without a category',
+  'publicChain.listTitle': 'List of subcontractors',
+  'publicChain.name': 'Company',
+  'publicChain.level': 'Level',
+  'publicChain.hiredBy': 'Hired by',
+  'publicChain.contact': 'Contact details',
+  'publicChain.representatives': 'Legal representatives',
+  'publicChain.listDate':
+    'Drawn up on {date}. The authority receives this list at the latest when execution starts (royal decree of 14 January 2013, art. 12/1).',
+  'publicChain.class.no-category':
+    'Choose the category from the contract documents to see the class it needs.',
+  'publicChain.class.no-value':
+    'Fill in the contract value under the project’s scope to see the class it needs.',
+  'publicChain.class.older':
+    'Flie only knows the class amounts from 1 June 2024. Check the class for this older contract yourself.',
+  'publicChain.class.below':
+    'No recognition needed in {category} up to an estimated value of {amount}.',
+  'publicChain.class.covered':
+    'Class {needed} or higher needed in {category} for {amount}; recorded: class {held}.',
+  'publicChain.class.not-covered':
+    'Class {needed} or higher needed in {category} for {amount}; recorded: class {held}. That is not enough.',
+  'publicChain.class.none':
+    'Class {needed} or higher needed in {category} for {amount}; no valid recognition recorded for it.',
+  'publicContract.field.category': 'Recognition category in the contract documents (optional)',
+  'publicContract.categoryNone': 'Not recorded',
   'chain.title': 'Chain of companies ({count})',
   'chain.empty': 'No companies recorded yet. Start with the client.',
   'chain.own': 'our company',

@@ -18,6 +18,8 @@ export interface PublicContract {
   readonly completedOn: string | null;
   readonly provisionalOn: string | null;
   readonly finalOn: string | null;
+  /** The recognition category the contract documents name (BC31); null when not recorded. */
+  readonly category: string | null;
   readonly version: number;
 }
 export interface PublicClaim {

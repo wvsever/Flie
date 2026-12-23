@@ -130,3 +130,4 @@
 | [D-6d79312d-1fae-4e12-889b-41d46bdd405a](decisions-details.md#d-6d79312d-1fae-4e12-889b-41d46bdd405a) | BC38: received invoices, read from their file in the browser and recorded once by their main facts (ADR 0080) |
 | [D-1a4c691f-d643-44a0-923e-12dcfaebefcb](decisions-details.md#d-1a4c691f-d643-44a0-923e-12dcfaebefcb) | BC34: an administrator asks RSZ's BillRetainment about one company and records the answer as a check; off by default (ADR 0081) |
 | [D-f50c52e5-77e5-4261-84ed-246620e9dab1](decisions-details.md#d-f50c52e5-77e5-4261-84ed-246620e9dab1) | BC25, first slice: public works contracts, their claims and the periods the browser works out (ADR 0082) |
+| [D-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1](decisions-details.md#d-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1) | BC31, first slice: the company's recognitions against the class a public contract needs, and its chain (ADR 0083) |

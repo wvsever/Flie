@@ -1417,11 +1417,11 @@ export const INVENTORY: readonly Obligation[] = [
       'La déclaration de créance datée avec son état détaillé.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     rules: [],
     registers: ['REG-019a5498-2f02-43db-8529-6529811af2ee'],
     tickets: ['BC25', 'BC43'],
-    adrs: [],
+    adrs: ['0082'],
   },
   {
     id: 'OBL-9fc31193-bd05-44be-8d1a-534deca2c155',
@@ -1450,11 +1450,11 @@ export const INVENTORY: readonly Obligation[] = [
       'La catégorie, la classe et le numéro d’enregistrement.',
     ),
     service: null,
-    coverage: 'by-hand',
+    coverage: 'advice',
     rules: [],
     registers: ['REG-780d9ef1-f339-41fe-8732-1c158757b304'],
     tickets: ['BC31', 'BC36'],
-    adrs: ['0031'],
+    adrs: ['0031', '0083'],
   },
   // Permits, ground works and the environment
   {

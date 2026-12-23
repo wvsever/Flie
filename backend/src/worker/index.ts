@@ -189,6 +189,8 @@ import * as travelDays from '../application/travel-days';
 import * as projectCertificates from '../application/project-certificates';
 import * as publicContracts from '../application/public-contracts';
 import { D1PublicContractStore } from './adapters/d1-public-contract-store';
+import * as recognitions from '../application/recognitions';
+import { D1RecognitionStore } from './adapters/d1-recognition-store';
 import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
 import { D1TravelDayStore } from './adapters/d1-travel-day-store';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
@@ -1918,6 +1920,36 @@ const PUBLIC_CONTRACT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Contractor recognitions, the company's own and its chain's (BC31, ADR 0083). */
+function recognitionDeps(c: Context): recognitions.RecognitionDeps {
+  return {
+    recognitions: new D1RecognitionStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+const RECOGNITION_HANDLERS = {
+  'project.recognitions.list': siteRead(
+    (c) => recognitions.listChainRecognitions(recognitionDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'companyRecognitions.list': siteRead(
+    (c) => recognitions.listRecognitions(recognitionDeps(c), c.actor),
+    (value) => value,
+  ),
+  'companyRecognitions.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await recognitions.addRecognition(recognitionDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'companyRecognition.remove': siteRead(
+    (c) => recognitions.removeRecognition(recognitionDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** A project's certificate checklist (BC40, ADR 0079). */
 function projectCertificateDeps(c: Context): projectCertificates.ProjectCertificateDeps {
   return {
@@ -3091,6 +3123,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...TRAVEL_DAY_HANDLERS,
   ...PROJECT_CERTIFICATE_HANDLERS,
   ...PUBLIC_CONTRACT_HANDLERS,
+  ...RECOGNITION_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,

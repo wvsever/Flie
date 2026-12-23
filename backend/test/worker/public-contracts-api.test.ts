@@ -19,6 +19,7 @@ const terms = (over: Record<string, unknown> = {}) => ({
   completedOn: null,
   provisionalOn: null,
   finalOn: null,
+  category: null,
   ...over,
 });
 const facts = (over: Record<string, unknown> = {}) => ({

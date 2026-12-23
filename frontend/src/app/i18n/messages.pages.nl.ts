@@ -1210,6 +1210,73 @@ export const pagesNl: PageMessages = {
     'Werken voltooid, of vraag tot oplevering ontvangen (optioneel)',
   'publicContract.field.provisionalOn': 'Voorlopige oplevering (optioneel)',
   'publicContract.field.finalOn': 'Definitieve oplevering (optioneel)',
+  'recognitions.title': 'Erkenningen als aannemer',
+  'recognitions.linkHint':
+    'Je categorieën en klassen, vergeleken met wat een overheidsopdracht voor werken vraagt.',
+  'recognitions.intro':
+    'Neem ze over van je getuigschrift. Flie zoekt ze niet op in de officiële lijst en beslist niet tot welke categorie werken behoren.',
+  'recognitions.list': 'Vastgelegde erkenningen',
+  'recognitions.none': 'Geen erkenning vastgelegd.',
+  'recognitions.one': '{category}, klasse {class}',
+  'recognitions.provisional': 'Voorlopig',
+  'recognitions.validUntil': 'Geldig tot {date}',
+  'recognitions.ended': 'Geëindigd op {date}',
+  'recognitions.renewBy': 'Vraag de verlenging uiterlijk op {date}, drie maanden vóór het einde.',
+  'recognitions.remove': 'Verwijderen',
+  'recognitions.removeOne': '{name} verwijderen',
+  'recognitions.removed': '{name} verwijderd.',
+  'recognitions.add': 'Een erkenning vastleggen',
+  'recognitions.category': 'Categorie of ondercategorie',
+  'recognitions.class': 'Klasse',
+  'recognitions.number': 'Registratienummer (optioneel)',
+  'recognitions.until': 'Laatste dag (verplicht bij een voorlopige erkenning)',
+  'recognitions.isProvisional': 'Dit is een voorlopige erkenning',
+  'recognitions.record': 'Vastleggen',
+  'recognitions.recorded': '{name} vastgelegd.',
+  'recognitions.taken': 'Deze categorie is al vastgelegd. Verwijder ze eerst om ze te wijzigen.',
+  'recognitions.untilNeeded': 'Vul de laatste dag van een voorlopige erkenning in.',
+  'recognitions.law':
+    'Wet van 20 maart 1991, art. 10; koninklijk besluit van 26 september 1991, art. 3, 4, 5 en 14. Geen specialist heeft dit nagekeken.',
+  'publicChain.title': 'Erkenning en onderaannemers',
+  'publicChain.own': 'Je erkenningen',
+  'publicChain.share':
+    'Een onderaannemer moet voor zijn eigen deel aan de erkenningsregels voldoen. Flie kent de categorie van dat deel niet.',
+  'publicChain.print': 'Lijst van onderaannemers afdrukken',
+  'publicChain.noSubcontractors': 'Geen onderaannemers in de keten van bedrijven van dit project.',
+  'publicChain.source':
+    'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Geen specialist heeft dit nagekeken.',
+  'publicChain.tooDeep':
+    'Dieper dan {max} niveaus. Eén extra niveau kan met voorafgaand schriftelijk akkoord van de overheid, of na onvoorzienbare omstandigheden die binnen dertig dagen schriftelijk gemeld zijn.',
+  'publicChain.levelOf': 'niveau {level}',
+  'publicChain.levelUnknown': 'niveau niet gekend: leg vast wie dit bedrijf inschakelde',
+  'publicChain.notRecorded': 'erkenning niet vastgelegd',
+  'publicChain.recorded': 'erkenning vastgelegd: {label}',
+  'publicChain.endedOne': 'erkenning geëindigd op {date}: {label}',
+  'publicChain.unnamed': 'zonder categorie',
+  'publicChain.listTitle': 'Lijst van onderaannemers',
+  'publicChain.name': 'Bedrijf',
+  'publicChain.level': 'Niveau',
+  'publicChain.hiredBy': 'Ingeschakeld door',
+  'publicChain.contact': 'Contactgegevens',
+  'publicChain.representatives': 'Wettelijke vertegenwoordigers',
+  'publicChain.listDate':
+    'Opgemaakt op {date}. De overheid krijgt deze lijst uiterlijk bij de aanvang van de uitvoering (koninklijk besluit van 14 januari 2013, art. 12/1).',
+  'publicChain.class.no-category':
+    'Kies de categorie uit de opdrachtdocumenten om te zien welke klasse nodig is.',
+  'publicChain.class.no-value':
+    'Vul de contractwaarde in bij de omvang van het project om te zien welke klasse nodig is.',
+  'publicChain.class.older':
+    'Flie kent alleen de klassebedragen vanaf 1 juni 2024. Kijk de klasse voor deze oudere opdracht zelf na.',
+  'publicChain.class.below':
+    'Geen erkenning nodig in {category} tot een geraamde waarde van {amount}.',
+  'publicChain.class.covered':
+    'Klasse {needed} of hoger nodig in {category} voor {amount}; vastgelegd: klasse {held}.',
+  'publicChain.class.not-covered':
+    'Klasse {needed} of hoger nodig in {category} voor {amount}; vastgelegd: klasse {held}. Dat volstaat niet.',
+  'publicChain.class.none':
+    'Klasse {needed} of hoger nodig in {category} voor {amount}; daarvoor is geen geldige erkenning vastgelegd.',
+  'publicContract.field.category': 'Erkenningscategorie in de opdrachtdocumenten (optioneel)',
+  'publicContract.categoryNone': 'Niet vastgelegd',
   'chain.title': 'Keten van bedrijven ({count})',
   'chain.empty': 'Nog geen bedrijven vastgelegd. Begin met de opdrachtgever.',
   'chain.own': 'ons bedrijf',

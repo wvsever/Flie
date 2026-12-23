@@ -51,3 +51,4 @@
 | [EV-57a833d5-461a-41f1-9569-fd033dfb90a6](test-and-release-evidence-details.md#ev-57a833d5-461a-41f1-9569-fd033dfb90a6) | Invoices received from suppliers (BC38) |
 | [EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616](test-and-release-evidence-details.md#ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616) | Asking RSZ's withholding service about one company (BC34) |
 | [EV-146c5ffe-f84f-45ee-821e-f639e8f95d57](test-and-release-evidence-details.md#ev-146c5ffe-f84f-45ee-821e-f639e8f95d57) | Public works contracts, claims and periods (BC25) |
+| [EV-4d9b8a71-15a6-419d-831d-3748b9b9e79c](test-and-release-evidence-details.md#ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c) | Contractor recognition and the chain (BC31) |

@@ -127,6 +127,7 @@ export async function resetDatabase(): Promise<void> {
       'project_certificates',
       'public_claims',
       'public_contracts',
+      'company_recognitions',
       'dossier_documents',
       'agency_invoice_lines',
       'invoice_lines',

@@ -4,6 +4,7 @@
  * out every deadline. Pure functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { isRecognitionCategory } from './recognitions';
 
 export const CLAIMS_PER_CONTRACT = 200;
 const MAX_CENTS = 100_000_000_000;
@@ -23,6 +24,8 @@ export interface PublicContractFields {
   readonly completedOn: LocalDate | null;
   readonly provisionalOn: LocalDate | null;
   readonly finalOn: LocalDate | null;
+  /** The recognition category or subcategory the contract documents name (BC31). */
+  readonly category: string | null;
 }
 export interface PublicContract extends PublicContractFields {
   readonly projectId: string;
@@ -94,6 +97,8 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
   const estimatedValueCents = body['estimatedValueCents'] ?? null;
   if (estimatedValueCents !== null && !whole(estimatedValueCents, 0, MAX_CENTS))
     return bad('estimatedValueCents', 'range');
+  const category = body['category'] ?? null;
+  if (category !== null && !isRecognitionCategory(category)) return bad('category', 'unknown');
   const read = days(body, ['orderedOn', 'completedOn', 'provisionalOn', 'finalOn']);
   if ('wrong' in read) return bad(read.wrong, 'date');
   const { provisionalOn, finalOn } = read.days;
@@ -108,6 +113,7 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
       warrantyMonths,
       processingDays,
       estimatedValueCents,
+      category,
       ...read.days,
     },
   };

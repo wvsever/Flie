@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
 import type { Project } from '../api/models';
+import { ProjectRecognition } from './project-recognition';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
@@ -24,6 +25,7 @@ import {
   type PublicClaim,
   type PublicContract,
 } from './public-contract-rules';
+import { CATEGORY_CODES } from './recognition-rules';
 
 type Facts = Readonly<Record<string, string | number | null>>;
 /** The claim on the form: a stored one, or null for a new one. */
@@ -39,6 +41,7 @@ interface Editing {
  */
 @Component({
   selector: 'flie-project-public-contract',
+  imports: [ProjectRecognition],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -129,6 +132,7 @@ interface Editing {
             <p class="small">{{ i18n.t('publicContract.noClaims') }}</p>
           }
           <p class="muted small">{{ i18n.t('publicContract.source') }}</p>
+          <flie-project-recognition [project]="project()" [contract]="contract" />
         }
         @if (editing(); as editing) {
           <form (submit)="$event.preventDefault(); save(editing)">
@@ -151,7 +155,7 @@ interface Editing {
                         [value]="option.value"
                         [selected]="option.value === values()[field.name]"
                       >
-                        {{ i18n.t(option.label) }}
+                        {{ option.label === null ? option.value : i18n.t(option.label) }}
                       </option>
                     }
                   </select>
@@ -245,6 +249,12 @@ export class ProjectPublicContract {
             options: [
               { value: '30', label: 'publicContract.processing.30' },
               { value: '60', label: 'publicContract.processing.60' },
+            ],
+          }),
+          field('category', {
+            options: [
+              { value: '', label: 'publicContract.categoryNone' },
+              ...CATEGORY_CODES.map((value) => ({ value, label: null })),
             ],
           }),
           field('estimatedValue', { numeric: true }),
@@ -382,6 +392,7 @@ export class ProjectPublicContract {
             completedOn: contract?.completedOn ?? '',
             provisionalOn: contract?.provisionalOn ?? '',
             finalOn: contract?.finalOn ?? '',
+            category: contract?.category ?? '',
           },
     );
     this.notice.set(null);
@@ -462,6 +473,7 @@ export class ProjectPublicContract {
       completedOn: this.text('completedOn'),
       provisionalOn: this.text('provisionalOn'),
       finalOn: this.text('finalOn'),
+      category: this.text('category'),
     };
   }
 
@@ -541,13 +553,14 @@ type FieldName =
   | 'orderedOn'
   | 'completedOn'
   | 'provisionalOn'
-  | 'finalOn';
+  | 'finalOn'
+  | 'category';
 interface FieldOptions {
   readonly type?: 'text' | 'date';
   readonly required?: boolean;
   readonly numeric?: boolean;
   readonly max?: number;
-  readonly options?: readonly { readonly value: string; readonly label: MessageKey }[];
+  readonly options?: readonly { readonly value: string; readonly label: MessageKey | null }[];
 }
 
 interface Field extends Required<Pick<FieldOptions, 'type' | 'required' | 'numeric'>> {

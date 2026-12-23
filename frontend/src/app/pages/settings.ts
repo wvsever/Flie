@@ -115,6 +115,7 @@ export class Settings implements OnInit {
     { path: '/settings/work-rules', title: 'workRules.title', hint: 'workRules.linkHint' },
     { path: '/settings/joint-committee', title: 'committees.title', hint: 'committees.linkHint' },
     { path: '/settings/agreements', title: 'agreements.title', hint: 'agreements.linkHint' },
+    { path: '/settings/recognitions', title: 'recognitions.title', hint: 'recognitions.linkHint' },
     {
       path: '/settings/permit-reminders',
       title: 'permitReminders.title',

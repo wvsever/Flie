@@ -2755,3 +2755,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Server:** `backend/test/worker/public-contracts-api.test.ts`: roles, bounds, day order, versions, a replayed claim and undoing the marking; `retention-ended-api.test.ts`: deletion with the project.
 - **Screen:** `frontend/src/app/pages/project-public-contract.spec.ts`; `tests/e2e/public-contract.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review, and whether a period ending on a weekend or holiday runs on.
+
+## EV-4d9b8a71-15a6-419d-831d-3748b9b9e79c
+
+**Contractor recognition and the chain (BC31)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0117. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/recognition-rules.spec.ts`: the class for each amount, the ticket's €400,000 in category D, the thresholds, what one recognition brings for another, the extension day and the levels.
+- **Server:** `backend/test/worker/recognitions-api.test.ts`: roles, one line per category, a replay, removal, the audit, and a subcontractor's recognition found by company number.
+- **Screens:** `project-recognition.spec.ts` with the printed list, `company-recognitions.spec.ts`; `tests/e2e/recognitions.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

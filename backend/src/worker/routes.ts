@@ -52,6 +52,10 @@ export type RouteId =
   | 'project.publicContract.remove'
   | 'publicClaim.save'
   | 'publicClaim.remove'
+  | 'project.recognitions.list'
+  | 'companyRecognitions.list'
+  | 'companyRecognitions.add'
+  | 'companyRecognition.remove'
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
@@ -528,6 +532,13 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'project.publicContract.remove',
     },
   },
+  // Contractor recognitions (BC31, ADR 0083).
+  { path: '/projects/:id/recognitions', methods: { GET: 'project.recognitions.list' } },
+  {
+    path: '/company-recognitions',
+    methods: { GET: 'companyRecognitions.list', POST: 'companyRecognitions.add' },
+  },
+  { path: '/company-recognitions/:id', methods: { DELETE: 'companyRecognition.remove' } },
   {
     path: '/public-claims/:id',
     methods: { PUT: 'publicClaim.save', DELETE: 'publicClaim.remove' },

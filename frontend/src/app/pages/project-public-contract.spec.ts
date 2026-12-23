@@ -1,10 +1,12 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import type { Project } from '../api/models';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { ProjectPublicContract } from './project-public-contract';
+import { ProjectRecognition } from './project-recognition';
 import type { PublicClaim, PublicContract } from './public-contract-rules';
 
 // BC25, ADR 0082: a public works contract and its claims; synthetic data.
@@ -31,6 +33,7 @@ const CONTRACT: PublicContract = {
   completedOn: null,
   provisionalOn: null,
   finalOn: null,
+  category: null,
   version: 3,
 };
 const today = localToday('Europe/Brussels');
@@ -87,6 +90,11 @@ describe('ProjectPublicContract (BC25)', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
+    // The recognition part has its own requests and its own spec.
+    TestBed.overrideComponent(ProjectPublicContract, {
+      remove: { imports: [ProjectRecognition] },
+      add: { schemas: [CUSTOM_ELEMENTS_SCHEMA] },
+    });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(ProjectPublicContract);
     fixture.componentRef.setInput('project', PROJECT);
@@ -122,6 +130,7 @@ describe('ProjectPublicContract (BC25)', () => {
       completedOn: null,
       provisionalOn: null,
       finalOn: null,
+      category: null,
     });
     put.flush({});
     await settle(fixture);

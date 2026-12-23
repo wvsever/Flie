@@ -338,6 +338,7 @@ const projectIds: Record<ProjectKey, string> = {
   flats: randomUUID(),
   school: randomUUID(),
   offices: randomUUID(),
+  townHall: randomUUID(),
   finished: randomUUID(),
 };
 const siteProject: Record<SiteKey, ProjectKey | null> = {
@@ -1457,19 +1458,61 @@ async function projectCertificates(): Promise<void> {
 }
 
 /**
- * The school is built for a synthetic municipality (BC25, ADR 0082): one claim is paid, and the
- * second waits for the invoice the municipality's record asked for.
+ * The town hall is a synthetic municipality's contract (BC25, ADR 0082): one claim is paid, and the
+ * second waits for the invoice the municipality's record asked for. It falls under subcategory D8
+ * (BC31, ADR 0083), for which the company's recorded class 2 is too low, and its chain has a third
+ * level. No site is linked, so nothing is planned there.
  */
 async function publicContract(): Promise<void> {
-  const project = projectIds.school;
+  const project = projectIds.townHall;
+  const party = async (body: Record<string, unknown>): Promise<string> =>
+    (
+      await api<{ party: { id: string } }>('admin', 'POST', `/projects/${project}/chain`, {
+        id: randomUUID(),
+        ...body,
+      })
+    ).party.id;
+  const authority = await party({ role: 'client', name: text.town });
+  let above = await party({
+    role: 'main-contractor',
+    parentId: authority,
+    name: text.company,
+    companyNumber: '0123456749',
+    ownCompany: true,
+  });
+  above = await party({
+    role: 'subcontractor',
+    parentId: above,
+    name: text.roofer,
+    companyNumber: '0876543270',
+  });
+  for (const name of [text.gutters, text.zinc])
+    above = await party({ role: 'subcontractor', parentId: above, name });
+  const own = (body: Record<string, unknown>): Promise<unknown> =>
+    api('admin', 'POST', '/company-recognitions', { id: randomUUID(), ...body });
+  await own({
+    category: 'D8',
+    recognitionClass: 2,
+    registerNumber: 'SYNTH-0001',
+    provisional: false,
+    validUntil: null,
+  });
+  await own({
+    category: 'D',
+    recognitionClass: 4,
+    registerNumber: 'SYNTH-0001',
+    provisional: true,
+    validUntil: addDays(today, 100),
+  });
   await api('admin', 'PUT', `/projects/${project}/public-contract`, {
     version: 0,
-    authority: 'Municipality of Example (demo)',
+    authority: text.town,
     reference: 'SYNTH-PUB-2026-01',
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,
-    estimatedValueCents: 24_000_000,
+    category: 'D8',
+    estimatedValueCents: 38_000_000,
     orderedOn: addDays(today, -120),
     completedOn: null,
     provisionalOn: null,
@@ -2224,6 +2267,7 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
     subcontractingLevels: 1,
     priorNotice: true,
   },
+  townHall: { contractValueExclVatEur: 400_000 },
   school: {
     contractValueExclVatEur: 42_000,
     contractRole: 'subcontractor',

@@ -197,6 +197,10 @@ export interface DemoText {
    */
   readonly schoolClient: string;
   readonly schoolBuilder: string;
+  /** The town hall's authority and the companies below the roofer (BC25, BC31). */
+  readonly town: string;
+  readonly gutters: string;
+  readonly zinc: string;
   /** A qualification in the dossier and why one engagement is exempt (BC4, ADR 0031); invented. */
   readonly qualification: string;
   /** A qualification that ended last week, for the ready-to-start check (BC11); invented. */
@@ -258,6 +262,7 @@ export interface DemoText {
     readonly flats: string;
     readonly school: string;
     readonly offices: string;
+    readonly townHall: string;
     readonly finished: string;
   };
   readonly siteLabels: Record<SiteKey, string>;
@@ -396,6 +401,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       flats: 'Nieuwbouw appartementen',
       school: 'Uitbreiding basisschool',
       offices: 'Inrichting kantoren',
+      townHall: 'Renovatie gemeentehuis',
       finished: 'Herstelling dak sporthal (afgewerkt)',
     },
     siteLabels: {
@@ -477,6 +483,9 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     flatsClient: 'Woonproject Voorbeeld nv (demo, opdrachtgever)',
     schoolClient: 'Schoolbestuur Voorbeeld vzw (demo, opdrachtgever)',
     schoolBuilder: 'Bouwbedrijf Voorbeeld nv (demo, hoofdaannemer)',
+    town: 'Gemeente Voorbeeld (demo)',
+    gutters: 'Dakgoten Voorbeeld bv (demo)',
+    zinc: 'Zinkwerk Voorbeeld bv (demo)',
     qualification: 'Basisveiligheid (demo)',
     endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
@@ -595,6 +604,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       flats: 'Construction appartements',
       school: 'Extension école primaire',
       offices: 'Aménagement bureaux',
+      townHall: 'Rénovation maison communale',
       finished: 'Réparation toiture salle de sport (terminé)',
     },
     siteLabels: {
@@ -676,6 +686,9 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     flatsClient: 'Projet Résidentiel Exemple sa (démo, maître d’ouvrage)',
     schoolClient: 'Pouvoir organisateur Exemple asbl (démo, maître d’ouvrage)',
     schoolBuilder: 'Construction Exemple sa (démo, entrepreneur principal)',
+    town: 'Commune d’Exemple (démo)',
+    gutters: 'Gouttières Exemple srl (démo)',
+    zinc: 'Zinguerie Exemple srl (démo)',
     qualification: 'Sécurité de base (démo)',
     endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
