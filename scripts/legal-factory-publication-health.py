@@ -534,6 +534,14 @@ def staged_recovery_triage(row):
             "blockers": sorted(set(blockers))}
 
 
+def lease_live(claim, now):
+    """Whether a ledger claim holds an unexpired lease; None if its expiry is unreadable."""
+    try:
+        return claim.get("state") in claims.ACTIVE and claims._parse(claim["expiresAt"]) > now
+    except (ValueError, TypeError, KeyError):
+        return None
+
+
 def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations, history_complete, now):
     """Report observations only; never authorize a new preparation or claim transition."""
     receipt = json_object(store.read(remote.response_path(rid)))
@@ -605,12 +613,12 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         row["claimState"] = claim.get("state")
         row["claimExpiresAt"] = claim.get("expiresAt")
         row["claimRole"] = claim.get("role")
-        try:
-            row["claimLiveNow"] = (claim.get("state") in claims.ACTIVE and claims._parse(claim["expiresAt"]) > now)
-        except (ValueError, TypeError, KeyError):
-            row["claimLiveNow"] = None
-        row["laterClaimFences"] = sorted(c["fence"] for c in ledger if c.get("packageId") == package
-                                         and type(c.get("fence")) is int and c["fence"] > fence)
+        row["claimLiveNow"] = lease_live(claim, now)
+        later = [c for c in ledger if c.get("packageId") == package
+                 and type(c.get("fence")) is int and c["fence"] > fence]
+        row["laterClaimFences"] = sorted(c["fence"] for c in later)
+        # Unreadable expiry counts as live: only a lease known to be over stops holding publication back.
+        row["laterLiveClaimFences"] = sorted(c["fence"] for c in later if lease_live(c, now) is not False)
     else:
         row["claimState"] = "REPAIR_VERIFICATION_RECEIPT_REQUIRES_PROTOCOL_CHECK"
 
@@ -645,8 +653,10 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         row["reviewOnlyInventory"] = review_only_inventory(receipt, payloads, bound[prefix + "result.json"])
         row["inputDigestCheck"] = input_digest_diagnostic(
             json_object(bound[prefix + "result.json"]), main_read, remote.queue.review_module().proposition_digest)
-    # Advisory aggregation only: preserve the entire accepted review package.
-    if operation == "submit.result" and row.get("claimRole") == "REVIEWER" and not row.get("laterClaimFences"):
+    # Advisory aggregation only: preserve the entire accepted review package. A later claim on the same
+    # package (such as the independent second review) defers it while that lease is live, so it is not
+    # published under an ongoing blind review; a finished one does not undo this accepted submission.
+    if operation == "submit.result" and row.get("claimRole") == "REVIEWER" and not row.get("laterLiveClaimFences"):
         reviewed = json_object(bound[prefix + "result.json"])
         if (reviewed and reviewed.get("phase") in remote.REVIEW_PHASES
                 and row.get("reviewOnlyInventory") == "REVIEW_ONLY"
