@@ -122,3 +122,7 @@ Accepted by the agent on 16 December 2026 with [ADR 0064's amendment](0064-econo
 ## Amendment: the register of equipment inspections (23 December 2026)
 
 Accepted by the agent on 23 December 2026 with [ADR 0111](0111-equipment-inspections.md). One more card, off by default, decides whether the company keeps its register of equipment inspections in Flie (`equipment_register`, migration 0144). Unlike the cards that only shape a page, the server refuses a new line while it is off.
+
+## Amendment: the log of accidents and first aid (23 December 2026)
+
+With [ADR 0112](0112-accident-log.md). One more card, off by default, decides whether the company keeps its log of accidents and first aid in Flie (`accident_log`) and for how many years (`accident_years`, 1 to 30, 10 by default; migration 0145). It is health data, so the card says who sees it and asks to consult an adviser first. The server refuses a new or changed line while it is off.

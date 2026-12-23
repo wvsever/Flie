@@ -127,3 +127,4 @@
 | [D-8817b23b-4165-44f6-8c65-20a18984d850](decisions-details.md#d-8817b23b-4165-44f6-8c65-20a18984d850) | BC37: a site's risk assessments and toolbox talks as references, without attendance or names (ADR 0089) |
 | [D-46942384-dd87-45e7-804f-86e925a2028e](decisions-details.md#d-46942384-dd87-45e7-804f-86e925a2028e) | BC37: an inspection dossier per site and period, scoped by the server to the kind of inspection and always audited (ADR 0110) |
 | [D-b3c14420-5ab2-4d70-8cc5-0739087160c8](decisions-details.md#d-b3c14420-5ab2-4d70-8cc5-0739087160c8) | BC37: a register of equipment inspections as a company choice, off by default (ADR 0111) |
+| [D-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91](decisions-details.md#d-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91) | BC37: a log of accidents and first aid as a company choice, off by default, administrators only (ADR 0112) |

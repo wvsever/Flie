@@ -2663,3 +2663,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Server:** `backend/test/worker/equipment-inspections-api.test.ts`: off by default, switched off without losing lines, replay, refused fields, audit without text, roles, the dossier, and retention while switched off; the choice itself in `company-choices.test.ts` and `company-choices-api.test.ts`.
 - **Screen:** `frontend/src/app/pages/equipment-inspections.spec.ts`, `inspection-rules.spec.ts` and `company-choices.spec.ts`; `tests/e2e/equipment-inspections.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7
+
+**Log of accidents and first aid (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0145. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/accident-log-api.test.ts`: off by default, switched off without losing lines, replay, versions, refused fields, roles, audited readings without text, retention while switched off, export and erasure; the choice in `company-choices.test.ts` and `company-choices-api.test.ts`; the export section in `privacy-api.test.ts`.
+- **Screen:** `frontend/src/app/pages/accidents.spec.ts`, `accident-rules.spec.ts` and `company-choices.spec.ts`; `tests/e2e/accidents.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's, a data protection adviser's or a native speaker's review.

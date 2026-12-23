@@ -214,6 +214,7 @@ export const WITHHOLDING_CHECKS_PER_SWEEP = 100;
 export const COUNTERPARTY_PAYMENTS_PER_SWEEP = 50;
 /** Lending notes deleted per run, each with its few audit events (BC26). */
 export const LENDING_NOTES_PER_SWEEP = 100;
+export const ACCIDENTS_PER_SWEEP = 100;
 
 /**
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
@@ -237,11 +238,13 @@ export async function sweepOldRecords(
     mileageYears: policy.mileageYears,
   };
   const noPeriods = Object.values(years).every((value) => value === null);
-  const [timeZone, withholdingCheckYears, counterpartyPaymentYears] = await Promise.all([
-    deps.companyTimeZone(),
-    deps.retention.withholdingCheckYears(),
-    deps.retention.counterpartyPaymentYears(),
-  ]);
+  const [timeZone, withholdingCheckYears, counterpartyPaymentYears, accidentYears] =
+    await Promise.all([
+      deps.companyTimeZone(),
+      deps.retention.withholdingCheckYears(),
+      deps.retention.counterpartyPaymentYears(),
+      deps.retention.accidentYears(),
+    ]);
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
 
@@ -349,11 +352,18 @@ export async function sweepOldRecords(
     lendingNoteCutoff(today, years.endedRecordYears),
     LENDING_NOTES_PER_SWEEP,
   );
+  // Accidents before 1 January of the year the company's years go back to: health data always has
+  // a period, also while the log is switched off (BC37, ADR 0112).
+  const accidentLog = await deps.retention.deleteOldAccidents(
+    checkCutoffDay(today, accidentYears),
+    ACCIDENTS_PER_SWEEP,
+  );
   if (noPeriods) {
     if (
       withholdingChecks.checks === 0 &&
       counterpartyPayments.payments === 0 &&
-      lendingNotes.notes === 0
+      lendingNotes.notes === 0 &&
+      accidentLog.accidents === 0
     )
       return null;
     const record: RecordsSweepRecord = {
@@ -367,7 +377,8 @@ export async function sweepOldRecords(
       withholdingChecks,
       counterpartyPayments,
       lendingNotes,
-      years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
+      accidentLog,
+      years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
     };
     await deps.retention.recordRecordsSweep(record, now);
     return record;
@@ -421,7 +432,8 @@ export async function sweepOldRecords(
     withholdingChecks,
     counterpartyPayments,
     lendingNotes,
-    years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
+    accidentLog,
+    years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
   };
   await deps.retention.recordRecordsSweep(record, now);
   return record;

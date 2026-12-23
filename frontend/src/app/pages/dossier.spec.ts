@@ -144,6 +144,7 @@ describe('Dossier', () => {
     });
     const headings = [...root.querySelectorAll('h2')].map((h) => h.textContent.trim());
     expect(root.querySelector('a[href="/equipment-inspections"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/accidents"]')).toBeNull();
     // Subcontractors first, the company itself last.
     expect(headings[0]).toBe('Roofing (synthetic)');
     expect(text()).toContain('Documents ending within 30 days: 1. Ended: 1.');

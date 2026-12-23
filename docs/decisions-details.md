@@ -1886,3 +1886,13 @@ This generalises how the Check in and out at work start date is already handled 
 **Decision and reason** — Off by default. Administrators record what was inspected, by which company, the result and where the report is kept. Flie works out no inspection period, because the articles that set them are not recorded, and blocks nothing.
 
 **Owning detail** — [ADR 0111](adr/0111-equipment-inspections.md).
+
+## D-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91
+
+**A log of accidents and first aid, as a company choice**
+
+**Status** — The owner decided on 23 December 2026 that the administrator decides about this log in the settings. The rest was accepted by the agent that day under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
+
+**Decision and reason** — Off by default, administrators only, each reading audited, because it is health data. It holds what an office can know for the insurer's declaration and no injury, care, incapacity, pay or witness's name. Lines are kept ten years unless the company chooses otherwise, and erasure deletes them. The ground for processing, the period and erasure against a pending claim are for a specialist.
+
+**Owning detail** — [ADR 0112](adr/0112-accident-log.md).

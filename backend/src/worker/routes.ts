@@ -85,6 +85,10 @@ export type RouteId =
   | 'equipmentInspections.list'
   | 'equipmentInspections.add'
   | 'equipmentInspection.remove'
+  | 'accidents.list'
+  | 'accidents.add'
+  | 'accident.update'
+  | 'accident.remove'
   | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
@@ -507,6 +511,9 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
   },
   { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
+  { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
+  { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },

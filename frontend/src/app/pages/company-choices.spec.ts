@@ -30,6 +30,7 @@ const DEFAULTS: CompanyChoices = {
     workerScreens: null,
     economicNotice: null,
     equipmentRegister: null,
+    accidentLog: null,
   },
   version: 0,
 };
@@ -99,6 +100,7 @@ describe('CompanyChoicesPage', () => {
       'What a worker’s phone shows',
       'Economic unemployment: which days count for the notice',
       'Equipment inspections',
+      'Accidents and first aid',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -150,6 +152,7 @@ describe('CompanyChoicesPage', () => {
     radio('invoiceArchive', 'true').click();
     radio('workerInvoiceFields', 'true').click();
     radio('equipmentRegister', 'true').click();
+    radio('accidentLog', 'true').click();
     for (const name of ['workerTimeOff', 'workerSignature'])
       root.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${name}"]`)?.click();
     fixture.detectChanges();
@@ -179,6 +182,8 @@ describe('CompanyChoicesPage', () => {
       economicNoticeCount: null,
       economicNoticeAdvice: null,
       equipmentRegister: true,
+      accidentLog: true,
+      accidentYears: 10,
       version: 0,
     });
     request.flush({

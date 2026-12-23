@@ -44,3 +44,4 @@
 | [EV-fdd208b5-8185-4f21-9e03-93a62917a0ed](test-and-release-evidence-details.md#ev-fdd208b5-8185-4f21-9e03-93a62917a0ed) | Risk assessments and toolbox talks per site (BC37) |
 | [EV-53ff67b4-c217-4a19-a1e1-97d8f142c9e6](test-and-release-evidence-details.md#ev-53ff67b4-c217-4a19-a1e1-97d8f142c9e6) | Inspection dossier per site and period (BC37) |
 | [EV-12a591c9-44a9-4d88-a2fe-726d271a3eda](test-and-release-evidence-details.md#ev-12a591c9-44a9-4d88-a2fe-726d271a3eda) | Register of equipment inspections (BC37) |
+| [EV-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7](test-and-release-evidence-details.md#ev-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7) | Log of accidents and first aid (BC37) |

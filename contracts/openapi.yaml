@@ -6583,6 +6583,98 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /accidents:
+    get:
+      operationId: listAccidents
+      summary: The log of accidents and first aid (administrators, BC37, ADR 0112).
+      description: >-
+        Latest accident first. Health data: each reading that returns a line is audited (accident-log.viewed). While the
+        company choice accidentLog is off, enabled is false and the list is empty; what was recorded stays stored.
+      responses:
+        '200':
+          description: Whether the company keeps the log here, the years a line is kept, and its lines.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, accidents]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1, maximum: 30 }
+                  accidents:
+                    type: array
+                    items: { $ref: '#/components/schemas/Accident' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addAccident
+      summary: Record one accident or first aid (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 switched-off while the company choice is off, too-many-records at 1 000 lines. The audit
+        event names neither the worker nor what was typed. Flie declares nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AccidentFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accident: { $ref: '#/components/schemas/Accident' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /accidents/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateAccident
+      summary: Change a line against the version read (administrators).
+      description: 409 stale-version when somebody changed it since, switched-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AccidentFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored line.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accident: { $ref: '#/components/schemas/Accident' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeAccident
+      summary: Remove a line (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /site-safety-records/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -6972,7 +7064,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, equipmentRegister, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        holds for paymentYears, equipmentRegister, accidentLog, accidentYears, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
         and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -7016,6 +7108,8 @@ paths:
                     enum: [social-secretariat, accountant, lawyer, other, null],
                   }
                 equipmentRegister: { type: boolean }
+                accidentLog: { type: boolean }
+                accidentYears: { type: integer, minimum: 1, maximum: 30 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -9784,6 +9878,93 @@ components:
           explosives,
           heavy-prefabricated,
         ]
+    AccidentFields:
+      type: object
+      required:
+        [
+          workerId,
+          place,
+          happenedOn,
+          happenedAt,
+          toldOn,
+          commuting,
+          activity,
+          event,
+          protection,
+          police,
+          thirdParty,
+          witnesses,
+          handling,
+        ]
+      properties:
+        workerId: { type: string, format: uuid }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        place: { type: string, minLength: 1, maxLength: 200 }
+        happenedOn: { type: string, format: date, description: Not after today. }
+        happenedAt:
+          {
+            type: string,
+            pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$',
+            description: Local clock time.,
+          }
+        toldOn: { type: string, format: date, description: The day the employer learned of it. }
+        commuting: { type: boolean }
+        activity: { type: string, minLength: 1, maxLength: 300 }
+        event:
+          {
+            type: string,
+            minLength: 1,
+            maxLength: 500,
+            description: 'What went wrong, without the injury or the care.',
+          }
+        protection:
+          type: array
+          items:
+            type: string
+            enum:
+              [
+                helmet,
+                gloves,
+                glasses,
+                face-shield,
+                vest,
+                high-visibility,
+                hearing,
+                shoes,
+                fresh-air-mask,
+                filter-mask,
+                face-mask,
+                fall-protection,
+                other,
+              ]
+        police: { $ref: '#/components/schemas/AccidentAnswer' }
+        thirdParty: { $ref: '#/components/schemas/AccidentAnswer' }
+        witnesses: { $ref: '#/components/schemas/AccidentAnswer' }
+        measures: { type: [string, 'null'], maxLength: 300 }
+        handling:
+          {
+            type: string,
+            enum: [undecided, first-aid, declare],
+            description: What the office decided.,
+          }
+        worsenedOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: The day the employer learned that first aid was not enough; only with declare.,
+          }
+        declaredOn: { type: [string, 'null'], format: date, description: Only with declare. }
+        insurerReference: { type: [string, 'null'], maxLength: 60 }
+    AccidentAnswer: { type: string, enum: ['yes', 'no', unknown] }
+    Accident:
+      allOf:
+        - $ref: '#/components/schemas/AccidentFields'
+        - type: object
+          required: [id, version, recordedAt]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+            recordedAt: { type: string, format: date-time }
     EquipmentInspectionFields:
       type: object
       required: [id, kind, equipment, inspectedOn, inspectedBy, result]
@@ -10250,6 +10431,8 @@ components:
           economicNoticeCount,
           economicNoticeAdvice,
           equipmentRegister,
+          accidentLog,
+          accidentYears,
           changes,
           version,
         ]
@@ -10306,6 +10489,16 @@ components:
         equipmentRegister:
           type: boolean
           description: Whether the company keeps its register of equipment inspections in Flie (BC37); off by default.
+        accidentLog:
+          type: boolean
+          description: Whether the company keeps its accident and first-aid log in Flie (BC37); off by default.
+        accidentYears:
+          {
+            type: integer,
+            minimum: 1,
+            maximum: 30,
+            description: Years a line of that log is kept; 10 by default.,
+          }
         changes:
           type: object
           required:
@@ -10319,6 +10512,7 @@ components:
               workerScreens,
               economicNotice,
               equipmentRegister,
+              accidentLog,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -10330,6 +10524,7 @@ components:
             workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
             economicNotice: { $ref: '#/components/schemas/CompanyChoiceChange' }
             equipmentRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            accidentLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object

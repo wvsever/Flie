@@ -362,6 +362,12 @@ export interface DemoText {
     readonly forklift: string;
     readonly inspector: string;
   };
+  /** Two invented accidents, without an injury (BC37, ADR 0112). */
+  readonly accidents: {
+    readonly place: string;
+    readonly ladder: { readonly activity: string; readonly event: string };
+    readonly pallet: { readonly activity: string; readonly event: string };
+  };
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
   /**
@@ -586,6 +592,17 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       forklift: 'Heftruck magazijn (demo)',
       inspector: 'Keuringen Voorbeeld (demo)',
     },
+    accidents: {
+      place: 'Werf Mechelen, trappenhuis (demo)',
+      ladder: {
+        activity: 'Een ladder opgaan met een emmer (demo)',
+        event: 'De ladder schoof weg (demo)',
+      },
+      pallet: {
+        activity: 'Dozen van een pallet tillen (demo)',
+        event: 'Een doos gleed van de stapel (demo)',
+      },
+    },
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     quotation: {
       title: 'Badkamer en keuken vernieuwen (demo)',
@@ -797,6 +814,17 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       hoist: 'Monte-charge (démo)',
       forklift: 'Chariot élévateur du dépôt (démo)',
       inspector: 'Contrôles Exemple (démo)',
+    },
+    accidents: {
+      place: 'Chantier de Malines, cage d’escalier (démo)',
+      ladder: {
+        activity: 'Monter à une échelle avec un seau (démo)',
+        event: 'L’échelle a glissé (démo)',
+      },
+      pallet: {
+        activity: 'Décharger des boîtes d’une palette (démo)',
+        event: 'Une boîte a glissé de la pile (démo)',
+      },
     },
     withholdingFacades: 'Façades Exemple (démo)',
     quotation: {

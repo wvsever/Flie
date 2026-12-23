@@ -54,6 +54,10 @@ interface Row {
   equipment_register: number;
   equipment_register_changed_at: string | null;
   equipment_register_by: string | null;
+  accident_log: number;
+  accident_years: number;
+  accident_log_changed_at: string | null;
+  accident_log_by: string | null;
   version: number;
 }
 
@@ -68,6 +72,7 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   workerScreens: 'worker_screens',
   economicNotice: 'economic_notice',
   equipmentRegister: 'equipment_register',
+  accidentLog: 'accident_log',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -102,6 +107,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.payment_years, c.payments_changed_at, u8.display_name AS payments_by,
            c.equipment_register, c.equipment_register_changed_at,
            u9.display_name AS equipment_register_by,
+           c.accident_log, c.accident_years, c.accident_log_changed_at,
+           u10.display_name AS accident_log_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -113,6 +120,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u7 ON u7.id = c.economic_notice_changed_by
          LEFT JOIN users u8 ON u8.id = c.payments_changed_by
          LEFT JOIN users u9 ON u9.id = c.equipment_register_changed_by
+         LEFT JOIN users u10 ON u10.id = c.accident_log_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -145,6 +153,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       ),
       economicNoticeAdvice: known<ChoiceAdvice>(CHOICE_ADVICES, row.economic_notice_advice),
       equipmentRegister: row.equipment_register === 1,
+      accidentLog: row.accident_log === 1,
+      accidentYears: row.accident_years,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -161,6 +171,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         workerScreens: change(row.worker_screens_changed_at, row.worker_screens_by),
         economicNotice: change(row.economic_notice_changed_at, row.economic_notice_by),
         equipmentRegister: change(row.equipment_register_changed_at, row.equipment_register_by),
+        accidentLog: change(row.accident_log_changed_at, row.accident_log_by),
       },
       version: row.version,
     };
@@ -190,6 +201,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.economicNoticeAdvice,
       values.paymentYears,
       values.equipmentRegister ? 1 : 0,
+      values.accidentLog ? 1 : 0,
+      values.accidentYears,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -204,8 +217,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  withholding_years, withholding_evidence, invoice_archive, worker_invoice_fields,
                  worker_expense_receipts, worker_time_off, worker_snags, worker_trips,
                  worker_materials, worker_signature, economic_notice_count,
-                 economic_notice_advice, payment_years, equipment_register, version, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+                 economic_notice_advice, payment_years, equipment_register, accident_log,
+                 accident_years, version, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -215,7 +229,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_invoice_fields = ?, worker_expense_receipts = ?, worker_time_off = ?,
                  worker_snags = ?, worker_trips = ?, worker_materials = ?, worker_signature = ?,
                  economic_notice_count = ?, economic_notice_advice = ?, payment_years = ?,
-                 equipment_register = ?,
+                 equipment_register = ?, accident_log = ?, accident_years = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -232,7 +246,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'workerInvoiceFields', ?, 'workerExpenseReceipts', ?, 'workerTimeOff', ?,
                'workerSnags', ?, 'workerTrips', ?, 'workerMaterials', ?, 'workerSignature', ?,
                'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
-               'paymentYears', ?, 'equipmentRegister', ?)
+               'paymentYears', ?, 'equipmentRegister', ?, 'accidentLog', ?,
+               'accidentYears', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

@@ -30,7 +30,8 @@ export type ChoiceCard =
   | 'workerInvoiceFields'
   | 'workerScreens'
   | 'economicNotice'
-  | 'equipmentRegister';
+  | 'equipmentRegister'
+  | 'accidentLog';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -96,6 +97,9 @@ export interface CompanyChoices {
   readonly economicNoticeAdvice?: ChoiceAdvice | null;
   /** Whether Flie keeps the register of equipment inspections; absent from an older server. */
   readonly equipmentRegister?: boolean;
+  /** Whether Flie keeps the accident and first-aid log, and for how many years. */
+  readonly accidentLog?: boolean;
+  readonly accidentYears?: number;
   readonly changes: Readonly<Record<ChoiceCard, ChoiceChange | null>>;
   readonly version: number;
 }
@@ -132,6 +136,10 @@ const NOTICE_COUNT: readonly Option<EconomicNoticeCount | null>[] = [
 const EQUIPMENT: readonly Option<boolean>[] = [
   { value: false, label: 'choices.equipment.off', isDefault: true },
   { value: true, label: 'choices.equipment.on', isDefault: false },
+];
+const ACCIDENTS: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.accidents.off', isDefault: true },
+  { value: true, label: 'choices.accidents.on', isDefault: false },
 ];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
@@ -548,6 +556,61 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('equipmentRegister') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-accidents">
+            <h2 id="choice-accidents">{{ i18n.t('accidents.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.accidents.question') }}</legend>
+              @for (option of accidents; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="accidentLog"
+                    [value]="option.value"
+                    [checked]="draftAccidents() === option.value"
+                    (change)="draftAccidents.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <p class="notice small" role="note">{{ i18n.t('choices.accidents.note') }}</p>
+            <div class="field">
+              <label class="field-label" for="accident-years">{{
+                i18n.t('choices.accidents.years')
+              }}</label>
+              <input
+                id="accident-years"
+                type="number"
+                min="1"
+                max="30"
+                required
+                aria-describedby="accident-years-hint"
+                [value]="draftAccidentYears()"
+                (input)="draftAccidentYears.set(+$any($event.target).value)"
+              />
+              <span id="accident-years-hint" class="muted small">{{
+                i18n.t('choices.accidents.yearsHint')
+              }}</span>
+            </div>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.accidents.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.accidents.who') }}</dd>
+            </dl>
+            @if (stored.accidentLog) {
+              <p>
+                <a routerLink="/accidents">{{ i18n.t('choices.accidents.link') }}</a>
+              </p>
+            }
+            <p class="muted small" data-changed>{{ changed('accidentLog') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -614,6 +677,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly screenFields = WORKER_SCREEN_FIELDS;
   protected readonly noticeCount = NOTICE_COUNT;
   protected readonly equipment = EQUIPMENT;
+  protected readonly accidents = ACCIDENTS;
   protected readonly advices = ADVICES;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
@@ -628,6 +692,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
   protected readonly draftEquipment = signal(false);
+  protected readonly draftAccidents = signal(false);
+  protected readonly draftAccidentYears = signal(10);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -661,7 +727,10 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly error = signal<string | null>(null);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly valid = computed(
-    () => this.validYears(this.draftYears()) && this.validYears(this.draftPaymentYears()),
+    () =>
+      this.validYears(this.draftYears()) &&
+      this.validYears(this.draftPaymentYears()) &&
+      this.validYears(this.draftAccidentYears()),
   );
 
   ngOnInit(): void {
@@ -749,6 +818,8 @@ export class CompanyChoicesPage implements OnInit {
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
     this.draftEquipment.set(choices.equipmentRegister ?? false);
+    this.draftAccidents.set(choices.accidentLog ?? false);
+    this.draftAccidentYears.set(choices.accidentYears ?? 10);
   }
 
   private text(error: unknown): string {
@@ -782,6 +853,8 @@ export class CompanyChoicesPage implements OnInit {
           economicNoticeCount: this.draftNoticeCount(),
           economicNoticeAdvice: this.draftNoticeCount() === null ? null : this.draftNoticeAdvice(),
           equipmentRegister: this.draftEquipment(),
+          accidentLog: this.draftAccidents(),
+          accidentYears: this.draftAccidentYears(),
           version: current.version,
         }),
       );

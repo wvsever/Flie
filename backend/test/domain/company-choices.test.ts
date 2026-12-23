@@ -32,7 +32,24 @@ describe('company choices', () => {
       economicNoticeCount: null,
       economicNoticeAdvice: null,
       equipmentRegister: false,
+      accidentLog: false,
+      accidentYears: 10,
     });
+  });
+
+  it('keeps the accident log and its years when a body leaves them out, as one card', () => {
+    const on = { ...DEFAULT_CHOICES, accidentLog: true, accidentYears: 12 };
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['accidentLog'];
+    delete older['accidentYears'];
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    for (const [field, value] of [
+      ['accidentLog', 'yes'],
+      ['accidentYears', 0],
+      ['accidentYears', 31],
+    ] as const)
+      expect(readChoiceValues({ ...older, [field]: value })).toEqual({ ok: false, field });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['accidentLog']);
   });
 
   it('keeps the equipment register as it is when a body leaves the choice out', () => {

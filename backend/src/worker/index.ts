@@ -176,6 +176,8 @@ import * as siteSafetyRecords from '../application/site-safety-records';
 import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
 import * as equipmentInspections from '../application/equipment-inspections';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
+import * as accidentLog from '../application/accident-log';
+import { D1AccidentStore } from './adapters/d1-accident-store';
 import * as inspectionDossier from '../application/inspection-dossier';
 import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
 import * as withholdingChecks from '../application/withholding-checks';
@@ -1707,6 +1709,34 @@ function equipmentDeps(c: Context): equipmentInspections.EquipmentInspectionDeps
   };
 }
 
+function accidentDeps(c: Context): accidentLog.AccidentDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    accidents: new D1AccidentStore(c.env.DB),
+  };
+}
+
+/** The log of accidents and first aid, while the company keeps one (BC37, ADR 0112). */
+const ACCIDENT_HANDLERS = {
+  'accidents.list': siteRead(
+    (c) => accidentLog.listAccidents(accidentDeps(c), c.actor),
+    (value) => value,
+  ),
+  'accidents.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await accidentLog.addAccident(accidentDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'accident.update': siteMutation((c, b) =>
+    accidentLog.updateAccident(accidentDeps(c), c.actor, id(c), b),
+  ),
+  'accident.remove': siteRead(
+    (c) => accidentLog.removeAccident(accidentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 const SITE_SAFETY_RECORD_HANDLERS = {
   'worksite.safetyRecords.list': siteRead(
     (c) => siteSafetyRecords.listSiteSafetyRecords(siteSafetyRecordDeps(c), c.actor, id(c)),
@@ -2991,6 +3021,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...QUOTATION_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
   ...SITE_SAFETY_RECORD_HANDLERS,
+  ...ACCIDENT_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,

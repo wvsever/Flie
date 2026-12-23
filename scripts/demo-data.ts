@@ -2390,6 +2390,8 @@ async function companyChoices(): Promise<{
     economicNoticeAdvice: 'social-secretariat',
     // On here so the demo shows it; off in a new installation (ADR 0111).
     equipmentRegister: true,
+    // Also on here only (ADR 0112).
+    accidentLog: true,
     version: 0,
   });
 }
@@ -3281,6 +3283,46 @@ async function safetyRecords(): Promise<number> {
 }
 
 /**
+ * The log of accidents and first aid (BC37, ADR 0112): one the office still has to declare and one
+ * with first aid only. Invented people and events; no injury is recorded.
+ */
+async function accidentLog(): Promise<number> {
+  const common = {
+    worksiteId: siteIds.mechelen,
+    place: text.accidents.place,
+    commuting: false,
+    police: 'no',
+    thirdParty: 'no',
+  };
+  const lines = [
+    {
+      ...common,
+      workerId: workerOf('e6'),
+      happenedOn: addDays(today, -3),
+      toldOn: addDays(today, -3),
+      happenedAt: '10:20',
+      ...text.accidents.ladder,
+      protection: ['helmet', 'shoes'],
+      witnesses: 'yes',
+      handling: 'declare',
+    },
+    {
+      ...common,
+      workerId: workerOf('e7'),
+      happenedOn: addDays(today, -16),
+      toldOn: addDays(today, -16),
+      happenedAt: '14:05',
+      ...text.accidents.pallet,
+      protection: ['gloves', 'shoes'],
+      witnesses: 'no',
+      handling: 'first-aid',
+    },
+  ];
+  for (const line of lines) await api('admin', 'POST', '/accidents', { id: randomUUID(), ...line });
+  return (await api<{ accidents: unknown[] }>('admin', 'GET', '/accidents')).accidents.length;
+}
+
+/**
  * The register of equipment inspections (BC37, ADR 0111): Mechelen's hoist, inspected with remarks
  * and due again later, and a forklift whose report named a day that has passed. All invented.
  */
@@ -3868,6 +3910,11 @@ const DATE_COLUMNS = new Set([
   // Equipment inspections (BC37).
   'inspected_on',
   'next_on',
+  // The accident and first-aid log (BC37).
+  'happened_on',
+  'told_on',
+  'worsened_on',
+  'declared_on',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -3926,6 +3973,7 @@ const CLOCK_TIMES = new Set([
   'absences.ends_at',
   'absence_request_days.starts_at',
   'absence_request_days.ends_at',
+  'accident_log.happened_at',
 ]);
 const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const STATEMENT_BYTES = 90_000; // D1 allows 100 KB per statement.
@@ -4141,6 +4189,7 @@ async function main(): Promise<void> {
     const coordinationGapShown = await coordinationGap();
     const mechelenSafety = await safetyRecords();
     const inspected = await equipmentRegister();
+    const accidents = await accidentLog();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -4478,6 +4527,7 @@ async function main(): Promise<void> {
       ],
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
       ['two equipment inspections, one past the day its report names', inspected === 2],
+      ['an accident to declare and one with first aid only', accidents === 2],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.

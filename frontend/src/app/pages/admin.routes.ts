@@ -17,6 +17,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'equipment-inspections',
     loadComponent: () => import('./equipment-inspections').then((m) => m.EquipmentInspections),
   },
+  // The log of accidents and first aid, a company choice (BC37, ADR 0112).
+  {
+    path: 'accidents',
+    loadComponent: () => import('./accidents').then((m) => m.Accidents),
+  },
   // An inspection dossier per site (BC37, ADR 0110), opened from the site page.
   {
     path: 'sites/:id/inspection',

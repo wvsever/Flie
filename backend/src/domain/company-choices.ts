@@ -77,6 +77,13 @@ export interface CompanyChoiceValues {
    * by default; while off the server lists and adds none, and what is there stays.
    */
   readonly equipmentRegister: boolean;
+  /**
+   * Whether the company keeps its log of accidents and first aid in Flie (BC37, ADR 0112): data
+   * about a named worker's health. Off by default; while off the server lists and adds nothing.
+   */
+  readonly accidentLog: boolean;
+  /** Years a line of that log is kept, also while it is off; the company's own choice. */
+  readonly accidentYears: number;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -121,7 +128,8 @@ export type ChoiceCard =
   | 'workerInvoiceFields'
   | 'workerScreens'
   | 'economicNotice'
-  | 'equipmentRegister';
+  | 'equipmentRegister'
+  | 'accidentLog';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -132,6 +140,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'workerScreens',
   'economicNotice',
   'equipmentRegister',
+  'accidentLog',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -164,6 +173,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   equipmentRegister: false,
+  accidentLog: false,
+  accidentYears: 10,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -178,6 +189,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     workerScreens: null,
     economicNotice: null,
     equipmentRegister: null,
+    accidentLog: null,
   },
   version: 0,
 };
@@ -186,7 +198,8 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the equipment register or the
+ * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the equipment register, the
+ * accident log and its years, or the
  * economic-unemployment count,
  * from a page saved before that choice existed, keeps the current value; null clears the count to
  * unknown.
@@ -242,6 +255,16 @@ export function readChoiceValues(
     return { ok: false, field: 'economicNoticeAdvice' };
   const equipmentRegister = body['equipmentRegister'] ?? current.equipmentRegister;
   if (typeof equipmentRegister !== 'boolean') return { ok: false, field: 'equipmentRegister' };
+  const accidentLog = body['accidentLog'] ?? current.accidentLog;
+  if (typeof accidentLog !== 'boolean') return { ok: false, field: 'accidentLog' };
+  const accidentYears = body['accidentYears'] ?? current.accidentYears;
+  if (
+    typeof accidentYears !== 'number' ||
+    !Number.isInteger(accidentYears) ||
+    accidentYears < WITHHOLDING_YEARS_MIN ||
+    accidentYears > WITHHOLDING_YEARS_MAX
+  )
+    return { ok: false, field: 'accidentYears' };
   return {
     ok: true,
     values: {
@@ -257,6 +280,8 @@ export function readChoiceValues(
       // An adviser without a count says nothing: unknown stays without one.
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
       equipmentRegister,
+      accidentLog,
+      accidentYears,
     },
   };
 }
@@ -286,6 +311,8 @@ export function changedCards(
   )
     changed.push('economicNotice');
   if (before.equipmentRegister !== after.equipmentRegister) changed.push('equipmentRegister');
+  if (before.accidentLog !== after.accidentLog || before.accidentYears !== after.accidentYears)
+    changed.push('accidentLog');
   return changed;
 }
 

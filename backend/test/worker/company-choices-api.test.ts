@@ -25,6 +25,8 @@ const DEFAULTS = {
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   equipmentRegister: false,
+  accidentLog: false,
+  accidentYears: 10,
 };
 
 let admin = '';
@@ -57,6 +59,7 @@ describe('company choices (ADR 0045)', () => {
         workerScreens: null,
         economicNotice: null,
         equipmentRegister: null,
+        accidentLog: null,
       },
       version: 0,
     });
@@ -167,6 +170,8 @@ describe('company choices (ADR 0045)', () => {
         economicNoticeCount: null,
         economicNoticeAdvice: null,
         equipmentRegister: 0,
+        accidentLog: 0,
+        accidentYears: 10,
       },
       {
         changed: ['agencyAttendance'],
@@ -186,6 +191,8 @@ describe('company choices (ADR 0045)', () => {
         economicNoticeCount: null,
         economicNoticeAdvice: null,
         equipmentRegister: 0,
+        accidentLog: 0,
+        accidentYears: 10,
       },
     ]);
   });
