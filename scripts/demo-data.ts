@@ -2766,6 +2766,8 @@ async function companyChoices(): Promise<{
     workerSignature: true,
     workerFirstAid: true,
     workerDeliveries: true,
+    // And drivers read their vehicle's inspection certificate's last day (BC45).
+    workerVehiclePapers: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.

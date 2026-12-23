@@ -8250,6 +8250,7 @@ paths:
                 workerSignature: { type: boolean }
                 workerFirstAid: { type: boolean }
                 workerDeliveries: { type: boolean }
+                workerVehiclePapers: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -12104,6 +12105,7 @@ components:
           workerSignature,
           workerFirstAid,
           workerDeliveries,
+          workerVehiclePapers,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -12161,6 +12163,11 @@ components:
         workerDeliveries:
           type: boolean
           description: Workers record deliveries of ordered material (BC13, ADR 0086).
+        workerVehiclePapers:
+          type: boolean
+          description: >-
+            Drivers read on the mileage card until when the inspection certificate of the vehicle they hold is valid
+            (BC45); GET /me/vehicles carries the date only while this is on.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]
@@ -13564,6 +13571,11 @@ components:
               plate: { type: [string, 'null'] }
               unit: { $ref: '#/components/schemas/OdometerUnit' }
               lastReading: { type: [integer, 'null'] }
+              inspectionValidUntil:
+                description: >-
+                  The last day of the latest inspection certificate the office recorded for the vehicle, null when none
+                  is recorded. Present only while the company choice workerVehiclePapers is on.
+                oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
     TripCorrection:
       type: object
       required:

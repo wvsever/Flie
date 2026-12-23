@@ -533,6 +533,15 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   }
 });
 
+test('Dries Aerts reads until when his van’s inspection certificate is valid (BC45)', async ({
+  page,
+}) => {
+  await signInAs(page, 'Dries Aerts');
+  const note = page.locator('[data-inspection]').filter({ hasText: 'Bestelwagen 1' });
+  await expect(note).toHaveCount(1);
+  await expect(note).toContainText('keuringsbewijs');
+});
+
 test('Kevin Vermeulen reads which planned workers belong to another company (BC26)', async ({
   page,
 }) => {

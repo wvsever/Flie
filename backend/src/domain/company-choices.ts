@@ -75,6 +75,8 @@ export interface CompanyChoiceValues {
   readonly workerFirstAid: boolean;
   /** Workers record deliveries of ordered material (BC13, ADR 0086). */
   readonly workerDeliveries: boolean;
+  /** Drivers read until when their vehicle's inspection certificate is valid (ADR 0049). */
+  readonly workerVehiclePapers: boolean;
   /**
    * The company's own count for the economic-unemployment notice, or null (unknown, the default).
    * Shown as the company's unvalidated value; it changes the page's advice only.
@@ -131,12 +133,15 @@ export const WORKER_SCREEN_FIELDS = [
   'workerSignature',
   'workerFirstAid',
   'workerDeliveries',
+  'workerVehiclePapers',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
 /**
  * What a worker's phone shows, as the phone learns it from GET /me/day. The first-aid card is not
  * here: the day carries the card itself while its choice is on.
+ The driver's note is not
+ * here: GET /me/vehicles carries the date itself while its choice is on.
  */
 export interface WorkerScreens {
   readonly expenseReceipts: boolean;
@@ -226,6 +231,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerSignature: false,
   workerFirstAid: false,
   workerDeliveries: false,
+  workerVehiclePapers: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,

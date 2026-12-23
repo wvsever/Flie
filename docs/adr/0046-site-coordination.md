@@ -79,8 +79,21 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 - **At least, never the total.** The plan holds only the company's own work planned so far, and the chain only the companies recorded. The card says so and asks the office to raise the figures.
 - **Taken over by a person.** **Fill in these figures** puts them in the form, keeping a first day already typed. Nothing is saved, and the advice does not change, until the administrator saves.
 
-Not built here: each risk activity's own planned days, annex II's items, and other companies' crews in the counts. The gap in the ready-to-start check came with the [amendment of 7 December 2026](#amendment-figures-from-the-plan-and-the-chain-and-gaps-in-the-ready-to-start-check-7-december-2026), merged later the same day.
+Not built here: each risk activity's own planned days, annex II's items (built later the same day, see [below](#amendment-the-prior-notices-data-of-annex-ii-23-december-2026)), and other companies' crews in the counts. The gap in the ready-to-start check came with the [amendment of 7 December 2026](#amendment-figures-from-the-plan-and-the-chain-and-gaps-in-the-ready-to-start-check-7-december-2026), merged later the same day.
 
 ## Correction: reading a long plan (23 December 2026)
 
 `GET /plan` returns at most 2,000 shifts and does not say when it leaves some out, so with about 45 people planned every working day the count from the plan could work from part of the plan. The browser now reads an answer that long again in halves until each part fits, and shows an error when a single day holds too many (`frontend/src/app/shared/plan-reads.ts`). The limit on the server is unchanged.
+
+## Amendment: the prior notice's data of annex II (23 December 2026)
+
+Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), within the ticket the owner accepted. It stores nothing, reads only what an administrator already reads on the same pages, files nothing, blocks nothing and touches no sign-in, session or security rule. Built locally with synthetic data; no migration. Not validated by a specialist.
+
+- **What.** On the site page, **Show the data for the prior notice** lists the twelve items of annex II (arts. 45 and 46; read again on 23 December 2026 in the saved copy `royal-decree-2001-01-25`) in the decree's order, with what Flie holds, and **Copy as text** puts them on the clipboard.
+- **From where.** The recorded facts (the day sent, the expected start, working days, most workers, number of contractors, the coordinator's company), the site's address, and the project's chain: the client as principal, the main contractor as a possible management, and every party but the client as a company already selected, each once with its company number.
+- **Nothing guessed.** The nature of the construction and the design coordinator are not recorded in Flie, so those lines say so, as does every fact not recorded. The main contractor is named with the request to check it: the decree's *bouwdirectie* covers design, control and execution, and Flie does not know who holds which.
+- **No contact details, no person.** The annex asks for addresses, telephone and fax numbers, and a coordinator's name. Flie shows only names from the chain and the coordinator's company, and asks the office to add the rest. The coordinator linked to a person in Flie is not used here: the owner allowed that link so that the site knows whom to contact, not for a filing.
+- **No filing route.** The texts read name the labour inspection as addressee but not the service through which the notice is filed today, so the page names none and does not claim that anything was sent. The day and reference stay facts a person records.
+- **Who.** Administrators, on an active site. A supervisor's card and workers' screens do not change.
+
+Still not built: each risk activity's own planned days, contact details for annex II (new personal data, for the owner), and the figures for supervisors.

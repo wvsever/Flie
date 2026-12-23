@@ -1070,6 +1070,8 @@ export interface MyVehicle {
   readonly plate: string | null;
   readonly unit: OdometerUnit;
   readonly lastReading: number | null;
+  /** Present only while the company shows drivers the inspection certificate's last day (BC45). */
+  readonly inspectionValidUntil?: string | null;
 }
 
 export interface MyVehicles {

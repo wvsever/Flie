@@ -335,4 +335,57 @@ describe('retention of vehicle papers', () => {
     expect(await exists('vehicle_papers', valid)).toBe(false);
     expect(await exists('vehicles', vehicle)).toBe(false);
   });
+
+  // ADR 0049 amendment of 23 December 2026: the driver's note, behind a company choice.
+  it('tells a driver the latest inspection day of a held vehicle only while the choice is on', async () => {
+    const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+    const today = localDateIn(new Date(), ZONE);
+    const held = await van();
+    const other = await van('Van 2 (demo)');
+    const assigned = await call(`/api/v1/vehicles/${held.id}/assignments`, {
+      method: 'POST',
+      cookie: admin,
+      body: { workerId: ROBIN, startsOn: today },
+    });
+    expect(assigned.status).toBe(201);
+    const inspection = { kind: 'inspection-certificate', reference: 'SYNTH-SECRET' };
+    await paper(await add({ ...inspection, vehicleId: held.id, validUntil: addDays(today, -1) }));
+    await paper(await add({ ...inspection, vehicleId: held.id, validUntil: addDays(today, 40) }));
+    await paper(await add({ ...inspection, vehicleId: other.id, validUntil: addDays(today, 9) }));
+    await paper(
+      await add({
+        kind: 'exceptional-transport',
+        vehicleId: held.id,
+        validUntil: addDays(today, 90),
+        category: 3,
+      }),
+    );
+    const mine = async () => {
+      const response = await call('/api/v1/me/vehicles', { cookie: employee });
+      expect(response.status).toBe(200);
+      return json<{ vehicles: Record<string, unknown>[] }>(response);
+    };
+    // Off by default: nothing of the papers reaches the phone.
+    expect((await mine()).vehicles).toHaveLength(1);
+    expect((await mine()).vehicles[0]).not.toHaveProperty('inspectionValidUntil');
+
+    const choices = await json(
+      await call('/api/v1/company-choices', { cookie: admin }),
+    );
+    const save = (cookie: string) =>
+      call('/api/v1/company-choices', {
+        method: 'PUT',
+        cookie,
+        body: { ...choices, workerVehiclePapers: true },
+      });
+    expect((await save(employee)).status).toBe(403);
+    expect((await save(admin)).status).toBe(200);
+    const on = await mine();
+    expect(on.vehicles).toEqual([
+      expect.objectContaining({ id: held.id, inspectionValidUntil: addDays(today, 40) }),
+    ]);
+    expect(JSON.stringify(on)).not.toContain('SYNTH-SECRET');
+    // The papers themselves stay closed to the driver.
+    expect((await call('/api/v1/vehicle-papers', { cookie: employee })).status).toBe(403);
+  });
 });
