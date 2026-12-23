@@ -1,0 +1,148 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T19:19:28Z",
+  "executorCommit": "a72cab9d281134c045c59cfa94572de65b133092",
+  "requestCommit": "ab7c314dadd94d116e5d00c30c016c9c82c9f591",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8761513843,
+   "processPeakRssBytes": 717393920,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8761513173,
+   "waitedChildCpuNanoseconds": 1474474000,
+   "waitedChildPeakRssBytes": 717393920
+  },
+  "runAttempt": "1",
+  "runId": "51416737786",
+  "startedAt": "2026-12-23T19:19:18Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 38446,
+   "path": "responses/fr-32beebd0-776f-4639-b749-decda13067f9/queue.json",
+   "sha256": "05bd1e89dc949e14b677c526cbb0d0411632e17d9a718cd899a1a45f28be3770"
+  }
+ ],
+ "operation": "packages.find",
+ "requestId": "fr-32beebd0-776f-4639-b749-decda13067f9",
+ "requestSha256": "834195260f12c44f3c5e80e298cd78a5b7f04306aaabae448cd6c37148cbdc52",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define; claim a listed package with this response as queueRequestId",
+  "matchedPropositions": 12,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-8f85051e-b249-49f1-9076-95981c65d304",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-93946c7d-d159-46d1-a9a9-631850f6efca",
+    "lifecycle": "SPLIT",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle SPLIT",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent audit PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]"
+    ]
+   }
+  ],
+  "notQueuedTotal": 3,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-09652428-f5c6-47e2-b57a-d4736ac6834a",
+     "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-984c9b0978d8acb18c95c725",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-17f651a4-b99a-4f3e-96dd-804b4736964d"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-4b3941accc4d9e55a9ce5e66",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-46d057e4846ebb61d1844700",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-9feb0418-2635-4896-965a-944630c62943"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-4996a8551467de1a96d69df1",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-53fda4b6366e286b20b4e931",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+     "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-2392e875271dbcccc9636bc4",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-9998c2501b1cd22ff007224e",
+    "priority": "P2",
+    "size": 20
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-a",
+ "status": "OK"
+}
