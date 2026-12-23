@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-8091530d-e297-4f7c-8ef7-80d7ea1e049f",
+  "sessionId": "claude-20261223-tk18",
+  "operation": "defects.report",
+  "parameters": {
+    "component": "workflow",
+    "defectKey": "research-order-drift-after-html-encoding-correction",
+    "title": "Corrected HTML text regroups frozen research batches and fails legal knowledge coverage",
+    "expected": "Correcting the encoding of archived HTML leaves published research assignments, candidate IDs and package IDs unchanged; the Structured legal documents workflow passes on main.",
+    "actual": "Since PR 1212 (issue 1182) the job Validate full legal knowledge coverage fails with frozen batch drift. Lexical signals are matched on the corrected passage text, so passages gain or change signals and research packages get new IDs.",
+    "reproduction": "Actions run 51288825515, job 158435590649, step Render legal research assignments. Locally: scripts/legal-json.py, legal-knowledge.py extract and aggregate, legal-review.py queue, then legal-research-markdown.py --check with the committed research order.",
+    "impact": "The workflow is red on main and on every legal tooling pull request, which hides real drift. Published assignments must not be refreshed to work around it.",
+    "evidenceRequestIds": [
+      "fr-0eb0335a-7d90-4551-a6a7-29c3974a08c4"
+    ]
+  },
+  "baseCommit": "26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+  "createdAt": "2026-12-23T08:55:38Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
