@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-61779bd6-3451-4b2a-b778-b3f7c63db6b2",
+  "sessionId": "claude-20261223-au947",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 925,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-3e295d8419adcd09ad83b464",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-au947"
+      },
+      "baseCommit": "a1f9f61bc6e6c8c8d8056e529e4ddf469850c974",
+      "startedAt": "2026-12-23T15:13:44Z",
+      "completedAt": "2026-12-23T15:16:56Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarel-2010",
+          "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+        },
+        {
+          "sourceId": "eu-fgas-certification-implementing-regulation-2024-2215",
+          "sourceSha256": "0eede0e3909826714cc529ceee12944288d8142020b32a5bc4d92a9f6c6f2591"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        }
+      ],
+      "assigned": [
+        "lk-aadae1ff-9227-46c7-9e8e-b62b49af13da"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at a1f9f61bc6e6c8c8d8056e529e4ddf469850c974",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at a1f9f61bc6e6c8c8d8056e529e4ddf469850c974",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.7
+        }
+      ],
+      "items": [
+        {
+          "propositionId": "lk-aadae1ff-9227-46c7-9e8e-b62b49af13da",
+          "inputSha256": "bc3161f9cced790c820054f8ec97bee109a3a6d5d8d9c8a5bade74b95ac91e86",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "explanation": "VLAREL art. 33, \u00a7 2 (wording from 1 January 2011, no end date in the archive) says that the requirements on the use of equipment and material do not apply to service providers established in another EEA member state or in another Belgian region, if the good quality of the tasks is not compromised. Art. 53/7, 6\u00b0, with annex 21 is such a requirement: it is one of the special use requirements ('gebruikseisen') and it prescribes the equipment to be available during the work. Companies from another region or EEA state with a valid certificate are recognised by operation of law (art. 32, \u00a7 2, first subparagraph, 12\u00b0, b)), so they fall within the record's actor. The record states the duty for every recognised refrigeration company, has no exception, and its limitations do not mention art. 33, \u00a7 2. It therefore says too much for, for example, a company established in Brussels or Wallonia that works in Flanders.",
+              "proposedCorrection": "Add an exception quoting art. 33, \u00a7 2 from passage p-1f4fd8383f69e5caead85efd, including its quality proviso; make the title subject to it; and state that the text does not say who judges the proviso or how (UNKNOWN)."
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "explanation": "The limitation reads 'cat. I' to 'cat. IV' as the certificate categories of arts. 6, 2\u00b0, e), and 40/1, 1\u00b0. Art. 40/1, 1\u00b0 defines them by reference to art. 3(2) of Implementing Regulation (EU) 2015/2067. Art. 11 of Implementing Regulation (EU) 2024/2215 repealed that regulation, and art. 10 provides for holders of the old categories to upgrade to certificates A1, A2, D and E. Annex 21 itself does not mention those certificates. The record does not say that the minimum equipment for a technician with only a new-type certificate is not stated in annex 21.",
+              "proposedCorrection": "Add to the limitation that annex 21 names only categories I to IV, that Implementing Regulation (EU) 2024/2215 (arts. 10 and 11) replaced the regulation that defines them, and that the equipment list for holders of only a new-type certificate is UNKNOWN."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2c390905117a6255981c1902",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 53/7 heading and actor; e1 and e2 match."
+            },
+            {
+              "passageId": "p-5b20cf43ad91d55180370518",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 53/7, 6\u00b0; e3 matches."
+            },
+            {
+              "passageId": "p-16e9d3ca9cba3292df37f583",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex 21 heading and first three rows; e4 to e8 and e19 match."
+            },
+            {
+              "passageId": "p-ee93d5869b05ba42c4aeac54",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Annex 21, remaining ten rows; e9 to e18 match."
+            },
+            {
+              "passageId": "p-1f4fd8383f69e5caead85efd",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 33, \u00a7 2: derogation missing from the record (f1)."
+            },
+            {
+              "passageId": "p-526068b0af03f07f67f4407e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 32, \u00a7 2, 12\u00b0: recognition by operation of law, including companies certified in another region or EEA state."
+            },
+            {
+              "passageId": "p-e9fe6adf8511efc897f52738",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 6, 7\u00b0, b), wording until 10 December 2026."
+            },
+            {
+              "passageId": "p-0783415fc995ea87fa41d188",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 6, 7\u00b0, b), wording from 11 December 2026: same category."
+            },
+            {
+              "passageId": "p-97f81b3139c4262e6cef0788",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 25/4: separate recognition condition on available instruments; not a duplicate."
+            },
+            {
+              "passageId": "p-c2e52a9041e9e6698f0693f9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 40/1, 1\u00b0: categories I to IV."
+            },
+            {
+              "passageId": "p-f0d236e06666ddf4412072d2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "VLAREM II art. 5.16.3.3, \u00a7 1bis: work that requires recognition, and its exemptions."
+            },
+            {
+              "passageId": "p-fde56b28a1cff9f1f50d0f17",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation 2024/2215, art. 10 (f2)."
+            },
+            {
+              "passageId": "p-5d04eb0b383c6b31cff47666",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Regulation 2024/2215, art. 11 (f2)."
+            }
+          ],
+          "unreadSources": [
+            "Authentic text in the Belgian Official Gazette of VLAREL art. 53/7 and annex 21 and their amending decrees: not read."
+          ],
+          "notes": "Confirmed: actor, modality, the action, all 13 rows of annex 21 with their categories, the quantities and the start dates agree with the archived text. The live Codex Vlaanderen open data, read on 23 December 2026 (article versions 1458676, 1387539 and 1166185), shows the same category columns, the same art. 53/7, 6\u00b0, and the same art. 33, \u00a7 2, without end dates; it is not archived and is not evidence here. The calibration interval stays UNKNOWN, as recorded. The record is atomic. Independence: no conclusion on this digest was seen before this judgment. After finding art. 33, \u00a7 2, the reviewer opened record lk-941b97a1, which carries the same derogation for art. 40 and mentions an earlier finding on that other record."
+        }
+      ]
+    }
+  },
+  "baseCommit": "a1f9f61bc6e6c8c8d8056e529e4ddf469850c974",
+  "createdAt": "2026-12-23T15:16:56Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
