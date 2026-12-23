@@ -1134,6 +1134,8 @@ export const pagesFr: PageMessages = {
   'chain.recordClauseFor': 'Enregistrer la clause d’instructions pour {name}',
   'chain.clauseHint':
     'Donner des instructions aux travailleurs d’un autre employeur n’est permis que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Cochez la clause sur un contrat auquel votre entreprise est partie, et un message à l’équipe adressé aux travailleurs de cette entreprise n’affiche plus la remarque. Flie ne lit aucun contrat et ne décide rien ; ceci n’a pas été vérifié par un spécialiste.',
+  'chain.clauseCouncil':
+    'Selon ce contrat, votre entreprise donne les instructions ; elle informe donc sans délai son conseil d’entreprise de l’existence du contrat. À défaut de conseil d’entreprise, il s’agit du comité pour la prévention et la protection au travail et, à défaut de comité, des membres de la délégation syndicale. Un membre du conseil d’entreprise qui le demande reçoit une copie de la partie qui détermine les instructions ; si votre entreprise la refuse, le contrat est réputé ne pas exister (loi du 24 juillet 1987, art. 31, § 1er). Flie n’informe personne et n’enregistre pas que cela a été fait.',
   'chain.recordDeclaration': 'Enregistrer la déclaration',
   'chain.add': 'Ajouter une entreprise',
   'chain.role': 'Rôle',
@@ -2960,6 +2962,11 @@ export const pagesFr: PageMessages = {
   'planLending.noteHint':
     "Une note de mise à disposition enregistre l'entreprise utilisatrice, le premier et le dernier jour et, si vous l'avez, la référence de l'autorisation préalable du fonctionnaire ou de l'avertissement de l'utilisateur (art. 32, § 1). Elle répond à cette question pour les jours qu'elle couvre. Flie ne vérifie aucune autorisation et ne garde aucune copie de l'écrit demandé par l'art. 32, § 2. Seuls les administrateurs voient ces notes ; le travailleur les retrouve dans l'export de ses données personnelles.",
   'planLending.openChain': 'Ouvrir les chaînes des projets dans Chantiers',
+  'planInstructions.title': 'Travailleurs d’une autre entreprise dans ce planning',
+  'planInstructions.item':
+    '{site} : {employer}, travailleurs planifiés : {count}, du {from} au {to}.',
+  'planInstructions.rule':
+    'Aucun contrat des chaînes de projet de ces chantiers auquel votre entreprise est partie n’indique qu’il détermine les instructions que vous pouvez donner à ces travailleurs. Un planning peut être une telle instruction. Les instructions aux travailleurs d’un autre employeur ne sont permises que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Vous pouvez enregistrer la clause dans la chaîne du projet. Vous pouvez quand même publier le planning ; Flie ne décide rien, et ceci n’a pas été vérifié par un spécialiste.',
   'mySafety.title': 'Mes qualifications de sécurité',
   'mySafety.hint':
     'Telles que votre entreprise les a enregistrées. Demandez au bureau si quelque chose est faux ou manque.',

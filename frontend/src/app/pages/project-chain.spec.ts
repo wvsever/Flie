@@ -289,5 +289,33 @@ describe('ProjectChain', () => {
     });
     await settle(fixture);
     expect(text()).toContain('Instructions clause: recorded (20 Nov 2026 · Contract SYN-7).');
+    // The company did not hire this party here, so the works council line is not for it.
+    expect(text()).not.toContain('tells its works council');
+  });
+
+  // ADR 0047 amendment of 23 December 2026: art. 31, § 1, on the works council.
+  it('names the works council on a clause of a party the company itself hired', async () => {
+    const chain = (instructionsClause: boolean) => [
+      party({}),
+      party({
+        id: 'm',
+        parentId: 'c',
+        role: 'main-contractor',
+        name: 'Synthetic Builders',
+        ownCompany: true,
+        declarationStatus: 'not-declared',
+      }),
+      party({
+        id: 'p',
+        parentId: 'm',
+        role: 'subcontractor',
+        name: 'Plastering',
+        declarationStatus: 'not-declared',
+        instructionsClause,
+      }),
+    ];
+    const recorded = await render(chain(true));
+    expect(recorded.text()).toContain('tells its works council about the contract without delay');
+    expect(recorded.text()).toContain('members of the union delegation');
   });
 });

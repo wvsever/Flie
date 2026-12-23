@@ -64,6 +64,18 @@ test('the art. 31 note shows before a crew message until the chain records the c
           startsOn: '2026-01-05',
         });
         statuses.push(worker.status, assignment.status);
+        if (employerId === ownId) continue;
+        const shift = await post('/api/v1/plan/shifts', {
+          id: crypto.randomUUID(),
+          workerId: worker.body.id,
+          worksiteId: siteId,
+          date: new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+            new Date(),
+          ),
+          startsAt: '07:00',
+          endsAt: '15:00',
+        });
+        statuses.push(shift.status);
       }
       const supervisor = await post(`/api/v1/worksites/${siteId}/assignments`, {
         workerId: samId,
@@ -105,6 +117,15 @@ test('the art. 31 note shows before a crew message until the chain records the c
   await section.getByRole('button', { name: 'Send to the crew' }).click();
   await expect(section.getByRole('status')).toContainText('Sent to 4 people.');
 
+  // The Plan page says the same before publishing (ADR 0047 amendment of 23 December 2026).
+  await admin.goto('/plan');
+  const planned = admin
+    .getByRole('region', { name: 'Another company’s workers on this plan' })
+    .getByRole('listitem')
+    .filter({ hasText: `Plastering ${tag} (demo), workers planned: 2` });
+  await expect(planned).toHaveCount(1);
+  await expectNoAxeViolations(admin);
+
   // Sam supervises this site: he sees the same note; for a site he does not supervise the read
   // is refused like the messages themselves.
   const samContext = await browser.newContext();
@@ -142,6 +163,8 @@ test('the art. 31 note shows before a crew message until the chain records the c
   await contract.getByRole('button', { name: 'Save' }).click();
   await expect(contract).toContainText('Instructions clause: recorded (');
   await expect(contract).toContainText('Contract SYN-7');
+  // The company hired the plasterer and gives the instructions, so its works council is named.
+  await expect(contract).toContainText('tells its works council about the contract');
   await expectNoAxeViolations(admin);
 
   // Wait for the crew read itself, so the absence of the note is not checked too early.
@@ -150,6 +173,14 @@ test('the art. 31 note shows before a crew message until the chain records the c
   expect((await read).status()).toBe(200);
   await expect(sam.getByRole('region', { name: 'Crew messages' })).toBeVisible();
   await expect(sam.getByRole('region', { name: 'Crew messages' }).getByRole('note')).toHaveCount(0);
+
+  const chain = admin.waitForResponse((response) =>
+    /\/projects\/[^/]+\/chain$/.test(response.url()),
+  );
+  await admin.goto('/plan');
+  await chain;
+  await expect(admin.getByRole('region', { name: 'Ready to start' })).toBeVisible();
+  await expect(planned).toHaveCount(0);
 
   expect(problems).toEqual([]);
   await adminContext.close();
