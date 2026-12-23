@@ -283,6 +283,11 @@ export type RouteId =
   | 'quotations.create'
   | 'quotation.get'
   | 'quotation.revisions.create'
+  // Private-customer contract checks and the ten-year insurance (BC24, ADR 0087).
+  | 'quotation.contractChecks.get'
+  | 'quotation.contractChecks.save'
+  | 'liabilityInsurance.get'
+  | 'liabilityInsurance.save'
   | 'quotationRevision.save'
   | 'quotationRevision.move'
   | 'lendingNotes.list'
@@ -614,6 +619,14 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/quotations', methods: { GET: 'quotations.list', POST: 'quotations.create' } },
   { path: '/quotations/:id', methods: { GET: 'quotation.get' } },
   { path: '/quotations/:id/revisions', methods: { POST: 'quotation.revisions.create' } },
+  {
+    path: '/quotations/:id/contract-checks',
+    methods: { GET: 'quotation.contractChecks.get', PUT: 'quotation.contractChecks.save' },
+  },
+  {
+    path: '/liability-insurance',
+    methods: { GET: 'liabilityInsurance.get', PUT: 'liabilityInsurance.save' },
+  },
   { path: '/quotation-revisions/:id', methods: { PUT: 'quotationRevision.save' } },
   { path: '/quotation-revisions/:id/state', methods: { PUT: 'quotationRevision.move' } },
   // Lending notes (BC26, ADR 0047 amendment): administrators only.

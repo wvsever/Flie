@@ -369,6 +369,8 @@ export interface DemoText {
     readonly excavator: string;
     readonly skip: string;
     readonly extraWall: string;
+    /** The company's invented ten-year liability insurer (BC24, ADR 0087). */
+    readonly insurer: string;
   };
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
@@ -578,6 +580,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       excavator: 'Minigraver met bestuurder (demo)',
       skip: 'Container puin, forfait (demo)',
       extraWall: 'Extra wand betegelen (demo)',
+      insurer: 'Verzekeraar Voorbeeld (demo)',
     },
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
@@ -781,6 +784,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       excavator: 'Mini-pelle avec conducteur (démo)',
       skip: 'Conteneur gravats, forfait (démo)',
       extraWall: 'Carreler un mur supplémentaire (démo)',
+      insurer: 'Assureur Exemple (démo)',
     },
     receipts: {
       parking: 'Parking près du chantier (démo)',

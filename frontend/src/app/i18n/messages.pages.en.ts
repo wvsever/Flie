@@ -983,6 +983,152 @@ export const pagesEn = {
   'quotes.error.open': 'Another version is still open. Finish it first.',
   'quotes.error.noLines': 'Save at least one line before sending.',
   'quotes.error.invalid': 'A field is not valid. Check the lines and try again.',
+  'contract.title': 'Private customer: contract checks',
+  'contract.intro':
+    'For a contract with a private customer. Advice from the law texts named below, not checked by a lawyer. Nothing here stops the quotation or an invoice.',
+  'contract.unrecorded': 'Not recorded',
+  'contract.answer.yes': 'Yes',
+  'contract.answer.no': 'No',
+  'contract.answer.adviser': 'Ask the adviser',
+  'contract.article': 'art. {article}',
+  'contract.tone.warn': 'Check this',
+  'contract.tone.ask': 'Not known',
+  'contract.tone.ok': 'In order',
+  'contract.tone.info': 'Good to know',
+  'contract.source.insurance': 'Act of 31 May 2017 on ten-year liability insurance',
+  'contract.source.breyne': 'Breyne Act of 9 July 1971',
+  'contract.source.breyne-decree': 'Royal decree of 21 October 1971',
+  'contract.source.consumer': 'Economic Law Code',
+  'contract.fact.architectRequired': 'Works on a home that need an architect by law',
+  'contract.hint.architectRequired':
+    'For a home in Belgium. The architect or the municipality can tell.',
+  'contract.fact.breyne': 'Housing contract under the Breyne Act',
+  'contract.hint.breyne':
+    'Building or supplying a home the customer starts paying before it is finished. Renovation or extension only when the contract also transfers ownership and the works cost at least 80% of the sale price and more than €18,600 (royal decree of 21 October 1971, art. 1, § 5).',
+  'contract.fact.offPremises': 'Signed away from your premises',
+  'contract.hint.offPremises':
+    'For example at the customer’s home, or agreed there and signed right after.',
+  'contract.fact.newOrConverted': 'New building or substantial conversion',
+  'contract.hint.newOrConverted':
+    'The Code does not say when a conversion is substantial. When in doubt, ask your adviser.',
+  'contract.fact.depositCents': 'Deposit asked at signing (€, tax included)',
+  'contract.fact.worksDoneCents': 'Value of the works done so far (€, tax included)',
+  'contract.fact.askedCents': 'Asked so far, deposit included (€, tax included)',
+  'contract.fact.guarantee': 'Guarantee for the customer',
+  'contract.guarantee.deposit': '5% security: we meet the contractor recognition requirements',
+  'contract.guarantee.completion': 'Completion guarantee: we do not meet them',
+  'contract.fact.signedOn': 'Contract signed on',
+  'contract.fact.conditionMetOn': 'Learned that the suspensive condition was met on',
+  'contract.fact.guaranteeProofOn': 'Proof of the guarantee given on',
+  'contract.fact.certificateGivenOn': 'Insurance certificate given on',
+  'contract.fact.provisionalOn': 'Provisional acceptance deed signed on',
+  'contract.fact.firstReleaseOn': 'Release of the first half asked on',
+  'contract.fact.finalOn': 'Final acceptance deed signed on',
+  'contract.fact.secondReleaseOn': 'Release of the second half asked on',
+  'contract.items.title': 'What the contract must hold',
+  'contract.item.present': 'In the contract',
+  'contract.item.missing': 'Missing',
+  'contract.item.owner': 'Who owns the land and the existing buildings',
+  'contract.item.permit':
+    'Date and conditions of the building permit, or the condition of obtaining it',
+  'contract.item.financing':
+    'Whether the contract depends on the customer’s financing, for at most three months',
+  'contract.item.description': 'Exact description of the private and common parts',
+  'contract.item.plans': 'Plans and detailed specifications, signed by an architect, as an annex',
+  'contract.item.price': 'Total price, how it is paid, and that it can be revised',
+  'contract.item.subsidies':
+    'The regional housing subsidies, with their basic conditions as an annex',
+  'contract.item.term': 'Start date, term, and compensation for delay of at least a normal rent',
+  'contract.item.acceptance': 'How acceptance takes place',
+  'contract.item.fifteen-days':
+    'That both parties have known these details and documents for fifteen days',
+  'contract.item.nullity':
+    'The right to invoke nullity in a separate paragraph in bold, with the full text of arts. 7 and 12',
+  'contract.save': 'Save checks',
+  'contract.saved': 'Checks saved.',
+  'contract.stale':
+    'Someone changed this in the meantime. It has been read again; check it and save once more.',
+  'contract.badAmount':
+    'Type amounts as euros with at most two decimals, for example 1250 or 1250,50.',
+  'contract.note.architect-ask':
+    'Not known whether an architect is required, so not known whether the contract must name your ten-year insurance. Ask the architect or your adviser.',
+  'contract.note.architect-no': 'No architect required: this Act asks no insurance mention.',
+  'contract.note.insurance-missing':
+    'Every contractual document must name the insurer, its enterprise number and the policy number. Your insurance is not recorded yet.',
+  'contract.note.insurance-mention':
+    'Printed on the customer copy: {insurer}, enterprise number {number}, policy {policy}. Put it on every other contractual document too.',
+  'contract.note.certificate-due':
+    'Give the insurance certificate to the customer and the architect before the works start.',
+  'contract.note.certificate-given':
+    'Insurance certificate given on {date}. Keep a copy on the site.',
+  'contract.note.breyne-ask':
+    'Not known whether the Breyne Act applies, so the checklist is unknown. Ask your adviser before the customer signs or pays.',
+  'contract.note.breyne-no': 'Recorded as not a Breyne contract: no checklist.',
+  'contract.note.items-missing': 'Missing from the contract: {items}.',
+  'contract.note.items-unknown': 'Not checked yet: {items}.',
+  'contract.note.items-complete': 'Every item of the checklist is recorded as in the contract.',
+  'contract.note.deposit-high':
+    'The deposit of {deposit} is more than 5% of the total price, which is {limit}.',
+  'contract.note.deposit-ok':
+    'The deposit of {deposit} is within 5% of the total price, which is {limit}.',
+  'contract.note.deposit-unknown':
+    'Deposit not compared yet. It may be at most 5% of the total price: {limit} for this version.',
+  'contract.note.claim-high':
+    'You asked {asked} in total, more than the {done} of works done. Partial payments may not exceed the price of the works done.',
+  'contract.note.claim-ok': 'You asked {asked} in total, within the {done} of works done.',
+  'contract.note.claim-unknown':
+    'Type the value of the works done to compare it with what you asked. Partial payments may not exceed it.',
+  'contract.note.guarantee-ask':
+    'Choose the guarantee: 5% security when you meet the contractor recognition requirements for these works, otherwise a completion guarantee.',
+  'contract.note.guarantee-deposit':
+    'Security of 5% of the building price, rounded up to the next thousand, with the Deposit and Consignment Office. Half is released at each acceptance.',
+  'contract.note.guarantee-completion':
+    'A credit institution, mortgage company or insurer stands surety for finishing the works.',
+  'contract.note.proof-unknown':
+    'The customer gets proof of the guarantee within 30 days of signing. Type the day of signing to see the last day.',
+  'contract.note.proof-due': 'Give the customer proof of the guarantee by {due}.',
+  'contract.note.proof-overdue': 'The proof of the guarantee was due by {due} and is not recorded.',
+  'contract.note.proof-given': 'Proof of the guarantee given on {date}.',
+  'contract.note.proof-late': 'Proof of the guarantee given on {date}, after the last day, {due}.',
+  'contract.note.acceptance-deed':
+    'Provisional and final acceptance are proved only by a written deed drawn up by both parties.',
+  'contract.note.final-from':
+    'Final acceptance from {from} at the earliest, one year after the provisional one.',
+  'contract.note.final-early':
+    'Final acceptance on {date} is too early: a year after the provisional one is {from}.',
+  'contract.note.release-first':
+    'The customer releases the first half of the security by {due}, 15 days after your request.',
+  'contract.note.release-second':
+    'The customer releases the second half of the security by {due}, 15 days after your request.',
+  'contract.note.completion-ends': 'The completion guarantee ends at provisional acceptance.',
+  'contract.note.premises-ask':
+    'Not known where the contract is signed, so not known whether the customer can withdraw. Ask your adviser when in doubt.',
+  'contract.note.premises-no':
+    'Signed at your premises: the withdrawal right for contracts signed elsewhere does not come in.',
+  'contract.note.withdrawal-ask':
+    'Not known whether this is a new building or a substantial conversion, so not known whether the customer can withdraw. Ask your adviser before signing.',
+  'contract.note.withdrawal-none':
+    'No withdrawal text: there is no withdrawal right for a new building or a substantial conversion. Tell the customer so before signing.',
+  'contract.note.withdrawal-applies':
+    'The customer can withdraw within 14 days. Give the withdrawal information and the model form before signing; without them the customer has 12 months more. Urgent repairs the customer called you for are an exception.',
+  'contract.note.withdrawal-until':
+    'Signed: the customer can withdraw up to and including {date}, for a contract for services.',
+  'contract.copy.insurance':
+    'Ten-year liability insurance: {insurer}, enterprise number {number}, policy number {policy}.',
+  'contract.copy.dutchOnly':
+    'The withdrawal text below is the official Dutch model; Flie holds no official French text. For a customer who reads another language, use the official model in that language. Fill in the dotted lines by hand.',
+  'contract.insurance.title': 'Ten-year liability insurance',
+  'contract.insurance.intro':
+    'Typed once, as on your certificate. A quotation for works on a home that need an architect names it.',
+  'contract.insurance.name': 'Insurer',
+  'contract.insurance.number': 'Insurer’s enterprise number',
+  'contract.insurance.policy': 'Policy number',
+  'contract.insurance.numberDoubt':
+    'This is not a valid Belgian enterprise number. Check it on your certificate; a foreign insurer may have another number.',
+  'contract.insurance.save': 'Save insurance',
+  'contract.insurance.saved': 'Insurance saved.',
+  'contract.insurance.incomplete': 'Fill in the insurer, its number and the policy number.',
+  'contract.insurance.link': 'Record it on Quotations',
   'signature.title': 'Customer signature',
   'signature.ask': 'Ask the customer to sign',
   'signature.signedBy': 'Signed by {name}',

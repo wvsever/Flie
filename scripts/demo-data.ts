@@ -2230,8 +2230,13 @@ async function lendingChain(): Promise<number> {
  * hours and a lump sum, sent and accepted, so it is the project budget; then an amendment in
  * draft that adds a wall to tile with no cost estimate yet, so the margin shows unknown while the
  * accepted version stays as it was. Invented amounts; nothing is sent to anyone.
+ *
+ * Its contract checks (BC24, ADR 0087): an architect is required, so the invented ten-year
+ * insurance is named; signed at the customer's home and no substantial conversion, so the
+ * withdrawal text is printed; and whether the Breyne Act applies is left to the adviser.
  */
 async function quotation(): Promise<{
+  checks: number;
   revisions: number;
   budget: boolean;
   codes: { readonly standard: string; readonly renovation: string };
@@ -2323,7 +2328,26 @@ async function quotation(): Promise<{
     'GET',
     `/quotations/${id}`,
   );
+  await api('admin', 'PUT', '/liability-insurance', {
+    version: 0,
+    insurerName: text.quotation.insurer,
+    insurerNumber: '0123.456.749',
+    policyNumber: 'DEMO-10-0001',
+  });
+  const { version: checks } = await api<{ version: number }>(
+    'admin',
+    'PUT',
+    `/quotations/${id}/contract-checks`,
+    {
+      version: 0,
+      architectRequired: 'yes',
+      breyne: 'adviser',
+      offPremises: 'yes',
+      newOrConverted: 'no',
+    },
+  );
   return {
+    checks,
     revisions: detail.revisions.length,
     budget: detail.budgetRevisionId === first,
     codes: { standard, renovation },
@@ -4351,6 +4375,10 @@ async function main(): Promise<void> {
       [
         'a quotation for the house: version 1 accepted as the budget, version 2 in draft',
         quoted.revisions === 2 && quoted.budget,
+      ],
+      [
+        "that quotation's contract checks, with the company's ten-year insurance",
+        quoted.checks === 1,
       ],
       [
         'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',

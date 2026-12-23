@@ -1013,6 +1013,159 @@ export const pagesFr: PageMessages = {
   'quotes.error.open': 'Une autre version est encore ouverte. Terminez-la d’abord.',
   'quotes.error.noLines': 'Enregistrez au moins une ligne avant d’envoyer.',
   'quotes.error.invalid': 'Un champ n’est pas valide. Vérifiez les lignes et réessayez.',
+  'contract.title': 'Client particulier : contrôle du contrat',
+  'contract.intro':
+    'Pour un contrat avec un client particulier. Conseils tirés des textes de loi cités ci-dessous, non vérifiés par un juriste. Rien ici ne bloque le devis ni une facture.',
+  'contract.unrecorded': 'Non renseigné',
+  'contract.answer.yes': 'Oui',
+  'contract.answer.no': 'Non',
+  'contract.answer.adviser': 'Demander au conseiller',
+  'contract.article': 'art. {article}',
+  'contract.tone.warn': 'À vérifier',
+  'contract.tone.ask': 'Inconnu',
+  'contract.tone.ok': 'En ordre',
+  'contract.tone.info': 'Bon à savoir',
+  'contract.source.insurance': 'Loi du 31 mai 2017 sur l’assurance de la responsabilité décennale',
+  'contract.source.breyne': 'Loi Breyne du 9 juillet 1971',
+  'contract.source.breyne-decree': 'Arrêté royal du 21 octobre 1971',
+  'contract.source.consumer': 'Code de droit économique',
+  'contract.fact.architectRequired':
+    'Travaux à une habitation pour lesquels un architecte est légalement obligatoire',
+  'contract.hint.architectRequired':
+    'Pour une habitation en Belgique. L’architecte ou la commune peut le dire.',
+  'contract.fact.breyne': 'Contrat de construction soumis à la loi Breyne',
+  'contract.hint.breyne':
+    'Construire ou fournir une habitation que le client commence à payer avant l’achèvement. Transformation ou agrandissement seulement si le contrat transfère aussi la propriété et si les travaux coûtent au moins 80 % du prix de vente et plus de 18 600 € (arrêté royal du 21 octobre 1971, art. 1er, § 5).',
+  'contract.fact.offPremises': 'Signé en dehors de votre établissement',
+  'contract.hint.offPremises':
+    'Par exemple au domicile du client, ou convenu là et signé juste après.',
+  'contract.fact.newOrConverted': 'Construction neuve ou transformation importante',
+  'contract.hint.newOrConverted':
+    'Le Code ne dit pas quand une transformation est importante. En cas de doute, demandez à votre conseiller.',
+  'contract.fact.depositCents': 'Acompte demandé à la signature (€, TVA comprise)',
+  'contract.fact.worksDoneCents': 'Valeur des travaux exécutés à ce jour (€, TVA comprise)',
+  'contract.fact.askedCents': 'Demandé à ce jour, acompte compris (€, TVA comprise)',
+  'contract.fact.guarantee': 'Garantie pour le client',
+  'contract.guarantee.deposit':
+    'Cautionnement de 5 % : nous répondons aux exigences de l’agréation des entrepreneurs',
+  'contract.guarantee.completion': 'Garantie d’achèvement : nous n’y répondons pas',
+  'contract.fact.signedOn': 'Contrat signé le',
+  'contract.fact.conditionMetOn': 'Appris la réalisation de la condition suspensive le',
+  'contract.fact.guaranteeProofOn': 'Preuve de la garantie remise le',
+  'contract.fact.certificateGivenOn': 'Attestation d’assurance remise le',
+  'contract.fact.provisionalOn': 'Acte de réception provisoire signé le',
+  'contract.fact.firstReleaseOn': 'Libération de la première moitié demandée le',
+  'contract.fact.finalOn': 'Acte de réception définitive signé le',
+  'contract.fact.secondReleaseOn': 'Libération de la seconde moitié demandée le',
+  'contract.items.title': 'Ce que le contrat doit contenir',
+  'contract.item.present': 'Dans le contrat',
+  'contract.item.missing': 'Manquant',
+  'contract.item.owner': 'Le propriétaire du terrain et des constructions existantes',
+  'contract.item.permit': 'Date et conditions du permis de bâtir, ou la condition de son obtention',
+  'contract.item.financing':
+    'Si le contrat dépend du financement du client, pendant trois mois au plus',
+  'contract.item.description': 'Description précise des parties privatives et communes',
+  'contract.item.plans':
+    'Plans et cahiers des charges détaillés, signés par un architecte, en annexe',
+  'contract.item.price':
+    'Prix total, modalités de paiement et mention que le prix peut être révisé',
+  'contract.item.subsidies':
+    'Les aides régionales au logement, avec leurs conditions de base en annexe',
+  'contract.item.term': 'Date de début, délai et indemnité de retard d’au moins un loyer normal',
+  'contract.item.acceptance': 'Mode de réception des travaux',
+  'contract.item.fifteen-days':
+    'Que les deux parties connaissent ces données et documents depuis quinze jours',
+  'contract.item.nullity':
+    'Le droit d’invoquer la nullité dans un alinéa distinct en gras, avec le texte intégral des art. 7 et 12',
+  'contract.save': 'Enregistrer le contrôle',
+  'contract.saved': 'Contrôle enregistré.',
+  'contract.stale':
+    'Quelqu’un a modifié ceci entre-temps. Les données ont été relues ; vérifiez-les et enregistrez à nouveau.',
+  'contract.badAmount':
+    'Saisissez les montants en euros avec deux décimales au plus, par exemple 1250 ou 1250,50.',
+  'contract.note.architect-ask':
+    'On ne sait pas si un architecte est obligatoire, ni donc si le contrat doit mentionner votre assurance décennale. Demandez à l’architecte ou à votre conseiller.',
+  'contract.note.architect-no':
+    'Pas d’architecte obligatoire : cette loi n’exige aucune mention de l’assurance.',
+  'contract.note.insurance-missing':
+    'Tout document contractuel doit mentionner l’assureur, son numéro d’entreprise et le numéro de police. Votre assurance n’est pas encore renseignée.',
+  'contract.note.insurance-mention':
+    'Imprimé sur l’exemplaire du client : {insurer}, numéro d’entreprise {number}, police {policy}. Indiquez-le aussi sur tout autre document contractuel.',
+  'contract.note.certificate-due':
+    'Remettez l’attestation d’assurance au client et à l’architecte avant le début des travaux.',
+  'contract.note.certificate-given':
+    'Attestation d’assurance remise le {date}. Gardez-en un exemplaire sur le chantier.',
+  'contract.note.breyne-ask':
+    'On ne sait pas si la loi Breyne s’applique ; la liste de contrôle est donc inconnue. Demandez à votre conseiller avant que le client signe ou paie.',
+  'contract.note.breyne-no': 'Renseigné comme contrat hors loi Breyne : pas de liste de contrôle.',
+  'contract.note.items-missing': 'Manque au contrat : {items}.',
+  'contract.note.items-unknown': 'Pas encore vérifié : {items}.',
+  'contract.note.items-complete':
+    'Chaque point de la liste est renseigné comme présent dans le contrat.',
+  'contract.note.deposit-high': 'L’acompte de {deposit} dépasse 5 % du prix total, soit {limit}.',
+  'contract.note.deposit-ok':
+    'L’acompte de {deposit} ne dépasse pas 5 % du prix total, soit {limit}.',
+  'contract.note.deposit-unknown':
+    'Acompte pas encore comparé. Il est limité à 5 % du prix total : {limit} pour cette version.',
+  'contract.note.claim-high':
+    'Vous avez demandé {asked} au total, plus que les {done} de travaux exécutés. Les paiements partiels ne peuvent dépasser le prix des travaux exécutés.',
+  'contract.note.claim-ok':
+    'Vous avez demandé {asked} au total, dans la limite des {done} de travaux exécutés.',
+  'contract.note.claim-unknown':
+    'Saisissez la valeur des travaux exécutés pour la comparer à ce que vous avez demandé. Les paiements partiels ne peuvent la dépasser.',
+  'contract.note.guarantee-ask':
+    'Choisissez la garantie : un cautionnement de 5 % si vous répondez, pour ces travaux, aux exigences de l’agréation des entrepreneurs, sinon une garantie d’achèvement.',
+  'contract.note.guarantee-deposit':
+    'Cautionnement de 5 % du prix du bâtiment, arrondi au millier supérieur, auprès de la Caisse des Dépôts et Consignations. La moitié est libérée à chaque réception.',
+  'contract.note.guarantee-completion':
+    'Un établissement de crédit, une entreprise hypothécaire ou un assureur se porte caution de l’achèvement des travaux.',
+  'contract.note.proof-unknown':
+    'Le client reçoit la preuve de la garantie dans les 30 jours de la signature. Saisissez le jour de la signature pour voir le dernier jour.',
+  'contract.note.proof-due': 'Remettez au client la preuve de la garantie au plus tard le {due}.',
+  'contract.note.proof-overdue':
+    'La preuve de la garantie était attendue pour le {due} et n’est pas renseignée.',
+  'contract.note.proof-given': 'Preuve de la garantie remise le {date}.',
+  'contract.note.proof-late':
+    'Preuve de la garantie remise le {date}, après le dernier jour, le {due}.',
+  'contract.note.acceptance-deed':
+    'Les réceptions provisoire et définitive ne se prouvent que par un acte écrit et contradictoire.',
+  'contract.note.final-from':
+    'Réception définitive au plus tôt le {from}, un an après la réception provisoire.',
+  'contract.note.final-early':
+    'La réception définitive le {date} est trop tôt : un an après la réception provisoire, c’est le {from}.',
+  'contract.note.release-first':
+    'Le client libère la première moitié du cautionnement au plus tard le {due}, 15 jours après votre demande.',
+  'contract.note.release-second':
+    'Le client libère la seconde moitié du cautionnement au plus tard le {due}, 15 jours après votre demande.',
+  'contract.note.completion-ends': 'La garantie d’achèvement prend fin à la réception provisoire.',
+  'contract.note.premises-ask':
+    'On ne sait pas où le contrat est signé, ni donc si le client peut se rétracter. En cas de doute, demandez à votre conseiller.',
+  'contract.note.premises-no':
+    'Signé dans votre établissement : le droit de rétractation des contrats signés ailleurs ne joue pas.',
+  'contract.note.withdrawal-ask':
+    'On ne sait pas s’il s’agit d’une construction neuve ou d’une transformation importante, ni donc si le client peut se rétracter. Demandez à votre conseiller avant la signature.',
+  'contract.note.withdrawal-none':
+    'Pas de texte de rétractation : il n’y a pas de droit de rétractation pour une construction neuve ou une transformation importante. Informez-en le client avant la signature.',
+  'contract.note.withdrawal-applies':
+    'Le client peut se rétracter dans les 14 jours. Remettez l’information sur la rétractation et le formulaire type avant la signature ; sans eux, le client a 12 mois de plus. Les réparations urgentes pour lesquelles le client vous a appelé sont une exception.',
+  'contract.note.withdrawal-until':
+    'Signé : le client peut se rétracter jusqu’au {date} inclus, pour un contrat de services.',
+  'contract.copy.insurance':
+    'Assurance de la responsabilité décennale : {insurer}, numéro d’entreprise {number}, numéro de police {policy}.',
+  'contract.copy.dutchOnly':
+    'Le texte de rétractation ci-dessous est le modèle officiel néerlandais ; Flie ne dispose pas du texte officiel français. Pour un client qui lit une autre langue, utilisez le modèle officiel dans cette langue. Complétez les pointillés à la main.',
+  'contract.insurance.title': 'Assurance de la responsabilité décennale',
+  'contract.insurance.intro':
+    'À saisir une seule fois, comme sur votre attestation. Un devis pour des travaux à une habitation qui exigent un architecte la mentionne.',
+  'contract.insurance.name': 'Assureur',
+  'contract.insurance.number': 'Numéro d’entreprise de l’assureur',
+  'contract.insurance.policy': 'Numéro de police',
+  'contract.insurance.numberDoubt':
+    'Ce n’est pas un numéro d’entreprise belge valable. Vérifiez-le sur votre attestation ; un assureur étranger peut avoir un autre numéro.',
+  'contract.insurance.save': 'Enregistrer l’assurance',
+  'contract.insurance.saved': 'Assurance enregistrée.',
+  'contract.insurance.incomplete': 'Indiquez l’assureur, son numéro et le numéro de police.',
+  'contract.insurance.link': 'La renseigner sous Devis',
   'signature.title': 'Signature du client',
   'signature.ask': 'Faire signer le client',
   'signature.signedBy': 'Signé par {name}',
