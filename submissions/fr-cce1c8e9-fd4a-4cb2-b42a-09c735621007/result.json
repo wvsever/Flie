@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-893504496b3cb3bea4373a41",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-rev875"
+  },
+  "baseCommit": "a6e52ca9f271bd012e63cb070922e967ca7250ec",
+  "startedAt": "2026-12-23T11:26:58Z",
+  "completedAt": "2026-12-23T11:30:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    }
+  ],
+  "assigned": [
+    "lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ac5fdc0b-8ca4-4187-83f3-e5e1487a326e",
+      "inputSha256": "bbca5dcb00d2f3d2dc7b95db8df696a3f6712214993f72150b094adf9b5e173d",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The record states the definition correctly, but it only fixes where ambient air standards are assessed. It gives a company no duty, right or deadline. The limitation about \"artikel III.1-1.2\" is justified: the archived Codex has art. III.1-1, whose second paragraph excludes temporary or mobile construction sites.",
+          "proposedCorrection": "Keep the rejection and the limitation.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d94155f88de956bb924113cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee85cd1a6cdf5056db532c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bbca5dcb00d2f3d2dc7b95db8df696a3f6712214993f72150b094adf9b5e173d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Independent, non-blind review of the three bound passages. They support the definition, the combined workplace exclusion and the date of 11 December 2026.\nThe original review gave commit 53ed176683bd4a9ac3e83834e13741994228c9b4 as its base. In that commit the archived file has SHA-256 2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c, and the three passage rows and the proposition are byte-identical to the current ones. The evidence is therefore reconstructed from history and not inferred from the present index.\nEvidence binding repair ebr-58f8f25ef143c1baada2ce465f03bf6b0bea85cf5d57f5388667d2c30e1b42c5: EQUIVALENT\nThe marker covers only the evidence binding. The authentic Belgian Official Gazette page and later corrections or amendments were not verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a6e52ca9f271bd012e63cb070922e967ca7250ec",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a6e52ca9f271bd012e63cb070922e967ca7250ec",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.9
+    }
+  ],
+  "notes": "Independent, non-blind review for issue #875. The reviewer saw the earlier dispositions and wrote the reconciliation of two of these records in another session today."
+}
