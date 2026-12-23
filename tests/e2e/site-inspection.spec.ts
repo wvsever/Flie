@@ -23,6 +23,7 @@ test('an administrator makes a dossier for each kind of inspection', async ({ pa
   await expect(dossier).toHaveCount(0);
   await make.click();
   await expect(dossier).toContainText('Prior notice');
+  await expect(dossier).toContainText('Global prevention plan');
   await expect(dossier).not.toContainText('Internal working time');
   await expect(dossier).not.toContainText('Limosa');
   await expectNoAxeViolations(page);

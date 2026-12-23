@@ -5193,7 +5193,7 @@ export const pagesEn = {
   'inspection.scope.social':
     'Holds people, employers, hours, posting papers, insurance, basic safety training and risk assessments. Leaves out the prior notice, the coordinator, toolbox talks and other qualifications.',
   'inspection.scope.well-being':
-    'Holds people, employers, safety qualifications, risk assessments, toolbox talks, the prior notice and the coordinator’s company. Leaves out hours, posting papers and insurance.',
+    'Holds people, employers, safety qualifications, risk assessments, toolbox talks, the prior notice, the coordinator’s company and the company’s prevention plans and external service. Leaves out hours, posting papers and insurance.',
   'inspection.from': 'First day',
   'inspection.to': 'Last day',
   'inspection.make': 'Make the dossier',
@@ -5249,8 +5249,6 @@ export const pagesEn = {
   'inspection.outside.health': 'Health assessment forms, which do not belong in Flie',
   'inspection.outside.plan':
     'Safety and health plan, coordination journal and post-intervention file',
-  'inspection.outside.prevention':
-    'Global prevention plan, yearly action plan and external prevention service',
   'inspection.outside.accidents': 'Accident sheets and the first-aid register',
   'inspection.error.order': 'The last day cannot be before the first day.',
   'inspection.error.tooLong': 'Choose at most 31 days.',
