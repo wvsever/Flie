@@ -1,0 +1,1184 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-dd15f05c-0d61-4423-a2e3-552197ab22e5",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1125,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b895b1ea87eff5a2a4026505",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-imp"
+      },
+      "baseCommit": "78685a883b1301d691d3c67f2d4c93349d6d4bc1",
+      "startedAt": "2026-12-23T19:59:30Z",
+      "completedAt": "2026-12-23T20:08:12Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        }
+      ],
+      "assigned": [
+        "lk-2b49305b-14a3-4b88-ac5b-1e5522c30475",
+        "lk-aa7b0e32-5622-4c61-a901-a426bfdec103",
+        "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+        "lk-edbc0e91-3f53-4d19-ad8a-40b65890a5d9"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-2b49305b-14a3-4b88-ac5b-1e5522c30475",
+          "inputSha256": "ca5766b3296e6fc440a1c430f8a8e396b3fe85db01b075b204d5b4a40c20396b",
+          "outputSha256": "26f02d6cecdee916f3d552ffbafdde7b2ac493300356aaf4faddd6740a62822f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "Regulation 2024/1328 entry 70(1) introduces the general marketing restriction after 6 June 2026; point 6(a) derogates specifically from 1(c) for polymer residues for specified uses. The record omits the applicable temporal boundary and leaves main restriction to limitations. The threshold is inclusive per individual substance, not total residues.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Point 1(c), its 0.1 % limit and the date of 6 June 2026 are now a condition, timing and quantity with quotations. The limits for coatings and adhesion promoters are stated apart, and a limitation says that applying a sealant is not by itself placing it on the market.",
+              "resolutionEvidence": [
+                "p-b4224420f6ce9f66bd090de3",
+                "p-fd0e6f24dc1ff558896b13ed",
+                "p-f27dd164c2fa87bfd0bcd634"
+              ],
+              "proposedCorrection": "Bind the principal restriction and relevant date and preserve distinct point 6(b) and (f) thresholds; do not treat use by a contractor as marketing."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b4224420f6ce9f66bd090de3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd0e6f24dc1ff558896b13ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f27dd164c2fa87bfd0bcd634",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Actual actor, product, supply/use and applicable exemption facts not supplied.",
+            "Archive binding for Regulation 2024/1328, complete entry 70(1)-(7) and subsequent amendment verification",
+            "Complete authentic amendment chain and provision-level evidence-bound application/validity interval through 2026-12-19. Archived 22 June 2026 consolidation and identified Official Journal amendments support bounded text verification, not unrestricted current legal force.",
+            "Corpus-wide semantic comparison of equivalent actor, trigger and action.",
+            "Corpus-wide semantic comparison.",
+            "Full authentic amendment-chain and context verification not completed; generated annex context is truncated and misgrouped under Art. 135.",
+            "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+            "Verify actual residue identity, concentration and listed use, not merely a silicone product label. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+          ],
+          "notes": "Each finding was checked against the archived text before the change. The unread list keeps the earlier wording of each open source gap; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+          "findingMappings": [
+            {
+              "observationId": "lf-3df70d4e22f71384ccb465218d3b85c1e4b97b311a1dddbf0a9e6350ada3d075",
+              "originResultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+              "originResultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+              "originFindingId": "f1",
+              "originFindingSha256": "ee1ddb6282d8fb29e0486568a6606be920cbf8fbe4a58213bfce550f8c876851",
+              "improvementFindingId": "f1"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-aa7b0e32-5622-4c61-a901-a426bfdec103",
+          "inputSha256": "737d08556f8222b968b9790c20665d54c57597d38c00cb50e6f921003aebf785",
+          "outputSha256": "2258773506ef732256c63133cd089181fd9e39a2cb2fe96b61ac1a4a706cf49f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Appendix 7 point 4 expressly permits a notice containing point 3.1 information when label, tag or direct print cannot reasonably be applied, including size, nature or technical difficulties. This alternative is only mentioned in limitations; structured exception is absent. Point 3.3 packaged-unit rule is distinct. Labelling cannot legalize supply banned by entry 6.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The notice for articles that cannot reasonably be labelled is an exception with a quotation; the content of point 3.1, the unit rule of point 3.3 and the ban of entry 6 are quoted as well.",
+              "resolutionEvidence": [
+                "p-6d2ed8c1b0b2e833933b0abf",
+                "p-dfc4fce08dfd655b32bbd7ee",
+                "p-57d42c3879418cbfc643f090",
+                "p-539a17e2a2a472051f5a97a5"
+              ],
+              "proposedCorrection": "Represent the alternative notice with its conditions and cross-reference point 3.1 and entry 6; do not imply lawful asbestos supply or safe handling."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dfc4fce08dfd655b32bbd7ee",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-57d42c3879418cbfc643f090",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-539a17e2a2a472051f5a97a5",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Actual actor, product, supply/use and applicable exemption facts not supplied.",
+            "Belgian national measures not established.",
+            "Belgian national measures under Entry 6(2) and regional language applicability not established; no permission inferred.",
+            "Complete authentic amendment chain and provision-level evidence-bound application/validity interval through 2026-12-19. Archived 22 June 2026 consolidation and identified Official Journal amendments support bounded text verification, not unrestricted current legal force.",
+            "Corpus-wide semantic comparison of equivalent actor, trigger and action.",
+            "Corpus-wide semantic comparison.",
+            "Full authentic amendment-chain and context verification not completed; generated annex context is truncated and misgrouped under Art. 135.",
+            "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+            "REACH entry 6 and Appendix 7 point 3.1 authentic current version, Belgian asbestos supply and waste context",
+            "The structured alternatives omit the conditional accompanying notice, including its point 3.1 content.",
+            "Verify point 3.1 contents, permitted supply and physical feasibility. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+          ],
+          "notes": "Each finding was checked against the archived text before the change. The unread list keeps the earlier wording of each open source gap; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+          "findingMappings": [
+            {
+              "observationId": "lf-fad7d8333e97c2928893478e830980a33b6c759f25630f33a9de9e951584bf50",
+              "originResultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+              "originResultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+              "originFindingId": "f1",
+              "originFindingSha256": "af949361540017afb105fbba2e251d2d30a49a666ce079e13f641d60cd244221",
+              "improvementFindingId": "f1"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+          "inputSha256": "7c351dacf0f23506b11465de155a69a29425dbb29a2e74a44b74498cbf80b38a",
+          "outputSha256": "3fcefe0c25ee82d483f746afc62fae4add27f054287a12b26a5aff60d0f6d45a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/limitations/0",
+              "explanation": "Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established. Archived publisher version begins 2023-09-07 with no recorded end; commencement, amendments and current applicability not independently authenticated.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "The archived Codex text does not prove the legal start or later amendments. Both successors say so in the limitations and leave the legal dates UNKNOWN.",
+              "resolutionEvidence": [
+                "p-817b2f4ff9f0fcb02cfaf197",
+                "p-1a55164cf8b94935d4cb9031",
+                "p-2df7698c0dd533daccfc6c6a"
+              ],
+              "proposedCorrection": "Verify authentic current text, version interval and applicability before operational use."
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The user and at-least-250 m² threshold and visible front-page obligation match paragraph one. Paragraph three expressly permits a valid EPC at construction covering the whole building or unit instead; paragraph two separately requires an owner/right holder to supply a copy where distinct from the user. Art. 12.3.23 permits an existing valid public-building EPC for buildings up to 500 m² until 1 January 2025 with additional conditions. Distinguish the historical transition from the ongoing construction-EPC alternative.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The certificate from construction is an exception with a quotation in lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 and lk-f38892ba-f78b-4ede-9c7c-35de470f567c; the owner's duty is a separate record; the ended rule of art. 12.3.23 is stated as ended.",
+              "resolutionEvidence": [
+                "p-817b2f4ff9f0fcb02cfaf197",
+                "p-1a55164cf8b94935d4cb9031",
+                "p-2df7698c0dd533daccfc6c6a"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The display duty for a public building user and usable floor area of at least 250 square metres is supported. Paragraph 3 expressly permits a valid EPC at construction covering the entire building or unit instead of the nonresidential EPC for both display and supply duties. Paragraph 2 separately requires owner or applicable right holder, emphyteutic lessee or building-right holder to supply a copy where user is not that person. The proposition omits the material permitted certificate alternative, while the separate supply duty should not be attributed to the user. Public-building definition and actual floor area remain unverified. Related historical exception Article 12.3.23 (version 1431035, publisher start 2023-01-01) allows a still-valid public-building EPC for buildings of at most 500 square metres until 1 January 2025 at the latest; combined with Article 9.2.10/2 this covers 250-500 square metres. The old EPC loses validity upon issue of a nonresidential or small nonresidential EPC; measurement started before 1 January 2023 permitted submission by 1 February 2024 under the same limitations. The archived time window is elapsed, not a current exemption. This is separate from the continuing construction-EPC alternative. The incoming EXCEPTION_TO dependency was reviewed and bound at its current digest; no independent approval of the dependency is asserted.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The certificate from construction is an exception with a quotation in lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 and lk-f38892ba-f78b-4ede-9c7c-35de470f567c; the owner's duty is a separate record; the ended rule of art. 12.3.23 is stated as ended.",
+              "resolutionEvidence": [
+                "p-817b2f4ff9f0fcb02cfaf197",
+                "p-1a55164cf8b94935d4cb9031",
+                "p-2df7698c0dd533daccfc6c6a"
+              ],
+              "proposedCorrection": "Add the valid whole-building/unit construction EPC alternative, distinguish user display from owner/right-holder copy supply, bind public-building definition and applicable certificate validity. Preserve the linked historical exception only for its applicable time window; do not model it as a current exemption."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1a55164cf8b94935d4cb9031",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2df7698c0dd533daccfc6c6a",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established.",
+            "Authentic commencement and current amendments, public-building definition and EPC validity provisions.",
+            "Authentic current public-building definition, EPC validity and transition provisions, specific user/owner and usable floor area facts.",
+            "Complete semantic comparison against current proposition corpus",
+            "Definition of public building and EPC validity provisions plus current amendment chain",
+            "Full relevant proposition comparison"
+          ],
+          "notes": "Each finding was checked against the archived text before the change. The unread list keeps the earlier wording of each open source gap; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+          "findingMappings": [
+            {
+              "observationId": "lf-3748c587ddeaf5d7191c0c28272958549cd8bfb3d8916988e8953e99f759701b",
+              "originResultReference": "docs/legal-knowledge/review/results/lp-c531d49871093284f2746c3a-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+              "originResultSha256": "56a705da13904bfc9aa00e5a5e108f906e5ef5e979ec9033ba10556c5474873f",
+              "originFindingId": "f2",
+              "originFindingSha256": "1211614a80f4506b27a54339153c3d2b0c1f4cd28d6d1d6ff226240b09e02c14",
+              "improvementFindingId": "f1"
+            },
+            {
+              "observationId": "lf-a56eb64ffa35b544bcc78130ccfaa5821e10315a09cba3ce767337e736ad95ed",
+              "originResultReference": "docs/legal-knowledge/review/results/lp-45f604530d6a6c727ec84e00-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json",
+              "originResultSha256": "c09ef835fca69e33f206b93fc02d10799ec463e4ae1f29f24c4b570014aa200f",
+              "originFindingId": "f1",
+              "originFindingSha256": "fc2d30b2b9ff4ba96e134cc1bb47a380cf3a6a815af6ae20f3c92cab966182de",
+              "improvementFindingId": "f2"
+            },
+            {
+              "observationId": "lf-cf7e1348aa783c462827537bd1764051396abb179f4a01ac745eed1c275f4bc4",
+              "originResultReference": "docs/legal-knowledge/review/results/lp-c531d49871093284f2746c3a-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+              "originResultSha256": "56a705da13904bfc9aa00e5a5e108f906e5ef5e979ec9033ba10556c5474873f",
+              "originFindingId": "f1",
+              "originFindingSha256": "3d772e4889af663fb8bc6669e610e8d6b8397e725a5cea36c21875e5b0638574",
+              "improvementFindingId": "f3"
+            }
+          ],
+          "successorIds": [
+            "lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75",
+            "lk-f38892ba-f78b-4ede-9c7c-35de470f567c"
+          ]
+        },
+        {
+          "propositionId": "lk-edbc0e91-3f53-4d19-ad8a-40b65890a5d9",
+          "inputSha256": "b7c07069f34810dd94b82786dedd3aea7a966710e0214f6e7c4a3bfd0efe16b4",
+          "outputSha256": "919df0a2a769d95e155857c7f0ebee40da3503adbaab1376fdcebf625df9cc4c",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Entry 20 point 5(d) excludes materials and articles within Regulation 1935/2004 from both 5(a) and 5(b); the structured record has no exception. Point 5(c) was a temporary derogation through 1 January 2015 including sealants, PVC and exterior building products; 5(b) legacy-in-use exception pertains to marketing, not point 5(a) use.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Point 5(d) is an exception with a quotation, point 5(c) is given as an ended derogation, and point 5(b) with its exception for articles in use is named as a separate rule.",
+              "resolutionEvidence": [
+                "p-62c9fc3cd4f824bc6a22ad43"
+              ],
+              "proposedCorrection": "Add 5(d) exclusion and historically date 5(c); keep placing-on-market restrictions and their legacy exception separately scoped."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Actual actor, product, supply/use and applicable exemption facts not supplied.",
+            "Authentic Regulation 276/2010 and subsequent entry 20 amendments; scope of Regulation 1935/2004",
+            "Complete authentic amendment chain and provision-level evidence-bound application/validity interval through 2026-12-19. Archived 22 June 2026 consolidation and identified Official Journal amendments support bounded text verification, not unrestricted current legal force.",
+            "Corpus-wide semantic comparison of equivalent actor, trigger and action.",
+            "Corpus-wide semantic comparison.",
+            "Full authentic amendment-chain and context verification not completed; generated annex context is truncated and misgrouped under Art. 135.",
+            "Point 5(d) is a material exception to both use and market-placement restrictions, not a legacy-use exception; the part-of-article denominator must remain explicit.",
+            "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+            "Verify tin-equivalent concentration, relevant part, public supply and enduring exclusion. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+          ],
+          "notes": "Each finding was checked against the archived text before the change. The unread list keeps the earlier wording of each open source gap; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+          "findingMappings": [
+            {
+              "observationId": "lf-e22deb8f1c959e4d21ffdfaafc6a208adea457138344e9168f0ab9511eedebe0",
+              "originResultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+              "originResultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+              "originFindingId": "f1",
+              "originFindingSha256": "54ece01ff9425844b42b3fa0634851ae89e6a6a379a287b37309a844027eef4a",
+              "improvementFindingId": "f1"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-5ed0a515-6142-4af1-9515-4ecaf618f34c and validate.history fr-4436c164-fb71-478d-8957-1bacd4e21503",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "remediationClaim": {
+        "fence": 1125,
+        "findingTargetsSha256": "9a973324d279a95c3b582d3e7219290cbf86b4ff790abc59681084a9e1f0f7be"
+      },
+      "notes": "LR7-D corrections of rejected records after the published explanations of reviewer disagreement (PR 1340). The records need new independent reviews."
+    },
+    "propositions": {
+      "lk-2b49305b-14a3-4b88-ac5b-1e5522c30475": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-2b49305b-14a3-4b88-ac5b-1e5522c30475",
+        "kind": "exception",
+        "title": "REACH Annex XVII entry 70, point 6(a): sealants, adhesives and casting mixtures with D4, D5 or D6 as silicone-polymer residue may still be placed on the market if each substance is at most 1 % by weight, although point 1(c) bars mixtures from 0.1 % after 6 June 2026",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b4224420f6ce9f66bd090de3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij wijze van afwijking is punt 1, c), niet van toepassing op het in de handel brengen van mengsels die D4, D5 of D6 als residuen van siliconenpolymeren bevatten, onder de volgende voorwaarden:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b4224420f6ce9f66bd090de3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "D4, D5 of D6 in een concentratie gelijk aan of kleiner dan 1 gewichtsprocent van de desbetreffende stof in het mengsel, voor gebruik bij hechting, afdichting, lijmen en gieten;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-fd0e6f24dc1ff558896b13ed",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1. Mag niet in de handel worden gebracht:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f27dd164c2fa87bfd0bcd634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "c) in mengsels,"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f27dd164c2fa87bfd0bcd634",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in een concentratie gelijk aan of groter dan 0,1 gewichtsprocent van de desbetreffende stof na 6 juni 2026."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b4224420f6ce9f66bd090de3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "b) D4 in een concentratie gelijk aan of kleiner dan 0,5 gewichtsprocent, of D5 of D6 in een concentratie gelijk aan of kleiner dan 0,3 gewichtsprocent van een van beide stoffen in het mengsel, voor gebruik als beschermende coatings (met inbegrip van mariene coatings);"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b4224420f6ce9f66bd090de3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "f) D4, D5 of D6 in een concentratie gelijk aan of kleiner dan 0,5 gewichtsprocent van de desbetreffende stof in het mengsel, voor gebruik als hechtingsbevorderende middelen;"
+          }
+        ],
+        "actor": {
+          "text": "Whoever places on the market a mixture that contains D4, D5 or D6 as residues of silicone polymers.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May place the mixture on the market despite point 1(c) of entry 70.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Main rule from which this derogates: mixtures may not be placed on the market with 0.1 % by weight or more of the respective substance after 6 June 2026.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "D4, D5 or D6 is present as a residue of silicone polymers.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The mixture is for adhesion, sealing, gluing or casting.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Other uses have their own limits: protective coatings (D4 at most 0.5 %, D5 or D6 at most 0.3 %) and adhesion promoters (at most 0.5 % of the respective substance).",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The main restriction applies after 6 June 2026; the derogation matters from then on.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "At most 1 % by weight of the respective substance in the mixture. The limit applies to each substance, not to their total.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Main restriction: 0.1 % by weight or more of the respective substance.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Dutch consolidation of REACH of 22 June 2026. The amending regulations themselves and changes after that date were not read.",
+          "The entry addresses placing on the market. Applying a sealant on site is not by itself placing it on the market; the actual role of the company must be checked.",
+          "This is not a general exemption for silicone products. The later dates for cosmetics, medical devices and medicines (point 3), the industrial uses in point 4 and the other limits of point 6 are not covered. The abbreviations stand for octamethylcyclotetrasiloxane (D4), decamethylcyclopentasiloxane (D5) and dodecamethylcyclohexasiloxane (D6).",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-06-07",
+            "evidenceIds": [
+              "e5"
+            ],
+            "note": "First day after 6 June 2026, when the restriction from which this derogates starts to apply."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in entry 70 as archived; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        "review": null
+      },
+      "lk-aa7b0e32-5622-4c61-a901-a426bfdec103": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-aa7b0e32-5622-4c61-a901-a426bfdec103",
+        "kind": "obligation",
+        "title": "REACH Annex XVII Appendix 7, point 4: asbestos-containing articles offered unpackaged carry the asbestos labelling on a firmly fixed label, a firmly attached tag or a direct print, or in an accompanying notice where none of these can reasonably be used",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij asbest bevattende voorwerpen die onverpakt worden aangeboden, moet voor de etikettering overeenkomstig punt 3.1 gebruik worden gemaakt van"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een stevig op het asbest bevattende voorwerp aangebracht etiket,"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een stevig aan het voorwerp bevestigde label, of"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een rechtstreekse opdruk op het voorwerp,"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "of, wanneer bovengenoemde procedés redelijkerwijs niet kunnen worden toegepast, bijvoorbeeld wegens de beperkte afmetingen van het voorwerp, de ongeschikte aard ervan of bepaalde technische moeilijkheden, door middel van een mededeling waarin de gegevens overeenkomstig punt 3.1 zijn vermeld."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-dfc4fce08dfd655b32bbd7ee",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het symbool en de aanduiding van de aan het product verbonden gevaren, zulks overeenkomstig deze bijlage;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-dfc4fce08dfd655b32bbd7ee",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "veiligheidsvoorschriften die conform de aanwijzingen van deze bijlage moeten worden gekozen, voor zover zij van toepassing zijn op het betrokken voorwerp."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-57d42c3879418cbfc643f090",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De vervaardiging, het in de handel brengen en het gebruik van deze vezels en van voorwerpen en mengsels waaraan deze vezels opzettelijk zijn toegevoegd, zijn verboden."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-57d42c3879418cbfc643f090",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voor de bovengenoemde uitzonderingen slechts worden toegestaan indien de leveranciers er vóór het in de handel brengen voor zorgen dat deze voorwerpen zijn geëtiketteerd overeenkomstig aanhangsel 7 van deze bijlage."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer uit zulke verpakking voorwerpen worden genomen welke afzonderlijk onverpakt in de handel worden gebracht, moet bij elk van de geleverde eenheden, ongeacht de afmetingen, een mededeling worden gevoegd waarin de gegevens overeenkomstig punt 3.1 zijn vermeld."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-539a17e2a2a472051f5a97a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De etikettering van asbest bevattende voorwerpen moet zijn opgesteld in de officiële taal (talen) van de lidstaat of lidstaten waar het voorwerp in de handel wordt gebracht."
+          }
+        ],
+        "actor": {
+          "text": "The supplier of an asbestos-containing article that is offered unpackaged, in the exceptional cases where entry 6 allows it to be placed on the market.",
+          "evidenceIds": [
+            "e1",
+            "e8",
+            "e9"
+          ]
+        },
+        "action": {
+          "text": "Give the labelling of point 3.1 on a label firmly fixed to the article, on a tag firmly attached to it, or as a direct print on the article.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Supply must be allowed in the first place: entry 6 prohibits making, placing on the market and using asbestos fibres and articles to which they were intentionally added, and allows its exceptions only if the supplier labels the articles under Appendix 7 before placing them on the market.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Content of the labelling (point 3.1): the symbol and the hazard indications of the appendix, and the safety instructions that apply to the article.",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "The labelling is in the official language or languages of the Member State where the article is placed on the market (point 7).",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If these three methods cannot reasonably be used, for example because the article is small or unsuitable by nature or because of technical difficulties, a notice with the particulars of point 3.1 is used instead.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Articles taken out of plastic or similar packaging and placed on the market separately and unpackaged: a notice with the particulars of point 3.1 goes with every unit supplied, whatever its size (point 3.3).",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived Dutch consolidation of REACH of 22 June 2026. The amending regulations themselves and changes after that date were not read.",
+          "Labelling never makes the supply, use or reuse of asbestos lawful, and this record is not an asbestos-removal or worker-protection rule. Belgian measures under entry 6, point 2, and Belgian asbestos and waste rules were not read.",
+          "The safety texts of points 1, 5 and 6 of the appendix and the full exceptions of entry 6 are not repeated.",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "UNKNOWN",
+            "note": "The consolidation does not show in the passages read when Appendix 7, point 4, started to apply."
+          },
+          "applicationUntil": {
+            "status": "UNKNOWN",
+            "note": "Not established from an amending or repealing instrument."
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        "review": null
+      },
+      "lk-dedd4148-b177-461e-9a75-4565f64faa8e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+        "kind": "obligation",
+        "title": "Flemish Energiebesluit: Public building EPC display",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+            "versionId": "1483140",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2 hangt het voorblad van een geldig energieprestatiecertificaat niet-residentiële gebouwen op een plaats die voor het publiek zichtbaar is in het gebouw of de niet-residentiële gebouweenheid waarop het betrekking heeft."
+          }
+        ],
+        "actor": {
+          "text": "User of a public building with usable floor area of at least 250 m²",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Display the front page of a valid non-residential EPC where visible to the public in the relevant building or unit",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Public building",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "At least 250 m² usable floor area",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived article 9.2.10/2., publisher version 1483140, recorded start 2023-09-07T00:00:00, recorded end unknown; these are metadata, not verified legal applicability.",
+          "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement.",
+          "LR7-D correction 2026-12-23: split into lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75, lk-f38892ba-f78b-4ede-9c7c-35de470f567c. The original text is kept for history and must not be used."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "The record gave only the user's display duty; the owner's duty to supply a copy has another actor and trigger, and the certificate from construction was missing. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75",
+            "lk-f38892ba-f78b-4ede-9c7c-35de470f567c"
+          ]
+        }
+      },
+      "lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75",
+        "kind": "obligation",
+        "title": "Flemish Energy Decision art. 9.2.10/2, first and third paragraphs: the user of a public building of at least 250 m² displays the front page of a valid non-residential energy performance certificate where the public can see it; a valid certificate from construction may be used instead",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+            "versionId": "1483140",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2 hangt het voorblad van een geldig energieprestatiecertificaat niet-residentiële gebouwen op een plaats die voor het publiek zichtbaar is in het gebouw of de niet-residentiële gebouweenheid waarop het betrekking heeft."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-1a55164cf8b94935d4cb9031",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "83° publiek gebouw : gebouw dat vaak door het publiek wordt bezocht omdat er een publieke organisatie in is gevestigd;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+            "versionId": "1483140",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "kan de gebruiker, eigenaar of de houder van een zakelijk recht die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het volledige gebouw of de gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichting, vermeld in het eerste en tweede lid."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-2df7698c0dd533daccfc6c6a",
+            "versionId": "1431035",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 9.2.10/2 kan tot uiterlijk 1 januari 2025 voor publieke gebouwen met een bruikbare vloeroppervlakte van maximaal 500 m2 een bestaand nog geldig energieprestatiecertificaat voor publieke gebouwen gebruikt worden"
+          }
+        ],
+        "actor": {
+          "text": "The user of a public building.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Display the front page of a valid energy performance certificate for non-residential buildings in a place visible to the public, in the building or non-residential unit it concerns.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The building is a public building: one that the public visits often because a public organisation is established in it (art. 1.1.1, § 2, 83°).",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Its usable floor area is at least 250 m².",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "A user, owner or holder of a right in rem who already has a valid certificate from construction covering the whole building or unit may use that certificate instead.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Ended transitional rule (art. 12.3.23): until 1 January 2025 at the latest an existing, still valid certificate for public buildings could be used for public buildings of at most 500 m² usable floor area.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "At least 250 m² usable floor area.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Codex Vlaanderen text of the Energy Decision, art. 9.2.10/2 in the version that Codex starts on 7 September 2023. The amending decree, the Gazette text and later changes were not read, so the legal start date is not stated here.",
+          "The definition of a public building is quoted from the version of art. 1.1.1 that Codex starts on 20 July 2026. A version from 1 January 2027 is also archived and has the same definition.",
+          "How long a certificate stays valid, who may draw it up and what counts as a public organisation are set by other provisions that were not read for this record.",
+          "The owner's duty to give the user a copy is a separate rule: lk-f38892ba-f78b-4ede-9c7c-35de470f567c.",
+          "LR7-D correction 2026-12-23: split from lk-dedd4148-b177-461e-9a75-4565f64faa8e. The user's duty to display the certificate (first and third paragraphs).",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "UNKNOWN",
+            "note": "The archived Codex version of art. 9.2.10/2 starts on 2023-09-07; that is publisher metadata, and the amending decree was not read."
+          },
+          "applicationUntil": {
+            "status": "UNKNOWN",
+            "note": "Not established from an amending or repealing instrument."
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The user's duty to display the certificate (first and third paragraphs)."
+          }
+        ]
+      },
+      "lk-f38892ba-f78b-4ede-9c7c-35de470f567c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f38892ba-f78b-4ede-9c7c-35de470f567c",
+        "kind": "obligation",
+        "title": "Flemish Energy Decision art. 9.2.10/2, second and third paragraphs: when the user of a public building of at least 250 m² is not its owner or right holder, the owner or right holder gives the user a copy of the valid non-residential energy performance certificate",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+            "versionId": "1483140",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "Als de gebruiker van het publieke gebouw, vermeld in het eerste lid, niet tegelijkertijd ook de eigenaar, of de houder van een zakelijk recht de erfpachter of de opstalhouder ervan is, dan wordt door de eigenaar, of de houder van een zakelijk recht of als er een erfpacht of opstalrecht op het publieke gebouw bestaat door respectievelijk de erfpachter of de opstalhouder, een kopie van het geldig energieprestatiecertificaat niet-residentiële gebouwen aan de gebruiker bezorgd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+            "versionId": "1483140",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-1a55164cf8b94935d4cb9031",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "83° publiek gebouw : gebouw dat vaak door het publiek wordt bezocht omdat er een publieke organisatie in is gevestigd;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+            "versionId": "1483140",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "kan de gebruiker, eigenaar of de houder van een zakelijk recht die al over een geldig energieprestatiecertificaat bij de bouw beschikt, dat slaat op het volledige gebouw of de gebouweenheid, het voormelde energieprestatiecertificaat gebruiken om te voldoen aan de verplichting, vermeld in het eerste en tweede lid."
+          }
+        ],
+        "actor": {
+          "text": "The owner or the holder of a right in rem; if there is a long lease or a building right on the public building, the leaseholder or the holder of the building right.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Give the user a copy of the valid energy performance certificate for non-residential buildings.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The user of the public building is not also its owner, holder of a right in rem, leaseholder or holder of the building right.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The building is a public building with a usable floor area of at least 250 m², as in the first paragraph; a public building is one that the public visits often because a public organisation is established in it.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "A user, owner or holder of a right in rem who already has a valid certificate from construction covering the whole building or unit may use that certificate to meet this duty.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "At least 250 m² usable floor area.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Codex Vlaanderen text of the Energy Decision, art. 9.2.10/2 in the version that Codex starts on 7 September 2023. The amending decree, the Gazette text and later changes were not read, so the legal start date is not stated here.",
+          "The text sets no period for handing over the copy.",
+          "How long a certificate stays valid, who may draw it up and what counts as a public organisation are set by other provisions that were not read for this record.",
+          "The user's duty to display the certificate: lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75.",
+          "LR7-D correction 2026-12-23: split from lk-dedd4148-b177-461e-9a75-4565f64faa8e. The owner's duty to give the user a copy of the certificate (second and third paragraphs).",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "UNKNOWN",
+            "note": "The archived Codex version of art. 9.2.10/2 starts on 2023-09-07; that is publisher metadata, and the amending decree was not read."
+          },
+          "applicationUntil": {
+            "status": "UNKNOWN",
+            "note": "Not established from an amending or repealing instrument."
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The owner's duty to give the user a copy of the certificate (second and third paragraphs)."
+          }
+        ]
+      },
+      "lk-edbc0e91-3f53-4d19-ad8a-40b65890a5d9": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-edbc0e91-3f53-4d19-ad8a-40b65890a5d9",
+        "kind": "prohibition",
+        "title": "REACH Annex XVII entry 20, point 5(a): dibutyltin compounds may not be used in mixtures and articles intended for the general public when the concentration exceeds the equivalent of 0.1 % tin by weight, except materials and articles under Regulation (EC) No 1935/2004",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) Dibutyltin (DBT)-verbindingen mogen na 1 januari 2012 niet meer worden gebruikt in mengsels en voorwerpen bestemd voor levering aan het grote publiek, wanneer de concentratie in het mengsel of het voorwerp, of een deel daarvan, groter is dan het equivalent van 0,1 gewichtsprocent tin."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "d) Bij wijze van afwijking zijn de punten a) en b) niet van toepassing op materialen en voorwerpen die onder Verordening (EG) nr. 1935/2004 vallen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "c) Bij wijze van afwijking zijn de punten a) en b) tot 1 januari 2015 niet van toepassing op de volgende voorwerpen en mengsels bestemd voor levering aan het grote publiek:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "eencomponent- en tweecomponentenkamertemperatuurvulcanisatiekit (RTV-1- en RTV-2-kit) en kleefstoffen,"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "regenwaterbuizen, afvoergoten en hulpstukken voor gebruik buiten, alsook dakbedekkings- en gevelbekledingsmateriaal."
+          }
+        ],
+        "actor": {
+          "text": "Anyone who uses dibutyltin (DBT) compounds in mixtures or articles intended for supply to the general public. The text names no specific actor.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Do not use DBT compounds in such mixtures and articles above the limit.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The mixture or article is intended for supply to the general public.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The concentration in the mixture, in the article or in a part of it is greater than the equivalent of 0.1 % tin by weight.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Materials and articles that fall under Regulation (EC) No 1935/2004 are outside points 5(a) and 5(b).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "After 1 January 2012.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Ended derogation (point 5(c)): until 1 January 2015 the restriction did not apply to a list of products, among them RTV-1 and RTV-2 sealants and adhesives, and outdoor rainwater pipes, gutters, fittings, roofing and facade cladding.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "More than the equivalent of 0.1 % tin by weight, measured in the mixture, the article or a part of it.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Dutch consolidation of REACH of 22 June 2026. The amending regulations themselves and changes after that date were not read.",
+          "Point 5(b) on placing non-compliant products on the market, with its exception for articles already in use in the Community before 1 January 2012, is a separate rule and is not covered. The list of point 5(c) is given only in part; it has ended.",
+          "The scope of Regulation (EC) No 1935/2004 (food-contact materials) was not read for this record. Supply for professional use only is not addressed by point 5(a). Ordinary use of a finished product on a site is not shown to be 'use in mixtures and articles' in this sense.",
+          "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company, building or product is covered or that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "authorityType": "LEGISLATION",
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2012-01-02",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "First day after 1 January 2012. The products listed in point 5(c) were exempt until 1 January 2015."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in entry 20 as archived; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-23"
+        },
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "78685a883b1301d691d3c67f2d4c93349d6d4bc1",
+  "createdAt": "2026-12-23T20:08:13Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
