@@ -1,0 +1,95 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T10:43:28Z",
+  "executorCommit": "b40ed1645ffffe8c8c3891666b1b59d0bce761c5",
+  "requestCommit": "a0882baf277de15b1bab27669f0582f33ae19bc0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 15008636,
+   "processPeakRssBytes": 690057216,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 15008371,
+   "waitedChildCpuNanoseconds": 105127000,
+   "waitedChildPeakRssBytes": 690057216
+  },
+  "runAttempt": "1",
+  "runId": "51312121602",
+  "startedAt": "2026-12-23T10:43:28Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-bbadb9d8-4c77-44c9-bcbb-c523a1aedeab",
+ "requestSha256": "6104f280a03bb00d582bba2212e6fcbe6ad9d74776ebc3c32ceb15dfc084548b",
+ "result": {
+  "ownClaims": [],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-23T14:40:10Z",
+     "fence": 744,
+     "packageId": "lp-40180132b56ee1c52429717b",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-23T14:42:03Z",
+     "fence": 745,
+     "packageId": "lp-40180132b56ee1c52429717b",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-b",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 629,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 0,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 2,
+     "COMPLETE": 278,
+     "IMPROVING": 0,
+     "QUEUED": 348,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 745
+   },
+   "membersBlocked": 66,
+   "membersCompleted": 2740,
+   "revision": 1144,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 2,
+    "COMPLETE": 278,
+    "IMPROVING": 0,
+    "QUEUED": 464,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b26-orch",
+ "status": "OK"
+}
