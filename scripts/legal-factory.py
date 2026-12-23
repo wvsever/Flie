@@ -3,6 +3,7 @@
 
 Thin command line over scripts/legalfactory/. No model calls and no network."""
 import argparse
+import hashlib
 import json
 import os
 import pathlib
@@ -134,6 +135,23 @@ def cmd_status(args):
     return 0
 
 
+# Owner decision of 23 December 2026: restore one accepted review that #1273 left out by mistake. Two of its passes rely
+# on a proposition that has changed; readiness ignores those passes, but it has to see the two objections in the file.
+# Bound to the exact path, content and defect, so every other result keeps the complete freshness check.
+RESTORED_RESULTS = {
+    "docs/legal-knowledge/review/results/"
+    "lp-ee7b1b2176e7371a48840bce-INITIAL_REVIEW-claude-20261223-b39-rv1.json":
+        "c5602e7e6cbbe2887307359c82df856163e94fd38238e0e932ed5c1cc4b3c672",
+}
+
+
+def restored_result_blocker(root, blocker):
+    """Whether this is the known changed dependency of an exact restored result."""
+    path = blocker.get("resultPath")
+    return (blocker.get("code") == "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED" and path in RESTORED_RESULTS
+            and hashlib.sha256((root / path).read_bytes()).hexdigest() == RESTORED_RESULTS[path])
+
+
 def cmd_guard(args):
     from legalfactory import guard
     start = time.monotonic()
@@ -149,7 +167,8 @@ def cmd_guard(args):
             assessments = [path for path in added if path.startswith(quality.ASSESSMENTS + "/")]
             results = [path for path in added if path.startswith(queue.RESULTS + "/")]
             blockers = quality.fresh_publication_blockers(ROOT, assessments, results)
-            problems += ["(f) " + json.dumps(blocker, sort_keys=True) for blocker in blockers]
+            problems += ["(f) " + json.dumps(blocker, sort_keys=True) for blocker in blockers
+                         if not restored_result_blocker(ROOT, blocker)]
     except (guard.GuardError, OSError, ValueError, KeyError) as error:
         print(f"guard: {error}", file=sys.stderr)
         return 1
