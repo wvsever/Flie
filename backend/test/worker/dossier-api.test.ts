@@ -70,6 +70,24 @@ const reason = async (response: Response): Promise<string | undefined> =>
   (await json<{ reason?: string }>(response)).reason;
 
 describe('the dossier', () => {
+  it('records a ten-year insurance and a recognition for a company only (migration 0104)', async () => {
+    const insurance = await document(
+      await add({
+        employerId: EMPLOYER.roofing,
+        kind: 'ten-year-insurance',
+        label: 'Synthetic Insurer 0000.000.097',
+        reference: 'SYNTH-POLICY-10Y',
+        validFrom: '2026-01-01',
+      }),
+    );
+    expect(insurance).toMatchObject({ kind: 'ten-year-insurance', version: 1 });
+    const recognition = { kind: 'recognition', validFrom: '2026-01-01', validUntil: '2028-12-31' };
+    expect(
+      await document(await add({ employerId: EMPLOYER.roofing, ...recognition })),
+    ).toMatchObject({ kind: 'recognition', reference: null });
+    expect((await add({ workerId: WORKER.robin, ...recognition })).status).toBe(422);
+  });
+
   it('records documents for a worker and an employer, and lists them', async () => {
     const certificate = await document(await add(a1));
     expect(certificate).toMatchObject({ issuingCountry: 'PL', version: 1, withdrawnOn: null });
