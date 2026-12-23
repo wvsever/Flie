@@ -769,6 +769,43 @@ class PreparedPoolTest(Fixture):
             self.assertEqual(len(observed), 2)
         self.assertFalse(ex.ledger_factory().load()["claims"])
 
+    def test_main_advance_refill_requires_recent_lr7c_demand(self):
+        ex = self.runner()
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        observed = []
+        real_process = cli.process_branch
+
+        def process(*args, **kwargs):
+            self.clock.advance(1)
+            observed.append(args)
+            return real_process(*args, **kwargs)
+
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=process), \
+                mock.patch.object(remote, "pool_target", return_value=4):
+            # No live or trailing-hour LR7-C reviewer: main advance and schedule prepare nothing.
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low", "--require-demand"]), 0)
+            self.assertEqual(observed, [])
+            self.assertIsNone(remote.pool_current(ex, ex.head()))
+            # Recent demand admits the same gated refill.
+            with mock.patch.object(remote, "pool_demand", return_value=(1, 1)):
+                self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low", "--require-demand"]), 0)
+            self.assertEqual(len(observed), 1)
+            self.assertIsNotNone(remote.pool_current(ex, ex.head()))
+        self.assertFalse(ex.ledger_factory().load()["claims"])
+
+    def test_demand_wake_refills_without_recent_demand(self):
+        ex = self.runner()
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(remote, "pool_target", return_value=4):
+            self.assertEqual(cli.main(["--lane", "read-only", "pool-refill", "--if-low"]), 0)
+        self.assertIsNotNone(remote.pool_current(ex, ex.head()))
+
     def test_pool_target_is_bounded_and_deduplicates_recent_reviewers(self):
         now = self.clock()
         def claim(n, age=0, exclusive=True, role="REVIEWER"):

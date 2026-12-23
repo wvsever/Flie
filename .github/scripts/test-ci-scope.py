@@ -34,6 +34,7 @@ class ScopeTests(unittest.TestCase):
         for path in (
             "docs/legal-knowledge/review/results/lp-example-IMPROVEMENT-run-example.json",
             "docs/legal-knowledge/review/runs/lr5-2026-12-10.jsonl",
+            "docs/legal-knowledge/review/history-reconciliations/hr-0000000000000000000000000000000000000000000000000000000000000000.json",
             "docs/legal-knowledge/review/policy/review-policy-2.1.0.json",
             "docs/legal-knowledge/review/trials/2026-12-11/results/result.json",
             "docs/legal-knowledge/review/trials/2026-12-11/runs.jsonl",
@@ -43,6 +44,10 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(scope.classify([
             "docs/legal-knowledge/review/review-result.schema.json"
         ]), "full")
+        # Only content-addressed reconciliation records qualify, not other files in that directory.
+        for path in ("docs/legal-knowledge/review/history-reconciliations/hr-abc.json",
+                     "docs/legal-knowledge/review/history-reconciliations/index.json"):
+            self.assertEqual(scope.classify([path]), "full")
 
     def test_lr7_acceptance_report_and_changed_manifest(self):
         report = "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16.json"
