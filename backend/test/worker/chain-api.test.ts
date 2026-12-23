@@ -191,3 +191,66 @@ describe('the chain of a project', () => {
     expect((await add({ role: 'client', name: 'X' }, admin, crypto.randomUUID())).status).toBe(404);
   });
 });
+
+describe('fetching from Catena (BC33, ADR 0043)', () => {
+  const MOCK = { OFFICIAL_ATTENDANCE_MOCK: 'enabled' } as const;
+  const fetchCatena = (
+    body: unknown,
+    { cookie = admin, project = PROJECT, mock = true } = {},
+  ): Promise<Response> =>
+    call(`/api/v1/projects/${project}/catena`, {
+      method: 'POST',
+      cookie,
+      body,
+      ...(mock ? { env: MOCK } : {}),
+    });
+  const mode = async (envOverrides: object): Promise<string | null> =>
+    (
+      await json<{ catena: string | null }>(
+        await call(`/api/v1/projects/${PROJECT}/chain`, { cookie: admin, ...envOverrides }),
+      )
+    ).catena;
+
+  it('is off unless configured, and the chain says so', async () => {
+    expect(await mode({})).toBeNull();
+    expect(await mode({ env: MOCK })).toBe('mock');
+    const off = await fetchCatena({}, { mock: false });
+    expect(off.status).toBe(409);
+    expect(await reason(off)).toBe('catena-off');
+  });
+
+  it('needs our own company number, then lists the declarations and reads one, storing nothing', async () => {
+    const without = await fetchCatena({});
+    expect(without.status).toBe(409);
+    expect(await reason(without)).toBe('own-company-number');
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    await add({
+      role: 'main-contractor',
+      parentId: client.id,
+      name: 'Synthetic Builders',
+      companyNumber: '0123.456.749',
+      ownCompany: true,
+    });
+    const before = await env.DB.prepare('SELECT * FROM project_chain_parties').all();
+    const list = await json<{ outcome: string; declarations: { items: { reference: string }[] } }>(
+      await fetchCatena({}),
+    );
+    expect(list.outcome).toBe('declarations');
+    const reference = list.declarations.items[0]?.reference;
+    const one = await json<{ outcome: string; chain: { relationships: { total: number } } }>(
+      await fetchCatena({ reference }),
+    );
+    expect(one).toMatchObject({ outcome: 'chain', chain: { relationships: { total: 3 } } });
+    expect((await env.DB.prepare('SELECT * FROM project_chain_parties').all()).results).toEqual(
+      before.results,
+    );
+    expect((await fetchCatena({ reference: 'OIL' })).status).toBe(422);
+  });
+
+  it('is for administrators only', async () => {
+    for (const cookie of [supervisor, worker])
+      expect((await fetchCatena({}, { cookie })).status).toBe(403);
+    expect((await fetchCatena({}, { cookie: '' })).status).toBe(401);
+    expect((await fetchCatena({}, { project: crypto.randomUUID() })).status).toBe(404);
+  });
+});

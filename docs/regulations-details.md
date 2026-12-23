@@ -395,6 +395,8 @@ Built on 6 December 2026 ([ADR 0036](adr/0036-site-permits.md)): the "notice pos
 
 **Progress:** 16 December 2026. Built locally under [ADR 0069](adr/0069-ground-works-gap-and-walloon-notice.md), accepted by the owner ([D-6b0ae46c-f56d-497e-996a-5f12097b712d](decisions-details.md#d-6b0ae46c-f56d-497e-996a-5f12097b712d)): the ready-to-start note for Flanders citing KLIP decree art. 11, § 2 (in force at least since 1 January 2016, no penalty wording), the Walloon note on a finding citing art. 34, § 1 of the decree of 30 April 2009 (in force 1 April 2018, art. 52; for sites under, on or above roads and waterways; no countdown), and the early-request note citing art. 8 with art. 2, 9°. Each quote was checked against the saved copies on 16 December 2026. All advice, not validated by a specialist.
 
+**Progress:** 23 December 2026, the Flemish dust rules. Read in `flemish-vlarem-ii-1995-codex-2026-12-13`: VLAREM II, chapter 6.12 (arts. 6.12.1 to 6.12.8) and annex 6.12, inserted by the Flemish government decree of 18 March 2016, art. 168, in force since 5 September 2016. Contractors must meet arts. 6.12.2 to 6.12.7 since 1 January 2017 (art. 6.12.8). The copy shows no first day for art. 6.12.5. The owner accepted showing them as advice on Flemish sites ([ADR 0075](adr/0075-flemish-dust-rules.md)). An AI reading of the saved copy, not legal advice and not validated by a specialist.
+
 ## REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd
 
 **Privacy and retention**
