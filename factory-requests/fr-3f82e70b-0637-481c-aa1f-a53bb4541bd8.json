@@ -1,0 +1,812 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-3f82e70b-0637-481c-aa1f-a53bb4541bd8",
+  "sessionId": "claude-20261223-b26-rv1",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 791,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-2227f8b791ffb03170e0f508",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b26-rv1"
+      },
+      "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+      "startedAt": "2026-12-23T11:03:11Z",
+      "completedAt": "2026-12-23T11:08:51Z",
+      "assigned": [
+        "lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116",
+        "lk-0c26251e-7ec6-4d8b-85b9-7ecfef01be70",
+        "lk-1ea156e9-1177-4a46-8f83-188ee5d44b39",
+        "lk-227ffbc3-155c-4c02-85b3-b59f379d044a",
+        "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+        "lk-478e7d38-77f0-4a0e-badb-0e5c681c1467",
+        "lk-ac1b2c4f-2892-4c80-a69b-38dc392ce8d1",
+        "lk-cda1c713-e2f0-457f-b333-2b98739a5ce8",
+        "lk-dbff6e2b-2209-4bf8-ac8f-b88488a2e47c",
+        "lk-f932b5b1-7b3f-43bb-b5ff-a41e8a146127"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116",
+          "inputSha256": "2c4210d14ae8ad0d1596deb0060f6c1d600254d0c795ad686223cd74f51752ee",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Article 75(1), as amended by Regulation (EU) 2026/1744, gives the AI Office exclusive supervision over certain AI systems. For those, the national market surveillance authority may not be the competent one; the record does not mention this.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "'Without prejudice to the powers under Regulation (EU) 2019/1020' is omitted. Source code is not covered here; Article 74(13) sets separate conditions (lk-ac1b2c4f-2892-4c80-a69b-38dc392ce8d1).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-258688cd1d4c680f9b26d004",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-719d45e30cefe37736a8ab6f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47bee2b7107ca9cea49bfb56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read.",
+            "Regulation (EU) 2019/1020 (market surveillance): not read."
+          ],
+          "notes": "Actor, full access, the limit to what is relevant and necessary, and remote access match Article 74(12). Negative scenario: this duty is not placed on a deployer that is not a provider.",
+          "attestation": {
+            "propositionSha256": "2c4210d14ae8ad0d1596deb0060f6c1d600254d0c795ad686223cd74f51752ee",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-0c26251e-7ec6-4d8b-85b9-7ecfef01be70",
+          "inputSha256": "bd0b8380b75b78961904c3b4b87339c3eeaf32c1984b6000a6d5d3f462e2afbb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action does not say what conformity is presumed with: Chapter III section 2 for high-risk systems and Chapter V sections 2 and 3 for general-purpose models. It also omits that conformity with parts of the specifications suffices for the part covered.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name both sets of provisions and add 'or parts thereof'.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The presumption depends on specifications adopted by the Commission under Article 41(1), and Article 41(4) requires it to withdraw them, or the overlapping parts, once a harmonised-standard reference is published. The record mentions neither.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add adoption as a condition and withdrawal under Article 41(4) as a limit.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems. Chapter V on general-purpose models applies from 2 August 2025.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-941afc8082eb6949ba61e644",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-645dc9b9f9147859b5d851ce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e7ec8f1ec44edcda85acc97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read.",
+            "Commission implementing acts under Article 41(1): none in the archived source; existence not established."
+          ],
+          "notes": "Negative scenario: a requirement not covered by the specifications gets no presumption.",
+          "attestation": {
+            "propositionSha256": "bd0b8380b75b78961904c3b4b87339c3eeaf32c1984b6000a6d5d3f462e2afbb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-1ea156e9-1177-4a46-8f83-188ee5d44b39",
+          "inputSha256": "b601319ba817e2e3d22aae25549da2bfb8712b2e9130a5100c8c9403b4990088",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The text names only the provider, who must have predetermined the changes. 'Providers and deployers evaluating changes' is an inference from the general rule on substantial modification.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Describe the subject as the high-risk AI system that continues to learn, with the provider as the party that predetermines the changes.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OVERGENERALISED"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Not linked to the rule it limits (Article 43(4), first subparagraph: lk-31ed54ca-9be3-4ba7-8c28-18054461fc01) or to the definition in Article 3(23), which is consistent with it.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-44e2d2a9c1eaae77395a4073",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-85d199b9e2edcdf5c3417dc0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read."
+          ],
+          "notes": "Both cumulative conditions (predetermined at the initial assessment and included in the Annex IV point 2(f) documentation) are stated. Annex IV point 2(f) was read. Negative scenario: a learning change that was not documented beforehand gets no exclusion here.",
+          "attestation": {
+            "propositionSha256": "b601319ba817e2e3d22aae25549da2bfb8712b2e9130a5100c8c9403b4990088",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-227ffbc3-155c-4c02-85b3-b59f379d044a",
+          "inputSha256": "d5b45969ff1cd6e78734f04399761d4a9d4b78062132b6b1ca3b7163b07c32dc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The defined term is a provider, but the action lists 'systems' as what the definition includes. The definition also expressly covers providers of general-purpose AI systems; this is omitted.",
+              "resolution": "OPEN",
+              "proposedCorrection": "'A downstream provider is a provider of an AI system, including a general-purpose AI system, that integrates an AI model, whether the model is its own and vertically integrated or supplied by another entity under contract.'",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The definition builds on 'provider' in Article 3(3) (lk-4314e1fc-2020-46c9-9843-733b425552a1); not linked. Using a system that contains a model does not by itself make a company a provider.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-cca9b2cd66b1202351ab0de7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-015b2cae79a8fbfe893a95e1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f7362368c322e877dbee96a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read."
+          ],
+          "notes": "Matches Article 3(68), including the 'regardless of' alternatives. Negative scenario: a deployer that only uses the system is not a provider under this definition.",
+          "attestation": {
+            "propositionSha256": "d5b45969ff1cd6e78734f04399761d4a9d4b78062132b6b1ca3b7163b07c32dc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+          "inputSha256": "88e701ab985c2233a6161f94293efd6b026bc66570a4c78c6092d549852ffc97",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "'Actors responsible for conformity assessment' does not say who. Article 43(4) is passive, but the archived text answers it: Article 16(f) puts the procedure on the provider, and Article 25(1)(b) treats a distributor, importer, deployer or third party that substantially modifies the system as the provider.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name the provider, including a party treated as provider under Article 25(1)(b), and add evidence from Articles 16(f) and 25(1)(b).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "explanation": "The condition refers to the exception for predetermined learning changes but does not link its record (lk-1ea156e9-1177-4a46-8f83-188ee5d44b39) or the definition of substantial modification in Article 3(23).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the links, or quote the second subparagraph and Article 3(23).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-44e2d2a9c1eaae77395a4073",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-85d199b9e2edcdf5c3417dc0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read."
+          ],
+          "notes": "The trigger, 'whenever', and both alternatives (further distribution or continued use by the current deployer) match. Negative scenario: a change that is not substantial does not trigger a new procedure.",
+          "attestation": {
+            "propositionSha256": "88e701ab985c2233a6161f94293efd6b026bc66570a4c78c6092d549852ffc97",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-478e7d38-77f0-4a0e-badb-0e5c681c1467",
+          "inputSha256": "c42fd12a22474408e263cb974247c3e79350cc0abb6d3bc073551ae7c213c131",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/kind",
+              "explanation": "The record states a right to complain but is typed 'exception'. Nothing in Article 85 is an exception to another rule. The schema has no kind for an entitlement, but 'exception' can mislead retrieval.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use a kind that does not suggest a derogation (for example 'reference') until the schema has one for rights.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "The second paragraph of Article 85 is omitted: complaints are taken into account for market surveillance and handled under the authorities' own procedures. The article gives no right to a particular outcome.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Article 75(1), as amended by Regulation (EU) 2026/1744, gives the AI Office exclusive supervision over certain AI systems. For those, the national market surveillance authority may not be the competent one; the record does not mention this.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a8fe715aecd682c2e244ff4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a541e76706b7ad19b0997f8e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read.",
+            "Regulation (EU) 2019/1020 (market surveillance): not read."
+          ],
+          "notes": "Actor, threshold (reason to consider that an infringement occurred), addressee and preservation of other remedies match. Negative scenario: a grievance unrelated to this Regulation is outside this right.",
+          "attestation": {
+            "propositionSha256": "c42fd12a22474408e263cb974247c3e79350cc0abb6d3bc073551ae7c213c131",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-ac1b2c4f-2892-4c80-a69b-38dc392ce8d1",
+          "inputSha256": "680ab27bdd16c8e74de2efbe7e52dad5106149071b9b8e5a76fde29bc9665ea5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Two parties are named without roles: the market surveillance authority makes the reasoned request and receives access. The text is passive and does not name who grants it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the authority as requester and note that the text does not name the granting party.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "Article 74(14) and Article 78 confidentiality apply to what is obtained (lk-662b8244-0bde-4e8d-a0d5-f54ecf902a35); not linked.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "INFO",
+              "path": "/exceptions",
+              "explanation": "Article 75(1), as amended by Regulation (EU) 2026/1744, gives the AI Office exclusive supervision over certain AI systems. For those, the national market surveillance authority may not be the competent one; the record does not mention this.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-258688cd1d4c680f9b26d004",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-719d45e30cefe37736a8ab6f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47bee2b7107ca9cea49bfb56",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read.",
+            "Regulation (EU) 2019/1020 (market surveillance): not read."
+          ],
+          "notes": "The reasoned request and both cumulative conditions, including the alternative 'exhausted or insufficient', are correct. Negative scenario: if testing on the supplied documentation is sufficient, this paragraph gives no source-code access.",
+          "attestation": {
+            "propositionSha256": "680ab27bdd16c8e74de2efbe7e52dad5106149071b9b8e5a76fde29bc9665ea5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-cda1c713-e2f0-457f-b333-2b98739a5ce8",
+          "inputSha256": "9178b8d3f3e1508bb027b06faed35ab226e8efa72dee03aca9891dbe9ff4371d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "'The relevant requirements or obligations' leaves the benchmark open. The text names Chapter III section 2 and, where applicable, Chapter V sections 2 and 3.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Name these provisions.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "INFO",
+              "path": "/conditions/0/text",
+              "explanation": "The duty presupposes common specifications adopted under Article 41(1); the archived source does not show that any have been adopted.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems. Chapter V on general-purpose models applies from 2 August 2025.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-941afc8082eb6949ba61e644",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-645dc9b9f9147859b5d851ce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e7ec8f1ec44edcda85acc97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read.",
+            "Commission implementing acts under Article 41(1): none in the archived source; existence not established."
+          ],
+          "notes": "Actor, trigger, justification and 'at least equivalent' standard match Article 41(5). Negative scenario: a provider that follows the applicable common specifications has no such duty.",
+          "attestation": {
+            "propositionSha256": "9178b8d3f3e1508bb027b06faed35ab226e8efa72dee03aca9891dbe9ff4371d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-dbff6e2b-2209-4bf8-ac8f-b88488a2e47c",
+          "inputSha256": "9b3e5a705d7952433b25f5f660f41339b16782869e94dbce661127584f479509",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action omits that conformity with parts of a standard also counts, and does not name the provisions covered: Chapter III section 2 and Chapter V sections 2 and 3.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add 'or parts thereof' and name the provisions.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems. Chapter V on general-purpose models applies from 2 August 2025.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-400d6326bb23b0f89df345c1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-645dc9b9f9147859b5d851ce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read.",
+            "Official Journal references of harmonised standards under this Regulation: not checked."
+          ],
+          "notes": "Publication of the reference and the limit to covered requirements are stated. Negative scenario: a standard whose reference is not published in the Official Journal gives no presumption under this article.",
+          "attestation": {
+            "propositionSha256": "9b3e5a705d7952433b25f5f660f41339b16782869e94dbce661127584f479509",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-f932b5b1-7b3f-43bb-b5ff-a41e8a146127",
+          "inputSha256": "6bf6d2cf883650366311fc95282641a2bd082fccf00087ee44909808f8cd3a88",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "The holder of the right (affected person) and the party under the duty (deployer) are in one field. The roles are clear and are two sides of one legal relation, so no split is needed.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/exceptions/1/text",
+              "explanation": "The text yields where Union law otherwise provides this right; it does not name the instruments. Any overlap with data protection law was not examined.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a541e76706b7ad19b0997f8e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a8fe715aecd682c2e244ff4c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 113: staged application."
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 as published in the Official Journal: only its effect in the archived consolidated text was read."
+          ],
+          "notes": "Decision basis, exclusion of Annex III point 2, the alternative effects, the person's own view of adverse impact, both contents of the explanation and paragraphs 2 and 3 are all correct. Annex III was read. Negative scenario: a decision not based on the output of an Annex III high-risk system gives no right under this article.",
+          "attestation": {
+            "propositionSha256": "6bf6d2cf883650366311fc95282641a2bd082fccf00087ee44909808f8cd3a88",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.1
+        }
+      ]
+    }
+  },
+  "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+  "createdAt": "2026-12-23T11:08:52Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
