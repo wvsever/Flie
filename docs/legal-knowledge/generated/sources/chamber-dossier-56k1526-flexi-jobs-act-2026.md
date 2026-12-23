@@ -15,6 +15,8 @@
 
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
+- Text encoding needs review: undeclared or invalid encoding. Read affected characters (accents, §, °, €) in the official text.
+
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
 |---|---|---|---|---|
 | <a id="p-e98a0bd8d88011429c6e24e1"></a>p-e98a0bd8d88011429c6e24e1 |  |  | Parlementair Document 56K1526 | [HTML line 19, block 1](../../../../legal-sources/chamber-dossier-56k1526-flexi-jobs-act-2026.html#L19) |

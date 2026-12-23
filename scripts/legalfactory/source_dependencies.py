@@ -401,10 +401,8 @@ def scan_source(root, source, cache):
     except (OSError, ValueError, KeyError, TypeError):
         pass
     if path.suffix.lower() == ".html":
-        # Strictly decoded evidence may only reuse existing passage ranges
-        # when the correction does not change their structural identity.
-        # Fail explicitly rather than present corrupt text or new locators.
-        blocks = idx.dependency_html_blocks(raw, source)
+        # Fail explicitly rather than cite text whose encoding is uncertain.
+        blocks = idx.corrected_html_blocks(raw)
         state = "EXTRACTED" if blocks else "MANUAL_REVIEW"
     else:
         blocks, _, state = idx.load_source(root, source)

@@ -648,15 +648,35 @@ class Archive:
     def text(self, sid, pid):
         return "\n".join(b.text for b in self.passage(sid, pid))
 
+    def quotable(self, sid, pid):
+        """What a quotation may match: the text, then, for quotations recorded before HTML encodings were
+        corrected, the historical extraction with its replacement characters. NUL keeps the two apart."""
+        blocks = self.passage(sid, pid)
+        text, historical = self.text(sid, pid), "\n".join(b.historical or b.text for b in blocks)
+        return text if historical == text else text + "\n\0\n" + historical
+
+    def corrected(self, sid, pid, quote):
+        """The correctly decoded wording of a quotation recorded with replacement characters."""
+        text = self.text(sid, pid)
+        if quote in text or "\ufffd" not in quote:
+            return quote
+        parts = [re.escape(part) for part in re.split(r"\s*\ufffd[\s\ufffd]*", quote)]
+        found = re.search(r"\s*[^\x00-\x7f]*\s*".join(parts), text)
+        return found.group(0) if found else quote
+
     def dates(self, sid, pid, quote):
         """Dates of the blocks the first occurrence of the quotation spans; ('', '') if they differ."""
         blocks = self.passage(sid, pid)
-        at = "\n".join(b.text for b in blocks).find(quote)
+        texts = [b.text for b in blocks]
+        at = "\n".join(texts).find(quote)
+        if at < 0:
+            texts = [b.historical or b.text for b in blocks]
+            at = "\n".join(texts).find(quote)
         if at < 0:
             raise ValueError("quotation absent from extracted passage")
         found, offset = set(), 0
-        for block in blocks:
-            end = offset + len(block.text)
+        for block, value in zip(blocks, texts):
+            end = offset + len(value)
             if offset < at + len(quote) and end > at:
                 found.add((day_of(block.start), day_of(block.end)))
             offset = end + 1
@@ -890,7 +910,7 @@ def check(root, output=None, today=None, soon=ENDS_SOON_DAYS, blind=False, cache
             raise ValueError("duplicate passage ID")
         indexed[p["id"]] = p
     topics = set(index.REG.findall((root / "docs/regulations-details.md").read_text()))
-    text = archive.text
+    text = archive.quotable
     inputs = ArchiveValidationInputs(root, registry, indexed, topics) if cache_path else None
     cached = load_validation_passes(cache_path)
     passes, hits, misses = {}, 0, 0
