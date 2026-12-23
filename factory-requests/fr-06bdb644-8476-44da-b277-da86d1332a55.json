@@ -1,0 +1,1758 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-06bdb644-8476-44da-b277-da86d1332a55",
+  "sessionId": "claude-20261223-lr7g-fr-d",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 935,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a4dd604823e697d1f4c1d31d",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-fr-d"
+      },
+      "baseCommit": "8e369441a1a46ea2048906f3d846a9a766d900eb",
+      "startedAt": "2026-12-23T15:41:33Z",
+      "completedAt": "2026-12-23T15:53:11Z",
+      "assigned": [
+        "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+        "lk-47f4364c-db3f-4846-b262-8988321a843c",
+        "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+        "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+        "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+          "inputSha256": "cc772120f9a002900bf432ab0044f505d6ccacd5580eeb68e2e224e1636a3dc2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Art. 31bis § 1, last paragraph, treats the contractor who must make the art. 30bis declaration as the project supervision in charge of the execution for this section. The record does not say so, although a main contractor will often hold that role. It is responsible for the device either way, so the duty is not misstated.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add to the actor or conditions that the contractor who must make the declaration under art. 30bis of the Act of 27 June 1969 is equated with the project supervision in charge of the execution (passage p-d03fc06e3dd6188a0260f476).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e6",
+                "e7"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "explanation": "The condition gives the EUR 500,000 threshold of art. 31bis § 2, first paragraph, but not the second paragraph, which defines 'temporary or mobile construction site' for this section as each place where the works of art. 30bis § 1, 1°, a) of the Act of 27 June 1969 are carried out. The term therefore has a section-specific meaning that the record leaves unstated in its conditions. The duty itself is not misstated.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a condition with the definition in Welfare Act art. 31bis § 2, second paragraph (passage p-d03fc06e3dd6188a0260f476).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e6"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/11",
+              "explanation": "The line says ready-mix concrete is not named in the Welfare Act, the Programme Act or VAT royal decree no. 1 and points to art. 30bis § 1, 1°, a) of the Act of 27 June 1969 without reading it. The archived text of that provision names 'de levering van stortklaar beton' expressly and excludes listed agricultural, horticultural, forestry and landscape-care activities. RSZ's inclusion of ready-mix deliveries therefore has a legal basis, which the line leaves looking absent.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that art. 30bis § 1, 1°, a) of the Act of 27 June 1969 (social-security-act-1969, passages p-e912ae67d2080c9e4ec2ce1c and p-a964831a4a1f524fc32f8353) includes the delivery of ready-mix concrete and lists the excluded activities.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": []
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-04e791e223909a40d165830a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0641e6d451465f0caf204963",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06a50aa47a73d628a4081a40",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-08e7192b9c52777d0f568d10",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a8f45901d2b6dd94223209b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11c7b10b1ca25d1f0689c960",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1955a1c739da6f80118266e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-19a2df14c5e5976405af3aaf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1a5c618601d342f94901b74c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bf8629313e90e92cfb2937d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f4a58d40d77313b6530b667",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23fbd5817c4c90410a355e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2581362294fd5a9cb9698cb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2930d3634d838e7ad836b8fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d48060660ea96eb7bf9df23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-339778fe3192c901481f11f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-385192dfefd72be062971740",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40b6675f27f00833f4424f83",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43d2cc7ea641ddd3ef34418a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4507aefd9b2661495eef0229",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4617b88c54dead12f42851db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47238a5ef17df6a6de24514b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f62e14a21f716067c3ed15c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-52ae50679d4e47da7d307aef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53b2450c31c8663d5ce8efed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5769e094b53bee7945bbdfe1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-57fe24a02968b59a674e9171",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a2801dc268be09cbf4422a3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6175793e8ece9fa4d3e1ed76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6300bf80eed500424e7432b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6393a50b6bff817441c78085",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f45c7903d3e138bf58d2fab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f9e5914699349f4138ce20a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-906b1be9578167fef9fab092",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914fac6da5567091655ebe45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-939b2b9a6f9b9447edfb94ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9a3725d80fd54c835bfa2c88",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9aa7146a99408c269974a09f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8a14273babcb505c25b2b92",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a964831a4a1f524fc32f8353",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-acdc708404197f2bf4df9764",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adb995d376d6050a86c68b41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b278fda4a3de262f73aafe01",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b279b0d240c651b857093dd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b44acee27e44d941da2e6c1a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba78e2352a76c81c55d616b5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd0c073cea51febdf0b6e8d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-be6a3e9112b235e881d88834",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c12e24d6e0c8322a89a29c04",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c43acfdf6305fef06f305ec1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c60d4822b09911c814937dc7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ca7a5fa56c2b3d01fc9fceec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb44ecb4c44de587c634eb50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d84646e9001b33a9e79f8fb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8919dc1c0c81555db9cadb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e091353a0742cc48be5c0d4f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4204a25ab33f47b40264dd8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f887ed027998d82e15101e1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fee3bfac3d569f2235fc79c7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Live Justel pages of the Programme Act of 30 May 2026, the Welfare Act and the royal decrees of 11 February 2014 and 16 September 2026: the site returned a bot challenge, so amendments after the archived copies were checked only through web search and RSZ, Beswic and social secretariat pages, which showed none."
+          ],
+          "notes": "Art. 125 wording, the replaced 2013 wording, the art. 31quater chain and the start date were checked against the Act, the 2013 Act and the royal decree art. 8. No postponing instrument was found; 1 April 2027 is guidance only.",
+          "attestation": {
+            "propositionSha256": "cc772120f9a002900bf432ab0044f505d6ccacd5580eeb68e2e224e1636a3dc2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds the project supervision in charge of the execution, contractors and subcontractors on sites with works of at least EUR 500,000 excluding VAT, roles a Belgian construction company holds.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+          "inputSha256": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "explanation": "The condition gives the EUR 500,000 threshold of art. 31bis § 2, first paragraph, but not the second paragraph, which defines 'temporary or mobile construction site' for this section as each place where the works of art. 30bis § 1, 1°, a) of the Act of 27 June 1969 are carried out. The term therefore has a section-specific meaning that the record leaves unstated in its conditions. The duty itself is not misstated.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a condition with the definition in Welfare Act art. 31bis § 2, second paragraph (passage p-d03fc06e3dd6188a0260f476).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e13"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/1/text",
+              "explanation": "The own-means rule is recorded as a derogation from the preceding paragraphs of art. 31sexies § 2, but the record does not say what they provide: the employer supplies its workers, and the project supervision, contractor or subcontractor supplies the self-employed person it engages, with a compatible registration means. Those paragraphs stay in force where the online application is not the means used.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the ordinary rule of art. 31sexies § 2, first and second paragraphs, beside the derogation (passage p-8e9bd7ac6be1801242e271d9).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e2",
+                "e7"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/15",
+              "explanation": "The line says ready-mix concrete is not named in the Welfare Act, the Programme Act or VAT royal decree no. 1 and points to art. 30bis § 1, 1°, a) of the Act of 27 June 1969 without reading it. The archived text of that provision names 'de levering van stortklaar beton' expressly and excludes listed agricultural, horticultural, forestry and landscape-care activities. RSZ's inclusion of ready-mix deliveries therefore has a legal basis, which the line leaves looking absent.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that art. 30bis § 1, 1°, a) of the Act of 27 June 1969 (social-security-act-1969, passages p-e912ae67d2080c9e4ec2ce1c and p-a964831a4a1f524fc32f8353) includes the delivery of ready-mix concrete and lists the excluded activities.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": []
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-04e791e223909a40d165830a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0641e6d451465f0caf204963",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06a50aa47a73d628a4081a40",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b0c73c734c4188d398d4119",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11c7b10b1ca25d1f0689c960",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1955a1c739da6f80118266e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-19a2df14c5e5976405af3aaf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bf8629313e90e92cfb2937d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f4a58d40d77313b6530b667",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21f732a0a8e2cc773b8ef4da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23fbd5817c4c90410a355e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2581362294fd5a9cb9698cb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-28c919c227d4b4a905e3c395",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2930d3634d838e7ad836b8fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-339778fe3192c901481f11f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-385192dfefd72be062971740",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b680f377d402f932ce39af3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40b6675f27f00833f4424f83",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43d2cc7ea641ddd3ef34418a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4507aefd9b2661495eef0229",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4617b88c54dead12f42851db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47238a5ef17df6a6de24514b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f62e14a21f716067c3ed15c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-52ae50679d4e47da7d307aef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5769e094b53bee7945bbdfe1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58a882a36626cf89fd8e3060",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c8b0733cd9f1733d8c4d5b7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6175793e8ece9fa4d3e1ed76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6300bf80eed500424e7432b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f45c7903d3e138bf58d2fab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d8f1e7afa149161d40947d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f9e5914699349f4138ce20a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86fb15875223b8fe6e2ff18a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8945046442ec80d69e8d90cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e9bd7ac6be1801242e271d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-906b1be9578167fef9fab092",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914fac6da5567091655ebe45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91d278f8b0e1fb6715456796",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-939b2b9a6f9b9447edfb94ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-976cc57040869f2d6e6edf55",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9a3725d80fd54c835bfa2c88",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9aa7146a99408c269974a09f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8a14273babcb505c25b2b92",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a964831a4a1f524fc32f8353",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-acdc708404197f2bf4df9764",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adb995d376d6050a86c68b41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b278fda4a3de262f73aafe01",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b279b0d240c651b857093dd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba78e2352a76c81c55d616b5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd0c073cea51febdf0b6e8d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be6a3e9112b235e881d88834",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c12e24d6e0c8322a89a29c04",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c43acfdf6305fef06f305ec1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c603c4996ac6e7824e269587",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c60d4822b09911c814937dc7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ca7a5fa56c2b3d01fc9fceec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb44ecb4c44de587c634eb50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc1ac5656cb7c8a297212a25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d84646e9001b33a9e79f8fb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8919dc1c0c81555db9cadb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e091353a0742cc48be5c0d4f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f887ed027998d82e15101e1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd58771d2eff8f8c5d5849a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fee3bfac3d569f2235fc79c7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Live Justel pages of the Programme Act of 30 May 2026, the Welfare Act and the royal decrees of 11 February 2014 and 16 September 2026: the site returned a bot challenge, so amendments after the archived copies were checked only through web search and RSZ, Beswic and social secretariat pages, which showed none."
+          ],
+          "notes": "All four amendments of art. 127 match the Act; the persons and threshold match art. 31bis. The missing words 'bij elke aankomst en vertrek' in the archived consolidation are correctly disclosed.",
+          "attestation": {
+            "propositionSha256": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds employers, workers, self-employed contractors, project supervision and coordinators present on sites of at least EUR 500,000 excluding VAT, which includes a construction company's own staff.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+          "inputSha256": "640c61188242d55bbe989b50cb6bb3f61553fb4cba1b6c347d1cc05a7fdc763f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "explanation": "The condition gives the EUR 500,000 threshold of art. 31bis § 2, first paragraph, but not the second paragraph, which defines 'temporary or mobile construction site' for this section as each place where the works of art. 30bis § 1, 1°, a) of the Act of 27 June 1969 are carried out. The term therefore has a section-specific meaning that the record leaves unstated in its conditions. The duty itself is not misstated.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a condition with the definition in Welfare Act art. 31bis § 2, second paragraph (passage p-d03fc06e3dd6188a0260f476).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/12",
+              "explanation": "The line says ready-mix concrete is not named in the Welfare Act, the Programme Act or VAT royal decree no. 1 and points to art. 30bis § 1, 1°, a) of the Act of 27 June 1969 without reading it. The archived text of that provision names 'de levering van stortklaar beton' expressly and excludes listed agricultural, horticultural, forestry and landscape-care activities. RSZ's inclusion of ready-mix deliveries therefore has a legal basis, which the line leaves looking absent.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that art. 30bis § 1, 1°, a) of the Act of 27 June 1969 (social-security-act-1969, passages p-e912ae67d2080c9e4ec2ce1c and p-a964831a4a1f524fc32f8353) includes the delivery of ready-mix concrete and lists the excluded activities.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": []
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-04e791e223909a40d165830a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0641e6d451465f0caf204963",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06a50aa47a73d628a4081a40",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b0c73c734c4188d398d4119",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0cd5d89b427aa9ac3351b9ae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11c7b10b1ca25d1f0689c960",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1955a1c739da6f80118266e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-19a2df14c5e5976405af3aaf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bf8629313e90e92cfb2937d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f4a58d40d77313b6530b667",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-217a232c81a3b94c5be967dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23fbd5817c4c90410a355e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2581362294fd5a9cb9698cb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-25f371e1113041ed758bc460",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2846003fe10ab52a8ea7e457",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2930d3634d838e7ad836b8fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-339778fe3192c901481f11f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-343c98d95556e67b58d27874",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-385192dfefd72be062971740",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40b6675f27f00833f4424f83",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-424476065e5497d5fae724d0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43d2cc7ea641ddd3ef34418a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4507aefd9b2661495eef0229",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4617b88c54dead12f42851db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47238a5ef17df6a6de24514b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-52ae50679d4e47da7d307aef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53b2450c31c8663d5ce8efed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5769e094b53bee7945bbdfe1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58a882a36626cf89fd8e3060",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c8b0733cd9f1733d8c4d5b7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6175793e8ece9fa4d3e1ed76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6300bf80eed500424e7432b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6393a50b6bff817441c78085",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f45c7903d3e138bf58d2fab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f9e5914699349f4138ce20a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8945046442ec80d69e8d90cc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-906b1be9578167fef9fab092",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914fac6da5567091655ebe45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-939b2b9a6f9b9447edfb94ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9a3725d80fd54c835bfa2c88",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9aa7146a99408c269974a09f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9e18ba031018c4a426eeaef5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8a14273babcb505c25b2b92",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a964831a4a1f524fc32f8353",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-acdc708404197f2bf4df9764",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adb995d376d6050a86c68b41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b278fda4a3de262f73aafe01",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b279b0d240c651b857093dd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba78e2352a76c81c55d616b5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd0c073cea51febdf0b6e8d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be6a3e9112b235e881d88834",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c12e24d6e0c8322a89a29c04",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c43acfdf6305fef06f305ec1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c603c4996ac6e7824e269587",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c60d4822b09911c814937dc7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ca7a5fa56c2b3d01fc9fceec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb44ecb4c44de587c634eb50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d037e9c12335499c2a8986ae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d18a234b5f012e7a559b194f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d256381376ae461ceb970f84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e091353a0742cc48be5c0d4f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f887ed027998d82e15101e1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fee3bfac3d569f2235fc79c7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ff8c879ceb6c69353102cf94",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Live Justel pages of the Programme Act of 30 May 2026, the Welfare Act and the royal decrees of 11 February 2014 and 16 September 2026: the site returned a bot challenge, so amendments after the archived copies were checked only through web search and RSZ, Beswic and social secretariat pages, which showed none."
+          ],
+          "notes": "Points 5°, 6° and 7° match art. 124 and the consolidated art. 31ter § 2. The registration time under the amended royal decree of 11 February 2014 is RSZ's receipt timestamp, which the limitations disclose.",
+          "attestation": {
+            "propositionSha256": "640c61188242d55bbe989b50cb6bb3f61553fb4cba1b6c347d1cc05a7fdc763f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Sets the data recorded for every person present on sites of at least EUR 500,000 excluding VAT, on which construction companies work.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+          "inputSha256": "a58466b02274895f06fedf3e2e9ab423308a24fd52e2af63e1424ef6583957e6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action states the first and third paragraphs of art. 31quinquies but not the second, unchanged paragraph: a contractor or subcontractor that engages a subcontractor takes measures so that its co-contractor actually and correctly registers and forwards all data. The record is about the art. 126 amendments and does not deny this duty, but a reader could take it as the whole chain responsibility.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention the unchanged second paragraph of art. 31quinquies, or link a record that states it for the period from 1 January 2027 (passage p-d8919dc1c0c81555db9cadb4).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/12",
+              "explanation": "The line says ready-mix concrete is not named in the Welfare Act, the Programme Act or VAT royal decree no. 1 and points to art. 30bis § 1, 1°, a) of the Act of 27 June 1969 without reading it. The archived text of that provision names 'de levering van stortklaar beton' expressly and excludes listed agricultural, horticultural, forestry and landscape-care activities. RSZ's inclusion of ready-mix deliveries therefore has a legal basis, which the line leaves looking absent.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that art. 30bis § 1, 1°, a) of the Act of 27 June 1969 (social-security-act-1969, passages p-e912ae67d2080c9e4ec2ce1c and p-a964831a4a1f524fc32f8353) includes the delivery of ready-mix concrete and lists the excluded activities.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": []
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-04e791e223909a40d165830a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0641e6d451465f0caf204963",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06a50aa47a73d628a4081a40",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-08e7192b9c52777d0f568d10",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b0c73c734c4188d398d4119",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11c7b10b1ca25d1f0689c960",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1926ae2ebd268f41dcf50512",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1955a1c739da6f80118266e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-19a2df14c5e5976405af3aaf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1a5c618601d342f94901b74c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bf8629313e90e92cfb2937d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f4a58d40d77313b6530b667",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21f732a0a8e2cc773b8ef4da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23fbd5817c4c90410a355e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2581362294fd5a9cb9698cb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-28c919c227d4b4a905e3c395",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2930d3634d838e7ad836b8fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-339778fe3192c901481f11f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-385192dfefd72be062971740",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b680f377d402f932ce39af3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40b6675f27f00833f4424f83",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43d2cc7ea641ddd3ef34418a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4507aefd9b2661495eef0229",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4617b88c54dead12f42851db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47238a5ef17df6a6de24514b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47634b600e5998c07f35c260",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-52ae50679d4e47da7d307aef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-53b2450c31c8663d5ce8efed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5769e094b53bee7945bbdfe1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58a882a36626cf89fd8e3060",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c8b0733cd9f1733d8c4d5b7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6175793e8ece9fa4d3e1ed76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6300bf80eed500424e7432b0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6477781f8cea0e9b59b4024c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6f45c7903d3e138bf58d2fab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-759e811ed8ffedaf490a8bdf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f9e5914699349f4138ce20a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8570e9f1a7a71062027cf3ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86fb15875223b8fe6e2ff18a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e9bd7ac6be1801242e271d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-906b1be9578167fef9fab092",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-914fac6da5567091655ebe45",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-939b2b9a6f9b9447edfb94ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9a3725d80fd54c835bfa2c88",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9aa7146a99408c269974a09f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a8a14273babcb505c25b2b92",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a964831a4a1f524fc32f8353",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-acdc708404197f2bf4df9764",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adb995d376d6050a86c68b41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b278fda4a3de262f73aafe01",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b279b0d240c651b857093dd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b90ddd7a25bc1dc89bc84294",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ba78e2352a76c81c55d616b5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd0c073cea51febdf0b6e8d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be6a3e9112b235e881d88834",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c12e24d6e0c8322a89a29c04",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c43acfdf6305fef06f305ec1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c603c4996ac6e7824e269587",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c60d4822b09911c814937dc7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ca7a5fa56c2b3d01fc9fceec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb44ecb4c44de587c634eb50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d8919dc1c0c81555db9cadb4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e091353a0742cc48be5c0d4f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4204a25ab33f47b40264dd8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f887ed027998d82e15101e1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd58771d2eff8f8c5d5849a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fee3bfac3d569f2235fc79c7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Live Justel pages of the Programme Act of 30 May 2026, the Welfare Act and the royal decrees of 11 February 2014 and 16 September 2026: the site returned a bot challenge, so amendments after the archived copies were checked only through web search and RSZ, Beswic and social secretariat pages, which showed none."
+          ],
+          "notes": "First and third paragraphs match art. 126 and consolidated art. 31quinquies; the change from ensuring registration to enabling it is correctly reflected. Art. 31octies and the site definition match.",
+          "attestation": {
+            "propositionSha256": "a58466b02274895f06fedf3e2e9ab423308a24fd52e2af63e1424ef6583957e6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Binds every contractor and subcontractor on sites of at least EUR 500,000 excluding VAT, which is the core activity of a construction company.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+          "inputSha256": "137a7527c114e8d9ffb108911ae7b50402788d723bbd9a4d7ffe0d00c5377ad2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The text says the employer stays responsible for giving its workers a registration means (art. 31sexies § 2, first paragraph) without saying that the new last paragraph applies 'in afwijking van de voorgaande leden': where the social security online application is the means used, each person must have a means himself instead. Both rules are stated side by side, so the outcome can be inferred, but their relation is not explicit.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add 'except where the social security online application is the registration means used on the site' to the clause on the employer.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e2",
+                "e21"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0641e6d451465f0caf204963",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0eec6baacefd0a3f7f8bf0aa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11c7b10b1ca25d1f0689c960",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bf8629313e90e92cfb2937d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21f732a0a8e2cc773b8ef4da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-234af3c95525b1b18e73b4d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28c919c227d4b4a905e3c395",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-339778fe3192c901481f11f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4285dc389eb540e669b39235",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4617b88c54dead12f42851db",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-47597634d45b168bbc6e784a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-53b2450c31c8663d5ce8efed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58e4d2110def396fa7989b29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6175793e8ece9fa4d3e1ed76",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63a3770dc547214198422e5d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f45c7903d3e138bf58d2fab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79e9124f888cb4daa6157adf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e9bd7ac6be1801242e271d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-939b2b9a6f9b9447edfb94ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-976cc57040869f2d6e6edf55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9f023fc84b0818ad77c1bd57",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adde38ff67dfbc2ddda3fed0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b279b0d240c651b857093dd1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c43acfdf6305fef06f305ec1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc1ac5656cb7c8a297212a25",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d037e9c12335499c2a8986ae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d03fc06e3dd6188a0260f476",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d8919dc1c0c81555db9cadb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e01b3160d1def5dbaedfc178",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee04b3b8141936e8c30f75e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6c14bf57f398e5839c4c493",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd58771d2eff8f8c5d5849a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd595d3102647f417149f456",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fee3bfac3d569f2235fc79c7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Live Justel pages of the Programme Act of 30 May 2026, the Welfare Act and the royal decrees of 11 February 2014 and 16 September 2026: the site returned a bot challenge, so amendments after the archived copies were checked only through web search and RSZ, Beswic and social secretariat pages, which showed none."
+          ],
+          "notes": "Memorandum, National Labour Council, RSZ and Liantis readings match their passages and are labelled as not law. The Factory lists the bill, Council and Liantis passages as PASSAGE_UNVERIFIED: they are SECONDARY_SOURCE texts used only for what they say, never for legal force. Dependency lk-47f4364c was read at the bound digest.",
+          "attestation": {
+            "propositionSha256": "137a7527c114e8d9ffb108911ae7b50402788d723bbd9a4d7ffe0d00c5377ad2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Concerns how responsibility for registration is read between construction employers and workers on sites of at least EUR 500,000 excluding VAT; it is a record of non-binding readings, not a duty.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-47f4364c-db3f-4846-b262-8988321a843c": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea"
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 13.3,
+          "detail": "run by the remote factory executor at 8e369441a1a46ea2048906f3d846a9a766d900eb"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 5.7,
+          "detail": "run by the remote factory executor at 8e369441a1a46ea2048906f3d846a9a766d900eb"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "beswic-check-out-at-work-2026-10-09",
+          "sourceSha256": "3e0d46ff8c319c4551c81d5fad7c156aa52b70ad9e882b19ebb9a8d37b689818"
+        },
+        {
+          "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+          "sourceSha256": "2e40852b69f8cd1faf0b91100ace71667e1f24a6175f00c1171b094e4c97600b"
+        },
+        {
+          "sourceId": "chamber-doc-56-1378-024-report-social-affairs-arts-116-129",
+          "sourceSha256": "518455ad8e3786f20e456346fa7100f63461ab3d08182a15137d3a8cb502f8f7"
+        },
+        {
+          "sourceId": "chamber-doc-56-1378-028-programme-act",
+          "sourceSha256": "5bf07b6d9ec88d26dbc4d65fcacd81cf0f1706157b5747549740bba6fe04e368"
+        },
+        {
+          "sourceId": "chamber-doc-56-1378-037-programme-act",
+          "sourceSha256": "eb8d0a778a605fd055bb008482a54db93f89aac904f8bc428d2091a07f7c9446"
+        },
+        {
+          "sourceId": "chamber-doc-56-1378-042-programme-act",
+          "sourceSha256": "ad970ff16566355d367db3e25bc3d255cb8e9bab1dde2a5e7f2b2ca366bc5bdb"
+        },
+        {
+          "sourceId": "chamber-dossier-56k1378-programme-act-2026",
+          "sourceSha256": "aa84355798a5a146beed37786b855c4564b559715fb31ff7974c9707047080e9"
+        },
+        {
+          "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+          "sourceSha256": "e80c0ef0262570f626686be1bd681734a2102d9bd47d7404c6ed3c59e127b29b"
+        },
+        {
+          "sourceId": "council-of-state-advice-79084-checkinatwork-2026-04-15",
+          "sourceSha256": "d1fa20a17af826c465236c213b622efa0750c52715bfe6d11cbc168880736e35"
+        },
+        {
+          "sourceId": "hrpbw-advice-281-check-out-construction",
+          "sourceSha256": "c3c8ba1b86b2772b88dac5eb2086218b23a0d62adaf01ef775329ca270a23d09"
+        },
+        {
+          "sourceId": "liantis-checkinatwork-postponement-2026-09-11",
+          "sourceSha256": "04fdfcd8f74411e5784e799027b9bea5c7803e3d3a2fd41fac19ee7bec3f0bd7"
+        },
+        {
+          "sourceId": "nar-advice-2465-attendance-registration",
+          "sourceSha256": "7e2f88f747051ae8a9c4305a39c23df7db767a4020584c117fecd97b1462d956"
+        },
+        {
+          "sourceId": "news-construction-check-out-2026-02-14",
+          "sourceSha256": "b47cadac8e569e4225a7706928e4482cf8f2cb9de53f0c48b87660ffc0485418"
+        },
+        {
+          "sourceId": "presence-registration-act-2013-12-08",
+          "sourceSha256": "16af5bc9785fe0429514606a3279cb95a7756fb80593e658bc7a3ede55a54c8e"
+        },
+        {
+          "sourceId": "programme-act-2026",
+          "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd"
+        },
+        {
+          "sourceId": "programme-act-2026-05-30-justel",
+          "sourceSha256": "3e4502a6891edf56c6fe046e69185e075169e8dfa37a80f2ef561cb474b8244c"
+        },
+        {
+          "sourceId": "programme-act-2026-erratum-gazette-2026-06-19",
+          "sourceSha256": "299be4c2defa70c295d1e5cdd0f0850aca7f0efe3d2f75820250faf0da747640"
+        },
+        {
+          "sourceId": "royal-decree-2007-12-27",
+          "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+        },
+        {
+          "sourceId": "royal-decree-2014-02-11",
+          "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c"
+        },
+        {
+          "sourceId": "royal-decree-2026-09-16",
+          "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35"
+        },
+        {
+          "sourceId": "rsz-catena-chain-declaration-faq",
+          "sourceSha256": "bb243c4d3100f85507e4c3b65460aac81ccc07b7f1d8ce895a81d837a7edfaba"
+        },
+        {
+          "sourceId": "rsz-checkinatwork-citizen-page",
+          "sourceSha256": "ad6ecd6a7709d10bc65aeb402872ea712db2b615e0f9119a27d2b96ee28db5bd"
+        },
+        {
+          "sourceId": "rsz-checkinatwork-portal",
+          "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c"
+        },
+        {
+          "sourceId": "rsz-checkinatwork-procedures-v5",
+          "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816"
+        },
+        {
+          "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+          "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734"
+        },
+        {
+          "sourceId": "rsz-ciao-employer-page",
+          "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283"
+        },
+        {
+          "sourceId": "rsz-ciao-leaflet-construction",
+          "sourceSha256": "2b890c0beb810890211bc0912b0b53c422f8809e7ad3cab9b75c635c93db5f23"
+        },
+        {
+          "sourceId": "rsz-ciao-who",
+          "sourceSha256": "8fa165604a80d66cd2a6a30d686f729a64e047c8ce77892175d184c323a605df"
+        },
+        {
+          "sourceId": "rsz-dmfa-check-in-at-work",
+          "sourceSha256": "aee7283c6f5b66670ee36aefd7b75833a5336beda28b9d8833275a78707a1429"
+        },
+        {
+          "sourceId": "social-penal-code-2010",
+          "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+        },
+        {
+          "sourceId": "social-security-act-1969",
+          "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+        },
+        {
+          "sourceId": "welfare-act-1996",
+          "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+        }
+      ]
+    }
+  },
+  "baseCommit": "84f03d59ccb6235d9b52f3d41c6c0dccec2cd2f0",
+  "createdAt": "2026-12-23T15:53:12Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
