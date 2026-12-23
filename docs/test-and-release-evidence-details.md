@@ -2396,6 +2396,14 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Browser:** `tests/e2e/welcome.spec.ts` and `tests/e2e/worker-category.spec.ts`, 10 runs on mobile and desktop Chromium passed; the new one records a welcome for an unplanned newcomer, keeps the button once a last day 30 days ahead is recorded, passes Axe and does not scroll sideways.
 - **Not covered:** the rest of the browser tests were not run here; a native speaker's review; physical phones.
 
+**Results: the first-aid card, 23 December 2026** — Migration `0110_first_aid_card.sql`; [ADR 0065 amendment](adr/0065-welcome-record.md#amendment-23-december-2026-the-first-aid-card). Local only, synthetic data. Hosted CI for the pull request is the authoritative result.
+
+- **API:** `backend/test/worker/first-aid-card-api.test.ts`, 5 tests: no card on the phone while the choice is off or the card says nothing; supervisors and workers 403, strangers 401; each value, the version and a repeated save checked, the audit without content; a deactivated worker gone at once, the link deleted on erasure and by the retention run. `privacy-api.test.ts` finds the card in the person's export.
+- **Screen:** `frontend/src/app/pages/first-aid-settings.spec.ts`, 3 tests: the settings page, a save that someone else overtook, and the card without its empty lines.
+- **Browser:** `tests/e2e/first-aid-card.spec.ts`, `worker-today.spec.ts` and `worker-today-bare.spec.ts`: 14 of 14 on mobile and desktop Chromium. A worker sees nothing by default, then the card after the administrator switches it on, also from the phone's own copy when the day does not answer; Axe passes.
+- **First download:** 299.45 of 300.00 kB, unchanged.
+- **Not covered:** the other browser tests were not run here; a specialist's or native speaker's review; physical phones.
+
 ## EV-cef7a05c-3210-4126-918e-3e32140919b2
 
 **Itemised quotations**

@@ -193,6 +193,8 @@ export type RouteId =
   // Company choices (ADR 0045).
   | 'companyChoices.get'
   | 'companyChoices.update'
+  | 'firstAidCard.get'
+  | 'firstAidCard.update'
   | 'payrollPolicy.update'
   | 'officialIdentifiers.get'
   | 'worker.nationalNumber.set'
@@ -732,6 +734,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/company-choices',
     methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },
+  },
+  {
+    path: '/first-aid-card',
+    methods: { GET: 'firstAidCard.get', PUT: 'firstAidCard.update' },
   },
   {
     path: '/payroll-policy',

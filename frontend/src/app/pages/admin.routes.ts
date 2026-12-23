@@ -49,6 +49,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // What the first-aid card on the worker's phone says (BC44, ADR 0065), linked from the choices.
+  {
+    path: 'settings/first-aid-card',
+    loadComponent: () => import('./first-aid-settings').then((m) => m.FirstAidSettings),
+  },
   // The company's working-time arrangements (BC22, ADR 0044 amendment), linked from Settings
   // and from the working-time notes on Hours.
   {

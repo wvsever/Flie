@@ -1593,6 +1593,20 @@ async function newcomers(): Promise<string> {
   return agencyEngagement;
 }
 
+/**
+ * The first-aid card on every worker's phone (BC44, ADR 0065 amendment of 23 December 2026), with
+ * two crew members who give first aid and invented texts. Company choices switches it on; a new
+ * installation has it off.
+ */
+async function firstAidCard(): Promise<number> {
+  const card = await api<{ people: unknown[] }>('admin', 'PUT', '/first-aid-card', {
+    ...text.firstAid,
+    workerIds: [workerOf('e3'), workerOf('e4')],
+    version: 0,
+  });
+  return card.people.length;
+}
+
 /** The agency worker's workstation sheet: its number only, health surveillance unknown. */
 async function workstationSheet(engagementId: string): Promise<string> {
   const sheet = await api<{ healthSurveillance: string }>(
@@ -2386,6 +2400,7 @@ async function companyChoices(): Promise<{
     workerTrips: true,
     workerMaterials: true,
     workerSignature: true,
+    workerFirstAid: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     version: 0,
@@ -4030,6 +4045,7 @@ async function main(): Promise<void> {
     const withholding = await withholdingChecks();
     const paid = await counterpartyPayments();
     const choices = await companyChoices();
+    const firstAiders = await firstAidCard();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(
       'admin',
@@ -4329,6 +4345,7 @@ async function main(): Promise<void> {
         'two newcomers to welcome, an agency one with a sheet number and health surveillance unknown',
         agencyEngagement !== '' && sheetHealth === 'unknown',
       ],
+      ['a first-aid card on the phone with two people who give first aid', firstAiders === 2],
       [
         'a quotation for the house: version 1 accepted as the budget, version 2 in draft',
         quoted.revisions === 2 && quoted.budget,

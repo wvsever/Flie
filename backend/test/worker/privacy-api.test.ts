@@ -113,6 +113,13 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO welcome_records (id, engagement_id, accompanied_by_worker_id, welcomed_on, organiser_user_id, created_at, updated_at) VALUES (?, '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f03', ?, '2026-01-05', ?, ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, DEMO.employee, at, at),
+    // The company's first-aid card names Robin (BC44, ADR 0065 amendment).
+    env.DB.prepare(
+      "INSERT INTO first_aid_card (id, reach, box_place, prevention, work_rules_place, version, updated_at) VALUES (1, '', '', '', '', 1, ?)",
+    ).bind(at),
+    env.DB.prepare('INSERT INTO first_aid_card_workers (worker_id, position) VALUES (?, 0)').bind(
+      ROBIN,
+    ),
     // A safety qualification (BC8, ADR 0039): a reference and its days, never a copy.
     env.DB.prepare(
       "INSERT INTO safety_qualifications (id, worker_id, kind, issuer, reference, obtained_on, valid_until, created_at, updated_at) VALUES (?, ?, 'work-at-height', 'Synthetic Training Centre', 'SYNTH-H-1', '2026-02-01', '2029-01-31', ?, ?)",
@@ -318,6 +325,7 @@ describe('personal data export', () => {
         'welcomeRecords',
         'workstationSheets',
         'welcomesAccompanied',
+        'firstAidCard',
         'welcomesOrganised',
       ].sort(),
     );

@@ -22,6 +22,7 @@ const DEFAULTS = {
   workerTrips: false,
   workerMaterials: false,
   workerSignature: false,
+  workerFirstAid: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
 };
@@ -162,6 +163,7 @@ describe('company choices (ADR 0045)', () => {
         workerTrips: 0,
         workerMaterials: 0,
         workerSignature: 0,
+        workerFirstAid: 0,
         economicNoticeCount: null,
         economicNoticeAdvice: null,
       },
@@ -180,6 +182,7 @@ describe('company choices (ADR 0045)', () => {
         workerTrips: 0,
         workerMaterials: 0,
         workerSignature: 0,
+        workerFirstAid: 0,
         economicNoticeCount: null,
         economicNoticeAdvice: null,
       },

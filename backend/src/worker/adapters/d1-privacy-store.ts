@@ -422,6 +422,13 @@ const SECTIONS: readonly {
           WHERE accompanied_by_worker_id = ?1 ORDER BY welcomed_on`,
   },
   {
+    // Whether the company's first-aid card names them (BC44).
+    name: 'firstAidCard',
+    by: 'worker',
+    sql: `SELECT c.updated_at AS cardUpdatedAt FROM first_aid_card_workers f
+            JOIN first_aid_card c ON c.id = 1 WHERE f.worker_id = ?1`,
+  },
+  {
     // Welcomes they organised (BC44): the day and when they recorded it.
     name: 'welcomesOrganised',
     by: 'user',
@@ -764,6 +771,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
       // reference stay as the company's own record until their retention period ends.
       this.db.prepare('UPDATE lending_notes SET worker_id = NULL WHERE worker_id = ?1').bind(w),
+      // The first-aid card no longer names them (BC44).
+      this.db.prepare('DELETE FROM first_aid_card_workers WHERE worker_id = ?1').bind(w),
       // Their welcome and workstation sheets (BC44, ADR 0065) go with them. A welcome where they
       // accompanied or organised stays, naming them by the label.
       this.db

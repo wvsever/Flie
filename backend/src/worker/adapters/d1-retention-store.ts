@@ -294,6 +294,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
+  // A former worker about to be deleted no longer gives first aid (BC44); the phone's card already
+  // leaves out anyone inactive.
+  {
+    sql: `DELETE FROM first_aid_card_workers WHERE worker_id IN (
+     SELECT f.worker_id FROM first_aid_card_workers f JOIN workers w ON w.id = f.worker_id
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2
+     LIMIT ?3)`,
+  },
   // A former worker deleted next takes their name off a welcome where they accompanied a
   // newcomer (BC44); the newcomer's welcome and its day stay.
   {

@@ -45,6 +45,7 @@ interface Row {
   worker_trips: number;
   worker_materials: number;
   worker_signature: number;
+  worker_first_aid: number;
   worker_screens_changed_at: string | null;
   worker_screens_by: string | null;
   economic_notice_count: string | null;
@@ -91,7 +92,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.worker_invoice_fields, c.worker_invoice_fields_changed_at,
            u5.display_name AS worker_invoice_fields_by,
            c.worker_expense_receipts, c.worker_time_off, c.worker_snags, c.worker_trips,
-           c.worker_materials, c.worker_signature, c.worker_screens_changed_at,
+           c.worker_materials, c.worker_signature, c.worker_first_aid, c.worker_screens_changed_at,
            u6.display_name AS worker_screens_by,
            c.economic_notice_count, c.economic_notice_advice, c.economic_notice_changed_at,
            u7.display_name AS economic_notice_by,
@@ -132,6 +133,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       workerTrips: row.worker_trips === 1,
       workerMaterials: row.worker_materials === 1,
       workerSignature: row.worker_signature === 1,
+      workerFirstAid: row.worker_first_aid === 1,
       economicNoticeCount: known<EconomicNoticeCount>(
         ECONOMIC_NOTICE_COUNTS,
         row.economic_notice_count,
@@ -177,6 +179,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.workerTrips ? 1 : 0,
       values.workerMaterials ? 1 : 0,
       values.workerSignature ? 1 : 0,
+      values.workerFirstAid ? 1 : 0,
       values.economicNoticeCount,
       values.economicNoticeAdvice,
       values.paymentYears,
@@ -193,9 +196,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
               `INSERT INTO company_choices (id, subcontractor_counting, agency_attendance,
                  withholding_years, withholding_evidence, invoice_archive, worker_invoice_fields,
                  worker_expense_receipts, worker_time_off, worker_snags, worker_trips,
-                 worker_materials, worker_signature, economic_notice_count,
+                 worker_materials, worker_signature, worker_first_aid, economic_notice_count,
                  economic_notice_advice, payment_years, version, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -204,6 +207,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  withholding_years = ?, withholding_evidence = ?, invoice_archive = ?,
                  worker_invoice_fields = ?, worker_expense_receipts = ?, worker_time_off = ?,
                  worker_snags = ?, worker_trips = ?, worker_materials = ?, worker_signature = ?,
+                 worker_first_aid = ?,
                  economic_notice_count = ?, economic_notice_advice = ?, payment_years = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
@@ -220,6 +224,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'withholdingYears', ?, 'withholdingEvidence', ?, 'invoiceArchive', ?,
                'workerInvoiceFields', ?, 'workerExpenseReceipts', ?, 'workerTimeOff', ?,
                'workerSnags', ?, 'workerTrips', ?, 'workerMaterials', ?, 'workerSignature', ?,
+               'workerFirstAid', ?,
                'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
                'paymentYears', ?)
            WHERE changes() = 1`,

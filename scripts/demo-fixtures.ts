@@ -217,6 +217,13 @@ export interface DemoText {
     readonly agencyWorker: string;
     readonly sheetNumber: string;
   };
+  /** What the first-aid card on the worker's phone says (BC44); invented, no phone number. */
+  readonly firstAid: {
+    readonly reach: string;
+    readonly boxPlace: string;
+    readonly prevention: string;
+    readonly workRulesPlace: string;
+  };
   /**
    * A site in a Dutch town and two of the company's own workers planned there (BC28, ADR 0048);
    * an invented street with an example postcode, and invented names.
@@ -488,6 +495,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       agencyWorker: 'Senne Coppens',
       sheetNumber: 'DEMO-WPF-0001',
     },
+    firstAid: {
+      reach: 'Vraag de werfleider of bel het kantoor.',
+      boxPlace: 'In elke bestelwagen, achter de bestuurdersstoel, en in de werfkeet.',
+      prevention: 'Externe dienst (verzonnen): preventie@example.invalid',
+      workRulesPlace: 'Op kantoor en in de werfkeet.',
+    },
     abroad: {
       site: 'Werf Breda (demo, Nederland)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Nederland',
@@ -687,6 +700,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       newcomer: 'Manon Fontaine',
       agencyWorker: 'Hugo Marchal',
       sheetNumber: 'DEMO-FPT-0001',
+    },
+    firstAid: {
+      reach: 'Demandez au chef de chantier ou appelez le bureau.',
+      boxPlace: 'Dans chaque camionnette, derrière le siège du conducteur, et dans la baraque.',
+      prevention: 'Service externe (inventé) : prevention@example.invalid',
+      workRulesPlace: 'Au bureau et dans la baraque de chantier.',
     },
     abroad: {
       site: 'Chantier Breda (démo, Pays-Bas)',
