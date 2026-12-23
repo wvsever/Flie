@@ -1388,6 +1388,103 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
                 self.assertEqual(all(b["blocksConstructionCorrection"] for b in row["sourceBlockers"]),
                                  scope != "future")
 
+    def explained(self, disposition="REJECT", outcome="JUSTIFIED_DIFFERENCE", stale=("TEMPORAL_COVERAGE_UNKNOWN",),
+                  **entry):
+        """A dateless record with one correction and one adverse review, explained by a reconciliation."""
+        from legalfactory import history_reconciliation, quality
+        args = self.make()
+        snap, _, selected, projection, _, read, _, _ = args
+        files, q = read.__self__, projection["records"][0]
+        q["productRelevance"]["construction"] = "UNKNOWN"
+        a = q["assessments"][0]
+        sidecar = files.pop(quality.ASSESSMENTS + "/" + a["id"] + ".json")
+        sidecar["productRelevance"]["construction"] = {"value": "DIRECT", "missingSources": ["act-2025"]}
+        a.update({"id": quality.assessment_id(sidecar), "asOf": "2026-12-13", "staleReasons": list(stale)})
+        files[quality.ASSESSMENTS + "/" + a["id"] + ".json"] = sidecar
+        adverse = {"phase": "INITIAL_REVIEW", "blocked": [], "items": [
+            {"propositionId": selected[0], "inputSha256": "a" * 64, "disposition": disposition, "findings": []}]}
+        name = "adverse.json"
+        adverse_ref = queue.RESULTS + "/" + name
+        snap["results"].append((name, adverse))
+        record = {"outcome": outcome, "conclusion": "The reviews used different scopes.",
+                  "target": {"propositionId": selected[0], "propositionDigest": "a" * 64,
+                             "results": [{"reference": a["resultReference"]}, {"reference": adverse_ref}]}}
+        files[history_reconciliation.DIRECTORY + "/hr-1.json"] = record
+        projection["historyReconciliations"] = {"entries": [
+            dict({"id": "hr-1", "targetSha256": "t", "authenticated": True, "current": True}, **entry)]}
+        return args
+
+    def test_explained_disagreement_routes_a_dateless_record_for_planning_only(self):
+        from legalfactory import improvement
+        import copy
+        for disposition in ("REJECT", "INCOMPLETE"):
+            with self.subTest(disposition=disposition):
+                args = self.explained(disposition)
+                before = copy.deepcopy(args[0])
+                row = improvement.remediation_plan(*args)["items"][0]
+                self.assertEqual((row["route"], row["reasons"]), ("IMPROVE", []))
+                self.assertEqual(row["historyReconciliations"], ["hr-1"])
+                self.assertEqual(row["planningOnlyAssessments"], [args[3]["records"][0]["assessments"][0]["id"]])
+                # Neither the record, the projection nor its retrieval changes; open gaps stay visible.
+                self.assertEqual(args[0], before)
+                self.assertFalse(row["retrievalPromotionAuthorized"])
+                self.assertEqual(row["constructionRelevance"], "UNKNOWN")
+                self.assertEqual([b["source"] for b in row["sourceBlockers"]], ["act-2025"])
+
+    def test_explained_route_requires_an_authenticated_current_verified_explanation(self):
+        from legalfactory import improvement
+        for change in ({"authenticated": False}, {"current": False}, {"outcome": "UNRESOLVED"},
+                       {"disposition": "CONFLICT"}, {"disposition": "NEEDS_HUMAN"},
+                       {"stale": ("SOURCE_CHANGED",)},
+                       {"stale": ("TEMPORAL_COVERAGE_UNKNOWN", "PROPOSITION_CHANGED")}):
+            with self.subTest(change=change):
+                plan = improvement.remediation_plan(*self.explained(**change))
+                self.assertEqual(plan["counts"]["IMPROVE"], 0)
+                self.assertFalse(plan["packages"])
+        with self.subTest("missing report"):
+            args = self.explained()
+            del args[3]["historyReconciliations"]
+            self.assertEqual(improvement.remediation_plan(*args)["counts"]["IMPROVE"], 0)
+
+    def test_disputed_explanations_and_unexplained_adverse_reviews_block(self):
+        from legalfactory import history_reconciliation, improvement
+        args = self.explained()
+        files = args[5].__self__
+        first = files[history_reconciliation.DIRECTORY + "/hr-1.json"]
+        files[history_reconciliation.DIRECTORY + "/hr-2.json"] = dict(first, conclusion="A different reading.")
+        entries = args[3]["historyReconciliations"]["entries"]
+        entries.append(dict(entries[0], id="hr-2"))
+        self.assertEqual(improvement.remediation_plan(*args)["counts"]["IMPROVE"], 0)
+        args = self.explained()
+        other = {"phase": "FINAL_REVIEW", "blocked": [], "items": [
+            {"propositionId": pid(1), "inputSha256": "a" * 64, "disposition": "REJECT", "findings": []}]}
+        args[0]["results"].append(("other.json", other))
+        row = improvement.remediation_plan(*args)["items"][0]
+        self.assertEqual(row["reasons"], ["UNRESOLVED_REVIEW_DISPOSITION"])
+
+    def test_current_unexplained_conclusion_that_contradicts_an_explained_one_blocks(self):
+        from legalfactory import improvement, quality
+        for value, expected in (("INCORRECT", "IMPROVE"), ("CORRECT", "RECHECK")):
+            with self.subTest(value=value):
+                args = self.explained()
+                snap, _, _, projection, _, read, _, _ = args
+                files, assessments = read.__self__, projection["records"][0]["assessments"]
+                old = files.pop(quality.ASSESSMENTS + "/" + assessments[0]["id"] + ".json")
+                old["dimensions"]["correctness"] = {"value": "INCORRECT", "missingSources": []}
+                assessments[0]["id"] = quality.assessment_id(old)
+                files[quality.ASSESSMENTS + "/" + assessments[0]["id"] + ".json"] = old
+                result = {"phase": "FINAL_REVIEW", "blocked": [], "items": [
+                    {"propositionId": pid(1), "inputSha256": "a" * 64, "disposition": "PASS", "findings": []}]}
+                new = dict(old, resultReference="review/new.json", resultSha256=queue.sha(result), productRelevance={},
+                           dimensions={"correctness": {"value": value, "missingSources": []}})
+                new_id = quality.assessment_id(new)
+                files.update({"review/new.json": result, quality.ASSESSMENTS + "/" + new_id + ".json": new})
+                assessments.append({"id": new_id, "asOf": projection["asOf"], "staleReasons": [],
+                                    "resultReference": "review/new.json", "findingSubcodes": []})
+                row = improvement.remediation_plan(*args)["items"][0]
+                self.assertEqual(row["route"], expected)
+                self.assertEqual("ASSESSMENT_CONFLICT" in row["reasons"], expected == "RECHECK")
+
     def test_contextual_legal_defect_routes_without_retrieval_promotion(self):
         from legalfactory import improvement
         args = self.make()

@@ -58,6 +58,19 @@ The formal decision is excluded from the semantic proposition digest. Ordinary e
 
 The current [live discovery](https://github.com/wvsever/Flie/blob/legal-factory/responses/responses/fr-437f33dd-a985-4944-93cb-f1649f573eae.json) from [run 50893064076](https://github.com/wvsever/Flie/actions/runs/50893064076) found 44 dispatchable source rechecks of 46 affected propositions, but zero eligible material correction candidates. A positive handoff is therefore exercised in hosted CI using a synthetic validated projection, real remote request receipts and an actual Git-backed claim ledger; it is not fabricated against the live legal corpus. The outstanding legal reassessments and source work for the original three records remain tracked through #28 and the broader LR7-C/D programme, independently of closure of the software workflow defect. Do not equate correction eligibility, a claim, or closure of a software issue with a legal acceptance.
 
+### Planning from explained reviews (proposed, 23 December 2026)
+
+This applies the proposed amendment of [ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md). An item of `remediation.plan` that relies on it has two extra fields:
+
+- `planningOnlyAssessments`: older assessments used only as a reason to correct. `constructionRelevance` keeps the value of the current projection, so it can stay UNKNOWN.
+- `historyReconciliations`: the explanations that cover the reviews. Read them before correcting, because they can show that a finding was wrong. Mark such a finding DISMISSED, with evidence.
+
+`sourceBlockers` still lists every missing source. Read the sources that a finding needs before you mark it resolved. If a source cannot be obtained, leave the finding OPEN or report the item as blocked.
+
+Only the hosted Factory authenticates reconciliations. The advisory CI report therefore shows no candidates from this route.
+
+On main `7954c8e78`, with the assessment date 23 December 2026 and no live claims, the planner moved from 0 to 37 of 1,184 rejected records eligible for correction. That run was local and treated every published reconciliation as authenticated. All 37 have at least one missing source, so eligibility does not mean that a correction will succeed. Six more records have an explained correction but stay blocked by a blocked review.
+
 ## Source-blocker reassessment routing
 
 `remediation.plan` returns separate `recheckPackages` (REVIEWER) and `packages` (IMPROVER, at most ten). A recheck candidate binds the proposition, historical assessment, result and currently indexed source digests. Exact source identifiers or changed existing bindings can generate candidates; unidentified free-text source requests remain manual. Availability is not legal force or semantic correctness. Obtain a live reviewer claim via the same response ID and use the existing independent review submission.
