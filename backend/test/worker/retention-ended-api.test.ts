@@ -365,10 +365,18 @@ describe('retention of ended and archived records', () => {
         JSON.stringify([{ worksiteId: old.site }]),
       )
       .run();
+    // A large plan continues in further parts (migration 0120), which keep a site just the same.
+    const later = await former(addDays(cutoff(), -10));
+    await env.DB.prepare(
+      'INSERT INTO schedule_revision_parts (revision_number, position, shifts) VALUES (1, 2, ?)',
+    )
+      .bind(JSON.stringify([{ worksiteId: later.site }]))
+      .run();
     await runMaintenance();
     expect(await exists('workers', old.worker)).toBe(false);
     expect(await exists('worksites', old.site)).toBe(true);
     expect(await exists('projects', old.project)).toBe(true);
+    expect(await exists('worksites', later.site)).toBe(true);
   });
 
   it('keeps an archived site whose customer visit is not yet past the period', async () => {

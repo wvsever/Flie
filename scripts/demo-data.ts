@@ -3839,6 +3839,7 @@ const DATE_COLUMNS = new Set([
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
   'schedule_revisions.shifts': 'plan',
+  'schedule_revision_parts.shifts': 'plan',
   'audit_events.metadata': 'audit',
   // A week's audit events name it as `<workerId>/<week start>`; retention matches on it.
   'audit_events.resource_id': 'week-suffix',
