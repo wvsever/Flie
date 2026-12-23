@@ -1,0 +1,41 @@
+# ADR 0073 — Proposed withholding on a payment
+
+Status: accepted by the agent on 2026-12-23 for the first slice of ticket [BC34](../belgian-construction-plan.md#ticket-bc34) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). It stores nothing, changes no personal-data handling, blocks nothing and moves no money. Built locally with synthetic data; nothing is deployed. Register entry: [D-b4fd9533-628f-4c26-9410-2bdeb2d332c3](../decisions-details.md#d-b4fd9533-628f-4c26-9410-2bdeb2d332c3). It replaces the "computes no amount" part of [ADR 0053](0053-advice-before-a-payment.md).
+
+## Context
+
+The owner decided on 5 December 2026 that Flie may suggest withholding amounts where the law gives one, as a suggestion the office confirms ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](../decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375)). BC34 asks for that suggestion at the moment of payment, a file for the bank or accountant, and saved evidence per payment. Saving payments is personal data for a sole trader and waits for the owner (item 177 on [decisions awaiting the owner](../owner-decisions.md)). The suggestion and the file do not need it.
+
+## Decision
+
+- **Where.** On **Before a payment**, under the advice, when the check that counts reported an obligation and is not stale on the payment day. With no check, a stale one or no answer from the service, there is no amount: check first.
+- **What the office fills in.** The whole invoice and this payment, both without VAT; the VAT paid with it; and which debts the official service shows. A check records only *obligation*, not which one, so the office ticks it.
+- **The rates, version 1,** from the [texts read](../legal-sources.md#the-tax-withholding-recovery-code-articles-53-to-59), always on the amount paid without VAT:
+
+| Part | Rate | Source | Limited by a certificate |
+|---|---|---|---|
+| RSZ | 35% | Act of 27 June 1969, art. 30bis, § 4 | Yes |
+| Tax | 15% | Recovery Code, art. 55 | Yes |
+| RSVZ | 15%, from 30 October 2026 | Royal decree no. 38, art. 15/1; the start is from RSVZ's page, not from a law read | No |
+
+- **RSVZ drops out** when RSZ and tax debts are both shown. That is the administration's reading of art. 15/1, § 1, 5°, and it keeps the total at 50%.
+- **A certificate** of the debt limits the RSZ or tax part. It counts for an invoice of €7,143 or more, that amount included, and for 20 days after it was issued. Reading the threshold without VAT follows the circular and RSZ's FAQ; the law does not say.
+- **No amount for an advance or a credit note:** no text read covers them. The page says so and refers to the accountant.
+- **Rounding** is to the cent, half a cent up. No text read gives a rule.
+- **The office confirms or changes** each amount. A changed payment gives a new proposal and drops the change. Together the amounts cannot exceed the payment without VAT.
+- **A CSV file** lists each amount to pay, the proposed amount beside the confirmed one, what is left for the company, the invoice number, the moment of the check, the source and the rate version. It holds no account numbers or payment references: those come from the official service.
+- **Nothing is stored or sent.** Another company starts with an empty form.
+
+## Consequences
+
+No migration, route or request. Rates change only with a release that adds a version and its source. BC34 also names a rate table each company records; the shipped rates with their source serve that, and the office can change every amount.
+
+Not in this slice: saved payments and evidence per payment (item 177), supplier invoices, the BillRetainment adapter, payment files a bank can import, which debts a check showed, and earlier withholdings on the same certificate: for a second part of an invoice, the office fills in the debt that is left.
+
+Nothing is validated by a specialist. The Dutch and French texts need a native speaker's review.
+
+## Alternatives considered
+
+- **Waiting for the owner's answer on saved payments.** The office would keep computing by hand meanwhile.
+- **Taking the parts from the recorded check.** A check has one outcome for all three; splitting it changes the server and the history.
+- **Proposing the 50% cap as a rule of its own.** No law read states it; it follows from the RSVZ exclusion.

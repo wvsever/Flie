@@ -1814,3 +1814,17 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC4 (the dossier).
 
 **Owning detail** — [ADR 0071](adr/0071-company-agents.md).
+
+## D-b4fd9533-628f-4c26-9410-2bdeb2d332c3
+
+**BC34, first slice: a proposed withholding on a payment, not stored**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), within what the owner allowed in [D-bf59c872-9df9-4bde-b484-8a3a0a404375](#d-bf59c872-9df9-4bde-b484-8a3a0a404375).
+
+**Decision and reason** — After a fresh check that reported an obligation, the browser proposes the RSZ, tax and RSVZ amounts from versioned rates with their source. The office confirms or changes them and downloads a list for the bank or accountant. An advance or a credit note gets no amount, because no text read covers it. Nothing is stored, so the open question on keeping payments (item 177) is untouched.
+
+**Alternatives considered** — Waiting for that answer; splitting the recorded check into three outcomes; the 50% cap as a separate rule.
+
+**Affected tickets** — BC34, BC3.
+
+**Owning detail** — [ADR 0073](adr/0073-proposed-withholding.md).
