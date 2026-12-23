@@ -1,0 +1,756 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ed5228ef-1955-455f-92f4-fdf8346641d1",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 735,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-0348909956a52e1dae891ac5",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+      "startedAt": "2026-12-23T08:59:42Z",
+      "completedAt": "2026-12-23T09:06:50Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-permit-decree-2014",
+          "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        },
+        {
+          "sourceId": "flemish-permit-government-decree-2015",
+          "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+        },
+        {
+          "sourceId": "flemish-unnavigable-watercourses-act-1967-12-28",
+          "sourceSha256": "8fe7bd30128eb0eb74b6ede986e344bfbe832c9939ee6f250810961633d4c1c1"
+        }
+      ],
+      "assigned": [
+        "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+        "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+        "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+        "lk-633ae558-f6a1-421a-8aae-fd88e967efba",
+        "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+        "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+        "lk-865e9157-4875-415e-835c-46423b671297",
+        "lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8",
+        "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+        "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+          "inputSha256": "3e8e29cfbd7eae6ef6af0ba3f40c97a8f76dbcdba1874edb4fc15014236e2ed2",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "Art. 56, second paragraph (same version from 23 February 2017, passage p-34daacbe...), derogates from the first paragraph for projects or changes consisting exclusively of mobile or movable installations or activities: the decision is posted at the town hall (one municipality) or the provincial house (supra-municipal), published on the website of the competent authority (which counts as posting for arts. 35, 49 and 54 of the decree of 25 April 2014), and inspected at the town hall or provincial house. The record gives only the art. 59, \u00a7 3 supra-municipal case and states on-site posting at the road boundary by the applicant as the general rule, which is wrong for mobile-only projects in a single municipality (for example mobile crushing installations used on construction sites).",
+              "proposedCorrection": "Add an exception quoting art. 56, second paragraph: for projects or changes consisting exclusively of mobile or movable installations or activities, the poster goes on the town hall (one municipality) or provincial house (supra-municipal), the website publication is that of the competent authority and counts as posting, and inspection is at the town hall or provincial house; restrict the on-site placement rules to other projects.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/actor",
+              "evidenceIds": [
+                "e2",
+                "e5",
+                "e10"
+              ],
+              "explanation": "The record combines the list of publication channels of art. 56 (municipal and authority duties), the applicant's poster duty of art. 59 and the art. 58 evidence duty in a dispute, with two actors. The core rule is the applicant's poster duty; the municipal channels and art. 58 are independently amendable.",
+              "proposedCorrection": "Keep the applicant's poster duty (arts. 55, 56, 1\u00b0, and 59) as the rule and move the municipal publication channels and art. 58 to context or separate records.",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-49140de76a0eb576114d7cfe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ab1456ab2f9d0acc6f1f116d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34daacbefac5f66ac4e0bfd0",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 56, second paragraph (mobile or movable projects), read in full"
+            },
+            {
+              "passageId": "p-695c7afd66b9b0dd91580af5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-48584a7e0ef0212b76b23898",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-146cd93670e5c1a5c4daf5fa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b64babaffd37c626a46f80d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d9425d1098d7867277dd750f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-54739770439e37284b25866f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e252d849a63cdda8b62a281",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5ee4640136bf77d0fc0b5724",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "3e8e29cfbd7eae6ef6af0ba3f40c97a8f76dbcdba1874edb4fc15014236e2ed2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 59 (version from 23 October 2020), arts. 55-58 (versions from 23 February 2017) and art. 60 read in the archived consolidation; quotations match. No future version is listed. Not blind: the digest-bearing limitations contain prior reviewer commentary (knownReviewExposure)."
+        },
+        {
+          "propositionId": "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+          "inputSha256": "2a20291399f086779d5437f244cb3ab9630dd35ed008b678af8d6acfe5f7c65d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e11",
+                "e1"
+              ],
+              "missingSource": "decree of 25 April 2014 (flemish-permit-decree-2014), art. 17, \u00a7\u00a7 3-4 (archived, read)",
+              "explanation": "Art. 11 of the same decree, which makes art. 13 operative, applies the simplified procedure 'conform artikel 17, \u00a7 2' and 'met behoud van de toepassing van artikel 17, \u00a7 3 en \u00a7 4' of the decree of 25 April 2014, and only to projects that exclusively concern permit-requiring urban-planning works, parcelling or adjustment of parcelling permits (art. 11, 2\u00b0); mixed projects follow art. 11, 5\u00b0, and art. 14. Art. 17, \u00a7 3, of the 2014 decree (version from 1 September 2019) excludes the simplified procedure whenever the application must include an environmental impact report, a safety report or an appropriate assessment, and \u00a7 4 excludes it where a municipal council decision on a municipal road is needed under art. 31. The record states that the simplified procedure applies to urban-planning works meeting a) or b) without these overriding exclusions or the 'exclusively' scope, so a project meeting a) or b) that needs a project-MER or a road decision would wrongly be presented as simplified.",
+              "proposedCorrection": "State in the title, conditions and exceptions that art. 13, 1\u00b0, applies via art. 11, 2\u00b0, only to projects exclusively concerning permit-requiring urban-planning works (mixed projects: art. 11, 5\u00b0, and art. 14), and add the exclusions of art. 17, \u00a7\u00a7 3 and 4, of the decree of 25 April 2014 (project-MER, safety report, appropriate assessment, municipal road decision under art. 31), quoting the archived text.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-69895b3f44ba44374f4103b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 11 (2\u00b0: projects exclusively about urban-planning works; without prejudice to art. 17, \u00a7\u00a7 3-4, of the decree of 25 April 2014)"
+            },
+            {
+              "passageId": "p-f3c4c9293170448c0da47777",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-64ee1fc6d2c7fc15b63a0f65",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b447d78815d982366734fd74",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46771a9dc3f2b05ce4723aa3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "decree of 25 April 2014, art. 17, version from 1 September 2019"
+            },
+            {
+              "passageId": "p-ce3621ff4b2c0a36eec7c686",
+              "outcome": "CONTEXT_ONLY",
+              "note": "decree of 25 April 2014, art. 17"
+            },
+            {
+              "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+              "outcome": "CONTEXT_ONLY",
+              "note": "decree of 25 April 2014, art. 17, \u00a7 3 (no simplified procedure with project-MER, safety report or appropriate assessment)"
+            },
+            {
+              "passageId": "p-d404a2c2e05d2279ac855364",
+              "outcome": "CONTEXT_ONLY",
+              "note": "decree of 25 April 2014, art. 17, \u00a7 4 (municipal road decision)"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "2a20291399f086779d5437f244cb3ab9630dd35ed008b678af8d6acfe5f7c65d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 13 (version from 23 October 2020) and art. 11 read; quantities, the industrial-area definition and the alternative a)/b) logic match. The future undated version of art. 17 of the 2014 decree (start 3000-01-01 in Codex) is not yet in force. Not blind: the digest-bearing limitations contain prior reviewer commentary (knownReviewExposure)."
+        },
+        {
+          "propositionId": "lk-5af706ec-9856-4523-a1bf-4cf1ef270479",
+          "inputSha256": "5e95b96b380ca45cb236c9d10e0b084022f38238770ee64ef841b28b7bc31ffa",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "decree of 25 April 2014 (flemish-permit-decree-2014), art. 14/1, third paragraph (archived, read)",
+              "explanation": "Art. 153/1 extends digital filing to notifications by applying art. 14/1, fifth paragraph (the Government may change the list of the second paragraph) and derogating from its second paragraph; it does not derogate from the third paragraph of art. 14/1 (version from 18 August 2023), which allows files that may be submitted in French under the language legislation to be submitted on paper or digitally. The form OV-07 in the same decree repeats that exception for notifications (facility municipalities). The record states unconditionally that notifications are filed digitally and has no exception.",
+              "proposedCorrection": "Add an exception quoting art. 14/1, third paragraph, of the decree of 25 April 2014: notifications that may be submitted in French under the applicable language legislation may be submitted on paper or digitally; replace the limitation that art. 14/1 was not read.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Codex lists a future version of art. 14/1 of the decree of 25 April 2014 (start date not yet fixed, shown as 3000-01-01) under which all applications and notifications are filed digitally, without the French-language exception. It is not in force but should be named so the exception is not treated as permanent.",
+              "proposedCorrection": "Add a limitation that a future, not yet dated version of art. 14/1 would require all applications and notifications digitally; its commencement is unknown.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ea88ce358a89afbddf8f88a2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b033d1d21b53676655cc739a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e66cd6e0167741ef6015116b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ac10a81ee6d0f7df915f403",
+              "outcome": "CONTEXT_ONLY",
+              "note": "decree of 25 April 2014, art. 14/1, version from 18 August 2023: third paragraph French-language exception"
+            },
+            {
+              "passageId": "p-b6677041dea1428e79672609",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 154 (digital filing via the omgevingsloket)"
+            },
+            {
+              "passageId": "p-229b4b0566810472f3d7fdc1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "form OV-07 introduction repeats the French-language exception"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "5e95b96b380ca45cb236c9d10e0b084022f38238770ee64ef841b28b7bc31ffa",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 153/1 (version from 3 November 2020), arts. 147, 154 and 156 and art. 14/1 of the 2014 decree read. This record is the one to keep for the digital-notification rule (see lk-865e9157). Not blind: the digest-bearing limitations contain prior reviewer commentary (knownReviewExposure)."
+        },
+        {
+          "propositionId": "lk-633ae558-f6a1-421a-8aae-fd88e967efba",
+          "inputSha256": "04b9247b7b4a67d5da3d0532ab8bab072fb383a8805940345f73bb011d84b615",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-64ee1fc6d2c7fc15b63a0f65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b447d78815d982366734fd74",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f131e4fc86b254a6fdbb8b5b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "04b9247b7b4a67d5da3d0532ab8bab072fb383a8805940345f73bb011d84b615",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 23 (version from 23 October 2020) read in full; \u00a7 1 is correctly stated, including the 100 m radius, adjacent-parcel definition, delivery modes, the two exceptions and the widest-notice rule. \u00a7\u00a7 2-3 (parcelling easements; municipality looks up owners) do not change \u00a7 1. Not blind: the digest-bearing limitations contain prior reviewer commentary (knownReviewExposure)."
+        },
+        {
+          "propositionId": "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+          "inputSha256": "56818efe70a85c0cc2115dc289bacae99a333420504bc7a6cc8ee71347a5052d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-15669fa538a338555791d202",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3969f3eee05d7e7949b87027",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "56818efe70a85c0cc2115dc289bacae99a333420504bc7a6cc8ee71347a5052d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 16 (version from 23 February 2017) read in full; duration, start periods, the fortieth-day fallback, the six channels and the mobile-project derogation match the text. Not blind: the digest-bearing limitations contain prior reviewer commentary (knownReviewExposure)."
+        },
+        {
+          "propositionId": "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+          "inputSha256": "85286e8ca8565695cfcd56a5c38d7041eb30ce29cff779753254159f8d01bdb7",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor",
+              "evidenceIds": [
+                "e1",
+                "e6",
+                "e7"
+              ],
+              "missingSource": "flemish-permit-government-decree-2015 art. 97, \u00a7 1 (archived, read)",
+              "explanation": "Art. 97, \u00a7 1, of the same decree (version from 23 October 2020) puts the notification on the operator to whom the permit is transferred, before the transfer, by secure delivery to the authority competent for the project before the transfer, using the annex 4 form. The record names both the previous and the new operator as actors on the strength of the two signature blocks, gives no timing, and says the decree's transfer articles were not read although they are in the archived instrument. A user would not learn who files and that it must be done beforehand.",
+              "proposedCorrection": "Cite art. 97, \u00a7 1: the transferee operator notifies the transfer before it takes place, by secure delivery, to the authority competent before the transfer, with the annex 4 form and the addenda it designates; keep the two signature blocks as form content; mention art. 79 of the decree of 25 April 2014 as the statutory basis.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "explanation": "The name-change statement and the structured-fields instruction are explanatory text of the form; the structured-fields sentence is generic form text repeated in other forms (also lk-865e9157). They are stated as rules without flagging their character.",
+              "proposedCorrection": "Label both as form instructions and consider dropping the generic structured-fields sentence.",
+              "rootCause": "GUIDANCE_AS_LAW",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b033d1d21b53676655cc739a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e66cd6e0167741ef6015116b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e39d50677352962150c226ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8349a9db556a545c61a388ae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5701eba84a2f7c2c8cbd1188",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-432c1e8ea46fc1ea03c6928a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-210d1e485da16de9934cc604",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c9e3c6766e6d8eddb339fbed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aaaf6ce63de61d159d3d2665",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a2f9df86f592152890c7f7ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3f44cc1262a6736cc25673b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 97, \u00a7 1, version from 23 October 2020: the transferee operator notifies before the transfer by secure delivery"
+            },
+            {
+              "passageId": "p-bc73f0c32978fcf91bbbb400",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 97"
+            },
+            {
+              "passageId": "p-ce8346120a56edda0c347f40",
+              "outcome": "CONTEXT_ONLY",
+              "note": "decree of 25 April 2014, art. 79, version from 20 August 2026"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "85286e8ca8565695cfcd56a5c38d7041eb30ce29cff779753254159f8d01bdb7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Annex 4 (form OV-04-191001, version from 24 September 2021), art. 97 and art. 79 of the 2014 decree read. Not blind: the digest-bearing limitations contain prior reviewer commentary (knownReviewExposure)."
+        },
+        {
+          "propositionId": "lk-865e9157-4875-415e-835c-46423b671297",
+          "inputSha256": "8d6698c8ade58f712c5f69f2132a4bbd67ab5ff4d5256cfaf40f4f63f8bd814e",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e3",
+                "e4"
+              ],
+              "explanation": "Duplicate of ACTIVE record lk-5af706ec-9856-4523-a1bf-4cf1ef270479 (art. 153/1: notifications are filed digitally). This record states the same rule from the form OV-07 introduction, which itself only says 'De regelgeving bepaalt dat alle meldingen digitaal moeten worden ingediend'; the binding sources are art. 153/1 of the decree and art. 14/1 of the decree of 25 April 2014, whose third paragraph is the French-language exception repeated by the form.",
+              "proposedCorrection": "Merge into lk-5af706ec-9856-4523-a1bf-4cf1ef270479 (keep that record), carrying over the French-language exception with art. 14/1, third paragraph, of the decree of 25 April 2014 as binding evidence; retire this record.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/action",
+              "evidenceIds": [
+                "e5"
+              ],
+              "explanation": "The structured-fields instruction is a separate, generic form instruction bundled with the digital-filing rule.",
+              "proposedCorrection": "Drop it or keep it as form context in the kept record.",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9e1a160f714581b77db80b9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-229b4b0566810472f3d7fdc1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d69ec717258dcd9637287594",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b033d1d21b53676655cc739a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 153/1: the same digital-filing rule in binding text"
+            },
+            {
+              "passageId": "p-0ac10a81ee6d0f7df915f403",
+              "outcome": "CONTEXT_ONLY",
+              "note": "decree of 25 April 2014, art. 14/1, third paragraph: the French-language exception in binding text"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "8d6698c8ade58f712c5f69f2132a4bbd67ab5ff4d5256cfaf40f4f63f8bd814e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": true
+          },
+          "notes": "Form OV-07 (version from 1 December 2025) introduction read; quotations match."
+        },
+        {
+          "propositionId": "lk-8a055ea1-2ee8-48ae-8c96-f060c69b3ba8",
+          "inputSha256": "d9b7d96e7025134736ec8b6e80a48bb878727ca2316f327cfadaebf3207a151c",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "The record joins two independent requirements of addendum B25 with different triggers and consequences: question 1 (every project: state whether it lies in a flood-prone area and how that is taken into account) and question 2 (works in a watercourse bed or within the five-metre easement zone: attach detailed plans; under the notification route a separate authorisation request to the watercourse manager is needed). They are independently amendable and would be retrieved for different site facts.",
+              "proposedCorrection": "Split into (a) the flood-prone-area statement (question 1) and (b) the watercourse-works plans and separate authorisation request (question 2), each with its own actor, trigger and limitations.",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The five-metre zone and authorisation rest on the Act of 28 December 1967 on unnavigable watercourses, which is archived (flemish-unnavigable-watercourses-act-1967-12-28; art. 17 sets a five-metre strip); the limitation calls it not read. The form text is not the source of the zone.",
+              "proposedCorrection": "Cite the 1967 Act provisions for the easement strip and authorisation (arts. 12, 14 and 17) or keep the form wording expressly as form information.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2049b53d8cd3f5477dfc1d31",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-05e9afb5583136f27dcc912b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-550ecbbf195299025ac43477",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c7451e35222232e31cb17ee0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Act of 28 December 1967, art. 17 (five-metre strip), context for the easement zone"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "d9b7d96e7025134736ec8b6e80a48bb878727ca2316f327cfadaebf3207a151c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": true
+          },
+          "notes": "Addendum B25 (annex 2, version from 1 December 2025) questions 1-7 read; quotations match."
+        },
+        {
+          "propositionId": "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+          "inputSha256": "7d6a653fa15e1c8ad5a3d730a75dbb06b8d4f52426ca6887701a3e3d2ed3120f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-05ade4ed7b0d7b82fbaef4da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e4438a8473343096bd3cbd7d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a11852eb9cc7740cdedcb95",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d5895503adb930932c41a466",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d4ae9971ef48fb225f0c9888",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "7d6a653fa15e1c8ad5a3d730a75dbb06b8d4f52426ca6887701a3e3d2ed3120f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 48 (version from 1 December 2025) read in full; \u00a7\u00a7 1-2 correctly stated; omitted 5\u00b0 and 5\u00b0/1 are disclosed; art. 49 (BKG installations) adds content and does not change art. 48. Not blind: the digest-bearing limitations contain prior reviewer commentary (knownReviewExposure)."
+        },
+        {
+          "propositionId": "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+          "inputSha256": "d7ff0f1b5d00f48814fc1da64007181c689c5603f094db263d8b2dff8b632573",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "explanation": "The OV-07 table belongs to the notification form, whose point 3.5 adds that only the questions marked '3' (OS3) need to be answered; the record's action omits that limit for notifications.",
+              "proposedCorrection": "Add that in a notification only the addendum questions marked 3 are answered.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "The rubric-to-addendum table quoted (e1-e3) is from the notification form OV-07; annex 1 (permit application form) is archived only as a link, so the record's 'applicant' is supported only by the R53B question list (e4).",
+              "proposedCorrection": "Say that e1-e3 come from the notification form and that the permit application form text was not archived.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c6f958634064c866f7ee5033",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-18764b6c74793145d89df5de",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0c67ca6956ccf0d47ef6f4fd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9866069a63e559d5b7a456a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f502453b0b7e5f00cb55615d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications after the archived Codex Vlaanderen consolidation of December 2026 (flemish-permit-government-decree-2015, SHA-256 e59bf004...) were not checked; the archive lists no future article versions for the cited articles."
+          ],
+          "attestation": {
+            "propositionSha256": "d7ff0f1b5d00f48814fc1da64007181c689c5603f094db263d8b2dff8b632573",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental permit procedure that applies to construction projects and site activities of a Belgian construction company in the Flemish Region.",
+            "blind": true
+          },
+          "notes": "OV-07 point 3.5 table (version from 1 December 2025) and the R53B introduction (version from 3 November 2026) read; quotations match."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 32.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 26b1061cd7eb253a3e01a6c49ce0d724c5a4a880",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.8
+        }
+      ],
+      "effort": {
+        "toolCalls": 52
+      }
+    }
+  },
+  "baseCommit": "034064f1983847db7ece09c2888ff615f4d4fe6f",
+  "createdAt": "2026-12-23T09:06:50Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
