@@ -1,0 +1,437 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3fdebf89e901bb9efc993f33",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr217-b"
+  },
+  "baseCommit": "b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+  "startedAt": "2026-12-23T14:35:29Z",
+  "completedAt": "2026-12-23T14:41:50Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "sourceSha256": "1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f"
+    },
+    {
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+    },
+    {
+      "sourceId": "plant-protection-sustainable-use-royal-decree-2013-03-19",
+      "sourceSha256": "4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161"
+    },
+    {
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53"
+    }
+  ],
+  "assigned": [
+    "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff",
+    "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+    "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff",
+      "inputSha256": "c3f12feb44fdb19b69b2775c4df4f11dafdd182159acb392908968aa00b25012",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Art. 22, b) punishes 'degene die' does not respect the training conditions of arts. 13 to 16 and the implementing decrees. Those decrees also set conditions for training bodies (decree of 31 March 2017, art. 13: 'dient de volgende voorwaarden na te leven'), while arts. 13, § 1, fourth paragraph, and 14, § 2 are conditions for renewing a licence or sitting the examination again. The text does not say who can commit the offence, or how a candidate or holder breaches such an admission or renewal condition. The record repeats the wording correctly ('whoever'), but its limitation leaves only the knowledge, examination and proof rules open, and its relationship notes state without reserve that these rules are 'among the training conditions punished'.",
+          "proposedCorrection": "Add to the limitation that the addressees (candidate, holder, training body) and what counts as a breach of a renewal or re-examination condition are not stated and stay UNKNOWN; name decree art. 13 as an implementing-decree condition on training bodies.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/kind",
+          "explanation": "The kind 'prohibition' stands for a penal provision; the schema has no kind for an offence or penalty, and the title and action describe it correctly as a punishment. No legal effect should be read from the kind.",
+          "proposedCorrection": "None needed; optionally say so in a limitation, as lk-73f428fb does for its own kind.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e55146f8688f0cda92cdeec",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 22, chapeau, b) and Justel note (1)."
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 20: commencement of arts. 13 to 16."
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Justel header of the decree: published 9 May 2017, in force 19 May 2017."
+        },
+        {
+          "passageId": "p-4299080add5173e6187c5818",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 26: arts. 13 to 16 excepted from immediate commencement."
+        },
+        {
+          "passageId": "p-3ced0e3f30a1d7375d8e15a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 26 continued: the Government sets the date and may set transitional rules; Justel note gives 19-05-2017."
+        },
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 13."
+        },
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 14."
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 15."
+        },
+        {
+          "passageId": "p-74b40278815c609a3ff994c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 16."
+        },
+        {
+          "passageId": "p-6a6d9eca9c5cf9649730bca8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 24, § 1, 3°: parallel offence added to art. 33, 23° of the ordinance of 25 March 1999."
+        },
+        {
+          "passageId": "p-3774fafcbc0b9839e628f5ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21."
+        },
+        {
+          "passageId": "p-424575264146dd2b902e9266",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 23."
+        },
+        {
+          "passageId": "p-47e80890990c0dce4ea37076",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 19."
+        },
+        {
+          "passageId": "p-708cd8e214bc765ebb07745c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 20."
+        },
+        {
+          "passageId": "p-eeb8558ddc399f0550088229",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 13: conditions for training bodies."
+        }
+      ],
+      "unreadSources": [
+        "Brussels Code of inspection, prevention, establishment and punishment of environmental offences and environmental liability, art. 31, § 1 (penalty level): not archived, not read.",
+        "Brussels ordinance of 8 May 2014, arts. 132 and 159: not archived, not read.",
+        "French text of the Brussels ordinance of 20 June 2013 and its authentic Gazette text (21 June 2013): not archived, not read.",
+        "Current Justel page of the ordinance: a live retrieval on 23 December 2026 returned a human-verification page, so currency was not re-checked beyond the archived copy."
+      ],
+      "notes": "Every quotation was compared with the archived text and matches. The bracket marker in art. 22 confirms that only the penalty reference comes from art. 132 of the ordinance of 8 May 2014; the date 1 January 2015 is attributed to Justel. The penalty level, the effect of art. 159 and the survival of the parallel offence of art. 24, § 1, 3° are kept UNKNOWN, which matches the archive. Non-triggering case: breach of the use rules of arts. 6 to 12 falls under a), and of the storage rules of arts. 19 and 20 under c), not under b). Not blind: this is a final review, and the record's limitations summarise what an earlier review led to; no earlier result file, submission or thread was opened.",
+      "attestation": {
+        "propositionSha256": "c3f12feb44fdb19b69b2775c4df4f11dafdd182159acb392908968aa00b25012",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7": "8b8ec71b9cc306d1b83027661b4fb02dab52caf179ce61ee6a5062fd1714e876",
+        "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+        "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734"
+      }
+    },
+    {
+      "propositionId": "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+      "inputSha256": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "'Attest van basisopleiding' is a defined term: the certificate issued under art. 7 of the decree (art. 1, 8°), by a training body whose basic training is recognised. Art. 6, § 1, 1° requires that training to be organised in the Brussels-Capital Region. The record speaks of 'a valid basic-training certificate' without saying so; only the linked lk-f4e279fe mentions recognition, and neither states the place. A reader could take a certificate from training followed elsewhere as sufficient, which the texts read do not support.",
+          "proposedCorrection": "Add that the certificate is the one of art. 7 (art. 1, 8°), from a recognised basic training organised in the Brussels-Capital Region (art. 6, § 1, 1°), and keep acceptance of training followed elsewhere UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e4",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 14, § 2."
+        },
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 3, § 1."
+        },
+        {
+          "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 7: attendance, validity, two attempts."
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 20: commencement of arts. 13 to 16."
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Justel header of the decree: published 9 May 2017, in force 19 May 2017."
+        },
+        {
+          "passageId": "p-4299080add5173e6187c5818",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 26: arts. 13 to 16 excepted from immediate commencement."
+        },
+        {
+          "passageId": "p-3ced0e3f30a1d7375d8e15a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 26 continued: the Government sets the date and may set transitional rules; Justel note gives 19-05-2017."
+        },
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 13."
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 15."
+        },
+        {
+          "passageId": "p-74f95e1a9f24d254921c6b0d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 1: definitions, 8° certificate."
+        },
+        {
+          "passageId": "p-dbe7f72c56ae4fe7edc08d7b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 6: conditions of the basic training, including place and recognition."
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 4: pass mark."
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 19: transitional rules concern continuing training only."
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Federal art. 31: the same rule for a failed candidate."
+        },
+        {
+          "passageId": "p-b8cdc3ef80e723c1b20dc955",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette, Dutch and French art. 3, § 1: same meaning."
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 20 June 2013 and its authentic Gazette text (21 June 2013): not archived, not read.",
+        "Current Justel page of the ordinance: a live retrieval on 23 December 2026 returned a human-verification page, so currency was not re-checked beyond the archived copy."
+      ],
+      "notes": "Every quotation matches the archived text. The two admission routes of decree art. 3, § 1 are correctly read as alternatives; a failed candidate no longer sits 'voor de eerste maal' and so needs route 2°. The French Gazette text of arts. 3 and 7 agrees ('attestation de formation initiale valable', '3 ans', 'deux fois'). The reading that training followed before the first failure can serve for the second attempt is labelled as a reading and is compatible with art. 14, § 2 and decree art. 7. The kind 'obligation' for a conditional permission is explained in the record. Non-triggering case: a first attempt without training. Not blind: this is a final review, and the record's limitations summarise what an earlier review led to; no earlier result file, submission or thread was opened.",
+      "attestation": {
+        "propositionSha256": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Read in the original texts: actor (a candidate who failed the basic examination organised under the Brussels ordinance and decree), Region, and commencement of arts. 13 to 16 with the decree (decree art. 20; Justel 19 May 2017). Limited to the archived Justel copies and the Gazette of 9 May 2017; later amendments not shown there are not excluded."
+      },
+      "dependencyDigests": {
+        "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734",
+        "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86"
+      }
+    },
+    {
+      "propositionId": "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7",
+      "inputSha256": "8b8ec71b9cc306d1b83027661b4fb02dab52caf179ce61ee6a5062fd1714e876",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The record gives the place and the link to art. 16 (decree art. 8, § 1, 1°) and says that the other conditions of art. 8, § 1 are not restated, but does not mention that the activity must be recognised (art. 8, § 2, with arts. 10 to 12). Only a body offering a recognised activity may issue the certificate (art. 9, § 1) with which participation is shown. The linked lk-95436492 mentions recognition, but only for duration and certificates.",
+          "proposedCorrection": "Add to the condition or limitation that the activity must be recognised by the Institute (decree, art. 8, § 2).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "Decree art. 19, § 2 let activities held between 25 November 2015 and the decree's commencement qualify for recognition, and § 1 allowed late applications until 31 December 2018. The record does not mention these transitional rules. They concern recognition applications by training bodies and past periods, not the present renewal condition.",
+          "proposedCorrection": "Optionally mention art. 19 as historical transitional context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 13, § 1, first and fourth paragraphs."
+        },
+        {
+          "passageId": "p-74b40278815c609a3ff994c2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 16: numbers per licence type and subjects."
+        },
+        {
+          "passageId": "p-75afc7f5ea0733a8392447ae",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 8."
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 20: commencement of arts. 13 to 16."
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Justel header of the decree: published 9 May 2017, in force 19 May 2017."
+        },
+        {
+          "passageId": "p-4299080add5173e6187c5818",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Ordinance art. 26: arts. 13 to 16 excepted from immediate commencement."
+        },
+        {
+          "passageId": "p-3ced0e3f30a1d7375d8e15a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 26 continued: the Government sets the date and may set transitional rules; Justel note gives 19-05-2017."
+        },
+        {
+          "passageId": "p-7b942d8ef2f499bf175b2c02",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 9: certificates."
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 19: transitional rules."
+        },
+        {
+          "passageId": "p-74f95e1a9f24d254921c6b0d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 1: definitions 9° and 10°."
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3: definitions of professional user, distributor and adviser."
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3, 26°: the phytolicence is a federal certificate."
+        },
+        {
+          "passageId": "p-f183c373c77664fab40c9c12",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex II subjects."
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Federal art. 34, §§ 4 and 5: proof and deadline for renewal."
+        },
+        {
+          "passageId": "p-f1745532dc5726ec5f5d50ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Federal art. 37: six years."
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Federal art. 38: 2, 3, 2, 4 and 6 activities."
+        },
+        {
+          "passageId": "p-c09771de859b43a1d18bf4c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette, Dutch and French art. 8, § 1: same place condition."
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels ordinance of 20 June 2013 and its authentic Gazette text (21 June 2013): not archived, not read.",
+        "Current Justel page of the ordinance: a live retrieval on 23 December 2026 returned a human-verification page, so currency was not re-checked beyond the archived copy."
+      ],
+      "notes": "Every quotation matches the archived text. 'Respectievelijk 6, 4, 2 en 3' is mapped correctly to P3, P2, NP and P1, and federal art. 38 gives the same numbers plus two for the 'Specifiek professioneel gebruik' licence, as the limitation says. The territorial link is correctly taken from the first paragraph of art. 13, § 1 and the reach of the fourth paragraph is kept UNKNOWN, as is whether activities outside the Region count. The renewal condition and the content of the training are one rule (art. 13 refers to art. 16), so no split is needed. Non-triggering case: a holder who does not seek renewal. Not blind: this is a final review, and the record's limitations summarise what an earlier review led to; no earlier result file, submission or thread was opened.",
+      "attestation": {
+        "propositionSha256": "8b8ec71b9cc306d1b83027661b4fb02dab52caf179ce61ee6a5062fd1714e876",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Read in the original texts: persons and territorial link (art. 13, § 1, first paragraph, with art. 3 definitions), licence types and numbers (art. 16), and commencement (decree art. 20; Justel 19 May 2017). Limited to the archived copies; later amendments not shown there are not excluded, and the cases marked UNKNOWN in the record are not confirmed."
+      },
+      "dependencyDigests": {
+        "lk-c17e11fe-48b9-4d5b-b170-4d412109012e": "e1039bff6f44d1871d62116a57de049103479c8eee8033dbc9b241f6c5f05b54"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.0,
+      "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba"
+    }
+  ]
+}
