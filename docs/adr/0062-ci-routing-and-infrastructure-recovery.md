@@ -38,3 +38,11 @@ Measured on the 20 merges between 09:01 and 11:46 UTC on 23 December: a median o
 3. **History reconciliations are legal records.** `ci-scope.py` did not know `review/history-reconciliations/hr-<sha256>.json`, so data-only publications ran the full suite and could not be [batched](../merge-queue-batches.md).
 
 The effect on merge throughput is not measured yet.
+
+## Amendment: main pushes reuse the merge queue's verdict (23 December 2026)
+
+Approved by the owner on 23 December 2026 in the project thread. Every merge in the sample of the last 15 landed a tree that the PR head's required CI had already passed, so main-push CI repeated about 22 runner-minutes on identical bytes while the 20 hosted runners were saturated.
+
+- **Decision.** On an unforced push to `main` that is a merge of a PR head onto the previous tip, with an identical tree and a head that already contained that tip, `.github/scripts/ci-adopt.py` finds a completed, successful `ci.yml` run from this repository on that head (pull request or branch dispatch). If every job the push would skip passed there, the push skips static checks, backend, operations, demo rehearsals and browser shards. The aggregate check accepts this only together with the "Reuse merge-queue CI result" marker job. Angular unit tests and the legal knowledge index still run, because they record trusted-main receipts and caches. Main pushes that reuse no verdict keep the earlier amendment's `max-parallel` limits.
+- **Trust.** The adopted run executed the same workflow and code as `main`, so this adds no new trust in pull-request code. Anything unverifiable runs the jobs.
+- **Consequences.** Demo auto-deploy accepts a reused verdict only through the marker and the full verdict on the merged head. The manual `deploy.yml` gate is unchanged, and a dispatch on `main` still runs full CI. The static job's caches are saved only by full main runs, so they refresh less often.
