@@ -166,7 +166,7 @@ Accepted by the agent on 23 December 2026 as [D-4ee3c467-462d-4681-9ef7-06ae1665
 - **Text, not a rule.** One explanation says when the statement and the documents are needed (Act of 30 April 1999, Flemish art. 12/4, § 1; Flemish government decree of 7 December 2018, arts. 79/1 to 79/3). Flie does not work out whether a contract needs the documents.
 - **Data.** Days only: no document, worker or nationality. They go with the chain when an archived project is deleted. The audit trail says which days are recorded, never the days.
 
-Not built: "chain check advised", worked out from the region, the declaration of works and the chain, with a line on the ready-to-start check. It is a regional rule, and [D-9adaa761-e128-4acb-9d71-4ce982a5802a](../decisions-details.md#d-9adaa761-e128-4acb-9d71-4ce982a5802a) asks for an ADR the owner accepts. The Limosa receipt per posted worker is the next amendment.
+The line on the ready-to-start check is the last amendment below. The Limosa receipt per posted worker is the next amendment.
 
 ## Amendment, 23 December 2026: the day the Limosa receipt was seen, as a company choice
 
@@ -177,3 +177,14 @@ The project owner decided on 23 December 2026 that this is a setting of the comp
 - **What it changes.** A recorded day answers the Limosa question in the dossier, on the ready-to-start check and in a site's **Papers on file**, also for the site's supervisor, whose browser receives the day. The A1 question stays. When a recorded Limosa declaration ended on or after that day, the question returns, because the worker needs a new declaration (Programme Act (I) of 27 December 2006, art. 139).
 - **Advice only.** It blocks nothing, sends nothing and is not a statement that a declaration exists. The duty to report a worker who cannot show the receipt (art. 141) stays as the texts describe it.
 - **Data.** The day is cleared when the engagement is no longer recorded as posted, is in the person's data export, goes with erasure and with the engagement under ended-record retention. The audit trail names the change, never the day.
+
+## Amendment, 23 December 2026: the Flemish chain check, as a company choice
+
+Accepted by the project owner on 23 December 2026 ([D-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915](../decisions-details.md#d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915)), as [D-9adaa761-e128-4acb-9d71-4ce982a5802a](../decisions-details.md#d-9adaa761-e128-4acb-9d71-4ce982a5802a) asks for each regional rule, and it is built locally for [BC36](../belgian-construction-plan.md#ticket-bc36) with [BC4](../belgian-construction-plan.md#ticket-bc4) (migration `0148`). An AI reading, not validated by a specialist.
+
+- **Off by default.** The card **Flemish subcontractors: statement and documents** on [Company choices](0045-company-choices.md#amendment-the-flemish-chain-check-23-december-2026) switches it on. While it is off, the server does not work it out or return it.
+- **Which companies.** Those the installation's own company hired directly, on the project of a site recorded as in Flanders with work planned that day, whose recorded contract period covers the day. A period with no start or no end counts as covering it.
+- **What it asks.** The written statement, when no day of receipt is recorded, whatever the site's declaration of works (Act of 30 April 1999, Flemish art. 12/4, § 1). The documents, when neither "complete" nor "reported" has a day, only where Flie works out that the site's [declaration of works](0042-declaration-of-works-rule.md) is required (Flemish government decree of 7 December 2018, arts. 79/1 to 79/3; art. 79/3, 1° follows that declaration). Where that is unknown, the documents are not mentioned.
+- **How it shows.** One open question per company, never a gap, with its source, "not validated by a specialist" and a link to the Sites page. It blocks nothing. The site leaves the list of ready sites, as with every open question.
+- **Who sees it.** Administrators only, as with the chain itself. Nothing new is recorded.
+- **Effective dates and saved texts:** [REG-780d9ef1-f339-41fe-8732-1c158757b304](../regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304) and [legal sources](../legal-sources.md#flemish-due-diligence-in-the-chain-flemish-government-decree-of-7-december-2018).

@@ -46,6 +46,7 @@ const DEFAULTS = {
   federalElectricalCheck: false,
   regionalBrusselsWaste: false,
   regionalEnergyPapers: false,
+  chainCheck: false,
 };
 
 let admin = '';
@@ -85,6 +86,7 @@ describe('company choices (ADR 0045)', () => {
         accidentLog: null,
         weatherList: null,
         limosaSeen: null,
+        chainCheck: null,
       },
       version: 0,
     });
@@ -216,6 +218,7 @@ describe('company choices (ADR 0045)', () => {
         federalElectricalCheck: 0,
         regionalBrusselsWaste: 0,
         regionalEnergyPapers: 0,
+        chainCheck: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -256,6 +259,7 @@ describe('company choices (ADR 0045)', () => {
         federalElectricalCheck: 0,
         regionalBrusselsWaste: 0,
         regionalEnergyPapers: 0,
+        chainCheck: 0,
       },
     ]);
   });

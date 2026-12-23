@@ -3953,6 +3953,11 @@ export const pagesEn = {
   'ready.code.posted-without':
     'posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one applies, and record the reference in the dossier.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.chain-check':
+    'your direct subcontractor “{name}” has no day recorded for {parts}. Ask for this before the work starts and record the day in the project’s chain (Act of 30 April 1999, Flemish art. 12/4, § 1; Flemish government decree of 7 December 2018, arts. 79/1 to 79/3). Advice only, not validated by a specialist.',
+  'ready.chain.statement': 'its written statement',
+  'ready.chain.documents': 'its documents about workers from outside the EU',
+  'ready.openChain': 'Open the chain on Sites',
   'ready.code.limosa-missing':
     'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form).',
   'ready.code.limosa-own':
@@ -6357,6 +6362,16 @@ export const pagesEn = {
     'One day per posted worker, never the receipt or its number. Administrators record it in the dossier. A recorded day takes the Limosa question off the dossier, the ready-to-start check and the site’s papers, also for that site’s supervisor. The day is in the worker’s data export. If you choose No later, recorded days are hidden, not deleted.',
   'choices.limosaSeen.law':
     'A worker posted to Belgium must show the Limosa receipt before starting; if they cannot, the company they work for reports their identity data itself (Programme Act (I) of 27 December 2006, art. 141). Recording the day changes nothing about that duty, and Flie sends nothing to an authority. Not validated by a specialist.',
+  'choices.chainCheck.title': 'Flemish subcontractors: statement and documents',
+  'choices.chainCheck.question':
+    'Should the ready-to-start check name a direct subcontractor in Flanders whose statement or documents have no day recorded?',
+  'choices.chainCheck.on': 'Yes: show it as an open question',
+  'choices.chainCheck.off': 'No: leave it out of the check',
+  'choices.chainCheck.shown': 'What is shown',
+  'choices.chainCheck.what':
+    'On a day with work planned on a Flemish site, administrators see each company you hired directly on that project whose contract covers the day. The documents are named only where a declaration of works appears to be required. Supervisors and workers do not see it, and nothing new is recorded.',
+  'choices.chainCheck.law':
+    'In Flanders, whoever hires a contractor or subcontractor needs its written statement that it employs no one staying illegally, and in construction works under the declaration of works also asks for documents about its workers from outside the EU (Act of 30 April 1999, Flemish art. 12/4, § 1; Flemish government decree of 7 December 2018, arts. 79/1 to 79/3). Leaving the note out does not change that. Not validated by a specialist.',
   'choices.economic.title': 'Economic unemployment: which days count for the notice',
   'choices.economic.question':
     'Which count of the four working days does your company apply to the notice of a full suspension?',

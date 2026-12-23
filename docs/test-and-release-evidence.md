@@ -87,3 +87,4 @@
 | [EV-530a3197-7ec5-4b81-a6a6-290221e34646](evidence/ev-530a3197-7ec5-4b81-a6a6-290221e34646.md#ev-530a3197-7ec5-4b81-a6a6-290221e34646) | The check of an electrical installation beside a project's certificates (BC40) |
 | [EV-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8](evidence/ev-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8.md#ev-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8) | Construction waste on a Brussels site (BC39) |
 | [EV-374d7e20-e683-48bd-9a6e-3f11ba597596](evidence/ev-374d7e20-e683-48bd-9a6e-3f11ba597596.md#ev-374d7e20-e683-48bd-9a6e-3f11ba597596) | Papers for the energy performance declaration per region (BC40) |
+| [EV-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3](evidence/ev-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3.md#ev-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3) | The Flemish chain check on the ready-to-start check, as a company choice (BC36 with BC4) |

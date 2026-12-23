@@ -4019,6 +4019,11 @@ export const pagesNl: PageMessages = {
   'ready.code.posted-without':
     'gedetacheerd naar België, zonder geldige {kinds} ingevuld. Vraag je adviseur of die nodig is, en vul de referentie in het dossier in.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.chain-check':
+    'voor je rechtstreekse onderaannemer “{name}” is geen dag ingevuld voor {parts}. Vraag dit vóór de start van het werk en vul de dag in de keten van het project in (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van de Vlaamse Regering van 7 december 2018, art. 79/1 tot 79/3). Alleen advies, niet gevalideerd door een specialist.',
+  'ready.chain.statement': 'de schriftelijke verklaring',
+  'ready.chain.documents': 'de documenten over werknemers van buiten de EU',
+  'ready.openChain': 'Open de keten bij Werven',
   'ready.code.limosa-missing':
     'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Vraag vóór de eerste dag het Limosa-ontvangstbewijs van deze persoon, het L-1-document, en vul de referentie in het dossier in. Wordt er vóór de start van het werk geen voorgelegd, dan meldt je bedrijf zelf de identiteitsgegevens van deze persoon: in het portaal van de sociale zekerheid, onder Limosa, de melding die de RSZ-instructies „ontbreken van formulier L-1” noemen.',
   'ready.code.limosa-own':
@@ -6470,6 +6475,16 @@ export const pagesNl: PageMessages = {
     'Eén dag per gedetacheerde werknemer, nooit het ontvangstbewijs of het nummer ervan. Beheerders vullen die in het dossier in. Een ingevulde dag haalt de Limosa-vraag weg uit het dossier, de controle vóór de start en de papieren van de werf, ook voor de werfleider van die werf. De dag staat in de gegevensexport van de werknemer. Kies je later Nee, dan worden de dagen verborgen, niet verwijderd.',
   'choices.limosaSeen.law':
     'Een werknemer die naar België gedetacheerd is, moet het Limosa-ontvangstbewijs tonen vóór de start; kan dat niet, dan meldt het bedrijf waarvoor die werkt zelf de identiteitsgegevens (programmawet (I) van 27 december 2006, art. 141). De dag registreren verandert niets aan die plicht en Flie stuurt niets naar een overheid. Niet gevalideerd door een specialist.',
+  'choices.chainCheck.title': 'Vlaamse onderaannemers: verklaring en documenten',
+  'choices.chainCheck.question':
+    'Moet de controle vóór de start een rechtstreekse onderaannemer in Vlaanderen noemen als er geen dag is ingevuld voor de verklaring of de documenten?',
+  'choices.chainCheck.on': 'Ja: toon het als open vraag',
+  'choices.chainCheck.off': 'Nee: laat het weg uit de controle',
+  'choices.chainCheck.shown': 'Wat er getoond wordt',
+  'choices.chainCheck.what':
+    'Op een dag met gepland werk op een Vlaamse werf zien beheerders elk bedrijf dat je rechtstreeks op dat project inschakelde en waarvan het contract die dag loopt. De documenten worden alleen genoemd als een aangifte van werken nodig lijkt. Werfleiders en werknemers zien dit niet, en er wordt niets nieuws geregistreerd.',
+  'choices.chainCheck.law':
+    'Wie in Vlaanderen een aannemer of onderaannemer inschakelt, heeft diens schriftelijke verklaring nodig dat die niemand tewerkstelt die illegaal verblijft, en vraagt bij bouwwerken onder de aangifte van werken ook documenten over werknemers van buiten de EU (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van de Vlaamse Regering van 7 december 2018, art. 79/1 tot 79/3). De melding weglaten verandert daar niets aan. Niet gevalideerd door een specialist.',
   'choices.economic.title': 'Economische werkloosheid: welke dagen tellen voor de kennisgeving',
   'choices.economic.question':
     'Welke telling van de vier werkdagen past je onderneming toe op de kennisgeving van een volledige schorsing?',

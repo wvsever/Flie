@@ -38,7 +38,8 @@ export type ChoiceCard =
   | 'equipmentRegister'
   | 'accidentLog'
   | 'weatherList'
-  | 'limosaSeen';
+  | 'limosaSeen'
+  | 'chainCheck';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -141,6 +142,8 @@ export interface CompanyChoices {
   readonly federalElectricalCheck?: boolean;
   readonly regionalBrusselsWaste?: boolean;
   readonly regionalEnergyPapers?: boolean;
+  /** Whether the ready-to-start check names the Flemish chain check; off by default. */
+  readonly chainCheck?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -194,6 +197,10 @@ const WEATHER_LIST: readonly Option<WeatherListActivity | null>[] = [
 const LIMOSA_SEEN: readonly Option<boolean>[] = [
   { value: false, label: 'choices.limosaSeen.off', isDefault: true },
   { value: true, label: 'choices.limosaSeen.on', isDefault: false },
+];
+const CHAIN_CHECK: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.chainCheck.off', isDefault: true },
+  { value: true, label: 'choices.chainCheck.on', isDefault: false },
 ];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
@@ -905,6 +912,37 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('limosaSeen') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-chain-check">
+            <h2 id="choice-chain-check">{{ i18n.t('choices.chainCheck.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.chainCheck.question') }}</legend>
+              @for (option of chainCheck; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="chainCheck"
+                    [value]="option.value"
+                    [checked]="draftChainCheck() === option.value"
+                    (change)="draftChainCheck.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.chainCheck.shown') }}</dt>
+              <dd>{{ i18n.t('choices.chainCheck.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.chainCheck.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('chainCheck') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -976,6 +1014,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly plansNote = PLANS_NOTE;
   protected readonly weatherList = WEATHER_LIST;
   protected readonly limosaSeen = LIMOSA_SEEN;
+  protected readonly chainCheck = CHAIN_CHECK;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -1007,6 +1046,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftAccidentYears = signal(10);
   protected readonly draftWeatherList = signal<WeatherListActivity | null>(null);
   protected readonly draftLimosaSeen = signal(false);
+  protected readonly draftChainCheck = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -1149,6 +1189,7 @@ export class CompanyChoicesPage implements OnInit {
     this.draftAccidentYears.set(choices.accidentYears ?? 10);
     this.draftWeatherList.set(choices.weatherListActivity ?? null);
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
+    this.draftChainCheck.set(choices.chainCheck ?? false);
   }
 
   private text(error: unknown): string {
@@ -1200,6 +1241,7 @@ export class CompanyChoicesPage implements OnInit {
           federalElectricalCheck: this.draftElectrical(),
           regionalBrusselsWaste: this.draftBrusselsWaste(),
           regionalEnergyPapers: this.draftEnergyPapers(),
+          chainCheck: this.draftChainCheck(),
           version: current.version,
         }),
       );

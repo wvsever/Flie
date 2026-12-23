@@ -153,3 +153,7 @@ With [ADR 0112](0112-accident-log.md). One more card, off by default, decides wh
 ## Amendment: the Limosa receipt seen (23 December 2026)
 
 Decided by the project owner on 23 December 2026 as a setting of the company's administrator (D-4a2d0403-edbe-44a6-8e69-02d820db58e1). A ninth card asks whether administrators record, per worker posted to Belgium, the day they saw the Limosa receipt ([ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-23-december-2026-the-day-the-limosa-receipt-was-seen-as-a-company-choice)). It is off by default. Unlike the earlier cards, it decides whether personal data is recorded at all, so the card also says what is recorded and who is affected, and the server refuses a new day while it is off. Migration 0146 adds `limosa_seen` and its change stamp; a body without the field keeps the stored value.
+
+## Amendment: the Flemish chain check (23 December 2026)
+
+Accepted by the project owner on 23 December 2026 ([D-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915](../decisions-details.md#d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915)); the [ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-23-december-2026-the-flemish-chain-check-as-a-company-choice) owns the detail. A further card asks whether the ready-to-start check names, to administrators, a direct subcontractor on a planned Flemish site whose statement or documents have no day recorded. It is off by default and records nothing new. Migration 0148 adds `chain_check` and its change stamp; a body without the field keeps the stored value.

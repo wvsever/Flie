@@ -4055,6 +4055,11 @@ export const pagesFr: PageMessages = {
   'ready.code.posted-without':
     'détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un, et renseignez la référence dans le dossier.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.chain-check':
+    'pour votre sous-traitant direct « {name} », aucun jour n’est renseigné pour {parts}. Demandez-le avant le début du travail et indiquez le jour dans la chaîne du projet (loi du 30 avril 1999, art. 12/4 flamand, § 1 ; arrêté du Gouvernement flamand du 7 décembre 2018, art. 79/1 à 79/3). Conseil uniquement, non validé par un spécialiste.',
+  'ready.chain.statement': 'sa déclaration écrite',
+  'ready.chain.documents': 'ses documents sur les travailleurs de pays hors UE',
+  'ready.openChain': 'Ouvrir la chaîne sous Chantiers',
   'ready.code.limosa-missing':
     'détaché en Belgique, sans déclaration Limosa valable renseignée. Demandez le récépissé Limosa de cette personne, le document L-1, avant le premier jour, et renseignez sa référence dans le dossier. Si aucun n’est présenté avant le début du travail, votre entreprise déclare elle-même les données d’identification de cette personne : sur le portail de la sécurité sociale, rubrique Limosa, la déclaration que les instructions de l’ONSS appellent « ontbreken van formulier L-1 » (absence du formulaire L-1).',
   'ready.code.limosa-own':
@@ -6525,6 +6530,16 @@ export const pagesFr: PageMessages = {
     'Un jour par travailleur détaché, jamais le récépissé ni son numéro. Les administrateurs l’indiquent dans le dossier. Un jour enregistré retire la question Limosa du dossier, de la vérification avant le début et des documents du chantier, y compris pour le chef de ce chantier. Le jour figure dans l’export des données du travailleur. Si vous choisissez Non plus tard, les jours sont masqués, pas supprimés.',
   'choices.limosaSeen.law':
     'Un travailleur détaché en Belgique doit montrer le récépissé Limosa avant de commencer ; s’il ne le peut pas, l’entreprise pour laquelle il travaille déclare elle-même ses données d’identification (loi-programme (I) du 27 décembre 2006, art. 141). Enregistrer le jour ne change rien à cette obligation et Flie n’envoie rien à une autorité. Non validé par un spécialiste.',
+  'choices.chainCheck.title': 'Sous-traitants en Flandre : déclaration et documents',
+  'choices.chainCheck.question':
+    'La vérification avant le début doit-elle nommer un sous-traitant direct en Flandre pour lequel aucun jour n’est renseigné pour la déclaration ou les documents ?',
+  'choices.chainCheck.on': 'Oui : l’afficher comme question ouverte',
+  'choices.chainCheck.off': 'Non : ne pas l’inclure dans la vérification',
+  'choices.chainCheck.shown': 'Ce qui est affiché',
+  'choices.chainCheck.what':
+    'Un jour où du travail est planifié sur un chantier flamand, les administrateurs voient chaque entreprise engagée directement sur ce projet dont le contrat couvre ce jour. Les documents ne sont cités que si une déclaration de travaux semble requise. Les chefs de chantier et les travailleurs ne le voient pas, et rien de nouveau n’est enregistré.',
+  'choices.chainCheck.law':
+    'En Flandre, celui qui engage un entrepreneur ou un sous-traitant a besoin de sa déclaration écrite qu’il n’occupe personne en séjour illégal et, pour les travaux de construction soumis à la déclaration de travaux, demande aussi des documents sur ses travailleurs de pays hors UE (loi du 30 avril 1999, art. 12/4 flamand, § 1 ; arrêté du Gouvernement flamand du 7 décembre 2018, art. 79/1 à 79/3). Retirer ce signalement n’y change rien. Non validé par un spécialiste.',
   'choices.economic.title': 'Chômage économique : quels jours comptent pour l’avertissement',
   'choices.economic.question':
     'Quel calcul des quatre jours ouvrables votre entreprise applique-t-elle à l’avertissement d’une suspension complète ?',

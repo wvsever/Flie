@@ -54,6 +54,7 @@ describe('company choices', () => {
       federalElectricalCheck: false,
       regionalBrusselsWaste: false,
       regionalEnergyPapers: false,
+      chainCheck: false,
     });
   });
 
