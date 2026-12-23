@@ -116,6 +116,77 @@ describe('public contracts', () => {
     ]);
   });
 
+  it('keeps a claim’s detailed statement, its amount and the version read', async () => {
+    await put(PATH, terms());
+    const [id, key] = [crypto.randomUUID(), crypto.randomUUID()];
+    await put(claimPath(id), facts());
+    const item = {
+      kind: 'item',
+      itemKey: key,
+      description: 'Zinc gutter',
+      unit: 'metre',
+      unitPriceCents: 4_250,
+      listedThousandths: 120_000,
+      quantityThousandths: 60_500,
+    };
+    const extra = {
+      ...item,
+      kind: 'order',
+      itemKey: null,
+      listedThousandths: null,
+      description: 'Order 3: extra downpipe',
+      quantityThousandths: -1_000,
+    };
+    const save = (over: Record<string, unknown> = {}, cookie = admin) =>
+      put(
+        `${claimPath(id)}/statement`,
+        { version: 1, amountCents: 252_875, lines: [item, extra], ...over },
+        cookie,
+      );
+    const statements = async () =>
+      (
+        await json<{ statements: unknown[] }>(
+          await call(`/api/v1/projects/${PROJECT}/claim-statements`, { cookie: admin }),
+        )
+      ).statements;
+    expect(await statements()).toEqual([]);
+    expect((await save()).status).toBe(200);
+    expect((await save()).status).toBe(200); // the same save again
+    expect(await statements()).toEqual([{ claimId: id, lines: [item, extra] }]);
+    expect((await read()).claims).toMatchObject([{ amountCents: 252_875, version: 2 }]);
+    // Another content against the version already used changes nothing.
+    expect(await refusal(await save({ lines: [item] }))).toEqual([409, null, 'stale-version']);
+    expect(await statements()).toEqual([{ claimId: id, lines: [item, extra] }]);
+
+    for (const [lines, field, reason] of [
+      [[item, item], 'itemKey', 'twice'],
+      [[{ ...item, itemKey: null }], 'itemKey', 'uuid'],
+      [[{ ...extra, itemKey: key }], 'itemKey', 'not-an-item'],
+      [[{ ...item, quantityThousandths: 0 }], 'quantityThousandths', 'range'],
+      [[{ ...item, unit: 'furlong' }], 'unit', 'unknown'],
+      [[{ ...item, kind: 'gift' }], 'kind', 'unknown'],
+      [Array.from({ length: 301 }, () => extra), 'lines', 'too-many'],
+      [null, 'lines', 'required'],
+    ] as const)
+      expect(await refusal(await save({ version: 2, lines }))).toEqual([422, field, reason]);
+
+    const supervisor = await signIn(DEMO.supervisor);
+    expect((await save({ version: 2 }, supervisor)).status).toBe(403);
+    expect(
+      (await call(`/api/v1/projects/${PROJECT}/claim-statements`, { cookie: supervisor })).status,
+    ).toBe(403);
+    const missing = `${claimPath(crypto.randomUUID())}/statement`;
+    expect((await put(missing, { version: 1, amountCents: 1, lines: [] })).status).toBe(404);
+
+    // The statement goes with its claim, and an empty one removes it.
+    expect((await save({ version: 2, lines: [] })).status).toBe(200);
+    expect(await statements()).toEqual([]);
+    expect((await save({ version: 3 })).status).toBe(200);
+    expect((await call(claimPath(id), { method: 'DELETE', cookie: admin })).status).toBe(200);
+    const left = await env.DB.prepare('SELECT COUNT(*) AS n FROM public_claim_lines').first();
+    expect(left).toEqual({ n: 0 });
+  });
+
   it('refuses values that are not facts of a contract or a claim', async () => {
     for (const [over, field, reason] of [
       [{ authority: ' ' }, 'authority', 'required'],

@@ -1,5 +1,5 @@
 import type { PublicContractStore } from '../../application/public-contracts';
-import type { PublicClaim, PublicContract } from '../../domain/public-contracts';
+import type { ClaimLine, PublicClaim, PublicContract } from '../../domain/public-contracts';
 
 interface ContractRow {
   project_id: string;
@@ -27,6 +27,17 @@ interface ClaimRow {
   suspended_days: number;
   paid_on: string | null;
   version: number;
+}
+
+interface LineRow {
+  claim_id: string;
+  kind: ClaimLine['kind'];
+  item_key: string | null;
+  description: string;
+  unit: ClaimLine['unit'];
+  unit_price_cents: number;
+  listed_thousandths: number | null;
+  quantity_thousandths: number;
 }
 
 const toContract = (r: ContractRow): PublicContract => ({
@@ -97,7 +108,8 @@ export class D1PublicContractStore implements PublicContractStore {
     audit: D1PreparedStatement,
   ): Promise<boolean> {
     const [result] = await this.db.batch([statement, audit]);
-    return (result?.meta.changes ?? 0) === 1;
+    // D1 also counts rows a foreign key deleted along, such as a claim's statement lines.
+    return (result?.meta.changes ?? 0) >= 1;
   }
 
   saveContract(value: PublicContract, actorId: string, at: string): Promise<boolean> {
@@ -212,5 +224,79 @@ export class D1PublicContractStore implements PublicContractStore {
       this.db.prepare('DELETE FROM public_claims WHERE id = ?').bind(id),
       this.audit('project.public-claim-removed', stored.projectId, { claimId: id }, actorId, at),
     );
+  }
+
+  async statements(projectId: string): Promise<ReadonlyMap<string, readonly ClaimLine[]>> {
+    const rows = await this.db
+      .prepare(
+        `SELECT l.* FROM public_claims c JOIN public_claim_lines l ON l.claim_id = c.id
+         WHERE c.project_id = ? ORDER BY c.received_on, c.id, l.position`,
+      )
+      .bind(projectId)
+      .all<LineRow>();
+    const statements = new Map<string, ClaimLine[]>();
+    for (const r of rows.results) {
+      const lines = statements.get(r.claim_id) ?? [];
+      lines.push({
+        kind: r.kind,
+        itemKey: r.item_key,
+        description: r.description,
+        unit: r.unit,
+        unitPriceCents: r.unit_price_cents,
+        listedThousandths: r.listed_thousandths,
+        quantityThousandths: r.quantity_thousandths,
+      });
+      statements.set(r.claim_id, lines);
+    }
+    return statements;
+  }
+
+  async saveStatement(
+    claim: PublicClaim,
+    lines: readonly ClaimLine[],
+    actorId: string,
+    at: string,
+  ): Promise<boolean> {
+    // The audit event exists only when the claim was still at the version read, so the lines are
+    // replaced on that condition and a save that lost the race changes nothing.
+    const auditId = this.newId();
+    const [result] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE public_claims SET amount_cents = ?, version = ?, updated_at = ?
+           WHERE id = ? AND version = ?`,
+        )
+        .bind(claim.amountCents, claim.version, at, claim.id, claim.version - 1),
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'project.public-claim-statement-saved', 'project', ?, ?, ?
+           WHERE changes() = 1`,
+        )
+        .bind(
+          auditId,
+          actorId,
+          claim.projectId,
+          at,
+          JSON.stringify({ claimId: claim.id, version: claim.version, lines: lines.length }),
+        ),
+      this.db
+        .prepare(
+          `DELETE FROM public_claim_lines
+           WHERE claim_id = ? AND EXISTS (SELECT 1 FROM audit_events WHERE id = ?)`,
+        )
+        .bind(claim.id, auditId),
+      this.db
+        .prepare(
+          `INSERT INTO public_claim_lines (claim_id, position, kind, item_key, description, unit,
+             unit_price_cents, listed_thousandths, quantity_thousandths)
+           SELECT ?1, j.key + 1, j.value ->> 'kind', j.value ->> 'itemKey',
+             j.value ->> 'description', j.value ->> 'unit', j.value ->> 'unitPriceCents',
+             j.value ->> 'listedThousandths', j.value ->> 'quantityThousandths'
+           FROM json_each(?2) j WHERE EXISTS (SELECT 1 FROM audit_events WHERE id = ?3)`,
+        )
+        .bind(claim.id, JSON.stringify(lines), auditId),
+    ]);
+    return (result?.meta.changes ?? 0) === 1;
   }
 }

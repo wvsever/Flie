@@ -6,9 +6,12 @@
 import { localDateIn } from '../domain/dates';
 import {
   CLAIMS_PER_CONTRACT,
+  readClaimStatement,
   readPublicClaim,
   readPublicContract,
   sameClaim,
+  sameLines,
+  type ClaimLine,
   type PublicClaim,
   type PublicContract,
 } from '../domain/public-contracts';
@@ -29,6 +32,15 @@ export interface PublicContractStore {
   /** As `saveContract`, for one claim. */
   saveClaim(value: PublicClaim, actorId: string, at: string): Promise<boolean>;
   removeClaim(id: string, actorId: string, at: string): Promise<boolean>;
+  /** The statement lines of every claim of the project, by claim and in their order. */
+  statements(projectId: string): Promise<ReadonlyMap<string, readonly ClaimLine[]>>;
+  /** Replaces a claim's lines and sets its amount, over the version before `claim.version`. */
+  saveStatement(
+    claim: PublicClaim,
+    lines: readonly ClaimLine[],
+    actorId: string,
+    at: string,
+  ): Promise<boolean>;
 }
 
 export interface PublicContractDeps {
@@ -202,4 +214,47 @@ export async function removePublicClaim(
   return UUID.test(id) && (await deps.contracts.removeClaim(id, allowed.value.userId, nowOf(deps)))
     ? ok({ removed: true })
     : fail({ kind: 'not-found' });
+}
+
+/** Every claim's detailed statement (art. 95, § 1; ADR 0094), for the project's administrators. */
+export async function getClaimStatements(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  projectId: string,
+): Promise<Result<{ statements: { claimId: string; lines: readonly ClaimLine[] }[] }>> {
+  const allowed = await allowedFor(deps, actor, projectId);
+  if (!allowed.ok) return allowed;
+  const statements = await deps.contracts.statements(projectId);
+  return ok({ statements: [...statements].map(([claimId, lines]) => ({ claimId, lines })) });
+}
+
+/**
+ * Replaces a claim's statement and sets the claim's amount to what it adds up to in the browser.
+ * It holds what the office typed or copied; no price or quantity is checked against the quotation.
+ */
+export async function saveClaimStatement(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<{ claim: PublicClaim; lines: readonly ClaimLine[] }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const stored = UUID.test(id) ? await deps.contracts.claim(id) : null;
+  if (stored === null) return fail({ kind: 'not-found' });
+  const body = asBody(raw);
+  const { version } = body;
+  if (!isVersion(version)) return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  const read = readClaimStatement(body);
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const { amountCents, lines } = read.fields;
+  if (stored.version === version + 1 && stored.amountCents === amountCents) {
+    const current = (await deps.contracts.statements(stored.projectId)).get(id) ?? [];
+    if (sameLines(current, lines)) return ok({ claim: stored, lines });
+  }
+  if (stored.version !== version) return fail({ kind: 'conflict', reason: 'stale-version' });
+  const claim = { ...stored, amountCents, version: version + 1 };
+  return (await deps.contracts.saveStatement(claim, lines, allowed.value.userId, nowOf(deps)))
+    ? ok({ claim, lines })
+    : fail({ kind: 'conflict', reason: 'stale-version' });
 }

@@ -270,7 +270,13 @@ import {
   sessionCookie,
 } from './cookies';
 import type { Env } from './env';
-import { jsonResponse, problemResponse, readJson, type ProblemDetails } from './http';
+import {
+  jsonResponse,
+  MAX_LINES_JSON_BYTES,
+  problemResponse,
+  readJson,
+  type ProblemDetails,
+} from './http';
 import { API_VERSION, classifyRoute, isAgentRoute, isCustomerRoute, type RouteId } from './routes';
 import * as customers from '../application/customers';
 import type { CustomerDeps } from '../application/customers';
@@ -612,8 +618,9 @@ function linkUnusable(c: Context, detail?: string): Response {
 async function withJson(
   context: Context,
   use: (body: unknown) => Promise<Response>,
+  maxBytes?: number,
 ): Promise<Response> {
-  const body = await readJson(context.request);
+  const body = await readJson(context.request, maxBytes);
   if (!body.ok) return problemResponse(body.response, context.requestId);
   return use(body.value);
 }
@@ -653,10 +660,13 @@ const proposalDeps = (context: Context): proposals.ProposalDeps => ({
 function siteMutation<T>(
   run: (context: Context, body: unknown) => Promise<Result<T>>,
   status = 200,
+  maxBytes?: number,
 ): Handler {
   return (context) =>
-    withJson(context, async (body) =>
-      respond(context, await run(context, body), (value) => value, status),
+    withJson(
+      context,
+      async (body) => respond(context, await run(context, body), (value) => value, status),
+      maxBytes,
     );
 }
 
@@ -1636,8 +1646,10 @@ const QUOTATION_HANDLERS = {
       const result = await quotations.amendQuotation(quotationDeps(c), c.actor, id(c), body);
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
-  'quotationRevision.save': siteMutation((c, b) =>
-    quotations.saveDraft(quotationDeps(c), c.actor, id(c), b),
+  'quotationRevision.save': siteMutation(
+    (c, b) => quotations.saveDraft(quotationDeps(c), c.actor, id(c), b),
+    200,
+    MAX_LINES_JSON_BYTES,
   ),
   'quotationRevision.move': siteMutation((c, b) =>
     quotations.moveRevision(quotationDeps(c), c.actor, id(c), b),
@@ -1925,6 +1937,15 @@ const PUBLIC_CONTRACT_HANDLERS = {
   ),
   'publicClaim.save': siteMutation((c, b) =>
     publicContracts.savePublicClaim(publicContractDeps(c), c.actor, id(c), b),
+  ),
+  'project.claimStatements.get': siteRead(
+    (c) => publicContracts.getClaimStatements(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'publicClaim.statement.save': siteMutation(
+    (c, b) => publicContracts.saveClaimStatement(publicContractDeps(c), c.actor, id(c), b),
+    200,
+    MAX_LINES_JSON_BYTES,
   ),
   'publicClaim.remove': siteRead(
     (c) => publicContracts.removePublicClaim(publicContractDeps(c), c.actor, id(c)),

@@ -53,6 +53,8 @@ export type RouteId =
   | 'worksite.publicContract.get'
   | 'publicClaim.save'
   | 'publicClaim.remove'
+  | 'project.claimStatements.get'
+  | 'publicClaim.statement.save'
   | 'project.recognitions.list'
   | 'preventionDocuments.list'
   | 'preventionDocuments.add'
@@ -560,6 +562,8 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/prevention-documents/:id', methods: { DELETE: 'preventionDocument.remove' } },
   { path: '/company-recognitions/:id', methods: { DELETE: 'companyRecognition.remove' } },
+  { path: '/projects/:id/claim-statements', methods: { GET: 'project.claimStatements.get' } },
+  { path: '/public-claims/:id/statement', methods: { PUT: 'publicClaim.statement.save' } },
   {
     path: '/public-claims/:id',
     methods: { PUT: 'publicClaim.save', DELETE: 'publicClaim.remove' },

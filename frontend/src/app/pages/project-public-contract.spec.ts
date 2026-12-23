@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { Project } from '../api/models';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
@@ -88,7 +89,7 @@ describe('ProjectPublicContract (BC25)', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     // The recognition part has its own requests and its own spec.
     TestBed.overrideComponent(ProjectPublicContract, {

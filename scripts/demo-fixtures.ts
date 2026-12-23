@@ -201,6 +201,13 @@ export interface DemoText {
   readonly town: string;
   readonly preventionService: string;
   readonly gutters: string;
+  /** The lines of the town hall's claims (BC25). */
+  readonly claimLines: {
+    readonly gutter: string;
+    readonly scaffold: string;
+    readonly roof: string;
+    readonly order: string;
+  };
   readonly zinc: string;
   /** A qualification in the dossier and why one engagement is exempt (BC4, ADR 0031); invented. */
   readonly qualification: string;
@@ -488,6 +495,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     schoolBuilder: 'Bouwbedrijf Voorbeeld nv (demo, hoofdaannemer)',
     town: 'Gemeente Voorbeeld (demo)',
     preventionService: 'Externe preventiedienst Voorbeeld (demo)',
+    claimLines: {
+      gutter: 'Zinken dakgoot plaatsen',
+      scaffold: 'Steiger plaatsen en verwijderen',
+      roof: 'Dakpannen vernieuwen',
+      order: 'Bevel 1: extra regenafvoer',
+    },
     gutters: 'Dakgoten Voorbeeld bv (demo)',
     zinc: 'Zinkwerk Voorbeeld bv (demo)',
     qualification: 'Basisveiligheid (demo)',
@@ -693,6 +706,12 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     schoolBuilder: 'Construction Exemple sa (démo, entrepreneur principal)',
     town: 'Commune d’Exemple (démo)',
     preventionService: 'Service externe de prévention Exemple (démo)',
+    claimLines: {
+      gutter: 'Pose de gouttières en zinc',
+      scaffold: 'Montage et démontage de l’échafaudage',
+      roof: 'Remplacement des tuiles',
+      order: 'Ordre 1 : descente d’eau supplémentaire',
+    },
     gutters: 'Gouttières Exemple srl (démo)',
     zinc: 'Zinguerie Exemple srl (démo)',
     qualification: 'Sécurité de base (démo)',

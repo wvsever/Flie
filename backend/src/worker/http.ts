@@ -55,13 +55,15 @@ export interface Problem {
 }
 
 const MAX_JSON_BYTES = 16 * 1024;
+/** For a whole list of lines saved in one request, such as a quotation or a claim's statement. */
+export const MAX_LINES_JSON_BYTES = 256 * 1024;
 
 export type JsonBody =
   | { readonly ok: true; readonly value: unknown }
   | { readonly ok: false; readonly response: Problem & { detail: string } };
 
 /** Reads a small JSON request body. Rejects other media types and oversized bodies. */
-export async function readJson(request: Request): Promise<JsonBody> {
+export async function readJson(request: Request, maxBytes = MAX_JSON_BYTES): Promise<JsonBody> {
   const type = request.headers.get('content-type') ?? '';
   if (!type.toLowerCase().startsWith('application/json')) {
     return {
@@ -70,7 +72,7 @@ export async function readJson(request: Request): Promise<JsonBody> {
     };
   }
   const declared = Number(request.headers.get('content-length') ?? '0');
-  if (declared > MAX_JSON_BYTES) {
+  if (declared > maxBytes) {
     return {
       ok: false,
       response: {
@@ -81,7 +83,7 @@ export async function readJson(request: Request): Promise<JsonBody> {
     };
   }
   const text = await request.text();
-  if (text.length > MAX_JSON_BYTES) {
+  if (text.length > maxBytes) {
     return {
       ok: false,
       response: {

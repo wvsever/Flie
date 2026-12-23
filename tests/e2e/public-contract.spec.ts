@@ -38,6 +38,31 @@ test('the office marks a public contract, records a claim and sees its periods',
   ).toBe(true);
   await expectNoAxeViolations(page);
 
+  // BC25, ADR 0094: the statement behind the claim, with an item typed by hand.
+  await claim.getByRole('link', { name: 'Detailed statement of Claim 1' }).click();
+  await page.getByRole('button', { name: 'Add a line' }).click();
+  await expect(page.getByLabel('Kind of line')).toBeFocused();
+  await page.getByLabel('Description').fill('Zinc gutter (synthetic)');
+  await page.getByLabel('Unit', { exact: true }).selectOption('metre');
+  await page.getByLabel('Unit price without VAT (€)').fill('250');
+  await page.getByLabel('Quantity in the priced list').fill('100');
+  await page.getByLabel('Quantity in this claim').fill('120');
+  await page.getByRole('button', { name: 'Save the statement' }).click();
+  await expect(page.getByRole('status')).toContainText('the claim is now €30,000.00');
+  await expect(page.locator('[data-item]')).toContainText('Above the listed quantity: 20 m');
+  const paper = page.getByRole('article', { name: 'Claim with detailed statement' });
+  await expect(paper).toContainText('To: Town (synthetic)');
+  await expect(paper).toContainText('€30,000.00');
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+  await expectNoAxeViolations(page);
+
+  await page.getByRole('link', { name: 'Projects & sites' }).first().click();
+  await row.getByText('Public works contract', { exact: true }).click();
+  await expect(claim).toContainText('€30,000.00');
   await claim.getByRole('button', { name: 'Remove Claim 1' }).click();
   await expect(row.getByRole('status')).toContainText('Claim 1 removed.');
 });

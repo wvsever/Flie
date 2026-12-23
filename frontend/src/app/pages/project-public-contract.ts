@@ -7,6 +7,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { Project } from '../api/models';
 import { ProjectRecognition } from './project-recognition';
@@ -40,7 +41,7 @@ interface Editing {
  */
 @Component({
   selector: 'flie-project-public-contract',
-  imports: [ProjectRecognition],
+  imports: [ProjectRecognition, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -103,6 +104,14 @@ interface Editing {
                 }
               </ul>
               <div class="row-actions">
+                <a
+                  class="btn btn-secondary"
+                  [routerLink]="['/projects', project().id, 'claims', item.claim.id, 'statement']"
+                  [attr.aria-label]="
+                    i18n.t('claimStatement.openOne', { name: claimName(item.claim) })
+                  "
+                  >{{ i18n.t('claimStatement.open') }}</a
+                >
                 <button
                   type="button"
                   class="btn btn-secondary"

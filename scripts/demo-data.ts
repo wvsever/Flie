@@ -1541,7 +1541,8 @@ async function publicContract(): Promise<void> {
     finalOn: null,
   });
   const received = { projectId: project, version: 0, suspendedDays: 0 };
-  await api('admin', 'PUT', `/public-claims/${randomUUID()}`, {
+  const [paid, open] = [randomUUID(), randomUUID()];
+  await api('admin', 'PUT', `/public-claims/${paid}`, {
     ...received,
     label: '1',
     amountCents: 3_250_000,
@@ -1550,7 +1551,7 @@ async function publicContract(): Promise<void> {
     invoiceOn: addDays(today, -45),
     paidOn: addDays(today, -33),
   });
-  await api('admin', 'PUT', `/public-claims/${randomUUID()}`, {
+  await api('admin', 'PUT', `/public-claims/${open}`, {
     ...received,
     label: '2',
     amountCents: 4_180_000,
@@ -1558,6 +1559,48 @@ async function publicContract(): Promise<void> {
     recordOn: addDays(today, -2),
     invoiceOn: null,
     paidOn: null,
+  });
+  // The statements behind both claims (ADR 0094): the gutters pass the listed length in the second.
+  const item = (
+    description: string,
+    unit: string,
+    unitPriceCents: number,
+    listedThousandths: number,
+  ): Record<string, unknown> => ({
+    kind: 'item',
+    itemKey: randomUUID(),
+    description,
+    unit,
+    unitPriceCents,
+    listedThousandths,
+  });
+  const gutter = item(text.claimLines.gutter, 'metre', 25_000, 160_000);
+  const scaffold = item(text.claimLines.scaffold, 'lump-sum', 750_000, 1_000);
+  const roof = item(text.claimLines.roof, 'square-metre', 5_000, 900_000);
+  await api('admin', 'PUT', `/public-claims/${paid}/statement`, {
+    version: 1,
+    amountCents: 3_250_000,
+    lines: [
+      { ...gutter, quantityThousandths: 100_000 },
+      { ...scaffold, quantityThousandths: 1_000 },
+    ],
+  });
+  await api('admin', 'PUT', `/public-claims/${open}/statement`, {
+    version: 1,
+    amountCents: 4_180_000,
+    lines: [
+      { ...gutter, quantityThousandths: 72_000 },
+      { ...roof, quantityThousandths: 440_000 },
+      {
+        kind: 'order',
+        itemKey: null,
+        description: text.claimLines.order,
+        unit: 'lump-sum',
+        unitPriceCents: 180_000,
+        listedThousandths: null,
+        quantityThousandths: 1_000,
+      },
+    ],
   });
 }
 
