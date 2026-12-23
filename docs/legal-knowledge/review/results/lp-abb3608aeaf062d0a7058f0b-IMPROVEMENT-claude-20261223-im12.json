@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-abb3608aeaf062d0a7058f0b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im12"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:30:39Z",
+  "completedAt": "2026-12-23T18:36:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    }
+  ],
+  "assigned": [
+    "lk-7e3920f6-021e-4191-ba28-47ac69251e36",
+    "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b",
+    "lk-e7be0308-f2fe-4804-9439-681f481e2220"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7e3920f6-021e-4191-ba28-47ac69251e36",
+      "inputSha256": "2f6feb5f3c552a08f2e11d06d6f0552b41874aaeb818fdec0848662411361a05",
+      "outputSha256": "7e1ddf03f6262cd112231c4154ac7f19fb14eb023a870b18b757ff30e0f5bcac",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a8ad461cfc3f39bb19ef64e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Link repair only, no review finding. The dependency on lk-f9149052-00b4-425c-b648-9fc8858ee43c (SPLIT) now names lk-2b1b9f42-439c-41db-a833-f971c3e329b2, the successor that carries the filing and payment request. The claims, conditions, timing and quotations are unchanged."
+    },
+    {
+      "propositionId": "lk-e1a89dfb-b2c4-4d3a-a587-014436391b5b",
+      "inputSha256": "5111c221facfe60f20448afab132ec4e2bc1e3e8120e2308c206f001eb6b6749",
+      "outputSha256": "a7bb3140463b1d66aa97bf565a01ec6f323d2f06c14f38fb442259b2b7f03479",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record applies the notification procedure to every \"protected townscape or village view\" whose order has no list of its own. Article 12.3.10 of the decree (passage p-2c2a89c0cfaf26f352d9526a) makes an exception for old orders: an order protecting a town or village view in the sense of Article 2, 3°, second indent, of the decree of 3 March 1976 keeps its force, but with \"de gevolgen die dit decreet verbindt aan een bescherming als overgangszone bij een monument\". A transition zone is not a \"beschermd goed\" (Article 2.1, 15° and 43°), and Article 6.4.4, § 1, Article 6.2.5 and Article 6.3.12 apply only to protected property. For first-indent orders Article 12.3.9 does attach the effects of a protected view. Someone who follows the record, checks an old second-indent order and finds no list would wrongly conclude that Article 6.2.5 applies.",
+          "proposedCorrection": "Add an exception with a quotation of Article 12.3.10: the procedure does not apply on the basis of an old order that protected the view under the second indent of Article 2, 3°, of the decree of 3 March 1976; such an order has the effects of a transition zone, and only the general and special maintenance rules mentioned there apply. Add Article 12.3.9 for first-indent orders, and say that the order must be read to see which indent it used (UNKNOWN until then).",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "resolutionNote": "Verified in Articles 12.3.9, 12.3.10, 2.1 (15° and 43°) and 6.4.4, § 1, of the Heritage Decree. An exception with quotations was added for second-indent orders under the decree of 3 March 1976; it also states that earlier and first-indent orders do have the effects of a protected view. The limitations say that the order must be read first (UNKNOWN until then), that the 1976 decree is not archived, and that the conclusion is a reading of these articles together.",
+          "resolutionEvidence": [
+            "e5",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-096b4426d63c78a1329f4601"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Articles 6.1.3 and 6.1.4 of the Government decree exempt emergency consolidation, acts imposed in a warning or formal notice, and regular maintenance from \"toelating\". The record does not say what this means for structural work in a protected view: the exemptions reach the separate authorisation route in the third exception, but their wording does not mention a \"melding\".",
+          "proposedCorrection": "Add a limitation: these exemptions concern authorisation; whether they also set aside the notification of Article 6.3.12 is not settled by the text. Emergency measures must be reported without delay (Article 6.4.1).",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in Articles 6.1.3, 6.1.4 and 6.4.1 of the Government decree. A limitation was added; whether the exemptions also reach the notification is stated as UNKNOWN.",
+          "resolutionEvidence": [
+            "p-fd3df827c718ed3bbcfbb248",
+            "p-108654efafecca40f6170072",
+            "p-e49f7b2c659dd07ebfb18f95"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ddc6951825e94bc7e019cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c287c84370d725990e92141d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b31cb4cab469d51deb5f5793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77f01e3be6e73ec8d363d6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4e7c7b945e986d367a33cf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e283504d6da9fccb48f70a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42aa173faa968871440d7e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bf7b174dcee510fb97a0a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b566d6c40db3b1ec5fca8f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-365b2b3df60c98bd525e365a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35603d55157c07652413cd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbfab584d3e0c34ec645c751",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c2a89c0cfaf26f352d9526a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad3177f226b021df9f48a6ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-195bf4a666d85a9101e82877",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-096b4426d63c78a1329f4601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd3df827c718ed3bbcfbb248",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-108654efafecca40f6170072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38697db666415bc9d6471f53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e49f7b2c659dd07ebfb18f95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c8de4ad7035a67cca9dbff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-649ffaad829a831d3891eec7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 3 March 1976, Article 2, 3° (not archived): the wording of the second indent was not read. The effect rests on Article 12.3.10 itself, which was read."
+      ]
+    },
+    {
+      "propositionId": "lk-e7be0308-f2fe-4804-9439-681f481e2220",
+      "inputSha256": "8560227e084fc335446c518e77e41909bbd8426328062821e8092db556e5e2eb",
+      "outputSha256": "25f565ede3e902f37195746eb325c999f9b95b97869204bfc75c978511222559",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 11.3.12, third paragraph, is a second route to non-payment: an incomplete payment request that is not completed in time is deemed refused. The record does not mention it or link lk-7e3920f6. A reduction for combined public contributions above 100% (Article 11.1.2, second paragraph) is not mentioned either.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Refer in limitations to lk-7e3920f6 (deemed refusal) and lk-fe8546b7 (reduction above 100% public contributions).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "id": "f1",
+          "resolutionNote": "Verified in Article 11.3.12, third paragraph, and Article 11.1.2, second paragraph. The limitations now refer to lk-7e3920f6 (deemed refusal) and lk-fe8546b7 (reduction above 100% public contributions).",
+          "resolutionEvidence": ["p-1a8ad461cfc3f39bb19ef64e", "p-467b84663d4bffd011691638"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a8ad461cfc3f39bb19ef64e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-467b84663d4bffd011691638",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The dependency on lk-f9149052-00b4-425c-b648-9fc8858ee43c (SPLIT) now names lk-2b1b9f42-439c-41db-a833-f971c3e329b2, the successor that carries the filing and payment request. The claims and quotations are unchanged.",
+      "unreadSources": [
+        "Text of Article 11.3.5, 1°, before 1 January 2025 and its transitional rules: not archived"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-7f6a5611-5b41-4b62-a49b-d97953740ee0",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "remote check of the three corrected records"
+    },
+    {
+      "command": "validate.proposition fr-7f6a5611-5b41-4b62-a49b-d97953740ee0",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "remote check of the three corrected records"
+    },
+    {
+      "command": "validate.proposition fr-7f6a5611-5b41-4b62-a49b-d97953740ee0",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "remote check of the three corrected records"
+    },
+    {
+      "command": "validate.history fr-5217bf55-62ec-4e9a-a68d-0bc9e603919d",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "notes": "Corrects lk-e1a89dfb after review fr-bfb6ce0b-4a9c-407a-92c9-4b0ed78f94ce (claude-20261223-fr11) and moves two dependencies from the split record lk-f9149052 to its successor. The MINOR finding on lk-e7be0308 comes from review claude-20261223-fr5, package lp-73081c44e1cc02f2880324bd."
+}

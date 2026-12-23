@@ -1,0 +1,709 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-caad75328fc281b40608d361",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-im11"
+  },
+  "baseCommit": "90fa90b41db8d55a91e36da3f8accff13f53785b",
+  "startedAt": "2026-12-23T15:27:17Z",
+  "completedAt": "2026-12-23T15:39:40Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+    "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+    "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+    "lk-ee0fc065-f7c6-4374-b213-3473425c2152"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+      "inputSha256": "23b41c3dd391d0144b53712e5213288e99123f1fd5370a1e498ca0285132aba9",
+      "outputSha256": "559cf3abdcd9a0451a7131e41083f9a099c4575e5f6e0dcb1c5f52ef78440543",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "\"Niet-residentieel gebouw\" is a defined term: Energy Decree of 8 May 2009, art. 1.1.3, 92°/1/0/1 (version from 13 August 2026; p-33f5f7bab4c49d41e140256f and p-f172cd927ed50343734f4904), which applies to the order through Energiebesluit art. 1.1.1, § 1. It is a building with a non-residential main use, except, among others, stand-alone buildings with a total useful floor area below 50 m², temporary buildings in principle used no longer than two years, buildings for worship or religious activities, industrial buildings, workshops (werkplaatsen), non-residential farm buildings and electricity cabins. The record rests only on the general definition of \"gebouw\" (Energiebesluit art. 1.1.1, § 2, 44°), so it wrongly extends the duty to excluded buildings such as industrial buildings and workshops, which matter to construction companies. Art. 9.2.6, § 2, third paragraph (p-f002a876d900b5412126e615) also says that every non-residential unit is always regarded as climate-conditioned, so the stated test of energy use for an indoor temperature misleads.",
+          "proposedCorrection": "Replace the condition with the definition of Energy Decree art. 1.1.3, 92°/1/0/1, list its exclusions, and cite both decree passages and Energiebesluit art. 1.1.1, § 1 as evidence. Check the parallel exclusions for building units in Energiebesluit art. 1.1.1, § 2, 72°/0/1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "resolutionNote": "Verified in Energy Decree art. 1.1.3, 92°/1/0/1, applied to the order by art. 1.1.1, § 1. The condition gives the definition and the exceptions list its exclusions. The separate definition of the unit (72°/0/1) is added for the certificate only; the general definition of a building stays, with the sentence that every non-residential unit is regarded as climate-conditioned.",
+          "resolutionEvidence": ["e15", "e16", "e14", "e21", "e19"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "\"Small non-residential unit\" is defined in Energiebesluit art. 1.1.1, § 2, 60°/1 (p-00fe90f3698c193dcca0fcde): useful floor area of at most 500 m², in a contiguous non-residential whole of at most 1000 m² that contains no unit above 500 m². The record gives no thresholds.",
+          "proposedCorrection": "Add the 500 m² and 1000 m² thresholds of art. 1.1.1, § 2, 60°/1 with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "resolutionNote": "The size limits of art. 1.1.1, § 2, 60°/1, are stated with their quotation, and the certificate for small units is an alternative under the exceptions instead of a condition.",
+          "resolutionEvidence": ["e22", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a8b2c57a3c1e353525051f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited acts: not archived; the archived Codex text was read. Effect: version dates are publisher metadata, not verified commencement dates per sentence.",
+        "Ministerial decision setting the start date per building type (Energiebesluit art. 9.2.10/1): not found in the archive. Effect: whether and from when the duty applies to a given building type stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+      "inputSha256": "d508e0f27ae9016d69da758d5b167819a783347e1127f6ec30bcb17e35a83e98",
+      "outputSha256": "8a2a5320e090575648bcf8a15451e5c793e0ef630dd45951143614575a26a596",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "The record only says that the object is a non-residential building 'within the meaning of the order' and cites the general definition of a building (art. 1.1.1, 44°). It omits art. 1.1.1, 72°/0/1 (passage p-529d425bbe28251596643a74, version 20 July 2026 to 31 December 2026; same text from 1 January 2027), which defines a non-residential unit as a building unit with a non-residential main use, except: units in temporary buildings in principle used no longer than two years; units for worship and religious activities; workshops (werkplaatsen); industrial building units; units of an agricultural building not meant for housing; and electricity cabins. Art. 9.2.6, § 2 ties the certificate to one non-residential building unit. As written, a reader concludes that a heated workshop or industrial or storage unit is covered, which are the buildings a construction company is most likely to own and sell. The exclusions are neither stated as exceptions nor listed as an open point. The order uses 'niet-residentieel gebouw' in art. 9.2.8 without a definition of its own in art. 1.1.1, so how the unit exclusions carry over must be worded carefully.",
+          "proposedCorrection": "Quote art. 1.1.1, 72°/0/1 and art. 9.2.6, § 2 as evidence. State in the condition that a non-residential unit is a building unit with a non-residential main use, and add an exception listing units in temporary buildings (in principle at most two years), for worship, workshops, industrial units, non-residential agricultural units and electricity cabins. Add a limitation that art. 9.2.8 speaks of a 'building' and the exclusions are in the definition of the unit. The same correction is needed in the record it depends on, lk-3ed6e565-9afb-42a1-b521-72f1701a990e.",
+          "resolutionNote": "The gap is verified, but the governing definition is another one: art. 9.2.8 speaks of a building, and art. 1.1.1, § 1, of the order imports the definition of non-residential building of Energy Decree art. 1.1.3, 92°/1/0/1. Its exclusions (including workshops and industrial buildings) are now the exception. Art. 1.1.1, 72°/0/1, and art. 9.2.6, § 2, are quoted as the definition of the unit the certificate relates to. Whether a single unit is covered, and which list then applies, is stated as UNKNOWN. The dependency lk-3ed6e565 is corrected in the same way.",
+          "resolutionEvidence": ["e11", "e12", "e10", "e17", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e7"],
+          "resolution": "RESOLVED",
+          "explanation": "That a certificate for small non-residential buildings can be drawn up for a small non-residential unit is an alternative way to comply ('kan'), not a condition of the duty to show the certificate. The size limits of a small unit (art. 1.1.1, 60°/1: at most 500 m², within a connected non-residential whole of at most 1 000 m² with no unit above 500 m²) are not given.",
+          "proposedCorrection": "Move this item to the exceptions as an alternative and quote or name the size limits of art. 1.1.1, 60°/1.",
+          "resolutionNote": "The size limits of art. 1.1.1, § 2, 60°/1, are stated with their quotation, and the certificate for small units is an alternative under the exceptions instead of a condition.",
+          "resolutionEvidence": ["e18", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a8b2c57a3c1e353525051f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and any amendment after the archive date: not archived; the review rests on the archived Codex consolidation.",
+        "Ministerial decision under art. 9.2.10/1 setting the start date per type of non-residential building: not found in the archived ministerial decision. Effect: the start date per building type stays UNKNOWN, as the record says."
+      ]
+    },
+    {
+      "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+      "inputSha256": "6919aa91b7cffcfe36fa4be53a27d44aa38a132ee2dcdd0e96f5dd52af649fbf",
+      "outputSha256": "90e093dc48d791d90c06e83301bc90ee499fc51f28b653bdf278c7a03c715c1d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "\"Niet-residentieel gebouw\" is a defined term: Energy Decree of 8 May 2009, art. 1.1.3, 92°/1/0/1 (version from 13 August 2026; p-33f5f7bab4c49d41e140256f and p-f172cd927ed50343734f4904), which applies to the order through Energiebesluit art. 1.1.1, § 1. It is a building with a non-residential main use, except, among others, stand-alone buildings with a total useful floor area below 50 m², temporary buildings in principle used no longer than two years, buildings for worship or religious activities, industrial buildings, workshops (werkplaatsen), non-residential farm buildings and electricity cabins. The record rests only on the general definition of \"gebouw\" (Energiebesluit art. 1.1.1, § 2, 44°), so it wrongly extends the duty to excluded buildings such as industrial buildings and workshops, which matter to construction companies.",
+          "proposedCorrection": "Replace the condition with the definition of Energy Decree art. 1.1.3, 92°/1/0/1, list its exclusions, and cite both decree passages and Energiebesluit art. 1.1.1, § 1 as evidence. Check the parallel exclusions for building units in Energiebesluit art. 1.1.1, § 2, 72°/0/1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolutionNote": "Verified in Energy Decree art. 1.1.3, 92°/1/0/1, applied to the order by art. 1.1.1, § 1. The condition gives the definition and the exceptions list its exclusions. The separate definition of the unit (72°/0/1) is added for the certificate only; the general definition of a building stays, with the sentence that every non-residential unit is regarded as climate-conditioned.",
+          "resolutionEvidence": ["e8", "e9", "e7", "e14", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a8b2c57a3c1e353525051f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the cited acts: not archived; the archived Codex text was read. Effect: version dates are publisher metadata, not verified commencement dates per sentence.",
+        "Ministerial decision setting the start date per building type (Energiebesluit art. 9.2.10/1): not found in the archive. Effect: whether and from when the duty applies to a given building type stays UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-ee0fc065-f7c6-4374-b213-3473425c2152",
+      "inputSha256": "81d289320b70c30f71d7d3719e65c5d7b9b8deca436f31d6c6351d5712119d4c",
+      "outputSha256": "74616aaf17b48c2f3d4b88d3c5d11dd51a31311c1fdcdf1119dd4666336208c3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "The record only says that the object is a non-residential building 'within the meaning of the order' and cites the general definition of a building (art. 1.1.1, 44°). It omits art. 1.1.1, 72°/0/1 (passage p-529d425bbe28251596643a74, version 20 July 2026 to 31 December 2026; same text from 1 January 2027), which defines a non-residential unit as a building unit with a non-residential main use, except: units in temporary buildings in principle used no longer than two years; units for worship and religious activities; workshops (werkplaatsen); industrial building units; units of an agricultural building not meant for housing; and electricity cabins. Art. 9.2.6, § 2 ties the certificate to one non-residential building unit. As written, a reader concludes that a heated workshop or industrial or storage unit is covered, which are the buildings a construction company is most likely to own and sell. The exclusions are neither stated as exceptions nor listed as an open point. The order uses 'niet-residentieel gebouw' in art. 9.2.8 without a definition of its own in art. 1.1.1, so how the unit exclusions carry over must be worded carefully.",
+          "proposedCorrection": "Quote art. 1.1.1, 72°/0/1 and art. 9.2.6, § 2 as evidence. State in the condition that a non-residential unit is a building unit with a non-residential main use, and add an exception listing units in temporary buildings (in principle at most two years), for worship, workshops, industrial units, non-residential agricultural units and electricity cabins. Add a limitation that art. 9.2.8 speaks of a 'building' and the exclusions are in the definition of the unit. The same correction is needed in the record it depends on, lk-3ed6e565-9afb-42a1-b521-72f1701a990e.",
+          "resolutionNote": "The gap is verified, but the governing definition is another one: art. 9.2.8 speaks of a building, and art. 1.1.1, § 1, of the order imports the definition of non-residential building of Energy Decree art. 1.1.3, 92°/1/0/1. Its exclusions (including workshops and industrial buildings) are now the exception. Art. 1.1.1, 72°/0/1, and art. 9.2.6, § 2, are quoted as the definition of the unit the certificate relates to. Whether a single unit is covered, and which list then applies, is stated as UNKNOWN. The dependency lk-3ed6e565 is corrected in the same way.",
+          "resolutionEvidence": ["e11", "e12", "e10", "e17", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e7"],
+          "resolution": "RESOLVED",
+          "explanation": "That a certificate for small non-residential buildings can be drawn up for a small non-residential unit is an alternative way to comply ('kan'), not a condition of the duty to hand over the certificate. The size limits of a small unit (art. 1.1.1, 60°/1: at most 500 m², within a connected non-residential whole of at most 1 000 m² with no unit above 500 m²) are not given.",
+          "proposedCorrection": "Move this item to the exceptions as an alternative and quote or name the size limits of art. 1.1.1, 60°/1.",
+          "resolutionNote": "The size limits of art. 1.1.1, § 2, 60°/1, are stated with their quotation, and the certificate for small units is an alternative under the exceptions instead of a condition.",
+          "resolutionEvidence": ["e18", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a8b2c57a3c1e353525051f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and any amendment after the archive date: not archived; the review rests on the archived Codex consolidation.",
+        "Ministerial decision under art. 9.2.10/1 setting the start date per type of non-residential building: not found in the archived ministerial decision. Effect: the start date per building type stays UNKNOWN, as the record says."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-c5a10902-ee4e-405c-bdf1-54d2aca793f4",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "remote check of the four corrected records"
+    },
+    {
+      "command": "validate.proposition fr-c5a10902-ee4e-405c-bdf1-54d2aca793f4",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "remote check of the four corrected records"
+    },
+    {
+      "command": "validate.proposition fr-c5a10902-ee4e-405c-bdf1-54d2aca793f4",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "remote check of the four corrected records"
+    },
+    {
+      "command": "validate.history fr-beeda51a-94a5-4c03-95bf-5ef76709ae78",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "notes": "Corrects four records of the reviews fr-083977ff-51b3-42c9-96fb-46da7af4d129 (claude-20261223-fr9) and fr-715b4f5d-e87f-44a6-b8fd-b57826549ed4 (claude-20261223-fr10). In lk-ad7ce7d2 the alternative certificate for small units was also added, to keep the four records consistent. The split parent lk-2575867d still has the old wording and depends on lk-3ed6e565; it was not changed."
+}
