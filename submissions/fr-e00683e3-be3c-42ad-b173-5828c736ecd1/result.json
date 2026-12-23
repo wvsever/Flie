@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c256c6df0f659a994123373e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr947"
+  },
+  "baseCommit": "f7bb6791c566f22b119011d87b05871b85023a2e",
+  "startedAt": "2026-12-23T15:01:47Z",
+  "completedAt": "2026-12-23T15:08:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    }
+  ],
+  "assigned": [
+    "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lk-29ea9932-3392-4318-b95b-95d4acf12d4c",
+    "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+    "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+    "lk-888c10a9-06e1-4eb8-9588-5aaf3ae5c2b2",
+    "lk-a8dcacc3-07f8-4da1-b071-e05a83298691",
+    "lk-aadae1ff-9227-46c7-9e8e-b62b49af13da",
+    "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+    "lk-febca227-46b8-43a5-87a1-dba3bbaf7428"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+      "inputSha256": "b7c29ae45f3ae299c22d86109570d88f8949a28321241ea8a9af093486a6a260",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/10",
+          "explanation": "The last limitation refers to lk-0235126e-035f-4369-bd17-710737d820c2 for the refrigeration company. That record is SPLIT; its successors are lk-6a8be29b-1f63-4523-98df-69fe1d11e8d7 and lk-d1de7dd0-70e4-484d-b139-2f293d301d85.",
+          "proposedCorrection": "Refer to the successor that states the recognition of the refrigeration company.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e11"
+          ],
+          "explanation": "The record joins the technician reservation (first paragraph), the company recognition (second paragraph, other actor, fewer activities, not touched by the exemptions) and the prior declaration of VLAREL art. 57, § 2, without explaining why they stay together. They are cumulative conditions for the same work and each scope is stated correctly, so this does not misstate the law.",
+          "proposedCorrection": "Explain the non-split, or give the company recognition and the art. 57 declaration their own linked records. The same art. 57 text is now repeated in three records.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "The text requires recognition of 'het bedrijf waar de koeltechnicus werkt' (the company where the technician works). 'The technician's employer' is narrower.",
+          "proposedCorrection": "Write 'the company where the technician works'.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "evidenceIds": [
+            "e4"
+          ],
+          "explanation": "The exemption for recovery of ozone-depleting substances is conditional on suitable training that covers at least the subjects in the annex to Implementing Regulation (EU) 2015/2067 on recovery of ozone-depleting substances, and on showing proof to the supervising authority on request. The exception text only says \"with proof of suitable training\". The full condition is in quotation e4.",
+          "proposedCorrection": "State the minimum training content and the proof on request.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/9",
+          "explanation": "The closing limitation still says 'Research proposition reviewed by Fable against the saved texts', while another limitation says this revision is not yet independently reviewed. The earlier pass does not cover this revision.",
+          "proposedCorrection": "Drop the statement about the earlier Fable review.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51bbddf11ef40c0360f1cb2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3167304c98d66eb7e1e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e28e756395ad9c5ef71178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90dca65d0595dbe20a64e255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814a94a09a6922dd4e00b772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees of VLAREM II and VLAREL: not read; the review rests on the archived Codex Vlaanderen consolidations.",
+        "Regulation (EU) 2024/590 on ozone-depleting substances: not archived, so the current reference for Regulation (EC) No 1005/2009 stays UNKNOWN."
+      ],
+      "notes": "Arts. 6.8.1.1 and 6.8.1.2 of VLAREM II and arts. 6, 17/1, 32, 40/1 and 57 of VLAREL were read in full. The four exemptions each disapply only the first paragraph, the 500 W exclusion is chapter-wide, and VLAREL art. 57 covers the technician of art. 6, 2°, as stated. The EU repeal and correlation statements were checked against the archived Regulations 2024/573 (art. 37, annex X), 2015/2067 (art. 3) and 2024/2215 (arts. 3, 10 and 11).",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b7c29ae45f3ae299c22d86109570d88f8949a28321241ea8a9af093486a6a260",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+      "inputSha256": "67b2dd9be64a130f903e2bf6f91ba4947b37dd5f95703ecf65e757d5f5e3de31",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "explanation": "Art. 6.8.2.1, third and fourth paragraphs, only say that 'het eerste lid' (the technician reservation) does not apply. The action of this record also contains the company recognition of the second paragraph, but exceptions 0 (trainee) and 1 (manufacturer's sites) do not say which requirement they lift, while the art. 57 exceptions next to them do say 'Technician recognition only'. Read as written, a trainee's company or a manufacturer would appear exempt from the company recognition too. The text does not lift that requirement. The title limits this for the manufacturer's sites, but not for the trainee.",
+          "proposedCorrection": "Start both exceptions with 'Technician requirement of the first paragraph only', and add that how the company recognition applies where an exempted person works is not stated in the article and is UNKNOWN.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "The text requires recognition of the company where the technician works ('waar de technicus ... werkt'). 'Employed by' is narrower.",
+          "proposedCorrection": "Write 'working for a recognised fire-protection company'.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e10"
+          ],
+          "explanation": "The technician reservation, the company recognition and the declaration of VLAREL art. 57, § 2, are joined without an explanation of the non-split.",
+          "proposedCorrection": "Explain the non-split or use linked records.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/6",
+          "explanation": "The closing limitation still says 'Research proposition reviewed by Fable against the saved texts', while another limitation says this revision is not yet independently reviewed. The earlier pass does not cover this revision.",
+          "proposedCorrection": "Drop the statement about the earlier Fable review.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814a94a09a6922dd4e00b772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3167304c98d66eb7e1e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e28e756395ad9c5ef71178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90dca65d0595dbe20a64e255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees of VLAREM II and VLAREL: not read; the review rests on the archived Codex Vlaanderen consolidations.",
+        "Regulation (EU) 2024/590 on ozone-depleting substances: not archived, so the current reference for Regulation (EC) No 1005/2009 stays UNKNOWN."
+      ],
+      "notes": "Arts. 6.8.2.1 and 4.4.8.1 of VLAREM II and arts. 6, 17/2, 32, 53/8 and 57 of VLAREL were read in full. The other statements, including the one-year limit and the VLAREL art. 57 exemption, follow the text.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+      "inputSha256": "897bf3d85adb16de5d8d9032047659dfdee40f2c28021dfb8d68128fa5cbb7a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "evidenceIds": [
+            "e6"
+          ],
+          "explanation": "The exemption for recovery of ozone-depleting substances is conditional on suitable training that covers at least the subjects in the annex to Implementing Regulation (EU) 2015/2067 on recovery of ozone-depleting substances, and on showing proof to the supervising authority on request. The exception text only says \"with proof of suitable training\". Quotation e6 also stops before the sentence on the training content and the proof on request.",
+          "proposedCorrection": "State the minimum training content and the proof on request.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/exceptions/5/text",
+          "evidenceIds": [
+            "e9"
+          ],
+          "explanation": "The declaration of VLAREL art. 57, § 2, is a condition of the exemption, but it is a separate rule repeated in three records.",
+          "proposedCorrection": "Consider one linked record for VLAREL art. 57.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f42711f05f4679c5faac87a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3167304c98d66eb7e1e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e28e756395ad9c5ef71178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90dca65d0595dbe20a64e255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees of VLAREM II and VLAREL: not read; the review rests on the archived Codex Vlaanderen consolidations."
+      ],
+      "notes": "Arts. 5.2.2.5bis.1 and 5.2.2.5bis.2 of VLAREM II and arts. 6, 17/1, 32 and 57 of VLAREL were read in full. The exemptions are limited as in the fourth to seventh paragraphs. Reading VLAREL art. 57 as covering this technician is supported: it refers to the profession of art. 6, 2°, and art. 5.2.2.5bis.2 names the technician of art. 6, 2°, e). The record states this reading openly.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "897bf3d85adb16de5d8d9032047659dfdee40f2c28021dfb8d68128fa5cbb7a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+      "inputSha256": "a9d7ef6b3dd5d7d3bd4ef80242fa25f29e07f6faf6ce6274a51691bcb725955f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "explanation": "The record joins rules with different triggers that can be amended separately: 1° reserves operations where refrigerant may escape to competent technicians; 2° requires precautions against nuisance and pollution, maintenance to EN 378 or an equivalent code with regular examinations and a register, and, when a leak is found, immediate repair with a new leak-tightness check; 3° gives the permitting authority a power. The recorded reason for not splitting covers points 2° and 3° (same examinations), but not point 1° or the leak-triggered repair duty. That art. 6.8.1.2 refers to the three points together does not make them one rule: it refers to §§ 4 to 8 in the same sentence, and those are separate records. The legal content itself follows the text.",
+          "proposedCorrection": "Split into: (a) competent technicians for operations where refrigerant may escape (1°); (b) precautions against escaping refrigerant (2°, first sentence); (c) maintenance, regular examination and register, with the permit power of 3° as a condition; (d) immediate repair and new leak-tightness check when a leak is found. Keep the scope, definition and non-classified extension in each successor.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "evidenceIds": [
+            "e2"
+          ],
+          "explanation": "The definition of 'bevoegde koeltechnicus' in art. 1.1.2 (p-4ca230b1b45025fe312cb2ee) itself adds that, for the work of art. 5.16.3.3, § 1bis, and art. 6.8.1.1 on installations with fluorinated greenhouse gases or ozone-depleting substances, the competent technician must hold the VLAREL recognition of art. 6, 2°, e), for the category. The limitation gives only the designation part of the definition and attributes the recognition to § 1bis alone. The definition is not cited as evidence.",
+          "proposedCorrection": "Cite the definition and state both parts of it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ],
+          "explanation": "The condition says that art. 6.8.1.2 extends the rules to 'non-classified' installations. The cited quotations do not contain that limit; it comes from the heading of section 6.8.1 (p-51bbddf11ef40c0360f1cb2d), which is not cited.",
+          "proposedCorrection": "Add the section heading as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "The maintenance duty also covers accessories ('toebehoren') and has the stated aim of keeping leaks to the strict minimum. Both are left out.",
+          "proposedCorrection": "Add both in the successor on maintenance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82e2324f091af20bf5896c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9250e64cd084b951f8e0775",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca230b1b45025fe312cb2ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51bbddf11ef40c0360f1cb2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees of VLAREM II and VLAREL: not read; the review rests on the archived Codex Vlaanderen consolidations."
+      ],
+      "notes": "Art. 5.16.3.3, § 3 to § 8, arts. 5.16.3.1, 6.8.1.1 and 6.8.1.2, and the art. 1.1.2 definitions were read. The equivalent code of good practice, the precautions, the extension to non-classified installations and the § 5 thresholds are stated correctly.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-888c10a9-06e1-4eb8-9588-5aaf3ae5c2b2",
+      "inputSha256": "cbc3043290755e1bcb7cbedf400b43f7defb8bd92b92e5c23ac8531dfa3f9e59",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees of VLAREM II and VLAREL: not read; the review rests on the archived Codex Vlaanderen consolidations."
+      ],
+      "notes": "Point 5° is stated in full. The parallel duty of the technician is art. 40/1, 3°, as the record says.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cbc3043290755e1bcb7cbedf400b43f7defb8bd92b92e5c23ac8531dfa3f9e59",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-aadae1ff-9227-46c7-9e8e-b62b49af13da",
+      "inputSha256": "bc3161f9cced790c820054f8ec97bee109a3a6d5d8d9c8a5bade74b95ac91e86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e5",
+            "e10"
+          ],
+          "explanation": "The archived table drops empty cells only at the end of a row and keeps an empty cell in the middle (leak detector: I, II, blank, IV), so the category per item can be read from the archived text. The comparison with the Codex open data mentioned in the limitation is not archived and was not repeated here.",
+          "proposedCorrection": "None needed; archiving the HTML table would allow the check to be repeated.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee93d5869b05ba42c4aeac54",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees of VLAREM II and VLAREL: not read; the review rests on the archived Codex Vlaanderen consolidations.",
+        "HTML table of annex 21 in the Codex Vlaanderen open data (document 1019973): not archived, not read."
+      ],
+      "notes": "Point 6° and all 13 rows of annex 21 were compared with the record, including categories, 0.5 bar, 5 g/year and the three scale accuracies.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "bc3161f9cced790c820054f8ec97bee109a3a6d5d8d9c8a5bade74b95ac91e86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a8dcacc3-07f8-4da1-b071-e05a83298691",
+      "inputSha256": "ade26c3ec121cc2870b04beb43093310eba970ca606defec89b3466c1ab4bc08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees of VLAREM II and VLAREL: not read; the review rests on the archived Codex Vlaanderen consolidations."
+      ],
+      "notes": "Point 7° is stated in full, and 'al het mogelijke' is kept as an effort duty. The parallel duty of the technician is art. 40/1, 5°.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ade26c3ec121cc2870b04beb43093310eba970ca606defec89b3466c1ab4bc08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-29ea9932-3392-4318-b95b-95d4acf12d4c",
+      "inputSha256": "d6516d7d3308545414b18a17dcf389e6cd39e888864ace2c3098bbdf6e00eac2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees of VLAREM II and VLAREL: not read; the review rests on the archived Codex Vlaanderen consolidations."
+      ],
+      "notes": "Point 8° is stated in full. It names only fluorinated greenhouse gases and only a cylinder to be disposed of, as the record says. 'Regeneratie' is reclamation. The parallel duty of the technician is art. 40/1, 6°.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d6516d7d3308545414b18a17dcf389e6cd39e888864ace2c3098bbdf6e00eac2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-febca227-46b8-43a5-87a1-dba3bbaf7428",
+      "inputSha256": "9bc36014407038a7bdba8c6d6e24dd1509c76b3d042ce7214fc888977721592e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c390905117a6255981c1902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees of VLAREM II and VLAREL: not read; the review rests on the archived Codex Vlaanderen consolidations."
+      ],
+      "notes": "Point 9° is stated in full. Art. 40/1 has no parallel duty for the technician.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9bc36014407038a7bdba8c6d6e24dd1509c76b3d042ce7214fc888977721592e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f7bb6791c566f22b119011d87b05871b85023a2e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f7bb6791c566f22b119011d87b05871b85023a2e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.9
+    }
+  ],
+  "notes": "One final review of nine records: four changed revisions and five split successors that had no review before. No result file, review field, second opinion, pull request text or other thread on these digests was opened before this result. blind is false for every item because limitations and lifecycle notes in the records mention earlier findings on previous revisions. Every quotation was found in the archived source files, whose SHA-256 values were recomputed."
+}
