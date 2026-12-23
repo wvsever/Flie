@@ -3626,6 +3626,38 @@ def check_fresh_publication(root, paths, stage):
                       {"stage": stage, "blockers": blockers})
 
 
+def withhold_stale_reviews(ex, wt, base_ref, paths):
+    """Drop independent reviews whose dependency changed on main from a bulk publication, or change nothing.
+
+    One such review used to block every other review of its publication. Only a publication of nothing but new ordinary
+    INITIAL_REVIEW results qualifies, and only for a changed dependency digest. Each result is a separate accepted
+    submission: a withheld one is never edited or published and stays staged as evidence, so its propositions still
+    need a new review. Every remaining file passes the complete publication checks. Returns the withheld rows.
+    """
+    from . import quality
+    paths = [path for path in paths if path]
+    if len(paths) < 2 or not all(path.startswith(queue.RESULTS + "/") and path.endswith(".json") for path in paths):
+        return []
+    blockers = quality.fresh_publication_blockers(wt, [], paths)
+    stale = sorted({b.get("resultPath") for b in blockers} - {None})
+    if (not stale or len(stale) == len(paths) or not set(stale) <= set(paths)
+            or any(b.get("code") != "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED" or not b.get("resultPath")
+                   for b in blockers)):
+        return []
+    if ex.git("ls-tree", "-r", "--name-only", base_ref, "--", *stale, cwd=wt):
+        return []  # never remove a result that main already holds
+    for path in stale:
+        result = json.loads((wt / path).read_bytes())
+        if result.get("phase") != "INITIAL_REVIEW" or result.get("reviewPurpose") == "ADVERSARIAL":
+            return []
+    ex.git("rm", "--quiet", "--", *stale, cwd=wt)
+    ex.git("commit", "--quiet", "--no-verify", "-m",
+           f"Withhold {len(stale)} review result(s) with a changed dependency\n\n"
+           "A proposition they rely on changed on main after the review, so they need a new review.\n\n"
+           + "\n".join(f"- {pathlib.PurePosixPath(path).name}" for path in stale), cwd=wt)
+    return [{"resultPath": path, "blockers": [b for b in blockers if b["resultPath"] == path]} for path in stale]
+
+
 def assessment_check(ex, worktree):
     """Every committed LR7 assessment must stay valid with the published results (exit 1 on an invalid one)."""
     with tempfile.TemporaryDirectory() as out:
@@ -4127,6 +4159,10 @@ def op_publish_sync(ex, request, given):
                           {"paths": foreign[:50]})
         changed_paths = ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
                                cwd=wt).split("\0")
+        withheld = withhold_stale_reviews(ex, wt, base_ref, changed_paths)
+        if withheld:
+            changed_paths = ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
+                                   cwd=wt).split("\0")
         check_fresh_publication(wt, changed_paths, "publish.sync")
         temporal_paths = [path for path in changed_paths if path.startswith(temporal_attestation.DIRECTORY + "/")]
         check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
@@ -4160,7 +4196,7 @@ def op_publish_sync(ex, request, given):
             # A crash before answer() cannot leave a moved head with no response.
             ex.pending_publication = (branch, after, actual_base, before)
     return {"branch": branch, "before": before, "after": after, "baseCommit": actual_base,
-            "merged": after != before, "checks": checks}, {}
+            "merged": after != before, "checks": checks, **({"withheld": withheld} if withheld else {})}, {}
 
 
 # ---- operations: metrics ------------------------------------------------------------------------------------------
