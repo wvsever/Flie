@@ -1,0 +1,3011 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-c984a946-2ddd-4ada-91a4-44dbe49505e1",
+  "sessionId": "claude-20261223-im7",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 866,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-5e2f070b642d34a72203bc6c",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-im7"
+      },
+      "baseCommit": "17cd333691538bcebad1934853008c08c438099a",
+      "startedAt": "2026-12-23T12:28:06Z",
+      "completedAt": "2026-12-23T12:36:25Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-heritage-decree-2013",
+          "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+        },
+        {
+          "sourceId": "flemish-heritage-government-decree-2014",
+          "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+        },
+        {
+          "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+          "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+        },
+        {
+          "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+          "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+        }
+      ],
+      "assigned": [
+        "lk-4fbf01be-8364-4297-993d-3db84b8afbc5",
+        "lk-515b130a-31dc-4b15-9b4b-2e8b8eae56db",
+        "lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312",
+        "lk-57a67ef1-c183-4c55-89c1-585db4d61122",
+        "lk-5ddae7ad-3264-4a42-b0c7-3ece756c6d24",
+        "lk-68c2172c-d75c-45d2-8000-df758de35ff1",
+        "lk-6993e460-eb30-48f8-a323-9f198666c7f4",
+        "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+        "lk-754851ae-3e75-4af0-87c4-5c0cae936f48",
+        "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71",
+        "lk-7ead6225-7e4d-4f14-8443-9165860f1e19"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-4fbf01be-8364-4297-993d-3db84b8afbc5",
+          "inputSha256": "356fc32c2317677f59dd36b7e6c99daeef4a8236d0116f4ee4bb41364bad63f5",
+          "outputSha256": "3c07ca32695e1d27959e7ec04a71f1792704356bb6ce3efe0602273ccbcf0ddd",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The record gives the article 10.3.4 text of 15 April 2026 without its transitional rule. Article 30 of the amending decree of 3 April 2026 provides that project calls launched before the date of entry into force (15 April 2026, art. 32) stay under the rules that applied before that date. For a project selected under an older call the 60 to 90% range and the cost rules in this record do not apply on this basis.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a condition: the project call was launched on or after 15 April 2026; earlier calls follow the earlier rules (art. 30 of the decree of 3 April 2026). Quote art. 30 and art. 32 as evidence.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in articles 30 and 32 of the decree of 3 April 2026. The launch date of the call is now a condition, with both quotations.",
+              "resolutionEvidence": [
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record says that the subsidy \"is 60-90% of accepted costs\". Its own first quotation says that the project call fixes the percentage, and article 10.3.6, second paragraph, 2° to 4°, makes the call set the percentage, the maximum amount and the eligible and non-eligible costs. The 60 and 90% figures are only the limits within which the call fixes the rate. An applicant cannot derive its rate or its ceiling from the record.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "State: the project call fixes the percentage, at least 60% and at most 90% of the total acceptable project costs, and also fixes the maximum amount and which costs are eligible. State the cap as 100% of the total and proven project costs for all public contributions together.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "rootCause": "MISREAD_TEXT",
+              "resolutionNote": "Verified in article 10.3.4 § 1 and article 10.3.6, second paragraph, 2° to 4°. The call fixes the percentage between 60% and 90%, the maximum amount and the eligible costs; the 100% cap is a separate quantity.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-36d769862251ffbb050f7b50",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-719229bce3d96ed2b866c7e1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7dd6385670316275e32659bc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d371d3dc3db90efbb37f2f9c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e400b4feb485097dc06fd806",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Article 10.3.4 as it stood before 15 April 2026: not archived. Effect: the rate for older calls is UNKNOWN.",
+            "Individual project calls: not archived. Effect: the actual percentage and ceiling are UNKNOWN."
+          ]
+        },
+        {
+          "propositionId": "lk-515b130a-31dc-4b15-9b4b-2e8b8eae56db",
+          "inputSha256": "e366dfa69ec8f05249991a4836594f949fffda867c0c0ee54d8ff4b24dff8a0f",
+          "outputSha256": "40540b94ebbf30a4e1ba80631e6d6280f685fd2a7641953890e585ce91dacb64",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record says that failure to meet the conditions \"triggers withdrawal\". Article 3.3.17, fourth paragraph, derogates from that: if only the condition of article 3.3.1, first paragraph, 3° (100,000 inhabitants or the minimum area) is no longer met, recognition continues for two years from the change, provided all other conditions of articles 3.3.1 and 3.3.2 are met and the service can show that it can meet the condition again within two years. The fifth paragraph then orders withdrawal only if the conditions are still not met after two years. The exceptions field is empty.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the two-year exception with both cumulative conditions and the withdrawal after its end, quoting the fourth and fifth paragraphs.",
+              "evidenceIds": [
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in article 3.3.17, fourth and fifth paragraphs. The two-year exception with both conditions and the withdrawal after its end are recorded and quoted.",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Article 92 of the decree of 2 September 2022 keeps the earlier recognition rules in force until 1 January 2027 for services recognised before 1 January 2026 or with a cooperation agreement concluded before that date. Article 18 of the same decree added the two-year exception and changed the third paragraph only from 1 January 2026. The record presents the 2026 version without this transition.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the transition: until 1 January 2027, services recognised before 1 January 2026, or with an agreement concluded before that date, follow the provisions that applied at the time of recognition or of concluding the agreement. Quote art. 92.",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in articles 92 and 94 of the decree of 2 September 2022. The transitional rule is an exception; the earlier provisions are stated as UNKNOWN.",
+              "resolutionEvidence": [
+                "e11",
+                "e12"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3cf81165dfd58070517cc72a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4307bba4e6b3180e441d2cee",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-620bb173aa058ff33de25015",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-83536a21a12f422287032a9b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5e203b990d0e081a1464465",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-79938e31659d07874a2be796",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of articles 3.3.1, 3.3.2 and 3.3.17 before 1 January 2026: only reconstructable in part from the amending articles. Effect: the exact conditions for older services until 1 January 2027 are UNKNOWN."
+          ]
+        },
+        {
+          "propositionId": "lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312",
+          "inputSha256": "727bddb661f9f796bcb1b8d4f68a4067a391d9c587a4cbeb6c3ab1c6219c2bbd",
+          "outputSha256": "ea37977574a79ece8c23a685f52aab2438f4a1e87c5b727c038bf2c7b50c45d1",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record joins two rules that stand in separate paragraphs of article 11.2.20 and can be amended separately. First paragraph: the minister, or the agency up to EUR 50,000, decides on the award within 120 days from the day after filing. Second paragraph: for an incomplete dossier the agency may ask for material within 60 days, sets a term, and the applicant who does not supply it in time is deemed refused. Actor, trigger and consequence differ.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Split into (a) award decision within 120 days with the agency delegation up to and including EUR 50,000, and (b) request for missing material within 60 days, supplementation term and deemed refusal. Keep the suspension of the 120 days as an exception on (a) that refers to (b).",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e5"
+              ],
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Verified in article 11.2.20. Split into lk-e1d6f5cf-f686-45ae-8ee4-8749db063519 (award decision, delegation, suspension as an exception) and lk-78100c62-a61a-45d2-970a-4e9af96c4b2b (request for missing data, period and deemed refusal).",
+              "resolutionEvidence": [
+                "p-dfd527d85eb22ef07f06cfcd"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-dfd527d85eb22ef07f06cfcd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-529aad8212086a9a778037f1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "successorIds": [
+            "lk-e1d6f5cf-f686-45ae-8ee4-8749db063519",
+            "lk-78100c62-a61a-45d2-970a-4e9af96c4b2b"
+          ],
+          "unreadSources": [
+            "Flemish Government decree of 11 December 2020 (source of the 15 December 2020 version), including its transitional articles: not archived. Effect: whether applications filed before 15 December 2020 follow older rules is UNKNOWN; the current text itself was read in full."
+          ]
+        },
+        {
+          "propositionId": "lk-57a67ef1-c183-4c55-89c1-585db4d61122",
+          "inputSha256": "95c0554cc1b94712b0e44391548c5b96f9f9a4aaffa22f6384a1c5daa2fed489",
+          "outputSha256": "9ad634b90eb59db3f99133404a4b118c0cfc4eebf9b98f1a418eb8317e611362",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The record lets the beneficiary request the funds committed for the relevant year without any exception. Article 11.4.12, first paragraph, derogates for the last phase of the multi-year agreement: only a 50% advance can be requested, and the balance follows after full control of the final dossier. The exceptions field is empty and no relation points to that rule.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the exception for the last phase (50% at most, balance after full control of the final dossier, art. 11.4.12) and link lk-f8560214-6252-4b42-903e-00f6af2ff878.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in article 11.4.12, first paragraph, quoted as e2 and e3 and recorded as an exception that names lk-f8560214-6252-4b42-903e-00f6af2ff878. The reference is in the text, not a typed relationship: the rule quotes the exception itself and none of the typed edges runs from a rule to its exception.",
+              "resolutionEvidence": [
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "Only the title says that the rule belongs to the multi-year premium agreement. The operative text does not say so, nor that the money is the contribution of the Flemish Region for one phase and that, after the agency agrees, it is paid in full as an advance.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the condition \"under a multi-year premium agreement, for a given phase\" and state that the committed contribution for that phase is then paid in full as an advance.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "The scope (a phase of a multi-year premium agreement), the regional contribution and its payment in full after agreement are stated.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-31175e6dd360ca70838c5888",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-efb5f03a4245bd41c8ed551e",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Flemish Government decree of 11 December 2020 (source of the 15 December 2020 version), including its transitional articles: not archived. Effect: whether applications filed before 15 December 2020 follow older rules is UNKNOWN; the current text itself was read in full."
+          ]
+        },
+        {
+          "propositionId": "lk-5ddae7ad-3264-4a42-b0c7-3ece756c6d24",
+          "inputSha256": "a0dee3f2731e4b021a6fa9b19282a55a41359c0d073653059aafc50c7991bb56",
+          "outputSha256": "c71288997a9cd04affd6e7f087f952994d39117a70bd44ea3ad6bd57a61aecfb",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "The deadline of 15 January is the version of article 10.1.2 in force from 1 January 2026. Article 46 of the decree of 2 September 2022 replaced the earlier window \"from 1 January to 1 July at the latest\". Article 92 of that decree keeps the earlier subsidy rules in force until 1 January 2027 for services recognised before 1 January 2026 or with an agreement concluded before that date. For those services the record gives the wrong deadline for 2026.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the transition of art. 92 and limit the 15 January deadline to services outside it until 1 January 2027. Quote arts. 46 and 92 of the decree of 2 September 2022.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in articles 46, 92 and 94 of the decree of 2 September 2022. The transitional rule is an exception, and the replaced window is recorded in timing.",
+              "resolutionEvidence": [
+                "e6",
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "\"Subsidy applicant\" is too wide: only a recognised intermunicipal heritage service can be subsidised (arts. 10.1.1 and 10.1.3), and it may apply together with its application for recognition (art. 10.1.4). The record also omits that the application is made in writing to the agency, and does not define the policy cycle: six years, starting in the second year after the local elections (art. 2, 13°), without which the first and fourth years cannot be found.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Name the recognised service, or one applying for recognition at the same time, as actor; add \"in writing to the agency\" and the definition of art. 2, 13°.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "Actor limited to a recognised service or a simultaneous applicant for recognition; written filing with the agency and the definition of article 2, 13° added.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-256275836e4157226e8ebedd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3cf81165dfd58070517cc72a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4307bba4e6b3180e441d2cee",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46f7820c57c054bd45230458",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a9477eef7b5422f448b026e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5b3be53b74f1a53eb1f6a6b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0e66d658ac1d467a329734f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0312a5e83c656965f9bcf6df",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the version cited: not archived; the Codex consolidation was read instead."
+          ]
+        },
+        {
+          "propositionId": "lk-68c2172c-d75c-45d2-8000-df758de35ff1",
+          "inputSha256": "11b8d50c7dc9b4c9c452e289d01966b2c57ed047e7277fa88e3361d2068bb1b9",
+          "outputSha256": "f8455a1690e4fe060be63810071c4fe75ceb91c6d4866a5c732937f433c1eb71",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The record says that the balance follows after the annual supervision on the basis of substantiated costs. Article 10.1.40, last paragraph, provides that the balance is not paid, or only in part, if the supervision finds serious shortcomings. This is a separate ground from unsubstantiated costs. The exceptions field is empty.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the exception: no balance, or only part of it, if the annual supervision finds serious shortcomings (art. 10.1.40, last paragraph), with a quotation.",
+              "evidenceIds": [
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in article 10.1.40, last paragraph, quoted as e4 and recorded as an exception.",
+              "resolutionEvidence": [
+                "e4"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor is the subsidised municipality, but the action is a payment. The municipality receives it; the text uses the passive and names no payer.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Name the municipality as beneficiary and describe the payment as made to it, without inventing a payer. Say that 80% is taken of the yearly subsidy amount.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "OTHER",
+              "resolutionNote": "The municipality is described as the recipient; the text names no paying authority, so none is given. The 80% is taken of the yearly subsidy amount.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1d4e1708303a07c48419d413",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3a22c9fe35168d6061fd595d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78bc76eedd9c834497c1448d",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the version cited: not archived; the Codex consolidation was read instead."
+          ]
+        },
+        {
+          "propositionId": "lk-6993e460-eb30-48f8-a323-9f198666c7f4",
+          "inputSha256": "c86e8b06cf990ce089132ee7562d61dded72e45a9bf25feb2681d2abde94a5f8",
+          "outputSha256": "fd8eab5d23ae099856d810e4b23efa3e32c17aaf4b58c70a63a1770826d6acb3",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "\"Before the award\" leaves out the legal definition that fixes the moment. Article 2, 25° defines \"toekenning\" as the official notification to the premium beneficiary of the ministerial decision that sets the amount of the premium via call. A start after the minister has decided but before that notification is therefore too early and costs the premium. The record does not say this.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "State: works or services may start only after the official notification to the premium beneficiary of the ministerial decision that fixes the amount (art. 2, 25°); an earlier start loses the premium. Quote art. 2, 25°.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in article 2, 25°. The definition is quoted, and the earliest start is tied to the official notification.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2177b6017a1ad215767bc56c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-41a1f0bd522afebc50b1dc80",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dfd527d85eb22ef07f06cfcd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish Government decree of 2 July 2021 on the 2021 recovery calls, which derogates from parts of the 2014 decree: not archived. Effect: whether its calls allowed an earlier start is UNKNOWN.",
+            "Flemish Government decree of 11 December 2020 (source of the 15 December 2020 version), including its transitional articles: not archived. Effect: whether applications filed before 15 December 2020 follow older rules is UNKNOWN; the current text itself was read in full."
+          ]
+        },
+        {
+          "propositionId": "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+          "inputSha256": "2912642c1f07e9fe48c4d42965ec1726906dd258c2535f1c97c42c0a4f60d6f6",
+          "outputSha256": "42ae5644d0b10b4d9cd92b91de95a137be61a7a48919a4d27767dbc54f3aec9f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/timing/1/text",
+              "explanation": "For the route after an adverse notification the record says that work needs an authorisation under articles 6.3.2 to 6.3.11, deemed approval included, but not that a granted authorisation cannot be used at once. Within that same range, article 6.3.7 orders the applicant to post the grant for ten days or to inform the interested parties, and article 6.3.8 lets the applicant use the authorisation only if no notice of a suspensive administrative appeal was received within thirty days from the day after posting or after the last party received the notice. The record is about when work may start, so a reader would start too early.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add to the second timing item: after an express or deemed authorisation, work may start only if, within thirty days from the day after posting or after receipt by the last interested party, the applicant was not told of a suspensive administrative appeal (art. 6.3.8). Quote art. 6.3.8 and link lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd.",
+              "evidenceIds": [
+                "e3",
+                "e8"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in articles 6.3.7 and 6.3.8. A timing item with the thirty-day term was added, with a DEPENDS_ON link to lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd.",
+              "resolutionEvidence": [
+                "e9",
+                "e10"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-22bf7b174dcee510fb97a0a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-366c27092409ec55fde17112",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b0cdeb3df3fe6aa0e2e4f79a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b31cb4cab469d51deb5f5793",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c8a4a3d264a87226098f1907",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e4e7c7b945e986d367a33cf4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3352869d63c2d2c14d08e2f",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Belgian Official Gazette text of the version cited: not archived; the Codex consolidation was read instead."
+          ]
+        },
+        {
+          "propositionId": "lk-754851ae-3e75-4af0-87c4-5c0cae936f48",
+          "inputSha256": "41b4d3d89f007717a46d7ee8825d1057b45a41554694cd58ad28e724e27f03ff",
+          "outputSha256": "71a6dae9dce55bfc2e75921383b2ea1085da96376ca78c17c821c8a07842de86",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record joins two duties of article 11.3.10 with different actors and triggers. First paragraph: the agency decides on the research premium within ninety days from the day after filing. Fifth paragraph: the beneficiary tells the agency at least fifteen days before a prior investigation starts, in writing or through the digital platform, of the start and the fixed execution term. Each can be amended without the other.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Split into (a) the decision term of the agency with its suspension during the supplementation term and (b) the notice duty of the beneficiary.",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Verified in article 11.3.10. Split into lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc (decision and suspension) and lk-f7b3fb8d-a5e1-41f7-9c30-e69637adbc8c (notice of the beneficiary), plus lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8 for the third paragraph.",
+              "resolutionEvidence": [
+                "p-16a66fbf8fb65b92670da869"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0/text",
+              "explanation": "The \"specified supplementation period\" is not explained. The agency may ask for missing material within sixty days from the day after filing and set a term; material not supplied within that term means that the application is deemed refused (third paragraph).",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the sixty-day request, the term set by the agency and the deemed refusal, in part (a) or in a third record.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The sixty-day request, the period set by the agency and the deemed refusal have their own record lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8.",
+              "resolutionEvidence": [
+                "p-16a66fbf8fb65b92670da869"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-16a66fbf8fb65b92670da869",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-41a1f0bd522afebc50b1dc80",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "successorIds": [
+            "lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc",
+            "lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8",
+            "lk-f7b3fb8d-a5e1-41f7-9c30-e69637adbc8c"
+          ],
+          "unreadSources": [
+            "Flemish Government decree of 11 December 2020 (source of the 15 December 2020 version), including its transitional articles: not archived. Effect: whether applications filed before 15 December 2020 follow older rules is UNKNOWN; the current text itself was read in full."
+          ]
+        },
+        {
+          "propositionId": "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71",
+          "inputSha256": "0fae13963c0fd9aa43274e08e8ad20cd825be114093552b81ec6bb1e90727b73",
+          "outputSha256": "6558da3e93ec0b917241b8a17f997a019d5185eb3242e459a44e3d50edaf53e1",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record gives the 60% rate for \"the enumerated categories, subject to the category-specific restrictions\" but names neither. The restrictions decide eligibility: Roman Catholic church buildings other than cathedrals qualify only if a current church policy plan designates them for another use than worship; property of municipalities, municipal companies, OCMW, welfare associations or housing companies qualifies only with a public function and not if its main use is commercial or otherwise yields economic returns; mills must be protected as a monument, able to grind and open to the public; ZEN heritage must be named in an approved management plan. The definition of public function in the second paragraph is missing too.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "List the six categories with their restrictions as conditions and add the definition of public function (second paragraph of article 11.2.10). For open heritage, refer to the extra conditions of article 11.2.11.",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "Verified in article 11.2.10. The six categories with their restrictions, the definition of public function and the reference to article 11.2.11 are recorded as conditions.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The rate and its basis are not as fixed as stated. For a premium via call, the call may contain different premium percentages (art. 11.2.27/2, second paragraph, 2°). Under the standard procedure at most EUR 250,000, VAT excluded, of the accepted cost estimate counts, and the minister may lower this to not less than EUR 50,000 (arts. 11.2.5 and 11.2.7). The record mentions neither.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add both points as an exception and a quantity limit, with quotations from articles 11.2.27/2 and 11.2.7.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Verified in articles 11.2.27/2 and 11.2.7. Different percentages in a call are an exception; the EUR 250,000 maximum with its possible reduction is a quantity.",
+              "resolutionEvidence": [
+                "e10",
+                "e11",
+                "e12",
+                "e13"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1c8418d57d659b261990bdb2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80513826d57eb928397caffd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d77919e2dd92b0c4e63bd22f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4a8fd9f820797d657e666aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-529aad8212086a9a778037f1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish Government decree of 20 December 2024 (source of the 1 January 2025 version), including its transitional articles: not archived. Effect: the rule for applications filed before 2025 is UNKNOWN.",
+            "Any ministerial decision that lowers the maximum cost estimate (art. 11.2.7, second paragraph): not archived. Effect: the current cap is UNKNOWN."
+          ]
+        },
+        {
+          "propositionId": "lk-7ead6225-7e4d-4f14-8443-9165860f1e19",
+          "inputSha256": "9b0b109187062c8b86dd30bf177bfdf0ee072572b0e45462ff455faa057ba6fd",
+          "outputSha256": "fbda6771622dcb827cf4f59a6661ede2c13ae42781d27de84da35b91fdc57da7",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record requires \"substantive and financial reports\", but its evidence stops at point 1° (substantive report). Point 2° of article 10.1.52, on the financial report, is neither quoted nor described: a detailed financial account, a statement of actual income for the subsidised activities, subsidies of other authorities for the same activities, and further supporting documents if the agency asks for them. A beneficiary who follows the record would file an incomplete report.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Quote point 2°, a) to d), and state the minimum content of the financial report. Also state that objectives and indicators that were not met must be clearly explained.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "rootCause": "EXTRACTION",
+              "resolutionNote": "Verified in article 10.1.52, first paragraph, 2°, a) to d). The minimum content of the financial report and the explanation of unmet objectives and indicators are stated.",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The last paragraph lets the minister set specific reporting rules in the award decision and ask for interim reports. The record presents the balance reports as the only ones.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add that the award decision may set further reporting rules and that the minister may ask for interim reports.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Specific reporting rules in the award decision and interim reports added as a condition.",
+              "resolutionEvidence": [
+                "e10"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b798339e976fafd3154c55f9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47d40336cadd2450c2e15833",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-24edd3d08255af35aa6b27c8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Flemish Government decree that inserted articles 10.1.44 to 10.1.55 from 3 December 2026, including its transitional articles: not archived. Effect: whether operating subsidies awarded before 3 December 2026 fall under article 10.1.52 is UNKNOWN."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0 (private copy of main with the corrections)"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "8651 records, 2580 edges, 0 errors, 20 warnings (unresolved references elsewhere), 0 dependency cycles"
+        },
+        {
+          "command": "validate.proposition fr-cf80909d-e681-4de4-bae5-790edfb9b4dc and validate.history fr-802e1e05-5dc3-4b90-b3e5-48e93eee745f",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "16 records (11 corrected, 5 new successors)"
+        }
+      ],
+      "notes": "Corrections after the review by claude-20261223-rv2c (package lp-ffd87a7ef6024f8260802502). Split records: lk-559fbc7d into award decision and request for missing data; lk-754851ae into decision, request for missing data and notice of a prior investigation."
+    },
+    "propositions": {
+      "lk-4fbf01be-8364-4297-993d-3db84b8afbc5": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4fbf01be-8364-4297-993d-3db84b8afbc5",
+        "kind": "financial",
+        "title": "Heritage call project subsidy (article 10.3.2): the call sets the rate, between 60% and 90% of the acceptable project costs",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-719229bce3d96ed2b866c7e1",
+            "versionId": "1542444",
+            "versionStart": "2026-04-15",
+            "versionEnd": "",
+            "quote": "§1. Alleen kosten die direct en uitsluitend verbonden zijn aan de projecten vermeld in artikel 10.3.2, komen in aanmerking voor subsidiëring. In de projectoproep, vermeld in artikel 10.3.2 wordt het subsidiepercentage bepaald en kunnen de nadere modaliteiten bepaald worden over de subsidiabele en niet-subsidiabele projectkosten."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-719229bce3d96ed2b866c7e1",
+            "versionId": "1542444",
+            "versionStart": "2026-04-15",
+            "versionEnd": "",
+            "quote": "De projectsubsidie bedraagt minimaal 60% en maximaal 90% van de totale aanvaardbare projectkosten."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-719229bce3d96ed2b866c7e1",
+            "versionId": "1542444",
+            "versionStart": "2026-04-15",
+            "versionEnd": "",
+            "quote": "De projectsubsidie kan alleen toegekend worden voor het deel van de projectkosten dat niet gefinancierd wordt of zal worden door een andere Vlaamse overheidsinstantie dan het agentschap of door een andere nationale of internationale publiekrechtelijke rechtspersoon. De projectsubsidie wordt in voorkomend geval verminderd tot de gezamenlijke overheidsbijdrage gelijk is aan 100% van de totale en aangetoonde projectkosten."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-36d769862251ffbb050f7b50",
+            "versionId": "1542446",
+            "versionStart": "2026-04-15",
+            "versionEnd": "",
+            "quote": "2° het subsidiepercentage;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-36d769862251ffbb050f7b50",
+            "versionId": "1542446",
+            "versionStart": "2026-04-15",
+            "versionEnd": "",
+            "quote": "3° het maximumbedrag van de subsidie;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-36d769862251ffbb050f7b50",
+            "versionId": "1542446",
+            "versionStart": "2026-04-15",
+            "versionEnd": "",
+            "quote": "4° de subsidiabele en niet-subsidiabele projectkosten;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+            "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c",
+            "passageId": "p-7dd6385670316275e32659bc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Op projectoproepen voor een projectsubsidie als vermeld in artikel 10.3.6 van het Onroerenderfgoedbesluit van 16 mei 2014, die gelanceerd zijn vóór de datum van inwerkingtreding van dit besluit, zijn de regels die golden voorafgaand aan die datum van toepassing."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+            "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c",
+            "passageId": "p-d371d3dc3db90efbb37f2f9c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op 15 april 2026."
+          }
+        ],
+        "actor": {
+          "text": "Applicant for a project subsidy under a project call (article 10.3.2)",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Can receive a project subsidy at the percentage that the project call fixes. The call must fix it at no less than 60% and no more than 90% of the total acceptable project costs. The call also fixes the maximum amount of the subsidy and which project costs are eligible and not eligible.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The project call was launched on or after 15 April 2026. A call launched before that date follows the rules that applied before it.",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "Only costs directly and exclusively linked to the project are eligible.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The subsidy covers only the part of the project costs that is not and will not be financed by a Flemish public body other than the agency, or by another national or international legal person governed by public law.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Percentage: fixed in the call, at least 60% and at most 90% of the total acceptable project costs.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Cap on all public contributions together: 100% of the total and proven project costs. The subsidy is reduced to that level where necessary.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Draft reading of archived Article 10.3.4. (Codex version 1542444; publisher start 2026-04-15T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "60% and 90% are only the limits for the call. The rate and the maximum amount for a given project are UNKNOWN without the call itself; no call is archived. The text of article 10.3.4 in force before 15 April 2026 is not archived, so the rate for older calls is UNKNOWN. Negative scenario: a project outside a call falls under the separate scheme of article 10.3.19, with its own rate.",
+          "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the rate is stated as a figure that the call fixes within the two limits (articles 10.3.4 and 10.3.6), and the transitional rule of articles 30 and 32 of the decree of 3 April 2026 was added as a condition. Not split: cost basis, rate and public-funding cap are steps of one calculation."
+        ],
+        "review": null
+      },
+      "lk-515b130a-31dc-4b15-9b4b-2e8b8eae56db": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-515b130a-31dc-4b15-9b4b-2e8b8eae56db",
+        "kind": "obligation",
+        "title": "Recognised intermunicipal heritage service: application to adjust the recognition after a change in composition, and effect on the recognition",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-c5e203b990d0e081a1464465",
+            "versionId": "1455943",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "Als de samenstelling van een erkende intergemeentelijke onroerenderfgoeddienst wijzigt, vraagt de erkende intergemeentelijke onroerenderfgoeddienst een aanpassing van de erkenning aan."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-c5e203b990d0e081a1464465",
+            "versionId": "1455943",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "De aanvraag beschrijft de wijziging en toont aan hoe de intergemeentelijke onroerenderfgoeddienst door de wijziging blijft voldoen aan de voorwaarden, vermeld in artikel 3.3.1. en 3.3.2 door middel van een aanvulling van de aanvraag op basis waarvan de intergemeentelijke onroerenderfgoeddienst erkend werd. De procedure verloopt overeenkomstig de erkenningsprocedure, vermeld in artikel 3.3.3 tot en met 3.3.7."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-c5e203b990d0e081a1464465",
+            "versionId": "1455943",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "Als de intergemeentelijke onroerenderfgoeddienst door de wijziging niet meer voldoet aan de voorwaarden vermeld in artikel 3.3.1 en 3.3.2, wordt de erkenning ingetrokken overeenkomstig artikel 3.3.14 en 3.3.15."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-c5e203b990d0e081a1464465",
+            "versionId": "1455943",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "Als door een wijziging van zijn samenstelling de erkende intergemeentelijke onroerenderfgoeddienst niet meer voldoet aan de voorwaarde vermeld in artikel 3.3.1, eerste lid, 3°, blijft de erkenning, in afwijking van het derde lid, nog gelden voor twee jaar vanaf de wijziging van de samenstelling, als al de volgende voorwaarden zijn vervuld:"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-c5e203b990d0e081a1464465",
+            "versionId": "1455943",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "1° met uitzondering van de voormelde voorwaarde, zijn alle andere voorwaarden vermeld in artikel 3.3.1 en 3.3.2 vervuld;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-c5e203b990d0e081a1464465",
+            "versionId": "1455943",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "2° de erkende intergemeentelijke onroerenderfgoeddienst kan aantonen dat hij binnen twee jaar opnieuw kan voldoen aan de voorwaarde vermeld in artikel 3.3.1, eerste lid, 3°."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-c5e203b990d0e081a1464465",
+            "versionId": "1455943",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "Na afloop van de termijn van twee jaar vermeld in het vierde lid wordt de erkenning ingetrokken conform artikel 3.3.14 en 3.3.15 als de intergemeentelijke onroerenderfgoeddienst op dat moment nog altijd niet voldoet aan al de voorwaarden vermeld in artikel 3.3.1 en 3.3.2."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-620bb173aa058ff33de25015",
+            "versionId": "1455936",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "a) minstens 100.000 inwoners tellen die ingeschreven zijn in het bevolkingsregister van de gemeenten die deel uitmaken van het werkingsgebied van de intergemeentelijke onroerenderfgoeddienst;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-620bb173aa058ff33de25015",
+            "versionId": "1455936",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "b) een werkingsgebied van minstens 250 km2 omvatten. Als de oppervlakte van de bijbehorende referentieregio minder dan 500 km2 bedraagt, volstaat het dat het werkingsgebied van de intergemeentelijke onroerenderfgoeddienst minstens 50% van de oppervlakte van de referentieregio omvat."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-83536a21a12f422287032a9b",
+            "versionId": "1361039",
+            "versionStart": "2019-01-01",
+            "versionEnd": "",
+            "quote": "De aanvrager bezorgt het volledig ingevulde formulier samen met de gevraagde bijlagen uiterlijk op 15 januari aan het agentschap."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+            "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+            "passageId": "p-3cf81165dfd58070517cc72a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Tot 1 januari 2027 zijn op erkende intergemeentelijke onroerenderfgoeddiensten die zijn erkend vóór 1 januari 2026 of een lopende samenwerkingsovereenkomst hebben afgesloten vóór 1 januari 2026, de bepalingen met betrekking tot de erkenning en subsidiëring van intergemeentelijke onroerenderfgoeddiensten van toepassing zoals die golden op het moment van de erkenning of het afsluiten van de samenwerkingsovereenkomst."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+            "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+            "passageId": "p-4307bba4e6b3180e441d2cee",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) artikel 11 tot en met 18 en artikel 46 tot en met 54 die in werking treden op 1 januari 2026;"
+          }
+        ],
+        "actor": {
+          "text": "Recognised intermunicipal heritage service whose composition changes",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Applies for an adjustment of its recognition. The application describes the change and shows, as a supplement to the original application, how the service still meets the conditions of articles 3.3.1 and 3.3.2. If the change means that it no longer meets those conditions, the recognition is withdrawn, subject to the two-year exception.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The composition of the recognised service changes.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If the change means that the service no longer meets the size condition of article 3.3.1, first paragraph, 3° (at least 100,000 inhabitants, or a working area of at least 250 km², or at least 50% of the reference region if that region is smaller than 500 km²), the recognition stays valid for two years from the change. Both of these must be met: all other conditions of articles 3.3.1 and 3.3.2 are fulfilled, and the service can show that it can meet the size condition again within two years. If it still does not meet all conditions when the two years end, the recognition is withdrawn.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Until 1 January 2027, a service recognised before 1 January 2026, or with a running cooperation agreement concluded before that date, follows the recognition rules that applied when it was recognised or concluded the agreement, not this text.",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The adjustment follows the recognition procedure of articles 3.3.3 to 3.3.7. The completed form and its annexes must reach the agency by 15 January.",
+            "evidenceIds": [
+              "e2",
+              "e10"
+            ]
+          },
+          {
+            "text": "The two-year exception runs from the change in composition. It has been in the text since 1 January 2026.",
+            "evidenceIds": [
+              "e4",
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 3.3.17. (Codex version 1455943; publisher start 2026-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "The text of articles 3.3.1, 3.3.2 and 3.3.17 in force before 1 January 2026 is not archived in full, so the exact conditions for services under the transitional rule are UNKNOWN here. Article 3.3.17 does not say within which period after the change the application must follow. The withdrawal procedure of articles 3.3.14 and 3.3.15 is separate. Negative scenario: a service whose composition does not change has no duty under this article.",
+          "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the two-year exception and the withdrawal after its end (article 3.3.17, fourth and fifth paragraphs), the transitional rule of article 92 of the decree of 2 September 2022 and the filing date of article 3.3.3 were added. Not split: the effects on the recognition have the same trigger, the change in composition that the application reports."
+        ],
+        "review": null
+      },
+      "lk-e1d6f5cf-f686-45ae-8ee4-8749db063519": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e1d6f5cf-f686-45ae-8ee4-8749db063519",
+        "kind": "deadline",
+        "title": "Heritage premium under the standard procedure: decision on the award within 120 days, by the agency for premiums up to and including EUR 50,000",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De minister beslist na inhoudelijk akkoord van het agentschap met het premiedossier over de toekenning van de premie binnen een termijn van 120 dagen, die ingaat op de dag na de indiening van de aanvraag van een erfgoedpremie."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Het agentschap heeft de delegatie om binnen dezelfde termijn te beslissen over de toekenning van premies tot en met 50.000 euro."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De termijn vermeld in het eerste lid wordt geschorst tijdens de voormelde termijn voor het toevoegen van ontbrekende gegevens of documenten."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Als het premiedossier niet in aanmerking komt voor een erfgoedpremie volgens de standaardprocedure of als de waarborgen voor een vakkundige uitvoering onvoldoende worden geacht, weigert het agentschap de aanvraag binnen een termijn van 120 dagen, die ingaat op de dag na de indiening van de aanvraag van een erfgoedpremie."
+          }
+        ],
+        "actor": {
+          "text": "The minister responsible for immovable heritage, or the heritage agency under its delegation",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Decides on the award of the premium. The minister decides after the agency has agreed with the content of the premium file. The agency may itself decide on the award of premiums up to and including EUR 50,000, within the same term.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "An application for a heritage premium under the standard procedure was filed.",
+            "evidenceIds": [
+              "e1",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If the agency asks for missing data or documents, the 120-day term is suspended during the period that it sets for adding them (lk-78100c62-a61a-45d2-970a-4e9af96c4b2b).",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "120 days, starting on the day after the application is filed.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Delegation to the agency: premiums up to and including EUR 50,000.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Read in the archived Codex Vlaanderen text of the heritage government decree of 16 May 2014, article 11.2.20, first paragraph (version 1413726, publisher start 2020-12-15, no end date). The publisher dates are not a verified effective period.",
+          "The article states no consequence if no decision is taken within 120 days. The first paragraph also requires the agency to inform the applicant of the decision. The third paragraph separately requires the agency to refuse, within 120 days from the day after filing, a file that does not qualify for the standard procedure or that offers insufficient guarantees of competent execution. This refusal is not stated as a rule in this record.",
+          "The decree of 11 December 2020 that produced the archived version, with its transitional articles, is not archived. Whether applications filed before 15 December 2020 follow older rules is UNKNOWN.",
+          "Negative scenario: an application for a heritage premium via call does not follow this decision term.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312, which the Opus review claude-20261223-rv2c found to join separately amendable rules. This record states only the award decision, its term and the delegation to the agency (article 11.2.20, first paragraph). Quotations were checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated. Empty claim arrays do not establish the absence of further conditions, exceptions or thresholds. Not legal advice and not an executable rule."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "One-rule successor: the award decision, its term and the delegation to the agency (article 11.2.20, first paragraph)."
+          }
+        ]
+      },
+      "lk-78100c62-a61a-45d2-970a-4e9af96c4b2b": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-78100c62-a61a-45d2-970a-4e9af96c4b2b",
+        "kind": "deadline",
+        "title": "Heritage premium under the standard procedure: request for missing data within 60 days, and deemed refusal if they are not added in time",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Als het premiedossier onvolledig is of geen onderzoek ten gronde toelaat, kan het agentschap binnen een termijn van 60 dagen, die ingaat op de dag na de dag waarop de aanvraag is ingediend, de aanvrager schriftelijk of via het daarvoor voorziene digitale platform vragen om de ontbrekende gegevens of documenten bij de aanvraag te voegen, en de termijn bepalen waarbinnen dat moet gebeuren."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De termijn vermeld in het eerste lid wordt geschorst tijdens de voormelde termijn voor het toevoegen van ontbrekende gegevens of documenten."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Als de aanvrager nalaat binnen deze termijn de ontbrekende gegevens of documenten bij te voegen, wordt de aanvraag geacht te zijn geweigerd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Het agentschap brengt de aanvrager hiervan schriftelijk of via het daarvoor voorziene digitale platform op de hoogte."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Als het premiedossier niet in aanmerking komt voor een erfgoedpremie volgens de standaardprocedure"
+          }
+        ],
+        "actor": {
+          "text": "The heritage agency, towards the applicant",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May ask the applicant, in writing or through the designated digital platform, to add the missing data or documents, and sets the period for doing so. If the applicant does not add them within that period, the application is deemed refused, and the agency informs the applicant of this.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The premium file is incomplete or does not allow an examination of its substance.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The application is for a heritage premium under the standard procedure.",
+            "evidenceIds": [
+              "e1",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The agency may ask within 60 days, starting on the day after the application is filed.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The agency itself sets the period for adding the material; the article gives no length. The 120-day decision term is suspended during that period.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read in the archived Codex Vlaanderen text of the heritage government decree of 16 May 2014, article 11.2.20, second paragraph (version 1413726, publisher start 2020-12-15, no end date). The publisher dates are not a verified effective period.",
+          "The article does not say what follows if the agency asks after the 60 days. The decree of 11 December 2020 that produced the archived version, with its transitional articles, is not archived. Whether applications filed before 15 December 2020 follow older rules is UNKNOWN.",
+          "Negative scenario: a complete file that allows an examination of its substance gives no ground for this request or for deemed refusal.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312, which the Opus review claude-20261223-rv2c found to join separately amendable rules. This record states only the request for missing data or documents, its term and the deemed refusal (article 11.2.20, second paragraph). Quotations were checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated. Empty claim arrays do not establish the absence of further conditions, exceptions or thresholds. Not legal advice and not an executable rule."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "One-rule successor: the request for missing data or documents, its term and the deemed refusal (article 11.2.20, second paragraph)."
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-e1d6f5cf-f686-45ae-8ee4-8749db063519",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Suspends the 120-day decision term during the period set for adding missing data or documents."
+          }
+        ]
+      },
+      "lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312",
+        "kind": "deadline",
+        "title": "Archived standard heritage premium decision time and incomplete dossier",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De minister beslist na inhoudelijk akkoord van het agentschap met het premiedossier over de toekenning van de premie binnen een termijn van 120 dagen, die ingaat op de dag na de indiening van de aanvraag van een erfgoedpremie."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Het agentschap heeft de delegatie om binnen dezelfde termijn te beslissen over de toekenning van premies tot en met 50.000 euro."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Als het premiedossier onvolledig is of geen onderzoek ten gronde toelaat, kan het agentschap binnen een termijn van 60 dagen"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De termijn vermeld in het eerste lid wordt geschorst tijdens de voormelde termijn voor het toevoegen van ontbrekende gegevens of documenten."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Als de aanvrager nalaat binnen deze termijn de ontbrekende gegevens of documenten bij te voegen, wordt de aanvraag geacht te zijn geweigerd."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Als het premiedossier niet in aanmerking komt voor een erfgoedpremie volgens de standaardprocedure of als de waarborgen voor een vakkundige uitvoering onvoldoende worden geacht, weigert het agentschap de aanvraag binnen een termijn van 120 dagen, die ingaat op de dag na de indiening van de aanvraag van een erfgoedpremie."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-dfd527d85eb22ef07f06cfcd",
+            "versionId": "1413726",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "die ingaat op de dag na de dag waarop de aanvraag is ingediend, de aanvrager schriftelijk of via het daarvoor voorziene digitale platform vragen om de ontbrekende gegevens of documenten bij de aanvraag te voegen, en de termijn bepalen waarbinnen dat moet gebeuren."
+          }
+        ],
+        "actor": {
+          "text": "Minister or delegated heritage agency; applicant if dossier incomplete",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Minister decides on award after the agency's substantive agreement within 120 days; the agency has delegated award authority up to and including EUR 50,000 within the same period. For an incomplete or insufficiently assessable dossier the agency may request missing material within 60 days and set a supplementation period, suspending the award-decision deadline for that period; failure to supplement in time entails deemed refusal.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Application for a heritage premium under the standard procedure.",
+            "evidenceIds": [
+              "e1",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Award decision: 120 days from the day after filing; missing-material request: 60 days from the day after filing. The award decision period is suspended for the supplementation period.",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e4",
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Agency delegation up to and including EUR 50,000 premium.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "limitations": [
+          "Unreviewed research from archived Art. 11.2.20; version 1413726 (2020-12-15T00:00:00 to ?); batch P1-015 package rq-20c98630f5e8c42b5c9dd62109c0a5ff. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
+          "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+          "Article 11.2.20 separately requires agency refusal within 120 days from the day after filing where the dossier does not qualify for the standard procedure or guarantees of competent execution are insufficient. This record concerns award and incomplete-dossier timing; refusal and notice must remain separately accounted for.",
+          "LR5 improvement 2026-12-23: split after the Opus review claude-20261223-rv2c into lk-e1d6f5cf-f686-45ae-8ee4-8749db063519 (award decision within 120 days and delegation up to EUR 50,000, first paragraph) and lk-78100c62-a61a-45d2-970a-4e9af96c4b2b (request for missing data within 60 days and deemed refusal, second paragraph). The original text is kept for history and must not be used."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining separately amendable rules. The independent Opus review claude-20261223-rv2c asked for a split. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-e1d6f5cf-f686-45ae-8ee4-8749db063519",
+            "lk-78100c62-a61a-45d2-970a-4e9af96c4b2b"
+          ]
+        }
+      },
+      "lk-57a67ef1-c183-4c55-89c1-585db4d61122": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-57a67ef1-c183-4c55-89c1-585db4d61122",
+        "kind": "deadline",
+        "title": "Multi-year heritage premium agreement: request before 1 September for the advance for a phase",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-efb5f03a4245bd41c8ed551e",
+            "versionId": "1413768",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De bijdrage van het Vlaamse Gewest voor een bepaalde fase kan als voorschot aan de premienemer worden uitbetaald. De premienemer dient daarvoor voor 1 september van het desbetreffende jaar schriftelijk of via het daarvoor voorziene digitale platform een verzoek in tot uitbetaling van de middelen die voor dat jaar vastgelegd zijn bij het agentschap. Na de ontvangst van dat verzoek, en na het akkoord van het agentschap, zal de bijdrage van het Vlaamse Gewest die voor de desbetreffende fase is vastgelegd, integraal als voorschot uitbetaald worden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-31175e6dd360ca70838c5888",
+            "versionId": "1413769",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Voor de laatste fase uit de meerjarenpremieovereenkomst kan alleen een voorschot van 50% gevraagd worden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-31175e6dd360ca70838c5888",
+            "versionId": "1413769",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Het agentschap gaat pas over tot de uitbetaling van het resterende saldo na een volledige controle van het einddossier, dat ingediend moet worden door de premienemer na afloop van de werken of diensten en binnen de termijn die daarvoor vastgesteld is in de meerjarenpremieovereenkomst."
+          }
+        ],
+        "actor": {
+          "text": "Beneficiary of a premium under a multi-year premium agreement",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "To receive the contribution of the Flemish Region for a phase as an advance, asks the agency, in writing or through the designated digital platform, to pay out the funds committed for the year concerned. After the agency agrees, the contribution committed for that phase is paid in full as an advance.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The advance concerns a given phase of a multi-year premium agreement.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "The agency has received the request and agrees.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For the last phase of the agreement, only a 50% advance can be requested. The agency pays the remaining balance only after a full check of the final file, which the beneficiary submits after the works or services end and within the period set in the agreement (lk-f8560214-6252-4b42-903e-00f6af2ff878).",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Before 1 September of the year concerned; 1 September itself is too late.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 11.4.11. (Codex version 1413768; publisher start 2020-12-15T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "The article does not say what follows if the request is filed on or after 1 September. The decree of 11 December 2020 that produced the archived version, with its transitional articles, is not archived. Whether applications filed before 15 December 2020 follow older rules is UNKNOWN. Negative scenario: for the last phase, a request for payment in full as an advance does not fit this rule.",
+          "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the exception for the last phase (article 11.4.12, first paragraph) was added, and the scope (a phase of a multi-year premium agreement), the payment in full and the deadline were made explicit."
+        ],
+        "review": null
+      },
+      "lk-5ddae7ad-3264-4a42-b0c7-3ece756c6d24": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-5ddae7ad-3264-4a42-b0c7-3ece756c6d24",
+        "kind": "deadline",
+        "title": "Intermunicipal heritage service: subsidy application for a cooperation agreement by 15 January of the first or fourth year of the local policy cycle",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-5a9477eef7b5422f448b026e",
+            "versionId": "1455980",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "De samenwerkingsovereenkomst heeft een looptijd van drie jaar of zes jaar."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-5a9477eef7b5422f448b026e",
+            "versionId": "1455980",
+            "versionStart": "2026-01-01",
+            "versionEnd": "",
+            "quote": "De aanvrager dient de subsidieaanvraag schriftelijk in bij het agentschap uiterlijk op 15 januari van het eerste of het vierde jaar van de lokale beleidscyclus. In het eerste geval heeft de samenwerkingsovereenkomst een looptijd van zes jaar. In het tweede geval heeft de samenwerkingsovereenkomst een looptijd van drie jaar. De samenwerkingsovereenkomst vangt aan op 1 januari van het jaar dat volgt op het jaar waarin de subsidieaanvraag is goedgekeurd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-256275836e4157226e8ebedd",
+            "versionId": "1255534",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "een subsidie toekennen aan een erkende intergemeentelijke onroerenderfgoeddienst in het kader van een samenwerkingsovereenkomst."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-46f7820c57c054bd45230458",
+            "versionId": "1255537",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "De aanvrager kan de subsidieaanvraag gelijktijdig indienen met de aanvraag tot erkenning als intergemeentelijke onroerenderfgoeddienst, vermeld in artikel 3.3.3."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e0e66d658ac1d467a329734f",
+            "versionId": "1497978",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "13° lokale beleidscyclus: de beleidscyclus van zes jaar die gekoppeld is aan de lokale bestuursperiode en die begint in het tweede jaar dat volgt op de lokale verkiezingen en eindigt op het einde van het jaar na de daaropvolgende verkiezingen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+            "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+            "passageId": "p-3cf81165dfd58070517cc72a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Tot 1 januari 2027 zijn op erkende intergemeentelijke onroerenderfgoeddiensten die zijn erkend vóór 1 januari 2026 of een lopende samenwerkingsovereenkomst hebben afgesloten vóór 1 januari 2026, de bepalingen met betrekking tot de erkenning en subsidiëring van intergemeentelijke onroerenderfgoeddiensten van toepassing zoals die golden op het moment van de erkenning of het afsluiten van de samenwerkingsovereenkomst."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+            "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+            "passageId": "p-c5b3be53b74f1a53eb1f6a6b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wordt de zinsnede \"vanaf 1 januari tot uiterlijk 1 juli\" vervangen door de zinsnede \"uiterlijk op 15 januari\"."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+            "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629",
+            "passageId": "p-4307bba4e6b3180e441d2cee",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) artikel 11 tot en met 18 en artikel 46 tot en met 54 die in werking treden op 1 januari 2026;"
+          }
+        ],
+        "actor": {
+          "text": "Recognised intermunicipal heritage service, or an applicant that files for this recognition at the same time",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Files the subsidy application in writing with the agency by 15 January of the first or the fourth year of the local policy cycle. An application in the first year leads to a six-year cooperation agreement, one in the fourth year to a three-year agreement.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The subsidy is granted to a recognised intermunicipal heritage service under a cooperation agreement.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Until 1 January 2027, a service recognised before 1 January 2026, or with a running cooperation agreement concluded before that date, follows the subsidy rules that applied when it was recognised or concluded the agreement. The deadline of 15 January is not established for those services in that period.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Deadline: 15 January at the latest. This date has been in the text since 1 January 2026; it replaced the window \"from 1 January until 1 July at the latest\".",
+            "evidenceIds": [
+              "e2",
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "Local policy cycle: six years, linked to the term of the local councils. It begins in the second year after the local elections and ends at the end of the year after the next elections.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "The agreement starts on 1 January of the year after the year in which the application is approved.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 10.1.2. (Codex version 1455980; publisher start 2026-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "The older version of article 10.1.2 is not archived as full text; only the replaced words are quoted in article 46 of the decree of 2 September 2022. Whether the window until 1 July was the rule for a given service under the transitional rule depends on when it was recognised or concluded the agreement and is UNKNOWN here. Negative scenario: in the second, third, fifth and sixth years of the cycle this article provides no filing date.",
+          "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the transitional rule of article 92 and the earlier window replaced by article 46 of the decree of 2 September 2022 were added, the actor was limited to recognised services and simultaneous applicants for recognition, and the definition of the local policy cycle was quoted."
+        ],
+        "review": null
+      },
+      "lk-68c2172c-d75c-45d2-8000-df758de35ff1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-68c2172c-d75c-45d2-8000-df758de35ff1",
+        "kind": "financial",
+        "title": "Heritage municipality subsidised under a cooperation agreement: yearly 80% advance by 1 April and balance after supervision",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-78bc76eedd9c834497c1448d",
+            "versionId": "1456007",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "De subsidie wordt gedurende de looptijd van de samenwerkingsovereenkomst jaarlijks beschikbaar gesteld in de vorm van een voorschot en een saldo:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-78bc76eedd9c834497c1448d",
+            "versionId": "1456007",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "1° een voorschot van 80 % van het jaarlijkse subsidiebedrag wordt uitbetaald uiterlijk op 1 april van het lopende werkingsjaar;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-78bc76eedd9c834497c1448d",
+            "versionId": "1456007",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "2° een saldo van het jaarlijkse subsidiebedrag wordt uitbetaald na de uitvoering van het jaarlijkse toezicht op de aanwending van de subsidie, vermeld in artikel 10.1.40, op basis van verantwoorde kosten."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-3a22c9fe35168d6061fd595d",
+            "versionId": "1456008",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Als er bij het jaarlijkse toezicht ernstige tekortkomingen worden vastgesteld, wordt het saldo niet of slechts gedeeltelijk uitbetaald."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-1d4e1708303a07c48419d413",
+            "versionId": "1455999",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Om gesubsidieerd te worden in het kader van een samenwerkingsovereenkomst moet een gemeente erkend zijn overeenkomstig artikel 3.2.4."
+          }
+        ],
+        "actor": {
+          "text": "Recognised heritage municipality subsidised under a cooperation agreement, as the recipient of the payments. The article names no paying authority.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Receives the subsidy each year of the cooperation agreement in two parts: an advance of 80% of the yearly subsidy amount, and a balance paid after the yearly supervision of the use of the subsidy, on the basis of justified costs.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The balance is paid only after the yearly supervision under article 10.1.40 and on the basis of justified costs.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If the yearly supervision finds serious shortcomings, the balance is not paid or is paid only in part.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Advance: no later than 1 April of the current operating year.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Balance: after the yearly supervision. The article gives no date.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Advance: 80% of the yearly subsidy amount.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Draft reading of archived Article 10.1.39. (Codex version 1456007; publisher start 2023-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "The decree does not define serious shortcomings, nor who decides how much of the balance is withheld. Negative scenario: a recognised municipality without a cooperation agreement subsidy receives neither payment.",
+          "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the reduction or refusal of the balance for serious shortcomings (article 10.1.40, last paragraph) was added as an exception, and the municipality is now described as the recipient of the payments."
+        ],
+        "review": null
+      },
+      "lk-6993e460-eb30-48f8-a323-9f198666c7f4": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6993e460-eb30-48f8-a323-9f198666c7f4",
+        "kind": "prohibition",
+        "title": "Heritage premium via call: no start before the official notification of the ministerial award decision",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-2177b6017a1ad215767bc56c",
+            "versionId": "1413732",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De werken en diensten waarvoor een erfgoedpremie via oproep wordt gevraagd, mogen pas worden gestart na de toekenning van de premie op straffe van verlies ervan."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-41a1f0bd522afebc50b1dc80",
+            "versionId": "1497978",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "25° toekenning: de officiële kennisgeving aan de premienemer van het ministerieel besluit waarbij het bedrag van de erfgoedpremie via oproep wordt vastgesteld;"
+          }
+        ],
+        "actor": {
+          "text": "Party for whose works or services a heritage premium via call is requested",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Must not start the works or services concerned before the award, on pain of losing the premium. \"Award\" means the official notification to the premium beneficiary of the ministerial decision that fixes the amount of the premium.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A heritage premium via call is requested for the works or services.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The start is allowed only after that official notification. A start after the minister has decided but before the notification is too early.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from archived Art. 11.2.27/1; version 1413732 (2020-12-15T00:00:00 to ?); batch P1-015 package rq-20c98630f5e8c42b5c9dd62109c0a5ff. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
+          "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+          "The decree of 2 July 2021 on the 2021 recovery calls, which derogates from parts of this decree, is not archived. Whether those calls allowed an earlier start is UNKNOWN. The decree of 11 December 2020 that produced the archived version, with its transitional articles, is not archived. Whether applications filed before 15 December 2020 follow older rules is UNKNOWN. Negative scenario: an application under the standard procedure has its own start rule (article 11.2.17) and is outside this record.",
+          "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the statutory definition of award (article 2, 25°) was quoted and the earliest start was tied to the official notification."
+        ],
+        "review": null
+      },
+      "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-72eadc8c-4ea3-422e-9e27-56a10b168c76",
+        "kind": "deadline",
+        "title": "Protected townscape notification and conditional waiting period",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e4e7c7b945e986d367a33cf4",
+            "versionId": "1455978",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Voor handelingen aan of in beschermde stads- of dorpsgezichten, als vermeld in artikel 6.2.5 of het beschermingsbesluit die zichtbaar zijn vanaf de openbare weg en niet zijn vrijgesteld van toelating of melding in een goedgekeurd beheersplan als vermeld in artikel 8.1.4, § 1, eerste lid, 9° wordt schriftelijk of via het daartoe voorziene digitale platform een melding ingediend bij het college van burgemeester en schepenen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e4e7c7b945e986d367a33cf4",
+            "versionId": "1455978",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Die handelingen mogen worden aangevat vanaf de dertigste dag na de datum van de melding in het eerste lid, behalve als het college van burgemeester en schepenen de aanmelder voordien per beveiligde zending of via het daartoe voorziene digitale platform op de hoogte brengt dat de aangemelde handelingen van die aard zijn dat ze de wezenlijke eigenschappen van het beschermde stads- of dorpsgezicht verstoren."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e4e7c7b945e986d367a33cf4",
+            "versionId": "1455978",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Tenzij het gaat om een erkende onroerenderfgoedgemeente, bezorgt het college van burgemeester en schepenen onverwijld na de kennisgeving vermeld in het tweede lid de melding aan het agentschap. Het agentschap of de erkende onroerenderfgoedgemeente behandelt de melding als een toelating overeenkomstig artikel 6.3.2 tot en met 6.3.11. De termijn van behandeling vermeld in artikel 6.3.5, eerste lid gaat in op de dag waarop de melding, vermeld in het eerste lid, is doorgestuurd naar het agentschap, of in voorkomend geval, vanaf de dag waarop het college van burgemeester en schepenen van de erkende onroerenderfgoedgemeente de kennisgeving vermeld in het tweede lid heeft verstuurd aan de aanmelder. De handelingen kunnen slechts worden aangevat nadat het agentschap of in voorkomend geval de erkende onroerenderfgoedgemeente een toelating heeft verleend."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b31cb4cab469d51deb5f5793",
+            "versionId": "1455974",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Als voor de handelingen, vermeld in het eerste lid, ook een toelating vereist is omwille van een bescherming als monument, cultuurhistorisch landschap of archeologische site, geldt de meldingsprocedure, vermeld in artikel 6.3.12, niet."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-c8a4a3d264a87226098f1907",
+            "versionId": "1546587",
+            "versionStart": "2026-07-23",
+            "versionEnd": "",
+            "quote": "Handelingen aan of in beschermde goederen die door de Vlaamse Regering opgelijst zijn of die zijn opgenomen in het beschermingsbesluit waarvoor geen omgevingsvergunning of geen vergunning, geen toelating, geen machtiging, geen ontheffing of geen afwijking is vereist overeenkomstig het Bosdecreet van 13 juni 1990 of het decreet van 21 oktober 1997 betreffende het natuurbehoud en het natuurlijk milieu, kunnen niet worden aangevat:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-e4e7c7b945e986d367a33cf4",
+            "versionId": "1455978",
+            "versionStart": "2023-01-01",
+            "versionEnd": "",
+            "quote": "Om een gebouw of een constructie in een beschermd stads- of dorpsgezicht volledig of gedeeltelijk te slopen, op te trekken, te plaatsen of te herbouwen wordt een toelating gevraagd conform artikel 6.3.2 tot en met 6.3.11."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-heritage-decree-2013",
+            "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+            "passageId": "p-22bf7b174dcee510fb97a0a9",
+            "versionId": "1349502",
+            "versionStart": "2018-09-06",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan een toelating verlenen voor de gedeeltelijke sloop van een beschermd monument en voor de gehele of gedeeltelijke sloop of voor het optrekken, plaatsen of herbouwen van een gebouw of constructie in een beschermd stads- en dorpsgezicht als dat de erfgoedwaarde ervan niet wezenlijk aantast."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b0cdeb3df3fe6aa0e2e4f79a",
+            "versionId": "1278832",
+            "versionStart": "2016-01-01",
+            "versionEnd": "",
+            "quote": "Als geen beslissing is genomen binnen de termijn, vermeld in het eerste lid, wordt de toelating geacht te zijn goedgekeurd."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-366c27092409ec55fde17112",
+            "versionId": "1361346",
+            "versionStart": "2019-01-01",
+            "versionEnd": "",
+            "quote": "De aanvrager mag alleen gebruik maken van de toelating, als hij niet binnen een termijn van dertig dagen, die ingaat op de dag na de dag van aanplakking of op de dag na de dag waarop de laatste belanghebbende de mededeling, vermeld in artikel 6.3.7, 2°, heeft ontvangen, op de hoogte is gebracht van de instelling van een schorsend administratief beroep, als vermeld in artikel 6.3.14."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-f3352869d63c2d2c14d08e2f",
+            "versionId": "1278834",
+            "versionStart": "2016-01-01",
+            "versionEnd": "",
+            "quote": "Als een uitdrukkelijke of stilzwijgende toelating wordt verleend, moet de aanvrager:"
+          }
+        ],
+        "actor": {
+          "text": "Person planning listed publicly visible works in a protected townscape or village view",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Submit written or digital notification to the municipal executive. If the executive timely notifies the applicant of interference with essential properties, the notification becomes an authorization procedure and work requires authorization.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The works are listed in Article 6.2.5 or the protection decision and visible from the public road.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "No other permit or authorization listed in Heritage Decree Article 6.4.4 paragraph 1 is required.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Approved management plan expressly exempts the intervention from authorization or notification.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Notification procedure does not apply if overlapping monument, cultural-historical landscape or archaeological-site protection also requires authorization.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Full or partial demolition, erection, placement or rebuilding of a building or construction in the protected townscape or village view is subject to the separate authorization procedure under Article 6.3.12, last paragraph, rather than notification alone; Article 6.4.7 additionally requires that heritage value not be substantially impaired.",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "For works actually within the notification route, and absent earlier adverse notification, commencement is permitted from the thirtieth day after notification; this waiting period is not sufficient for the separately authorized acts.",
+            "evidenceIds": [
+              "e2",
+              "e6"
+            ]
+          },
+          {
+            "text": "After timely adverse notification, commencement requires authorization under Articles 6.3.2–6.3.11, including the deemed approval rule in Article 6.3.5; the authorization decision period begins on referral to the agency or, in a recognized heritage municipality, dispatch of the adverse notification to the notifier. Expiry of the original notification period alone does not grant authorization.",
+            "evidenceIds": [
+              "e3",
+              "e8"
+            ]
+          },
+          {
+            "text": "An express or deemed authorization may not be used at once. The applicant must first post the grant at the site or notify the interested parties (Article 6.3.7). Work may start only if the applicant was not informed of a suspensive administrative appeal within thirty days. That term starts on the day after posting, or on the day after the last interested party received the notice.",
+            "evidenceIds": [
+              "e3",
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 6.3.12. (Codex version 1455978; publisher start 2023-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "The notification file contents, referral procedure and separate authorization for demolition, erection, placement or rebuilding are separate requirements under Article 6.3.12; the waiting period is not a general permission to commence.",
+          "The thirty days after posting or notice (Article 6.3.8) are separate from the thirty days after the notification (Article 6.3.12). The effect of a suspensive appeal and its outcome (Article 6.3.14 and following) are not stated in this record.",
+          "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the waiting term of Article 6.3.8 after an express or deemed authorization was added to the timing, with a link to the notice duty of Article 6.3.7."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ],
+            "note": "The thirty-day appeal term of Article 6.3.8 starts from the posting or notice of the grant that this target describes."
+          }
+        ]
+      },
+      "lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc",
+        "kind": "deadline",
+        "title": "Heritage research premium: decision of the agency within ninety days",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Het agentschap onderzoekt of de aanvraag in aanmerking komt voor een onderzoekspremie, en neemt een beslissing binnen een termijn van negentig dagen, die ingaat op de dag na de indiening van de aanvraag."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De termijn vermeld in het eerste lid wordt geschorst tijdens de voormelde termijn voor het toevoegen van ontbrekende gegevens of documenten."
+          }
+        ],
+        "actor": {
+          "text": "The heritage agency",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Examines whether the application qualifies for a research premium and takes a decision.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "An application for a research premium was filed.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If the agency asks for missing data or documents, the ninety-day term is suspended during the period that it sets for adding them (lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Ninety days, starting on the day after the application is filed.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read in the archived Codex Vlaanderen text of the heritage government decree of 16 May 2014, article 11.3.10, first paragraph (version 1413756, publisher start 2020-12-15, no end date). The publisher dates are not a verified effective period.",
+          "The article states no consequence if no decision is taken within ninety days. The commitment of the premium and the copy to the applicant (second paragraph) and the grounds for refusal (fourth paragraph) are not stated as rules in this record.",
+          "The decree of 11 December 2020 that produced the archived version, with its transitional articles, is not archived. Whether applications filed before 15 December 2020 follow older rules is UNKNOWN.",
+          "Negative scenario: a heritage premium under the standard procedure has its own decision term (article 11.2.20).",
+          "LR5 improvement 2026-12-23: split from the compound record lk-754851ae-3e75-4af0-87c4-5c0cae936f48, which the Opus review claude-20261223-rv2c found to join separately amendable rules. This record states only the decision of the agency and its term (article 11.3.10, first paragraph). Quotations were checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated. Empty claim arrays do not establish the absence of further conditions, exceptions or thresholds. Not legal advice and not an executable rule."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-754851ae-3e75-4af0-87c4-5c0cae936f48",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "One-rule successor: the decision of the agency and its term (article 11.3.10, first paragraph)."
+          }
+        ]
+      },
+      "lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8",
+        "kind": "deadline",
+        "title": "Heritage research premium: request for missing data within 60 days, and deemed refusal if they are not added in time",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Als de aanvraag onvolledig is of geen onderzoek ten gronde toelaat, kan het agentschap binnen een termijn van 60 dagen, die ingaat op de dag na de dag waarop de aanvraag is ingediend, de aanvrager schriftelijk of via het daarvoor voorziene digitale platform vragen om de ontbrekende gegevens of documenten bij de aanvraag te voegen, en de termijn bepalen waarbinnen dat moet gebeuren."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De termijn vermeld in het eerste lid wordt geschorst tijdens de voormelde termijn voor het toevoegen van ontbrekende gegevens of documenten."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Als de aanvrager nalaat binnen deze termijn de ontbrekende gegevens of documenten bij te voegen, wordt de aanvraag geacht te zijn geweigerd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Het agentschap brengt de aanvrager hiervan schriftelijk of via het daarvoor voorziene digitale platform op de hoogte."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Het agentschap onderzoekt of de aanvraag in aanmerking komt voor een onderzoekspremie"
+          }
+        ],
+        "actor": {
+          "text": "The heritage agency, towards the applicant",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May ask the applicant, in writing or through the designated digital platform, to add the missing data or documents, and sets the period for doing so. If the applicant does not add them within that period, the application is deemed refused, and the agency informs the applicant of this.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The application is incomplete or does not allow an examination of its substance.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The application is for a research premium.",
+            "evidenceIds": [
+              "e1",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The agency may ask within 60 days, starting on the day after the application is filed.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The agency itself sets the period for adding the material; the article gives no length. The ninety-day decision term is suspended during that period.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read in the archived Codex Vlaanderen text of the heritage government decree of 16 May 2014, article 11.3.10, third paragraph (version 1413756, publisher start 2020-12-15, no end date). The publisher dates are not a verified effective period.",
+          "The article does not say what follows if the agency asks after the 60 days. The compound record mentioned only the suspension; the request and the deemed refusal are added from the same article. The decree of 11 December 2020 that produced the archived version, with its transitional articles, is not archived. Whether applications filed before 15 December 2020 follow older rules is UNKNOWN.",
+          "Negative scenario: a complete application that allows an examination of its substance gives no ground for this request or for deemed refusal.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-754851ae-3e75-4af0-87c4-5c0cae936f48, which the Opus review claude-20261223-rv2c found to join separately amendable rules. This record states only the request for missing data or documents, its term and the deemed refusal (article 11.3.10, third paragraph). Quotations were checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated. Empty claim arrays do not establish the absence of further conditions, exceptions or thresholds. Not legal advice and not an executable rule."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-754851ae-3e75-4af0-87c4-5c0cae936f48",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "One-rule successor: the request for missing data or documents, its term and the deemed refusal (article 11.3.10, third paragraph)."
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Suspends the ninety-day decision term during the period set for adding missing data or documents."
+          }
+        ]
+      },
+      "lk-f7b3fb8d-a5e1-41f7-9c30-e69637adbc8c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f7b3fb8d-a5e1-41f7-9c30-e69637adbc8c",
+        "kind": "obligation",
+        "title": "Heritage research premium for a prior investigation: the beneficiary announces the start at least fifteen days in advance",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "In geval van een voorafgaand onderzoek brengt de premienemer het agentschap minstens vijftien dagen voor de aanvang ervan schriftelijk of via het daarvoor voorziene digitale platform op de hoogte van de start en van de vastgelegde uitvoeringstermijn ervan."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-41a1f0bd522afebc50b1dc80",
+            "versionId": "1497978",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "27° voorafgaand onderzoek: elke vorm van voorbereidend onderzoek dat noodzakelijk is voor het kwaliteitsvolle beheer of de herwaardering van een beschermd goed of een erfgoedlandschap en waarvan verondersteld mag worden dat het buiten de gebruikelijke opdracht van een eventuele ontwerper valt"
+          }
+        ],
+        "actor": {
+          "text": "Beneficiary of a research premium for a prior investigation",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Informs the heritage agency, in writing or through the designated digital platform, of the start of the prior investigation and of the period fixed for carrying it out.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The premium concerns a prior investigation: preparatory research that is necessary for the good management or the revaluation of a protected property or a heritage landscape and that can be assumed to fall outside the usual assignment of a designer.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "At least fifteen days before the investigation starts.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read in the archived Codex Vlaanderen text of the heritage government decree of 16 May 2014, article 11.3.10, fifth paragraph (version 1413756, publisher start 2020-12-15, no end date). The publisher dates are not a verified effective period.",
+          "The article states no consequence for a late or missing notice.",
+          "The decree of 11 December 2020 that produced the archived version, with its transitional articles, is not archived. Whether applications filed before 15 December 2020 follow older rules is UNKNOWN.",
+          "Negative scenario: this paragraph requires no notice for a research premium that does not concern a prior investigation.",
+          "LR5 improvement 2026-12-23: split from the compound record lk-754851ae-3e75-4af0-87c4-5c0cae936f48, which the Opus review claude-20261223-rv2c found to join separately amendable rules. This record states only the notice duty of the beneficiary before a prior investigation (article 11.3.10, fifth paragraph). Quotations were checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated. Empty claim arrays do not establish the absence of further conditions, exceptions or thresholds. Not legal advice and not an executable rule."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-754851ae-3e75-4af0-87c4-5c0cae936f48",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "One-rule successor: the notice duty of the beneficiary before a prior investigation (article 11.3.10, fifth paragraph)."
+          }
+        ]
+      },
+      "lk-754851ae-3e75-4af0-87c4-5c0cae936f48": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-754851ae-3e75-4af0-87c4-5c0cae936f48",
+        "kind": "deadline",
+        "title": "Research premium decision and prior investigation start notice",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Het agentschap onderzoekt of de aanvraag in aanmerking komt voor een onderzoekspremie, en neemt een beslissing binnen een termijn van negentig dagen, die ingaat op de dag na de indiening van de aanvraag."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De termijn vermeld in het eerste lid wordt geschorst tijdens de voormelde termijn voor het toevoegen van ontbrekende gegevens of documenten."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-16a66fbf8fb65b92670da869",
+            "versionId": "1413756",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "In geval van een voorafgaand onderzoek brengt de premienemer het agentschap minstens vijftien dagen voor de aanvang ervan schriftelijk of via het daarvoor voorziene digitale platform op de hoogte van de start en van de vastgelegde uitvoeringstermijn ervan."
+          }
+        ],
+        "actor": {
+          "text": "Heritage agency and beneficiary of prior investigation",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Agency decides within ninety days of application; for prior investigation the beneficiary gives advance notice of start and fixed execution period.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Decision clock suspended during specified supplementation period.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Ninety days from day after application; start notice at least fifteen days before prior investigation.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Unreviewed research from archived Art. 11.3.10; version 1413756 (2020-12-15T00:00:00 to ?); batch P1-015 package rq-20c98630f5e8c42b5c9dd62109c0a5ff. Verify the complete article, exceptions, applicable date, authentic publication, amendments, transitional measures and referenced provisions before use.",
+          "The recorded publisher version is not a verified effective period. Empty claim arrays are not proof of absence. No executable rule or entitlement determination.",
+          "LR5 improvement 2026-12-23: split after the Opus review claude-20261223-rv2c into lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc (decision within ninety days, first paragraph), lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8 (request for missing data within 60 days and deemed refusal, third paragraph, which this record mentioned only as a suspension) and lk-f7b3fb8d-a5e1-41f7-9c30-e69637adbc8c (notice at least fifteen days before a prior investigation, fifth paragraph). The original text is kept for history and must not be used."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining separately amendable rules. The independent Opus review claude-20261223-rv2c asked for a split. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc",
+            "lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8",
+            "lk-f7b3fb8d-a5e1-41f7-9c30-e69637adbc8c"
+          ]
+        }
+      },
+      "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71",
+        "kind": "financial",
+        "title": "Increased heritage premium of 60% for six categories of protected heritage",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-d77919e2dd92b0c4e63bd22f",
+            "versionId": "1497983",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Een verhoogde erfgoedpremie van 60% van de aanvaarde kostenraming, exclusief btw, wordt toegekend voor het beheer van of voor werkzaamheden of diensten aan of in:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-d77919e2dd92b0c4e63bd22f",
+            "versionId": "1497983",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "1° beschermde monumenten die voor een erkende eredienst zijn bestemd. Voor gebouwen van de rooms-katholieke eredienst, met uitzondering van de kathedralen, kan alleen een verhoogde premie toegekend worden als ze in een actueel kerkenbeleidsplan aangewezen zijn voor ander gebruik dan de eredienst in de vorm van valorisatie, medegebruik, neven- of herbestemming;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-d77919e2dd92b0c4e63bd22f",
+            "versionId": "1497983",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "2° beschermde goederen die eigendom zijn van een gemeente, autonoom gemeentebedrijf, OCMW, welzijnsvereniging of een woonmaatschappij, die een publieksfunctie hebben, tenzij ze in hoofdzaak een commerciële of andere bestemming hebben die economische opbrengsten genereert. Als het gebouw bestemd is voor de eredienst, moet ook voldaan worden aan de voorwaarden, vermeld in punt 1° ;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-d77919e2dd92b0c4e63bd22f",
+            "versionId": "1497983",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "3° onderwijsgebouwen;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-d77919e2dd92b0c4e63bd22f",
+            "versionId": "1497983",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "4° als monument beschermde, maalvaardige en voor het publiek ontsloten molens;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-d77919e2dd92b0c4e63bd22f",
+            "versionId": "1497983",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "5° ZEN-erfgoed als vermeld in een goedgekeurd beheersplan;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-d77919e2dd92b0c4e63bd22f",
+            "versionId": "1497983",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "6° erkend open erfgoed of onroerend erfgoed dat ontwikkeld wordt tot open erfgoed volgens het ontwikkelingstraject in het beheersplan, vermeld in artikel 8.1.4."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-d77919e2dd92b0c4e63bd22f",
+            "versionId": "1497983",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "In het eerste lid, 2° wordt verstaan onder publieksfunctie: openstaan voor het publiek of bedoeld zijn voor gemeenschappelijk gebruik, ook al is de toegang beperkt tot een of meer welbepaalde categorieën van personen, met uitzondering van de zones die alleen toegankelijk zijn voor werknemers."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-1c8418d57d659b261990bdb2",
+            "versionId": "1361427",
+            "versionStart": "2019-01-01",
+            "versionEnd": "",
+            "quote": "Voor de verhoogde erfgoedpremie voor erkend of te ontwikkelen open erfgoed, vermeld in artikel 11.2.10, eerste lid, 6°, gelden de volgende bijkomende voorwaarden:"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-f4a8fd9f820797d657e666aa",
+            "versionId": "1553531",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "2° het totaalbudget en in voorkomend geval, afwijkende premiepercentages;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-80513826d57eb928397caffd",
+            "versionId": "1413719",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Bij de standaardprocedure, vermeld in onderafdeling 8 en 9, wordt maximaal 250.000 euro, exclusief btw, van de aanvaarde kostenraming in aanmerking genomen."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-80513826d57eb928397caffd",
+            "versionId": "1413719",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "De minister kan na mededeling aan de Vlaamse Regering beslissen om het maximale bedrag van de aanvaarde kostenraming, vermeld in het eerste lid, te verlagen. Het bedrag van de aanvaarde kostenraming kan niet lager zijn dan 50.000 euro, exclusief btw."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-80513826d57eb928397caffd",
+            "versionId": "1413719",
+            "versionStart": "2020-12-15",
+            "versionEnd": "",
+            "quote": "Voor ontvankelijke premieaanvragen die ingediend zijn vóór de beslissing tot verlaging of wijziging, wordt het bedrag van de maximale aanvaarde kostenraming toegepast dat gold voor de verlaging of wijziging."
+          }
+        ],
+        "actor": {
+          "text": "Beneficiary of a heritage premium for property in one of the six listed categories",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        "action": {
+          "text": "Receives an increased heritage premium of 60% of the accepted cost estimate, excluding VAT, for the management of the property or for works or services to or in it.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The property falls in at least one of six alternative categories: (1) protected monuments intended for a recognised religion, but Roman Catholic buildings other than cathedrals only if a current church policy plan designates them for a use other than worship (valorisation, shared use, secondary use or a new use); (2) protected property owned by a municipality, autonomous municipal company, OCMW, welfare association or housing company that has a public function, unless its main use is commercial or another use that generates economic returns; a building intended for worship must also meet the conditions of category 1; (3) educational buildings; (4) mills protected as a monument that are able to grind and are open to the public; (5) ZEN heritage as stated in an approved management plan; (6) recognised open heritage, or heritage being developed into open heritage along the development path in the management plan.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "Public function in category 2 means open to the public or meant for common use, even if access is limited to one or more specific categories of persons. Zones accessible only to employees do not count.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "For open heritage (category 6), the additional conditions of article 11.2.11 also apply.",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For a heritage premium via call, the call may set different premium percentages.",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "60% of the accepted cost estimate, excluding VAT.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Under the standard procedure, at most EUR 250,000, excluding VAT, of the accepted cost estimate counts. The minister may lower this maximum, but not below EUR 50,000, excluding VAT. Admissible applications filed before such a decision keep the earlier maximum.",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "limitations": [
+          "Draft reading of archived Article 11.2.10. (Codex version 1497983; publisher start 2025-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "No ministerial decision that lowers the maximum cost estimate is archived, so the maximum now in use is UNKNOWN. The decree of 20 December 2024 behind the version of 1 January 2025, with its transitional articles, is not archived; the rule for applications filed before 2025 is UNKNOWN. The quoted article 11.2.27/2 is the version from 3 December 2026; whether earlier calls could also set different percentages was not checked.",
+          "Article 11.2.11 also provides for repayment if the open-heritage conditions are not met; that rule is not stated here. The difference in cost base between the two procedures is in lk-89c13456-a739-4959-83cc-033e6f04e107. Negative scenario: a protected town hall let mainly as a commercial venue is outside category 2.",
+          "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the six categories with their restrictions, the definition of public function, the possible different percentages in a call and the maximum cost estimate under the standard procedure were added. Not split: one rate with alternative categories."
+        ],
+        "review": null
+      },
+      "lk-7ead6225-7e4d-4f14-8443-9165860f1e19": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7ead6225-7e4d-4f14-8443-9165860f1e19",
+        "kind": "obligation",
+        "title": "Heritage operating subsidy (article 10.1.44): substantive and financial reports with the request for the balance",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "De begunstigde van de werkingssubsidie, vermeld in artikel 10.1.44, eerste lid, dient bij het opvragen van het subsidiesaldo, vermeld in artikel 10.1.51, de volgende rapporten in bij het agentschap over het gebruik van de subsidie:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "1° een inhoudelijk rapport met daarin minstens de volgende elementen:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "a) een overzicht van de gesubsidieerde activiteiten;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "b) een verantwoording die aantoont dat de doelstellingen en de indicatoren die zijn opgenomen in het toekenningsbesluit, vermeld in 10.1.48, zijn behaald, met een duidelijke toelichting bij de doelstellingen en indicatoren die niet zijn behaald;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "2° een financieel rapport met daarin minstens de volgende elementen:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "a) een gedetailleerde financiële afrekening;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "b) een staat van de werkelijke inkomsten die betrekking hebben op de gesubsidieerde activiteiten;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "c) als de begunstigde voor dezelfde gesubsidieerde activiteiten ook subsidies van andere overheden ontvangt, worden die in dit rapport opgenomen;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "d) bijkomende stavingstukkenstukken als het agentschap die opvraagt."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-heritage-government-decree-2014",
+            "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+            "passageId": "p-b798339e976fafd3154c55f9",
+            "versionId": "1553527",
+            "versionStart": "2026-12-03",
+            "versionEnd": "",
+            "quote": "De minister kan in het toekenningsbesluit, vermeld in artikel 10.1.48, specifieke modaliteiten voor de rapportering, het toezicht en de evaluatie van de subsidie bepalen. De minister kan ook tussentijdse rapportering opvragen."
+          }
+        ],
+        "actor": {
+          "text": "Beneficiary of an operating subsidy under article 10.1.44, first paragraph",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Submits two reports on the use of the subsidy to the agency. The substantive report contains at least an overview of the subsidised activities and a justification showing that the objectives and indicators of the award decision were met, with a clear explanation of those that were not met. The financial report contains at least a detailed financial account, a statement of the actual income relating to the subsidised activities, any subsidies received from other authorities for the same activities, and further supporting documents if the agency asks for them.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The beneficiary requests the balance of the subsidy (article 10.1.51).",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The award decision may set specific reporting rules, and the minister may also ask for interim reports.",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "With the request for the balance. The article gives no calendar date.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 10.1.52. (Codex version 1553527; publisher start 2026-12-03T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "The decree that inserted this version from 3 December 2026, with its transitional articles, is not archived. Whether an operating subsidy awarded before that date falls under this article is UNKNOWN. The specific reporting rules depend on the award decision. Negative scenario: a request for an advance does not trigger these two reports under this article.",
+          "LR5 improvement 2026-12-23: after the Opus review claude-20261223-rv2c, the minimum content of the financial report (point 2°), the explanation of unmet objectives and indicators, and the possible further reporting rules and interim reports were added. Not split: two parts of one report duty with one actor and one trigger."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+  "createdAt": "2026-12-23T12:36:31Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
