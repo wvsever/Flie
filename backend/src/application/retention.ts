@@ -383,6 +383,7 @@ export async function sweepOldRecords(
       (plans?.crewMessages ?? 0) +
       (plans?.siteDiaryEntries ?? 0) +
       (plans?.weatherStops ?? 0) +
+      (plans?.weekendNotices ?? 0) +
       (plans?.economicNotices ?? 0) >
       0 ||
     (workOrders?.workOrders ?? 0) > 0 ||

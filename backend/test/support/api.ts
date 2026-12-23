@@ -42,6 +42,7 @@ export async function resetDatabase(): Promise<void> {
       'crew_message_versions',
       'crew_messages',
       'site_diary_entries',
+      'weekend_work_notices',
       'weather_stop_changes',
       'weather_stop_workers',
       'weather_stops',

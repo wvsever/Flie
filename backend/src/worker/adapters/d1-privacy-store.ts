@@ -93,6 +93,16 @@ const SECTIONS: readonly {
           WHERE t.recorded_by = ?1 ORDER BY t.stop_date, t.stopped_at`,
   },
   {
+    // Letters on weekend work the person recorded (BC22, ADR 0044): no worker is named in them.
+    name: 'weekendNoticesRecorded',
+    by: 'user',
+    sql: `SELECT n.letter_id AS id, s.label AS worksite, n.work_date AS date,
+            n.notified_on AS notifiedOn, n.notified_to AS notifiedTo, n.ground,
+            n.recorded_at AS recordedAt
+          FROM weekend_work_notices n JOIN worksites s ON s.id = n.worksite_id
+          WHERE n.recorded_by = ?1 ORDER BY n.work_date, n.letter_id`,
+  },
+  {
     name: 'rateLimitRefusals',
     by: 'user',
     sql: `SELECT minute FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1 ORDER BY minute`,

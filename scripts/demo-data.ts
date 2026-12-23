@@ -1536,6 +1536,30 @@ async function crewEconomicUnemployment(): Promise<number> {
   return planned.reduce((sum, worker) => sum + worker.days, 0);
 }
 
+/**
+ * A letter to the social inspector for a Saturday two weeks ago at the Gent site (BC22, ADR 0044
+ * amendment of 23 December 2026), with an invented office. Next Saturday's shift is outside the
+ * work rules too and has no letter yet, so Weekend and public-holiday work shows it as due and
+ * fills in the address used here. Nothing is sent anywhere.
+ */
+async function weekendLetter(): Promise<boolean> {
+  const saturday = addDays(thisMonday, -9);
+  const letter = await api<{ days: readonly { date: string }[] }>(
+    'admin',
+    'POST',
+    '/working-time/weekend-notices',
+    {
+      id: randomUUID(),
+      worksiteId: siteIds.ghent,
+      notifiedOn: addDays(saturday, -2),
+      notifiedTo: text.weekendNotice.to,
+      ground: text.weekendNotice.ground,
+      days: [{ date: saturday, kind: 'saturday', startsAt: '07:00', endsAt: '15:00', crew: 2 }],
+    },
+  );
+  return letter.days.length === 1;
+}
+
 /** Next week's Saturday, planned outside the hours the work rules state (BC41). */
 const workRulesSaturday = addDays(thisMonday, 12);
 
@@ -3827,6 +3851,9 @@ const DATE_COLUMNS = new Set([
   // Site diary entries (BC7).
   'diary_date',
   'stop_date',
+  // Letters on weekend work (BC22): the day of work and the day of the letter.
+  'work_date',
+  'notified_on',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -3876,6 +3903,8 @@ const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
 };
 /** `_at` columns that hold a local clock time (HH:MM), which never moves. */
 const CLOCK_TIMES = new Set([
+  'weekend_work_notices.starts_at',
+  'weekend_work_notices.ends_at',
   'shifts.starts_at',
   'shifts.ends_at',
   'absences.starts_at',
@@ -4104,6 +4133,7 @@ async function main(): Promise<void> {
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
     const stopped = await weatherStop();
+    const letterRecorded = await weekendLetter();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -4335,6 +4365,10 @@ async function main(): Promise<void> {
       [
         'work rules hours: Monday to Friday recorded, next Saturday planned outside them',
         workRulesNote,
+      ],
+      [
+        'weekend work: a letter to the inspector recorded, next Saturday still without one',
+        letterRecorded && workRulesNote,
       ],
       [
         'joint committee: 124 for manual workers this year, nothing for other staff; the crew manual, a site manager other staff',

@@ -137,6 +137,9 @@ export type RouteId =
   | 'workingTimeArrangements.list'
   | 'workingTimeArrangements.add'
   | 'workingTimeArrangement.remove'
+  | 'weekendNotices.list'
+  | 'weekendNotices.add'
+  | 'weekendNotice.remove'
   | 'workRulesHours.list'
   | 'workRulesHours.add'
   | 'workRulesHours.remove'
@@ -715,6 +718,12 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/working-time/arrangements/:id',
     methods: { DELETE: 'workingTimeArrangement.remove' },
   },
+  // Letters to the social inspector on weekend and public-holiday work (BC22, ADR 0044).
+  {
+    path: '/working-time/weekend-notices',
+    methods: { GET: 'weekendNotices.list', POST: 'weekendNotices.add' },
+  },
+  { path: '/working-time/weekend-notices/:id', methods: { DELETE: 'weekendNotice.remove' } },
   // The hours the company's work rules state (BC41, ADR 0063).
   {
     path: '/working-time/work-rules',

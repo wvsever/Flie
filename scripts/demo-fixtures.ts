@@ -297,6 +297,8 @@ export interface DemoText {
   readonly saturdayAgreementKept: string;
   /** Where the work rules are kept, for the hours they state (BC41). */
   readonly workRulesKept: string;
+  /** A letter on Saturday work (BC22), to an invented inspection office. */
+  readonly weekendNotice: { readonly to: string; readonly ground: string };
   readonly overtimeAgreementKept: string;
   readonly noPhone: string;
   readonly reopenReason: string;
@@ -519,6 +521,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     saturdaySheet: 'Zaterdagvoormiddag, ingevoerd van het weekblad.',
     saturdayAgreementKept: 'Getekend exemplaar in de werfkeet in Gent',
     workRulesKept: 'Arbeidsreglement op kantoor en in elke werfkeet',
+    weekendNotice: {
+      to: 'Sociale inspectie (demo)\nVoorbeeldstraat 1\n9000 Gent',
+      ground:
+        'Koninklijk besluit nr. 213 van 26 september 1983, art. 7, § 2: zaterdaguren in de bouw',
+    },
     overtimeAgreementKept: 'Personeelsdossier, map op kantoor',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
@@ -720,6 +727,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     saturdaySheet: 'Samedi matin, encodé depuis la feuille de semaine.',
     saturdayAgreementKept: 'Exemplaire signé dans la baraque de chantier à Gand',
     workRulesKept: 'Règlement de travail au bureau et dans chaque baraque de chantier',
+    weekendNotice: {
+      to: 'Inspection sociale (démo)\nRue de l’Exemple 1\n9000 Gand',
+      ground:
+        'Arrêté royal n° 213 du 26 septembre 1983, art. 7, § 2 : heures du samedi dans la construction',
+    },
     overtimeAgreementKept: 'Dossier du personnel, classeur au bureau',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',

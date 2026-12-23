@@ -6191,6 +6191,66 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /working-time/weekend-notices:
+    get:
+      operationId: listWeekendNotices
+      summary: Letters to the social inspector on weekend and public-holiday work (administrators, BC22).
+      description: >-
+        The letters the office recorded that name a day from `from` to `to` (at most 500 days), each
+        with all its days, the latest recorded first (royal decree of 30 May 1960, art. 2). Flie
+        sends none; the browser words the deadline from the plan and nothing is refused.
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: The letters.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notices]
+                properties:
+                  notices:
+                    type: array
+                    items: { $ref: '#/components/schemas/WeekendNotice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWeekendNotice
+      summary: Record a letter on weekend or public-holiday work (administrators, BC22).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. No worker is named, only how many were planned.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NewWeekendNotice' }
+      responses:
+        '200':
+          description: A replay of the same letter.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WeekendNotice' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WeekendNotice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /working-time/weekend-notices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeWeekendNotice
+      summary: Remove a letter recorded by mistake, for all its days (administrators, BC22).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /working-time/work-rules:
     get:
       operationId: listWorkRulesHours
@@ -10436,7 +10496,54 @@ components:
         startsOn: { type: string, format: date }
     WorkingTimeArrangementKind:
       type: string
-      enum: [normal-week, nine-hour-day, overtime-agreement, saturday-agreement]
+      description: >-
+        The three "in-rules" kinds are the company's: work on that kind of day is a regime in the
+        work rules, so the browser asks for no letter (Act of 6 April 1960, art. 5).
+      enum:
+        [
+          normal-week,
+          nine-hour-day,
+          overtime-agreement,
+          saturday-agreement,
+          saturday-in-rules,
+          sunday-in-rules,
+          holiday-in-rules,
+        ]
+    WeekendNoticeDay:
+      type: object
+      required: [date, kind, startsAt, endsAt, crew]
+      properties:
+        date: { type: string, format: date }
+        kind:
+          type: string
+          enum: [saturday, sunday, public-holiday]
+          description: Saturday and Sunday must match the date; a public holiday can be any day.
+        startsAt: { type: string, description: The first planned start, HH:MM. }
+        endsAt: { type: string, description: The last planned end, HH:MM. }
+        crew: { type: integer, minimum: 1, maximum: 5000 }
+    NewWeekendNotice:
+      type: object
+      required: [id, worksiteId, notifiedOn, notifiedTo, ground, days]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        notifiedOn: { type: string, format: date, description: Not after today. }
+        notifiedTo: { type: string, minLength: 1, maxLength: 300 }
+        ground: { type: string, minLength: 1, maxLength: 300 }
+        days:
+          type: array
+          minItems: 1
+          maxItems: 14
+          items: { $ref: '#/components/schemas/WeekendNoticeDay' }
+    WeekendNotice:
+      allOf:
+        - $ref: '#/components/schemas/NewWeekendNotice'
+        - type: object
+          required: [siteLabel, recordedByName, recordedAt]
+          properties:
+            siteLabel: { type: string }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
     WorkingTimeArrangement:
       type: object
       required: [id, kind, workerId, startsOn, endsOn, weeklyMinutes, reference]
@@ -10503,6 +10610,10 @@ components:
         catchUpRest:
           type: boolean
           description: Marked by an administrator as a catch-up rest day (BC22, ADR 0044); false for days of a request.
+        constructionCatchUp:
+          type: boolean
+          enum: [true]
+          description: Present when the request was approved as construction catch-up rest (ADR 0024).
         kind:
           $ref: '#/components/schemas/AbsenceKind'
     AbsenceKind:

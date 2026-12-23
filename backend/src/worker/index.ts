@@ -72,6 +72,8 @@ import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
 import * as weatherStops from '../application/weather-stops';
 import { D1WeatherStopStore } from './adapters/d1-weather-stop-store';
+import * as weekendWork from '../application/weekend-work';
+import { D1WeekendNoticeStore } from './adapters/d1-weekend-notice-store';
 import * as groundWorks from '../application/ground-works';
 import { D1GroundWorksStore } from './adapters/d1-ground-works-store';
 import * as projectLinks from '../application/project-links';
@@ -280,6 +282,7 @@ interface Context {
     SnagDeps &
     groundWorks.GroundWorksDeps &
     weatherStops.WeatherStopDeps &
+    weekendWork.WeekendNoticeDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
@@ -1830,6 +1833,31 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
     (c) => workingTimeArrangements.removeArrangement(arrangementDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  // Letters on weekend and public-holiday work (amendment of 23 December 2026).
+  'weekendNotices.list': siteRead(
+    (c) =>
+      weekendWork.listNotices(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (value) => value,
+  ),
+  'weekendNotices.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await weekendWork.addNotice(c.sites, c.actor, body);
+      return respond(
+        c,
+        result,
+        (value) => value.notice,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'weekendNotice.remove': siteRead(
+    (c) => weekendWork.removeNotice(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** The hours the company's work rules state, from a date (BC41, ADR 0063). */
@@ -3047,6 +3075,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     crewMessages: new D1CrewMessageStore(env.DB),
     siteDiary: new D1SiteDiaryStore(env.DB),
     weatherStops: new D1WeatherStopStore(env.DB),
+    weekendNotices: new D1WeekendNoticeStore(env.DB),
     snags: new D1SnagStore(env.DB),
     groundWorks: new D1GroundWorksStore(env.DB),
     photos: new D1PhotoStore(env.DB),

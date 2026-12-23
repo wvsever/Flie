@@ -253,6 +253,13 @@ describe('construction catch-up rest (ADR 0024 amendment of 5 December 2026)', (
       constructionCatchUp: true,
       version: 2,
     });
+    // The plan carries the mark, so the catch-up rest page does not count the day (ADR 0044).
+    const plan = await json<{ absences: Record<string, unknown>[] }>(
+      await call(`/api/v1/plan?from=${inDays(40)}&to=${inDays(40)}`, { cookie: admin }),
+    );
+    expect(plan.absences).toEqual([
+      expect.objectContaining({ category: 'compensatory-rest', constructionCatchUp: true }),
+    ]);
     const cancelled = await act(
       admin,
       { ...rest, version: 2 },

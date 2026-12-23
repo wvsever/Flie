@@ -29,6 +29,7 @@ interface AbsenceRow {
   request_id: string | null;
   category: AbsenceCategory | null;
   catch_up_rest: number;
+  construction_catch_up: number | null;
   kind: 'other' | 'economic_unemployment';
 }
 interface RevisionRow {
@@ -60,6 +61,7 @@ const toAbsence = (r: AbsenceRow): Absence => ({
   requestId: r.request_id,
   category: r.category,
   catchUpRest: r.catch_up_rest === 1,
+  ...(r.construction_catch_up === 1 ? { constructionCatchUp: true as const } : {}),
   kind: r.kind === 'economic_unemployment' ? 'economic-unemployment' : 'other',
 });
 const toRevision = (r: RevisionRow): ScheduleRevision => ({
@@ -94,8 +96,8 @@ const toEntry = (r: CalendarRow): CalendarEntry => ({
   ...(r.region === null ? {} : { region: r.region }),
 });
 
-/** Absences with the category of the request they come from, if any. */
-const ABSENCES = `SELECT a.*, r.category FROM absences a
+/** Absences with the category and rest mark of the request they come from, if any. */
+const ABSENCES = `SELECT a.*, r.category, r.construction_catch_up FROM absences a
   LEFT JOIN absence_requests r ON r.id = a.request_id`;
 
 const isDuplicate = (error: unknown): boolean =>

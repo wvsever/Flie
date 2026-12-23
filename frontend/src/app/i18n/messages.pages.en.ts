@@ -319,8 +319,11 @@ export const pagesEn = {
   'catchUp.overdue': 'Overdue',
   'catchUp.granted': 'Given on {date}',
   'catchUp.unsettled': 'Not settled',
+  'catchUp.constructionTitle': 'Construction catch-up rest',
+  'catchUp.constructionHint':
+    'Approved under royal decree no. 213 or a PC 124 agreement on working-time reduction. It does not count as rest for Sunday or public-holiday work.',
   'catchUp.source':
-    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule, and does not count construction catch-up rest under royal decree no. 213. When the contract was suspended, for example by illness, rest for holiday work is due within six weeks after the suspension ends, and before the end of a notice period (Public Holidays Act, art. 11); Flie does not see this, so check an overdue line first. For a part-time worker the rest equals the time actually worked on the holiday (royal decree of 18 April 1974, art. 1bis). The employer tells the official the King designates within eight days after the holiday, and before the rest is given (Public Holidays Act, art. 13 § 3).',
+    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule. Construction catch-up rest is listed apart. When the contract was suspended, for example by illness, rest for holiday work is due within six weeks after the suspension ends, and before the end of a notice period (Public Holidays Act, art. 11); Flie does not see this, so check an overdue line first. For a part-time worker the rest equals the time actually worked on the holiday (royal decree of 18 April 1974, art. 1bis). The employer tells the official the King designates within eight days after the holiday, and before the rest is given (Public Holidays Act, art. 13 § 3).',
   'timesheets.yearlyLink': 'Yearly hours (construction): Saturday hours and hours above the limits',
   'arrangements.yearlyLink':
     'Yearly hours (construction): the counts of royal decree no. 213 for this year',
@@ -431,6 +434,15 @@ export const pagesEn = {
     "The worker's written agreement to work voluntary overtime, at most 360 hours a calendar year since 1 April 2026 (Labour Act, art. 25bis). The notes above 8 and 40 hours name it.",
   'arrangements.hint.saturday-agreement':
     "The worker's written, voluntary agreement to work on Saturdays, kept on site, at most 96 hours a year (royal decree no. 213, art. 7 § 2, blue-collar workers in construction). It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
+  'arrangements.kind.saturday-in-rules': 'Saturday work in the work rules',
+  'arrangements.kind.sunday-in-rules': 'Sunday work in the work rules',
+  'arrangements.kind.holiday-in-rules': 'Public-holiday work in the work rules',
+  'arrangements.hint.saturday-in-rules':
+    'Your work rules provide for this work, so no letter to the social inspector is needed (Act of 6 April 1960, art. 5). Keep the work rules available on site. It does not replace the derogation itself.',
+  'arrangements.hint.sunday-in-rules':
+    'Your work rules provide for this work, so no letter to the social inspector is needed (Act of 6 April 1960, art. 5). Keep the work rules available on site. It does not replace the derogation itself.',
+  'arrangements.hint.holiday-in-rules':
+    'Your work rules provide for this work, so no letter to the social inspector is needed (Act of 6 April 1960, art. 5). Keep the work rules available on site. It does not replace the derogation itself.',
   'arrangements.worker': 'Worker',
   'arrangements.workerChoose': 'Choose a worker',
   'arrangements.unknownWorker': 'a former worker',
@@ -511,6 +523,73 @@ export const pagesEn = {
   'planWorkRules.planned':
     'Planned time runs from start to end, without breaks. Advice only: the plan still publishes.',
   'planWorkRules.settingsLink': 'Hours in the work rules',
+  // Weekend and holiday work, and notes from the plan (BC22, ADR 0044).
+  'planTime.title': 'Working time in this plan',
+  'planTime.letterLink': 'Write the letter or say that the work rules cover it',
+  'planTime.workers': 'Notes for {n} workers',
+  'planTime.next.ceiling':
+    'The planned length, breaks included, is above the ceiling of the Labour Act, art. 27. Above it is allowed only in cases such as an accident or urgent work on machines. Check the breaks or change the plan.',
+  'planTime.source':
+    'Advice from the plan; the plan still publishes. The rest before Monday’s first shift is not checked here. Labour Act of 16 March 1971, Public Holidays Act of 4 January 1974 and Act of 6 April 1960, as read by the project; not checked by a specialist.',
+  'weekendWork.title': 'Weekend and public-holiday work',
+  'weekendWork.intro':
+    'Construction work on a Saturday, Sunday or public holiday that your work rules do not provide for must be announced by letter to the social inspector. Flie fills in the letter from the plan. You print and send it.',
+  'weekendWork.none':
+    'No Saturday, Sunday or public-holiday work is planned in the last two weeks or the next four.',
+  'weekendWork.planned': 'Workers: {n} · {from} to {to}',
+  'weekendWork.covered': 'Covered by the work rules. Keep them available on site.',
+  'weekendWork.notified': 'Notified on {date}',
+  'weekendWork.due': 'Notice to the social inspector due by {date}',
+  'weekendWork.afterStart':
+    'No notice recorded. If the day before was not possible, it is due within 24 hours after the start: by {date} at {time}',
+  'weekendWork.missed':
+    'No notice recorded. The last moment was {date} at {time}. If you did send a letter, record it with its date.',
+  'weekendWork.changed':
+    'The plan now has more workers or longer hours than the letter. Consider a new letter.',
+  'weekendWork.write': 'Write the letter',
+  'weekendWork.inRules': 'Covered by the work rules',
+  'weekendWork.inRulesSaved':
+    'Recorded: {kind} is in the work rules from this date. You can change it under Working-time arrangements.',
+  'weekendWork.printAgain': 'Print again',
+  'weekendWork.remove': 'Remove the notice',
+  'weekendWork.removed': 'Notice removed for every day of the letter.',
+  'weekendWork.suggestion':
+    'Letters this year for {kind}: {n}. If you put this work in your work rules and keep them available on site, no letter is needed (Act of 6 April 1960, art. 5).',
+  'weekendWork.kind.saturday': 'Saturday work',
+  'weekendWork.kind.sunday': 'Sunday work',
+  'weekendWork.kind.public-holiday': 'public-holiday work',
+  'weekendWork.letter': 'Letter to the social inspector',
+  'weekendWork.to': 'Social inspector of the district of the works',
+  'weekendWork.toHint':
+    'Name of the office and its address. Flie fills in the last one you used for this site, or for another site.',
+  'weekendWork.ground': 'Why the work may be done on this day',
+  'weekendWork.groundHint':
+    'Name the derogation you rely on. Pick an example or type your own; Flie does not check whether it applies.',
+  'weekendWork.ground.saturday-hours':
+    'Royal decree no. 213 of 26 September 1983, art. 7, § 2: Saturday hours in construction',
+  'weekendWork.ground.more-work':
+    'Labour Act of 16 March 1971, art. 25: extraordinary increase of work, with the permission it requires',
+  'weekendWork.ground.urgent':
+    'Labour Act of 16 March 1971, art. 26: accident, urgent work on machines or equipment, or unforeseen necessity',
+  'weekendWork.ground.sunday':
+    'Labour Act of 16 March 1971, art. 12: work that may be done on a Sunday',
+  'weekendWork.ground.holiday':
+    'Public Holidays Act of 4 January 1974, art. 10: work allowed because it may be done on a Sunday',
+  'weekendWork.on': 'Date of the letter',
+  'weekendWork.language':
+    'Switch Flie to Dutch or French first: the letter uses the language of your screen.',
+  'weekendWork.record': 'Print the letter and record the notice',
+  'weekendWork.recordHint':
+    'Flie sends nothing. The texts read do not say whether e-mail counts as a letter.',
+  'weekendWork.recorded': 'Recorded: notified on {date}. Now send the printed letter.',
+  'weekendWork.subject': 'Notice of construction works on a Saturday, Sunday or public holiday',
+  'weekendWork.body':
+    'Under article 5 of the Act of 6 April 1960 and article 2 of the royal decree of 30 May 1960, we inform you that works will be or were carried out at this site on the following days:',
+  'weekendWork.letterDay': '{date}, from {from} to {to}, number of workers: {n}',
+  'weekendWork.letterGround': 'Derogation relied on: {ground}',
+  'weekendWork.sign': 'Name and signature:',
+  'weekendWork.source':
+    'Act of 6 April 1960 on construction works, arts. 4 and 5, and royal decree of 30 May 1960, art. 2, as read by the project; not checked by a specialist. The Act covers the works it lists, from ground works to metal construction. An employer without work rules available on site cannot rely on a derogation. Only planned shifts are shown, not recorded time without a planned shift.',
   'committees.back': 'Settings',
   'committees.title': 'Joint committee',
   'committees.linkHint': 'the committee your social secretariat uses, per staff group',

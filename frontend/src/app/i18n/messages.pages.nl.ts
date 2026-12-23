@@ -321,8 +321,11 @@ export const pagesNl: PageMessages = {
   'catchUp.overdue': 'Te laat',
   'catchUp.granted': 'Gegeven op {date}',
   'catchUp.unsettled': 'Niet geregeld',
+  'catchUp.constructionTitle': 'Bouwinhaalrust',
+  'catchUp.constructionHint':
+    'Goedgekeurd op grond van koninklijk besluit nr. 213 of een akkoord van PC 124 over arbeidsduurvermindering. Ze telt niet als rust voor zondags- of feestdagwerk.',
   'catchUp.source':
-    'Arbeidswet van 16 maart 1971, art. 16, en Feestdagenwet van 4 januari 1974, art. 11, zoals het project ze las; niet nagekeken door een specialist. Flie weet niet of een afwijking of een sectorakkoord een andere regel oplegt, en telt geen bouwinhaalrust onder koninklijk besluit nr. 213. Werd de overeenkomst geschorst, bijvoorbeeld door ziekte, dan is de inhaalrust voor arbeid op een feestdag verschuldigd binnen zes weken na het einde van de schorsing, en vóór het einde van een opzeggingstermijn (Feestdagenwet, art. 11); Flie ziet dat niet, dus kijk een te late regel eerst na. Voor een deeltijdse werknemer is de inhaalrust gelijk aan de werkelijke duur van de arbeid op de feestdag (koninklijk besluit van 18 april 1974, art. 1bis). De werkgever verwittigt de door de Koning aangewezen ambtenaar uiterlijk acht dagen na de feestdag, en vóór de inhaalrust verleend wordt (Feestdagenwet, art. 13 § 3).',
+    'Arbeidswet van 16 maart 1971, art. 16, en Feestdagenwet van 4 januari 1974, art. 11, zoals het project ze las; niet nagekeken door een specialist. Flie weet niet of een afwijking of een sectorakkoord een andere regel oplegt. Bouwinhaalrust staat apart. Werd de overeenkomst geschorst, bijvoorbeeld door ziekte, dan is de inhaalrust voor arbeid op een feestdag verschuldigd binnen zes weken na het einde van de schorsing, en vóór het einde van een opzeggingstermijn (Feestdagenwet, art. 11); Flie ziet dat niet, dus kijk een te late regel eerst na. Voor een deeltijdse werknemer is de inhaalrust gelijk aan de werkelijke duur van de arbeid op de feestdag (koninklijk besluit van 18 april 1974, art. 1bis). De werkgever verwittigt de door de Koning aangewezen ambtenaar uiterlijk acht dagen na de feestdag, en vóór de inhaalrust verleend wordt (Feestdagenwet, art. 13 § 3).',
   'timesheets.yearlyLink': 'Uren per jaar (bouw): zaterdaguren en uren boven de grenzen',
   'arrangements.yearlyLink':
     'Uren per jaar (bouw): de tellingen van koninklijk besluit nr. 213 voor dit jaar',
@@ -437,6 +440,15 @@ export const pagesNl: PageMessages = {
     'Het schriftelijk akkoord van de werknemer om vrijwillige overuren te presteren, hoogstens 360 uur per kalenderjaar sinds 1 april 2026 (Arbeidswet, art. 25bis). De opmerkingen boven 8 en 40 uur noemen het.',
   'arrangements.hint.saturday-agreement':
     'Het schriftelijk, vrijwillig akkoord van de werknemer om op zaterdag te werken, bewaard op de werf, hoogstens 96 uur per jaar (koninklijk besluit nr. 213, art. 7 § 2, arbeiders in de bouw). Het vervangt niet het akkoord van de vakbondsafvaardiging of het protocol van toetreding, noch de drie opgesomde gevallen.',
+  'arrangements.kind.saturday-in-rules': 'Zaterdagwerk in het arbeidsreglement',
+  'arrangements.kind.sunday-in-rules': 'Zondagswerk in het arbeidsreglement',
+  'arrangements.kind.holiday-in-rules': 'Feestdagwerk in het arbeidsreglement',
+  'arrangements.hint.saturday-in-rules':
+    'Uw arbeidsreglement voorziet dit werk, dus is geen brief aan de sociaal inspecteur nodig (wet van 6 april 1960, art. 5). Hou het arbeidsreglement beschikbaar op de werf. Dit vervangt de afwijking zelf niet.',
+  'arrangements.hint.sunday-in-rules':
+    'Uw arbeidsreglement voorziet dit werk, dus is geen brief aan de sociaal inspecteur nodig (wet van 6 april 1960, art. 5). Hou het arbeidsreglement beschikbaar op de werf. Dit vervangt de afwijking zelf niet.',
+  'arrangements.hint.holiday-in-rules':
+    'Uw arbeidsreglement voorziet dit werk, dus is geen brief aan de sociaal inspecteur nodig (wet van 6 april 1960, art. 5). Hou het arbeidsreglement beschikbaar op de werf. Dit vervangt de afwijking zelf niet.',
   'arrangements.worker': 'Werknemer',
   'arrangements.workerChoose': 'Kies een werknemer',
   'arrangements.unknownWorker': 'een voormalige werknemer',
@@ -520,6 +532,73 @@ export const pagesNl: PageMessages = {
   'planWorkRules.planned':
     'Geplande tijd loopt van begin tot einde, zonder pauzes. Enkel advies: de planning wordt gewoon gepubliceerd.',
   'planWorkRules.settingsLink': 'Uren in het arbeidsreglement',
+  // Weekend and holiday work, and notes from the plan (BC22, ADR 0044).
+  'planTime.title': 'Arbeidstijd in deze planning',
+  'planTime.letterLink': 'Schrijf de brief of geef aan dat het arbeidsreglement dit regelt',
+  'planTime.workers': 'Opmerkingen voor {n} werknemers',
+  'planTime.next.ceiling':
+    'De geplande duur, pauzes inbegrepen, ligt boven de grens van de Arbeidswet, art. 27. Daarboven mag alleen in gevallen zoals een ongeval of dringend werk aan machines. Controleer de pauzes of wijzig de planning.',
+  'planTime.source':
+    'Advies op basis van de planning; publiceren blijft mogelijk. De rust vóór de eerste dienst van maandag wordt hier niet nagekeken. Arbeidswet van 16 maart 1971, Feestdagenwet van 4 januari 1974 en wet van 6 april 1960, zoals het project ze leest; niet nagekeken door een specialist.',
+  'weekendWork.title': 'Weekend- en feestdagwerk',
+  'weekendWork.intro':
+    'Bouwwerk op een zaterdag, zondag of feestdag dat uw arbeidsreglement niet voorziet, moet u met een brief melden aan de sociaal inspecteur. Flie vult de brief in vanuit de planning. U drukt hem af en verstuurt hem.',
+  'weekendWork.none':
+    'Er is geen werk op zaterdag, zondag of een feestdag gepland in de voorbije twee of de volgende vier weken.',
+  'weekendWork.planned': 'Werknemers: {n} · {from} tot {to}',
+  'weekendWork.covered': 'Geregeld in het arbeidsreglement. Hou het beschikbaar op de werf.',
+  'weekendWork.notified': 'Gemeld op {date}',
+  'weekendWork.due': 'Melding aan de sociaal inspecteur uiterlijk op {date}',
+  'weekendWork.afterStart':
+    'Geen melding geregistreerd. Als het de dag vooraf niet kon, moet het binnen 24 uur na de start: uiterlijk op {date} om {time}',
+  'weekendWork.missed':
+    'Geen melding geregistreerd. Het laatste moment was {date} om {time}. Hebt u toch een brief verstuurd, registreer hem dan met zijn datum.',
+  'weekendWork.changed':
+    'De planning telt nu meer werknemers of langere uren dan de brief. Overweeg een nieuwe brief.',
+  'weekendWork.write': 'Brief schrijven',
+  'weekendWork.inRules': 'Staat in het arbeidsreglement',
+  'weekendWork.inRulesSaved':
+    'Geregistreerd: {kind} staat vanaf deze datum in het arbeidsreglement. U kunt dit wijzigen bij de arbeidstijdregelingen.',
+  'weekendWork.printAgain': 'Opnieuw afdrukken',
+  'weekendWork.remove': 'Melding verwijderen',
+  'weekendWork.removed': 'Melding verwijderd voor elke dag van de brief.',
+  'weekendWork.suggestion':
+    'Brieven dit jaar voor {kind}: {n}. Neemt u dit werk op in uw arbeidsreglement en houdt u het beschikbaar op de werf, dan is geen brief nodig (wet van 6 april 1960, art. 5).',
+  'weekendWork.kind.saturday': 'zaterdagwerk',
+  'weekendWork.kind.sunday': 'zondagswerk',
+  'weekendWork.kind.public-holiday': 'feestdagwerk',
+  'weekendWork.letter': 'Brief aan de sociaal inspecteur',
+  'weekendWork.to': 'Sociaal inspecteur van het district van de werken',
+  'weekendWork.toHint':
+    'Naam van de dienst en adres. Flie vult het laatste adres in dat u voor deze werf gebruikte, of voor een andere werf.',
+  'weekendWork.ground': 'Waarom er op deze dag gewerkt mag worden',
+  'weekendWork.groundHint':
+    'Noem de afwijking waarop u steunt. Kies een voorbeeld of typ zelf; Flie controleert niet of ze van toepassing is.',
+  'weekendWork.ground.saturday-hours':
+    'Koninklijk besluit nr. 213 van 26 september 1983, art. 7, § 2: zaterdaguren in de bouw',
+  'weekendWork.ground.more-work':
+    'Arbeidswet van 16 maart 1971, art. 25: buitengewone vermeerdering van werk, met de vereiste toelating',
+  'weekendWork.ground.urgent':
+    'Arbeidswet van 16 maart 1971, art. 26: ongeval, dringende arbeid aan machines of materieel, of onvoorziene noodzakelijkheid',
+  'weekendWork.ground.sunday':
+    'Arbeidswet van 16 maart 1971, art. 12: werk dat op zondag mag worden uitgevoerd',
+  'weekendWork.ground.holiday':
+    'Feestdagenwet van 4 januari 1974, art. 10: werk toegelaten omdat het op zondag mag worden uitgevoerd',
+  'weekendWork.on': 'Datum van de brief',
+  'weekendWork.language':
+    'Zet Flie eerst in het Nederlands of Frans: de brief gebruikt de taal van uw scherm.',
+  'weekendWork.record': 'Brief afdrukken en melding registreren',
+  'weekendWork.recordHint':
+    'Flie verstuurt niets. De gelezen teksten zeggen niet of e-mail als brief telt.',
+  'weekendWork.recorded': 'Geregistreerd: gemeld op {date}. Verstuur nu de afgedrukte brief.',
+  'weekendWork.subject': 'Kennisgeving van bouwwerken op een zaterdag, zondag of feestdag',
+  'weekendWork.body':
+    'Met toepassing van artikel 5 van de wet van 6 april 1960 en artikel 2 van het koninklijk besluit van 30 mei 1960 brengen wij u op de hoogte dat op deze werf op de volgende dagen werken worden of werden uitgevoerd:',
+  'weekendWork.letterDay': '{date}, van {from} tot {to}, aantal werknemers: {n}',
+  'weekendWork.letterGround': 'Ingeroepen afwijking: {ground}',
+  'weekendWork.sign': 'Naam en handtekening:',
+  'weekendWork.source':
+    'Wet van 6 april 1960 betreffende de uitvoering van bouwwerken, art. 4 en 5, en koninklijk besluit van 30 mei 1960, art. 2, zoals het project ze leest; niet nagekeken door een specialist. De wet geldt voor de werken die ze opsomt, van grondwerken tot metaalconstructie. Een werkgever zonder arbeidsreglement op de werf kan geen afwijking inroepen. Alleen geplande diensten staan hier, geen geregistreerde tijd zonder geplande dienst.',
   'committees.back': 'Instellingen',
   'committees.title': 'Paritair comité',
   'committees.linkHint': 'het comité dat je sociaal secretariaat gebruikt, per personeelsgroep',

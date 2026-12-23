@@ -54,6 +54,8 @@ export interface DeletedPlans {
   readonly siteDiaryEntries: number;
   /** Weather stops dated before the cutoff, with their crew and history (ADR 0091). */
   readonly weatherStops: number;
+  /** Letters on weekend work whose last day is before the cutoff (ADR 0044). */
+  readonly weekendNotices: number;
   /** Economic-unemployment notices whose last day is before the cutoff (BC42 Part B, ADR 0064). */
   readonly economicNotices: number;
   readonly auditEvents: number;

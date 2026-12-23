@@ -28,6 +28,9 @@ interface PlanAbsence {
   readonly date: string;
   readonly category: AbsenceCategory | null;
   readonly catchUpRest?: boolean;
+  /** Approved as construction catch-up rest (ADR 0024): not counted for Sunday or holiday work. */
+  readonly constructionCatchUp?: boolean;
+  readonly workerName: string;
 }
 
 /** Weeks of recorded time read: this one and the six before, the longest window (six weeks). */
@@ -77,6 +80,17 @@ const PLAN_SPAN = 62;
             <li class="muted">{{ i18n.t('catchUp.none') }}</li>
           }
         </ul>
+        @if (construction().length > 0) {
+          <section class="card" aria-labelledby="construction-rest" data-construction-rest>
+            <h2 id="construction-rest">{{ i18n.t('catchUp.constructionTitle') }}</h2>
+            <p class="small">{{ i18n.t('catchUp.constructionHint') }}</p>
+            <ul class="small">
+              @for (rest of construction(); track rest.workerId + rest.date) {
+                <li>{{ rest.workerName }} · {{ day(rest.date) }}</li>
+              }
+            </ul>
+          </section>
+        }
         <p class="muted small">{{ i18n.t('catchUp.source') }}</p>
       } @else {
         <p class="muted">{{ i18n.t('catchUp.loading') }}</p>
@@ -89,6 +103,8 @@ export class CatchUpRestPage implements OnInit {
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
   protected readonly lines = signal<RestOwed[] | null>(null);
+  /** Days of construction catch-up rest, named apart from the rest the ledger counts. */
+  protected readonly construction = signal<PlanAbsence[]>([]);
   protected readonly error = signal<string | null>(null);
   protected readonly counts = computed(() => {
     const lines = this.lines() ?? [];
@@ -146,9 +162,19 @@ export class CatchUpRestPage implements OnInit {
         for (let day = entry.startsOn; day <= entry.endsOn; day = shiftDays(day, 1))
           holidays.set(day, entry.name);
       }
-      const restDays: RestDay[] = plans
-        .flatMap((plan) => plan.absences)
-        .filter((a) => a.catchUpRest === true || a.category === 'compensatory-rest')
+      const absences = plans.flatMap((plan) => plan.absences);
+      const construction = absences.filter((a) => a.constructionCatchUp === true);
+      this.construction.set(
+        [...new Map(construction.map((a) => [`${a.workerId} ${a.date}`, a])).values()].sort(
+          (a, b) => a.date.localeCompare(b.date) || a.workerName.localeCompare(b.workerName),
+        ),
+      );
+      const restDays: RestDay[] = absences
+        .filter(
+          (a) =>
+            a.catchUpRest === true ||
+            (a.category === 'compensatory-rest' && a.constructionCatchUp !== true),
+        )
         .map((a) => ({ workerId: a.workerId, date: a.date }));
       // A rest day split in parts is one day.
       const unique = [...new Map(restDays.map((r) => [`${r.workerId} ${r.date}`, r])).values()];
@@ -160,7 +186,7 @@ export class CatchUpRestPage implements OnInit {
     }
   }
 
-  private day(date: string): string {
+  protected day(date: string): string {
     return new Intl.DateTimeFormat(this.i18n.locale(), {
       weekday: 'long',
       day: 'numeric',

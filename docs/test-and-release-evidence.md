@@ -43,3 +43,4 @@
 | [EV-d02f4257-51e8-49d7-8dca-2c06d89a39a5](test-and-release-evidence-details.md#ev-d02f4257-51e8-49d7-8dca-2c06d89a39a5) | Ten-year insurance and contractor recognition in the dossier (BC36) |
 | [EV-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22](test-and-release-evidence-details.md#ev-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22) | iCalendar files and days off of one site or region (BC12) |
 | [EV-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140](test-and-release-evidence-details.md#ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140) | Weather stops and the hours lost (BC6) |
+| [EV-cafc07b1-e0f5-4dea-ac37-82df686bfcca](test-and-release-evidence-details.md#ev-cafc07b1-e0f5-4dea-ac37-82df686bfcca) | Weekend-work letters and notes from the plan (BC22) |

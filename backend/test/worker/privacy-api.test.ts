@@ -178,6 +178,10 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO weather_stops (id, worksite_id, stop_date, weather, stopped_at, recorded_by, recorded_at, updated_at) VALUES (?, ?, '2026-06-01', 'rain', '2026-06-01T08:00:00.000Z', ?, ?, ?)",
     ).bind(WEATHER_STOP, HARBOUR, DEMO.employee, at, at),
+    // A letter on weekend work Robin recorded (BC22, ADR 0044).
+    env.DB.prepare(
+      "INSERT INTO weekend_work_notices (letter_id, work_date, worksite_id, day_kind, starts_at, ends_at, crew, notified_on, notified_to, ground, recorded_by, recorded_at) VALUES (?, '2026-06-06', ?, 'saturday', '07:00', '12:00', 2, '2026-06-05', 'Synthetic office', 'Art. 26', ?, ?)",
+    ).bind(WEATHER_STOP, HARBOUR, DEMO.employee, at),
     env.DB.prepare(
       "INSERT INTO weather_stop_workers (stop_id, worker_id, planned) VALUES (?, ?, '[]')",
     ).bind(WEATHER_STOP, ROBIN),
@@ -305,6 +309,7 @@ describe('personal data export', () => {
         'siteDiaryEntries',
         'weatherStops',
         'weatherStopsRecorded',
+        'weekendNoticesRecorded',
         'siteLinks',
         'snagChanges',
         'snagPhotos',

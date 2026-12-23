@@ -354,6 +354,36 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     });
   });
 
+  it('deletes a letter on weekend work whole, once its last day is before the boundary', async () => {
+    const boundary = cutoff();
+    const letter = async (dates: readonly string[]): Promise<string> => {
+      const id = crypto.randomUUID();
+      await env.DB.batch(
+        dates.map((date) =>
+          env.DB.prepare(
+            "INSERT INTO weekend_work_notices (letter_id, work_date, worksite_id, day_kind, starts_at, ends_at, crew, notified_on, notified_to, ground, recorded_by, recorded_at) VALUES (?, ?, ?, 'public-holiday', '07:00', '15:00', 3, ?, 'Synthetic office', 'Art. 26', ?, ?)",
+          ).bind(id, date, HARBOUR, date, DEMO.admin, on(date)),
+        ),
+      );
+      await audit('weekend-notice.record', 'weekend-notice', id, on(dates[0] ?? boundary));
+      return id;
+    };
+    const old = await letter([addDays(boundary, -2), addDays(boundary, -1)]);
+    const kept = await letter([addDays(boundary, -1), boundary]);
+    await setPeriods(admin, { planYears: 1 });
+    await runMaintenance();
+    expect(await count('weekend_work_notices', 'letter_id = ?', old)).toBe(0);
+    expect(await count('weekend_work_notices', 'letter_id = ?', kept)).toBe(2);
+    for (const [id, left] of [
+      [old, 0],
+      [kept, 1],
+    ] as const)
+      expect(
+        await count('audit_events', "resource_type = 'weekend-notice' AND resource_id = ?", id),
+      ).toBe(left);
+    expect(await lastSweep()).toMatchObject({ plans: { weekendNotices: 2, auditEvents: 1 } });
+  });
+
   it('deletes weather stops dated before the boundary day with their crew, history and audit events', async () => {
     const boundary = cutoff();
     const entry = async (date: string): Promise<string> => {

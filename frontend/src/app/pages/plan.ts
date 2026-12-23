@@ -29,6 +29,7 @@ import { ReadyCheckSection } from './ready-check';
 import { SitePermitGaps } from './site-permit-gaps';
 import { PlanVehiclePapers } from './plan-vehicle-papers';
 import { PlanWorkRules } from './plan-work-rules';
+import { PlanWorkingTime } from './plan-working-time';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 interface PlanShift {
@@ -80,6 +81,7 @@ interface Plan {
     PlanSafety,
     PlanVehiclePapers,
     PlanWorkRules,
+    PlanWorkingTime,
     PlanZones,
     ReadyCheckSection,
     RouterLink,
@@ -419,6 +421,9 @@ interface Plan {
               <a routerLink="/plan/catch-up-rest">{{ i18n.t('plan.catchUpRestLink') }}</a>
             </p>
             <p class="small calendar-link">
+              <a routerLink="/plan/weekend-work">{{ i18n.t('weekendWork.title') }}</a>
+            </p>
+            <p class="small calendar-link">
               <a routerLink="/plan/economic-unemployment">{{
                 i18n.t('plan.economicUnemploymentLink')
               }}</a>
@@ -430,6 +435,7 @@ interface Plan {
 
           <flie-ready-check />
           <flie-plan-work-rules [shifts]="plan()?.shifts ?? []" [week]="week()" />
+          <flie-plan-working-time [plan]="plan()" [sites]="sites()" [week]="week()" />
           <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />
           <flie-absence-review [workers]="workers()" (changed)="reload()" />
           <flie-plan-safety [shifts]="plan()?.shifts ?? []" />

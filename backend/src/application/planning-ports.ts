@@ -16,6 +16,11 @@ export interface Absence extends TimeRange {
    */
   readonly catchUpRest: boolean;
   /**
+   * Set when the administrator approved the request as construction catch-up rest (royal decree
+   * no. 213 or a PC 124 agreement, ADR 0024): not rest for Sunday or public-holiday work.
+   */
+  readonly constructionCatchUp?: true;
+  /**
    * 'economic-unemployment': a day of "no work, economic reasons" (BC42 Part B, ADR 0064); set by
    * a supervisor for the workers of their sites or by an administrator. 'other' for anything else.
    */

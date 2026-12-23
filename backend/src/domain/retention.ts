@@ -219,6 +219,8 @@ export const AUDIT_RECORD_TYPES = [
   'site-diary',
   // Weather stops (BC6, ADR 0091): their events go with the stop under plan retention.
   'weather-stop',
+  // Notices of weekend work (BC22, ADR 0044): their events go with the letter the same way.
+  'weekend-notice',
   'calendar-entry',
   // Snags (BC19): their events go with the snag under work-order retention.
   'snag',
