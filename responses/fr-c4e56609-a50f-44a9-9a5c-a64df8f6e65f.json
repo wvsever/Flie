@@ -1,0 +1,448 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T19:48:30Z",
+  "executorCommit": "d976310aa6116eaa5b5d0bd24376dcecb4aea5f9",
+  "requestCommit": "3eda7a222606e3d13fee1f64c2c64ec09cf3c5d0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 377571808,
+   "processPeakRssBytes": 759640064,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 377571695,
+   "waitedChildCpuNanoseconds": 3051000,
+   "waitedChildPeakRssBytes": 759640064
+  },
+  "runAttempt": "1",
+  "runId": "51422729133",
+  "startedAt": "2026-12-23T19:48:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-c4e56609-a50f-44a9-9a5c-a64df8f6e65f",
+ "requestSha256": "350a761a7e83ea1a567c944719e7b8a6ed63a17ccdfaac3c84af6e216256fb86",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "1e05f9ec28cad758f7f4cf4d171eb04e618ded96f30e4b5801dc9dab165f0b1b",
+   "digestVersion": "2",
+   "executorCommit": "d976310aa6116eaa5b5d0bd24376dcecb4aea5f9",
+   "mainCommit": "d976310aa6116eaa5b5d0bd24376dcecb4aea5f9",
+   "propositionDigests": {
+    "lk-0069dd14-c4ea-4bbd-8280-6811ef7de2a8": "ca427b0b8d2f9d3970abcf8a9d1457c2c1764aee1e4ed4311111c0c6545594e9",
+    "lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e": "a4908cd9c5f3b5332993c5bd83820cd023c196d472165fa7781ee7f465e614f7",
+    "lk-2bb28a54-eb85-4fc4-8a99-58ea87ff505d": "fc0263f880a2cb0a24a4d4bc395f79beb7083538bd8a5d32ec27f396e2e93385",
+    "lk-5bdff624-04c8-4105-89c1-6797e8f580dc": "b29a5d8e7286d90b960d72ae266c18bd8c491030c92bce0c479e006191eccda9",
+    "lk-85cd4e4b-1811-424b-8fb2-abda21ddaf42": "19d91645b6883fdced3ee0d07af2c5a09ad8b4d3c7292601db99a54858c14513",
+    "lk-a99a45f1-a53c-469e-aeb4-7397ad4b15b3": "ca94d6bc476c880b896bea504819dde350528b55769e9094bab9bf53295d4045",
+    "lk-b23e82bb-f9ea-40c3-8e2f-baa7a1bfeae9": "8d57cc40068e830b9771e4179d12c5183909e7534104453c6a889a1778433678",
+    "lk-cd03147d-da9a-4044-b917-e2375c56dcfd": "d82616ca2db3ee1d4347621af72c869c498243294f2bed262a3ee69ef7a7ed7d",
+    "lk-cdde6063-8c55-497f-83c9-57ab88747864": "57c9ed0b3ee93f676065c57efe2813d3a1a7cd940b2fae6402a13327a35146d3",
+    "lk-d74080d6-65f3-4b07-bdd0-50c2c3a204e4": "096fd412928a3087545aed5befd5194ea6cb8d1808f287c744de97fe50ac8951",
+    "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd": "47171f74c02fc4c8ca54c2cba19af688f1ba926ce51252a1ea6df98ed2363665"
+   },
+   "sourcesDigest": "22ffbaf79280cc4f31c00c27c70909e29c3708a4a958606fab9ff06ee81a6c98",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "b0be1bee681abac82b5f52d07ac3218a5c3bef67a272976b3eea1cc0476a7ab9",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "2765daea78d83786b6fdb33f489cda2853d6292528233fadc0ad51f4e4ec6049"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 1ec9fdbba2a5; main is d976310aa611",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "674ffaca8b2df377e029e979f01c433bf861f05a89d6e65f8d567a8c1cbd2e2c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 674ffaca8b2d; this record has 8d57cc40068e",
+      "propositionId": "lk-b23e82bb-f9ea-40c3-8e2f-baa7a1bfeae9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8d57cc40068e830b9771e4179d12c5183909e7534104453c6a889a1778433678",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b23e82bb-f9ea-40c3-8e2f-baa7a1bfeae9",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b29a5d8e7286d90b960d72ae266c18bd8c491030c92bce0c479e006191eccda9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5bdff624-04c8-4105-89c1-6797e8f580dc",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ca427b0b8d2f9d3970abcf8a9d1457c2c1764aee1e4ed4311111c0c6545594e9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0069dd14-c4ea-4bbd-8280-6811ef7de2a8",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ca94d6bc476c880b896bea504819dde350528b55769e9094bab9bf53295d4045",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ef9d29db7e7167192a2b30fb",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a99a45f1-a53c-469e-aeb4-7397ad4b15b3",
+    "valid": true
+   },
+   {
+    "currentDigest": "fdaa5dc65f27a4ae0b56965a5251431592bf3d3122ba38a960481a9c6170405f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fdaa5dc65f27; this record has 096fd412928a",
+      "propositionId": "lk-d74080d6-65f3-4b07-bdd0-50c2c3a204e4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "096fd412928a3087545aed5befd5194ea6cb8d1808f287c744de97fe50ac8951",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d9808de8cebaeba70cb310f4",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d74080d6-65f3-4b07-bdd0-50c2c3a204e4",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "57c9ed0b3ee93f676065c57efe2813d3a1a7cd940b2fae6402a13327a35146d3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cdde6063-8c55-497f-83c9-57ab88747864",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "19d91645b6883fdced3ee0d07af2c5a09ad8b4d3c7292601db99a54858c14513",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-85cd4e4b-1811-424b-8fb2-abda21ddaf42",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "fc0263f880a2cb0a24a4d4bc395f79beb7083538bd8a5d32ec27f396e2e93385",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-067ce8fe470d4ee5255b07fe",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2bb28a54-eb85-4fc4-8a99-58ea87ff505d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "d82616ca2db3ee1d4347621af72c869c498243294f2bed262a3ee69ef7a7ed7d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d9808de8cebaeba70cb310f4",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d9808de8cebaeba70cb310f4",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cd03147d-da9a-4044-b917-e2375c56dcfd",
+    "valid": true
+   },
+   {
+    "currentDigest": "6df8bfa3d6fdc42058c6073abf9f8ee857aed9b6c1fef2b216aa1d991fdeb171",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6df8bfa3d6fd; this record has a4908cd9c5f3",
+      "propositionId": "lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a4908cd9c5f3b5332993c5bd83820cd023c196d472165fa7781ee7f465e614f7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e",
+    "valid": true
+   },
+   {
+    "currentDigest": "76e69aebe5e3e1108dfef5e2c34c4865b9dd76e7c88f8fae76a6dc53c2573864",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 76e69aebe5e3; this record has 47171f74c02f",
+      "propositionId": "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "47171f74c02fc4c8ca54c2cba19af688f1ba926ce51252a1ea6df98ed2363665",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-90bc8687ca550c35b7a6d66a",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1c438d3f4110a625f0872ad3",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5e7e9c625e2bc683e8b5e800",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1c438d3f4110a625f0872ad3",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5e7e9c625e2bc683e8b5e800",
+      "sourceId": "bad-weather-wages-royal-decree-1981",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 11,
+   "valid": 11
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-imp1298",
+ "status": "OK"
+}
