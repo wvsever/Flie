@@ -1554,7 +1554,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [documents, onwardSubcontracting]
+                required: [documents, onwardSubcontracting, limosaSeen]
                 properties:
                   documents:
                     type: array
@@ -1568,6 +1568,17 @@ paths:
                         employerId: { type: string, format: uuid }
                         projectId: { type: string, format: uuid }
                         projectLabel: { type: string }
+                  limosaSeen:
+                    description: >-
+                      The day an administrator saw the Limosa receipt, per posted engagement; null while the company's
+                      choice is off (ADR 0045).
+                    type: [array, 'null']
+                    items:
+                      type: object
+                      required: [engagementId, seenOn]
+                      properties:
+                        engagementId: { type: string, format: uuid }
+                        seenOn: { $ref: '#/components/schemas/LocalDate' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /dossier-documents:
@@ -2255,6 +2266,45 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Engagement' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /engagements/{id}/limosa-seen:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setEngagementLimosaSeen
+      summary: Records the day the company saw a posted worker's Limosa receipt (BC36, ADR 0031 amendment).
+      description: >-
+        Administrators only, against the version read (409 stale-version); a repeat of the same request answers the
+        stored day. Refused while the company's choice limosaSeen is off (409 choice-off), for an engagement not
+        recorded as posted (409 not-posted) and for a day after today (422 future); null clears the day and is always
+        accepted. The day is also cleared when the engagement is no longer recorded as posted. Audited as
+        engagement.limosa-seen.set, without the day. Never the receipt or its number, and nothing is sent to an
+        authority.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, seenOn]
+              properties:
+                version: { type: integer, minimum: 1 }
+                seenOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+      responses:
+        '200':
+          description: The day as stored, with the engagement's new version.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [engagementId, seenOn, version]
+                properties:
+                  engagementId: { type: string, format: uuid }
+                  seenOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                  version: { type: integer }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
@@ -6295,6 +6345,12 @@ paths:
                                 postingStatus:
                                   type: string
                                   enum: [unknown, domestic, posted, exempt]
+                                limosaSeenOn:
+                                  description: >-
+                                    The day the company saw the Limosa receipt; absent when none is
+                                    recorded or the company's choice is off (ADR 0031 amendment).
+                                  type: string
+                                  format: date
                   documents:
                     type: array
                     items:
@@ -6838,7 +6894,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, groundPlansNote, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
+        holds for paymentYears, groundPlansNote, limosaSeen, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount
         and economicNoticeAdvice; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -6882,6 +6938,7 @@ paths:
                     enum: [social-secretariat, accountant, lawyer, other, null],
                   }
                 groundPlansNote: { type: boolean }
+                limosaSeen: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -7882,6 +7939,12 @@ paths:
                                   Whether the employer is the company itself; its own employees
                                   raise no posting question (ADR 0032, amendment of 4 December 2026).
                                 type: boolean
+                              limosaSeenOn:
+                                description: >-
+                                  The day the company saw this posted worker's Limosa receipt; absent when
+                                  none is recorded or the company's choice is off (ADR 0031 amendment).
+                                type: string
+                                format: date
                   documents:
                     type: array
                     items:
@@ -10069,6 +10132,7 @@ components:
           economicNoticeCount,
           economicNoticeAdvice,
           groundPlansNote,
+          limosaSeen,
           changes,
           version,
         ]
@@ -10127,6 +10191,12 @@ components:
           description: >-
             Whether the ready-to-start check notes planned ground works with no plans recorded as received (ADR 0069).
             True by default.
+        limosaSeen:
+          type: boolean
+          description: >-
+            Whether administrators record, per worker posted to Belgium, the day they saw the Limosa receipt (ADR 0031
+            amendment of 23 December 2026). False by default: a new day is refused (409 choice-off) and stored days are
+            left out of every answer except the person's export. Switching it off deletes no day.
         changes:
           type: object
           required:
@@ -10140,6 +10210,7 @@ components:
               workerScreens,
               economicNotice,
               groundPlansNote,
+              limosaSeen,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -10151,6 +10222,7 @@ components:
             workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
             economicNotice: { $ref: '#/components/schemas/CompanyChoiceChange' }
             groundPlansNote: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            limosaSeen: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object

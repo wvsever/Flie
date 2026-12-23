@@ -48,6 +48,19 @@ describe('the dossier on the page', () => {
     expect(adviserQuestions('exempt', [], TODAY)).toEqual([]);
   });
 
+  it('takes a seen Limosa receipt as an answer until a recorded declaration has ended since', () => {
+    const limosa = (validUntil: string) => document({ kind: 'limosa', validUntil });
+    expect(adviserQuestions('posted', [], TODAY, '2026-10-01')).toEqual(['a1']);
+    expect(adviserQuestions('posted', [], TODAY, null)).toEqual(['limosa', 'a1']);
+    // The receipt was seen before the recorded declaration ended: a new one is needed.
+    expect(adviserQuestions('posted', [limosa('2026-11-30')], TODAY, '2026-10-01')).toEqual([
+      'limosa',
+      'a1',
+    ]);
+    // A receipt seen after the old declaration ended is the new one.
+    expect(adviserQuestions('posted', [limosa('2026-11-30')], TODAY, '2026-12-01')).toEqual(['a1']);
+  });
+
   it('counts what ends soon and what has ended', () => {
     expect(
       reminderCounts(

@@ -2578,6 +2578,11 @@ export const pagesNl: PageMessages = {
   'dossier.cancel': 'Annuleren',
   'dossier.askAdviser':
     'Gedetacheerd naar België, zonder geldige {kinds} ingevuld. Een Limosa-melding moet gebeuren vóór een gedetacheerde werknemer start, tenzij een vrijstelling geldt, en je bedrijf moet melden wie het ontvangstbewijs (het formulier L-1) niet kan tonen. Vraag voor een A1 je adviseur.',
+  'dossier.limosaSeen': 'Limosa-ontvangstbewijs gezien op',
+  'dossier.limosaToday': 'Vandaag gezien',
+  'dossier.limosaOf': 'Limosa-ontvangstbewijs van {name}',
+  'dossier.limosaHint':
+    'Alleen de dag wordt bewaard, niet het ontvangstbewijs. Loopt de melding af en gaat het werk door, vraag dan het nieuwe ontvangstbewijs.',
   'dossier.noWorkers':
     'Vandaag werkt niemand voor dit bedrijf en binnen 30 dagen begint er niemand.',
   'dossier.noRule':
@@ -2628,6 +2633,9 @@ export const pagesNl: PageMessages = {
   'dossier.refused.too-many-documents':
     'Hoogstens 20 documenten per werknemer of bedrijf. Trek er eerst een in.',
   'dossier.refused.stale-version': 'Iemand heeft dit intussen gewijzigd; het is opnieuw ingelezen.',
+  'dossier.refused.future': 'Die dag moet nog komen.',
+  'dossier.refused.choice-off':
+    'De keuze van je bedrijf om dit te registreren staat uit onder Instellingen, Keuzes van het bedrijf.',
   'dossier.refused.withdrawn': 'Dit document is ingetrokken.',
   'dossier.refused.label': 'Geef het document een naam.',
   'dossier.refused.validFrom': 'Vul de eerste geldige dag in.',
@@ -4325,6 +4333,16 @@ export const pagesNl: PageMessages = {
   'choices.groundPlans.off': 'Nee: laat het weg uit de controle',
   'choices.groundPlans.law':
     'In Vlaanderen mogen grondwerken pas starten nadat de KLIP-plannen ontvangen zijn (KLIP-decreet, art. 11, § 2). De melding weglaten verandert niets aan die plicht. Niet gevalideerd door een specialist.',
+  'choices.limosaSeen.title': 'Limosa-ontvangstbewijs gezien',
+  'choices.limosaSeen.question':
+    'Wil je voor elke werknemer die naar België gedetacheerd is de dag registreren waarop je het Limosa-ontvangstbewijs zag?',
+  'choices.limosaSeen.on': 'Ja: registreer de dag in het dossier',
+  'choices.limosaSeen.off': 'Nee: registreer niets',
+  'choices.limosaSeen.recorded': 'Wat er geregistreerd wordt',
+  'choices.limosaSeen.what':
+    'Eén dag per gedetacheerde werknemer, nooit het ontvangstbewijs of het nummer ervan. Beheerders vullen die in het dossier in. Een ingevulde dag haalt de Limosa-vraag weg uit het dossier, de controle vóór de start en de papieren van de werf, ook voor de werfleider van die werf. De dag staat in de gegevensexport van de werknemer. Kies je later Nee, dan worden de dagen verborgen, niet verwijderd.',
+  'choices.limosaSeen.law':
+    'Een werknemer die naar België gedetacheerd is, moet het Limosa-ontvangstbewijs tonen vóór de start; kan dat niet, dan meldt het bedrijf waarvoor die werkt zelf de identiteitsgegevens (programmawet (I) van 27 december 2006, art. 141). De dag registreren verandert niets aan die plicht en Flie stuurt niets naar een overheid. Niet gevalideerd door een specialist.',
   'choices.economic.title': 'Economische werkloosheid: welke dagen tellen voor de kennisgeving',
   'choices.economic.question':
     'Welke telling van de vier werkdagen past je onderneming toe op de kennisgeving van een volledige schorsing?',

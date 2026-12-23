@@ -43,3 +43,4 @@
 | [EV-d02f4257-51e8-49d7-8dca-2c06d89a39a5](test-and-release-evidence-details.md#ev-d02f4257-51e8-49d7-8dca-2c06d89a39a5) | Ten-year insurance and contractor recognition in the dossier (BC36) |
 | [EV-24a86d49-8e62-444f-a570-ac0e40d17ba3](test-and-release-evidence-details.md#ev-24a86d49-8e62-444f-a570-ac0e40d17ba3) | Works near a transport pipeline or a gas pipe (BC27) |
 | [EV-12622b48-a8cd-4b67-a1cd-3fb171fb511c](test-and-release-evidence-details.md#ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c) | Flemish statement and documents per direct contract (BC36 with BC4) |
+| [EV-78c1a700-cb82-4e6a-92ca-92f779da7a26](test-and-release-evidence-details.md#ev-78c1a700-cb82-4e6a-92ca-92f779da7a26) | The day a Limosa receipt was seen, as a company choice (BC36 with BC4) |

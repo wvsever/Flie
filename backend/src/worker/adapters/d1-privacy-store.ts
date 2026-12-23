@@ -97,9 +97,10 @@ const SECTIONS: readonly {
   {
     name: 'engagements',
     by: 'worker',
-    // Manual or not (BC29, ADR 0050 amendment of 16 December 2026) goes with the engagement.
+    // Manual or not (BC29, ADR 0050 amendment of 16 December 2026) goes with the engagement, as
+    // does the day the company saw the Limosa receipt (ADR 0031 amendment of 23 December 2026).
     sql: `SELECT e.id, m.display_name AS employer, e.starts_on AS startsOn, e.ends_on AS endsOn,
-            e.worker_category AS workerCategory
+            e.worker_category AS workerCategory, e.limosa_seen_on AS limosaSeenOn
           FROM engagements e JOIN employers m ON m.id = e.employer_id WHERE e.worker_id = ?1 ORDER BY e.starts_on`,
   },
   {
@@ -836,12 +837,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
              SELECT 1 FROM economic_unemployment_notice_workers w WHERE w.notice_id = id)`,
         )
         .bind(),
-      // Manual or not (BC29, ADR 0050 amendment): the engagement stays until ended-record
-      // retention removes it, without what the company recorded about the worker.
+      // Manual or not (BC29, ADR 0050 amendment) and the day the Limosa receipt was seen: the
+      // engagement stays until ended-record retention removes it, without what the company
+      // recorded about the worker.
       this.db
         .prepare(
-          `UPDATE engagements SET worker_category = 'unknown', version = version + 1, updated_at = ?2
-           WHERE worker_id = ?1 AND worker_category <> 'unknown'`,
+          `UPDATE engagements SET worker_category = 'unknown', limosa_seen_on = NULL,
+             version = version + 1, updated_at = ?2
+           WHERE worker_id = ?1 AND (worker_category <> 'unknown' OR limosa_seen_on IS NOT NULL)`,
         )
         .bind(w, at),
     ];

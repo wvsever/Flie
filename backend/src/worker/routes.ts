@@ -60,6 +60,7 @@ export type RouteId =
   | 'project.billable'
   | 'invoiceSettings.save'
   | 'engagement.posting.set'
+  | 'engagement.limosaSeen.set'
   | 'engagement.workerCategory.set'
   | 'workerCategories.list'
   | 'economicUnemployment.get'
@@ -423,6 +424,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/workers/:id/engagements', methods: { POST: 'worker.engagements.create' } },
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
   { path: '/engagements/:id/posting', methods: { PUT: 'engagement.posting.set' } },
+  { path: '/engagements/:id/limosa-seen', methods: { PUT: 'engagement.limosaSeen.set' } },
   // Manual or not, per engagement (BC29, ADR 0050 amendment of 16 December 2026).
   {
     path: '/engagements/:id/worker-category',

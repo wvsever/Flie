@@ -2616,6 +2616,11 @@ export const pagesFr: PageMessages = {
   'dossier.cancel': 'Annuler',
   'dossier.askAdviser':
     'Détaché en Belgique, sans {kinds} valable renseigné. Une déclaration Limosa est due avant le début du travail d’un travailleur détaché, sauf dispense, et votre entreprise doit signaler un travailleur qui ne peut pas montrer l’accusé de réception (le formulaire L-1). Pour un A1, demandez à votre conseiller.',
+  'dossier.limosaSeen': 'Récépissé Limosa vu le',
+  'dossier.limosaToday': 'Vu aujourd’hui',
+  'dossier.limosaOf': 'Récépissé Limosa de {name}',
+  'dossier.limosaHint':
+    'Seul le jour est conservé, pas le récépissé. Si la déclaration prend fin et que le travail continue, demandez le nouveau récépissé.',
   'dossier.noWorkers':
     'Personne ne travaille pour cette entreprise aujourd’hui ni ne commence dans les 30 jours.',
   'dossier.noRule':
@@ -2666,6 +2671,9 @@ export const pagesFr: PageMessages = {
   'dossier.refused.too-many-documents':
     'Au plus 20 documents par travailleur ou entreprise. Retirez-en un d’abord.',
   'dossier.refused.stale-version': 'Quelqu’un a modifié ceci entre-temps ; c’est relu.',
+  'dossier.refused.future': 'Ce jour est encore à venir.',
+  'dossier.refused.choice-off':
+    'Le choix de votre entreprise d’enregistrer ceci est désactivé sous Paramètres, Choix de l’entreprise.',
   'dossier.refused.withdrawn': 'Ce document a été retiré.',
   'dossier.refused.label': 'Donnez un nom au document.',
   'dossier.refused.validFrom': 'Indiquez le premier jour de validité.',
@@ -4373,6 +4381,16 @@ export const pagesFr: PageMessages = {
   'choices.groundPlans.off': 'Non : ne pas l’inclure dans la vérification',
   'choices.groundPlans.law':
     'En Flandre, les terrassements ne peuvent commencer qu’après la réception des plans KLIP (décret KLIP, art. 11, § 2). Retirer ce signalement ne change rien à cette obligation. Non validé par un spécialiste.',
+  'choices.limosaSeen.title': 'Récépissé Limosa vu',
+  'choices.limosaSeen.question':
+    'Voulez-vous enregistrer, pour chaque travailleur détaché en Belgique, le jour où vous avez vu le récépissé Limosa ?',
+  'choices.limosaSeen.on': 'Oui : enregistrer le jour dans le dossier',
+  'choices.limosaSeen.off': 'Non : ne rien enregistrer',
+  'choices.limosaSeen.recorded': 'Ce qui est enregistré',
+  'choices.limosaSeen.what':
+    'Un jour par travailleur détaché, jamais le récépissé ni son numéro. Les administrateurs l’indiquent dans le dossier. Un jour enregistré retire la question Limosa du dossier, de la vérification avant le début et des documents du chantier, y compris pour le chef de ce chantier. Le jour figure dans l’export des données du travailleur. Si vous choisissez Non plus tard, les jours sont masqués, pas supprimés.',
+  'choices.limosaSeen.law':
+    'Un travailleur détaché en Belgique doit montrer le récépissé Limosa avant de commencer ; s’il ne le peut pas, l’entreprise pour laquelle il travaille déclare elle-même ses données d’identification (loi-programme (I) du 27 décembre 2006, art. 141). Enregistrer le jour ne change rien à cette obligation et Flie n’envoie rien à une autorité. Non validé par un spécialiste.',
   'choices.economic.title': 'Chômage économique : quels jours comptent pour l’avertissement',
   'choices.economic.question':
     'Quel calcul des quatre jours ouvrables votre entreprise applique-t-elle à l’avertissement d’une suspension complète ?',

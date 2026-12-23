@@ -28,6 +28,7 @@ const CHOICES: CompanyChoices = {
     workerScreens: null,
     economicNotice: null,
     groundPlansNote: null,
+    limosaSeen: null,
   },
   version: 0,
 };

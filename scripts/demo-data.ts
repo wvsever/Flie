@@ -2394,6 +2394,8 @@ async function companyChoices(): Promise<{
     workerSignature: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
+    // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
+    limosaSeen: true,
     version: 0,
   });
 }
@@ -3803,6 +3805,7 @@ const DATE_COLUMNS = new Set([
   // The day a contract's art. 31 instructions clause was signed (BC26).
   'instructions_clause_on',
   'statement_received_on',
+  'limosa_seen_on',
   'evidence_asked_on',
   'evidence_complete_on',
   'evidence_reported_on',

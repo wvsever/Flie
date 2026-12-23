@@ -166,4 +166,14 @@ Accepted by the agent on 23 December 2026 as [D-4ee3c467-462d-4681-9ef7-06ae1665
 - **Text, not a rule.** One explanation says when the statement and the documents are needed (Act of 30 April 1999, Flemish art. 12/4, § 1; Flemish government decree of 7 December 2018, arts. 79/1 to 79/3). Flie does not work out whether a contract needs the documents.
 - **Data.** Days only: no document, worker or nationality. They go with the chain when an archived project is deleted. The audit trail says which days are recorded, never the days.
 
-Not built: "chain check advised", worked out from the region, the declaration of works and the chain, with a line on the ready-to-start check. It is a regional rule, and [D-9adaa761-e128-4acb-9d71-4ce982a5802a](../decisions-details.md#d-9adaa761-e128-4acb-9d71-4ce982a5802a) asks for an ADR the owner accepts. The Limosa receipt per posted worker follows as a company choice.
+Not built: "chain check advised", worked out from the region, the declaration of works and the chain, with a line on the ready-to-start check. It is a regional rule, and [D-9adaa761-e128-4acb-9d71-4ce982a5802a](../decisions-details.md#d-9adaa761-e128-4acb-9d71-4ce982a5802a) asks for an ADR the owner accepts. The Limosa receipt per posted worker is the next amendment.
+
+## Amendment, 23 December 2026: the day the Limosa receipt was seen, as a company choice
+
+The project owner decided on 23 December 2026 that this is a setting of the company's administrator (D-4a2d0403-edbe-44a6-8e69-02d820db58e1). The agent accepted the details below, and it is built locally for [BC36](../belgian-construction-plan.md#ticket-bc36) with [BC4](../belgian-construction-plan.md#ticket-bc4) (migration `0146`). An AI reading, not validated by a specialist.
+
+- **Off by default.** The card **Limosa receipt seen** on [Company choices](0045-company-choices.md#amendment-the-limosa-receipt-seen-23-december-2026) says what is recorded, about whom and who is affected. While it is off, the server refuses a new day and leaves stored days out of every screen's answer. Switching it off deletes nothing.
+- **One day per engagement recorded as posted**, in the dossier, by administrators: one tap records today, and the day can be changed or cleared. Never a day to come, the receipt, its number or a copy.
+- **What it changes.** A recorded day answers the Limosa question in the dossier, on the ready-to-start check and in a site's **Papers on file**, also for the site's supervisor, whose browser receives the day. The A1 question stays. When a recorded Limosa declaration ended on or after that day, the question returns, because the worker needs a new declaration (Programme Act (I) of 27 December 2006, art. 139).
+- **Advice only.** It blocks nothing, sends nothing and is not a statement that a declaration exists. The duty to report a worker who cannot show the receipt (art. 141) stays as the texts describe it.
+- **Data.** The day is cleared when the engagement is no longer recorded as posted, is in the person's data export, goes with erasure and with the engagement under ended-record retention. The audit trail names the change, never the day.

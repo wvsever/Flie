@@ -2544,6 +2544,11 @@ export const pagesEn = {
   'dossier.cancel': 'Cancel',
   'dossier.askAdviser':
     'Posted to Belgium, with no current {kinds} recorded. A Limosa declaration is due before a posted worker starts unless an exemption applies, and your company must report a worker who cannot show the receipt (the L-1 form). For an A1, ask your adviser.',
+  'dossier.limosaSeen': 'Limosa receipt seen on',
+  'dossier.limosaToday': 'Seen today',
+  'dossier.limosaOf': 'Limosa receipt of {name}',
+  'dossier.limosaHint':
+    'Only the day is kept, not the receipt. If the declaration ends and work goes on, ask for the new receipt.',
   'dossier.noWorkers': 'No one works for this company today or starts within 30 days.',
   'dossier.noRule':
     'Recorded by hand. Flie sends nothing and checks no reference with a government service.',
@@ -2593,6 +2598,9 @@ export const pagesEn = {
   'dossier.refused.too-many-documents':
     'At most 20 documents per worker or company. Withdraw one first.',
   'dossier.refused.stale-version': 'Someone changed this meanwhile; it was read again.',
+  'dossier.refused.future': 'That day is still to come.',
+  'dossier.refused.choice-off':
+    'Your company’s choice to record this is switched off under Settings, Company choices.',
   'dossier.refused.withdrawn': 'This document was withdrawn.',
   'dossier.refused.label': 'Give the document a name.',
   'dossier.refused.validFrom': 'Enter the first day it is valid.',
@@ -4251,6 +4259,16 @@ export const pagesEn = {
   'choices.groundPlans.off': 'No: leave it out of the check',
   'choices.groundPlans.law':
     'In Flanders, ground works may start only after the KLIP plans are received (KLIP decree, art. 11, § 2). Leaving the note out does not change that duty. Not validated by a specialist.',
+  'choices.limosaSeen.title': 'Limosa receipt seen',
+  'choices.limosaSeen.question':
+    'Do you want to record, for each worker posted to Belgium, the day you saw the Limosa receipt?',
+  'choices.limosaSeen.on': 'Yes: record the day in the dossier',
+  'choices.limosaSeen.off': 'No: record nothing',
+  'choices.limosaSeen.recorded': 'What is recorded',
+  'choices.limosaSeen.what':
+    'One day per posted worker, never the receipt or its number. Administrators record it in the dossier. A recorded day takes the Limosa question off the dossier, the ready-to-start check and the site’s papers, also for that site’s supervisor. The day is in the worker’s data export. If you choose No later, recorded days are hidden, not deleted.',
+  'choices.limosaSeen.law':
+    'A worker posted to Belgium must show the Limosa receipt before starting; if they cannot, the company they work for reports their identity data itself (Programme Act (I) of 27 December 2006, art. 141). Recording the day changes nothing about that duty, and Flie sends nothing to an authority. Not validated by a specialist.',
   'choices.economic.title': 'Economic unemployment: which days count for the notice',
   'choices.economic.question':
     'Which count of the four working days does your company apply to the notice of a full suspension?',

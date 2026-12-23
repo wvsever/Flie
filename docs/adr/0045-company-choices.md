@@ -122,3 +122,7 @@ Accepted by the agent on 16 December 2026 with [ADR 0064's amendment](0064-econo
 ## Amendment: the note on utility plans (23 December 2026)
 
 Accepted by the agent on 23 December 2026 with [ADR 0090](0090-works-near-pipelines.md), after the owner asked that this become a setting. An eighth card asks whether the ready-to-start check shows the note of [ADR 0069](0069-ground-works-gap-and-walloon-notice.md) on ground works with no plans recorded as received. It is on by default. Migration 0124 adds `ground_plans_note` and its change stamp; a body without the field keeps the stored value.
+
+## Amendment: the Limosa receipt seen (23 December 2026)
+
+Decided by the project owner on 23 December 2026 as a setting of the company's administrator (D-4a2d0403-edbe-44a6-8e69-02d820db58e1). A ninth card asks whether administrators record, per worker posted to Belgium, the day they saw the Limosa receipt ([ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-23-december-2026-the-day-the-limosa-receipt-was-seen-as-a-company-choice)). It is off by default. Unlike the earlier cards, it decides whether personal data is recorded at all, so the card also says what is recorded and who is affected, and the server refuses a new day while it is off. Migration 0146 adds `limosa_seen` and its change stamp; a body without the field keeps the stored value.

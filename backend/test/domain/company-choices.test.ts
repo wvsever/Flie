@@ -33,6 +33,7 @@ describe('company choices', () => {
       economicNoticeAdvice: null,
       // Accepted by the owner on 16 December 2026; a company may switch it off.
       groundPlansNote: true,
+      limosaSeen: false,
     });
   });
 

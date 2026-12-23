@@ -25,6 +25,7 @@ const DEFAULTS = {
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   groundPlansNote: true,
+  limosaSeen: false,
 };
 
 let admin = '';
@@ -57,6 +58,7 @@ describe('company choices (ADR 0045)', () => {
         workerScreens: null,
         economicNotice: null,
         groundPlansNote: null,
+        limosaSeen: null,
       },
       version: 0,
     });
@@ -167,6 +169,7 @@ describe('company choices (ADR 0045)', () => {
         economicNoticeCount: null,
         economicNoticeAdvice: null,
         groundPlansNote: 1,
+        limosaSeen: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -186,6 +189,7 @@ describe('company choices (ADR 0045)', () => {
         economicNoticeCount: null,
         economicNoticeAdvice: null,
         groundPlansNote: 1,
+        limosaSeen: 0,
       },
     ]);
   });

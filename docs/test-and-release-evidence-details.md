@@ -2651,3 +2651,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `frontend/src/app/pages/project-chain.spec.ts`: only for a direct contract on a Flemish site, one tap per step, and the letter per language with and without the documents.
 - **Browser:** `tests/e2e/chain-statement.spec.ts`: the letter alone when printing, a refused and a corrected day, on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-78c1a700-cb82-4e6a-92ca-92f779da7a26
+
+**The day a Limosa receipt was seen, as a company choice (BC36 with BC4)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0146. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/limosa-seen-api.test.ts` and `ready-check-api.test.ts`: refused and hidden while the choice is off, administrators and posted workers only, no day to come, cleared when no longer posted, export and erasure, and an audit without the day.
+- **Screen:** `dossier-rules.spec.ts`, `dossier.spec.ts` and `company-choices.spec.ts` under `frontend/src/app/pages/`: the question goes, and returns when a recorded declaration has ended since.
+- **Browser:** `tests/e2e/limosa-seen.spec.ts`: off, on, one tap and cleared, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.

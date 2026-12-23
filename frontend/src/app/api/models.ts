@@ -190,6 +190,9 @@ export interface DossierAnswer {
     readonly projectId: string;
     readonly projectLabel: string;
   }[];
+  /** The day each Limosa receipt was seen; null or absent while the company's choice is off. */
+  readonly limosaSeen?:
+    readonly { readonly engagementId: string; readonly seenOn: string }[] | null;
 }
 
 /**
@@ -215,6 +218,8 @@ export interface SiteDossierMember {
     readonly startsOn: string;
     readonly endsOn: string | null;
     readonly postingStatus: PostingStatus;
+    /** The day the company saw the Limosa receipt, only while its choice is on. */
+    readonly limosaSeenOn?: string;
   } | null;
 }
 

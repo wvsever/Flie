@@ -21,6 +21,7 @@ const DEFAULTS: CompanyChoices = {
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   groundPlansNote: true,
+  limosaSeen: false,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -31,6 +32,7 @@ const DEFAULTS: CompanyChoices = {
     workerScreens: null,
     economicNotice: null,
     groundPlansNote: null,
+    limosaSeen: null,
   },
   version: 0,
 };
@@ -100,6 +102,7 @@ describe('CompanyChoicesPage', () => {
       'What a worker’s phone shows',
       'Economic unemployment: which days count for the notice',
       'Ground works without utility plans',
+      'Limosa receipt seen',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -179,6 +182,7 @@ describe('CompanyChoicesPage', () => {
       economicNoticeCount: null,
       economicNoticeAdvice: null,
       groundPlansNote: true,
+      limosaSeen: false,
       version: 0,
     });
     request.flush({
@@ -250,6 +254,22 @@ describe('CompanyChoicesPage', () => {
     request.flush({ ...DEFAULTS, groundPlansNote: false, version: 1 });
     await settle(fixture);
     expect(radio('groundPlansNote', 'false').checked).toBe(true);
+  });
+
+  it('leaves the Limosa receipt off until switched on, and says what is recorded', async () => {
+    await render();
+    expect(radio('limosaSeen', 'false').checked).toBe(true);
+    expect(root.querySelector('[aria-labelledby="choice-limosa-seen"]')?.textContent).toContain(
+      'One day per posted worker, never the receipt or its number.',
+    );
+    radio('limosaSeen', 'true').click();
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });
+    expect(request.request.body).toMatchObject({ limosaSeen: true });
+    request.flush({ ...DEFAULTS, limosaSeen: true, version: 1 });
+    await settle(fixture);
+    expect(radio('limosaSeen', 'true').checked).toBe(true);
   });
 
   it('does not save a period outside 1 to 30 years', async () => {

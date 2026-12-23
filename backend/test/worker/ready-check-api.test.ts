@@ -560,4 +560,36 @@ describe('the ready-to-start check reads the ground works planned that day', () 
         false,
       );
   });
+
+  it("carries the day a Limosa receipt was seen only while the company's choice is on", async () => {
+    await env.DB.prepare(
+      "UPDATE engagements SET posting_status = 'posted', limosa_seen_on = '2026-01-05' WHERE worker_id = ?",
+    )
+      .bind(ROBIN)
+      .run();
+    await plan(ROBIN, SITE.harbour);
+    await publish();
+    const engagementOf = async (cookie: string): Promise<unknown> =>
+      (await json<Answer>(await read(cookie))).workers[0]?.engagements[0];
+    const crewOf = async (cookie: string): Promise<unknown> =>
+      (
+        await json<{ crew: { workerId: string; engagement: unknown }[] }>(
+          await call(`/api/v1/worksites/${SITE.harbour}/dossier`, { cookie }),
+        )
+      ).crew.find((member) => member.workerId === ROBIN)?.engagement;
+    for (const cookie of [admin, supervisor]) {
+      expect(await engagementOf(cookie)).not.toHaveProperty('limosaSeenOn');
+      expect(await crewOf(cookie)).not.toHaveProperty('limosaSeenOn');
+    }
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, limosaSeen: true },
+    });
+    for (const cookie of [admin, supervisor]) {
+      expect(await engagementOf(cookie)).toMatchObject({ limosaSeenOn: '2026-01-05' });
+      expect(await crewOf(cookie)).toMatchObject({ limosaSeenOn: '2026-01-05' });
+    }
+  });
 });

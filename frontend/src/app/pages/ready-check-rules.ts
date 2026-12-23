@@ -156,6 +156,8 @@ export interface ReadyWorker {
   readonly engagements: readonly (Pick<Engagement, 'startsOn' | 'endsOn' | 'postingStatus'> & {
     /** The company's own employees raise no posting question (amendment of 4 December 2026). */
     readonly ownCompany?: boolean;
+    /** The day the company saw the Limosa receipt, only while its choice is on (ADR 0031). */
+    readonly limosaSeenOn?: string;
   })[];
 }
 
@@ -373,7 +375,12 @@ function workerItems(
   if (engagement.postingStatus === 'unknown' && engagement.ownCompany !== true)
     items.push({ ...base, kind: 'unknown', code: 'posting-unknown' });
   // Each missing document is its own question: an A1 certificate never clears the Limosa one.
-  for (const missing of adviserQuestions(engagement.postingStatus, own, date))
+  for (const missing of adviserQuestions(
+    engagement.postingStatus,
+    own,
+    date,
+    engagement.limosaSeenOn,
+  ))
     items.push(
       missing === 'limosa'
         ? {
