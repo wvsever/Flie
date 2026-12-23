@@ -182,6 +182,8 @@ import * as workingTimeArrangements from '../application/working-time-arrangemen
 import * as wageCategories from '../application/wage-categories';
 import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
 import * as travelDays from '../application/travel-days';
+import * as projectCertificates from '../application/project-certificates';
+import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
 import { D1TravelDayStore } from './adapters/d1-travel-day-store';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import * as workRulesHours from '../application/work-rules-hours';
@@ -1836,6 +1838,37 @@ const WAGE_CATEGORY_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** A project's certificate checklist (BC40, ADR 0079). */
+function projectCertificateDeps(c: Context): projectCertificates.ProjectCertificateDeps {
+  return {
+    certificates: new D1ProjectCertificateStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+const PROJECT_CERTIFICATE_HANDLERS = {
+  'project.certificates.list': siteRead(
+    (c) => projectCertificates.listCertificates(projectCertificateDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.certificates.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await projectCertificates.addCertificate(
+        projectCertificateDeps(c),
+        c.actor,
+        id(c),
+        body,
+      );
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'projectCertificate.remove': siteRead(
+    (c) => projectCertificates.removeCertificate(projectCertificateDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Daily travel per worker (BC35, ADR 0077 amendment). */
 function travelDayDeps(c: Context): travelDays.TravelDayDeps {
   return {
@@ -2975,6 +3008,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...WAGE_CATEGORY_HANDLERS,
   ...TRAVEL_DAY_HANDLERS,
+  ...PROJECT_CERTIFICATE_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,

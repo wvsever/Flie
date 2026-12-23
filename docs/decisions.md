@@ -126,3 +126,4 @@
 | [D-0cf2a34e-8154-45de-aa4c-571959003a1e](decisions-details.md#d-0cf2a34e-8154-45de-aa4c-571959003a1e) | BC30, first slice: a shipped list of the PC 124 collective agreements behind Flie's figures, checked against the saved texts |
 | [D-4a08e122-f78b-4614-8c07-c063a3cdf607](decisions-details.md#d-4a08e122-f78b-4614-8c07-c063a3cdf607) | The owner accepts the Flemish dust rules (VLAREM II, chapter 6.12) on Flemish sites, for the office and supervisors, as advice only |
 | [D-9fc9849c-d9fa-4585-934b-ae6dfa26d495](decisions-details.md#d-9fc9849c-d9fa-4585-934b-ae6dfa26d495) | The owner accepts recording wage category and daily travel per worker for payroll (ADR 0077) |
+| [D-64ee91a8-7d57-4d91-80e5-b8815ac028c8](decisions-details.md#d-64ee91a8-7d57-4d91-80e5-b8815ac028c8) | BC40, first slice: a checklist per project of the certificates others issue, by reference (ADR 0079) |

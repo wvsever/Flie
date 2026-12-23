@@ -123,6 +123,7 @@ export async function resetDatabase(): Promise<void> {
       'worksites',
       'low_emission_zones',
       'project_chain_parties',
+      'project_certificates',
       'dossier_documents',
       'agency_invoice_lines',
       'invoice_lines',

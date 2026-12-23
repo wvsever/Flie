@@ -473,6 +473,21 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
+  // Its certificate checklist (BC40, ADR 0079), on the same terms.
+  {
+    sql: `DELETE FROM project_certificates WHERE project_id IN (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
+     LIMIT ?3)`,
+  },
   {
     count: 'projects',
     sql: `DELETE FROM projects WHERE id IN (
@@ -484,8 +499,9 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
-       -- Its chain went just before; one not reached in this run waits for the next.
+       -- Its chain and certificates went just before; one not reached in this run waits for the next.
        AND NOT EXISTS (SELECT 1 FROM project_chain_parties t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_certificates t WHERE t.project_id = p.id)
        -- A withholding check names it as the purpose of the consultation (ADR 0041 update of
        -- 5 December 2026), so the project and its chain stay until the check's own years have
        -- passed and the nightly run deleted it (ADR 0045).

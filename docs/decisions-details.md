@@ -1884,3 +1884,17 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC35, BC5.
 
 **Owning detail** — [ADR 0077](adr/0077-wage-categories.md) for the wage category, and its amendment for daily travel.
+
+## D-64ee91a8-7d57-4d91-80e5-b8815ac028c8
+
+**BC40, first slice: a checklist per project of the certificates others issue**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
+
+**Decision and reason** — Administrators record per project which certificates and warranties are present, by reference, and which do not apply. Everything else shows as "not recorded", because Flie does not know which ones a project needs.
+
+**Alternatives considered** — Reusing the subcontractor dossier; a required list per region.
+
+**Affected tickets** — BC40.
+
+**Owning detail** — [ADR 0079](adr/0079-project-certificates.md).

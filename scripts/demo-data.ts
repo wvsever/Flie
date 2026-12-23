@@ -1439,6 +1439,24 @@ async function wageCategories(): Promise<void> {
 }
 
 /**
+ * The certificate checklist of the flats project (BC40, ADR 0079): two documents present, one that
+ * does not apply and a warranty; the rest shows as not recorded. Synthetic references only.
+ */
+async function projectCertificates(): Promise<void> {
+  const present = { state: 'present', issuer: 'Inspection body (demo)', issuedOn: lastWeek };
+  for (const line of [
+    { ...present, kind: 'electrical-inspection', reference: 'SYNTH-ELEC-01' },
+    { ...present, kind: 'airtightness', reference: 'SYNTH-AIR-01' },
+    { kind: 'demolition', state: 'not-applicable' },
+    { state: 'present', kind: 'warranty', label: 'Roof (demo)', reference: 'SYNTH-ROOF-10' },
+  ])
+    await api('admin', 'POST', `/projects/${projectIds.flats}/certificates`, {
+      id: randomUUID(),
+      ...line,
+    });
+}
+
+/**
  * Last week's travel of the same two (BC35, ADR 0077 amendment): the first drove the other in the
  * van on Monday and Tuesday, and on Wednesday the Gent worker came by train and bus.
  */
@@ -4048,6 +4066,7 @@ async function main(): Promise<void> {
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
+    await projectCertificates();
     const lending = await lendingChain();
     const lent = await lendingNote();
     const quoted = await quotation();

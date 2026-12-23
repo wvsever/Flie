@@ -123,6 +123,12 @@ describe('retention of ended and archived records', () => {
   it('deletes a former worker with their ended engagement and assignment, and the archived site and project, in one run', async () => {
     await setEndedYears(admin, 1);
     const old = await former(addDays(cutoff(), -1));
+    // The project's certificate checklist (BC40) goes with it.
+    await env.DB.prepare(
+      "INSERT INTO project_certificates (id, project_id, kind, state, created_at) VALUES (?, ?, 'asbestos', 'not-applicable', ?)",
+    )
+      .bind(crypto.randomUUID(), old.project, on(cutoff()))
+      .run();
     await runMaintenance();
     expect(await exists('assignments', old.assignment)).toBe(false);
     expect(await exists('engagements', old.engagement)).toBe(false);

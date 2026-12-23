@@ -1089,6 +1089,69 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Project' }
         '409': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/certificates:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listProjectCertificates
+      summary: A project's certificate checklist (administrators, BC40, ADR 0079).
+      description: >-
+        What the office recorded. A kind without a line is not recorded; Flie decides no duty and
+        keeps no copy of a document.
+      responses:
+        '200':
+          description: The lines, by kind and name.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [certificates]
+                properties:
+                  certificates:
+                    type: array
+                    items: { $ref: '#/components/schemas/ProjectCertificate' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addProjectCertificate
+      summary: Record a certificate, or that one does not apply (administrators, BC40).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. A second line of a listed kind is 409 kind-taken:
+        remove the first one to correct it. A warranty or other document needs a name; a line that
+        does not apply has no details.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, kind, state]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/CertificateKind' }
+                label: { type: [string, 'null'], maxLength: 60 }
+                state: { type: string, enum: [present, not-applicable] }
+                reference: { type: [string, 'null'], maxLength: 60 }
+                issuer: { type: [string, 'null'], maxLength: 80 }
+                issuedOn: { type: [string, 'null'], format: date }
+      responses:
+        '200': { description: A replay of the same line. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /project-certificates/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeProjectCertificate
+      summary: Remove a line of a project's certificate checklist (administrators, BC40).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/chain:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -10474,6 +10537,32 @@ components:
       description: >-
         PC 124 agreement of 12 June 2014 on worker categories, arts. 4 to 9; foreman is the meestergast of art.
         13. Null states no category from this date.
+    CertificateKind:
+      type: string
+      enum:
+        - electrical-inspection
+        - gas-installer
+        - gas-inspection
+        - energy-performance
+        - airtightness
+        - asbestos
+        - demolition
+        - warranty
+        - other
+    ProjectCertificate:
+      type: object
+      required: [id, projectId, kind, label, state, reference, issuer, issuedOn]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/CertificateKind' }
+        label:
+          type: [string, 'null']
+          description: The name of a warranty or other document; null for the listed kinds.
+        state: { type: string, enum: [present, not-applicable] }
+        reference: { type: [string, 'null'] }
+        issuer: { type: [string, 'null'], description: The company or body that issued it. }
+        issuedOn: { type: [string, 'null'], format: date }
     TravelDay:
       type: object
       required: [id, workerId, date, role, kilometres]

@@ -42,6 +42,10 @@ export type RouteId =
   | 'project.chain.add'
   | 'project.catena.read'
   | 'chainParty.update'
+  // A project's certificate checklist (BC40, ADR 0079).
+  | 'project.certificates.list'
+  | 'project.certificates.add'
+  | 'projectCertificate.remove'
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
@@ -498,6 +502,11 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/projects/:id/catena', methods: { POST: 'project.catena.read' } },
   { path: '/chain-parties/:id', methods: { PATCH: 'chainParty.update' } },
+  {
+    path: '/projects/:id/certificates',
+    methods: { GET: 'project.certificates.list', POST: 'project.certificates.add' },
+  },
+  { path: '/project-certificates/:id', methods: { DELETE: 'projectCertificate.remove' } },
   {
     path: '/projects/:id/visits',
     methods: { GET: 'project.visits.list', POST: 'project.visits.create' },

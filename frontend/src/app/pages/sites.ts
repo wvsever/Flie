@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import type { Project, RecordState, Worksite } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
+import { ProjectCertificates } from './project-certificates';
 import { ProjectChain } from './project-chain';
 import { ProjectScope } from './project-scope';
 import { SitePermitReminder } from './site-permit-reminder';
@@ -18,7 +19,7 @@ import { SitePermitReminder } from './site-permit-reminder';
 /** Administrators manage projects and sites; supervisors see the sites they supervise today. */
 @Component({
   selector: 'flie-sites',
-  imports: [RouterLink, ProjectChain, ProjectScope, SitePermitReminder],
+  imports: [RouterLink, ProjectCertificates, ProjectChain, ProjectScope, SitePermitReminder],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -181,6 +182,7 @@ import { SitePermitReminder } from './site-permit-reminder';
                         [project]="project"
                         (chainRead)="scope.useChain($event)"
                       />
+                      <flie-project-certificates [project]="project" />
                     }
                   </div>
                   <div class="row-actions">

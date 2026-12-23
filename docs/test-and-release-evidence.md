@@ -46,3 +46,4 @@
 | [EV-ca2b2707-b677-463c-97bd-7ff3b85dff69](test-and-release-evidence-details.md#ev-ca2b2707-b677-463c-97bd-7ff3b85dff69) | Reading Catena and comparing it with the chain (BC33) |
 | [EV-c264880e-6c51-44f6-b009-4540e7b62d52](test-and-release-evidence-details.md#ev-c264880e-6c51-44f6-b009-4540e7b62d52) | Wage categories in the payroll file (BC35) |
 | [EV-df8ce0a5-deea-48d9-ae93-8461ae808c0c](test-and-release-evidence-details.md#ev-df8ce0a5-deea-48d9-ae93-8461ae808c0c) | Daily travel per worker (BC35) |
+| [EV-728ff552-4b77-4fe6-a6ae-a09846faf25b](test-and-release-evidence-details.md#ev-728ff552-4b77-4fe6-a6ae-a09846faf25b) | Certificate checklist per project (BC40) |
