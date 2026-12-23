@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2bb1ea7614a3958d82dc6199",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+  "startedAt": "2026-12-23T17:15:25Z",
+  "completedAt": "2026-12-23T17:15:25Z",
+  "assigned": ["lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"],
+  "items": [
+    {
+      "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+      "inputSha256": "baa35ab72d6f3ba5037d9540914097aa657267695746a8a8155fce1c03f0b837",
+      "outputSha256": "e82abaf477a4b651ad80ea52b529c1469fba16d47c84b5af942f7a30d4d9e1d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-e and -f, 23 December 2026] The enacted duties left out art. 31quinquies, first and second paragraphs: ensuring that the own undertaking's data are actually and correctly registered, and taking measures so that a subcontractor does the same.",
+          "resolutionNote": "Both paragraphs are stated and quoted, and a limitation says that the memorandum does not remove them.",
+          "resolutionEvidence": ["e26", "e27", "e28"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-e and -f, 23 December 2026] The minister's statement in the committee report and RSZ's page on who must register were missing.",
+          "resolutionNote": "Both added and quoted, marked as preparatory and as guidance.",
+          "resolutionEvidence": ["e30", "e31", "e32", "e33", "e34"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-e and -f, 23 December 2026] The employers' members' view that the draft wording is insufficient was missing.",
+          "resolutionNote": "Added and quoted.",
+          "resolutionEvidence": ["e35", "e36"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-e and -f, 23 December 2026] The duty to give a self-employed person a registration means was missing.",
+          "resolutionNote": "Added from art. 31sexies § 2, second paragraph.",
+          "resolutionEvidence": ["e29"]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-e and -f, 23 December 2026] The record did not say that enacted offences exist on both sides.",
+          "resolutionNote": "Social Penal Code arts. 132 and 132/1 are stated and quoted.",
+          "resolutionEvidence": ["e37", "e38", "e39", "e40", "e41", "e42", "e43", "e44"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4204a25ab33f47b40264dd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4285dc389eb540e669b39235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-621a99075fc591780ef6e9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d77c0e52bdc7abce03cc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c642a0746a68a49f06dbb14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8fab7e6a3a2eb27b5c68cf8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-2f2141d3-992d-4003-801e-38e63b240d6c and validate.history fr-2c6ce587-a5bc-4269-bd33-6aee0f8b5526",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects one record after two independent final reviews. New independent final reviews are needed."
+}
