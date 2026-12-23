@@ -3739,13 +3739,37 @@ export const pagesEn = {
   'invoices.correct': 'Correct with a credit note',
   'invoices.print': 'Print',
   'invoices.csv': 'Download CSV for accounting',
-  'invoices.adviceTitle': 'Check with your accountant',
-  'invoices.advice.seller-vat-number': 'Your VAT number is not filled in.',
-  'invoices.advice.seller-address': 'Your address is not filled in.',
-  'invoices.advice.customer-address': 'The customer’s address is empty.',
+  'invoices.particulars.title': 'What the invoice must state',
+  'invoices.particulars.summary': 'Missing: {missing}. To check yourself: {check}.',
+  'invoices.particulars.rest': 'Show the rest of the list',
+  'invoices.particulars.missing': 'Missing',
+  'invoices.particulars.check': 'Check',
+  'invoices.particulars.present': 'Filled in',
+  'invoices.particulars.article': 'art. 5, § 1, {number}',
+  'invoices.particulars.hint':
+    'From royal decree no. 1 on VAT, art. 5, as read by Flie and not checked by a specialist. The list leaves out special cases, such as a seller or customer outside Belgium. You can always issue the invoice, and a complete list does not mean that it is valid. Ask your accountant.',
+  'invoices.particular.number-and-date': 'Number and date of issue',
+  'invoices.particular.number-on-issue': 'Number and date: Flie fills these in when you issue it',
+  'invoices.particular.seller': 'Your name and address',
+  'invoices.particular.seller-vat-number': 'Your VAT number',
+  'invoices.particular.customer': 'The customer’s name and address',
+  'invoices.particular.customer-vat-number': 'The customer’s VAT number, if the customer has one',
+  'invoices.particular.other-date':
+    'The day of the work or of an advance payment, if it is known and differs from the invoice date: put it in the note',
+  'invoices.particular.description': 'What was supplied and how much',
+  'invoices.particular.amounts':
+    'Unit prices, the amount per VAT rate, the rates and the total VAT',
+  'invoices.particular.zero-rate':
+    'A line at 0% has no statement that says why no VAT is charged. Add it to the tax code',
+  'invoices.particular.zero-rate-wording':
+    'The words for the 0% lines: “Btw verlegd” when the customer owes the VAT, “Bijzondere vrijstellingsregeling van belasting” for the small-business scheme, or the ground of the exemption',
+  'invoices.particular.earlier-documents':
+    'The number of the earlier invoice or invoices for the same work',
+  'invoices.particular.earlier-documents-unknown':
+    'Earlier invoices for the same work, if there are any: Flie finds only earlier progress claims',
+  'invoices.particular.other-statements':
+    'Statements that other VAT rules ask for, such as for the reduced rate for renovation',
   'invoices.advice.no-due-date': 'There is no payment term, so no due date is printed.',
-  'invoices.advice.zero-rate-without-statement':
-    'A line has a 0% tax code without a statement to print, such as the reason no tax is charged.',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',
   'invoices.noLines': 'No lines yet.',
