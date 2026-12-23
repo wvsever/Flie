@@ -171,6 +171,7 @@ import * as lendingNotes from '../application/lending-notes';
 import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
 import * as contractChecks from '../application/contract-checks';
+import * as premiumSheets from '../application/premium-sheets';
 import { D1ContractCheckStore } from './adapters/d1-contract-check-store';
 import {
   getFirstAidCard,
@@ -178,6 +179,7 @@ import {
   type FirstAidCardDeps,
 } from '../application/first-aid-card';
 import { D1FirstAidCardStore } from './adapters/d1-first-aid-card-store';
+import { D1PremiumSheetStore } from './adapters/d1-premium-sheet-store';
 import * as quotations from '../application/quotations';
 import { D1QuotationStore } from './adapters/d1-quotation-store';
 import * as taxCodes from '../application/tax-codes';
@@ -1703,7 +1705,30 @@ function contractCheckDeps(c: Context): contractChecks.ContractCheckDeps {
   };
 }
 
+/** Renovation premium sheet of an invoice (BC17, ADR 0088); administrators only. */
+function premiumSheetDeps(c: Context): premiumSheets.PremiumSheetDeps {
+  return { premiums: new D1PremiumSheetStore(c.env.DB), clock: c.sites.clock };
+}
+
 const QUOTATION_HANDLERS = {
+  'invoice.premiumSheet.get': siteRead(
+    (c) => premiumSheets.getPremiumSheet(premiumSheetDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'invoice.premiumSheet.save': siteMutation((c, b) =>
+    premiumSheets.savePremiumSheet(premiumSheetDeps(c), c.actor, id(c), b),
+  ),
+  'invoice.premiumStatements.issue': (c) =>
+    withJson(c, async (body) => {
+      const deps = premiumSheetDeps(c);
+      const result = await premiumSheets.issuePremiumStatement(deps, c.actor, id(c), body);
+      return respond(
+        c,
+        result,
+        (value) => value.statement,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
   'quotation.contractChecks.get': siteRead(
     (c) => contractChecks.getContractChecks(contractCheckDeps(c), c.actor, id(c)),
     (value) => value,

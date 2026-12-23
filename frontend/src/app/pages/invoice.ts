@@ -147,6 +147,11 @@ const text = (form: FormData, name: string): string => {
           <button type="button" class="btn btn-secondary" (click)="download()">
             {{ i18n.t('invoices.csv') }}
           </button>
+          @if (detail.invoice.kind === 'invoice') {
+            <a class="btn btn-secondary" [routerLink]="['/invoices', detail.invoice.id, 'premium']">
+              {{ i18n.t('premium.link') }}
+            </a>
+          }
         </div>
 
         <flie-invoice-particulars [detail]="detail" [settings]="overview()?.settings ?? null" />

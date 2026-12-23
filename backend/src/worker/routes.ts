@@ -73,6 +73,9 @@ export type RouteId =
   | 'agencyInvoiceLine.decide'
   | 'invoices.list'
   | 'invoices.create'
+  | 'invoice.premiumSheet.get'
+  | 'invoice.premiumSheet.save'
+  | 'invoice.premiumStatements.issue'
   | 'invoice.get'
   | 'invoice.update'
   | 'invoice.discard'
@@ -549,6 +552,15 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/invoices/:id', methods: { GET: 'invoice.get', PATCH: 'invoice.update' } },
   { path: '/invoices/:id/discard', methods: { POST: 'invoice.discard' } },
   { path: '/invoices/:id/issue', methods: { POST: 'invoice.issue' } },
+  // Renovation premium sheet and the statements issued from it (BC17, ADR 0088).
+  {
+    path: '/invoices/:id/premium-sheet',
+    methods: { GET: 'invoice.premiumSheet.get', PUT: 'invoice.premiumSheet.save' },
+  },
+  {
+    path: '/invoices/:id/premium-statements',
+    methods: { POST: 'invoice.premiumStatements.issue' },
+  },
   { path: '/invoices/:id/lines', methods: { POST: 'invoice.lines.add' } },
   { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
   { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },

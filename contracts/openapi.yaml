@@ -8855,6 +8855,86 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/premium-sheet:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getPremiumSheet
+      summary: The renovation premium sheet of an invoice, what the project already holds for it, and the statements issued (BC17, ADR 0088; administrators).
+      description: >-
+        Version 0 with nothing recorded when it was never saved. The browser works out from versioned rules what a
+        region asks and what is missing; no rule on the server reads these facts. A credit note has no sheet.
+      responses:
+        '200':
+          description: The sheet, its sources and the issued statements, oldest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sheet, sources, statements]
+                properties:
+                  sheet: { $ref: '#/components/schemas/PremiumSheet' }
+                  sources: { $ref: '#/components/schemas/PremiumSources' }
+                  statements:
+                    type: array
+                    items: { $ref: '#/components/schemas/PremiumStatement' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: savePremiumSheet
+      summary: Save the whole sheet against its version, 0 the first time (administrators).
+      description: >-
+        A field left out is stored as not recorded. Lines are the invoice's own, by id. A stale version is 409
+        stale-version; the same request again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PremiumSheet' }
+      responses:
+        '200':
+          description: The sheet as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PremiumSheet' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/premium-statements:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: issuePremiumStatement
+      summary: Keep the sheet as printed for an issued invoice; it is never changed afterwards (administrators).
+      description: >-
+        Idempotent by id. 409 not-issued for a draft invoice, stale-version when the sheet moved on, mutation-reused
+        for the same id with other content, too-many-statements from the 21st. Nothing is sent, signed or applied for.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, sheetVersion, rulesVersion, content]
+              properties:
+                id: { type: string, format: uuid }
+                sheetVersion: { type: integer, minimum: 1 }
+                rulesVersion: { type: integer, minimum: 1 }
+                content: { $ref: '#/components/schemas/PremiumContent' }
+      responses:
+        '200':
+          description: Already kept.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PremiumStatement' }
+        '201':
+          description: Kept.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PremiumStatement' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /quotations/{id}/contract-checks:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -14394,6 +14474,106 @@ components:
         insurerNumber: { type: string, minLength: 1, maxLength: 30 }
         policyNumber: { type: string, minLength: 1, maxLength: 60 }
         version: { type: integer, minimum: 0 }
+    PremiumSheet:
+      type: object
+      required: [version]
+      properties:
+        worksiteId: { type: [string, 'null'], format: uuid }
+        applied: { type: [string, 'null'], enum: [before-march-2026, from-march-2026, null] }
+        applicantNamed: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        worksDoneOn: { type: [string, 'null'], format: date }
+        lines:
+          type: object
+          description: By invoice line id. Decimals are text with a point; a photo is "order/photo".
+          additionalProperties:
+            type: object
+            required: [kind, values]
+            properties:
+              kind: { type: string }
+              values:
+                type: object
+                additionalProperties: { type: string, maxLength: 80 }
+        version: { type: integer, minimum: 0 }
+    PremiumSources:
+      type: object
+      required: [sites, declarations, orders, photos]
+      properties:
+        sites:
+          type: array
+          items:
+            type: object
+            required: [id, label, address, region]
+            properties:
+              id: { type: string, format: uuid }
+              label: { type: string }
+              address: { type: string }
+              region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+        declarations:
+          type: array
+          items:
+            type: object
+            required: [worksiteId, reference, startsOn]
+            properties:
+              worksiteId: { type: string, format: uuid }
+              reference: { type: string }
+              startsOn: { type: string, format: date }
+        orders:
+          type: array
+          items:
+            type: object
+            required: [id, worksiteId, title, plannedOn]
+            properties:
+              id: { type: string, format: uuid }
+              worksiteId: { type: string, format: uuid }
+              title: { type: string }
+              plannedOn: { type: string, format: date }
+        photos:
+          type: array
+          items:
+            type: object
+            required: [id, orderId, worksiteId, orderTitle, addedAt]
+            properties:
+              id: { type: string, format: uuid }
+              orderId: { type: string, format: uuid }
+              worksiteId: { type: string, format: uuid }
+              orderTitle: { type: string }
+              addedAt: { type: string, format: date-time }
+    PremiumContent:
+      type: object
+      required: [title, sections]
+      properties:
+        title: { type: string, maxLength: 200 }
+        sections:
+          type: array
+          minItems: 1
+          maxItems: 250
+          items:
+            type: object
+            required: [heading, rows, texts, photo]
+            properties:
+              heading: { type: string, maxLength: 300 }
+              rows:
+                type: array
+                maxItems: 60
+                items:
+                  type: object
+                  required: [label, value]
+                  properties:
+                    label: { type: string, maxLength: 300 }
+                    value: { type: string, maxLength: 1000 }
+              texts:
+                type: array
+                maxItems: 60
+                items: { type: string, maxLength: 1500 }
+              photo: { type: [string, 'null'] }
+    PremiumStatement:
+      type: object
+      required: [id, rulesVersion, content, issuedAt]
+      properties:
+        id: { type: string, format: uuid }
+        rulesVersion: { type: integer, minimum: 1 }
+        content: { $ref: '#/components/schemas/PremiumContent' }
+        issuedAt: { type: string, format: date-time }
     ContractChecks:
       type: object
       description: Facts typed by the office. Null is not recorded. Amounts are euro cents, tax included.
