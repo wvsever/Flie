@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-ecc3f7f8-290d-4268-9af6-9e8ccf735c4f",
+  "kind": "deadline",
+  "title": "AI Act accelerated serious incident reporting periods",
+  "jurisdiction": "EU",
+  "regulatoryIds": [
+    "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Niettegenstaande lid 2 van dit artikel wordt bij een wijdverbreide inbreuk of een ernstig incident, zoals gedefinieerd in artikel 3, punt 49), b), de in lid 1 van dit artikel bedoelde melding onmiddellijk gedaan, doch uiterlijk twee dagen nadat de aanbieder of, in voorkomend geval, de gebruiksverantwoordelijke zich bewust wordt van dat incident."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Niettegenstaande lid 2 wordt bij overlijden van een persoon de melding gedaan onmiddellijk nadat de aanbieder of de gebruiksverantwoordelijke een oorzakelijk verband heeft vastgesteld, of zodra hij of zij dit vermoedt, tussen het AI-systeem met een hoog risico en het ernstige incident, doch uiterlijk tien dagen na de datum waarop de aanbieder of, in voorkomend geval, de gebruiksverantwoordelijke zich bewust wordt van het ernstige incident."
+    }
+  ],
+  "actor": {
+    "text": "Providers reporting under article 73(1); awareness of the deployer is relevant where applicable.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Apply the accelerated reporting deadlines to the specified incidents.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Widespread infringement or article 3(49)(b) incident: immediately, no later than two days after awareness.",
+      "evidenceIds": [
+        "e1"
+      ]
+    },
+    {
+      "text": "Death: immediately upon establishing or suspecting a causal link, no later than ten days after awareness.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived consolidated text of 27 July 2026; verify articles 2, 3, 6, 113, annexes, authentic amendments and role-specific applicability. No classification of Flie as a high-risk AI system is inferred.",
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty claim lists are not proof that no additional conditions or exceptions exist.",
+    "LR5 improvement 2026-12-23: split into lk-617d7841-2697-495a-ba4d-e642b3b1e8e0 (Article 73(3), two days) and lk-eec69d00-0933-4633-a142-a1ddb95bf4ae (Article 73(4), ten days). Use the successors; they also state the limits of Article 73(9) and (10), the AI Office route of Article 75(1 bis), Article 73(5) and the application dates."
+  ],
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "The record joined two reporting deadlines with different triggers: two days for a widespread infringement or critical-infrastructure incident (Article 73(3)) and ten days in the event of death (Article 73(4)) (review claude-20261223-b26-rv1, ATOMICITY). The original claims and evidence are kept as history.",
+    "successorIds": [
+      "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+      "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae"
+    ]
+  }
+}
