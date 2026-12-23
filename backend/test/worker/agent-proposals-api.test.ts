@@ -97,7 +97,11 @@ describe('proposing', () => {
   it('waits apart from the dossier, and a repeated request is recorded once', async () => {
     const { id: agentId, key } = await agent();
     const before = await (await get('/dossier')).text();
-    const readyBefore = await get('/ready-check?date=2026-12-23');
+    // The check takes no past day, so ask for today in the company's time zone.
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format();
+    const readyCheck = `/ready-check?date=${today}`;
+    const readyBefore = await get(readyCheck);
+    expect(readyBefore.status).toBe(200);
     const body = paper();
     expect((await as(key, '/proposals', body)).status).toBe(201);
     const again = await as(key, '/proposals', body);
@@ -109,7 +113,7 @@ describe('proposing', () => {
 
     expect(await count()).toBe(1);
     expect(await (await get('/dossier')).text()).toBe(before);
-    const readyAfter = await get('/ready-check?date=2026-12-23');
+    const readyAfter = await get(readyCheck);
     expect(await readyAfter.text()).toBe(await readyBefore.text());
     expect(
       (await json<{ papers: unknown[] }>(await as(key, '/papers'))).papers,
