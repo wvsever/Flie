@@ -16,6 +16,9 @@ const party = (over: Partial<ChainParty>): ChainParty => ({
   declarationReference: null,
   declaredOn: null,
   declarationNote: null,
+  instructionsClause: false,
+  instructionsClauseOn: null,
+  instructionsClauseReference: null,
   version: 1,
   ...over,
 });

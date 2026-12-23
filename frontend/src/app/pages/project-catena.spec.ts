@@ -20,6 +20,9 @@ const PARTY: ChainParty = {
   declarationReference: null,
   declaredOn: null,
   declarationNote: null,
+  instructionsClause: false,
+  instructionsClauseOn: null,
+  instructionsClauseReference: null,
   version: 1,
 };
 const DECLARATION = {
