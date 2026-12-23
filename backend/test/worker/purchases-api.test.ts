@@ -191,9 +191,10 @@ describe('prices', () => {
     const expected = await call('/api/v1/purchase-orders/expected', { cookie: robin });
     const text = await expected.text();
     expect(text).toContain('Cement (demo)');
-    expect(text).not.toContain('645');
+    // As a value, not as text: a random id can hold the same three digits.
+    expect(text).not.toMatch(/:645\b/);
     const answer = await deliver(robin, created.id, eight(), null);
-    expect(await answer.text()).not.toContain('645');
+    expect(await answer.text()).not.toMatch(/:645\b/);
   });
 });
 
