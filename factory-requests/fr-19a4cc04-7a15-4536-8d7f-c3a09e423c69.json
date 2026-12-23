@@ -1,0 +1,599 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-19a4cc04-7a15-4536-8d7f-c3a09e423c69",
+  "sessionId": "claude-20261223-r217a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 748,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-c72e0fd1cb41568920a85252",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-r217a"
+      },
+      "baseCommit": "59b1f0e86a9f279a534cbf982f453a45c9a53b80",
+      "startedAt": "2026-12-23T10:38:30Z",
+      "completedAt": "2026-12-23T10:52:26Z",
+      "assigned": [
+        "lk-c17e11fe-48b9-4d5b-b170-4d412109012e",
+        "lk-0f2bcb88-7abd-432d-ab3d-4d6fd41c9609",
+        "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+        "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d",
+        "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7",
+        "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-c17e11fe-48b9-4d5b-b170-4d412109012e",
+          "inputSha256": "e1039bff6f44d1871d62116a57de049103479c8eee8033dbc9b241f6c5f05b54",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "Quotation e5 stops at 'in de zin van artikel 3,', so it does not itself show '4°, a)'. The rest of art. 2 and art. 3, 4° (a: plant protection products; b: biocides) were read in the archive and support the condition.",
+              "proposedCorrection": "Quote art. 2 to its end and add art. 3, 4°, a) and b).",
+              "evidenceIds": [
+                "e5"
+              ],
+              "rootCause": "EXTRACTION",
+              "resolution": "OPEN",
+              "id": "f1"
+            },
+            {
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Distributors and advisers are named but their definitions (art. 3, 11° and 12°) are neither quoted nor flagged; an adviser is someone who has acquired sufficient knowledge and advises professionally or commercially. The text also does not say who within a company or public service must hold the knowledge when the user is an employer or legal person.",
+              "proposedCorrection": "Cite art. 3, 11° and 12°, and state as UNKNOWN which person within an undertaking or public service must have the knowledge.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b81bd6728fdef4afde4ea0b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bf2dd94b6642619e7a4bf07d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a1f19539edb0305a8de14f4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-94f415f804cd415240b43158",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f183c373c77664fab40c9c12",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Annex II, subjects 1 to 16."
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4299080add5173e6187c5818",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text (both languages) of the Brussels ordinance of 20 June 2013: not archived; only the Dutch Justel consolidation (text updated to 18 June 2014) was read, so the French text and any later amendment not shown there stay UNKNOWN."
+          ],
+          "notes": "Art. 13, § 1, first paragraph supports actor, territorial link (activity or establishment), modality and object. It has no P2s exception; that exception is in the second paragraph. Non-triggering case: a person using products only privately (art. 3, 10°). Current legal force beyond the archived text stays UNKNOWN, as the record says.",
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "e1039bff6f44d1871d62116a57de049103479c8eee8033dbc9b241f6c5f05b54",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-0f2bcb88-7abd-432d-ab3d-4d6fd41c9609",
+          "inputSha256": "a8ab38bf1fecd221ab5c2206502507910ad7eecc9695d0693bba056363b1683f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "The diploma route is given by reference only. Federal art. 31, second paragraph, which defines those diplomas, requires that the diploma or certificate covers the federal annex 3 subjects. The record does not say so and does not quote art. 31. The ordinance mentions only diplomas, not certificates.",
+              "proposedCorrection": "Quote federal art. 31, second paragraph, and state that the diploma must cover the annex 3 subjects; keep UNKNOWN whether a federal 'getuigschrift' counts under the Brussels text.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "id": "f1"
+            },
+            {
+              "code": "SCOPE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "explanation": "Limiting the diploma route to P3, P2, NP and P1 follows from the scope of federal art. 31; the Brussels third paragraph does not state it.",
+              "proposedCorrection": "Mention that this scope is read from federal art. 31.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "OTHER",
+              "resolution": "OPEN",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b81bd6728fdef4afde4ea0b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9406d15d23043023038ec0c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34a0f060d14d5696b9b7cb32",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Diplomas and certificates covering annex 3."
+            },
+            {
+              "passageId": "p-3b29656c30d8fcd8d5f76907",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c69e80e0b357dccf5427faa9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4299080add5173e6187c5818",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text (both languages) of the Brussels ordinance of 20 June 2013: not archived; only the Dutch Justel consolidation (text updated to 18 June 2014) was read, so the French text and any later amendment not shown there stay UNKNOWN."
+          ],
+          "notes": "Six years before the application (examination) and less than six years (diploma) are kept distinct and match the text. The P2s exception is correctly tied to the examination route only. Non-triggering case: an application for a P2s licence. The relation with the federal rule for older proof stays UNKNOWN, as the record says.",
+          "dependencyDigests": {
+            "lk-c17e11fe-48b9-4d5b-b170-4d412109012e": "e1039bff6f44d1871d62116a57de049103479c8eee8033dbc9b241f6c5f05b54"
+          },
+          "attestation": {
+            "propositionSha256": "a8ab38bf1fecd221ab5c2206502507910ad7eecc9695d0693bba056363b1683f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+          "inputSha256": "41032b32016a4c6307b3f4ede2a364a0c1db811e54b0a255bfbe659dab3fd184",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "Art. 14, § 3 lets the Government set the examination rules, and art. 3, § 1 of the decree of 31 March 2017 does so. A person is admitted either 1° for a first attempt without the training, or 2° with a valid basic-training certificate for the same licence type ('een geldig attest van basisopleiding voor hetzelfde type fytolicentie'; French: 'valable pour le même type de phytolicence'). So a retaker must hold a valid certificate for the same type. The record gives only 'regularly followed'; its limitations cite art. 3, § 1 for first-time candidates only and omit the second case.",
+              "proposedCorrection": "Add the condition, with evidence from art. 3, § 1, 2° (passage p-c69e80e0b357dccf5427faa9): a valid basic-training certificate for the same phytolicence type; link lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "id": "f1"
+            },
+            {
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "The action can be read as new training after every failure. Under art. 7 of the decree a certificate is valid for three years and allows two attempts, so someone who failed once with a valid certificate has an attempt left. The limitation mentions the two attempts but does not draw this consequence.",
+              "proposedCorrection": "State that training already followed counts while the certificate is valid and an attempt remains.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "id": "f2"
+            },
+            {
+              "code": "MODALITY",
+              "severity": "INFO",
+              "path": "/kind",
+              "explanation": "'Kan zich opnieuw aanbieden nadat' is a permission subject to a condition, not a free-standing duty to train. The schema has no permission kind, and title and action are worded acceptably.",
+              "proposedCorrection": "Keep the kind; state in a limitation that nobody is obliged to retake the examination.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER",
+              "resolution": "OPEN",
+              "id": "f3"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9406d15d23043023038ec0c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-29747dbceda005b4fced097f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c69e80e0b357dccf5427faa9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Missing admission condition."
+            },
+            {
+              "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Validity and two attempts."
+            },
+            {
+              "passageId": "p-34a0f060d14d5696b9b7cb32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4299080add5173e6187c5818",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text (both languages) of the Brussels ordinance of 20 June 2013: not archived; only the Dutch Justel consolidation (text updated to 18 June 2014) was read, so the French text and any later amendment not shown there stay UNKNOWN."
+          ],
+          "notes": "Art. 14, § 2 is quoted correctly. The decree's bilingual Gazette text (archived source flemish-lez-annex-gazette-2017-05-09) was compared for art. 3, § 1; Dutch and French agree. Non-triggering case: a first attempt.",
+          "dependencyDigests": {
+            "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734"
+          }
+        },
+        {
+          "propositionId": "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d",
+          "inputSha256": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "'Organised by the Brussels Government' is the wording of art. 15, but under art. 6 of the decree of 31 March 2017 recognised training institutions and the Institute give the training, in the Brussels-Capital Region. Read alone, the actor suggests only the Government provides it.",
+              "proposedCorrection": "Add that the Government organises it through the Institute and recognised training institutions (art. 6), or add this to the limitations.",
+              "evidenceIds": [
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "id": "f1"
+            },
+            {
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/relationships",
+              "explanation": "Federal art. 33 sets the same minimum hours for the same four types. The record does not mention it.",
+              "proposedCorrection": "Mention federal art. 33 as a parallel rule.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-29747dbceda005b4fced097f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dbe7f72c56ae4fe7edc08d7b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8500c178114b0084da7cbfeb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f183c373c77664fab40c9c12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4299080add5173e6187c5818",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text (both languages) of the Brussels ordinance of 20 June 2013: not archived; only the Dutch Justel consolidation (text updated to 18 June 2014) was read, so the French text and any later amendment not shown there stay UNKNOWN."
+          ],
+          "notes": "The respective order in the text gives P3 120, P2 60, NP 16 and P1 16 hours, all minimums; the record matches. Annex I of the decree of 31 March 2017 in the archived Gazette (flemish-lez-annex-gazette-2017-05-09, p. 55601) gives the same totals: P1 16, P2 60, P3 120, NP 16. Non-triggering case: the P2s licence, for which art. 15 sets no hours.",
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7",
+          "inputSha256": "acfd5cbfcd6af2d2390b109db3a52a3ee32cc6cc70ebdebc22f63ec5f5340a67",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "The actor is any holder of a phytolicence, without a link to Brussels. The licence is federal, but this is a Brussels ordinance, and art. 13, § 1 opens with persons who carry out their activity or are established in the Region. The fourth paragraph does not itself say which holders it covers. The record neither gives the territorial link nor states that it is unresolved, so it can be read as binding holders with no Brussels connection.",
+              "proposedCorrection": "Limit the actor to holders within art. 13, § 1, first paragraph, or state the personal and territorial scope of the fourth paragraph as UNKNOWN; add DEPENDS_ON lk-c17e11fe-48b9-4d5b-b170-4d412109012e.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN",
+              "id": "f1"
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "Under art. 8, § 1, 1° of the decree of 31 March 2017 a continuing-training activity is organised in the Brussels-Capital Region. The record does not mention this, nor that it is unresolved whether activities followed elsewhere count for a holder working in Brussels.",
+              "proposedCorrection": "Add art. 8, § 1, 1° and keep the effect of activities followed in another region UNKNOWN.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "id": "f2"
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "Art. 16, second paragraph (the training takes the holder's tasks and responsibilities into account) is omitted, although sibling record lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d states the same element for the basic training.",
+              "proposedCorrection": "Add the second paragraph.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "id": "f3"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b81bd6728fdef4afde4ea0b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-74b40278815c609a3ff994c2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-75afc7f5ea0733a8392447ae",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7b942d8ef2f499bf175b2c02",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Historical transition for recognition of activities."
+            },
+            {
+              "passageId": "p-4775b7e2266822a4df13efab",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4299080add5173e6187c5818",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text (both languages) of the Brussels ordinance of 20 June 2013: not archived; only the Dutch Justel consolidation (text updated to 18 June 2014) was read, so the French text and any later amendment not shown there stay UNKNOWN."
+          ],
+          "notes": "The respective order in art. 16 gives P3 6, P2 4, NP 2 and P1 3 activities; the record matches. The missing P2s number and the missing reference period are correctly disclosed. Non-triggering case: a first application.",
+          "dependencyDigests": {}
+        },
+        {
+          "propositionId": "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff",
+          "inputSha256": "159102352ae9f9aec57ad66e9eb897ac92ea44fe0db72c0178958ad4edc20576",
+          "digestVersion": "2",
+          "disposition": "INCOMPLETE",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "explanation": "The Justel note on art. 22 gives 1 January 2015 and adds 'zie ook ORD 2014-05-08/54, art. 159'. That article was not read and the record does not disclose the reference, so commencement or transition conditions may be missing. The date is a publisher's annotation, not a quotation of the instrument that sets it.",
+              "proposedCorrection": "Archive and read the ordinance of 8 May 2014, arts. 132 and 159; until then attribute the date to Justel and state that art. 159 was not read.",
+              "evidenceIds": [
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "missingSource": "Brussels ordinance of 8 May 2014 (ORD 2014-05-08/54), arts. 132 and 159",
+              "id": "f1"
+            },
+            {
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The penalty of art. 31, § 1 of the enforcement code is the whole consequence of this rule, and the code is not archived. The record says so and keeps the level and amendments UNKNOWN.",
+              "proposedCorrection": "Archive and read art. 31, § 1 of the code. Do not state an amount before that.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "missingSource": "Brussels Code of inspection, prevention, establishment and punishment of environmental offences and environmental liability, art. 31, § 1",
+              "resolutionNote": "The first limitation of the record states that art. 31, § 1 was not read and that the penalty level is UNKNOWN.",
+              "resolutionEvidence": [
+                "e2"
+              ],
+              "id": "f2"
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Art. 24, § 1, 3° of the same ordinance inserted an offence in the same words into the ordinance of 25 March 1999 on environmental offences (art. 33, 23°). The record does not mention it. Whether it still exists is UNKNOWN.",
+              "proposedCorrection": "Mention art. 24, § 1, 3° (passage p-6a6d9eca9c5cf9649730bca8) and keep its current status UNKNOWN.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN",
+              "id": "f3"
+            },
+            {
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "explanation": "The limitations name three records with training rules, but DEPENDS_ON covers only two; lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d (art. 15) is missing. Whether the examination and proof rules (arts. 13, § 1, second and third paragraphs, and 14, § 1) are 'training conditions' is also not addressed.",
+              "proposedCorrection": "Add DEPENDS_ON for art. 15 and extend the UNKNOWN to the examination and proof rules.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER",
+              "resolution": "OPEN",
+              "id": "f4"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2e55146f8688f0cda92cdeec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6a6d9eca9c5cf9649730bca8",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Parallel offence not mentioned by the record."
+            },
+            {
+              "passageId": "p-b81bd6728fdef4afde4ea0b3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9406d15d23043023038ec0c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-29747dbceda005b4fced097f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-74b40278815c609a3ff994c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3728ec2b5358a99326993861",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9bd8e2752f934a4d4d173f0c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4299080add5173e6187c5818",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Gazette text (both languages) of the Brussels ordinance of 20 June 2013: not archived; only the Dutch Justel consolidation (text updated to 18 June 2014) was read, so the French text and any later amendment not shown there stay UNKNOWN.",
+            "Brussels Code of inspection, prevention, establishment and punishment of environmental offences and environmental liability, art. 31, § 1: not archived; penalty level UNKNOWN.",
+            "Brussels ordinance of 8 May 2014 (ORD 2014-05-08/54), arts. 132 and 159: not archived; commencement and transition UNKNOWN beyond the Justel note.",
+            "Ordinance of 25 March 1999, art. 33, 23°: current status UNKNOWN."
+          ],
+          "notes": "Art. 22, b) and the reservation for federal powers are quoted correctly. Non-triggering case: a breach of arts. 6 to 12, which falls under art. 22, a).",
+          "dependencyDigests": {
+            "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7": "acfd5cbfcd6af2d2390b109db3a52a3ee32cc6cc70ebdebc22f63ec5f5340a67",
+            "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9": "41032b32016a4c6307b3f4ede2a364a0c1db811e54b0a255bfbe659dab3fd184"
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 59b1f0e86a9f279a534cbf982f453a45c9a53b80",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.1
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 59b1f0e86a9f279a534cbf982f453a45c9a53b80",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.5
+        }
+      ],
+      "notes": "Independent first review of six successors of lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed; the records were written by claude-20261223-tk18. Assessed without reading any review of these digests. Blindness is not attested because preliminary comments on the parent record in issue #217 were read first. Evidence, graph and schema were validated by fr-175ce5f8-4ef1-4184-bb75-823413627ec4. The Justel site could not be reached from this session, so currency was not checked live."
+    }
+  },
+  "baseCommit": "59b1f0e86a9f279a534cbf982f453a45c9a53b80",
+  "createdAt": "2026-12-23T10:52:26Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
