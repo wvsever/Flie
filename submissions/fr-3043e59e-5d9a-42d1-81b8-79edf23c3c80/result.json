@@ -1,0 +1,748 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f5ee8176016ef0012274a0d5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr12"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:30:15Z",
+  "completedAt": "2026-12-23T18:36:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+    }
+  ],
+  "assigned": [
+    "lk-0658a512-647b-4368-87f5-accc26d837b7",
+    "lk-145306cb-57a9-4b86-91df-048c49515639",
+    "lk-2b1b9f42-439c-41db-a833-f971c3e329b2",
+    "lk-31685b6b-ea47-4fa3-8c0a-a694e336b3d6",
+    "lk-35d9dac0-a78b-4b38-964f-68ee93314674",
+    "lk-43ecb145-1b1b-447f-9643-c0bf252631c8",
+    "lk-77520889-1953-48e6-847d-a4d6db8d96d3",
+    "lk-9328a9bd-46f1-4732-b4bb-3ae1d906db59",
+    "lk-a3fe7f5c-a4de-45b3-986d-35fdd425011a",
+    "lk-e6478aad-e570-43d9-933f-c5af3f683152"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0658a512-647b-4368-87f5-accc26d837b7",
+      "inputSha256": "abf554a120a0bd63b91e13036105a4161320cc6ee16241b17747fcbd16720db8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "Article 10.3.19, § 4, 3° also requires the ministerial decision to state the maximum amount of the subsidy. That ceiling can limit the result of the percentage and is not mentioned.",
+          "proposedCorrection": "Add that the decision also states a maximum amount (§ 4, 3°).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f9810c74fc1742a3ef2d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be734c063d02f2506550a9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a60d94269add89c9e541fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719229bce3d96ed2b866c7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24f4694476a9501aaf3902f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Rate, both limits, discretionary grant and credits match § 1, § 2 and § 4. The 60% to 90% range for the ordinary call subsidy was checked in Article 10.3.4. Article 30 of the amending decree concerns only calls under Article 10.3.6, not this subsidy.",
+      "dependencyDigests": {
+        "lk-1bdb5fef-51dd-4210-ba18-4e7bd280e494": "5a258120dfaacfab55e7daee892d42f7efa099ea3425dfb053eea17df3092483"
+      },
+      "attestation": {
+        "propositionSha256": "abf554a120a0bd63b91e13036105a4161320cc6ee16241b17747fcbd16720db8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "The archived amending decree of 3 April 2026 enters into force on 15 April 2026 (Article 32); the article is in the current archived consolidation without an end date."
+      }
+    },
+    {
+      "propositionId": "lk-145306cb-57a9-4b86-91df-048c49515639",
+      "inputSha256": "3255bae4fca6181dc14d7ec9110d6ab956006e9908339926978657a48002e628",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-467b84663d4bffd011691638",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8b6f8a68e5627f32f44734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-576f7b8ec00a882e8d499a04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c21912fa6039338795468ed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5227b720824589aaaee1f0bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-061c4657a18aae944a0f6e5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de585ffaa1fb4b78139d7d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-001d0cafbcb932e0ae076ab3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Earlier versions of Article 11.1.2 and the amending decrees of 11 December 2020, 2 February 2024 and 20 December 2024 are not archived: earlier scope of the list stays UNKNOWN.",
+        "The cited tax-code articles and the decrees of 14 December 2001 and 2 February 2024 were not read."
+      ],
+      "notes": "The fourth paragraph and its reference to the thirteen items are correct. The missing words \"same work or service\" and the overlapping list of Article 10.2.4 are disclosed accurately.",
+      "dependencyDigests": {
+        "lk-fe8546b7-f787-439d-8ec8-772d3e421692": "c85df8f9abb4f9482a1bb7231627bb56be5e31280085cc25397d031375b73528"
+      },
+      "attestation": {
+        "propositionSha256": "3255bae4fca6181dc14d7ec9110d6ab956006e9908339926978657a48002e628",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "The archived amending decree of 3 April 2026 enters into force on 15 April 2026 (Article 32); the article is in the current archived consolidation without an end date."
+      }
+    },
+    {
+      "propositionId": "lk-2b1b9f42-439c-41db-a833-f971c3e329b2",
+      "inputSha256": "a462dbc47cf855c36673ffe719a8a9362dce36622b67490eb26d8d8f2055dee8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f31a7d404c83790e195858ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a8ad461cfc3f39bb19ef64e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed86bc489fcfbbe4bf57fa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-063dd092c4408f1cf6d334e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8860d0190905c1e2f89a303",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36899770fff8194f9e5f44dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b22a87927cd505a937a3d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Flemish Government decree of 20 December 2024 behind the 1 January 2025 versions is not archived: its transitional rules were not read, so the rule for earlier applications stays UNKNOWN."
+      ],
+      "notes": "The first paragraph is rendered completely. The doubt about management plans is supported by Articles 11.3.1 and 11.3.5 and is kept UNKNOWN. One payment request with its attachments: no split needed.",
+      "attestation": {
+        "propositionSha256": "a462dbc47cf855c36673ffe719a8a9362dce36622b67490eb26d8d8f2055dee8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "The archived amending decree of 2 September 2022 enters into force on 1 January 2023 (Article 94); the article is in the current archived consolidation without an end date."
+      }
+    },
+    {
+      "propositionId": "lk-31685b6b-ea47-4fa3-8c0a-a694e336b3d6",
+      "inputSha256": "4c5e526578529b26c44ce5d0e316f040d243e5b4aae4438c8b8c7621fc99e450",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0fd1508f81da67b19dbf755f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fb9997e0e0af8f4e4428df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e303573950ab09ff9096e27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8206755bd00c21209306e2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d4e1708303a07c48419d413",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Content duty, recognition condition and simultaneous filing match Articles 10.1.31 to 10.1.33. Consistent with the admissibility record.",
+      "attestation": {
+        "propositionSha256": "4c5e526578529b26c44ce5d0e316f040d243e5b4aae4438c8b8c7621fc99e450",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "The archived amending decree of 2 September 2022 enters into force on 1 January 2023 (Article 94); the article is in the current archived consolidation without an end date."
+      }
+    },
+    {
+      "propositionId": "lk-35d9dac0-a78b-4b38-964f-68ee93314674",
+      "inputSha256": "194e6fa5253b8e785f297fe8aba2c496c6c3f01d4e939331268d9e6a88315aff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Article 11.4.15 is a stricter neighbouring rule that is not mentioned: during a multi-year premium agreement no other heritage premium can be granted for the property, or the part of it, covered by the agreement, even for other works. A reader could take the \"same work or service\" limit as complete for benefit (12) combined with (1), (2) or (9).",
+          "proposedCorrection": "Add a limitation that refers to Article 11.4.15.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e13"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-467b84663d4bffd011691638",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8b6f8a68e5627f32f44734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-576f7b8ec00a882e8d499a04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c21912fa6039338795468ed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5227b720824589aaaee1f0bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c908f6d3e7f38c1ddeda3a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea11c1604ad00e674658a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-001d0cafbcb932e0ae076ab3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Earlier versions of Article 11.1.2 and the amending decrees of 11 December 2020, 2 February 2024 and 20 December 2024 are not archived: earlier scope of the list stays UNKNOWN.",
+        "The cited tax-code articles and the decrees of 14 December 2001 and 2 February 2024 were not read."
+      ],
+      "notes": "All thirteen items match. The transitional rule of Article 30 is stated with a proper limit and Article 17 did restore point 6°.",
+      "dependencyDigests": {
+        "lk-fe8546b7-f787-439d-8ec8-772d3e421692": "c85df8f9abb4f9482a1bb7231627bb56be5e31280085cc25397d031375b73528"
+      },
+      "attestation": {
+        "propositionSha256": "194e6fa5253b8e785f297fe8aba2c496c6c3f01d4e939331268d9e6a88315aff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "The archived amending decree of 3 April 2026 enters into force on 15 April 2026 (Article 32); the article is in the current archived consolidation without an end date."
+      }
+    },
+    {
+      "propositionId": "lk-43ecb145-1b1b-447f-9643-c0bf252631c8",
+      "inputSha256": "ab8ad508e6d0ea5121a87590de8b11a0000807292369ce8f3a1f34df44a77be5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-897e00855ef8e063928ba92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88dd710a28962393d0a5e720",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0271f1cea554d337fc53ddc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf4d27a0f8726370bccb463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf9a33f4a7128579a1a079a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6142820a8d5c16f71b97202",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Flemish Government decree of 11 December 2020 (source of the 15 December 2020 versions) is not archived: its commencement and transitional articles were not read; only publisher dates support those versions."
+      ],
+      "notes": "Confirmation, downward adjustment and recalculation match Article 11.2.35; the placement in subsection 10/3 and the ceiling of Article 11.2.38 were checked. Its EXCEPTION_TO target needs a correction in this review, so this pass must be bound again when that digest changes.",
+      "dependencyDigests": {
+        "lk-e6478aad-e570-43d9-933f-c5af3f683152": "08e59ac6eb110a4758257cb34ea184f59df41e1fcbd8bd8c1ba50d8dec6981c1"
+      },
+      "attestation": {
+        "propositionSha256": "ab8ad508e6d0ea5121a87590de8b11a0000807292369ce8f3a1f34df44a77be5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-77520889-1953-48e6-847d-a4d6db8d96d3",
+      "inputSha256": "c5d3367b36b61d258edf6293378a2a4b4c0a3a9ca679a21878b504c933f3ecd3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8fb9997e0e0af8f4e4428df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e303573950ab09ff9096e27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b83b95e7963ac2c938c4ffa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8206755bd00c21209306e2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d4e1708303a07c48419d413",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fd1508f81da67b19dbf755f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Thirty days from the day after receipt, fourteen days from the day after notice, and written notice of the decision match Article 10.1.34. The two terms are successive steps of one admissibility check and the record explains the non-split; accepted.",
+      "dependencyDigests": {
+        "lk-31685b6b-ea47-4fa3-8c0a-a694e336b3d6": "4c5e526578529b26c44ce5d0e316f040d243e5b4aae4438c8b8c7621fc99e450"
+      },
+      "attestation": {
+        "propositionSha256": "c5d3367b36b61d258edf6293378a2a4b4c0a3a9ca679a21878b504c933f3ecd3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "The archived amending decree of 2 September 2022 enters into force on 1 January 2023 (Article 94); the article is in the current archived consolidation without an end date."
+      }
+    },
+    {
+      "propositionId": "lk-9328a9bd-46f1-4732-b4bb-3ae1d906db59",
+      "inputSha256": "6c0cdeff1bb1dd03fde83d202f32a77b0c9df17107bb75fceaa5c5940310a8d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-16a66fbf8fb65b92670da869",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b22a87927cd505a937a3d86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29cd8e834dfc71c7e1a90ca3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a8ad461cfc3f39bb19ef64e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Flemish Government decree of 11 December 2020 (source of the 15 December 2020 versions) is not archived: its commencement and transitional articles were not read; only publisher dates support those versions."
+      ],
+      "notes": "Two-year term, starting point, deemed waiver, single extension and its three requirements match Article 11.3.15.",
+      "dependencyDigests": {
+        "lk-2b1b9f42-439c-41db-a833-f971c3e329b2": "a462dbc47cf855c36673ffe719a8a9362dce36622b67490eb26d8d8f2055dee8"
+      },
+      "attestation": {
+        "propositionSha256": "6c0cdeff1bb1dd03fde83d202f32a77b0c9df17107bb75fceaa5c5940310a8d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a3fe7f5c-a4de-45b3-986d-35fdd425011a",
+      "inputSha256": "beeab09c0091a343c690e7bb076a79100118be542f63c5874ae4332b0db402ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "\"The article does not say when\" is too broad. § 6, third paragraph, 4° requires the final financial report to include a settlement of amounts received under other legislation, and § 7 provides for recovery of overpaid amounts. The article still names no moment or body for the reduction itself.",
+          "proposedCorrection": "Add that the final financial report settles amounts received under other rules (§ 6) and that overpaid amounts are recovered (§ 7).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f9810c74fc1742a3ef2d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be734c063d02f2506550a9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6aba67d1b6b25826325e8b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24f4694476a9501aaf3902f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Both sentences of § 2, third paragraph are rendered correctly, including the exception for the heritage agency itself. The reduction enforces the same limit, so no split is needed.",
+      "dependencyDigests": {
+        "lk-0658a512-647b-4368-87f5-accc26d837b7": "abf554a120a0bd63b91e13036105a4161320cc6ee16241b17747fcbd16720db8"
+      },
+      "attestation": {
+        "propositionSha256": "beeab09c0091a343c690e7bb076a79100118be542f63c5874ae4332b0db402ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "The archived amending decree of 3 April 2026 enters into force on 15 April 2026 (Article 32); the article is in the current archived consolidation without an end date."
+      }
+    },
+    {
+      "propositionId": "lk-e6478aad-e570-43d9-933f-c5af3f683152",
+      "inputSha256": "08e59ac6eb110a4758257cb34ea184f59df41e1fcbd8bd8c1ba50d8dec6981c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states the calculation base of the premium but omits the exception to that base in Article 11.2.8 (version 1413708, publisher start 2020-12-15, p-642c44062755c9113d630f8b). If the beneficiary uses specialised training centres or institutions that provide training or employment for job seekers, the heritage premium \"wordt in dat geval bepaald op basis van de bedragen vermeld in de door de minister vastgestelde lijst met forfaitaire werkzaamheden, of wordt berekend op basis van de aankoopprijs van materialen of de huurprijs van toestellen en stellingen\". The article speaks of a heritage premium in general and stands in subsection 4 (amount on which the heritage premium is calculated), after the two procedures of Article 11.2.5. Nothing in Article 11.2.27 excludes it for a premium via call. In that case the accepted actual cost estimate is not the base, so the action is too broad.",
+          "proposedCorrection": "Add Article 11.2.8 as evidence and as an exception: if the beneficiary uses specialised training centres or institutions for the training or employment of job seekers, the premium is determined from the flat-rate amounts in the minister's list, or calculated on the purchase price of materials or the rental price of equipment and scaffolding. State that the minister's list is not archived and that Article 11.2.27 does not say expressly how it relates to Article 11.2.8.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cf4d27a0f8726370bccb463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c2c16004c48336cd251d0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f31a7d404c83790e195858ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b1d244964c072d9c121ce92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1215e3a1308454601fa32964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2177b6017a1ad215767bc56c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32fd83054b57e561b74ae892",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3cdafc49a635ea3b7de903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87004910a82fcf2a1e863270",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff0c2fda25ee176a8890ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da82019de8efe7b13f5c36e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a7a49bdc140e03c56767424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d77919e2dd92b0c4e63bd22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e852d30840138a812c833e22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642c44062755c9113d630f8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7325e8e5d016e5634481ffb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01d03c028596980b0e05e7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24554707c56825446098b599",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c365593bfe7aae58948ea4f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13178f1dc933d56b5c16d326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88dd710a28962393d0a5e720",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The Flemish Government decree of 11 December 2020 (source of the 15 December 2020 versions) is not archived: its commencement and transitional articles were not read; only publisher dates support those versions.",
+        "The act behind the versions with publisher start 3 December 2026 (Article 11.2.27/2) is not archived: its transitional rules for earlier calls stay UNKNOWN.",
+        "The minister's list of flat-rate works (Article 11.2.8) is not archived; its amounts were not read."
+      ],
+      "notes": "The remaining claims are correct: actual accepted estimate, percentages of subsection 5 with their VAT basis, minimum and possible maximum in the call, and different percentages set by the call."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.0,
+      "detail": "run by the remote factory executor at cd757a12c77927cd5ec3dfb2e46a4a1676f87922"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.7,
+      "detail": "run by the remote factory executor at cd757a12c77927cd5ec3dfb2e46a4a1676f87922"
+    }
+  ],
+  "notes": "Attested non-blind: the preparation lists every member under knownReviewExposure and the limitations name earlier reviews of earlier or parent digests. No review result, research result or other session response was opened; the law was read independently in the archived texts."
+}
