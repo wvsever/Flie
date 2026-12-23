@@ -149,5 +149,6 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-b3c14420-5ab2-4d70-8cc5-0739087160c8"></a>[A register of equipment inspections, as a company choice](decisions/d-b3c14420-5ab2-4d70-8cc5-0739087160c8.md)
 - <a id="d-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91"></a>[A log of accidents and first aid, as a company choice](decisions/d-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91.md)
 - <a id="d-5afba837-6dcf-4cd2-a7db-bdd99e1ce606"></a>[BC13, first slice: purchase requests, orders and deliveries](decisions/d-5afba837-6dcf-4cd2-a7db-bdd99e1ce606.md)
+- <a id="d-a416634b-4e6f-4e5b-ac24-41f7df620258"></a>[BC13, second slice: a received invoice against its order](decisions/d-a416634b-4e6f-4e5b-ac24-41f7df620258.md)
 - <a id="d-4ee3c467-462d-4681-9ef7-06ae1665eaee"></a>[BC36 with BC4: the Flemish statement and documents, per direct contract](decisions/d-4ee3c467-462d-4681-9ef7-06ae1665eaee.md)
 - <a id="d-e7df486c-0a62-4385-8f93-bda674c0c838"></a>[BC17: a renovation premium sheet per invoice](decisions/d-e7df486c-0a62-4385-8f93-bda674c0c838.md)

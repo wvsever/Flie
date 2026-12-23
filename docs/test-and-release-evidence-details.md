@@ -85,6 +85,7 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-724e4721-7b7f-4765-b0b8-b6c94108ea5b"></a>[The sector's supplements and allowances (BC35)](evidence/ev-724e4721-7b7f-4765-b0b8-b6c94108ea5b.md)
 - <a id="ev-c5ba79d1-48e1-4e29-a37a-b42c17d182f0"></a>[A rubble crusher on a Flemish site as a regional rule (BC39)](evidence/ev-c5ba79d1-48e1-4e29-a37a-b42c17d182f0.md)
 - <a id="ev-a25e5867-0742-4cb4-8672-6d2813033d4c"></a>[Purchase requests, orders and deliveries (BC13)](evidence/ev-a25e5867-0742-4cb4-8672-6d2813033d4c.md)
+- <a id="ev-93213e34-99ca-4b43-86f7-9a3d72e6c015"></a>[A received invoice against its order (BC13)](evidence/ev-93213e34-99ca-4b43-86f7-9a3d72e6c015.md)
 - <a id="ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c"></a>[Flemish statement and documents per direct contract (BC36 with BC4)](evidence/ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c.md)
 - <a id="ev-78c1a700-cb82-4e6a-92ca-92f779da7a26"></a>[The day a Limosa receipt was seen, as a company choice (BC36 with BC4)](evidence/ev-78c1a700-cb82-4e6a-92ca-92f779da7a26.md)
 - <a id="ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c"></a>[GIPOD on Flemish permits and the lines on signs for the crew (BC16)](evidence/ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c.md)
