@@ -1,0 +1,44 @@
+{
+ "errors": [
+  {
+   "code": "RESULT_EVIDENCE_BINDING_INVALID",
+   "message": "asserted result bindings are not current"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T13:27:11Z",
+  "executorCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "requestCommit": "ae87391ba36f8fc8c710207ff43b54a648b04756",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1063552253,
+   "processPeakRssBytes": 471425024,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1063552234,
+   "waitedChildCpuNanoseconds": 131803000,
+   "waitedChildPeakRssBytes": 471425024
+  },
+  "runAttempt": "1",
+  "runId": "51342963735",
+  "startedAt": "2026-12-23T13:27:10Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-52a0ebe2-bef8-49b1-89f2-2f0d72f8b9f6",
+ "requestSha256": "7ce62ff3ed8e5059d87011b854cdefe4095f20f67d2b1d437fdf339313547a45",
+ "result": {
+  "blockers": [
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a",
+    "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+    "propositionId": "lk-b0457a31-1546-4395-9b54-bfe2aa08497f",
+    "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-a",
+ "status": "STALE"
+}
