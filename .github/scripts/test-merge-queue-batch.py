@@ -164,7 +164,8 @@ class BatchTests(unittest.TestCase):
         scanned[0]["head"]["ref"] = live[1]["head"]["ref"] = "claude/other"
         self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
         eligible.return_value = False
-        self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
+        with patch.object(batch, "eligibility_failures", return_value=["QUEUE_BLOCKED"]):
+            self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
 
     def inherited(self, **changes):
         """A publication head OLD: a merge of main BASE into the green head A."""
@@ -245,7 +246,7 @@ class BatchTests(unittest.TestCase):
         q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p, in_flight_first=lambda p: p,
                             notice=Mock(), pages=lambda path: [])
         q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
-        incompatible = set(range(1, 9))
+        incompatible = set(range(1, 13))
         def changed(q, pr, owner, base, cache, **kw):
             if pr["number"] in incompatible:
                 raise batch.Ineligible("incompatible")
@@ -253,13 +254,13 @@ class BatchTests(unittest.TestCase):
         changes.side_effect = changed
         deferred = []
         data = batch.choose(q, prs, "owner", BASE, 8, deferred)
-        self.assertEqual([m[0] for m in data["members"]], list(range(9, 17)))
-        self.assertEqual([p["number"] for p in deferred], list(range(1, 9)))
-        incompatible.add(9)
+        self.assertEqual([m[0] for m in data["members"]], list(range(13, 21)))
+        self.assertEqual([p["number"] for p in deferred], list(range(1, 13)))
+        incompatible.add(13)
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 8))
         incompatible = {i for i in range(1, 30) if i % 4}
         changes.reset_mock()
-        self.assertEqual([m[0] for m in batch.choose(q, prs, "owner", BASE, 8)["members"]], [4, 8])
+        self.assertEqual([m[0] for m in batch.choose(q, prs, "owner", BASE, 8)["members"]], [4, 8, 12, 16])
         self.assertLessEqual(changes.call_count, batch.LOOKAHEAD)
 
     @patch.object(batch, "member_changes")
@@ -1291,6 +1292,7 @@ class BatchTests(unittest.TestCase):
             sync_request=lambda publication, rid, base, created: {
                 "requestId": rid, "baseCommit": base, "createdAt": created,
                 "parameters": {"publicationRequestId": publication}},
+            factory_outcome=lambda response: ("queue:waiting" if response["status"] == "OK" else "queue:blocked", ""),
             read_file=lambda path, ref: stored.get((path, ref)))
         def api(method, path, body=None):
             if method == "PUT":
@@ -1348,8 +1350,60 @@ class BatchTests(unittest.TestCase):
         q.api.assert_not_called()
         first_id = q.sync_request_id("batch:" + q.publication_id(prs[0]["head"]["ref"]), A, BASE)
         stored[(f"responses/{first_id}.json", q.FACTORY_RESPONSES)] = b'{"status":"STALE"}'
+        # One refused publication leaves the cohort. The other one waits only while a group of two remains.
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "fallback")
+        refused = []
+        self.assertEqual(batch.prepare_syncs(q, prs, BASE, 1, refused), "busy")
+        self.assertEqual(refused, [prs[0]])
+        self.assertEqual(batch.prepare_syncs(q, prs[:1], BASE, 2), "ready")
+        self.assertEqual(batch.prepare_syncs(q, prs[:1], BASE, 1), "fallback")
+        # A completed sync that the PR does not show yet is waited for, never treated as a refusal or readiness.
+        second_id = q.sync_request_id("batch:" + q.publication_id(prs[1]["head"]["ref"]), B, BASE)
+        stored[(f"responses/{second_id}.json", q.FACTORY_RESPONSES)] = b'{"status":"OK"}'
+        self.assertEqual(batch.prepare_syncs(q, prs[1:], BASE, 1, refused := []), "busy")
+        self.assertEqual(refused, [])
         q.api.assert_not_called()
+
+    def test_navigation_conflict_is_judged_against_live_main_not_the_stale_api_base(self):
+        q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True, labels=lambda p: set(),
+                            queue_label_authorized=lambda p, owner: True, main_sha=lambda: OLD, REPO="o/r")
+        pr = dict(source(1, A, "legal-factory/publish/fr-a"), mergeable=False)
+        with patch.object(batch, "navigation_conflict_changes", return_value=[]) as proof:
+            self.assertEqual(batch.eligibility_failures(q, pr, "owner", B), [])
+            self.assertEqual(proof.call_args.args[2], B)
+            self.assertEqual(batch.eligibility_failures(q, pr, "owner"), [])
+            self.assertEqual(proof.call_args.args[2], OLD)
+            proof.side_effect = batch.Ineligible("main has independently changed this path")
+            self.assertEqual(batch.eligibility_failures(q, pr, "owner", B), ["SOURCE_CONFLICT"])
+
+    @patch.object(batch, "prepare_candidates")
+    def test_one_ineligible_or_refused_member_does_not_end_preparation(self, candidates):
+        prs = [source(i, format(i, "040x"), f"legal-factory/publish/fr-{i}") for i in range(1, 5)]
+        candidates.return_value = prs
+        behind = {p["head"]["sha"]: 1 for p in prs}
+        q = SimpleNamespace(main_sha=lambda: BASE, notice=Mock(), publication_id=lambda ref: ref,
+                            api=lambda method, path: prs[int(path.split("/")[-1]) - 1]
+                            if path.startswith("/pulls/") else {"behind_by": behind[path.split("...")[1][:40]]})
+        def syncs(q, stale, base, ready=0, refused=None):
+            refused.extend(p for p in stale if p["number"] == 2)
+            return outcome
+        with patch.object(batch, "eligible", side_effect=lambda q, pr, *args: pr["number"] != 1), \
+                patch.object(batch, "eligibility_failures", return_value=["SOURCE_CONFLICT"]), \
+                patch.object(batch, "inherited_ci", return_value=OLD), \
+                patch.object(batch, "remember_pending_sync_poll") as remember, \
+                patch.object(batch, "prepare_syncs", side_effect=syncs) as sync:
+            outcome = "busy"
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
+            self.assertEqual([p["number"] for p in sync.call_args.args[1]], [2, 3, 4])
+            self.assertEqual([n for n, _ in q._batch_prepared_cohort[1]], [3, 4])
+            self.assertEqual([p["number"] for p in remember.call_args.args[3]], [3, 4])
+            # Both remaining members are synchronized: the refused one no longer holds the group.
+            behind.update({prs[2]["head"]["sha"]: 0, prs[3]["head"]["sha"]: 0})
+            outcome = "ready"
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "ready")
+            candidates.return_value = prs[:2]
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "fallback")
+            self.assertIsNone(q._batch_prepared_cohort)
 
     @patch.object(batch, "prepare_candidates")
     @patch.object(batch, "eligible", return_value=True)
@@ -1694,6 +1748,23 @@ class LocalGitTests(unittest.TestCase):
         self.assertIn("command:fetch", profile["operations"])
         self.assertNotIn(self.base, str(profile))
 
+    def test_one_failed_commit_fetch_is_retried_once(self):
+        for failures, succeeds in ((1, True), (2, False)):
+            store = batch._git.GitStore(self.repo.as_uri(), max_files=2000)
+            self.addCleanup(store.close)
+            real, left = store.run, [failures]
+            def run(*args, **kwargs):
+                if args[0] == "fetch" and left[0]:
+                    left[0] -= 1
+                    raise batch._git.GitUnavailable("local Git operation failed: fetch")
+                return real(*args, **kwargs)
+            with patch.object(store, "run", side_effect=run):
+                if succeeds:
+                    store.ensure(self.base)
+                else:
+                    self.assertRaises(batch._git.GitUnavailable, store.ensure, self.base)
+            self.assertEqual(store.fetches, 2)
+
     def test_immutable_object_cache_is_bounded_and_isolated(self):
         cache = batch._git.ImmutableBytesCache(max_entries=2, max_bytes=5)
         cache.put("a", b"12")
@@ -1884,6 +1955,8 @@ class LocalGitTests(unittest.TestCase):
             head = self.commit("source edits second")
             pr = {"number": 1, "head": {"sha": head, "ref": "research/source"},
                   "base": {"sha": base, "ref": "main"}, "changed_files": 2, "mergeable": False}
+            # GitHub keeps reporting the main commit of the last push as the PR's base.
+            pr["base"]["sha"] = common
             changes = batch.navigation_conflict_changes(q, pr, base, {})
             combined = batch.coalesce_changes(q, base, changes, {})
             expected = renderer.build(self.repo, {ids[0]: main_props[ids[0]], ids[1]: source_props[ids[1]]})
