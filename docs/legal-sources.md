@@ -3048,3 +3048,23 @@ Original acquisition: [Actions run 50524271294](https://github.com/wvsever/Flie/
 | `paid-sportsperson-employment-act-1978-02-24` | [Act of 24 February 1978 on employment contracts for paid sportspersons, NUMAC 1978022402](https://www.ejustice.just.fgov.be/eli/wet/1978/02/24/1978022402/justel) | browser | LEGISLATION | VERIFIED | 31557 | `f2cec07fe5d1f21e9d08e8c976f133281b7ab91ef02d0565d096cfc45614e995` |
 | `paid-sportsperson-minimum-age-royal-decree-2001-07-18` | [Royal decree of 18 July 2001 setting minimum age for paid sportsperson contracts in specified disciplines, NUMAC 2001012658](https://www.ejustice.just.fgov.be/eli/besluit/2001/07/18/2001012658/justel) | browser | LEGISLATION | VERIFIED | 16243 | `6e9fc6eae27ef79955c840c74da335263543900787b80429f1e16acba0c86b5a` |
 | `paid-sportsperson-minimum-age-amendment-royal-decree-2018-05-25` | [Royal decree of 25 May 2018 amending the minimum-age decree of 18 July 2001, NUMAC 2018202713](https://www.ejustice.just.fgov.be/eli/besluit/2018/05/25/2018202713/justel) | browser | LEGISLATION | VERIFIED | 13100 | `eaca4daaee715a09144472b4145b3db8357d821a22d0d479f2ff26204ab87e48` |
+
+## Reviewed acquisition batch 2026-12-23 (run 51321866917)
+
+Original acquisition: [Actions run 51321866917](https://github.com/wvsever/Flie/actions/runs/51321866917). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `brussels-public-road-works-ordinance-2018-recopy-2026-12` | [Brussels ordinance of 3 May 2018 on works on the public road, Justel consolidated text, new copy with readable characters](https://www.ejustice.just.fgov.be/eli/ordonnantie/2018/05/03/2018012008/justel) | browser | LEGISLATION | VERIFIED | 145025 | `657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f` |
+| `foreign-workers-act-1999-recopy-2026-12` | [Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions), new copy with readable characters](https://www.ejustice.just.fgov.be/eli/wet/1999/04/30/1999012338/justel) | browser | LEGISLATION | VERIFIED | 184092 | `c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5` |
+| `dimona-royal-decree-2002-recopy-2026-12` | [Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona), new copy with readable characters](https://www.ejustice.just.fgov.be/eli/besluit/2002/11/05/2002022901/justel) | browser | LEGISLATION | VERIFIED | 72048 | `ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf` |
+
+## Reviewed acquisition batch 2026-12-23 (run 51323438008)
+
+Original acquisition: [Actions run 51323438008](https://github.com/wvsever/Flie/actions/runs/51323438008). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `brussels-renovation-premiums-decree-2022-recopy-2026-12` | [Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text, new copy with readable characters](https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022031617/justel) | browser | LEGISLATION | VERIFIED | 52022 | `6134a3b08282de49130cb0e9e3c1b0c71591f3feb870646d7a3936cb4f9b08f3` |
+| `brussels-renovation-premiums-ministerial-decree-2022-recopy-2026-12` | [Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text (articles only; the annex with works and amounts is not in the Justel text), new copy with readable characters](https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022032301/justel) | browser | LEGISLATION | VERIFIED | 16543 | `0f69f80ba31be51ecbaeec8c793a2e4a9982e3d2d13bf1692e34135ee5d89ac0` |
+| `temporary-work-act-1987-recopy-2026-12` | [Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users, new copy with readable characters](https://www.ejustice.just.fgov.be/eli/wet/1987/07/24/1987012597/justel) | browser | LEGISLATION | VERIFIED | 144149 | `8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61` |
