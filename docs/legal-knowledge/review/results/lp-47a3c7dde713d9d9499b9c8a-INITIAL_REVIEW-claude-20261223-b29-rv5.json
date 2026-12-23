@@ -1,0 +1,926 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-47a3c7dde713d9d9499b9c8a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-rv5"
+  },
+  "baseCommit": "0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+  "startedAt": "2026-12-23T11:18:12Z",
+  "completedAt": "2026-12-23T11:26:41Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "sourceSha256": "4ff076f13a5a4428d89b6b1e2e9b743c23b07b6470da65e60d35b1accdab2516"
+    }
+  ],
+  "assigned": [
+    "lk-a8d7e2c1-e8d2-4c71-9a3b-f1e7a9c20000",
+    "lk-aa53c8f1-a39d-4c72-9b56-8e21d4f9a002",
+    "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004",
+    "lk-be2915a4-e16a-4db8-9ac3-d0a3b7c10000",
+    "lk-c7a6d9e3-c48a-49e1-8d72-b7c1a6e20003",
+    "lk-c81d2fa0-e16a-4db8-9ac3-d0a3b7c10001",
+    "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+    "lk-e9f2d5a3-a39d-4c72-9b56-8e21d4f9a003",
+    "lk-f3b2a716-73d2-48b6-9fa1-fc7ab2e10001",
+    "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a8d7e2c1-e8d2-4c71-9a3b-f1e7a9c20000",
+      "inputSha256": "c85bec26e71542d18b3154d57a6eafdc39d6ac1f1b414e3d7be05fccae205939",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "\"Commission-prescribed form\" rests on the sentence that the Commission specifies the simplified form by implementing acts. That sentence is in the same passage but is not quoted; e2 only says \"the form referred to in this paragraph\".",
+          "proposedCorrection": "Quote the second sentence of Article 33(5) as extra evidence.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The condition is an instruction to the reader, not a condition from the text. The textual condition is that an enterprise that chooses the simplified route uses the form set by the implementing act; whether such an act exists was not established from the archive.",
+          "proposedCorrection": "State: \"If the simplified route is chosen, the form specified by the Commission implementing act must be used\"; move the check on adoption of that act to limitations.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e3"],
+          "explanation": "The duty of notified bodies to accept the form has another actor. It is ancillary to the option and may stay here if the non-split is explained.",
+          "proposedCorrection": "Explain the non-split or give the notified body's duty its own record.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-894343d0dc40025a9fbd70dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6585d7606fee7edb887523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28aae49905f03ac97925a8b2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95f2917b4ea821237ae53b75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b98b2fe1aac4d0455735ac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission implementing act under Article 33(5) that sets the simplified form: not found in the archive; whether it has been adopted is unknown.",
+        "Recommendation 2003/361/EC, Annex (micro and small enterprise definition cited in Article 3(19)): not read."
+      ],
+      "attestation": {
+        "propositionSha256": "c85bec26e71542d18b3154d57a6eafdc39d6ac1f1b414e3d7be05fccae205939",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-aa53c8f1-a39d-4c72-9b56-8e21d4f9a002",
+      "inputSha256": "a660e089cafa7bcfa3483771bab59fb4196466763252e59c94d322436f50456d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "\"Throughout the product lifecycle\" paraphrases a closed list: planning, design, development, production, delivery and maintenance phases. The list does not name use or end of life.",
+          "proposedCorrection": "Replace by the six phases named in Article 13(2).",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 13(3) and (4) (minimum content, documentation, updating during the support period, inclusion in the technical documentation) complete this duty and are not referenced.",
+          "proposedCorrection": "Link the records for Article 13(3) and (4) or mention them in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a660e089cafa7bcfa3483771bab59fb4196466763252e59c94d322436f50456d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b3c7f2a9-c7b1-48d3-9a2e-b7c1d9a30004",
+      "inputSha256": "3666eb78f68a70c812c922702ebb1a54b4b9d974c79b538b3df57d4a6b7b740a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The only quotation starts with \"Daartoe\" and refers to \"dergelijke categorieën producten\"; both antecedents stand in the first sentence of Article 13(25), which is not quoted. The ADCO, the Union-wide dependency assessment and the \"specified categories\" in the action are therefore not supported by the cited text.",
+          "proposedCorrection": "Add the first sentence of Article 13(25) (\"Om te beoordelen of de lidstaten en de Unie als geheel afhankelijk zijn ... kan de ADCO besluiten een EU-brede afhankelijkheidsbeoordeling uit te voeren voor specifieke categorieën producten met digitale elementen.\") as evidence and cite it for the action.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The power is tied to a prior step: the ADCO may decide to carry out the assessment for specific product categories, and the requests serve that purpose. The record has no condition, so it can be read as a free-standing power to request software bills of materials.",
+          "proposedCorrection": "Add condition: \"The ADCO has decided to carry out a Union-wide dependency assessment for the product category concerned\", based on the first sentence of Article 13(25).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "evidenceIds": ["e1"],
+          "explanation": "The provision gives an authority a power (\"kunnen ... verzoeken\"); it defines nothing. The kind \"definition\" is wrong. The kind list has no value for a power.",
+          "proposedCorrection": "Use the closest available kind (for example \"reference\") and say in limitations that the provision is a discretionary power of the authority.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-025f9c0332917d7a8d92208c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae60e611a5cfc2f0bb48843",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-be2915a4-e16a-4db8-9ac3-d0a3b7c10000",
+      "inputSha256": "965f4cede71ecd5c1e62e1cf9afe6304684549cd7c8ff867ff52abcc1956cc0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "The opening words of Annex VII limit its list to what applies to the product concerned (\"voor zover van toepassing op het desbetreffende product met digitale elementen\"). \"At least Annex VII elements\" omits that limit.",
+          "proposedCorrection": "Write \"at least the Annex VII elements, as applicable to the product\" and quote the opening words of Annex VII.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e2"],
+          "explanation": "Article 33(5) lets micro and small enterprises give the Annex VII elements in simplified form (record lk-a8d7e2c1-e8d2-4c71-9a3b-f1e7a9c20000), and Article 31(3) prescribes one set of documentation where other Union acts apply. Neither is referenced.",
+          "proposedCorrection": "Reference Article 33(5) and Article 31(3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18602c49d135914bb55807d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35a479a4a1a4154b9473965",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d58d4c99c8b96a7c326aac81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95f2917b4ea821237ae53b75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b98b2fe1aac4d0455735ac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-894343d0dc40025a9fbd70dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "965f4cede71ecd5c1e62e1cf9afe6304684549cd7c8ff867ff52abcc1956cc0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c7a6d9e3-c48a-49e1-8d72-b7c1a6e20003",
+      "inputSha256": "b63d1d4fbb32c7376148fa67fd850c7be68c162f02e990a1d48adb06d99125d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Annex I, Part I, point 2(d) states properties that the product must have: \"moeten producten met digitale elementen: ... zorgen voor bescherming ... en melding maken van eventuele ongeoorloofde toegang\". With the manufacturer as actor, \"report any unauthorised access\" reads as a duty of the manufacturer to report incidents. The text does not say that; manufacturer reporting is governed separately by Article 14 and has other triggers.",
+          "proposedCorrection": "Write: \"Ensure that the product protects against unauthorised access by appropriate control mechanisms, including but not limited to authentication, identity or access management systems, and that the product reports possible unauthorised access.\" Add that this is not the Article 14 reporting duty.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Neither quotation names the manufacturer. The manufacturer's duty follows from Article 13(1), which is not cited.",
+          "proposedCorrection": "Add Article 13(1) as evidence for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c81d2fa0-e16a-4db8-9ac3-d0a3b7c10001",
+      "inputSha256": "c98b82d44262d85d44c99a43d9bd5e0788f8e4f310c6b0db74b125b0fc5b7376",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The text says \"wordt indien passend voortdurend bijgewerkt\". The record drops \"voortdurend\" (continuously).",
+          "proposedCorrection": "Write \"continuously update it where appropriate, at least during the support period\".",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The timing gives the support period without \"in ieder geval\" (at least); the action has it.",
+          "proposedCorrection": "Write \"Before placing on the market; updating at least during the support period\".",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Drawing up and updating have different triggers, but they stand in one sentence, bind one actor and concern one document set. Keeping them together is acceptable if explained.",
+          "proposedCorrection": "Explain the non-split.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18602c49d135914bb55807d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35a479a4a1a4154b9473965",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d58d4c99c8b96a7c326aac81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c98b82d44262d85d44c99a43d9bd5e0788f8e4f310c6b0db74b125b0fc5b7376",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+      "inputSha256": "94a29c2e5dea38d762801951d0991301d75c4b2dda4b0eed6f7f5a4b1a08c958",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The title says \"on international journeys\". The rule covers only international road transport partly outside the Article 2(2) area; journeys wholly within the EU, or between the EU, Switzerland and the EEA, stay under the Regulation. \"Company vehicles\" is not a term of the provision. The action and conditions are correct.",
+          "proposedCorrection": "Title: \"AETR whole-journey scope for EU or AETR-party registered vehicles on international transport partly outside the EU/EEA/Swiss area\".",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e1"],
+          "explanation": "The EU-UK carve-out is only described as external context. The Trade and Cooperation Agreement is now archived: Article 465(1)(b) applies Annex 31, Part B, Sections 2 to 4 to Article 462 goods journeys, and Article 465(2) applies the AETR to the whole journey when it runs partly outside the Parties. This confirms the caution.",
+          "proposedCorrection": "Record the carve-out in exceptions with evidence from Articles 462 and 465, source eu-uk-trade-cooperation-agreement-consolidated-2025-01-04.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "evidenceIds": [],
+          "explanation": "The limitation says that version dates are absent in the archived extraction. The archived text identifies itself as consolidated version 02006R0561, 31.12.2024, 005.001; only the index metadata has empty version fields.",
+          "proposedCorrection": "Say that the archive is the consolidated version of 31 December 2024 and that this is a consolidation date.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e4"],
+          "explanation": "Article 2(3)(a) attaches the regime to the vehicle and names no undertaking or driver. The actor is an inference.",
+          "proposedCorrection": "Mark the actor as inferred.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "evidenceIds": [],
+          "explanation": "The statement on the UK 2025 Regulations (regulation 2, effective 21 April 2025) could not be checked against the archive.",
+          "proposedCorrection": "Keep it marked as unverified external context.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "AETR agreement text and current list of contracting parties: not found in the archive.",
+        "UK Drivers' Hours and Tachographs (Amendment and Modification) Regulations 2025: not found in the archive."
+      ],
+      "attestation": {
+        "propositionSha256": "94a29c2e5dea38d762801951d0991301d75c4b2dda4b0eed6f7f5a4b1a08c958",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e9f2d5a3-a39d-4c72-9b56-8e21d4f9a003",
+      "inputSha256": "f40e252c76bb7ce44652720148074dd80260da717d4ed505aeee1c04772c6389",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The quotation stops before the mandatory criteria: reasonable user expectations, the nature and intended purpose of the product and Union law on product lifetime must in particular be taken into account, and proportionality must be ensured.",
+          "proposedCorrection": "Extend the quotation and list the mandatory criteria apart from the optional ones.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "evidenceIds": ["e2"],
+          "explanation": "The next subparagraph of Article 13(8) lets the Commission set minimum support periods for specific product categories by delegated act. The record does not mention this.",
+          "proposedCorrection": "Add a limitation or condition on delegated acts under Article 13(8), with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e2"],
+          "explanation": "Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Delegated acts under Article 13(8) on minimum support periods: none found in the archive; whether any was adopted is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "f40e252c76bb7ce44652720148074dd80260da717d4ed505aeee1c04772c6389",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f3b2a716-73d2-48b6-9fa1-fc7ab2e10001",
+      "inputSha256": "52c8d474c2bc18ec13e0bc619c20bd607bf6b3f40414434d6df660a151070d65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 71(2) in the same archived text fixes general application from 11 December 2027 (Article 14: 11 September 2026; Chapter IV: 11 June 2026). The record only tells the reader to check Article 71, so the future application date is left out although it is archived.",
+          "proposedCorrection": "Add timing \"Applies from 11 December 2027 (Article 71(2))\" with evidence from Article 71, and keep the Article 69 transition for products placed on the market earlier as a cross-reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "52c8d474c2bc18ec13e0bc619c20bd607bf6b3f40414434d6df660a151070d65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fe431b8c-a39d-4c72-9b56-8e21d4f9a005",
+      "inputSha256": "33e3a6f5bb107610875becc29c167bdf7e5e2482d4c1a77e866e7a9fd8db02df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The only date in the claims is 11 December 2027. Article 71(2) makes Article 14 apply from 11 September 2026. Without that date a reader will take it that reporting for earlier marketed products also starts on 11 December 2027. For a transition record this date is a material part of the rule.",
+          "proposedCorrection": "Add timing: \"Article 14 applies from 11 September 2026; the Regulation otherwise applies from 11 December 2027\", with evidence from Article 71(2).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Products are the object of the rule, not a responsible party. The Article 14 duties rest on manufacturers (and, within Article 24(3), on open-source software stewards).",
+          "proposedCorrection": "Actor: \"Manufacturer (and other operators with duties under the Regulation) of products placed on the market before 11 December 2027\"; move the product description to conditions.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "\"Substantially modified\" is defined in Article 3(30), which is not referenced.",
+          "proposedCorrection": "Reference Article 3(30).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-033a198a79f41609190697cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ]
+}
