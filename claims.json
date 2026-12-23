@@ -67782,8 +67782,18 @@
    "attempt": 1,
    "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
    "claimedAt": "2026-12-23T11:07:14Z",
-   "completion": null,
-   "expiresAt": "2026-12-23T15:07:14Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+     "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+     "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+     "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+     "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+     "lk-fb36561a-db60-4f6e-a37c-6223d45f0275"
+    ]
+   },
+   "expiresAt": null,
    "fence": 795,
    "heartbeatAt": "2026-12-23T11:07:14Z",
    "history": [
@@ -67796,6 +67806,36 @@
      "requestDigest": "03a3203777cc5ec0fd502a3f0802cf5bc62ab1ae4826ef2e493ec7c67f8fd5e9",
      "requestId": "fr-9ba2ea59-9e4b-47da-b006-d3dfccc38743",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-23T11:08:54Z",
+     "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "03b7128b4935c472a670bf564c68b032285409373ac45f65366790c8af476799",
+     "requestId": "fr-b9c3621b-d1d0-4a20-b449-960b23535a52",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-23T11:08:54Z",
+     "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "03b7128b4935c472a670bf564c68b032285409373ac45f65366790c8af476799",
+     "requestId": "fr-b9c3621b-d1d0-4a20-b449-960b23535a52",
+     "to": "READY"
+    },
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-23T11:08:54Z",
+     "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "03b7128b4935c472a670bf564c68b032285409373ac45f65366790c8af476799",
+     "requestId": "fr-b9c3621b-d1d0-4a20-b449-960b23535a52",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -67835,7 +67875,7 @@
    },
    "role": "REVIEWER",
    "session": "opus-rc279-20261223-a",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -67954,5 +67994,5 @@
  },
  "fence": 796,
  "ledgerVersion": "1.0.0",
- "revision": 1222
+ "revision": 1223
 }
