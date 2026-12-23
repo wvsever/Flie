@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-040033e91c59aa973b512557",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b26-im1"
+  },
+  "baseCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+  "startedAt": "2026-12-23T12:09:03Z",
+  "completedAt": "2026-12-23T12:13:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-873324c6-b57f-4bb5-bbf2-4c8f78196032"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-873324c6-b57f-4bb5-bbf2-4c8f78196032",
+      "inputSha256": "6196cce2dcc27c2ffa6759da982929431ab1ff69a6a8feda45fae6a635eac861",
+      "outputSha256": "f13ea025e5188b7360bc9c36b69743076b82b96c5bf0e8c773236b1e3c6c6e4f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 26(9) uses Article 13 information for an independently applicable DPIA obligation under GDPR Article 35 or Directive 2016/680 Article 27; it does not create an unconditional DPIA requirement. The operative wording is correct but the future application context is materially incomplete.",
+          "proposedCorrection": "Bind amended Article 113(c), Annex III 2 December 2027 and Annex I 2 August 2028, Article 2 scope and Article 111 transition. Distinguish GDPR's existing DPIA duty and Article 27 FRIA. Verify applicable system classification and authentic amendment before operational use.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Read Articles 2(2), 6, 111(2) and 113(c) in the archive. Dates, earlier systems, classification and the Annex I Section B exclusion are bound. Articles 2(7) and 27(4) are bound to show that the data protection duty stands on its own and differs from the fundamental rights impact assessment.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e8",
+            "e6",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b50d2def93e06e82b41964b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae321e69025d5cc91ee3d826",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc2465851bc3481408dccbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc334c939a8da3f0c3457429",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and Regulation (EU) 2026/1744, and any change after 27 July 2026: not in the archive."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-eed82fb6-8461-401f-8560-df2d9e4ec4fd",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-eed82fb6-8461-401f-8560-df2d9e4ec4fd",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}
