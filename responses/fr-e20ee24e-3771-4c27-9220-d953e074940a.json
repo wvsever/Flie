@@ -1,0 +1,44 @@
+{
+ "errors": [
+  {
+   "code": "RESULT_EVIDENCE_BINDING_INVALID",
+   "message": "asserted result bindings are not current"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-23T19:44:01Z",
+  "executorCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+  "requestCommit": "fdd260e4b67b5fb503a8db1a79a9d46ba1f2f685",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1104830174,
+   "processPeakRssBytes": 514772992,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1104829683,
+   "waitedChildCpuNanoseconds": 103639000,
+   "waitedChildPeakRssBytes": 514772992
+  },
+  "runAttempt": "1",
+  "runId": "51421429256",
+  "startedAt": "2026-12-23T19:44:00Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-e20ee24e-3771-4c27-9220-d953e074940a",
+ "requestSha256": "6e74721ed2e41eaed69030a6b67f26ebc791725460c2942c3eb81c963ada34ab",
+ "result": {
+  "blockers": [
+   {
+    "actualDigests": [],
+    "code": "SOURCE_SNAPSHOT_MISSING",
+    "expectedDigest": "8b9bb8ecdf396268dd99ace792c140156a362252451fca132efb807e74abd3d4",
+    "passageId": "p-dbcef822b7fc835adab00540",
+    "propositionId": "lk-2ddfadb2-0573-4b76-adda-4fe084915f44",
+    "sourceId": "astrid-coverage-criteria-royal-decree-2013-12-15"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-b",
+ "status": "STALE"
+}
