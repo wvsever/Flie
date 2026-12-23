@@ -1,0 +1,2638 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-77cda3cd-d369-49ad-880a-89510edec81b",
+ "sessionId": "claude-20261223-impunb",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 1047,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-a8f191503d52b677e3afb84e",
+   "phase": "IMPROVEMENT",
+   "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-impunb"
+   },
+   "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+   "startedAt": "2026-12-23T18:15:00Z",
+   "completedAt": "2026-12-23T18:46:47Z",
+   "sourceSnapshot": [
+    {
+     "sourceId": "eu-reach-regulation-1907-2006",
+     "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+     "sourceId": "flemish-vlarem-ii-1995",
+     "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+     "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+     "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    }
+   ],
+   "assigned": [
+    "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039",
+    "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+    "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23",
+    "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039",
+     "inputSha256": "eb577a72a04f591cb361248b4ec7de8accbf965c71a58dd40cb5627dc2fd485d",
+     "outputSha256": "b13c3a76d59b219b68e91eed2cc6c53583a67a69982960ff79efb1b117ad45ce",
+     "digestVersion": "2",
+     "changeKind": "SUBSTANTIVE",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MAJOR",
+       "path": "/conditions/0",
+       "explanation": "The trigger is correctly stated but omits the general statutory scope and the delivery timing; empty exceptions give insufficient scope for reuse. Article 2(6) concerns specified finished mixtures, not an unrestricted exemption for a listed substance supplied as such.",
+       "proposedCorrection": "Link the actual Article 2 scope exclusions, define substance and supplier roles, and bind the existing Art 31(8) first-delivery requirement. Explicitly distinguish conditional Art 31(4) hazardous public-sale cases from a c-only substance. Do not extend c to all mixtures containing a Candidate List substance; Art 31(3) is separate.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolution": "RESOLVED",
+       "resolutionNote": "The definitions of supplier and recipient, the delivery rule of art. 31(8), the exception of art. 31(4) with its open question for point (c), and the limits of art. 2(6) and art. 31(3) are stated.",
+       "resolutionEvidence": [
+        "p-2c07e7517fbd8b506c025bb2",
+        "p-2e4a24c202e00d56f870bdd5",
+        "p-a3c7d6537782822f2fabb8b0",
+        "p-c104dc3a25c3c7fa91c1b676"
+       ]
+      },
+      {
+       "id": "f2",
+       "code": "EVIDENCE",
+       "severity": "MAJOR",
+       "path": "/evidence/0/quote",
+       "explanation": "The quotations hold only the object ('een overeenkomstig bijlage II opgesteld veiligheidsinformatieblad:') and the point (c) trigger. No quotation contains the supplier, the duty verb 'verstrekt' or the recipient 'de afnemer', yet /actor and /action cite e1 and e2 for exactly those claims. The introductory sentence of Article 31(1) in the same passage does support them.",
+       "resolution": "RESOLVED",
+       "evidenceIds": [
+        "e1",
+        "e2"
+       ],
+       "proposedCorrection": "Extend e1 to the whole introductory sentence of Article 31(1) in p-2c07e7517fbd8b506c025bb2, copied exactly with its ►M3 ◄ markers: from 'De leverancier van een stof of' to 'opgesteld veiligheidsinformatieblad:'.",
+       "rootCause": "EXTRACTION",
+       "resolutionNote": "The whole introductory sentence of art. 31(1) is quoted, so that the supplier, the duty and the recipient are supported.",
+       "resolutionEvidence": [
+        "p-2c07e7517fbd8b506c025bb2",
+        "p-2e4a24c202e00d56f870bdd5",
+        "p-a3c7d6537782822f2fabb8b0",
+        "p-c104dc3a25c3c7fa91c1b676"
+       ]
+      },
+      {
+       "id": "f3",
+       "code": "EXCEPTIONS",
+       "severity": "MINOR",
+       "path": "/exceptions",
+       "explanation": "Article 31(4) lifts the duty for dangerous substances or mixtures offered or sold to the general public with sufficient information, unless a downstream user or distributor asks for the sheet. The record does not mention it. Whether 'gevaarlijke stoffen' includes a substance listed only on the point (c) ground is not settled by the text read.",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Record Article 31(4) (p-a3c7d6537782822f2fabb8b0) as a possible exception, and keep its application to point (c) substances explicitly unresolved.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolutionNote": "Art. 31(4) is stated as an exception with a quotation; its application to point (c) is marked UNKNOWN.",
+       "resolutionEvidence": [
+        "p-2c07e7517fbd8b506c025bb2",
+        "p-2e4a24c202e00d56f870bdd5",
+        "p-a3c7d6537782822f2fabb8b0",
+        "p-c104dc3a25c3c7fa91c1b676"
+       ]
+      },
+      {
+       "id": "f4",
+       "code": "CONDITIONS",
+       "severity": "MINOR",
+       "path": "/conditions/0/text",
+       "explanation": "'On the stated grounds' does not state a ground. The condition should itself say that the listing is for reasons other than those in points (a) and (b).",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "The substance is included in the list established under Article 59(1) for reasons other than those in Article 31(1)(a) and (b).",
+       "resolutionNote": "The condition names the ground of listing.",
+       "resolutionEvidence": [
+        "p-2c07e7517fbd8b506c025bb2",
+        "p-2e4a24c202e00d56f870bdd5",
+        "p-a3c7d6537782822f2fabb8b0",
+        "p-c104dc3a25c3c7fa91c1b676"
+       ]
+      },
+      {
+       "id": "f5",
+       "code": "SCOPE",
+       "severity": "INFO",
+       "path": "/action/text",
+       "explanation": "Article 3 defines the recipient of a substance or mixture as a downstream user or distributor who is supplied with it, so consumers are not recipients. Article 31(8) requires the sheet free of charge no later than the date of first supply. Neither is stated.",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Optionally name the recipient as defined in Article 3 and link the timing rule of Article 31(8).",
+       "resolutionNote": "The definitions of supplier and recipient, the delivery rule of art. 31(8), the exception of art. 31(4) with its open question for point (c), and the limits of art. 2(6) and art. 31(3) are stated.",
+       "resolutionEvidence": [
+        "p-2c07e7517fbd8b506c025bb2",
+        "p-2e4a24c202e00d56f870bdd5",
+        "p-a3c7d6537782822f2fabb8b0",
+        "p-c104dc3a25c3c7fa91c1b676"
+       ]
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-2c07e7517fbd8b506c025bb2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2e4a24c202e00d56f870bdd5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a3c7d6537782822f2fabb8b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c104dc3a25c3c7fa91c1b676",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [
+      "Full independent review of every later amending act, corrigendum and referenced instrument not completed; current full English 22 June 2026 consolidation could not be retrieved via EUR-Lex. Relevant archived Dutch original articles/annex subsections and surrounding provisions read; mechanical Article 135 index aggregates unrelated annexes, not all read. Official EUR-Lex metadata and search excerpts for 2020/878 checked, not all full authentic annex text. No specific Belgian operator/product facts verified.",
+      "ECHA Candidate List under Article 59(10): published on the Agency's website and not consulted; needed only to decide whether a given substance is listed."
+     ],
+     "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: eu-reach-regulation-1907-2006 (p-2c07e7517fbd8b506c025bb2, p-2e4a24c202e00d56f870bdd5, p-a3c7d6537782822f2fabb8b0, p-c104dc3a25c3c7fa91c1b676). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above."
+    },
+    {
+     "propositionId": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+     "inputSha256": "24388c7463837f91eed5530dac11a5859d36ab7ee2df06d6605c0cc878d54a7a",
+     "outputSha256": "88a646c87c20aa595c533f95522261e217a1b14c821c7b4e2be8ffe120f99b6e",
+     "digestVersion": "2",
+     "changeKind": "SUBSTANTIVE",
+     "disposition": "SPLIT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ATOMICITY",
+       "severity": "MAJOR",
+       "path": "/title",
+       "explanation": "One record bundles several independently amendable rules with different triggers: (a) the scope of subsection 5.17.3.3 and its relation to the royal decree of 21 October 1968 (art. 5.17.3.3.1 §1); (b) the exclusion of stores existing on 1 May 1999 (§2); (c) the duty to divide into compartments per gas group, with its zero-distance derogation, which applies only where gases of different groups are stored (art. 5.17.3.3.2 §§1-2); (d) the ban on decanting into portable containers (art. 5.17.3.3.2 §3); (e) the separate regime of art. 5.17.3.3.17 for existing stores (applicable articles, identification marks, the expert's first examination and report, and documents kept available); and (f) the classification thresholds of rubric 17.1.2.2. The /action ('Divides the store into compartments per gas group') also omits the trigger that gases of different groups are present.",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Split into separate records: the scope of subsection 5.17.3.3 with the 1 May 1999 exclusion; compartments per gas group (only where gases of different groups are stored) with the zero-distance derogation; the decanting ban; the art. 5.17.3.3.17 regime for existing stores; and the rubric 17.1.2.2 classes, or a link to an existing classification record. Keep the 1968 royal decree conflict (Q-1b9e957f) on the records it affects, and keep the composite as historical with successor edges.",
+       "rootCause": "COMPOUND",
+       "resolutionNote": "Split into scope, compartments, prohibition of decanting, existing stores, and classification.",
+       "resolutionEvidence": [
+        "p-aebfeaa35e2e35ad48ad398b",
+        "p-bb132bcccdcf5aa0f9698a4a",
+        "p-057439a9494883b3b4b750ab",
+        "p-32516b8808a4cc800890d9b7",
+        "p-e92807ab558357bc2f583004",
+        "p-fe78480dc4a2bd4933e81a44",
+        "p-893ab63fd4143c759914c6dc",
+        "p-0cd32d96f43fa77ac217e2da",
+        "p-5aaf83faa9b0096411424869",
+        "p-eebc543041c06a7aaa448dce"
+       ]
+      },
+      {
+       "id": "f2",
+       "code": "EXCEPTIONS",
+       "severity": "MINOR",
+       "path": "/exceptions/0",
+       "explanation": "Art. 5.17.3.3.17, 1° spares the marking at the first examination where the tank was already checked by a recognised expert at construction and carries the E mark, and it requires the first examination within the terms of art. 5.17.3.3.8. Both points are omitted. The 3° documents and the 4° duty to keep the report available are also not stated.",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Add the construction-check exception, the art. 5.17.3.3.8 term and 4° to the record for art. 5.17.3.3.17.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolutionNote": "The record on existing stores states the exception for marks applied at construction and points 2° to 4°. The records on compartments and decanting state the date of art. 3.2.3.3.",
+       "resolutionEvidence": [
+        "p-aebfeaa35e2e35ad48ad398b",
+        "p-bb132bcccdcf5aa0f9698a4a",
+        "p-057439a9494883b3b4b750ab",
+        "p-32516b8808a4cc800890d9b7",
+        "p-e92807ab558357bc2f583004",
+        "p-fe78480dc4a2bd4933e81a44",
+        "p-893ab63fd4143c759914c6dc",
+        "p-0cd32d96f43fa77ac217e2da",
+        "p-5aaf83faa9b0096411424869",
+        "p-eebc543041c06a7aaa448dce"
+       ]
+      },
+      {
+       "id": "f3",
+       "code": "ATOMICITY",
+       "severity": "MAJOR",
+       "path": "/title",
+       "resolution": "RESOLVED",
+       "explanation": "The record joins at least five separately operative rules: the scope of subsection 5.17.3.3 (art. 5.17.3.3.1 §§ 1-2), the compartment duty with its zero-distance derogation (art. 5.17.3.3.2 §§ 1-2), the prohibition of decanting into portable containers (art. 5.17.3.3.2 § 3), the regime for stores existing on 1 May 1999 with identification marks and a first expert examination (art. 5.17.3.3.17), and the rubric 17.1.2.2 classification thresholds of annex 1. Each has its own actor, trigger or timing and cannot be applied or reviewed as one rule.",
+       "proposedCorrection": "Split into (1) scope of subsection 5.17.3.3 incl. the 1 May 1999 exclusion; (2) art. 5.17.3.3.2 §§ 1-2 compartments; (3) art. 5.17.3.3.2 § 3 decanting ban; (4) art. 5.17.3.3.17 existing stores (all of 1°-4°); keep the rubric 17.1.2.2 thresholds as context or a separate classification record.",
+       "rootCause": "COMPOUND",
+       "resolutionNote": "Split into scope, compartments, prohibition of decanting, existing stores, and classification.",
+       "resolutionEvidence": [
+        "p-aebfeaa35e2e35ad48ad398b",
+        "p-bb132bcccdcf5aa0f9698a4a",
+        "p-057439a9494883b3b4b750ab",
+        "p-32516b8808a4cc800890d9b7",
+        "p-e92807ab558357bc2f583004",
+        "p-fe78480dc4a2bd4933e81a44",
+        "p-893ab63fd4143c759914c6dc",
+        "p-0cd32d96f43fa77ac217e2da",
+        "p-5aaf83faa9b0096411424869",
+        "p-eebc543041c06a7aaa448dce"
+       ]
+      },
+      {
+       "id": "f4",
+       "code": "EXCEPTIONS",
+       "severity": "MINOR",
+       "path": "/exceptions/0",
+       "resolution": "RESOLVED",
+       "explanation": "Art. 5.17.3.3.17, 1° exempts a tank already checked by an approved expert at construction and marked with the letter E, test date and stamp from the later marking duty; 4° (operator keeps the approval certificate and examination report available) and 2°-3° (content of the examination) are omitted. Art. 3.2.3.3 also applies art. 5.17.3.3.2 to existing storage only from 1 June 2018.",
+       "proposedCorrection": "Carry the marking exception, 2°-4° and the art. 3.2.3.3 date in the split existing-stores record.",
+       "rootCause": "MISSING_CONTEXT",
+       "resolutionNote": "The record on existing stores states the exception for marks applied at construction and points 2° to 4°. The records on compartments and decanting state the date of art. 3.2.3.3.",
+       "resolutionEvidence": [
+        "p-aebfeaa35e2e35ad48ad398b",
+        "p-bb132bcccdcf5aa0f9698a4a",
+        "p-057439a9494883b3b4b750ab",
+        "p-32516b8808a4cc800890d9b7",
+        "p-e92807ab558357bc2f583004",
+        "p-fe78480dc4a2bd4933e81a44",
+        "p-893ab63fd4143c759914c6dc",
+        "p-0cd32d96f43fa77ac217e2da",
+        "p-5aaf83faa9b0096411424869",
+        "p-eebc543041c06a7aaa448dce"
+       ]
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-057439a9494883b3b4b750ab",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-aebfeaa35e2e35ad48ad398b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-fe78480dc4a2bd4933e81a44",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-32516b8808a4cc800890d9b7",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-e92807ab558357bc2f583004",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-0cd32d96f43fa77ac217e2da",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-5aaf83faa9b0096411424869",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-eebc543041c06a7aaa448dce",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-893ab63fd4143c759914c6dc",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [
+      "Official Gazette or Official Journal texts of the amending acts and later amendments: not read."
+     ],
+     "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: flemish-vlarem-ii-1995 (p-057439a9494883b3b4b750ab, p-aebfeaa35e2e35ad48ad398b, p-bb132bcccdcf5aa0f9698a4a, p-fe78480dc4a2bd4933e81a44, p-32516b8808a4cc800890d9b7, p-e92807ab558357bc2f583004, p-0cd32d96f43fa77ac217e2da, p-5aaf83faa9b0096411424869, p-893ab63fd4143c759914c6dc); flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03 (p-eebc543041c06a7aaa448dce).",
+     "successorIds": [
+      "lk-ae0bc4f1-359c-4106-be16-b08ea012be19",
+      "lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c",
+      "lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d",
+      "lk-0ed5eac7-3054-48d3-b327-35df478cc161",
+      "lk-6684d369-5dee-42fa-9669-f7b4dcab6007"
+     ]
+    },
+    {
+     "propositionId": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23",
+     "inputSha256": "a93c924caae30f35a96eb205822a808890001c943e08be2f6e7bd576d55cc490",
+     "outputSha256": "e233e2d2632ed1434c767daf498629e1894a15c8d9a2cf508f4cefebd128b65a",
+     "digestVersion": "2",
+     "changeKind": "SUBSTANTIVE",
+     "disposition": "SPLIT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "COVERAGE",
+       "severity": "MAJOR",
+       "path": "/action",
+       "explanation": "Annex 5.28, chapter I, § 4 requires pipe penetrations to be leak-free and also that penetrating parts can always be fitted and removed unless their expected service life is at least that of the store. The record states only leak-freedom, although the title claims to cover pipe penetrations and the omitted requirement is in the cited passage.",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Add the demountability requirement and its service-life exception.",
+       "rootCause": "EXTRACTION",
+       "resolutionNote": "The record on penetrations states that the parts can be removed, with the service-life exception. The reinforcement between slab and walls, the glued sand-lime thicknesses and the sealing layer on cast concrete are stated with quotations.",
+       "resolutionEvidence": [
+        "p-b4ee10c1565793dd75f466db",
+        "p-c073a1522e039932ae74d02a",
+        "p-b1a32f77de84946d0b901a41",
+        "p-f9cffd465bfceeb4e3e3db94",
+        "p-2503894e3898e48b4f663c7d",
+        "p-d2886907eabd4cafa052d4e6",
+        "p-9c3e08af0a2cc7b4008aedf3"
+       ]
+      },
+      {
+       "id": "f2",
+       "code": "ATOMICITY",
+       "severity": "MAJOR",
+       "path": "/action",
+       "explanation": "The record joins three independently amendable paragraphs of chapter I (§ 2 walls and slab-wall joint, § 3 finishing, § 4 pipe penetrations), while sibling records split the chapter by paragraph (base slab, protection-zone rule).",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Split into one record per paragraph (walls with joint, finishing, pipe penetrations), retain this record as SPLIT with successor edges.",
+       "rootCause": "COMPOUND",
+       "resolutionNote": "Split into walls with their joint (§ 2), finishing (§ 3) and penetrations (§ 4).",
+       "resolutionEvidence": [
+        "p-b4ee10c1565793dd75f466db",
+        "p-c073a1522e039932ae74d02a",
+        "p-b1a32f77de84946d0b901a41",
+        "p-f9cffd465bfceeb4e3e3db94",
+        "p-2503894e3898e48b4f663c7d",
+        "p-d2886907eabd4cafa052d4e6",
+        "p-9c3e08af0a2cc7b4008aedf3"
+       ]
+      },
+      {
+       "id": "f3",
+       "code": "EXCEPTIONS",
+       "severity": "MAJOR",
+       "path": "/action/text",
+       "explanation": "The action requires 'render masonry on both sides to be manure-tight' for all masonry. Annex 5.28, chapter I, § 3, second paragraph, provides that for sand-lime masonry laid with category M3 mortar or with glue mortar, cement render is applied only on the outer side, and there it must ensure water-tightness. The record therefore states a duty that the annex does not impose for those wall types.",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Restate the finishing rule: masonry is rendered on both sides to be manure-tight, except sand-lime masonry with M3 or glue mortar, which is rendered only on the outside for water-tightness. Add that the finish must be sulphate-resistant, and acid-resistant in closed stores.",
+       "rootCause": "OVERGENERALISED",
+       "resolutionNote": "The record on finishing states the exception for sand-lime masonry with M3 or glue mortar, and the resistance to sulphates and acids.",
+       "resolutionEvidence": [
+        "p-b4ee10c1565793dd75f466db",
+        "p-c073a1522e039932ae74d02a",
+        "p-b1a32f77de84946d0b901a41",
+        "p-f9cffd465bfceeb4e3e3db94",
+        "p-2503894e3898e48b4f663c7d",
+        "p-d2886907eabd4cafa052d4e6",
+        "p-9c3e08af0a2cc7b4008aedf3"
+       ]
+      },
+      {
+       "id": "f4",
+       "code": "COVERAGE",
+       "severity": "MINOR",
+       "path": "/action/text",
+       "explanation": "Several limbs of the same paragraphs are left out. § 4 also requires penetrating parts to be mountable and demountable unless their expected life at least equals that of the store. § 2 requires a durable slab-wall connection by adapted reinforcement and gives a minimum of 14 cm or 19 cm for glued sand-lime walls. § 3 makes a 2 to 6 mm sealing layer on cast concrete depend on visible cracks.",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Add the pipe demountability limb. If the record keeps its present scope, list the glued sand-lime thicknesses; otherwise split pipes and finishing into separate records.",
+       "resolutionNote": "The record on penetrations states that the parts can be removed, with the service-life exception. The reinforcement between slab and walls, the glued sand-lime thicknesses and the sealing layer on cast concrete are stated with quotations.",
+       "resolutionEvidence": [
+        "p-b4ee10c1565793dd75f466db",
+        "p-c073a1522e039932ae74d02a",
+        "p-b1a32f77de84946d0b901a41",
+        "p-f9cffd465bfceeb4e3e3db94",
+        "p-2503894e3898e48b4f663c7d",
+        "p-d2886907eabd4cafa052d4e6",
+        "p-9c3e08af0a2cc7b4008aedf3"
+       ]
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-f9cffd465bfceeb4e3e3db94",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2503894e3898e48b4f663c7d",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9c3e08af0a2cc7b4008aedf3",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-d2886907eabd4cafa052d4e6",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b4ee10c1565793dd75f466db",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c073a1522e039932ae74d02a",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-b1a32f77de84946d0b901a41",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [
+      "Belgian Official Gazette texts of the decrees that inserted or amended the cited articles (force rests on the Codex consolidation)."
+     ],
+     "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: flemish-vlarem-ii-1995 (p-f9cffd465bfceeb4e3e3db94, p-2503894e3898e48b4f663c7d, p-9c3e08af0a2cc7b4008aedf3, p-d2886907eabd4cafa052d4e6, p-b4ee10c1565793dd75f466db, p-c073a1522e039932ae74d02a, p-b1a32f77de84946d0b901a41). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above.",
+     "successorIds": [
+      "lk-726e6388-8379-40af-9c5b-812693ab9020",
+      "lk-12c4df22-1bff-4966-a57b-d6326688b8d9",
+      "lk-a6ce6221-58a5-4c87-bd5e-8185165f6fe1"
+     ]
+    },
+    {
+     "propositionId": "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b",
+     "inputSha256": "be55e844cddb29301cff158c1a8ae8e00dad50eb74291d12b2bf6518f0ada65f",
+     "outputSha256": "6672938dcecd161d814827ff49ab5e0c735ae097805bb01eb3ca07f5194b7caa",
+     "digestVersion": "2",
+     "changeKind": "SUBSTANTIVE",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "code": "EXCEPTIONS",
+       "severity": "MAJOR",
+       "path": "/exceptions",
+       "explanation": "The duty is stated without exception. Article 31(4) says the safety data sheet need not be supplied for hazardous substances or mixtures offered or sold to the general public with sufficient information for users to take the necessary protective measures, unless a downstream user or distributor asks for it. That derogation sits in the same article and is not named anywhere in the record; the limitations only say generally that exceptions must be verified.",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Add an exception with evidence from Article 31(4) (passage p-a3c7d6537782822f2fabb8b0), including the counter-exception for a request by a downstream user or distributor. Also name the Article 2(6) exclusion of listed finished end-user mixtures as a limitation where relevant.",
+       "rootCause": "MISSING_CONTEXT",
+       "id": "f1",
+       "resolutionNote": "Art. 31(4) is stated as an exception with its counter-exception and a quotation, and the limit of art. 2(6) is a limitation.",
+       "resolutionEvidence": [
+        "p-2c07e7517fbd8b506c025bb2",
+        "p-2e4a24c202e00d56f870bdd5",
+        "p-a3c7d6537782822f2fabb8b0",
+        "p-c104dc3a25c3c7fa91c1b676"
+       ]
+      },
+      {
+       "code": "EVIDENCE",
+       "severity": "MINOR",
+       "path": "/evidence/0",
+       "explanation": "The quotation begins at \"een overeenkomstig bijlage II opgesteld veiligheidsinformatieblad\" and leaves out the words that name the supplier, the duty to provide (\"verstrekt\") and the recipient. The passage does contain them.",
+       "resolution": "RESOLVED",
+       "proposedCorrection": "Quote the opening words of Article 31(1) as well.",
+       "evidenceIds": [
+        "e1"
+       ],
+       "rootCause": "EXTRACTION",
+       "id": "f2",
+       "resolutionNote": "The whole introductory sentence of art. 31(1) is quoted.",
+       "resolutionEvidence": [
+        "p-2c07e7517fbd8b506c025bb2",
+        "p-2e4a24c202e00d56f870bdd5",
+        "p-a3c7d6537782822f2fabb8b0",
+        "p-c104dc3a25c3c7fa91c1b676"
+       ]
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-2c07e7517fbd8b506c025bb2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2e4a24c202e00d56f870bdd5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a3c7d6537782822f2fabb8b0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c104dc3a25c3c7fa91c1b676",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "unreadSources": [
+      "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+     ],
+     "notes": "Each finding was checked against the archived text before the change. Sources and passages read for this correction: eu-reach-regulation-1907-2006 (p-2c07e7517fbd8b506c025bb2, p-2e4a24c202e00d56f870bdd5, p-a3c7d6537782822f2fabb8b0, p-c104dc3a25c3c7fa91c1b676). The unread list keeps the earlier wording of each open source gap. Some entries name several sources; an entry stays in the list if any part of it was not read or not checked, even where another part is among the passages above."
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "Factory validate.proposition (schema, evidence)",
+     "result": "PASS",
+     "kind": "EVIDENCE",
+     "detail": "fr-9284ce80-59d6-4895-a23d-c39a2508ad8f, fr-dd5818fc-d8ea-4353-9b13-8cd42665f56b, fr-fcec2d54-5daa-4893-beae-62edebb5ce13, fr-5e0c1b20-da41-408f-95c0-1141b72bc509, fr-38b4af43-4b88-4c2d-aa72-413480833d52, fr-81e6b664-4e7a-4b97-8bb9-b8230813c8d3; all 12 records of this package valid"
+    },
+    {
+     "command": "Factory validate.proposition (graph)",
+     "result": "PASS",
+     "kind": "GRAPH",
+     "detail": "fr-9284ce80-59d6-4895-a23d-c39a2508ad8f, fr-dd5818fc-d8ea-4353-9b13-8cd42665f56b, fr-fcec2d54-5daa-4893-beae-62edebb5ce13, fr-5e0c1b20-da41-408f-95c0-1141b72bc509, fr-38b4af43-4b88-4c2d-aa72-413480833d52, fr-81e6b664-4e7a-4b97-8bb9-b8230813c8d3; all 12 records of this package valid"
+    },
+    {
+     "command": "Factory validate.history",
+     "result": "PASS",
+     "kind": "OTHER",
+     "detail": "fr-d96680e2-d5df-42d5-bd3e-f704f506c49e, fr-eef87fc3-e078-48ad-b160-7839435f02dc, fr-d1796309-9f46-4c6c-aee5-0a37b8badf2d, fr-aab91e02-f2f8-4799-8637-d53860ccccae, fr-24d236d8-cbc9-45dd-bb1f-6a3d315ecd74, fr-43230d8d-fea3-41de-af37-2aa452c42bf6; all 12 records of this package valid"
+    }
+   ],
+   "notes": "Corrections by a session that wrote these revisions and may not review them."
+  },
+  "propositions": {
+   "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-18532d6e-4e8d-4ed1-8c56-b5baf8290039",
+    "kind": "obligation",
+    "title": "REACH art. 31(1)(c): the supplier of a substance on the Candidate List for reasons other than points (a) and (b) provides a safety data sheet",
+    "jurisdiction": "EU",
+    "regulatoryIds": [
+     "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2c07e7517fbd8b506c025bb2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De leverancier van een stof of ►M3 mengsel ◄ verstrekt de afnemer van de stof of het ►M3 mengsel ◄ een overeenkomstig bijlage II opgesteld veiligheidsinformatieblad:"
+     },
+     {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2e4a24c202e00d56f870bdd5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "leverancier van een stof of een ►M3 mengsel ◄ ”: fabrikant, importeur, downstreamgebruiker of distributeur die een stof, als zodanig of in een ►M3 mengsel ◄ , of een ►M3 mengsel ◄ in de handel brengt;"
+     },
+     {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2c07e7517fbd8b506c025bb2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "indien de stof om andere dan de onder a) en b) genoemde redenen is opgenomen in de overeenkomstig artikel 59, lid 1, opgestelde lijst."
+     },
+     {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2e4a24c202e00d56f870bdd5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "afnemer van een stof of een ►M3 mengsel ◄ ”: downstreamgebruiker of distributeur aan wie een stof of een ►M3 mengsel ◄ geleverd wordt;"
+     },
+     {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a3c7d6537782822f2fabb8b0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het veiligheidsinformatieblad dient niet te worden verstrekt voor aan het grote publiek aangeboden of verkochte gevaarlijke stoffen of mengsels die vergezeld gaan van voldoende informatie om gebruikers in staat te stellen de nodige maatregelen op het gebied van de bescherming van de gezondheid, de veiligheid en het milieu te nemen, tenzij een downstreamgebruiker of distributeur daarom vraagt."
+     },
+     {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-c104dc3a25c3c7fa91c1b676",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een veiligheidsinformatieblad wordt gratis op papier of elektronisch verstrekt uiterlijk op de datum waarop de stof of het mengsel voor het eerst is geleverd."
+     }
+    ],
+    "actor": {
+     "text": "The supplier of the substance: a manufacturer, importer, downstream user or distributor who places it on the market.",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "action": {
+     "text": "Provides the recipient of the substance with a safety data sheet drawn up in accordance with Annex II.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The substance is included in the list established under art. 59(1) for reasons other than those in art. 31(1)(a) and (b).",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "The recipient is a downstream user or distributor to whom the substance is supplied.",
+      "evidenceIds": [
+       "e4"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "Under art. 31(4) the sheet need not be provided for dangerous substances or mixtures offered or sold to the general public with sufficient information to take the necessary protective measures, unless a downstream user or distributor asks for it. Whether a substance listed only on the ground of point (c) counts as \"dangerous\" for this exception is UNKNOWN.",
+      "evidenceIds": [
+       "e5"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "Free of charge, on paper or electronically, at the latest on the date on which the substance is first supplied.",
+      "evidenceIds": [
+       "e6"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "The Candidate List was not consulted. Whether a given substance is listed, and on what ground, must be checked in the current list.",
+     "Inclusion in the list is not the same as inclusion in Annex XIV (authorisation).",
+     "Point (c) concerns substances. Mixtures that contain a listed substance follow art. 31(3), which sets its own conditions.",
+     "Title IV does not apply to certain finished mixtures for the end user, such as medicines and cosmetic products (art. 2(6)). That exclusion concerns mixtures and is not an exemption for a substance supplied as such. Other limits of art. 2 were not examined.",
+     "Read in the archived Dutch consolidation of 22 June 2026. The Official Journal texts of the amending acts and later changes were not read.",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "review": null,
+    "authorityType": "LEGISLATION"
+   },
+   "lk-2a2ca13d-80ad-407d-9928-14c72c57f101": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+    "kind": "obligation",
+    "title": "Stores of dangerous gases in fixed tanks, scope and compartments (VLAREM II art. 5.17.3.3.1 and 5.17.3.3.2, rubric 17.1.2.2): without prejudice to the royal decree of 21 October 1968 on stores of liquefied commercial propane and butane in fixed unrefrigerated tanks, the subsection applies to stores of dangerous gases in fixed tanks, but not to stores existing on 1 May 1999 except for art. 5.17.3.3.17; gases of different groups are stored in separate compartments with the distances of art. 5.17.3.3.3 (one compartment where that distance is zero); decanting into portable containers is forbidden in the store and within its separation zones and screens; existing stores meet the articles listed in art. 5.17.3.3.17 and carry identification marks with a first expert examination; rubric 17.1.2.2 is class 3 up to 3,000 l, class 2 up to 10,000 l, class 1 above",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-057439a9494883b3b4b750ab",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.3.1. (vanaf 2014-10-04)"
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-aebfeaa35e2e35ad48ad398b",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§1. Met behoud van de toepasing van het koninklijk besluit van 21 oktober 1968 betreffende de opslagplaatsen voor vloeibaar gemaakte handelspropaan, handelsbutaan of mengsels daarvan in vaste ongekoelde houders, gewijzigd bij latere koninklijke besluiten, is deze subafdeling van toepassing op de opslagplaatsen voor gevaarlijke gassen, vermeld in rubriek 17.1.2.2 van de indelingslijst, in vaste houders."
+     },
+     {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§2. Behoudens wat bepaald is in artikel 5.17.3.3.17, is deze subafdeling niet van toepassing op de op 1 mei 1999 bestaande opslagplaatsen."
+     },
+     {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fe78480dc4a2bd4933e81a44",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.3.2. (vanaf 2015-06-01)"
+     },
+     {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-32516b8808a4cc800890d9b7",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "wordt de opslagplaats verdeeld in verschillende compartimenten, waarbij in elk compartiment alleen gassen gerangschikt in eenzelfde groep mogen worden opgeslagen."
+     },
+     {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e92807ab558357bc2f583004",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§2. In afwijking van paragraaf 1 mogen gassen gerangschikt in verschillende van de groepen, vermeld in artikel 5.17.3.1.1, §4, wel samen in eenzelfde compartiment worden opgeslagen op voorwaarde dat de minimumafstand, vermeld in artikel 5.17.3.3.3, tussen deze groepen nul meter bedraagt."
+     },
+     {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0cd32d96f43fa77ac217e2da",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§3. In de opslagplaatsen en in de zones die begrensd zijn door de scheidingsafstanden en de schermen, vermeld in artikel 5.17.3.3.3, is het verboden overtappingsoperaties in verplaatsbare recipiënten uit te voeren."
+     },
+     {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.3.17. (vanaf 2017-02-23)"
+     },
+     {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De opslagplaatsen voor gevaarlijke gassen, vermeld in artikel 5.17.3.3.1, §2, beantwoorden aan de voorschriften van artikel 5.17.3.3.1, 5.17.3.3.2, 5.17.3.3.3, 5.17.3.3.8, 5.17.3.3.9, 5.17.3.3.10, 5.17.3.3.11, §§ 4, 5, 6, 7, 8 en 9, 5.17.3.3.12, 5.17.3.3.13, 5.17.3.3.14 en 5.17.3.3.15, alsook aan de volgende voorschriften:"
+     },
+     {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "1° de houder draagt de volgende identificatiemerken: nummer, maximum dienstdruk, proefdruk, letter E gevolgd door de datum van de proef en door de ijkstempel van de erkende milieudeskundige;"
+     },
+     {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "hij bepaalt in dat verslag de termijn gedurende dewelke, naar zijn mening, de houder nog veilig kan gebruikt worden voordat hij aan een nieuw onderzoek moet onderworpen worden;"
+     },
+     {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154",
+      "passageId": "p-eebc543041c06a7aaa448dce",
+      "versionId": "1553166",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "17.1.2.2. | 1° | tot en met 3000 liter | | | | | 3\n17.1.2.2. | 2° | van meer dan 3000 liter tot en met 10.000 liter | | | | | 2 | T\n17.1.2.2. | 3° | van meer dan 10.000 liter | | | | | 1 | T | B | M2"
+     },
+     {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154",
+      "passageId": "p-eebc543041c06a7aaa448dce",
+      "versionId": "1553166",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "17.1.2.2. | opslagplaatsen voor gevaarlijke gassen in vaste reservoirs, uitgezonderd de opslagplaatsen van drukvaten die deel uitmaken van compressoren, en uitgezonderd buffervaten"
+     },
+     {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "deze merken worden er ten laatste ter gelegenheid van het eerste onderzoek van de erkende milieudeskundige op aangebracht"
+     }
+    ],
+    "actor": {
+     "text": "The operator of a store of dangerous gases in fixed tanks (rubric 17.1.2.2).",
+     "evidenceIds": [
+      "e2"
+     ]
+    },
+    "action": {
+     "text": "Divides the store into compartments per gas group and does not decant gas into portable containers in the store or its separation zones.",
+     "evidenceIds": [
+      "e5",
+      "e7"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The subsection applies without prejudice to the royal decree of 21 October 1968 on stores of liquefied commercial propane, butane or mixtures in fixed unrefrigerated tanks.",
+      "evidenceIds": [
+       "e2"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "The subsection does not apply to stores existing on 1 May 1999, except that art. 5.17.3.3.17 makes such stores meet art. 5.17.3.3.1 to 5.17.3.3.3, 5.17.3.3.8 to 5.17.3.3.10, 5.17.3.3.11 §§ 4-9 and 5.17.3.3.12 to 5.17.3.3.15, carry identification marks applied at the latest at the expert's first examination, and be examined by the expert, who sets in the report the term until the next examination.",
+      "evidenceIds": [
+       "e3",
+       "e9",
+       "e10",
+       "e11",
+       "e14"
+      ]
+     },
+     {
+      "text": "Gases of different groups may share a compartment where the minimum distance between those groups in art. 5.17.3.3.3 is zero.",
+      "evidenceIds": [
+       "e6"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "Article versions recorded as in force from 4 October 2014 (art. 5.17.3.3.1) and 1 June 2015 (art. 5.17.3.3.2).",
+      "evidenceIds": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "text": "Art. 5.17.3.3.17 recorded as in force from 23 February 2017.",
+      "evidenceIds": [
+       "e8"
+      ]
+     }
+    ],
+    "quantities": [
+     {
+      "text": "Classification list (rubric 17.1.2.2, fixed tanks for dangerous gases, excluding pressure vessels of compressors and buffer vessels): combined water capacity up to 3,000 l class 3, over 3,000 l up to 10,000 l class 2, over 10,000 l class 1.",
+      "evidenceIds": [
+       "e13",
+       "e12"
+      ]
+     }
+    ],
+    "limitations": [
+     "Research package rq-945dde36ae829df9afa1fb0ad0b2cccd (flemish-vlarem-ii-1995). Assigned passages p-057439a9494883b3b4b750ab, p-0cd32d96f43fa77ac217e2da, p-bb132bcccdcf5aa0f9698a4a, p-e92807ab558357bc2f583004, p-fe78480dc4a2bd4933e81a44; context passages p-32516b8808a4cc800890d9b7, p-aebfeaa35e2e35ad48ad398b.",
+     "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open data converted to plain text. Force (phase-2 follow-up of 2026-12-09): the Codex Vlaanderen consolidation on 9 December 2026 shows the cited versions of art. 5.17.3.3.1 (from 4 October 2014), 5.17.3.3.2 (from 1 June 2015) and 5.17.3.3.17 (from 23 February 2017) as current, with no later or future version; the Official Gazette decrees that produced those article versions are not archived and were not read. Of the saved later amending decrees (industrial emissions and air quality, both of 1 October 2026; waste gas in the chemical sector, 12 September 2025), none amends these articles (checked 10 December 2026; in chapter 5.17 the last one changes only subsection 5.17.4.5, from 12 December 2026). The classification list is cited from the annex 1 part for rubrics 16 to 18 (version from 3 November 2026, version ID 1553166), produced by art. 41 of the Flemish government decree of 1 October 2026 on industrial emissions (in force 3 November 2026; flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01, passages p-817670bd7e2c3b9626974007 and p-6b76a5a2028bb28b3cbfcbab), read on 10 December 2026. For rubric 17.1.2.2 it only adds code M2 in column 6 to the class 1 row 3° (column 6 now reads 'MBS': under art. 40, 4°, p-11e6d3ad90ad7e477984f0f7, M2 means the operator must apply an environmental management system under art. 3.3.2 of the DABM) and, for the whole list, removes column 7 (annual report); the quoted descriptions, thresholds and classes are unchanged. The only further announced change to annex 1 concerns rubrics 46 to 56.2 from 26 September 2027.",
+     "Art. 5.17.3.3.1 § 1 and art. 5.17.3.3.2 § 1 are context passages (p-aebfeaa35e2e35ad48ad398b, p-32516b8808a4cc800890d9b7). Phase 2 read art. 5.17.3.3.3 (version from 23 February 2017): its distances, with table C of annex 5.17.1, cover only gases other than liquefied commercial propane and butane (lk-7e78c83e-7bb7-4020-8d3a-16d53ab93002), so the compartment distances of art. 5.17.3.3.2 for LPG are not given by VLAREM II. Art. 5.17.3.3.17 (existing stores) is now cited (p-5aaf83faa9b0096411424869).",
+     "Rubric 17.1.2.2 is now cited from the annex 1 part for rubrics 16 to 18 (p-eebc543041c06a7aaa448dce). A propane tank for site heating or a customer's home falls under it when it is a store of dangerous gases in a fixed tank; whether a particular tank or depot is classified is not concluded here.",
+     "For Flie: a company's depot or site storage is the operator's installation; Flie can at most record, per depot, the classification (rubric 17.1.2 class 3, 2 or 1 as the office types it), the permit or notification reference and the expert certificates with their next due date, and show these conditions as advice. Flie must not decide that a store complies.",
+     "Force conflict, unsettled (phase-2 follow-up of 2026-12-09): the royal decree of 21 October 1968 on stores of liquefied commercial propane and butane in fixed unrefrigerated tanks is now archived (propane-butane-stores-royal-decree-1968, Justel text updated to 28 July 2005) and proposed in lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081. Justel records its repeal for the Flemish Community from 1 January 1993 by the Flemish Executive decree of 7 January 1992 (art. 813, 5°) and the annulment of that decree by Council of State judgment no. 52.260 of 16 March 1995, which it notes was not published in the Official Gazette. The judgment is now saved as an excerpt (council-of-state-judgment-52260-1995-03-16, passages p-607462343e60e67737f3e081 and p-9328a5e29bf5cb573afa4327): its art. 1 annuls the Flemish government decree of 7 January 1992 establishing VLAREM II as a whole, and its art. 2 orders the judgment published in the same way as the annulled decree. It does not mention the 1968 decree or propane and butane, and the saved texts do not show whether it was published; Justel's note says it was not. Reading A: the 1968 decree, including its distances (art. 3) and zone, still applies in Flanders, as VLAREM II (1995) applies 'without prejudice to' it and refers to its art. 3. Reading B: it no longer applies, or not fully, in Flanders, as Justel still records the repeal, the judgment's publication is not shown and its effect on that repeal was not verified; that the annulment reached the repeal rests on Justel's note naming art. 813 of the 1992 decree as the repealing provision. The archived sources do not settle this; the company's administrator, after consulting its own advisor, provides the value the company applies, and until then the LPG distances and zone are unknown here, not binding (open question Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0).",
+     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+     "Split on 23 December 2026 into lk-ae0bc4f1-359c-4106-be16-b08ea012be19 (the scope of subsection 5.17.3.3); lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c (the compartments per gas group (art. 5.17.3.3.2, §§ 1 and 2)); lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d (the prohibition of decanting (art. 5.17.3.3.2, § 3)); lk-0ed5eac7-3054-48d3-b327-35df478cc161 (the rules for stores existing on 1 May 1999 (art. 5.17.3.3.17)); lk-6684d369-5dee-42fa-9669-f7b4dcab6007 (the classes of rubric 17.1.2.2). This record keeps its original text, evidence and history and is no longer the current statement; use the successors."
+    ],
+    "secondOpinions": [
+     {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+     }
+    ],
+    "review": null,
+    "lifecycle": {
+     "state": "SPLIT",
+     "reason": "The record joined the scope of the subsection, the compartment rule, the prohibition of decanting, the rules for existing stores and the classification, which have their own triggers and dates. Successors: lk-ae0bc4f1-359c-4106-be16-b08ea012be19 (the scope of subsection 5.17.3.3); lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c (the compartments per gas group (art. 5.17.3.3.2, §§ 1 and 2)); lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d (the prohibition of decanting (art. 5.17.3.3.2, § 3)); lk-0ed5eac7-3054-48d3-b327-35df478cc161 (the rules for stores existing on 1 May 1999 (art. 5.17.3.3.17)); lk-6684d369-5dee-42fa-9669-f7b4dcab6007 (the classes of rubric 17.1.2.2).",
+     "successorIds": [
+      "lk-ae0bc4f1-359c-4106-be16-b08ea012be19",
+      "lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c",
+      "lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d",
+      "lk-0ed5eac7-3054-48d3-b327-35df478cc161",
+      "lk-6684d369-5dee-42fa-9669-f7b4dcab6007"
+     ]
+    }
+   },
+   "lk-ae0bc4f1-359c-4106-be16-b08ea012be19": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-ae0bc4f1-359c-4106-be16-b08ea012be19",
+    "kind": "reference",
+    "title": "VLAREM II, art. 5.17.3.3.1: the subsection on dangerous gases in fixed tanks covers stores of rubric 17.1.2.2, not those existing on 1 May 1999",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-aebfeaa35e2e35ad48ad398b",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§1. Met behoud van de toepasing van het koninklijk besluit van 21 oktober 1968 betreffende de opslagplaatsen voor vloeibaar gemaakte handelspropaan, handelsbutaan of mengsels daarvan in vaste ongekoelde houders, gewijzigd bij latere koninklijke besluiten, is deze subafdeling van toepassing op de opslagplaatsen voor gevaarlijke gassen, vermeld in rubriek 17.1.2.2 van de indelingslijst, in vaste houders."
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§2. Behoudens wat bepaald is in artikel 5.17.3.3.17, is deze subafdeling niet van toepassing op de op 1 mei 1999 bestaande opslagplaatsen."
+     },
+     {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-057439a9494883b3b4b750ab",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.3.1. (vanaf 2014-10-04)"
+     }
+    ],
+    "actor": {
+     "text": "The operator of a store of dangerous gases in fixed tanks of rubric 17.1.2.2 of the classification list.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Falls under subsection 5.17.3.3 for that store.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The royal decree of 21 October 1968 on stores of liquefied commercial propane, butane or mixtures in fixed unrefrigerated tanks remains unaffected.",
+      "evidenceIds": [
+       "e1"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "The subsection does not apply to stores existing on 1 May 1999, except as provided in art. 5.17.3.3.17.",
+      "evidenceIds": [
+       "e2"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The quoted article version is dated from 4 October 2014.",
+      "evidenceIds": [
+       "e3"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "For liquefied commercial propane and butane, VLAREM II refers to the royal decree of 21 October 1968. Whether that decree still applies in Flanders is unsettled in the archived sources: Justel records its repeal from 1993 and also the annulment of the repealing decree by the Council of State (judgment 52.260 of 16 March 1995). The matter stays UNKNOWN here (open question Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0).",
+     "The record does not show that a particular tank or depot is classified or complies.",
+     "Read in the archived Codex text of VLAREM II. The Official Gazette texts of the decrees that set these article versions were not read.",
+     "Split on 23 December 2026 from lk-2a2ca13d-80ad-407d-9928-14c72c57f101; this record states only the scope of subsection 5.17.3.3.",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: the scope of subsection 5.17.3.3."
+     }
+    ],
+    "review": null
+   },
+   "lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-e5b0ea76-3ab2-4daa-9d57-deed3b98920c",
+    "kind": "obligation",
+    "title": "VLAREM II, art. 5.17.3.3.2, §§ 1 and 2: gases of different groups are stored in separate compartments at the prescribed distances",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-aebfeaa35e2e35ad48ad398b",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§1. Met behoud van de toepasing van het koninklijk besluit van 21 oktober 1968 betreffende de opslagplaatsen voor vloeibaar gemaakte handelspropaan, handelsbutaan of mengsels daarvan in vaste ongekoelde houders, gewijzigd bij latere koninklijke besluiten, is deze subafdeling van toepassing op de opslagplaatsen voor gevaarlijke gassen, vermeld in rubriek 17.1.2.2 van de indelingslijst, in vaste houders."
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-32516b8808a4cc800890d9b7",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§1. Als er in de inrichting gassen gerangschikt in verschillende van de groepen, vermeld in artikel 5.17.3.1.1, §4, worden opgeslagen, wordt de opslagplaats verdeeld in verschillende compartimenten, waarbij in elk compartiment alleen gassen gerangschikt in eenzelfde groep mogen worden opgeslagen."
+     },
+     {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-32516b8808a4cc800890d9b7",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "Tussen deze verschillende compartimenten bestaan minimum de afstanden, vermeld in artikel 5.17.3.3.3."
+     },
+     {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e92807ab558357bc2f583004",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§2. In afwijking van paragraaf 1 mogen gassen gerangschikt in verschillende van de groepen, vermeld in artikel 5.17.3.1.1, §4, wel samen in eenzelfde compartiment worden opgeslagen op voorwaarde dat de minimumafstand, vermeld in artikel 5.17.3.3.3, tussen deze groepen nul meter bedraagt."
+     },
+     {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fe78480dc4a2bd4933e81a44",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.3.2. (vanaf 2015-06-01)"
+     },
+     {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-893ab63fd4143c759914c6dc",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "Behoudens afwijking in de desbetreffende bepalingen, wordt wanneer (bepaalde) lopende voorwaarden, als vermeld in artikel 3.2.3.2 minder streng zijn dan dit besluit die betrekking hebben op de aanpassing aan de CLP-verordening, bestaande opslag van gevaarlijke producten en brandbare vloeistoffen vanaf 1 juni 2016 aan deze strengere voorschriften en eventuele bijkomende voorschriften voldaan, behalve voor de hierna bepaalde voorschriften die vanaf 1 juni 2018 van toepassing zijn: artikel 4.1.7.1, 4.1.7.2, §§1 en 2, 5.5.1.6, §1, 5.6.1.1.4, §§§§3, 4, 5 en 6, 5.6.1.1.10, 5.6.1.3.6, §§§§3, 4, 5, 6, 5.6.1.3.7, 5.6.1.3.8, 5.7.1.3, §3, 5.7.1.4, §1, 5.17.3.3.2, 5.17.3.3.3,"
+     }
+    ],
+    "actor": {
+     "text": "The operator of a store of dangerous gases in fixed tanks to which subsection 5.17.3.3 applies.",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ]
+    },
+    "action": {
+     "text": "Divides the store into compartments that each hold only gases of the same group, with at least the distances of art. 5.17.3.3.3 between them.",
+     "evidenceIds": [
+      "e2",
+      "e3"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "Gases of different groups listed in art. 5.17.3.1.1, § 4, are stored in the installation.",
+      "evidenceIds": [
+       "e2"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "Gases of different groups may share a compartment if the minimum distance of art. 5.17.3.3.3 between those groups is zero metres.",
+      "evidenceIds": [
+       "e4"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The quoted article version is dated from 1 June 2015.",
+      "evidenceIds": [
+       "e5"
+      ]
+     },
+     {
+      "text": "For existing storage with less strict current conditions, art. 3.2.3.3 applies stricter rules of this article that result from the adaptation to the CLP Regulation from 1 June 2018.",
+      "evidenceIds": [
+       "e6"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "The distances of art. 5.17.3.3.3 are not restated here.",
+     "For liquefied commercial propane and butane, VLAREM II refers to the royal decree of 21 October 1968. Whether that decree still applies in Flanders is unsettled in the archived sources: Justel records its repeal from 1993 and also the annulment of the repealing decree by the Council of State (judgment 52.260 of 16 March 1995). The matter stays UNKNOWN here (open question Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0).",
+     "The record does not show that a particular tank or depot is classified or complies.",
+     "Read in the archived Codex text of VLAREM II. The Official Gazette texts of the decrees that set these article versions were not read.",
+     "Split on 23 December 2026 from lk-2a2ca13d-80ad-407d-9928-14c72c57f101; this record states only the compartments per gas group (art. 5.17.3.3.2, §§ 1 and 2).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+      "evidenceIds": [
+       "e2"
+      ],
+      "note": "Atomic successor: the compartments per gas group (art. 5.17.3.3.2, §§ 1 and 2)."
+     },
+     {
+      "type": "DEPENDS_ON",
+      "target": "lk-ae0bc4f1-359c-4106-be16-b08ea012be19",
+      "evidenceIds": [
+       "e2"
+      ],
+      "note": "Applies within the scope of subsection 5.17.3.3."
+     }
+    ],
+    "review": null
+   },
+   "lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-f1315dac-d94a-4569-abb4-36d3bcf74e9d",
+    "kind": "prohibition",
+    "title": "VLAREM II, art. 5.17.3.3.2, § 3: no decanting into portable containers in the store or within its separation zones",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-aebfeaa35e2e35ad48ad398b",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§1. Met behoud van de toepasing van het koninklijk besluit van 21 oktober 1968 betreffende de opslagplaatsen voor vloeibaar gemaakte handelspropaan, handelsbutaan of mengsels daarvan in vaste ongekoelde houders, gewijzigd bij latere koninklijke besluiten, is deze subafdeling van toepassing op de opslagplaatsen voor gevaarlijke gassen, vermeld in rubriek 17.1.2.2 van de indelingslijst, in vaste houders."
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0cd32d96f43fa77ac217e2da",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§3. In de opslagplaatsen en in de zones die begrensd zijn door de scheidingsafstanden en de schermen, vermeld in artikel 5.17.3.3.3, is het verboden overtappingsoperaties in verplaatsbare recipiënten uit te voeren."
+     },
+     {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fe78480dc4a2bd4933e81a44",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.3.2. (vanaf 2015-06-01)"
+     },
+     {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-893ab63fd4143c759914c6dc",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "Behoudens afwijking in de desbetreffende bepalingen, wordt wanneer (bepaalde) lopende voorwaarden, als vermeld in artikel 3.2.3.2 minder streng zijn dan dit besluit die betrekking hebben op de aanpassing aan de CLP-verordening, bestaande opslag van gevaarlijke producten en brandbare vloeistoffen vanaf 1 juni 2016 aan deze strengere voorschriften en eventuele bijkomende voorschriften voldaan, behalve voor de hierna bepaalde voorschriften die vanaf 1 juni 2018 van toepassing zijn: artikel 4.1.7.1, 4.1.7.2, §§1 en 2, 5.5.1.6, §1, 5.6.1.1.4, §§§§3, 4, 5 en 6, 5.6.1.1.10, 5.6.1.3.6, §§§§3, 4, 5, 6, 5.6.1.3.7, 5.6.1.3.8, 5.7.1.3, §3, 5.7.1.4, §1, 5.17.3.3.2, 5.17.3.3.3,"
+     }
+    ],
+    "actor": {
+     "text": "The operator of a store of dangerous gases in fixed tanks to which subsection 5.17.3.3 applies.",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ]
+    },
+    "action": {
+     "text": "Does not carry out or allow decanting into portable containers.",
+     "evidenceIds": [
+      "e2"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The prohibition covers the stores and the zones bounded by the separation distances and screens of art. 5.17.3.3.3.",
+      "evidenceIds": [
+       "e2"
+      ]
+     }
+    ],
+    "exceptions": [],
+    "timing": [
+     {
+      "text": "The quoted article version is dated from 1 June 2015.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "For existing storage with less strict current conditions, art. 3.2.3.3 applies stricter rules of this article that result from the adaptation to the CLP Regulation from 1 June 2018.",
+      "evidenceIds": [
+       "e4"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "The text states the prohibition without naming an actor; naming the operator is a reading of the scope article.",
+     "For liquefied commercial propane and butane, VLAREM II refers to the royal decree of 21 October 1968. Whether that decree still applies in Flanders is unsettled in the archived sources: Justel records its repeal from 1993 and also the annulment of the repealing decree by the Council of State (judgment 52.260 of 16 March 1995). The matter stays UNKNOWN here (open question Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0).",
+     "The record does not show that a particular tank or depot is classified or complies.",
+     "Read in the archived Codex text of VLAREM II. The Official Gazette texts of the decrees that set these article versions were not read.",
+     "Split on 23 December 2026 from lk-2a2ca13d-80ad-407d-9928-14c72c57f101; this record states only the prohibition of decanting (art. 5.17.3.3.2, § 3).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+      "evidenceIds": [
+       "e2"
+      ],
+      "note": "Atomic successor: the prohibition of decanting (art. 5.17.3.3.2, § 3)."
+     },
+     {
+      "type": "DEPENDS_ON",
+      "target": "lk-ae0bc4f1-359c-4106-be16-b08ea012be19",
+      "evidenceIds": [
+       "e2"
+      ],
+      "note": "Applies within the scope of subsection 5.17.3.3."
+     }
+    ],
+    "review": null
+   },
+   "lk-0ed5eac7-3054-48d3-b327-35df478cc161": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-0ed5eac7-3054-48d3-b327-35df478cc161",
+    "kind": "obligation",
+    "title": "VLAREM II, art. 5.17.3.3.17: rules for stores of dangerous gases in fixed tanks existing on 1 May 1999",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De opslagplaatsen voor gevaarlijke gassen, vermeld in artikel 5.17.3.3.1, §2, beantwoorden aan de voorschriften van artikel 5.17.3.3.1, 5.17.3.3.2, 5.17.3.3.3, 5.17.3.3.8, 5.17.3.3.9, 5.17.3.3.10, 5.17.3.3.11, §§ 4, 5, 6, 7, 8 en 9, 5.17.3.3.12, 5.17.3.3.13, 5.17.3.3.14 en 5.17.3.3.15, alsook aan de volgende voorschriften:"
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "3° met het oog op dat eerste onderzoek bezorgt de eigenaar van de houder aan de milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen alle documenten die het mogelijk kunnen maken over de veiligheid van de houders te oordelen;"
+     },
+     {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "1° de houder draagt de volgende identificatiemerken: nummer, maximum dienstdruk, proefdruk, letter E gevolgd door de datum van de proef en door de ijkstempel van de erkende milieudeskundige;"
+     },
+     {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "2° het onderzoek, vermeld in punt 1°, omvat:\na) het nazicht van de naleving van de voorschriften van dit besluit en van de voorwaarden opgelegd in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit;\nb) het nazien van de veiligheidstoestellen;\nc) het onderzoek van de houder om zich ervan te verzekeren dat hij voldoende veiligheidswaarborgen biedt;"
+     },
+     {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "bij gebrek aan bewijskrachtige documenten gaat de erkende milieudeskundige over tot een grondig onderzoek van de houder en tot elke andere controle die hij nodig acht; ter gelegenheid van dat onderzoek stelt de milieudeskundige een verslag op met zijn vaststellingen betreffende de naleving van de reglementaire voorschriften en van de opgelegde voorwaarden;"
+     },
+     {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "hij bepaalt in dat verslag de termijn gedurende dewelke, naar zijn mening, de houder nog veilig kan gebruikt worden voordat hij aan een nieuw onderzoek moet onderworpen worden;"
+     },
+     {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "4° de exploitant houdt het eventuele attest van goedkeuring van de houder en het verslag van onderzoek ter beschikking van de burgemeester en van de toezichthouder."
+     },
+     {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "tenzij de houder reeds bij de bouw door een erkend milieudeskundige werd nagezien en voorzien is van de voormelde letter E gevolgd door de datum van de proef en de ijkstempel van de milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen;"
+     },
+     {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "deze merken worden er ten laatste ter gelegenheid van het eerste onderzoek van de erkende milieudeskundige op aangebracht"
+     },
+     {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "dit eerste onderzoek moet ten laatste binnen de termijnen, vermeld in artikel 5.17.3.3.8, na de datum van inwerkingtreding van dit besluit plaatshebben;"
+     },
+     {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.3.17. (vanaf 2017-02-23)"
+     }
+    ],
+    "actor": {
+     "text": "The operator of a store of dangerous gases referred to in art. 5.17.3.3.1, § 2. The owner of the tank has a separate duty under point 3°.",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ]
+    },
+    "action": {
+     "text": "Meets the articles listed in art. 5.17.3.3.17 and its points 1° to 4°.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "1° The tank carries a number, the maximum working pressure, the test pressure and the letter E followed by the test date and the stamp of the recognised environmental expert.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "2° The first examination covers compliance with the rules and the permit conditions, the safety devices, and the tank itself.",
+      "evidenceIds": [
+       "e4"
+      ]
+     },
+     {
+      "text": "3° For that examination the owner gives the expert all documents that help to judge the safety of the tank. Without conclusive documents the expert examines the tank thoroughly. The expert records the findings in a report and sets the period in which the tank can still be used safely before a new examination.",
+      "evidenceIds": [
+       "e2",
+       "e5",
+       "e6"
+      ]
+     },
+     {
+      "text": "4° The operator keeps any approval certificate of the tank and the examination report available for the mayor and the supervisor.",
+      "evidenceIds": [
+       "e7"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "The marks need not be applied at the first examination if an expert already checked the tank at construction and it carries the letter E with the test date and the stamp.",
+      "evidenceIds": [
+       "e8"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The marks are applied at the latest at the first examination by the expert.",
+      "evidenceIds": [
+       "e9"
+      ]
+     },
+     {
+      "text": "The first examination takes place within the periods of art. 5.17.3.3.8 after the entry into force of the decree.",
+      "evidenceIds": [
+       "e10"
+      ]
+     },
+     {
+      "text": "The quoted article version is dated from 23 February 2017.",
+      "evidenceIds": [
+       "e11"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "The listed articles, including the periods of art. 5.17.3.3.8, are not restated here.",
+     "For liquefied commercial propane and butane, VLAREM II refers to the royal decree of 21 October 1968. Whether that decree still applies in Flanders is unsettled in the archived sources: Justel records its repeal from 1993 and also the annulment of the repealing decree by the Council of State (judgment 52.260 of 16 March 1995). The matter stays UNKNOWN here (open question Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0).",
+     "The record does not show that a particular tank or depot is classified or complies.",
+     "Read in the archived Codex text of VLAREM II. The Official Gazette texts of the decrees that set these article versions were not read.",
+     "Split on 23 December 2026 from lk-2a2ca13d-80ad-407d-9928-14c72c57f101; this record states only the rules for stores existing on 1 May 1999 (art. 5.17.3.3.17).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: the rules for stores existing on 1 May 1999 (art. 5.17.3.3.17)."
+     },
+     {
+      "type": "EXCEPTION_TO",
+      "target": "lk-ae0bc4f1-359c-4106-be16-b08ea012be19",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Applies to the stores that art. 5.17.3.3.1, § 2, otherwise excludes."
+     }
+    ],
+    "review": null
+   },
+   "lk-6684d369-5dee-42fa-9669-f7b4dcab6007": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+    "kind": "threshold",
+    "title": "VLAREM II, annex 1, rubric 17.1.2.2: classes of stores of dangerous gases in fixed tanks by water capacity",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154",
+      "passageId": "p-eebc543041c06a7aaa448dce",
+      "versionId": "1553166",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "17.1.2.2. | opslagplaatsen voor gevaarlijke gassen in vaste reservoirs, uitgezonderd de opslagplaatsen van drukvaten die deel uitmaken van compressoren, en uitgezonderd buffervaten"
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154",
+      "passageId": "p-eebc543041c06a7aaa448dce",
+      "versionId": "1553166",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "17.1.2.2. | 1° | tot en met 3000 liter | | | | | 3\n17.1.2.2. | 2° | van meer dan 3000 liter tot en met 10.000 liter | | | | | 2 | T\n17.1.2.2. | 3° | van meer dan 10.000 liter | | | | | 1 | T | B | M2"
+     }
+    ],
+    "actor": {
+     "text": "The operator of a store of dangerous gases in fixed tanks.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Has an installation of class 3, 2 or 1 according to the total water capacity.",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ]
+    },
+    "conditions": [],
+    "exceptions": [
+     {
+      "text": "Pressure vessels that are part of compressors and buffer vessels are excluded.",
+      "evidenceIds": [
+       "e1"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The quoted list is the version from 3 November 2026.",
+      "evidenceIds": [
+       "e2"
+      ]
+     }
+    ],
+    "quantities": [
+     {
+      "text": "Up to and including 3,000 litres: class 3. More than 3,000 up to and including 10,000 litres: class 2. More than 10,000 litres: class 1.",
+      "evidenceIds": [
+       "e2"
+      ]
+     }
+    ],
+    "limitations": [
+     "The duties that follow from each class are not covered.",
+     "The record does not show that a particular tank or depot is classified or complies.",
+     "Read in the archived Codex text of VLAREM II. The Official Gazette texts of the decrees that set these article versions were not read.",
+     "Split on 23 December 2026 from lk-2a2ca13d-80ad-407d-9928-14c72c57f101; this record states only the classes of rubric 17.1.2.2.",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2a2ca13d-80ad-407d-9928-14c72c57f101",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: the classes of rubric 17.1.2.2."
+     }
+    ],
+    "review": null
+   },
+   "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23",
+    "kind": "obligation",
+    "title": "VLAREM II annex 5.28 (version from 1 October 2019), chapter I, binding through art. 5.28.2.3, § 2, a) and art. 5.28.4.3, § 2, 1°: manure cellar walls, finishing and pipe penetrations",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f9cffd465bfceeb4e3e3db94",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De dikte en de constructie zijn zodanig dat zowel aan de druk van de omliggende grond als aan deze van de meststof kan worden weerstaan zonder vorming van scheuren welke infiltratie zouden toelaten."
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f9cffd465bfceeb4e3e3db94",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "metselwerk van betonblokken met een dikte van minimum 19 cm (voor meer dan 80 cm diepte) en minimum 29 cm (voor meer dan 120 cm diepte);"
+     },
+     {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f9cffd465bfceeb4e3e3db94",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "ontwerp en uitvoering volgens NBN B 15-001, NBN B 15-103 (of EN 1992) en NBN B 15-004. Minimale dikte: 10 cm."
+     },
+     {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-2503894e3898e48b4f663c7d",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De aansluiting tussen de grondplaat en de opstaande muren is met een bepleistering op een aan beide delen vastgemaakt roestvrij versterkingsnet of een andere gelijkwaardige methode dichtgemaakt."
+     },
+     {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9c3e08af0a2cc7b4008aedf3",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In geval van metselwerk wordt aan beide zijden een cementpleister aangebracht welke ofwel door zijn dikte en samenstelling een mestdichtheid verzekert ofwel voorzien wordt van een speciale afdichtingslaag."
+     },
+     {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2886907eabd4cafa052d4e6",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Doorvoeringen van leidingen en voorzieningen voor behandeling van de meststoffen door de constructie moeten steeds zodanig zijn uitgevoerd dat:"
+     },
+     {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2886907eabd4cafa052d4e6",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "geen lekken kunnen optreden;"
+     },
+     {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2886907eabd4cafa052d4e6",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In geval van andere materialen en uitvoeringen dient de degelijkheid van de voorgestelde uitvoering door een deskundige studie aangetoond."
+     },
+     {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4ee10c1565793dd75f466db",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in de sub-rubriek 28.2 van de indelingslijst"
+     },
+     {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c073a1522e039932ae74d02a",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Opslagplaatsen voor mengmest moeten voldoen aan volgende"
+     },
+     {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c073a1522e039932ae74d02a",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De opslagplaats moet worden uitgevoerd overeenkomstig de regels van goed vakman-schap zoals beschreven in bijlage 5.28. bij dit besluit (hoofdstuk 1 voor de mestkelder, hoofdstuk 2 voor de mestsilo of hoofdstuk 3 voor het foliebassin of de mestzak."
+     },
+     {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b1a32f77de84946d0b901a41",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Opslagplaatsen voor andere vloeibare meststoffen voldoen aan al de volgende voorwaarden"
+     },
+     {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b1a32f77de84946d0b901a41",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "de bodem, de wanden en de kanaalverbindingen met andere opslagruimten worden gebouwd uit duurzame en degelijke materialen volgens de regels van goed vakmanschap, vermeld in bijlage 5.28, hoofdstuk 1, 2 of 3, onder de controle van een architect, een ingenieur-architect, een burgerlijk bouwkundig ingenieur, een industrieel ingenieur bouwkunde, een landbouwkundig ingenieur of een bio-ingenieur"
+     },
+     {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4ee10c1565793dd75f466db",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "met uitzondering van de opslagplaatsen van dierlijke mest die zijn gehecht aan een inrichting als bedoeld in de subrubrieken 9.3, 9.4, 9.5, 9.6, 9.7 en 9.8 van de indelingslijst"
+     }
+    ],
+    "actor": {
+     "text": "The operator of a slurry store in a classified animal-manure installation (subrubric 28.2) or of a store for other liquid fertilisers (rubric 28.4), who must have the store built to these rules of good workmanship; the designer and builder carry them out.",
+     "evidenceIds": [
+      "e9",
+      "e11",
+      "e13"
+     ]
+    },
+    "action": {
+     "text": "Build the walls to resist soil and manure pressure without cracks allowing infiltration, using one of the listed masonry or reinforced-concrete options, seal the slab-wall joint, render masonry on both sides to be manure-tight, and make pipe penetrations leak-free.",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The rules bind through art. 5.28.2.3, § 2, a) for slurry stores of installations in subrubric 28.2, and through art. 5.28.4.3, § 2, 1° for stores of other liquid fertilisers (rubric 28.4), which are built under the control of an architect or one of the listed engineers.",
+      "evidenceIds": [
+       "e9",
+       "e10",
+       "e11",
+       "e12",
+       "e13"
+      ]
+     },
+     {
+      "text": "Wall thickness depends on the material and on the depth of the cellar.",
+      "evidenceIds": [
+       "e2"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "Other materials and designs are possible if an expert study demonstrates their soundness.",
+      "evidenceIds": [
+       "e8"
+      ]
+     },
+     {
+      "text": "Section 5.28.2 does not apply to animal-manure stores attached to an installation of subrubrics 9.3 to 9.8 of the classification list (art. 5.28.2.1, § 1), so art. 5.28.2.3 does not make the annex binding for those stores.",
+      "evidenceIds": [
+       "e14"
+      ]
+     }
+    ],
+    "timing": [],
+    "quantities": [
+     {
+      "text": "Concrete block masonry: minimum 19 cm above 80 cm depth and 29 cm above 120 cm depth.",
+      "evidenceIds": [
+       "e2"
+      ]
+     },
+     {
+      "text": "Reinforced concrete walls: minimum 10 cm.",
+      "evidenceIds": [
+       "e3"
+      ]
+     }
+    ],
+    "limitations": [
+     "How the annex binds: annex 5.28 has no force of its own. Art. 5.28.2.3, § 2, a) (version from 1 October 2019) requires every slurry store (opslagplaats voor mengmest) of an installation in subrubric 28.2 (storage of animal manure, art. 5.28.2.1, § 1) to be built according to the rules of good workmanship of annex 5.28 (chapter 1 manure cellar, chapter 2 manure silo, chapter 3 foil basin or manure bag); art. 5.28.4.3, § 2, 1° does the same for stores of other liquid fertilisers (rubric 28.4), built under the control of an architect or one of the engineers it lists. Chapters I to III are therefore binding conditions on the operator of those stores, not a recommendation; a) names no alternative code, and departures rest on the annex's own expert-study clauses or on the environmental permit. Art. 5.28.2.3, § 9 applies only § 2, b) to f) to slurry stores that already existed (from 1 January 1998), so a) and the annex do not reach those by that route. A contractor is bound only through the operator's order; the text sets no duty on the builder as such.",
+     "Scope gap, added on review: art. 5.28.2.1, § 1 takes animal-manure stores attached to an installation of subrubrics 9.3 to 9.8 (rubric 9, governed by chapter 5.9; the rubric text was not read here) out of section 5.28.2, so art. 5.28.2.3 does not make annex 5.28 binding for them. For those stores art. 5.9.2.3, § 2 (version from 23 February 2017 in the saved copy) still refers to 'bijlage 5.9., hoofdstuk 1 of 2', an annex the saved copy shows as repealed on 1 October 2019. Whether annex 5.28 binds for manure stores attached to such an installation is not settled by the saved texts and is a question for a human.",
+     "Brick and sand-lime masonry options, exposure classes 5b/5c and acid-resistant coating for closed stores are in the same passage but summarised only.",
+     "Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144…), which holds the article versions in force on 6 December 2026. Its table of contents lists annex 5.28 and arts. 5.28.2.1, 5.28.2.3 and 5.28.4.3 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.",
+     "Research proposition reviewed by Fable against the saved texts, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines.",
+     "Split on 23 December 2026 into lk-726e6388-8379-40af-9c5b-812693ab9020 (the walls and their joint with the base slab (§ 2)); lk-12c4df22-1bff-4966-a57b-d6326688b8d9 (the finishing (§ 3)); lk-a6ce6221-58a5-4c87-bd5e-8185165f6fe1 (the penetrations of pipes and devices (§ 4)). This record keeps its original text, evidence and history and is no longer the current statement; use the successors."
+    ],
+    "review": null,
+    "secondOpinions": [
+     {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+     }
+    ],
+    "lifecycle": {
+     "state": "SPLIT",
+     "reason": "The record joined three paragraphs of chapter I of annex 5.28 that each regulate a separate part of the store: the walls with their joint (§ 2), the finishing (§ 3) and the penetrations (§ 4). Successors: lk-726e6388-8379-40af-9c5b-812693ab9020 (the walls and their joint with the base slab (§ 2)); lk-12c4df22-1bff-4966-a57b-d6326688b8d9 (the finishing (§ 3)); lk-a6ce6221-58a5-4c87-bd5e-8185165f6fe1 (the penetrations of pipes and devices (§ 4)).",
+     "successorIds": [
+      "lk-726e6388-8379-40af-9c5b-812693ab9020",
+      "lk-12c4df22-1bff-4966-a57b-d6326688b8d9",
+      "lk-a6ce6221-58a5-4c87-bd5e-8185165f6fe1"
+     ]
+    }
+   },
+   "lk-726e6388-8379-40af-9c5b-812693ab9020": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-726e6388-8379-40af-9c5b-812693ab9020",
+    "kind": "obligation",
+    "title": "VLAREM II, annex 5.28, chapter I, § 2: walls of manure cellars and stores for other liquid fertilisers, and their joint with the base slab",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4ee10c1565793dd75f466db",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in de sub-rubriek 28.2 van de indelingslijst"
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c073a1522e039932ae74d02a",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Opslagplaatsen voor mengmest moeten voldoen aan volgende"
+     },
+     {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c073a1522e039932ae74d02a",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De opslagplaats moet worden uitgevoerd overeenkomstig de regels van goed vakman-schap zoals beschreven in bijlage 5.28. bij dit besluit (hoofdstuk 1 voor de mestkelder, hoofdstuk 2 voor de mestsilo of hoofdstuk 3 voor het foliebassin of de mestzak."
+     },
+     {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b1a32f77de84946d0b901a41",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Opslagplaatsen voor andere vloeibare meststoffen voldoen aan al de volgende voorwaarden"
+     },
+     {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b1a32f77de84946d0b901a41",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "de bodem, de wanden en de kanaalverbindingen met andere opslagruimten worden gebouwd uit duurzame en degelijke materialen volgens de regels van goed vakmanschap, vermeld in bijlage 5.28, hoofdstuk 1, 2 of 3, onder de controle van een architect, een ingenieur-architect, een burgerlijk bouwkundig ingenieur, een industrieel ingenieur bouwkunde, een landbouwkundig ingenieur of een bio-ingenieur"
+     },
+     {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f9cffd465bfceeb4e3e3db94",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De dikte en de constructie zijn zodanig dat zowel aan de druk van de omliggende grond als aan deze van de meststof kan worden weerstaan zonder vorming van scheuren welke infiltratie zouden toelaten."
+     },
+     {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-2503894e3898e48b4f663c7d",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Een duurzame verbinding tussen de grondplaat en de opstaande muren wordt verwezenlijkt door een aangepaste wapening."
+     },
+     {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-2503894e3898e48b4f663c7d",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De aansluiting tussen de grondplaat en de opstaande muren is met een bepleistering op een aan beide delen vastgemaakt roestvrij versterkingsnet of een andere gelijkwaardige methode dichtgemaakt."
+     },
+     {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2886907eabd4cafa052d4e6",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In geval van andere materialen en uitvoeringen dient de degelijkheid van de voorgestelde uitvoering door een deskundige studie aangetoond."
+     },
+     {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4ee10c1565793dd75f466db",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "met uitzondering van de opslagplaatsen van dierlijke mest die zijn gehecht aan een inrichting als bedoeld in de subrubrieken 9.3, 9.4, 9.5, 9.6, 9.7 en 9.8 van de indelingslijst"
+     },
+     {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f9cffd465bfceeb4e3e3db94",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "metselwerk van betonblokken met een dikte van minimum 19 cm (voor meer dan 80 cm diepte) en minimum 29 cm (voor meer dan 120 cm diepte);"
+     },
+     {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f9cffd465bfceeb4e3e3db94",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "metselwerk op basis van baksteen met een dikte van minimum 19 cm (voor meer dan 80 cm diepte) en minimum 29 cm (voor meer dan 120 cm diepte)."
+     },
+     {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f9cffd465bfceeb4e3e3db94",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "metselwerk van kalkzandsteen, volle of holle blokken met een dikte van minimum 19 cm (voor meer dan 80 cm diepte) en minimum 29 cm (voor meer dan 120 cm diepte)."
+     },
+     {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f9cffd465bfceeb4e3e3db94",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "kalkzandsteen-metselwerk met blokken of elementen, vol of hol, met lijmmortel verwerkt. De dikte bedraagt minimum 14 cm (voor meer dan 80 cm diepte) en minimum 19 cm (voor meer dan 120 cm diepte)."
+     },
+     {
+      "id": "e15",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f9cffd465bfceeb4e3e3db94",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "ontwerp en uitvoering volgens NBN B 15-001, NBN B 15-103 (of EN 1992) en NBN B 15-004. Minimale dikte: 10 cm."
+     }
+    ],
+    "actor": {
+     "text": "The operator of a slurry store in an installation of subrubric 28.2, or of a store for other liquid fertilisers under art. 5.28.4.3.",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ]
+    },
+    "action": {
+     "text": "Has the walls and their joint with the base slab built according to § 2 of chapter I of annex 5.28.",
+     "evidenceIds": [
+      "e3",
+      "e5",
+      "e6"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The thickness and construction of the walls withstand the pressure of the surrounding soil and of the fertiliser without cracks that would allow infiltration.",
+      "evidenceIds": [
+       "e6"
+      ]
+     },
+     {
+      "text": "The slab and walls are durably connected by adapted reinforcement.",
+      "evidenceIds": [
+       "e7"
+      ]
+     },
+     {
+      "text": "The joint is sealed with plaster on a stainless reinforcing mesh fixed to both parts or by an equivalent method.",
+      "evidenceIds": [
+       "e8"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "Other materials and designs are possible if an expert study shows that they are sound.",
+      "evidenceIds": [
+       "e9"
+      ]
+     },
+     {
+      "text": "Section 5.28.2 does not apply to manure stores attached to an installation of subrubrics 9.3 to 9.8.",
+      "evidenceIds": [
+       "e10"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The quoted version of the annex is dated from 1 October 2019.",
+      "evidenceIds": [
+       "e6"
+      ]
+     }
+    ],
+    "quantities": [
+     {
+      "text": "Masonry of concrete blocks, of brick, or of solid or hollow sand-lime blocks: at least 19 cm for more than 80 cm depth and at least 29 cm for more than 120 cm depth.",
+      "evidenceIds": [
+       "e11",
+       "e12",
+       "e13"
+      ]
+     },
+     {
+      "text": "Sand-lime masonry with glue mortar: at least 14 cm for more than 80 cm depth and at least 19 cm for more than 120 cm depth.",
+      "evidenceIds": [
+       "e14"
+      ]
+     },
+     {
+      "text": "Reinforced concrete: at least 10 cm.",
+      "evidenceIds": [
+       "e15"
+      ]
+     }
+    ],
+    "limitations": [
+     "The annex binds through art. 5.28.2.3, § 2, a), and art. 5.28.4.3, § 2, 1°. It places no separate duty on the builder.",
+     "Art. 5.28.2.3, § 9, on stores that already existed, was not restated. Check it before applying the annex to an existing store.",
+     "Art. 5.9.2.3, § 2, for stores attached to installations of subrubrics 9.3 to 9.8 still refers to the repealed annex 5.9. Whether annex 5.28 binds for those stores is UNKNOWN.",
+     "The sentence on other materials and designs stands at the end of § 4. Reading it as covering the whole of chapter I is an interpretation.",
+     "The requirements for blocks, mortar, concrete quality and the filling of hollow concrete blocks are in the same paragraph but are not restated.",
+     "Within protection zones § 2 allows only manure cellars with a floor and walls of reinforced concrete; that rule is not covered by this record.",
+     "Read in the archived Codex text of VLAREM II. The Official Gazette texts of the decrees that set these article versions were not read.",
+     "Split on 23 December 2026 from lk-af021c3a-98ca-4855-9ed0-f06dc7252d23; this record states only the walls and their joint with the base slab (§ 2).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23",
+      "evidenceIds": [
+       "e3"
+      ],
+      "note": "Atomic successor: the walls and their joint with the base slab (§ 2)."
+     }
+    ],
+    "review": null
+   },
+   "lk-12c4df22-1bff-4966-a57b-d6326688b8d9": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-12c4df22-1bff-4966-a57b-d6326688b8d9",
+    "kind": "obligation",
+    "title": "VLAREM II, annex 5.28, chapter I, § 3: finishing of manure cellars and stores for other liquid fertilisers",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4ee10c1565793dd75f466db",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in de sub-rubriek 28.2 van de indelingslijst"
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c073a1522e039932ae74d02a",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Opslagplaatsen voor mengmest moeten voldoen aan volgende"
+     },
+     {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c073a1522e039932ae74d02a",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De opslagplaats moet worden uitgevoerd overeenkomstig de regels van goed vakman-schap zoals beschreven in bijlage 5.28. bij dit besluit (hoofdstuk 1 voor de mestkelder, hoofdstuk 2 voor de mestsilo of hoofdstuk 3 voor het foliebassin of de mestzak."
+     },
+     {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b1a32f77de84946d0b901a41",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Opslagplaatsen voor andere vloeibare meststoffen voldoen aan al de volgende voorwaarden"
+     },
+     {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b1a32f77de84946d0b901a41",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "de bodem, de wanden en de kanaalverbindingen met andere opslagruimten worden gebouwd uit duurzame en degelijke materialen volgens de regels van goed vakmanschap, vermeld in bijlage 5.28, hoofdstuk 1, 2 of 3, onder de controle van een architect, een ingenieur-architect, een burgerlijk bouwkundig ingenieur, een industrieel ingenieur bouwkunde, een landbouwkundig ingenieur of een bio-ingenieur"
+     },
+     {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9c3e08af0a2cc7b4008aedf3",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In geval van metselwerk wordt aan beide zijden een cementpleister aangebracht welke ofwel door zijn dikte en samenstelling een mestdichtheid verzekert ofwel voorzien wordt van een speciale afdichtingslaag."
+     },
+     {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9c3e08af0a2cc7b4008aedf3",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De afwerking moet bestand zijn tegen sulfaten en is in afgesloten bewaarplaatsen zuurbestendig."
+     },
+     {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9c3e08af0a2cc7b4008aedf3",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In geval van stortbeton zal het al dan niet aanbrengen van een afdichtingslaag (2 tot 6 mm) afhangen van de aanwezigheid van zichtbare scheuren en hun risico van mestdoorlatendheid."
+     },
+     {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9c3e08af0a2cc7b4008aedf3",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In geval van metselwerk van kalkzandsteen met mortel van categorie M3 of met lijmmortel, wordt enkel aan de buitenzijde een cementpleister aangebracht welke ofwel door zijn dikte en samenstelling een waterdichtheid verzekert ofwel voorzien wordt van een speciale afdichtingslaag"
+     },
+     {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2886907eabd4cafa052d4e6",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In geval van andere materialen en uitvoeringen dient de degelijkheid van de voorgestelde uitvoering door een deskundige studie aangetoond."
+     },
+     {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4ee10c1565793dd75f466db",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "met uitzondering van de opslagplaatsen van dierlijke mest die zijn gehecht aan een inrichting als bedoeld in de subrubrieken 9.3, 9.4, 9.5, 9.6, 9.7 en 9.8 van de indelingslijst"
+     }
+    ],
+    "actor": {
+     "text": "The operator of a slurry store in an installation of subrubric 28.2, or of a store for other liquid fertilisers under art. 5.28.4.3.",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ]
+    },
+    "action": {
+     "text": "Has the walls finished according to § 3 of chapter I of annex 5.28.",
+     "evidenceIds": [
+      "e3",
+      "e5",
+      "e6"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "Masonry is rendered with cement on both sides, manure-tight by its thickness and composition or with a special sealing layer.",
+      "evidenceIds": [
+       "e6"
+      ]
+     },
+     {
+      "text": "The finish resists sulphates and, in closed stores, acids.",
+      "evidenceIds": [
+       "e7"
+      ]
+     },
+     {
+      "text": "For cast concrete, whether a sealing layer of 2 to 6 mm is applied depends on the presence of visible cracks and their risk of letting manure through.",
+      "evidenceIds": [
+       "e8"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "Sand-lime masonry with mortar of category M3 or with glue mortar is rendered only on the outside, watertight by its thickness and composition or with a special sealing layer.",
+      "evidenceIds": [
+       "e9"
+      ]
+     },
+     {
+      "text": "Other materials and designs are possible if an expert study shows that they are sound.",
+      "evidenceIds": [
+       "e10"
+      ]
+     },
+     {
+      "text": "Section 5.28.2 does not apply to manure stores attached to an installation of subrubrics 9.3 to 9.8.",
+      "evidenceIds": [
+       "e11"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The quoted version of the annex is dated from 1 October 2019.",
+      "evidenceIds": [
+       "e6"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "The annex binds through art. 5.28.2.3, § 2, a), and art. 5.28.4.3, § 2, 1°. It places no separate duty on the builder.",
+     "Art. 5.28.2.3, § 9, on stores that already existed, was not restated. Check it before applying the annex to an existing store.",
+     "Art. 5.9.2.3, § 2, for stores attached to installations of subrubrics 9.3 to 9.8 still refers to the repealed annex 5.9. Whether annex 5.28 binds for those stores is UNKNOWN.",
+     "The sentence on other materials and designs stands at the end of § 4. Reading it as covering the whole of chapter I is an interpretation.",
+     "Read in the archived Codex text of VLAREM II. The Official Gazette texts of the decrees that set these article versions were not read.",
+     "Split on 23 December 2026 from lk-af021c3a-98ca-4855-9ed0-f06dc7252d23; this record states only the finishing (§ 3).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23",
+      "evidenceIds": [
+       "e3"
+      ],
+      "note": "Atomic successor: the finishing (§ 3)."
+     }
+    ],
+    "review": null
+   },
+   "lk-a6ce6221-58a5-4c87-bd5e-8185165f6fe1": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-a6ce6221-58a5-4c87-bd5e-8185165f6fe1",
+    "kind": "obligation",
+    "title": "VLAREM II, annex 5.28, chapter I, § 4: penetrations of pipes and treatment devices through manure cellars and stores for other liquid fertilisers",
+    "jurisdiction": "BE-VLG",
+    "regulatoryIds": [
+     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4ee10c1565793dd75f466db",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in de sub-rubriek 28.2 van de indelingslijst"
+     },
+     {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c073a1522e039932ae74d02a",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Opslagplaatsen voor mengmest moeten voldoen aan volgende"
+     },
+     {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c073a1522e039932ae74d02a",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De opslagplaats moet worden uitgevoerd overeenkomstig de regels van goed vakman-schap zoals beschreven in bijlage 5.28. bij dit besluit (hoofdstuk 1 voor de mestkelder, hoofdstuk 2 voor de mestsilo of hoofdstuk 3 voor het foliebassin of de mestzak."
+     },
+     {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b1a32f77de84946d0b901a41",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Opslagplaatsen voor andere vloeibare meststoffen voldoen aan al de volgende voorwaarden"
+     },
+     {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b1a32f77de84946d0b901a41",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "de bodem, de wanden en de kanaalverbindingen met andere opslagruimten worden gebouwd uit duurzame en degelijke materialen volgens de regels van goed vakmanschap, vermeld in bijlage 5.28, hoofdstuk 1, 2 of 3, onder de controle van een architect, een ingenieur-architect, een burgerlijk bouwkundig ingenieur, een industrieel ingenieur bouwkunde, een landbouwkundig ingenieur of een bio-ingenieur"
+     },
+     {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2886907eabd4cafa052d4e6",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "Doorvoeringen van leidingen en voorzieningen voor behandeling van de meststoffen door de constructie moeten steeds zodanig zijn uitgevoerd dat:"
+     },
+     {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2886907eabd4cafa052d4e6",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "geen lekken kunnen optreden;"
+     },
+     {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2886907eabd4cafa052d4e6",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "doorgevoerde onderdelen steeds gemonteerd en gedemonteerd kunnen worden, tenzij deze onderdelen een verwachte levensduur hebben die tenminste gelijk is aan deze van de opslagplaats."
+     },
+     {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d2886907eabd4cafa052d4e6",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "In geval van andere materialen en uitvoeringen dient de degelijkheid van de voorgestelde uitvoering door een deskundige studie aangetoond."
+     },
+     {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4ee10c1565793dd75f466db",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "met uitzondering van de opslagplaatsen van dierlijke mest die zijn gehecht aan een inrichting als bedoeld in de subrubrieken 9.3, 9.4, 9.5, 9.6, 9.7 en 9.8 van de indelingslijst"
+     }
+    ],
+    "actor": {
+     "text": "The operator of a slurry store in an installation of subrubric 28.2, or of a store for other liquid fertilisers under art. 5.28.4.3.",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ]
+    },
+    "action": {
+     "text": "Has penetrations of pipes and of devices for treating the fertiliser through the construction made according to § 4 of chapter I of annex 5.28.",
+     "evidenceIds": [
+      "e3",
+      "e5",
+      "e6"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "No leaks can occur.",
+      "evidenceIds": [
+       "e6",
+       "e7"
+      ]
+     },
+     {
+      "text": "The parts that pass through can always be mounted and removed.",
+      "evidenceIds": [
+       "e6",
+       "e8"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "Parts need not be removable if their expected life is at least that of the store.",
+      "evidenceIds": [
+       "e8"
+      ]
+     },
+     {
+      "text": "Other materials and designs are possible if an expert study shows that they are sound.",
+      "evidenceIds": [
+       "e9"
+      ]
+     },
+     {
+      "text": "Section 5.28.2 does not apply to manure stores attached to an installation of subrubrics 9.3 to 9.8.",
+      "evidenceIds": [
+       "e10"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "The quoted version of the annex is dated from 1 October 2019.",
+      "evidenceIds": [
+       "e6"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "The annex binds through art. 5.28.2.3, § 2, a), and art. 5.28.4.3, § 2, 1°. It places no separate duty on the builder.",
+     "Art. 5.28.2.3, § 9, on stores that already existed, was not restated. Check it before applying the annex to an existing store.",
+     "Art. 5.9.2.3, § 2, for stores attached to installations of subrubrics 9.3 to 9.8 still refers to the repealed annex 5.9. Whether annex 5.28 binds for those stores is UNKNOWN.",
+     "The sentence on other materials and designs stands at the end of § 4. Reading it as covering the whole of chapter I is an interpretation.",
+     "Read in the archived Codex text of VLAREM II. The Official Gazette texts of the decrees that set these article versions were not read.",
+     "Split on 23 December 2026 from lk-af021c3a-98ca-4855-9ed0-f06dc7252d23; this record states only the penetrations of pipes and devices (§ 4).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-af021c3a-98ca-4855-9ed0-f06dc7252d23",
+      "evidenceIds": [
+       "e3"
+      ],
+      "note": "Atomic successor: the penetrations of pipes and devices (§ 4)."
+     }
+    ],
+    "review": null
+   },
+   "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b",
+    "kind": "obligation",
+    "title": "REACH art. 31(1)(b): the supplier of a PBT or vPvB substance provides a safety data sheet",
+    "jurisdiction": "EU",
+    "regulatoryIds": [
+     "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2c07e7517fbd8b506c025bb2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De leverancier van een stof of ►M3 mengsel ◄ verstrekt de afnemer van de stof of het ►M3 mengsel ◄ een overeenkomstig bijlage II opgesteld veiligheidsinformatieblad:"
+     },
+     {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2e4a24c202e00d56f870bdd5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "leverancier van een stof of een ►M3 mengsel ◄ ”: fabrikant, importeur, downstreamgebruiker of distributeur die een stof, als zodanig of in een ►M3 mengsel ◄ , of een ►M3 mengsel ◄ in de handel brengt;"
+     },
+     {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2c07e7517fbd8b506c025bb2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "indien de stof persistent, bioaccumulerend en toxisch, dan wel zeer persistent en sterk bioaccumulerend is volgens de criteria van bijlage XIII, of"
+     },
+     {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-2e4a24c202e00d56f870bdd5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "afnemer van een stof of een ►M3 mengsel ◄ ”: downstreamgebruiker of distributeur aan wie een stof of een ►M3 mengsel ◄ geleverd wordt;"
+     },
+     {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-a3c7d6537782822f2fabb8b0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het veiligheidsinformatieblad dient niet te worden verstrekt voor aan het grote publiek aangeboden of verkochte gevaarlijke stoffen of mengsels die vergezeld gaan van voldoende informatie om gebruikers in staat te stellen de nodige maatregelen op het gebied van de bescherming van de gezondheid, de veiligheid en het milieu te nemen, tenzij een downstreamgebruiker of distributeur daarom vraagt."
+     },
+     {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-c104dc3a25c3c7fa91c1b676",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een veiligheidsinformatieblad wordt gratis op papier of elektronisch verstrekt uiterlijk op de datum waarop de stof of het mengsel voor het eerst is geleverd."
+     }
+    ],
+    "actor": {
+     "text": "The supplier of the substance: a manufacturer, importer, downstream user or distributor who places it on the market.",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+     ]
+    },
+    "action": {
+     "text": "Provides the recipient of the substance with a safety data sheet drawn up in accordance with Annex II.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "The substance is persistent, bioaccumulative and toxic, or very persistent and very bioaccumulative, under the criteria of Annex XIII.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "The recipient is a downstream user or distributor to whom the substance is supplied.",
+      "evidenceIds": [
+       "e4"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "Under art. 31(4) the sheet need not be provided for dangerous substances or mixtures offered or sold to the general public with sufficient information to take the necessary protective measures, unless a downstream user or distributor asks for it. Whether a substance that meets only the criteria of point (b) counts as \"dangerous\" for this exception is UNKNOWN.",
+      "evidenceIds": [
+       "e5"
+      ]
+     }
+    ],
+    "timing": [
+     {
+      "text": "Free of charge, on paper or electronically, at the latest on the date on which the substance is first supplied.",
+      "evidenceIds": [
+       "e6"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "Annex XIII was not examined for this record. Whether a given substance meets the criteria must be determined separately.",
+     "Point (b) concerns substances. Mixtures follow art. 31(1)(a) and 31(3), which set their own conditions.",
+     "Title IV does not apply to certain finished mixtures for the end user, such as medicines and cosmetic products (art. 2(6)). That exclusion concerns mixtures and is not an exemption for a substance supplied as such. Other limits of art. 2 were not examined.",
+     "Read in the archived Dutch consolidation of 22 June 2026. The Official Journal texts of the amending acts and later changes were not read.",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "review": null,
+    "authorityType": "LEGISLATION"
+   }
+  }
+ },
+ "baseCommit": "66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+ "createdAt": "2026-12-23T18:46:47Z",
+ "actor": {
+  "family": "Opus"
+ }
+}
