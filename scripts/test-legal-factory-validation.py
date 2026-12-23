@@ -56,6 +56,8 @@ class Archive:
             raise ValueError("passage missing in original re-extraction")
         return TEXT
 
+    quotable = text
+
     def dates(self, sid, pid, quote):
         if quote not in self.text(sid, pid):
             raise ValueError("quotation absent from extracted passage")
