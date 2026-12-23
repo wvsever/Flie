@@ -194,7 +194,7 @@ BATCH_SIZE = setting("BATCH_SIZE", 1, 1, 8)
 # Optional preparation is not an admitted integration. Do not reserve main indefinitely for it.
 # Operator cap; zero disables preparation. The batch module chooses a bounded
 # allowance from exact-head CI timings and freezes it for each reservation.
-BATCH_PREPARE_RESERVATION_SECONDS = setting("BATCH_PREPARE_RESERVATION_SECONDS", 600, 0, 600)
+BATCH_PREPARE_RESERVATION_SECONDS = setting("BATCH_PREPARE_RESERVATION_SECONDS", 900, 0, 900)
 # Match the batch preparation request's durable expiration; waiting is non-exclusive.
 BATCH_SYNC_WAIT_MINUTES = 10
 RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary and follow-up
@@ -828,6 +828,17 @@ def required_check_on(sha):
         return None
     latest = max(matches, key=lambda c: c["id"])
     return latest.get("status") == "completed" and latest.get("conclusion") == "success"
+
+
+HELD_RUN_LISTING_SECONDS = 120
+_held_run_first_seen = {}
+
+
+def held_run_listing_lag(number, head):
+    """GitHub lists a held run some seconds after its check suite (PR #1243). Allow each exact head one bounded wait
+    before the queue blocks it; the wait never approves, dispatches or accepts a check."""
+    first = _held_run_first_seen.setdefault((number, head), now())
+    return 0 <= (now() - first).total_seconds() < HELD_RUN_LISTING_SECONDS
 
 
 def hidden_approval_suites(pr, base, runs):
@@ -1671,6 +1682,9 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         kind, why = run_failure(run)
         if kind == "not-started":
             state = "missing"
+    if state == "hidden" and enabled and held_run_listing_lag(number, head):
+        mark(pr, "queue:waiting", "GitHub does not list the held CI run of this head yet; re-checked shortly", enabled)
+        return "busy"
     if state == "hidden":
         mark(pr, "queue:blocked", "Actions approval required but original PR run is absent from workflow listings; "
              f"check suite(s) {', '.join(map(str, hidden))}. Recover original PR CI or push a fresh reviewed head; "
