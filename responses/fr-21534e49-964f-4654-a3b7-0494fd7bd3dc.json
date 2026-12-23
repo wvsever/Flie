@@ -1,0 +1,273 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T12:44:38Z",
+  "executorCommit": "139066c3ebfbeb4de67296d5b8b9b3cf631b372f",
+  "requestCommit": "1fc4fd1ca39a432f44b4362ff5c200d70e9a53c5",
+  "resourceUsage": {
+   "processCpuNanoseconds": 19941778,
+   "processPeakRssBytes": 693583872,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 19941471,
+   "waitedChildCpuNanoseconds": 111729000,
+   "waitedChildPeakRssBytes": 693583872
+  },
+  "runAttempt": "1",
+  "runId": "51335070606",
+  "startedAt": "2026-12-23T12:44:37Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 9117,
+   "path": "responses/fr-21534e49-964f-4654-a3b7-0494fd7bd3dc/plan.json",
+   "sha256": "aec28754e9a2376a46e5ad5c5ada7386897f4c3d5cd365c03ed7854bf521db03"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-21534e49-964f-4654-a3b7-0494fd7bd3dc",
+ "requestSha256": "1c624f138b83c71d5bb4cc9a37169287fe07ecde021cb24667b32f0627350b8b",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 8,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "fcaa2cab100e4f2ac4e6d99ea275f80f568ae8e2e67bc3e7eb5c7abf50a3a904",
+    "id": "lk-510c1a3a-0552-412b-bb82-464147b6a031",
+    "pinnedDigest": "fcaa2cab100e4f2ac4e6d99ea275f80f568ae8e2e67bc3e7eb5c7abf50a3a904",
+    "readinessReasons": [
+     "Opus claude-20261223-b26-rv1: SPLIT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-b546f5be916da77da18a8d0f-FINAL_REVIEW-claude-20261223-b26-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "c7001341c8bf54d4406ebe23dd89cd0967c50ee8e7a0f5cd78f5de7a72178ec1",
+    "id": "lk-864272d3-0e10-4d82-86d8-40d917369d70",
+    "pinnedDigest": "c7001341c8bf54d4406ebe23dd89cd0967c50ee8e7a0f5cd78f5de7a72178ec1",
+    "readinessReasons": [
+     "Opus claude-20261223-b26-rv1: SPLIT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-b546f5be916da77da18a8d0f-FINAL_REVIEW-claude-20261223-b26-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "1b45cba1372d32743e14b6f388889a4385b14ddb63f153947033188b91cf4622",
+    "id": "lk-938b197c-c68d-42b8-822b-144ee1d31549",
+    "pinnedDigest": "1b45cba1372d32743e14b6f388889a4385b14ddb63f153947033188b91cf4622",
+    "readinessReasons": [
+     "Opus claude-20261223-b28-rv1: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-998ceaab87c469cab742e3d6-INITIAL_REVIEW-claude-20261223-b28-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "c2dd408f04f717d1253a37e69c733b253fddc64536d55f56c520bb7df57048db",
+    "id": "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+    "pinnedDigest": "c2dd408f04f717d1253a37e69c733b253fddc64536d55f56c520bb7df57048db",
+    "readinessReasons": [
+     "Opus claude-20261223-b28-rv1: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent audit PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-998ceaab87c469cab742e3d6-INITIAL_REVIEW-claude-20261223-b28-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "b6f1a3ce2148ea4d3b2b0fc3e21fc4c1610ef2ccdbfb39676a2ae143fbd0dbc8",
+    "id": "lk-bf284f5c-2b18-45f1-bf56-000000000002",
+    "pinnedDigest": "b6f1a3ce2148ea4d3b2b0fc3e21fc4c1610ef2ccdbfb39676a2ae143fbd0dbc8",
+    "readinessReasons": [
+     "Opus claude-20261223-b28-rv1: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-998ceaab87c469cab742e3d6-INITIAL_REVIEW-claude-20261223-b28-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "149e36fb711761ab89ca521cff47082e670be7a80921987846709125fba352b1",
+    "id": "lk-bf284f5c-2b18-45f1-bf56-000000000003",
+    "pinnedDigest": "149e36fb711761ab89ca521cff47082e670be7a80921987846709125fba352b1",
+    "readinessReasons": [
+     "Opus claude-20261223-b28-rv1: CORRECT with 2 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-998ceaab87c469cab742e3d6-INITIAL_REVIEW-claude-20261223-b28-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "d02d17ff45e3b2174b8f655cfc2a610367d7b194e64f295db9b3fa74ae70b0ae",
+    "id": "lk-bf284f5c-2b18-45f1-bf56-000000000005",
+    "pinnedDigest": "d02d17ff45e3b2174b8f655cfc2a610367d7b194e64f295db9b3fa74ae70b0ae",
+    "readinessReasons": [
+     "Opus claude-20261223-b28-rv1: SPLIT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3",
+       "f4"
+      ],
+      "result": "lp-998ceaab87c469cab742e3d6-INITIAL_REVIEW-claude-20261223-b28-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "93f412f5620efd65c62838091ef7c2567966be5e2f67fc5f708b47ad299f64ba",
+    "id": "lk-bf284f5c-2b18-45f1-bf56-000000000006",
+    "pinnedDigest": "93f412f5620efd65c62838091ef7c2567966be5e2f67fc5f708b47ad299f64ba",
+    "readinessReasons": [
+     "Opus claude-20261223-b28-rv1: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-998ceaab87c469cab742e3d6-INITIAL_REVIEW-claude-20261223-b28-rv1.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "fcaa2cab100e4f2ac4e6d99ea275f80f568ae8e2e67bc3e7eb5c7abf50a3a904",
+      "id": "lk-510c1a3a-0552-412b-bb82-464147b6a031"
+     },
+     {
+      "digest": "c7001341c8bf54d4406ebe23dd89cd0967c50ee8e7a0f5cd78f5de7a72178ec1",
+      "id": "lk-864272d3-0e10-4d82-86d8-40d917369d70"
+     },
+     {
+      "digest": "1b45cba1372d32743e14b6f388889a4385b14ddb63f153947033188b91cf4622",
+      "id": "lk-938b197c-c68d-42b8-822b-144ee1d31549"
+     },
+     {
+      "digest": "c2dd408f04f717d1253a37e69c733b253fddc64536d55f56c520bb7df57048db",
+      "id": "lk-bf284f5c-2b18-45f1-bf56-000000000001"
+     },
+     {
+      "digest": "b6f1a3ce2148ea4d3b2b0fc3e21fc4c1610ef2ccdbfb39676a2ae143fbd0dbc8",
+      "id": "lk-bf284f5c-2b18-45f1-bf56-000000000002"
+     },
+     {
+      "digest": "149e36fb711761ab89ca521cff47082e670be7a80921987846709125fba352b1",
+      "id": "lk-bf284f5c-2b18-45f1-bf56-000000000003"
+     },
+     {
+      "digest": "d02d17ff45e3b2174b8f655cfc2a610367d7b194e64f295db9b3fa74ae70b0ae",
+      "id": "lk-bf284f5c-2b18-45f1-bf56-000000000005"
+     },
+     {
+      "digest": "93f412f5620efd65c62838091ef7c2567966be5e2f67fc5f708b47ad299f64ba",
+      "id": "lk-bf284f5c-2b18-45f1-bf56-000000000006"
+     }
+    ],
+    "packageId": "lp-229c0f556a0632c7c3655ad2",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-3e036284bc0cb82fa0a03109"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b26-orch",
+ "status": "OK"
+}
