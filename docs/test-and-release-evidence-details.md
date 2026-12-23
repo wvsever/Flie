@@ -2566,3 +2566,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screen:** `frontend/src/app/pages/invoice-particulars.spec.ts`: missing particulars in the decree's order, a customer without a VAT number as a question, 0% lines with and without a statement, an issued invoice's own seller copy, and earlier documents.
 - **Browser:** `tests/e2e/invoices.spec.ts`: an empty seller address shows as missing and the invoice is still issued, on desktop and mobile, with Axe.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-d02f4257-51e8-49d7-8dca-2c06d89a39a5
+
+**Ten-year insurance and contractor recognition in the dossier (BC36)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0105. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/dossier.test.ts` and `dossier-api.test.ts`: both kinds with and without a name, for a company only; `agent-proposals-api.test.ts`: an agent's proposal of either kind is refused.
+- **Screen:** `frontend/src/app/pages/dossier.spec.ts`: the form's own words and the law it names, and what it sends.
+- **Browser:** `tests/e2e/dossier.spec.ts`: a recognition recorded with its class, with Axe on the open form.
+- **Not covered:** a specialist's or a native speaker's review.
