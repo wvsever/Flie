@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-92d3b80f0b49c6bc102916ca",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b38-rv1"
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "startedAt": "2026-12-23T10:56:17Z",
+  "completedAt": "2026-12-23T11:05:27Z",
+  "assigned": [
+    "lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3",
+    "lk-b85fd7a6-dd4a-4666-b844-9e7457226bc0",
+    "lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3",
+      "inputSha256": "1c5dbaf9e6c514d83581b6e117918864437a2c31d90e1cc84e1ad6a42e85dd03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record is an exception but has no link to the duties it derogates from, although records for Article 31(1)(a) and 31(1)(b) exist (lk-a6b0f73e-d5a8-4efb-9480-5b271b139872 and lk-b362e9cb-7eab-4790-8d81-5d6ef8d5f04b). The limitation names Articles 31(1) and 31(3) in words only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add EXCEPTION_TO relationships to the applicable Article 31 duty records.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e4a24c202e00d56f870bdd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ea385996f766e3e8ff88ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "1c5dbaf9e6c514d83581b6e117918864437a2c31d90e1cc84e1ad6a42e85dd03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c",
+      "inputSha256": "1ae2c3a6c2d8152843ce6ae45308aa458ad10ae6b7776855f7d583ca8faf5732",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Under Article 31(3), and under the closing words of Article 31(4), the sheet is due only on request. The text read does not say how the first-delivery date applies when the request comes after that delivery. Revised sheets follow Article 31(9).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation on later requests and on revised sheets under Article 31(9).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c104dc3a25c3c7fa91c1b676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c07e7517fbd8b506c025bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3c7d6537782822f2fabb8b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d0a9e4b11877d83c9fb178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3322fd2f0a6771672b0a6645",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "1ae2c3a6c2d8152843ce6ae45308aa458ad10ae6b7776855f7d583ca8faf5732",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b85fd7a6-dd4a-4666-b844-9e7457226bc0",
+      "inputSha256": "e381da64fbb6b285b8c78e23a3818255797873ad3a1cd7405238ef3631bc8d0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 65 applies without prejudice to Directive 67/548/EEC and Regulation 1272/2008. The limitation refers to CLP requirements but not to this wording.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote or paraphrase the opening \"Onverminderd\" clause.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c92ec317992b1cb81a18a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56342f228f73ec885eecd3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65f2623ec3dc20d2a28e8910",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3363dd05755b17675254b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "e381da64fbb6b285b8c78e23a3818255797873ad3a1cd7405238ef3631bc8d0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.5
+    }
+  ],
+  "notes": "Read against the archived Dutch consolidation 02006R1907 of 22 June 2026, which states that it is not legally binding. Applicability was not checked."
+}
