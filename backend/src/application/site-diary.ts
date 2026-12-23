@@ -145,23 +145,20 @@ function group<T extends { readonly workerId: string }>(items: readonly T[]): Ma
   return byWorker;
 }
 
-const daySessions = (
-  deps: TimeDeps,
-  worksiteId: string,
-  date: LocalDate,
-): Promise<WorkerSession[]> => siteSessionsBetween(deps, worksiteId, date, date);
-
 /**
- * The sessions at the site that started from `first` to `last`, both included, from every worker's effective timeline, as the weekly review
- * counts them: a session belongs to the local day it started, at the site of its start or the
- * site linked to it later. Three D1 calls, however large the crew.
+ * Every worker's sessions around the days `first` to `last`, from their effective timelines, with
+ * the site of each session's start or the site linked to it later; and the instants those days
+ * begin and end. Three D1 calls, however large the crew.
  */
-export async function siteSessionsBetween(
-  deps: TimeDeps,
-  worksiteId: string,
+export async function sessionsAround(
+  deps: Pick<TimeDeps, 'time' | 'clock' | 'companyTimeZone'>,
   first: LocalDate,
   last: LocalDate,
-): Promise<WorkerSession[]> {
+): Promise<{
+  readonly sessions: readonly WorkerSession[];
+  readonly from: string;
+  readonly to: string;
+}> {
   const timeZone = await deps.companyTimeZone();
   const from = startOfLocalDay(first, timeZone);
   const to = startOfLocalDay(addDays(last, 1), timeZone);
@@ -191,14 +188,28 @@ export async function siteSessionsBetween(
     ]),
   );
   const now = new Date(deps.clock.now()).toISOString();
-  const all: WorkerSession[] = [...effective.entries()].flatMap(([workerId, list]) =>
+  const sessions: WorkerSession[] = [...effective.entries()].flatMap(([workerId, list]) =>
     toSessions(list, now).map((session) => ({
       ...session,
       workerId,
       worksiteId: session.worksiteId ?? links.get(session.startEventId) ?? null,
     })),
   );
-  return sessionsAtSite(all, worksiteId, from, to);
+  return { sessions, from, to };
+}
+
+/**
+ * The sessions at the site from `first` to `last`, both included, as the weekly review counts
+ * them: a session belongs to the local day it started.
+ */
+export async function siteSessionsBetween(
+  deps: Pick<TimeDeps, 'time' | 'clock' | 'companyTimeZone'>,
+  worksiteId: string,
+  first: LocalDate,
+  last: LocalDate,
+): Promise<WorkerSession[]> {
+  const { sessions, from, to } = await sessionsAround(deps, first, last);
+  return sessionsAtSite(sessions, worksiteId, from, to);
 }
 
 /** A site's diary for a day: the stored entry and the day's time sessions at the site. */
@@ -213,7 +224,7 @@ export async function readDiaryDay(
   const day = scope.value.date;
   const [entry, sessions, choices] = await Promise.all([
     deps.siteDiary.get(worksiteId, day),
-    daySessions(deps, worksiteId, day),
+    siteSessionsBetween(deps, worksiteId, day, day),
     currentChoices(deps.choices),
   ]);
   const people = new Map(

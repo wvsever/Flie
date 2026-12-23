@@ -1,0 +1,68 @@
+import { expect, test } from './fixtures';
+import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+
+// BC6, ADR 0091: a weather stop recorded on site, also without a signal, and read by the office.
+
+/** Harbour Lane 12 (demo), from database/seed/demo.sql: Sam supervises it. */
+const HARBOUR_SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+
+test.describe.configure({ mode: 'serial' });
+
+test('a supervisor records a weather stop without a signal, and the office reads it once', async ({
+  browser,
+}) => {
+  const samContext = await browser.newContext();
+  const sam = await samContext.newPage();
+  const problems = collectProblems(sam);
+  await signInAs(sam, /Sam Supervisor/);
+  await sam.goto(`/sites/${HARBOUR_SITE}`);
+  await sam.getByRole('link', { name: 'Weather stop' }).click();
+  await expect(sam.getByRole('heading', { name: 'Weather stop', level: 1 })).toBeVisible();
+  const form = sam.getByRole('region', { name: 'Record a weather stop' });
+  const robin = form.getByRole('checkbox', { name: /Robin Worker/ });
+  await expect(robin).toBeVisible();
+  await expectNoAxeViolations(sam);
+  const cards = sam.getByRole('region', { name: /stopped (since|from)/ });
+  const before = await cards.count();
+
+  // No signal: the stop waits on the phone.
+  await samContext.setOffline(true);
+  await form.getByLabel('Weather').selectOption('frost');
+  // A minute after midnight has always passed, whatever the hour the test runs.
+  await form.getByLabel('Work stopped at').fill('00:01');
+  await robin.check();
+  await form.getByRole('button', { name: 'Record weather stop' }).click();
+  await expect(cards).toHaveCount(before + 1);
+  await expect(sam.getByText('waiting to be sent')).toBeVisible();
+
+  // The signal is back: sent once, and shown as recorded.
+  await samContext.setOffline(false);
+  await expect(sam.getByText('waiting to be sent')).toHaveCount(0);
+  await expect(cards).toHaveCount(before + 1);
+  await expect(cards.first()).toContainText('Recorded by Sam Supervisor (demo)');
+  await expect(cards.first()).toContainText('Robin Worker (demo)');
+  await expectNoAxeViolations(sam);
+
+  // The office sees the month per worker, linked from the payroll page.
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto('/payroll');
+  await admin.getByRole('link', { name: 'Hours lost to weather stops, per month' }).click();
+  await expect(admin.getByRole('region', { name: 'Robin Worker (demo)' })).toContainText('Frost');
+  await expectNoAxeViolations(admin);
+
+  // Recorded by mistake: it stays readable on the site's day and leaves the month.
+  await cards.first().getByRole('button', { name: 'Recorded by mistake' }).click();
+  await expect(cards.first()).toContainText('It counts nowhere.');
+
+  expect(problems.filter((problem) => !/ERR_INTERNET_DISCONNECTED|404/.test(problem))).toEqual([]);
+  await samContext.close();
+  await adminContext.close();
+});
+
+test('a worker has no weather-stop page', async ({ page }) => {
+  await signInAs(page, /Robin Worker/);
+  await page.goto(`/sites/${HARBOUR_SITE}/weather-stop`);
+  await expect(page.getByRole('heading', { name: 'Weather stop' })).toHaveCount(0);
+});

@@ -20,6 +20,7 @@ export const REFERENCE_MAPPING: PayrollMapping = {
     'public-holiday': null,
     'rest-day': null,
     'construction-catch-up-rest': null,
+    'weather-stop': null,
   },
   createdAt: '2026-05-20T09:00:00.000Z',
 };

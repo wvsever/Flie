@@ -64,3 +64,6 @@
 | [EV-53ff67b4-c217-4a19-a1e1-97d8f142c9e6](test-and-release-evidence-details.md#ev-53ff67b4-c217-4a19-a1e1-97d8f142c9e6) | Inspection dossier per site and period (BC37) |
 | [EV-12a591c9-44a9-4d88-a2fe-726d271a3eda](test-and-release-evidence-details.md#ev-12a591c9-44a9-4d88-a2fe-726d271a3eda) | Register of equipment inspections (BC37) |
 | [EV-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7](test-and-release-evidence-details.md#ev-7f0c3a52-8f43-4f0e-a3f5-5b9d1e64c2d7) | Log of accidents and first aid (BC37) |
+| [EV-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22](test-and-release-evidence-details.md#ev-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22) | iCalendar files and days off of one site or region (BC12) |
+| [EV-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140](test-and-release-evidence-details.md#ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140) | Weather stops and the hours lost (BC6) |
+| [EV-cafc07b1-e0f5-4dea-ac37-82df686bfcca](test-and-release-evidence-details.md#ev-cafc07b1-e0f5-4dea-ac37-82df686bfcca) | Weekend-work letters and notes from the plan (BC22) |

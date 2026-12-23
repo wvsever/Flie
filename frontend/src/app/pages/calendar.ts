@@ -8,7 +8,10 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CalendarReplacements, type ReplacementToAdd } from './calendar-replacements';
+import { CalendarIcal } from './calendar-ical';
+import { CalendarScopeField } from './calendar-scope';
 import { Api, ApiError } from '../api/api';
+import type { Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
@@ -20,8 +23,11 @@ import {
   MAX_ORIGIN,
   entryDays,
   readCalendarFile,
+  scopeFields,
   type CalendarEntry,
   type CalendarKind,
+  type CalendarList,
+  type CalendarScope,
   type FileReading,
 } from '../shared/calendar';
 import { belgianPublicHolidays, type PublicHoliday } from '../shared/belgian-holidays';
@@ -38,7 +44,7 @@ type RestDaySource = 'decree' | 'agreement';
  */
 @Component({
   selector: 'flie-calendar',
-  imports: [RouterLink, CalendarReplacements],
+  imports: [RouterLink, CalendarIcal, CalendarReplacements, CalendarScopeField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .year-head {
@@ -146,6 +152,47 @@ type RestDaySource = 'decree' | 'agreement';
             <li class="muted">{{ i18n.t('calendar.none', { year: year() }) }}</li>
           }
         </ul>
+        @if (siteEntries().length > 0) {
+          <h3>{{ i18n.t('calendar.siteEntries') }}</h3>
+          <p class="small muted">{{ i18n.t('calendar.siteEntriesHint') }}</p>
+          <ul class="rows" data-site-entries>
+            @for (entry of siteEntries(); track entry.id) {
+              <li class="row">
+                <div class="row-main">
+                  <span class="row-title">
+                    {{ entry.name }}
+                    <span class="badge" [attr.data-kind]="entry.kind">{{
+                      kindLabel(entry.kind)
+                    }}</span>
+                  </span>
+                  <span class="row-meta">{{ scopeLabel(entry) }} · {{ period(entry) }}</span>
+                  @if (entry.origin !== null) {
+                    <span class="row-meta origin">{{
+                      i18n.t('calendar.originShown', { origin: entry.origin })
+                    }}</span>
+                  }
+                </div>
+                <div class="row-actions">
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    [attr.aria-label]="
+                      i18n.t('calendar.removeOneFor', {
+                        name: entry.name,
+                        scope: scopeLabel(entry),
+                        period: period(entry),
+                      })
+                    "
+                    (click)="remove(entry)"
+                  >
+                    {{ i18n.t('calendar.remove') }}
+                  </button>
+                </div>
+              </li>
+            }
+          </ul>
+        }
         @if (missingHolidays().length > 0) {
           <div class="suggestion">
             <p class="small">
@@ -247,6 +294,12 @@ type RestDaySource = 'decree' | 'agreement';
               }}</span>
             </div>
           </div>
+          <flie-calendar-scope
+            fieldId="calendar-scope"
+            [sites]="sites()"
+            [scope]="scope()"
+            (scopeChange)="scope.set($event)"
+          />
           <div class="field">
             <label class="field-label" for="calendar-origin">{{ i18n.t('calendar.origin') }}</label>
             <input
@@ -311,6 +364,12 @@ type RestDaySource = 'decree' | 'agreement';
               }
             }
           }
+          <flie-calendar-scope
+            fieldId="calendar-file-scope"
+            [sites]="sites()"
+            [scope]="fileScope()"
+            (scopeChange)="fileScope.set($event)"
+          />
           <div class="field">
             <label class="field-label" for="calendar-file-origin">{{
               i18n.t('calendar.origin')
@@ -331,6 +390,14 @@ type RestDaySource = 'decree' | 'agreement';
           </button>
         </form>
       </section>
+
+      <flie-calendar-ical
+        [year]="year()"
+        [entries]="allEntries()"
+        [sites]="sites()"
+        [busy]="busy()"
+        (added)="addIcal($event)"
+      />
     </div>
   `,
 })
@@ -347,7 +414,15 @@ export class CalendarPage implements OnInit {
     'start;end;kind;name\n2031-05-02;;rest-day;Rest day\n2031-07-14;2031-08-01;building-holiday;Summer closure';
 
   protected readonly year = signal(Number(localToday(this.company.timeZone()).slice(0, 4)));
+  /** The whole company's days off; the suggestions below read only these. */
   protected readonly entries = signal<CalendarEntry[]>([]);
+  /** Days off of one site or of a region's sites (ADR 0033 amendment of 23 December 2026). */
+  protected readonly siteEntries = signal<CalendarEntry[]>([]);
+  protected readonly allEntries = computed(() => [...this.entries(), ...this.siteEntries()]);
+  private readonly allSites = signal<readonly Worksite[]>([]);
+  protected readonly sites = computed(() =>
+    this.allSites().filter((site) => site.state === 'active'),
+  );
   protected readonly busy = signal(false);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
 
@@ -356,6 +431,7 @@ export class CalendarPage implements OnInit {
   protected readonly startsOn = signal('');
   protected readonly endsOn = signal('');
   protected readonly origin = signal('');
+  protected readonly scope = signal<CalendarScope>('');
   protected readonly oneProblem = computed((): MessageKey | null => {
     const [from, until] = [this.startsOn(), this.endsOn()];
     if (from === '' || until === '') return null;
@@ -370,6 +446,7 @@ export class CalendarPage implements OnInit {
 
   protected readonly reading = signal<FileReading | null>(null);
   protected readonly fileOrigin = signal('');
+  protected readonly fileScope = signal<CalendarScope>('');
   protected readonly canAddFile = computed(() => {
     const reading = this.reading();
     return (
@@ -407,6 +484,13 @@ export class CalendarPage implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    // Without the sites a day off can still be added for the company or a region.
+    this.api.get<{ worksites: Worksite[] }>('/worksites').then(
+      ({ worksites }) => {
+        this.allSites.set(worksites);
+      },
+      () => undefined,
+    );
   }
 
   protected holidayName(holiday: PublicHoliday): string {
@@ -476,6 +560,18 @@ export class CalendarPage implements OnInit {
     });
   }
 
+  /** The site or region a day off is for. */
+  protected scopeLabel(entry: CalendarEntry): string {
+    if (entry.region !== undefined)
+      return this.i18n.t('calendar.scope.region', {
+        region: this.i18n.t(`region.${entry.region}`),
+      });
+    return (
+      this.allSites().find((site) => site.id === entry.worksiteId)?.label ??
+      this.i18n.t('calendar.scope.oneSite')
+    );
+  }
+
   protected kindLabel(kind: CalendarKind): string {
     return this.i18n.t(`calendar.kind.${kind}`);
   }
@@ -499,10 +595,12 @@ export class CalendarPage implements OnInit {
   private async load(): Promise<void> {
     const year = this.year();
     try {
-      const { entries } = await this.api.get<{ entries: CalendarEntry[] }>(
+      const { entries, siteEntries } = await this.api.get<CalendarList>(
         `/calendar?from=${String(year)}-01-01&to=${String(year)}-12-31`,
       );
-      if (year === this.year()) this.entries.set(entries);
+      if (year !== this.year()) return;
+      this.entries.set(entries);
+      this.siteEntries.set(siteEntries ?? []);
     } catch (error: unknown) {
       this.fail(error);
     }
@@ -526,6 +624,7 @@ export class CalendarPage implements OnInit {
       startsOn,
       endsOn: this.endsOn() === '' ? startsOn : this.endsOn(),
       origin: this.origin().trim() === '' ? null : this.origin().trim(),
+      ...scopeFields(this.scope()),
     };
     await this.run(async () => {
       await this.api.send('POST', '/calendar/entries', { entries: [entry] });
@@ -545,12 +644,15 @@ export class CalendarPage implements OnInit {
     const reading = this.reading();
     if (reading === null) return;
     const origin = this.fileOrigin().trim() === '' ? null : this.fileOrigin().trim();
-    const entries = reading.entries.map((entry) => ({ id: crypto.randomUUID(), ...entry, origin }));
+    const scope = scopeFields(this.fileScope());
+    const entries = reading.entries.map((entry) => ({
+      id: crypto.randomUUID(),
+      ...entry,
+      origin,
+      ...scope,
+    }));
     await this.run(async () => {
-      for (let i = 0; i < entries.length; i += ENTRIES_PER_REQUEST)
-        await this.api.send('POST', '/calendar/entries', {
-          entries: entries.slice(i, i + ENTRIES_PER_REQUEST),
-        });
+      await this.sendInParts(entries);
       this.reading.set(null);
       const input = document.getElementById('calendar-file-input');
       if (input instanceof HTMLInputElement) input.value = '';
@@ -558,6 +660,21 @@ export class CalendarPage implements OnInit {
       if (first !== undefined) this.showYearOf(first.startsOn);
       return this.i18n.t('calendar.fileAdded', { n: entries.length });
     });
+  }
+
+  /** The chosen events of an iCalendar file; the year on screen stays, for the file's next kind. */
+  protected async addIcal(entries: readonly CalendarEntry[]): Promise<void> {
+    await this.run(async () => {
+      await this.sendInParts(entries);
+      return this.i18n.t('calendar.fileAdded', { n: entries.length });
+    });
+  }
+
+  private async sendInParts(entries: readonly CalendarEntry[]): Promise<void> {
+    for (let i = 0; i < entries.length; i += ENTRIES_PER_REQUEST)
+      await this.api.send('POST', '/calendar/entries', {
+        entries: entries.slice(i, i + ENTRIES_PER_REQUEST),
+      });
   }
 
   protected async remove(entry: CalendarEntry): Promise<void> {

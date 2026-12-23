@@ -20,4 +20,9 @@ export default [
     path: 'travel-days',
     loadComponent: () => import('./travel-days').then((m) => m.TravelDays),
   },
+  // The month's hours lost to weather stops (BC6, ADR 0091).
+  {
+    path: 'weather-stops',
+    loadComponent: () => import('./weather-month').then((m) => m.WeatherMonth),
+  },
 ] satisfies Routes;

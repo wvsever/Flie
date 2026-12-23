@@ -1369,17 +1369,27 @@ function planDay(key: PersonKey, date: string): PlannedDay {
 
 /**
  * The company's days off (BC12, ADR 0033), invented for the demo: a collective rest day on the
- * Friday after next week and a two-week building holiday five weeks ahead, both from one source.
+ * Friday after next week and a two-week building holiday five weeks ahead, both from one source,
+ * and a day three weeks ahead on which only the school site is closed.
  */
 const restDay = addDays(thisMonday, 18);
+const siteClosedDay = addDays(thisMonday, 23);
 const closure = { startsOn: addDays(thisMonday, 35), endsOn: addDays(thisMonday, 46) };
 
 async function companyCalendar(): Promise<number> {
-  const { origin, restDay: restName, closure: closureName } = text.calendar;
+  const { origin, restDay: restName, closure: closureName, siteClosed } = text.calendar;
   const { entries } = await api<{ entries: unknown[] }>('admin', 'POST', '/calendar/entries', {
     entries: [
       { id: randomUUID(), kind: 'rest-day', name: restName, startsOn: restDay, origin },
       { id: randomUUID(), kind: 'building-holiday', name: closureName, ...closure, origin },
+      {
+        id: randomUUID(),
+        kind: 'rest-day',
+        name: siteClosed,
+        startsOn: siteClosedDay,
+        origin,
+        worksiteId: siteIds.leuven,
+      },
     ],
   });
   return entries.length;
@@ -1691,6 +1701,30 @@ async function crewEconomicUnemployment(): Promise<number> {
     },
   );
   return planned.reduce((sum, worker) => sum + worker.days, 0);
+}
+
+/**
+ * A letter to the social inspector for a Saturday two weeks ago at the Gent site (BC22, ADR 0044
+ * amendment of 23 December 2026), with an invented office. Next Saturday's shift is outside the
+ * work rules too and has no letter yet, so Weekend and public-holiday work shows it as due and
+ * fills in the address used here. Nothing is sent anywhere.
+ */
+async function weekendLetter(): Promise<boolean> {
+  const saturday = addDays(thisMonday, -9);
+  const letter = await api<{ days: readonly { date: string }[] }>(
+    'admin',
+    'POST',
+    '/working-time/weekend-notices',
+    {
+      id: randomUUID(),
+      worksiteId: siteIds.ghent,
+      notifiedOn: addDays(saturday, -2),
+      notifiedTo: text.weekendNotice.to,
+      ground: text.weekendNotice.ground,
+      days: [{ date: saturday, kind: 'saturday', startsAt: '07:00', endsAt: '15:00', crew: 2 }],
+    },
+  );
+  return letter.days.length === 1;
 }
 
 /** Next week's Saturday, planned outside the hours the work rules state (BC41). */
@@ -2259,6 +2293,7 @@ async function payrollMappings(): Promise<number> {
       'compensatory-rest': 'D-210',
       'family-event': 'D-220',
       training: 'D-300',
+      'weather-stop': 'D-400',
     },
   });
   return 2;
@@ -2605,6 +2640,7 @@ async function companyChoices(): Promise<{
     equipmentRegister: true,
     // Also on here only (ADR 0112).
     accidentLog: true,
+    weatherListActivity: 'yes',
     version: 0,
   });
 }
@@ -3899,6 +3935,40 @@ async function siteDiary(): Promise<number> {
 }
 
 /**
+ * A weather stop (BC6, ADR 0091) on the last working day before today at the Mechelen flats: the
+ * supervisor stopped the crew for rain at 10:00, kept them under shelter and let them resume at
+ * 10:45. Everyone stayed, so the time counts as worked and no hours are lost.
+ */
+async function weatherStop(): Promise<{ workers: number; resumed: boolean }> {
+  let date = addDays(today, -1);
+  while (!isWorkday(date)) date = addDays(date, -1);
+  const stop = await api<{ id: string; workers: readonly unknown[] }>(
+    'sup1',
+    'POST',
+    `/worksites/${siteIds.mechelen}/weather-stops`,
+    {
+      id: randomUUID(),
+      date,
+      weather: 'rain',
+      stoppedAt: instant(date, 10 * 60),
+      keptAvailable: true,
+    },
+  );
+  const resumed = await api<{ resumedAt: string | null }>(
+    'sup1',
+    'POST',
+    `/weather-stops/${stop.id}/actions`,
+    {
+      mutationId: randomUUID(),
+      action: 'resume',
+      version: 1,
+      resumedAt: instant(date, 10 * 60 + 45),
+    },
+  );
+  return { workers: stop.workers.length, resumed: resumed.resumedAt !== null };
+}
+
+/**
  * Snags at the Bruges house's handover (BC19): one open for the roofer, one fixed and waiting
  * for acceptance, one accepted. Recorded by the administrator, who may act on every site, so the
  * list does not depend on who works there today. No photos: the public demo has no storage.
@@ -4244,6 +4314,10 @@ const DATE_COLUMNS = new Set([
   'told_on',
   'worsened_on',
   'declared_on',
+  'stop_date',
+  // Letters on weekend work (BC22): the day of work and the day of the letter.
+  'work_date',
+  'notified_on',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -4301,6 +4375,8 @@ const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
 };
 /** `_at` columns that hold a local clock time (HH:MM), which never moves. */
 const CLOCK_TIMES = new Set([
+  'weekend_work_notices.starts_at',
+  'weekend_work_notices.ends_at',
   'shifts.starts_at',
   'shifts.ends_at',
   'absences.starts_at',
@@ -4538,6 +4614,8 @@ async function main(): Promise<void> {
     const groundNotes = await groundWorksNotes();
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
+    const stopped = await weatherStop();
+    const letterRecorded = await weekendLetter();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -4771,6 +4849,10 @@ async function main(): Promise<void> {
         workRulesNote,
       ],
       [
+        'weekend work: a letter to the inspector recorded, next Saturday still without one',
+        letterRecorded && workRulesNote,
+      ],
+      [
         'joint committee: 124 for manual workers this year, nothing for other staff; the crew manual, a site manager other staff',
         committeeRecorded,
       ],
@@ -4841,7 +4923,10 @@ async function main(): Promise<void> {
           safe.temporaryMobile === 'yes' &&
           safe.profiles === 2,
       ],
-      ['a rest day and a building holiday in the company calendar', daysOff === 2],
+      [
+        'a rest day and a building holiday in the company calendar, and a day off of one site',
+        daysOff === 3,
+      ],
       [
         'a holiday over the rest day, kept as a holiday line with the day named for a worker not marked PC 124',
         restDayHoliday,
@@ -4902,6 +4987,10 @@ async function main(): Promise<void> {
       ],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],
+      [
+        'a weather stop at the Mechelen flats with its crew, resumed the same morning',
+        stopped.workers > 0 && stopped.resumed,
+      ],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,

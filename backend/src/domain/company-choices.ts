@@ -35,6 +35,12 @@ export const CHOICE_ADVICES: readonly ChoiceAdvice[] = [
   'lawyer',
   'other',
 ];
+/**
+ * Whether the company's normal activity is on the list of art. 1 of the royal decree of
+ * 16 December 1981 on wages lost to bad weather (BC6, ADR 0091), or null (not known, the default).
+ */
+export type WeatherListActivity = 'yes' | 'no';
+export const WEATHER_LIST_ACTIVITIES: readonly WeatherListActivity[] = ['yes', 'no'];
 export const WITHHOLDING_YEARS_MIN = 1;
 export const WITHHOLDING_YEARS_MAX = 30;
 
@@ -101,6 +107,11 @@ export interface CompanyChoiceValues {
   readonly accidentLog: boolean;
   /** Years a line of that log is kept, also while it is off; the company's own choice. */
   readonly accidentYears: number;
+  /**
+   * Whether the 1981 decree's list covers the company's work, as the company answers. Null only
+   * changes wording; 'no' also keeps hours lost to a weather stop out of the payroll file.
+   */
+  readonly weatherListActivity: WeatherListActivity | null;
 }
 
 /** The seven worker-screen choices, in page order; one card on the page holds them. */
@@ -154,7 +165,8 @@ export type ChoiceCard =
   | 'regionalRules'
   | 'groundPlansNote'
   | 'equipmentRegister'
-  | 'accidentLog';
+  | 'accidentLog'
+  | 'weatherList';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -170,6 +182,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'groundPlansNote',
   'equipmentRegister',
   'accidentLog',
+  'weatherList',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -211,6 +224,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   equipmentRegister: false,
   accidentLog: false,
   accidentYears: 10,
+  weatherListActivity: null,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -230,6 +244,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     groundPlansNote: null,
     equipmentRegister: null,
     accidentLog: null,
+    weatherList: null,
   },
   version: 0,
 };
@@ -240,7 +255,8 @@ type Field = keyof CompanyChoiceValues;
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
  * `mobilityCount`, a regional rule, `groundPlansNote`, the equipment register, the accident log or
- * its years, from a page saved before that choice existed, keeps the current value; null clears the count to
+ * its years or the weather-list answer, from a page saved before that choice existed, keeps the
+ * current value; null clears the count to
  * unknown.
  */
 export function readChoiceValues(
@@ -314,6 +330,13 @@ export function readChoiceValues(
     accidentYears > WITHHOLDING_YEARS_MAX
   )
     return { ok: false, field: 'accidentYears' };
+  const weatherList =
+    'weatherListActivity' in body ? body['weatherListActivity'] : current.weatherListActivity;
+  if (
+    weatherList !== null &&
+    !(WEATHER_LIST_ACTIVITIES as readonly unknown[]).includes(weatherList)
+  )
+    return { ok: false, field: 'weatherListActivity' };
   return {
     ok: true,
     values: {
@@ -336,6 +359,7 @@ export function readChoiceValues(
       equipmentRegister,
       accidentLog,
       accidentYears,
+      weatherListActivity: weatherList as WeatherListActivity | null,
     },
   };
 }
@@ -375,6 +399,7 @@ export function changedCards(
   if (before.equipmentRegister !== after.equipmentRegister) changed.push('equipmentRegister');
   if (before.accidentLog !== after.accidentLog || before.accidentYears !== after.accidentYears)
     changed.push('accidentLog');
+  if (before.weatherListActivity !== after.weatherListActivity) changed.push('weatherList');
   return changed;
 }
 

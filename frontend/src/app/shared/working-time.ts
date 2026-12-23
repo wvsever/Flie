@@ -37,7 +37,14 @@ const SUNDAY_HALF_DAY_MS = 4 * HOUR;
 export const NINE_HOUR_DAY_MS = 9 * HOUR;
 
 export type ArrangementKind =
-  'normal-week' | 'nine-hour-day' | 'overtime-agreement' | 'saturday-agreement';
+  | 'normal-week'
+  | 'nine-hour-day'
+  | 'overtime-agreement'
+  | 'saturday-agreement'
+  /** Work on these days is a regime in the work rules (Act of 6 April 1960, art. 5). */
+  | 'saturday-in-rules'
+  | 'sunday-in-rules'
+  | 'holiday-in-rules';
 
 /** A working-time arrangement the company recorded (`GET /working-time/arrangements`). */
 export interface Arrangement {

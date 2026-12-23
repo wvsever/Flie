@@ -16,6 +16,11 @@ export interface Absence extends TimeRange {
    */
   readonly catchUpRest: boolean;
   /**
+   * Set when the administrator approved the request as construction catch-up rest (royal decree
+   * no. 213 or a PC 124 agreement, ADR 0024): not rest for Sunday or public-holiday work.
+   */
+  readonly constructionCatchUp?: true;
+  /**
    * 'economic-unemployment': a day of "no work, economic reasons" (BC42 Part B, ADR 0064); set by
    * a supervisor for the workers of their sites or by an administrator. 'other' for anything else.
    */
@@ -80,7 +85,10 @@ export interface PlanningStore {
   /** Inserts revision `number`; 'taken' when another publish took that number first. */
   publish(revision: ScheduleRevision): Promise<'published' | 'taken'>;
   /** Calendar entries that touch the inclusive range (BC12, ADR 0033). */
+  /** Days off of the whole company; those of one site or region are left out. */
   calendarBetween(from: string, to: string): Promise<CalendarEntry[]>;
+  /** Every day off, those of one site or region included (ADR 0033, 23 December 2026). */
+  calendarWithSites(from: string, to: string): Promise<CalendarEntry[]>;
   calendarEntries(ids: readonly string[]): Promise<CalendarEntry[]>;
   /** All or none; 'duplicate-id' when one of the ids exists. Writes an audit event per entry. */
   addCalendarEntries(

@@ -17,17 +17,22 @@ import {
 import { hasPermission } from '../domain/roles';
 import { addDays, isWeekStart } from '../domain/timesheets';
 import type { WageCategory } from '../domain/wage-categories';
+import type { WeatherListActivity } from '../domain/company-choices';
+import type { CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
 import type { PayrollMapping, PayrollStore } from './payroll-ports';
 import type { DayOff } from './planning';
 import type { PlanningStore } from './planning-ports';
+import { stopsWithTime, type WeatherStopDeps, type WeatherStopJson } from './weather-stops';
 import { fail, ok, type Result } from './result';
 import { listTimesheets, type TimesheetDeps } from './timesheets';
 import type { WageCategoryStore } from './wage-categories';
 
-export interface PayrollDeps extends TimesheetDeps {
+export interface PayrollDeps
+  extends TimesheetDeps, Pick<WeatherStopDeps, 'weatherStops' | 'siteDiary'> {
   readonly payroll: PayrollStore;
-  readonly planning: Pick<PlanningStore, 'calendarBetween'>;
+  readonly planning: Pick<PlanningStore, 'calendarBetween' | 'latestRevisions'>;
+  readonly choices: Pick<CompanyChoicesStore, 'get'>;
   readonly wageCategories: Pick<WageCategoryStore, 'between'>;
 }
 
@@ -175,6 +180,14 @@ export interface PayrollWeek {
   readonly workers: readonly PayrollWorker[];
   /** The company's days off that touch the week, without their origin (ADR 0033). */
   readonly daysOff: readonly DayOff[];
+  /**
+   * The week's weather stops with each worker's planned and recorded times (BC6, ADR 0091); the
+   * browser works out the hours lost and, unless the company answered that the 1981 list does
+   * not cover its work, adds them as `weather-stop` lines.
+   */
+  readonly weatherStops: readonly WeatherStopJson[];
+  /** The company's answer about the 1981 list, read now; null while not known. */
+  readonly weatherListActivity: WeatherListActivity | null;
 }
 
 interface Snapshot {
@@ -218,6 +231,8 @@ export async function payrollWeek(
     calendar,
     marked,
     categories,
+    stops,
+    choices,
   ] = await Promise.all([
     listTimesheets(deps, actor, week),
     deps.timesheets.listWeek(week),
@@ -229,6 +244,8 @@ export async function payrollWeek(
     deps.planning.calendarBetween(week, range.endsOn),
     deps.payroll.pc124Workers(),
     deps.wageCategories.between(week, range.endsOn),
+    stopsWithTime(deps, week, range.endsOn),
+    deps.choices.get(),
   ]);
   const pc124 = new Set(marked);
   if (!rows.ok) return rows;
@@ -333,6 +350,8 @@ export async function payrollWeek(
       startsOn,
       endsOn,
     })),
+    weatherStops: stops,
+    weatherListActivity: choices?.weatherListActivity ?? null,
   });
 }
 

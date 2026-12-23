@@ -2955,3 +2955,46 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Server:** `backend/test/worker/accident-log-api.test.ts`: off by default, switched off without losing lines, replay, versions, refused fields, roles, audited readings without text, retention while switched off, export and erasure; the choice in `company-choices.test.ts` and `company-choices-api.test.ts`; the export section in `privacy-api.test.ts`.
 - **Screen:** `frontend/src/app/pages/accidents.spec.ts`, `accident-rules.spec.ts` and `company-choices.spec.ts`; `tests/e2e/accidents.spec.ts` on desktop and mobile, with Axe.
 - **Not covered:** a specialist's, a data protection adviser's or a native speaker's review.
+
+
+## EV-fec0d4cc-ecb5-4e95-8ab5-2083648dfe22
+
+**iCalendar files and days off of one site or region (BC12)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0125. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/calendar-api.test.ts`: site and region entries listed apart, replay with their scope, unknown site or region and both together refused, a reason kept only at a site the day off reaches, and none of them on a worker's Today.
+- **File:** `frontend/src/app/shared/ical.spec.ts`: exclusive ends, folded lines, moments in UTC in winter and summer, lengths, and what is named as not read.
+- **Screen:** `frontend/src/app/pages/calendar-ical.spec.ts` and `plan.spec.ts`: events picked by year and kind, an event already there, and a warning only for shifts at the site.
+- **Browser:** `tests/e2e/calendar.spec.ts`: a file's event added for one site and removed, on desktop and mobile, with Axe.
+- **Not covered:** files of particular calendar apps; a native speaker's review of the Dutch and French.
+
+## EV-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140
+
+**Weather stops and the hours lost (BC6)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0140. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/weather-stops-api.test.ts`: who may record, a resend stored once, planned times kept when the plan changes, a phone without a crew list, versions, withdrawal, and time at another site shown to the office only. `privacy-api`, `erasure-api` and `retention-records-api` tests: export, erasure and deletion with the plan.
+- **Hours:** `frontend/src/app/shared/weather-stops.spec.ts`: start at 07:30, stop at 10:00 and planned to 16:00 gives six hours lost; overlapping stops, time recorded during the stop, approved leave, and payroll lines that reconcile.
+- **Screens:** `site-weather-stop.spec.ts`, `weather-month.spec.ts` and `company-choices.spec.ts`: recording with and without a signal, resuming, the art. 4 line for the office only.
+- **Browser:** `tests/e2e/weather-stop.spec.ts`: a stop recorded offline, sent once and read by the office, on desktop and mobile, with Axe.
+- **Not covered:** legal validation, a payroll provider's own codes, and a native speaker's review of the Dutch and French.
+
+## EV-cafc07b1-e0f5-4dea-ac37-82df686bfcca
+
+**Weekend-work letters and notes from the plan (BC22)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0141. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/weekend-work.test.ts` and `backend/test/worker/weekend-notices-api.test.ts`: what a letter holds, a resend stored once, removal, administrators only, audit without the address or ground, and the arrangement that covers Saturdays. `privacy-api`, `retention-records-api` and `absence-requests-api` tests: export, deletion with the plan, and the construction rest mark on the plan.
+- **Deadlines:** `frontend/src/app/shared/weekend-work.spec.ts`: a crew of three planned on Saturday 16 January 2027 shows on 14 January a letter due by 15 January; the 24 hours after the start; holidays and replacement days; the suggestion after a third letter; notes on the planned week.
+- **Screens:** `weekend-work.spec.ts` and `catch-up-rest.spec.ts`: the letter filled in, recorded, then printed; nothing printed when the record is refused; the work rules covering the day; construction rest listed apart.
+- **Browser:** `tests/e2e/weekend-work.spec.ts`: from the plan to the recorded letter, on desktop and mobile, with Axe.
+- **Not covered:** legal validation, the office that receives the letter today, and a native speaker's review of the Dutch and French.

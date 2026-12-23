@@ -10,12 +10,14 @@ import {
   issuedInvoiceArchiveUntilSql,
   CHOICE_ADVICES,
   ECONOMIC_NOTICE_COUNTS,
+  WEATHER_LIST_ACTIVITIES,
   type AgencyAttendance,
   type ChoiceAdvice,
   type ChoiceCard,
   type EconomicNoticeCount,
   type CompanyChoiceValues,
   type SubcontractorCounting,
+  type WeatherListActivity,
   type WithholdingEvidence,
 } from '../../domain/company-choices';
 
@@ -72,6 +74,9 @@ interface Row {
   accident_years: number;
   accident_log_changed_at: string | null;
   accident_log_by: string | null;
+  weather_list_activity: string | null;
+  weather_list_changed_at: string | null;
+  weather_list_by: string | null;
   version: number;
 }
 
@@ -91,6 +96,7 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   groundPlansNote: 'ground_plans_note',
   equipmentRegister: 'equipment_register',
   accidentLog: 'accident_log',
+  weatherList: 'weather_list',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -134,6 +140,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            u13.display_name AS equipment_register_by,
            c.accident_log, c.accident_years, c.accident_log_changed_at,
            u14.display_name AS accident_log_by,
+           c.weather_list_activity, c.weather_list_changed_at, u15.display_name AS weather_list_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -150,6 +157,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u12 ON u12.id = c.ground_plans_note_changed_by
          LEFT JOIN users u13 ON u13.id = c.equipment_register_changed_by
          LEFT JOIN users u14 ON u14.id = c.accident_log_changed_by
+         LEFT JOIN users u15 ON u15.id = c.weather_list_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -190,6 +198,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       equipmentRegister: row.equipment_register === 1,
       accidentLog: row.accident_log === 1,
       accidentYears: row.accident_years,
+      weatherListActivity: known<WeatherListActivity>(
+        WEATHER_LIST_ACTIVITIES,
+        row.weather_list_activity,
+      ),
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -211,6 +223,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         groundPlansNote: change(row.ground_plans_note_changed_at, row.ground_plans_note_by),
         equipmentRegister: change(row.equipment_register_changed_at, row.equipment_register_by),
         accidentLog: change(row.accident_log_changed_at, row.accident_log_by),
+        weatherList: change(row.weather_list_changed_at, row.weather_list_by),
       },
       version: row.version,
     };
@@ -248,6 +261,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.equipmentRegister ? 1 : 0,
       values.accidentLog ? 1 : 0,
       values.accidentYears,
+      values.weatherListActivity,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -264,9 +278,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_materials, worker_signature, worker_first_aid, economic_notice_count,
                  economic_notice_advice, payment_years, diary_temperature,
                  mobility_count, regional_dust, regional_dewatering, ground_plans_note, equipment_register, accident_log,
-                 accident_years, version,
+                 accident_years, weather_list_activity, version,
                  updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -281,6 +295,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  regional_dust = ?, regional_dewatering = ?,
                  ground_plans_note = ?,
                  equipment_register = ?, accident_log = ?, accident_years = ?,
+                 weather_list_activity = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -300,7 +315,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
                'paymentYears', ?, 'diaryTemperature', ?, 'mobilityCount', ?,
                'regionalDust', ?, 'regionalDewatering', ?, 'groundPlansNote', ?, 'equipmentRegister', ?, 'accidentLog', ?,
-               'accidentYears', ?)
+               'accidentYears', ?, 'weatherListActivity', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

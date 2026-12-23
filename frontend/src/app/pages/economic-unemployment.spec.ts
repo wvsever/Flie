@@ -30,6 +30,7 @@ const CHOICES: CompanyChoices = {
     groundPlansNote: null,
     equipmentRegister: null,
     accidentLog: null,
+    weatherList: null,
   },
   version: 0,
 };
