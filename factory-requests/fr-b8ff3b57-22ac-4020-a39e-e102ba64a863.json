@@ -1,0 +1,558 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-b8ff3b57-22ac-4020-a39e-e102ba64a863",
+ "sessionId": "claude-20261223-fr1299b",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 987,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-3119ac9fda16e60dd1cf49c1",
+   "phase": "FINAL_REVIEW",
+   "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299b"
+   },
+   "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+   "startedAt": "2026-12-23T16:50:24Z",
+   "completedAt": "2026-12-23T17:05:07Z",
+   "assigned": [
+    "lk-78a2daf9-fe94-4cc2-a977-91b88fc2759d",
+    "lk-985eb8df-b990-45f4-bae2-3115fb103f81",
+    "lk-a0ce1f03-a664-4254-b8e1-29f54c81d0d7",
+    "lk-ad211fc2-a6b4-4f4b-b70a-0a309448f87d",
+    "lk-b15bcd95-535b-48bd-ac98-e3e40787157f",
+    "lk-c665e799-5a6b-4af5-bf73-86690e1351ed",
+    "lk-c6d7afb8-e732-4c0c-88b3-7192ef0f294b",
+    "lk-d08d8035-8b0d-407c-83f9-fdc3155c5ddb",
+    "lk-d8904653-f842-4890-8fd9-1abacd135f94",
+    "lk-dce89627-61e6-4b75-b64c-019aafa4a6df"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-78a2daf9-fe94-4cc2-a977-91b88fc2759d",
+     "inputSha256": "bf6a3b58adabcf41b3feee5315bfd776b56394ecc85cf01133339796702d2a73",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "LOGIC",
+       "severity": "MINOR",
+       "path": "/exceptions/0/text",
+       "explanation": "This is a second duty (art. 12 § 2, third paragraph) with its own exception, not an exception to the duty to name the usual driver.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e4"
+       ],
+       "proposedCorrection": "State it as an action or a separate record."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-829448815102074a98a2a3ab",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-32f067781d4f04504195b81b",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "bf6a3b58adabcf41b3feee5315bfd776b56394ecc85cf01133339796702d2a73",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-985eb8df-b990-45f4-bae2-3115fb103f81",
+     "inputSha256": "c78250ee5ea34cae7ba36e5bfd75f3a4611e826160eca7604ef306fea0c0ef38",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-6f5fd08263a1f812d70d86de",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-4293a9e3aeb07f72be7cf8c0",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "c78250ee5ea34cae7ba36e5bfd75f3a4611e826160eca7604ef306fea0c0ef38",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-a0ce1f03-a664-4254-b8e1-29f54c81d0d7",
+     "inputSha256": "47d5d75e75ee61e9b341c24487ed5303239203c5ada3cb21f32f6cd34ed9e0d6",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-0402eee0215c1255f73822b1",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c160b3715e5b1a2bed8bbfde",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "47d5d75e75ee61e9b341c24487ed5303239203c5ada3cb21f32f6cd34ed9e0d6",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-ad211fc2-a6b4-4f4b-b70a-0a309448f87d",
+     "inputSha256": "02b91deb5315026703c63b1bc21386786a4f29d78ebb4e2201714c1aeb860c69",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-34e9f9ee02e213695d446180",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-a9b494fad29ea6464730c396",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-c0374be5bd48a5816c57af81",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2cfa7de4e7136903cae61863",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "02b91deb5315026703c63b1bc21386786a4f29d78ebb4e2201714c1aeb860c69",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-b15bcd95-535b-48bd-ac98-e3e40787157f",
+     "inputSha256": "4de5d972ff9383ed0d3c7bbcb0eeedbc82f773c1cc81888c494127d3c26a67fa",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CONDITIONS",
+       "severity": "MAJOR",
+       "path": "/action/text",
+       "explanation": "The record requires prior written consent for access to an IT system. Written consent is required only for inhabited spaces (art. 18 § 2, 1°). Art. 19 asks for the prior consent of the person responsible for the IT system, without a written form.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e4",
+        "e7"
+       ],
+       "proposedCorrection": "Separate the two consent rules.",
+       "rootCause": "MISREAD_TEXT"
+      },
+      {
+       "id": "f2",
+       "code": "EVIDENCE",
+       "severity": "MINOR",
+       "path": "/exceptions/0",
+       "explanation": "The urgent-case exception of art. 18 § 3 cites e1, which quotes § 1.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e1"
+       ],
+       "proposedCorrection": "Quote § 3."
+      },
+      {
+       "id": "f3",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-9489bb6cd8d0c765abaf18f9",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-8ad028c2358a19d2bf23bbd3",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-312d253755cc6238d8305d57",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-472dcd8922df03d2271ab223",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-c665e799-5a6b-4af5-bf73-86690e1351ed",
+     "inputSha256": "38553291a75235c281f008035f1b3183ab66619e43b087369d4afaa78b917a0e",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-feaccd121728408e497a0aa1",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-26dc31b0dcc1587180bb8435",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-df17013bb5ee4a63d419809e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-6007c346e21592784aaa9ed7",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "38553291a75235c281f008035f1b3183ab66619e43b087369d4afaa78b917a0e",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-c6d7afb8-e732-4c0c-88b3-7192ef0f294b",
+     "inputSha256": "cb4a8fcb68c1928a18eadd8f5b441fb7efaf83e6082bf8717db34ead18167c61",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "CONDITIONS",
+       "severity": "MINOR",
+       "path": "/quantities/0/text",
+       "explanation": "Media may be taken only when copying on site is not possible (art. 14 § 3, second paragraph).",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e5"
+       ],
+       "proposedCorrection": "Add this condition."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-9ca34ffa82693ec86ad62f08",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-ac8a6ee7eda9417c0f118f4d",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "cb4a8fcb68c1928a18eadd8f5b441fb7efaf83e6082bf8717db34ead18167c61",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-d08d8035-8b0d-407c-83f9-fdc3155c5ddb",
+     "inputSha256": "e7e2d8704594e4ec8e269c0cbd2b5d745bc852e4af7260ff640f35c704fee937",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "EXCEPTIONS",
+       "severity": "MINOR",
+       "path": "/timing/0/text",
+       "explanation": "The five years also start from knowledge of an aggravation of the damage, and the ordinary-law grounds for suspension and interruption apply (art. 50 § 1).",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e1"
+       ],
+       "proposedCorrection": "Add both."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-e570d89e0b52a657cfb5da18",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-aef19cb93ed13c9aaaf0c6ca",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-8faf9a244f5f9b047d9995b7",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "e7e2d8704594e4ec8e269c0cbd2b5d745bc852e4af7260ff640f35c704fee937",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-d8904653-f842-4890-8fd9-1abacd135f94",
+     "inputSha256": "56f738fe260671e5b15f6a1cb1c0105a61cf4de8bfd22f406e6074570414c3fd",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "LOGIC",
+       "severity": "MINOR",
+       "path": "/exceptions/0",
+       "explanation": "Breaking a seal is a separate punishable act, not an exception to the power to impose measures.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e6"
+       ],
+       "proposedCorrection": "Move it to a limitation or a separate record."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-ac48b72c1e4f465ab5f1dd4d",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-7b62e1bf8a44159b9c5936a4",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-5fa5d28cb73fab6d2b8189da",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9eac8c9d1cbb7d285ff252fc",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3e6d8566434fd9247527c89d",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "56f738fe260671e5b15f6a1cb1c0105a61cf4de8bfd22f406e6074570414c3fd",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-dce89627-61e6-4b75-b64c-019aafa4a6df",
+     "inputSha256": "f4d52c9ddd8cd99b6c60d8aaddfb3cb97dd633156d666f1d5d37a1840e902e3e",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/conditions",
+       "explanation": "Article 3 (the decree applies to a body of Flemish regulation only where a decree, or for arts. 4, 6 and 77 to 83 the Flemish Government, says so) stands only in a limitation, without a quotation. It is a precondition of the rule.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Move it to the conditions with a quotation of article 3.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "CURRENCY",
+       "severity": "MINOR",
+       "path": "/timing/0/text",
+       "explanation": "The archived art. 83 also carries footnote (2): an amendment by art. 82 of the decree of 5 June 2026, in force 12 June 2026. The record does not mention it.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Add the amendment."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-b6c13d3085cf315cb2af75c2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-f9b34f44fb0925d83e8013a0",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-1a0a766df7575eab3a9f3d99",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2d27a25587bbb863199c3194",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-249c9a38e80f9c6ad10931bc",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "f4d52c9ddd8cd99b6c60d8aaddfb3cb97dd633156d666f1d5d37a1840e902e3e",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "python3 scripts/legal-review.py check --blind",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "EVIDENCE",
+     "result": "PASS",
+     "seconds": 11.0
+    },
+    {
+     "command": "python3 scripts/legal-factory.py graph",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "GRAPH",
+     "result": "PASS",
+     "seconds": 4.7
+    }
+   ],
+   "sourceSnapshot": [
+    {
+     "sourceId": "flemish-enforcement-framework-decree-2023",
+     "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+    },
+    {
+     "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+     "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    }
+   ],
+   "notes": "Second independent final review of the revisions published by PR #1299. The reviewer did not see any conclusion of another session on these digests. Limitations inside some records mention findings of reviews of earlier digests; those were visible while reading the records."
+  }
+ },
+ "baseCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+ "createdAt": "2026-12-23T17:05:12Z",
+ "actor": {
+  "family": "Opus"
+ }
+}

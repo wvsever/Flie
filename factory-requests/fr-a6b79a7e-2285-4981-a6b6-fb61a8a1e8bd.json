@@ -1,0 +1,490 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-a6b79a7e-2285-4981-a6b6-fb61a8a1e8bd",
+ "sessionId": "claude-20261223-fr1299b",
+ "operation": "submit.result",
+ "parameters": {
+  "fence": 982,
+  "result": {
+   "schemaVersion": "1.1.0",
+   "protocolVersion": "1.1.0",
+   "policyVersion": "2.1.0",
+   "packageId": "lp-abbdf44bb5cfa286862a57e3",
+   "phase": "FINAL_REVIEW",
+   "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr1299b"
+   },
+   "baseCommit": "c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+   "startedAt": "2026-12-23T16:50:24Z",
+   "completedAt": "2026-12-23T17:05:06Z",
+   "assigned": [
+    "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+    "lk-64b49540-c033-409d-b884-0088894ec8db",
+    "lk-6805c1ec-ee05-485e-99ec-9a0563780cb9",
+    "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+    "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+    "lk-7af48f70-ab98-4e18-a9ea-4622baec4845",
+    "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+    "lk-8dc96bfd-17e5-4667-9bb2-f63d346f18b0",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000c",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000d"
+   ],
+   "items": [
+    {
+     "propositionId": "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+     "inputSha256": "fca99d3a639c1caf06edac91359e3fb3063e1799ad419f986c7e3dbc904a7125",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-d49c680e04eff7146a085b71",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-0c0fb7880965a83132f48876",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-fcc659e703cd72986f0939b7",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cf0feb19503e93013f112731",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "fca99d3a639c1caf06edac91359e3fb3063e1799ad419f986c7e3dbc904a7125",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-64b49540-c033-409d-b884-0088894ec8db",
+     "inputSha256": "cba22c78a6b61ef1f95a2702c5826c5e0c4d8e5ed5fe488a5d30608239ebd59b",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CONDITIONS",
+       "severity": "MAJOR",
+       "path": "/conditions",
+       "explanation": "The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+       "resolution": "OPEN",
+       "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "SCOPE",
+       "severity": "MINOR",
+       "path": "/title",
+       "explanation": "Point 4.6.3.3.2 belongs to the special provisions for pellet silos (point 4.6.3.3); the title speaks of any fuel storage room.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e1"
+       ],
+       "proposedCorrection": "Name pellet silos in the title."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-8ae280be87ceb59a7c68ba7c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3263ada213a4e01118f846d1",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-097bcd5d7ec882c4a7d2202b",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-6805c1ec-ee05-485e-99ec-9a0563780cb9",
+     "inputSha256": "121f393043e486967fb9bfae5c4a09051e502718ade92f3cb7126f9389b6f28a",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "QUANTITY",
+       "severity": "MINOR",
+       "path": "/conditions/0/text",
+       "explanation": "The archived text prints the 500 limit as '500 m'. The record writes 500 m2 and discloses the lost square sign only for the 100 m2 limits.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Disclose the same defect for the 500 limit."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-319a66ef291578190b0e6c61",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-0c0fb7880965a83132f48876",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cf0feb19503e93013f112731",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-fcc659e703cd72986f0939b7",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "121f393043e486967fb9bfae5c4a09051e502718ade92f3cb7126f9389b6f28a",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     },
+     "dependencyDigests": {
+      "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "4715ba5bc4fb24a7fb634b1976fccdc780f12ca712019fb074d3269386011fb6"
+     }
+    },
+    {
+     "propositionId": "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+     "inputSha256": "8b82a861f70bea18816adf66f603f2d854f2f94d6c3f684909ba4f9ee053054a",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-78eef66e950c559626319777",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-8ae280be87ceb59a7c68ba7c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-097bcd5d7ec882c4a7d2202b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-2b875e301a928e0600cc0a97",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3263ada213a4e01118f846d1",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cf0feb19503e93013f112731",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "8b82a861f70bea18816adf66f603f2d854f2f94d6c3f684909ba4f9ee053054a",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+     "inputSha256": "e6edce88380681c653641a232ad996558c34de9146d3dd7af7d0ed2c949f9579",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CONDITIONS",
+       "severity": "MAJOR",
+       "path": "/conditions/0",
+       "explanation": "The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. It is neither quoted nor stated as a condition, so the record reads as a rule for every such room, including one in an industrial building under annex 6. Art. 1 (p-cf0feb19) disapplies the basic standards for existing buildings (high and medium-high: application before 26 May 1995; low: before 1 January 1998) and limits extensions to the extended part. The record does not say so either.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Add the point 4.2 scope and the art. 1 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+       "rootCause": "MISSING_CONTEXT"
+      },
+      {
+       "id": "f2",
+       "code": "CONDITIONS",
+       "severity": "MINOR",
+       "path": "/action/text",
+       "explanation": "Point 4.5.2.1 also fixes where the solenoid valve stands (in the boiler room where the gas supply enters, or in open air). That is only mentioned as something to verify.",
+       "resolution": "OPEN",
+       "evidenceIds": [
+        "e4"
+       ],
+       "proposedCorrection": "Link lk-af0a5504-9bc5-43a8-88ae-70646327bd19 or state the location."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-2b875e301a928e0600cc0a97",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-8ae280be87ceb59a7c68ba7c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-097bcd5d7ec882c4a7d2202b",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-7af48f70-ab98-4e18-a9ea-4622baec4845",
+     "inputSha256": "0682788ccd380f3abf4eaeb63c3e3bfad06642900252d925bfb545ff580450f6",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "QUANTITY",
+       "severity": "MINOR",
+       "path": "/conditions/1/text",
+       "explanation": "The archived text prints the 500 limit as '500 m'. The record writes 500 m2 and discloses the lost square sign only for the 100 m2 limits.",
+       "resolution": "OPEN",
+       "proposedCorrection": "Disclose the same defect for the 500 limit."
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-097bcd5d7ec882c4a7d2202b",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-319a66ef291578190b0e6c61",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-0c0fb7880965a83132f48876",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cf0feb19503e93013f112731",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-fcc659e703cd72986f0939b7",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "0682788ccd380f3abf4eaeb63c3e3bfad06642900252d925bfb545ff580450f6",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     },
+     "dependencyDigests": {
+      "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "4715ba5bc4fb24a7fb634b1976fccdc780f12ca712019fb074d3269386011fb6"
+     }
+    },
+    {
+     "propositionId": "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+     "inputSha256": "42b9a0edbc691daad8bbef61853219e218e93eb96157ec6942d2265e8eba90fc",
+     "digestVersion": "2",
+     "disposition": "CORRECT",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "CONDITIONS",
+       "severity": "MAJOR",
+       "path": "/conditions",
+       "explanation": "The conditions do not state the scope in annex 7 point 4.2 (p-3263ada2): chapter 4 covers only the heating departments of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1. The quotation is attached, but no claim states this scope, so the record reads as a rule for every such room, including one in an industrial building under annex 6. ",
+       "resolution": "OPEN",
+       "proposedCorrection": "Add the point 4.2 scope as a condition with a quotation, as in lk-9d842d55-f914-4555-907d-9084fca6c153, and state that point 5.1.2.2 is archived only as an image, so its content stays unknown.",
+       "rootCause": "MISSING_CONTEXT"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-c9132d78cf8069fe6fb3f442",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3263ada213a4e01118f846d1",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-8ae280be87ceb59a7c68ba7c",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-097bcd5d7ec882c4a7d2202b",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ]
+    },
+    {
+     "propositionId": "lk-8dc96bfd-17e5-4667-9bb2-f63d346f18b0",
+     "inputSha256": "0631e88dddc0cd1dec9cf15e714453212b7c5536e4ccc0267e332655cab0acb8",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [],
+     "passages": [
+      {
+       "passageId": "p-2f34daf29b79eeea15044877",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-0d598006d532b120476fadf5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cf0feb19503e93013f112731",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "0631e88dddc0cd1dec9cf15e714453212b7c5536e4ccc0267e332655cab0acb8",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000c",
+     "inputSha256": "2bda438910807521d621f289dcd0b28cc2011c3ee05afbdaec92efc855612dc2",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ACTOR",
+       "severity": "MINOR",
+       "path": "/actor/text",
+       "explanation": "The actor is a designer role that the cited text does not name; the record does not mark it as an inference.",
+       "resolution": "OPEN",
+       "proposedCorrection": "State that the text names no duty-holder.",
+       "rootCause": "OVERGENERALISED"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-bd457bd8be7f722ea44c74fa",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-0d598006d532b120476fadf5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cf0feb19503e93013f112731",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-9c908d86969acde3ab2424a1",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "2bda438910807521d621f289dcd0b28cc2011c3ee05afbdaec92efc855612dc2",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    },
+    {
+     "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000d",
+     "inputSha256": "e07dca95955e4e61b31fb6ce7df79adc36750e030c1d800824a098acda1b4ddb",
+     "digestVersion": "2",
+     "disposition": "PASS",
+     "findings": [
+      {
+       "id": "f1",
+       "code": "ACTOR",
+       "severity": "MINOR",
+       "path": "/actor/text",
+       "explanation": "The actor is a designer role that the cited text does not name; the record does not mark it as an inference.",
+       "resolution": "OPEN",
+       "proposedCorrection": "State that the text names no duty-holder.",
+       "rootCause": "OVERGENERALISED"
+      }
+     ],
+     "passages": [
+      {
+       "passageId": "p-50da9d75fd857cc05738c05e",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-0d598006d532b120476fadf5",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-cf0feb19503e93013f112731",
+       "outcome": "YIELDED_CLAIMS"
+      },
+      {
+       "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+       "outcome": "YIELDED_CLAIMS"
+      }
+     ],
+     "attestation": {
+      "propositionSha256": "e07dca95955e4e61b31fb6ce7df79adc36750e030c1d800824a098acda1b4ddb",
+      "policyVersion": "2.1.0",
+      "evidenceRead": true,
+      "contextRead": true,
+      "applicability": "NOT_CHECKED",
+      "blind": true
+     }
+    }
+   ],
+   "blocked": [],
+   "checks": [
+    {
+     "command": "python3 scripts/legal-review.py check --blind",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "EVIDENCE",
+     "result": "PASS",
+     "seconds": 11.0
+    },
+    {
+     "command": "python3 scripts/legal-factory.py graph",
+     "detail": "run by the remote factory executor at c8bcb3b8fb1186c3736fb944dee8b569c4701bb2",
+     "kind": "GRAPH",
+     "result": "PASS",
+     "seconds": 4.7
+    }
+   ],
+   "sourceSnapshot": [
+    {
+     "sourceId": "fire-safety-royal-decree-1994",
+     "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    }
+   ],
+   "notes": "Second independent final review of the revisions published by PR #1299. The reviewer did not see any conclusion of another session on these digests. Limitations inside some records mention findings of reviews of earlier digests; those were visible while reading the records."
+  }
+ },
+ "baseCommit": "a912bbdfaa9ebf3913dcfb859dd8cbf3eacfb193",
+ "createdAt": "2026-12-23T17:05:12Z",
+ "actor": {
+  "family": "Opus"
+ }
+}
