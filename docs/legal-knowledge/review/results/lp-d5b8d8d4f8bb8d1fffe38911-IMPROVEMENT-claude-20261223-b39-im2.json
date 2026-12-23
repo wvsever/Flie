@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d5b8d8d4f8bb8d1fffe38911",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b39-im2"
+  },
+  "baseCommit": "3e1cdcc14b2ea566a6dc81f6a6a054b3481ae2dd",
+  "startedAt": "2026-12-23T11:54:28Z",
+  "completedAt": "2026-12-23T12:05:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "assigned": [
+    "lk-06b6920e-1d54-498f-8bd4-0333c112ab1f",
+    "lk-0e1ecbb6-e3a6-4f3d-b65b-1e760df277c8",
+    "lk-54064f41-fc07-42bf-846c-e504093c493b",
+    "lk-5eceb366-1c86-4584-b193-6185e497f7e6",
+    "lk-a6570a3b-f524-4bdb-986e-df85724117b2",
+    "lk-ca263fa6-bc58-4e8e-9cc3-a374cd8820bd",
+    "lk-e3d1db20-1294-4f85-87fb-b8797cb21f32",
+    "lk-f52c9128-6e8d-4c45-8847-1da915c0bb01",
+    "lk-f7738340-e560-4d7a-9232-113c839d0115",
+    "lk-fd40c0dd-b350-47bb-a938-c0045cc4c4a9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06b6920e-1d54-498f-8bd4-0333c112ab1f",
+      "inputSha256": "f5139b71e3066f19fe799a15a2bd7fd6e336fa621586c523e2b428bc08ce8a9a",
+      "outputSha256": "235f9102230fe7450e15d01db0626afdaae5704fb8c846711b05ead456e7116e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 f1] Entry 6 point 2 separately permits Member States to allow placing on the market of whole legacy articles subject to high health protection; point 3 makes relevant derogations subject to supplier labelling. The current record only captures continued use, leaving the blanket market prohibition incomplete.",
+          "proposedCorrection": "Add the conditional national-market exception and labeling condition; verify Belgian implementing position, do not claim a Belgian derogation exists. Keep expired chrysotile electrolysis derogation historical.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in entry 6 points 2 and 3. Added the Member State option to allow whole legacy articles on the market under protective conditions, the Member State power to restrict continued use earlier, and the Appendix 7 labelling condition. The electrolysis derogation stays historical in the limitations. Bounded: the Belgian position is recorded as UNKNOWN (royal decree of 23 October 2001 not archived) and no Belgian derogation is claimed.",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57d42c3879418cbfc643f090",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read.",
+        "Royal decree of 23 October 2001 on marketing and use restrictions, named in art. VI.3-13 of the Codex: not archived, so the Belgian position on legacy articles is unknown."
+      ]
+    },
+    {
+      "propositionId": "lk-0e1ecbb6-e3a6-4f3d-b65b-1e760df277c8",
+      "inputSha256": "6d7b235f29ddf09741647c11beb865d40e0bb2f17d1f8d807fa33f759062d28f",
+      "outputSha256": "07462a036a6e3b7431992e0cc9f2ba595cdd5750cef6c5dc52384d549653e6de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1-008-20261212-b f1] All four identity fields align in the original HTML row, but the record explicitly leaves its governing appendix unresolved. The archived Appendix 2 heading establishes entry 28 and category 1B carcinogenicity; the existing evidence does not bind that context.",
+          "proposedCorrection": "Bind Appendix 2, entry 28, category 1B carcinogenicity, to the exact archived row and heading. Retain the identity-only scope. Entry 28 common paragraphs 1–2 concern substances, constituents or mixtures supplied to the general public at the applicable specific or general concentration limit, with exemptions and supplier professional-use labelling. Do not infer a universal ban, article restriction, or professional-use permission. Link the exact Note L from the preface and the corresponding full CLP Annex VI Part 1 note: classification qualification requires demonstrated DMSO extract strictly below 3% under IP 346; do not assume any actual product qualifies. Preserve need for SDS and applicable classification.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: the row lies in Appendix 2, whose heading names entry 28 and the category. Added the full table row, the appendix heading and entry 28 with points 1 and 2 as evidence. The record stays identity evidence: it states that point 1 covers supply to the general public only, and is no universal ban, article restriction or permission for professional use. Note L is linked in both the REACH preface and CLP Annex VI Part 1; no product is assumed to meet the strict limit below 3% DMSO extract.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f88be25e6ffe35ff092e1f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c36ff17f3850c8b3ed873315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0deba64ba7d009ad29073c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcb72f4013916f2e350f5bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ce7d4b9541d89bf537a728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read.",
+        "Complete amendment chain of CLP Annex VI and the classification of actual products: not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-54064f41-fc07-42bf-846c-e504093c493b",
+      "inputSha256": "e2ffdff66fe2bf05e6235c6d5678c7be5cc6d4d3c97a04dfd7003a1355e20c28",
+      "outputSha256": "63d77463fd02900448758c3221befa83aae118432e5d6f7bd04626537c7ccede",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-p1-008-20261212-b f1] Only two of ten point 1 exceptions represented; natural-presence exception has multilingual interpretation risk.",
+          "proposedCorrection": "Capture all point 1 exceptions and Appendix 14 linkage; preserve Dutch wording, verify English 'exclusively' natural presence and do not infer exemption for mixed natural and added formaldehyde. Distinguish point 2 vehicles.",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: point 1 lists ten exceptions, two were recorded. All ten (a)–(j) are now recorded, each with its exact quotation, and the Appendix 14 test conditions are linked. Point 2 on vehicles is stated as separate. Bounded: point 1(a) keeps the archived Dutch wording; the 'exclusively' in the English version could not be verified in the archive and is an explicit unknown for articles with both natural and added formaldehyde.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c835b1fff3ba2f0aa2765241",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef2bd0f275847af20e4ac0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-420b4f367535e713705a79a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read.",
+        "English version of Regulation (EU) 2023/1464 / entry 77 point 1(a): not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-5eceb366-1c86-4584-b193-6185e497f7e6",
+      "inputSha256": "2e1c8e261d5a0a0a32d9bc0eaf524325f8644728a8a7e73de95f1c7504d2699f",
+      "outputSha256": "719971fe2069945783e729182eb1a50f8a2ad95c20f40bdb034dca585d775404",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-008-20261212-b f1] Date alone is correct but point 1 and scope conditions are insufficiently connected.",
+          "proposedCorrection": "Link synthetic polymer microparticle definition, point 1 as-such/mixture scope and exceptions; clarify point 16 does not grandfather point 6 uses; no installed-field removal deadline.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Added the definition of synthetic polymer microparticles with its exclusions, the point 1 scope (as such, or mixtures from 0.01% by weight), the relevant point 4 and 5 exemptions and point 16, which does not exempt earlier-marketed microparticles for the point 6 uses. The limitation keeps that there is no duty to remove installed fields.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e33c728e8a70ef1a66119cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf62e260b673fc8fcd2b1e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-123c1935d833eee4dae1289c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ef2485901c509918e177bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read."
+      ]
+    },
+    {
+      "propositionId": "lk-a6570a3b-f524-4bdb-986e-df85724117b2",
+      "inputSha256": "13c40de42b2a08ccde7070bf651983685277027f4fa2aecb1df682a6ec77063b",
+      "outputSha256": "9d56e05bc6396be91db8c372d0518acd7547ee6f5d0c0d50f77d503a99265ece",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-008-20261212-b f1] Two independent exemptions appear in one conditions array with no explicit alternative connective.",
+          "proposedCorrection": "Make point 1(c) and (d) explicit alternatives, preserving cumulative conditions within each; verify existing duplicate coverage before any split.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The conditions now state (c) and (d) as explicit alternatives (EITHER/OR), with the cumulative conditions kept inside each. Duplicate coverage was checked: lk-54064f41-fc07-42bf-846c-e504093c493b now lists both exceptions, so no split was made; the record is linked to it as EXCEPTION_TO.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c835b1fff3ba2f0aa2765241",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read."
+      ]
+    },
+    {
+      "propositionId": "lk-ca263fa6-bc58-4e8e-9cc3-a374cd8820bd",
+      "inputSha256": "8551a74a60a3b1febd85d02bd95c709b56e3a4698735b08774a71582730ff46a",
+      "outputSha256": "a5693bba902b1c428e1402b497ceaf2a83f5fd3a524269b2665820c92e1184ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1-008-20261212-b f1] All four identity fields align in the original HTML row, but the record explicitly leaves its governing appendix unresolved. The archived Appendix 2 heading establishes entry 28 and category 1B carcinogenicity; the existing evidence does not bind that context.",
+          "proposedCorrection": "Bind Appendix 2, entry 28, category 1B carcinogenicity, to the exact archived row and heading. Retain the identity-only scope. Entry 28 common paragraphs 1–2 concern substances, constituents or mixtures supplied to the general public at the applicable specific or general concentration limit, with exemptions and supplier professional-use labelling. Do not infer a universal ban, article restriction, or professional-use permission. Link the exact Note L from the preface and the corresponding full CLP Annex VI Part 1 note: classification qualification requires demonstrated DMSO extract strictly below 3% under IP 346; do not assume any actual product qualifies. Preserve need for SDS and applicable classification.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: the row lies in Appendix 2, whose heading names entry 28 and the category. Added the full table row, the appendix heading and entry 28 with points 1 and 2 as evidence. The record stays identity evidence: it states that point 1 covers supply to the general public only, and is no universal ban, article restriction or permission for professional use. Note L is linked in both the REACH preface and CLP Annex VI Part 1; no product is assumed to meet the strict limit below 3% DMSO extract.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f88be25e6ffe35ff092e1f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c36ff17f3850c8b3ed873315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0deba64ba7d009ad29073c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcb72f4013916f2e350f5bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ce7d4b9541d89bf537a728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read.",
+        "Complete amendment chain of CLP Annex VI and the classification of actual products: not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-e3d1db20-1294-4f85-87fb-b8797cb21f32",
+      "inputSha256": "5689defb913cc0f1d07be8a3c753318b034e20a2e1c88e82ca22ae10bdb3b15f",
+      "outputSha256": "87ee726a4af675e603247f83e27fe21b7233dc1e90d20f4c72db2993d72e0ba7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-008-20261212-b f1] Point 3 expressly includes employees and self-employed persons who supervise tasks; definition not stated in the record.",
+          "proposedCorrection": "Add point 3 evidence and explicitly include supervision; retain strict below-0.1% individually and in combination exception and the separate point 2 placing-on-market duty.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed in point 3. Added the definition, which includes employees and self-employed persons who supervise the tasks. The strict limit below 0.1%, individually and in combination, is kept, and the separate supplier duty in point 2 is named as not covered.",
+          "resolutionEvidence": ["e4", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca5978705e2a22911784e130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cdce40254c4a95eda91574f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read.",
+        "Belgian requirements under entry 74 point 6: not fully examined."
+      ]
+    },
+    {
+      "propositionId": "lk-f52c9128-6e8d-4c45-8847-1da915c0bb01",
+      "inputSha256": "17f90506ec82d9fe74d5ba31f0f07dd39bf0d2d8d6dcc10568e297bfc6159488",
+      "outputSha256": "e4eb2f0ade82d9d19acaab0addae014a8dff7a9883e4dede35010a707034e8de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-p1-008-20261212-b f1] General future restriction omits materially relevant exclusions and transitional provisions in points 3–7.",
+          "proposedCorrection": "Represent full statutory exceptions and temporal scope; link existing prior-market derogation. Regulation 2026/859 in force since 11 May 2026, general application after 10 May 2027.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Points 3 to 7 are now recorded as exceptions and as the later date for the listed motor-vehicle applications, and the existing record on earlier-marketed articles (lk-f52c9128-6e8d-4c45-8847-1da915c0bb02) is named. The entry-into-force date of Regulation (EU) 2026/859 given by the reviewer is not evidenced in the archived text and was not added.",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed0b9c2e83f3cc98f37b5e9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read.",
+        "Regulation (EU) 2026/859 (inserting entry 83): original not archived, so its entry into force was not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-f7738340-e560-4d7a-9232-113c839d0115",
+      "inputSha256": "398eaffd88f939f6c991fe7382f15bb94140a56933a7789891aec1566618fa35",
+      "outputSha256": "498e62343884a3892d6cfc24870946d0c37c868374cbff583d406678c6ae206b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-008-20261212-b f1] Application-specific tiers are referenced without listing the statutory use groups or explicitly conditioning on required training under point 1(b).",
+          "proposedCorrection": "Add exact point 4 use groups and their cumulative levels; bind to point 1(b) and existing training record, reference point 5 content and point 6 Belgian requirements; keep separate from supplier course provision.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Added both statutory use lists with their cumulative training levels, bound the record to point 1(b) and to lk-e3d1db20-1294-4f85-87fb-b8797cb21f32 (DEPENDS_ON), linked the point 5 levels and point 6 with art. VI.1-27 of the Belgian Codex, and kept the supplier's point 7 duty separate. Bounded: Belgian requirements beyond art. VI.1-27 were not verified.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5cdce40254c4a95eda91574f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca5978705e2a22911784e130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b24307b2de743611584f52ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c7a6b0b5a2585121cf54f8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57d005042e78362282c4565",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read.",
+        "Belgian requirements for diisocyanate training beyond art. VI.1-27 of the Codex: not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-fd40c0dd-b350-47bb-a938-c0045cc4c4a9",
+      "inputSha256": "da9795ad3ca706bbaaea9cd9fdb6e64230fd057c99d677c2b48ab7c23dbd251b",
+      "outputSha256": "45dd56076fdd2e358406aa69d4c7eaf6866f67b226169f5ec4d9986665636294",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1-008-20261212-b f1] All four identity fields align in the original HTML row, but the record explicitly leaves its governing appendix unresolved. The archived Appendix 2 heading establishes entry 28 and category 1B carcinogenicity; the existing evidence does not bind that context.",
+          "proposedCorrection": "Bind Appendix 2, entry 28, category 1B carcinogenicity, to the exact archived row and heading. Retain the identity-only scope. Entry 28 common paragraphs 1–2 concern substances, constituents or mixtures supplied to the general public at the applicable specific or general concentration limit, with exemptions and supplier professional-use labelling. Do not infer a universal ban, article restriction, or professional-use permission. Link the exact Note L from the preface and the corresponding full CLP Annex VI Part 1 note: classification qualification requires demonstrated DMSO extract strictly below 3% under IP 346; do not assume any actual product qualifies. Preserve need for SDS and applicable classification.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: the row lies in Appendix 2, whose heading names entry 28 and the category. Added the full table row, the appendix heading and entry 28 with points 1 and 2 as evidence. The record stays identity evidence: it states that point 1 covers supply to the general public only, and is no universal ban, article restriction or permission for professional use. Note L is linked in both the REACH preface and CLP Annex VI Part 1; no product is assumed to meet the strict limit below 3% DMSO extract.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de39ea0b83fb4ff53d85752c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c36ff17f3850c8b3ed873315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0deba64ba7d009ad29073c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcb72f4013916f2e350f5bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ce7d4b9541d89bf537a728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Current authentic consolidated REACH text and the original amending regulations: not in the archive; only the Dutch consolidated text of 22 June 2026 was read.",
+        "Complete amendment chain of CLP Annex VI and the classification of actual products: not verified."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition schema+evidence (fr-cbc1a33f-eab4-4510-948e-ded80ee322a2)",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition graph (fr-cbc1a33f-eab4-4510-948e-ded80ee322a2)",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "Corrections of the findings in the plan results against the archived text. An independent session must do the final review."
+}

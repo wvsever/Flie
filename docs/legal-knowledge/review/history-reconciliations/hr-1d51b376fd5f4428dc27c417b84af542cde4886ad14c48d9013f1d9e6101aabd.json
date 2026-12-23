@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+        "assessmentSha256": "21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json"
+      },
+      {
+        "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+        "assessmentSha256": "ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+    "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:28:50Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "caa06ac2b7890f76d72b788667edecb82116d8a38e6c84b1f846cc957cd9f2cf",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json",
+        "resultSha256": "2197c897792375b27013eb33d007d937edab9e3070b1806df42eae7f842fbdd1",
+        "reviewerSession": "chatgpt-20261217-agent14-env"
+      },
+      {
+        "completedAt": "2026-12-17T16:55:09Z",
+        "disposition": "REJECT",
+        "itemSha256": "d54eb35202fc2dfd86aadf072f8fc562aa360ba2623dc474478ae2e741d76e23",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json",
+        "resultSha256": "d4882afb39bf27e0d14a2fc50e972c87733fbfb5b3d4f8ff71025fe3957e789e",
+        "reviewerSession": "gpt62-20261217-agent14-env"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    }
+  },
+  "packageId": "lp-dab9f56c3c01ca69251a663a",
+  "fence": 789,
+  "reviewerSession": "claude-20261223-rec365",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["EVIDENCE_AVAILABILITY", "ACTOR", "SCOPE", "REMEDIATION_STRATEGY"],
+  "scope": "Decree of the Flemish Government of 1 October 2026 (NUMAC 2026008291) art. 28 and annex 1, tables 1 and 2 (particulate matter), Codex and Justel renderings.",
+  "conclusion": "Both reviews found the values plausible and doubted only the flattened order of the 2030 daily rows. The separate Justel rendering gives the same rows in the same order: PM2.5 25 µg/m³ and PM10 45 µg/m³ daily, each at most 18 times a calendar year, and 10 and 20 µg/m³ annually. Table 2 gives PM2.5 25 µg/m³ annually and PM10 50 µg/m³ daily (at most 35 times) and 40 µg/m³ annually. The figures in the record agree with both renderings. The values are for ambient air and not for a site or workplace. The remaining difference is rejection for relevance against withholding a decision. The authentic Gazette page and any postponement of attainment dates were not checked, and the findings on them stay open. This record closes no finding, promotes nothing and does not confirm present legal force.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json": "Withheld a decision until the table order was confirmed. Two independent publisher renderings now agree; the authentic page and postponements remain open.",
+    "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json": "Rejects because the values are ambient standards and recommends separating pollutants, periods and dates. The text supports the first point; the second concerns the form of the record."
+  },
+  "evidence": [
+    {
+      "passageId": "p-b6421ecf9b4749c9fd9549ba",
+      "passageSha256": "a6fd9b1383efdaf475f60d86480536610843ef557a23c05bcb4de1bf5bc53bc7",
+      "provision": "Decree of 1 October 2026 art. 28",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+      "passageSha256": "8f74f9351fde438aac50edfa4651fa1d32395fee72e179a1b10052c45a878fa2",
+      "provision": "Decree of 1 October 2026 art. 41 and annex 1, table 1",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-34ff4f1999c948f908f13343",
+      "passageSha256": "825fe4ecc3c6816d3aa64fe8e4e205976c8d6016087a06e161f5019c7da709c6",
+      "provision": "Decree of 1 October 2026 annex 1, table 2",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-3b8c9b1ab66197682e0e280e",
+      "passageSha256": "65bc40dc95e726933e748e8b5b21f7ea48f4ea5f395b9714f18ef87204dd0bf2",
+      "provision": "Decree of 1 October 2026 (Justel, NUMAC 2026008291) annex 1, table 1",
+      "sourceId": "flemish-air-quality-decree-2026-10-01",
+      "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+      "versionId": ""
+    },
+    {
+      "passageId": "p-bc4cc69ded4a1e3280a5ed36",
+      "passageSha256": "f2db51977281974129859116d8977e61ba8b21c4a7e0f91c946b6981912e6342",
+      "provision": "Decree of 1 October 2026 (Justel, NUMAC 2026008291) annex 1, table 2",
+      "sourceId": "flemish-air-quality-decree-2026-10-01",
+      "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+      "versionId": ""
+    }
+  ],
+  "blockers": []
+}
