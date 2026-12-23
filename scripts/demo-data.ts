@@ -3231,6 +3231,54 @@ async function siteCoordination(): Promise<string[]> {
 }
 
 /**
+ * Risk assessments and toolbox talks as references (BC37, ADR 0089): Bruges has an assessment for
+ * its roof work, Mechelen one whose own review day has come and a talk its supervisor held this
+ * Monday or, on a Monday, today. Invented references; no copy, no names.
+ */
+async function safetyRecords(): Promise<number> {
+  const lines: [PersonKey, SiteKey, Record<string, unknown>][] = [
+    [
+      'admin',
+      'bruges',
+      {
+        kind: 'risk-assessment',
+        subject: text.safetyRecords.roof,
+        reference: 'SYNTH-RA-0001',
+        doneOn: addDays(today, -7),
+        reviewOn: addDays(today, 90),
+      },
+    ],
+    [
+      'admin',
+      'mechelen',
+      {
+        kind: 'risk-assessment',
+        subject: text.safetyRecords.stairs,
+        reference: 'SYNTH-RA-0002',
+        doneOn: addDays(today, -120),
+        reviewOn: addDays(today, -2),
+      },
+    ],
+    [
+      supervisorOf.mechelen ?? 'admin',
+      'mechelen',
+      { kind: 'toolbox-talk', subject: text.safetyRecords.ladders, doneOn: thisMonday },
+    ],
+  ];
+  for (const [as, site, line] of lines)
+    await api(as, 'POST', `/worksites/${siteIds[site]}/safety-records`, {
+      id: randomUUID(),
+      ...line,
+    });
+  const kept = await api<{ records: unknown[] }>(
+    'admin',
+    'GET',
+    `/worksites/${siteIds.mechelen}/safety-records`,
+  );
+  return kept.records.length;
+}
+
+/**
  * Whether the ready-to-start check reads Leuven's facts, so the browser shows its coordinator gap
  * (ADR 0046 amendment of 7 December 2026), on today or tomorrow, whichever plans the site; true
  * when neither does, as on a weekend.
@@ -3805,6 +3853,9 @@ const DATE_COLUMNS = new Set([
   // Prior notice and coordination per site (BC23, ADR 0046).
   'notice_sent_on',
   'coordinator_appointed_on',
+  // Risk assessments and toolbox talks (BC37, ADR 0089).
+  'done_on',
+  'review_on',
   // Ground works and utility plans (BC27, ADR 0066): the office's request and receipt days.
   'requested_on',
   'plans_received_on',
@@ -4048,6 +4099,7 @@ async function main(): Promise<void> {
     const reminded = await permitReminders(container, papers.van1);
     const coordinated = await siteCoordination();
     const coordinationGapShown = await coordinationGap();
+    const mechelenSafety = await safetyRecords();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -4383,6 +4435,7 @@ async function main(): Promise<void> {
         "the ready-to-start check reads Leuven's coordination facts for its coordinator gap",
         coordinationGapShown,
       ],
+      ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.

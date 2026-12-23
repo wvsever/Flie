@@ -2646,6 +2646,45 @@ export const pagesEn = {
   'siteSafety.lawUnknown':
     'Record whether this is a temporary or mobile construction site, to see whether the royal decree asks for basic safety training.',
   'siteSafety.due': 'Due',
+  // Risk assessments and toolbox talks per site (BC37, ADR 0089).
+  'safetyRecords.title': 'Risk assessments and toolbox talks',
+  'safetyRecords.hint':
+    'What was assessed or talked about on this site, and where you keep it. Flie holds no copy and no attendance list. The Code of well-being at work asks for a risk analysis for the company, per group of posts and per person (art. I.2-6); Flie does not say whether this site needs one of its own.',
+  'safetyRecords.none': 'None recorded for this site.',
+  'safetyRecords.group.risk-assessment': 'Risk assessments',
+  'safetyRecords.group.toolbox-talk': 'Toolbox talks',
+  'safetyRecords.kind': 'Kind',
+  'safetyRecords.kind.risk-assessment': 'Risk assessment',
+  'safetyRecords.kind.toolbox-talk': 'Toolbox talk',
+  'safetyRecords.add': 'Record a risk assessment or toolbox talk',
+  'safetyRecords.addTalk': 'Record a toolbox talk',
+  'safetyRecords.subject': 'Subject',
+  'safetyRecords.subjectHint':
+    'The work or the risk, such as working on the flat roof. No names and nothing about anyone’s health.',
+  'safetyRecords.heldOn': 'Held on',
+  'safetyRecords.madeOn': 'Made on',
+  'safetyRecords.reviewOn': 'Look at it again on (optional)',
+  'safetyRecords.reference': 'Reference, where you keep it (optional)',
+  'safetyRecords.save': 'Record',
+  'safetyRecords.saved': 'Recorded.',
+  'safetyRecords.heldShown': 'held on {date}',
+  'safetyRecords.madeShown': 'made on {date}',
+  'safetyRecords.reviewShown': 'look at it again on {date}',
+  'safetyRecords.referenceShown': 'reference {reference}',
+  'safetyRecords.recordedShown': 'recorded on {date}',
+  'safetyRecords.reviewDue': 'Due for review',
+  'safetyRecords.remove': 'Remove',
+  'safetyRecords.removeOne': 'Remove “{subject}”',
+  'safetyRecords.confirmRemove': 'Remove “{subject}”? Remove only a line recorded by mistake.',
+  'safetyRecords.removed': 'Removed.',
+  'safetyRecords.siteArchived': 'This site is archived, so nothing can be recorded for it.',
+  'safetyRecords.tooMany': 'This site already has 300 lines recorded.',
+  'safetyRecords.future': 'The day cannot be after today.',
+  'safetyRecords.window':
+    'You can record a talk of today or the six days before. Ask the office for an earlier one.',
+  'safetyRecords.notSupervised':
+    'You did not supervise this site on that day. Ask the office to record it.',
+  'safetyRecords.reviewOrder': 'The day to look at it again cannot be before the day it was made.',
   // Prior notice and safety coordination per site (BC23, ADR 0046).
   'coordination.title': 'Prior notice and safety coordination',
   'coordination.hint':

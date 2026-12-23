@@ -31,6 +31,7 @@ import { SiteDossierCard } from './site-dossier';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
+import { SiteSafetyRecords } from './site-safety-records';
 import { SiteZoneCard } from './site-zone';
 import { SiteSnags } from './site-snags';
 import { SitePermits } from './site-permits';
@@ -51,6 +52,7 @@ import { localToday } from '../shared/today';
     SiteQr,
     SiteRegionCard,
     SiteSafetyCard,
+    SiteSafetyRecords,
     SiteCoordinationCard,
     SiteZoneCard,
     SiteSnags,
@@ -141,6 +143,12 @@ import { localToday } from '../shared/today';
             [siteId]="site.id"
             [canManage]="admin() && site.state === 'active'"
             [open]="site.state === 'active'"
+          />
+
+          <flie-site-safety-records
+            [siteId]="site.id"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
           />
 
           <flie-site-coordination
@@ -275,6 +283,7 @@ export class SiteDetail implements OnInit {
       { id: 'crew-heading', label: 'sites.crew' },
       { id: 'site-messages-heading', label: 'crewMessages.siteTitle' },
       { id: 'site-safety-heading', label: 'siteSafety.title' },
+      { id: 'safety-records-heading', label: 'safetyRecords.title' },
       { id: 'site-coordination-heading', label: 'coordination.title' },
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },

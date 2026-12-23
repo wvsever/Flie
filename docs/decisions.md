@@ -124,3 +124,4 @@
 | [D-169a0cc3-e22b-4705-98c8-3a985cc4172e](decisions-details.md#d-169a0cc3-e22b-4705-98c8-3a985cc4172e) | The company's own AI agent gets its own key and only proposes; a person records each item, starting with subcontractor papers |
 | [D-b4fd9533-628f-4c26-9410-2bdeb2d332c3](decisions-details.md#d-b4fd9533-628f-4c26-9410-2bdeb2d332c3) | BC34, first slice: a proposed withholding on a payment, worked out in the browser, confirmed by the office and not stored |
 | [D-0cf2a34e-8154-45de-aa4c-571959003a1e](decisions-details.md#d-0cf2a34e-8154-45de-aa4c-571959003a1e) | BC30, first slice: a shipped list of the PC 124 collective agreements behind Flie's figures, checked against the saved texts |
+| [D-8817b23b-4165-44f6-8c65-20a18984d850](decisions-details.md#d-8817b23b-4165-44f6-8c65-20a18984d850) | BC37: a site's risk assessments and toolbox talks as references, without attendance or names (ADR 0089) |
