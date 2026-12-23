@@ -88,6 +88,26 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "Tenzij anders vermeld in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit dient deze controle-inrichting vanaf de hierna vermelde debieten bovendien te beantwoorden aan de volgende eisen:"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-3e2fb30f90c3006e2632bb96",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De controle-inrichting omvat in dit geval de volgende onderdelen: een debietmeetsysteem en, als de meting van andere parameters verplicht is, ook meet- en monstername-apparatuur."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-3e2fb30f90c3006e2632bb96",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "d) die voorzien is van een kentekenplaatje met de aanduiding van het debiet dat overeenstemt met 20 mA.\nStroomafwaarts van de inductieve magnetische debietmeter moet een monster van het afvalwater genomen kunnen worden."
     }
   ],
   "actor": {
@@ -95,8 +115,8 @@
     "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Provide an inductive magnetic flow meter, have it factory-calibrated and checked at least every two years, and keep a technical file and logbook per flow meter available for inspection.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Provide an inductive magnetic flow meter, have it factory-calibrated and checked at least every two years, and keep a technical file and logbook per flow meter available for inspection; the meter carries an identification plate showing the flow that corresponds to 20 mA, and a sample of the wastewater can be taken downstream of it.",
+    "evidenceIds": ["e1", "e2", "e3", "e10"]
   },
   "conditions": [
     {
@@ -130,26 +150,18 @@
       "evidenceIds": ["e4"]
     },
     {
-      "text": "Sampling equipment able to compose flow-proportional composite samples of at least 6 litres a day autonomously for at least four days.",
-      "evidenceIds": ["e5"]
+      "text": "Only where measuring other parameters is mandatory does the control installation also include measuring and sampling equipment (opening words of part C); that equipment must then be able to compose flow-proportional composite samples of at least 6 litres a day autonomously for at least four days.",
+      "evidenceIds": ["e9", "e5"]
     }
   ],
   "limitations": [
     "The annual check and sealing during a sampling campaign for the wastewater levy, and the corrective actions after a measuring error above 5%, are in the same passage but not separately analysed here.",
     "Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144…), which holds the article versions in force on 6 December 2026. Its table of contents lists art. 4.2.5.1.1 and annex 4.2.5.1 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.",
     "Art. 4.2.5.1.1 is read here only for how it applies the annex; its thresholds are in lk-413fa5a9. Whether a construction site's discharge (for example of dewatering water) needs such an installation depends on that article and the environmental permit, and is not established here. The register entries are the environmental permit conditions (REG-21d350fa) and, for discharges of pumped water, water management (REG-d6256ca1).",
+    "LR5 improvement 2026-12-23: the sampling quantity is now tied to the opening words of part C (measuring and sampling equipment only where measuring other parameters is mandatory), after blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b); the identification plate of 1° d) and the downstream sampling point were added. The facilities within 5 m of the meter (running water, earthed sockets, lighting) and the other sampling-equipment requirements of 2° are not claimed.",
     "Research proposition reviewed by Fable against the saved texts, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "a85b76e6ba8ea195e33e7e8ae61b0bcfdeaee0dc9da285904d886bd75b3543b0",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: annex 4.2.5.1, part C, and art. 4.2.5.1.1, § 1 were read; the flow meter, two-yearly check, logbook, 5% error and sampling quotes say what is claimed. It bears on a company that discharges industrial wastewater from a classified installation through a closed discharge above the flow thresholds."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

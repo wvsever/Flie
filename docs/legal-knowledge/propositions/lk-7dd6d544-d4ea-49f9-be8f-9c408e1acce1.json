@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-7dd6d544-d4ea-49f9-be8f-9c408e1acce1",
+  "kind": "obligation",
+  "title": "VLAREM II art. 6.5.1.5, second paragraph, second sentence (private heating-oil storage installations of chapter 6.5, version from 1 January 2025): before delivery, at the fuel supplier's request, the installation certificate or the certificate of the last periodic check is shown",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c2725fe15e6d8116eaf96dcb",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "ART. 6.5.1.5. (vanaf 2025-01-01)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c2725fe15e6d8116eaf96dcb",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "Vóór de levering wordt op verzoek van de brandstofleverancier het attest van de installatie of het attest van de laatste periodieke controle voorgelegd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0f774482b41e248fe316019b",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg. Met opslaginstallatie wordt bedoeld het geheel van vaste houder(s), het systeem tegen overvulling, leidingen, in voorkomend geval inkuiping en lekdetectiesysteem en alle toebehoren tot aan de verbrandingsinstallatie en dienstig voor de verwarming van een onroerend goed dat hoofdzakelijk als woongelegenheid wordt gebruikt."
+    }
+  ],
+  "actor": {
+    "text": "Not named: the sentence is worded in the passive ('wordt ... voorgelegd'). The fuel supplier only makes the request and is not the addressee; that the certificate is shown by the person responsible for using or maintaining the tank is this record's reading, not stated in the text.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Shows the installation certificate or the certificate of the last periodic check before delivery when the fuel supplier asks for it.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Chapter 6.5 applies to private storage installations whose heating-oil tank holds less than 5,000 kg; the storage installation is the whole of fixed tank(s), overfill system, pipes, any bund and leak-detection system and all accessories up to the combustion installation, serving to heat a building used mainly as a dwelling (art. 6.5.1.1, first paragraph).",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The duty arises only on the fuel supplier's request; the text does not make it a condition of the other filling rules of art. 6.5.1.5.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Before delivery.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Article version from 1 January 2025.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of VLAREM II (flemish-vlarem-ii-1995, SHA-256 1acee144…), plain text without version IDs. Arts. 6.5.1.1, 6.5.1.5, 6.5.5.2 and 6.5.7.1 are shown in the version 'vanaf 2025-01-01'; the Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists them as '01/01/2025 - ...' (no end date). The Gazette text of the amending decree was not read.",
+    "Art. 6.5.7.1 (version from 1 January 2025): tanks first filled before 1 August 1995 are existing tanks, and the chapter's provisions on 'verbods- en/of afstandsregels' and on construction and installation methods do not apply to them, without prejudice to the other provisions of the chapter. The text does not list which provisions those are. This record does not treat the certificate rule as one of them; that reading is not settled by the text.",
+    "The certificate of the periodic control is issued under art. 6.5.5.2, § 1; where the installation certificate is regulated was not traced here.",
+    "LR5 improvement 2026-12-23: split from the compound record lk-4b4f4ae7-fdbe-4741-ae57-50ec43ae4344, which a blind Opus initial review (claude-w25-rev-b) and a GPT-6.2 initial review (chatgpt-lr7c-20261220-1725-7e4c) found joined separate duties of art. 6.5.1.5 with different triggers and the supplier as a co-actor, with the chapter scope only in the limitations; this record states the duty to show the certificate at the supplier's request. Quotations re-checked against the archived VLAREM II text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-4b4f4ae7-fdbe-4741-ae57-50ec43ae4344",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 6.5.1.5, second paragraph, second sentence."
+    }
+  ],
+  "review": null
+}

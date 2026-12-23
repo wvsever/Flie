@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b2fcdcdb-7eb5-42bf-93bb-2d5a3279d78b",
   "kind": "obligation",
   "title": "VLAREM II annex 5.17.7, points 3.1 and 3.3 (collection systems at loading areas, version from 1 January 2025): the annex names a liquid-tight standing place (plastic membrane, clay layer, sealed joints, liquid-tight concrete, asphalt or coating) as the most suitable means for all loading operations, and it must have slopes or gutters to a collection system; collected liquids are removed under the waste rules; rainwater on liquid-tight floors passes a hydrocarbon separator or other suitable system; during loading direct connections to the public rainwater sewer or surface water are closed, automatically or manually with instructions, and after filling the valve is reopened only manually after checking for pollution; separators are not used for water polluted with other substances, water-soluble hydrocarbons or hydrocarbons with a density near water",
@@ -125,6 +125,7 @@
     "Extraction anomaly: the annex text is mechanically labelled 'Art. 6.5.7.2' in the passage index because it follows that article; the annex headings in the text ('BIJLAGE 5.17.x. (vanaf 2025-01-01)') show the real location.",
     "Point 3.1 is worded as explanation ('Het meest geschikte middel daarvoor is ...'), not as a self-standing duty to use a liquid-tight standing place; where that duty applies follows from the articles of chapter 5.6 and section 5.17.4 that refer to the annex, which were not traced for this proposition.",
     "Point 3.1 also discusses calamity collection for the full tanker content in high-risk cases; it was read and not quoted. Relevant to contractors who design or build depot refuelling pads and to companies operating them; the discharge itself is also governed by the water-discharge rules not checked here.",
+    "LR5 improvement 2026-12-23: split into lk-7917db3b-d90e-443e-8227-2a0755406212, lk-6d324318-4de9-4259-832a-4f4ec44387b9, lk-f0438fd5-fba3-4197-8509-d1fc5170b8d5 (liquid-tight loading area with collection; rainwater and separator unsuitability; closing of connections during loading); this record is kept unchanged as history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -135,5 +136,14 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining separate rules of annex 5.17.7 points 3.1 and 3.3 (liquid-tight loading area with collection, rainwater treatment and separator unsuitability, closing of sewer connections during loading); a blind Opus initial review (claude-w25-rev-b, package lp-96f520be1ff6b4f4cc1b16f8) asked for a split and claude-w25-rev-a suggested it. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-7917db3b-d90e-443e-8227-2a0755406212",
+      "lk-6d324318-4de9-4259-832a-4f4ec44387b9",
+      "lk-f0438fd5-fba3-4197-8509-d1fc5170b8d5"
+    ]
+  }
 }
