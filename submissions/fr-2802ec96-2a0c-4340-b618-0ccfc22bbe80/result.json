@@ -1,0 +1,571 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e9ddfe2670f65f5c0c22cbba",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b39-rv2"
+  },
+  "baseCommit": "b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+  "startedAt": "2026-12-23T14:35:24Z",
+  "completedAt": "2026-12-23T14:40:58Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-48e61984-8539-44f2-91e3-7ae86901cda1",
+    "lk-4bfe8bb7-4e31-4c79-8f8b-62911c4d2f3d",
+    "lk-59b040c6-11c0-4b9e-8ef2-e02a3b8c5a35",
+    "lk-5ff9bf6c-cb05-4432-a581-e6e9972ec9a6",
+    "lk-a31fb8f7-d62e-474d-b332-058875cce97e",
+    "lk-b69d8a60-91d3-4c56-bbcd-4b8ee50f6d41",
+    "lk-c0b9a146-f577-4c24-97f4-4c6a9c2c50a2",
+    "lk-d82348fa-c3a5-47bc-a82a-2116a7ce538b",
+    "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+    "lk-dbb8f91a-426d-4ed8-b2a3-eb6d6223f168"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-48e61984-8539-44f2-91e3-7ae86901cda1",
+      "inputSha256": "794dd595687cf603c57109c87e0ef385d8798c9bb9947d5cced585e8a9a9a8e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b1124ad98d59d291e7a6e33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39340826c54d108933b61c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c5f9bc216588c34d9805d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17708bf335fdf3487c05527b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Marketing ban, plastics list with the LDPE masterbatch exclusion, 10 December 2011 legacy rule and points 3 and 4 match entry 23. The earlier MAJOR scope finding is resolved. Non-trigger: an article of a plastic outside the list.",
+      "attestation": {
+        "propositionSha256": "794dd595687cf603c57109c87e0ef385d8798c9bb9947d5cced585e8a9a9a8e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4bfe8bb7-4e31-4c79-8f8b-62911c4d2f3d",
+      "inputSha256": "7f657016722343d0168c166e14157a83b09976ac898c0c923bed09cf3638c612",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "evidenceIds": [
+            "e3"
+          ],
+          "explanation": "The painted-article rule has a different object and activity (marketing of articles) from the paint rule (use and marketing of paint). It stays in one record; the branches are clearly separated and the record explains why, so no reader would mix the limits.",
+          "proposedCorrection": "Consider a separate record for painted articles if the entry is amended.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a39340826c54d108933b61c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c5f9bc216588c34d9805d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17708bf335fdf3487c05527b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. All three limits, their denominators and the zinc boundary match entry 23(2). The earlier MAJOR logic finding is resolved. Non-trigger: marketed painted article with less than 0.1% cadmium by weight of the paint on it.",
+      "attestation": {
+        "propositionSha256": "7f657016722343d0168c166e14157a83b09976ac898c0c923bed09cf3638c612",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-59b040c6-11c0-4b9e-8ef2-e02a3b8c5a35",
+      "inputSha256": "6b2f3d600ad913eb857b8be4ac4869c0a76cbd441d9d514008ace3fe2623b273",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/exceptions/6",
+          "evidenceIds": [
+            "e8"
+          ],
+          "explanation": "Point 6 says that the wood may be used, reused or marketed 'under' the conditions of point 4(b), (c) and (d). The word 'only' is an inference from the point 3 ban and the point 4(d) use restrictions. It is reasonable, and point 5 separately covers wood that stays in place.",
+          "proposedCorrection": "",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-249dd8ba05132840531114dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef7e4bc8a2a7ad4d2eb612c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4cac420ae39a5a34e8d4111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Points 3 to 7 are reproduced completely, including the ten applications, the marking and label, and the excluded uses. The earlier MAJOR conditions finding is resolved; the current biocidal authorisation is honestly bounded as unknown (neither Directive 98/8/EC nor Regulation (EU) No 528/2012 is archived). Non-trigger: wood preserved without arsenic compounds.",
+      "attestation": {
+        "propositionSha256": "6b2f3d600ad913eb857b8be4ac4869c0a76cbd441d9d514008ace3fe2623b273",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5ff9bf6c-cb05-4432-a581-e6e9972ec9a6",
+      "inputSha256": "51aa36a5d50efdff11cd5d78c60bc2eef24b188d4911b930d3cb74ff70e9a955",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17708bf335fdf3487c05527b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b8d314d041f986dbffa4555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed4ea6bff2eabf9d0d47c4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Points 8 and 9 match: use of cadmium in the filler and marketing of the filler are separated, with the 450 °C definition and the defence, aerospace and safety exceptions. The earlier MAJOR actor finding is resolved; downstream use of an existing filler is kept unknown. Non-trigger: joining at 450 °C or below.",
+      "attestation": {
+        "propositionSha256": "51aa36a5d50efdff11cd5d78c60bc2eef24b188d4911b930d3cb74ff70e9a955",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a31fb8f7-d62e-474d-b332-058875cce97e",
+      "inputSha256": "63bbf8c42473a395ccafa357153ca9a823573467134e03b192788c81a57045a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-56721f2f6e8cffef9b854e03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f0f6b65c52d6a87c784c69e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-144381ed03410f5cc6d27142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Both identities, the paint purpose and the heritage derogation, which depends on a Member State measure, match entry 16. The earlier MAJOR scope finding is resolved; a Belgian permission stays unknown. Non-trigger: the listed carbonate not intended for use as paint.",
+      "attestation": {
+        "propositionSha256": "63bbf8c42473a395ccafa357153ca9a823573467134e03b192788c81a57045a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b69d8a60-91d3-4c56-bbcd-4b8ee50f6d41",
+      "inputSha256": "9d19b4a3e3b9232d4ec33fd1c6c9faef35b310360dd04fe54651f9dbd053ab55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": [
+            "e5"
+          ],
+          "explanation": "Appendix 7 point 3.3 is another case where a notice replaces the label: articles taken out of plastic or similar packaging and marketed separately unpackaged need a notice with each unit. The record gives the notice alternative of point 4 only. The minimum label size itself is not affected.",
+          "proposedCorrection": "Add the notice rule of point 3.3, second sentence.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0af1664dffb62965cb24ed4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11d6848d4380a24be99c45ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc4fce08dfd655b32bbd7ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25c2ae73cf1bf74c7f0de471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0bbf8f74fd1c0b2606ad83a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d42c3879418cbfc643f090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72b6beb7119c954917e072f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-539a17e2a2a472051f5a97a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Size, model and entry 6 point 3 condition match. The earlier MAJOR scope finding is resolved and no marketing permission is implied. Non-trigger: an article part too small to carry a label.",
+      "attestation": {
+        "propositionSha256": "9d19b4a3e3b9232d4ec33fd1c6c9faef35b310360dd04fe54651f9dbd053ab55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c0b9a146-f577-4c24-97f4-4c6a9c2c50a2",
+      "inputSha256": "73e99825543f6e98a4eddb20612ff99b3c99d9ba53d1f203e6dd0bdf5429aae0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "evidenceIds": [
+            "e4",
+            "e7"
+          ],
+          "explanation": "The marking duty is a separate supplier obligation stored as a condition of a derogation. The text expressly calls it a separate duty and the limitation says that the effect of missing marking on the derogation is not stated, so the derogation is not misrepresented.",
+          "proposedCorrection": "Consider a separate obligation record for the marking, as exists for lead in entry 63.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a39340826c54d108933b61c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c5f9bc216588c34d9805d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17708bf335fdf3487c05527b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Both branches, the five applications, the 0.1% limit by weight of the plastic and the multilayer-pipe condition match entry 23(4). The earlier MAJOR conditions finding is resolved. Non-trigger: recovered PVC above 0.1% cadmium in a listed application falls outside branch 2.",
+      "attestation": {
+        "propositionSha256": "73e99825543f6e98a4eddb20612ff99b3c99d9ba53d1f203e6dd0bdf5429aae0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d82348fa-c3a5-47bc-a82a-2116a7ce538b",
+      "inputSha256": "ecf8b7f575b486fc319b8059f8b0af5abce2c7fd8d8d246694ddd2dda1c4bd6d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ],
+          "explanation": "The title and action follow the short REACH wording ('need not be classified as carcinogenic'). The full CLP note is narrower: the harmonised classification falls away and the substance is then classified for that hazard class under Title II, which can still lead to a carcinogenic classification. The last condition says this, so the record as a whole is right.",
+          "proposedCorrection": "Word the action as: need not apply the harmonised classification as carcinogenic; must classify that hazard class under Title II.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68ce7d4b9541d89bf537a728",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cca7611dc25f0337878d39b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-060a4a4a72f8f00eeb732569",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1c7a86816d1cc0ee740a034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-065d8ed642552929bcfaf6f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a5e88047de7e6da52a8fab3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. Both cumulative conditions, the notes column and the default classification match the REACH appendix preamble and the full CLP note N. The earlier MAJOR scope finding is resolved. Non-trigger: refining history only partly known.",
+      "attestation": {
+        "propositionSha256": "ecf8b7f575b486fc319b8059f8b0af5abce2c7fd8d8d246694ddd2dda1c4bd6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-dae56257-38df-4e84-a29b-b8e484ffa029",
+      "inputSha256": "20fc8281a09b0cc46462b97b51231b26430efe62f0e8c117a74216fbd380e434",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The record says that the medicinal and cosmetic exceptions belong to point 2 only. The layout of the archived text supports this ('Dit geldt echter niet voor' follows the marking text of point 2), but the wording was not compared with the authentic text.",
+          "proposedCorrection": "",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ec2dc71fcd97e1bf8642e87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824673088abcc42e390eb13c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-849977615451b4d27b3eb68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd16825060481468011b4882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. The six identities, the substance-alone and 0.1% branches and the cumulative destination test match the common provisions. The earlier MAJOR scope finding is resolved. Non-trigger: use of a listed substance in a closed industrial process without release and without supply to the public.",
+      "attestation": {
+        "propositionSha256": "20fc8281a09b0cc46462b97b51231b26430efe62f0e8c117a74216fbd380e434",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-dbb8f91a-426d-4ed8-b2a3-eb6d6223f168",
+      "inputSha256": "22897ab5f7a53e38566523c6882134d77d45ed7ff941cbc0c5648bb482461ea4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ef7e4bc8a2a7ad4d2eb612c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4cac420ae39a5a34e8d4111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62c9fc3cd4f824bc6a22ad43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-249dd8ba05132840531114dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b433aad6f1dd344db8bc976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of the regulations and their amendments: only the Dutch consolidations are archived."
+      ],
+      "notes": "Judged on the archived text first; the improvement result and the finding it answered were read afterwards. The housing ban, the point 4(a) identity of the wood and the relation between points 5, 6 and 7 match entry 19. The earlier MAJOR scope finding is resolved. Non-trigger: treated wood in use before 30 September 2007 that stays in place.",
+      "attestation": {
+        "propositionSha256": "22897ab5f7a53e38566523c6882134d77d45ed7ff941cbc0c5648bb482461ea4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Final review of the revisions of 23 December 2026. Applicability was not confirmed beyond the archived Dutch consolidations."
+}
