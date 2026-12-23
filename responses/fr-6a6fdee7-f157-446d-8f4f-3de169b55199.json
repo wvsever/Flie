@@ -1,0 +1,292 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T19:59:08Z",
+  "executorCommit": "d976310aa6116eaa5b5d0bd24376dcecb4aea5f9",
+  "requestCommit": "bce64b24469842c65a083c47373a2d2af9c8c456",
+  "resourceUsage": {
+   "processCpuNanoseconds": 361501920,
+   "processPeakRssBytes": 1307389952,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 361501339,
+   "waitedChildCpuNanoseconds": 2345411000,
+   "waitedChildPeakRssBytes": 1307389952
+  },
+  "runAttempt": "1",
+  "runId": "51424465402",
+  "startedAt": "2026-12-23T19:59:01Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-6a6fdee7-f157-446d-8f4f-3de169b55199",
+ "requestSha256": "ad64b43a4ae174cb1bc50d1ffa3b7e76e26aae5bef345b91f6598f12844ccac2",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-23T23:59:05Z",
+   "fence": 1125,
+   "findingTargets": [
+    {
+     "assessmentIds": [
+      "qa-bbf0a26fd70cf46e5e1c6f349cebf0e90958e19782672be23a9c3ecbabf27147"
+     ],
+     "finding": {
+      "code": "TIME",
+      "evidenceIds": [
+       "e1",
+       "e2"
+      ],
+      "explanation": "Regulation 2024/1328 entry 70(1) introduces the general marketing restriction after 6 June 2026; point 6(a) derogates specifically from 1(c) for polymer residues for specified uses. The record omits the applicable temporal boundary and leaves main restriction to limitations. The threshold is inclusive per individual substance, not total residues.",
+      "id": "f1",
+      "path": "/timing",
+      "proposedCorrection": "Bind the principal restriction and relevant date and preserve distinct point 6(b) and (f) thresholds; do not treat use by a contractor as marketing.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "ca5766b3296e6fc440a1c430f8a8e396b3fe85db01b075b204d5b4a40c20396b",
+     "observationId": "lf-3df70d4e22f71384ccb465218d3b85c1e4b97b311a1dddbf0a9e6350ada3d075",
+     "openSourceGaps": [
+      "Actual actor, product, supply/use and applicable exemption facts not supplied.",
+      "Archive binding for Regulation 2024/1328, complete entry 70(1)-(7) and subsequent amendment verification",
+      "Complete authentic amendment chain and provision-level evidence-bound application/validity interval through 2026-12-19. Archived 22 June 2026 consolidation and identified Official Journal amendments support bounded text verification, not unrestricted current legal force.",
+      "Corpus-wide semantic comparison of equivalent actor, trigger and action.",
+      "Corpus-wide semantic comparison.",
+      "Full authentic amendment-chain and context verification not completed; generated annex context is truncated and misgrouped under Art. 135.",
+      "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+      "Verify actual residue identity, concentration and listed use, not merely a silicone product label. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "ee1ddb6282d8fb29e0486568a6606be920cbf8fbe4a58213bfce550f8c876851",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+     "originResultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+     "propositionId": "lk-2b49305b-14a3-4b88-ac5b-1e5522c30475",
+     "subcodes": [
+      "INCORRECT_TIMING"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-bbeb59910ba23e2830dff4fdcb24d4bf93508cff2776294288b4d16dd7753b81"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "explanation": "Appendix 7 point 4 expressly permits a notice containing point 3.1 information when label, tag or direct print cannot reasonably be applied, including size, nature or technical difficulties. This alternative is only mentioned in limitations; structured exception is absent. Point 3.3 packaged-unit rule is distinct. Labelling cannot legalize supply banned by entry 6.",
+      "id": "f1",
+      "path": "/exceptions",
+      "proposedCorrection": "Represent the alternative notice with its conditions and cross-reference point 3.1 and entry 6; do not imply lawful asbestos supply or safe handling.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "737d08556f8222b968b9790c20665d54c57597d38c00cb50e6f921003aebf785",
+     "observationId": "lf-fad7d8333e97c2928893478e830980a33b6c759f25630f33a9de9e951584bf50",
+     "openSourceGaps": [
+      "Actual actor, product, supply/use and applicable exemption facts not supplied.",
+      "Belgian national measures not established.",
+      "Belgian national measures under Entry 6(2) and regional language applicability not established; no permission inferred.",
+      "Complete authentic amendment chain and provision-level evidence-bound application/validity interval through 2026-12-19. Archived 22 June 2026 consolidation and identified Official Journal amendments support bounded text verification, not unrestricted current legal force.",
+      "Corpus-wide semantic comparison of equivalent actor, trigger and action.",
+      "Corpus-wide semantic comparison.",
+      "Full authentic amendment-chain and context verification not completed; generated annex context is truncated and misgrouped under Art. 135.",
+      "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+      "REACH entry 6 and Appendix 7 point 3.1 authentic current version, Belgian asbestos supply and waste context",
+      "The structured alternatives omit the conditional accompanying notice, including its point 3.1 content.",
+      "Verify point 3.1 contents, permitted supply and physical feasibility. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "af949361540017afb105fbba2e251d2d30a49a666ce079e13f641d60cd244221",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+     "originResultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+     "propositionId": "lk-aa7b0e32-5622-4c61-a901-a426bfdec103",
+     "subcodes": [
+      "MISSING_EXCEPTION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-b53ac1d06f9716fa562a268a57c0fb8c38015ee5e56202f4f186ccc2fee990c6"
+     ],
+     "finding": {
+      "code": "CURRENCY",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established. Archived publisher version begins 2023-09-07 with no recorded end; commencement, amendments and current applicability not independently authenticated.",
+      "id": "f2",
+      "missingSource": "Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established.",
+      "path": "/limitations/0",
+      "proposedCorrection": "Verify authentic current text, version interval and applicability before operational use.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "7c351dacf0f23506b11465de155a69a29425dbb29a2e74a44b74498cbf80b38a",
+     "observationId": "lf-3748c587ddeaf5d7191c0c28272958549cd8bfb3d8916988e8953e99f759701b",
+     "openSourceGaps": [
+      "Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established.",
+      "Authentic commencement and current amendments, public-building definition and EPC validity provisions.",
+      "Authentic current public-building definition, EPC validity and transition provisions, specific user/owner and usable floor area facts.",
+      "Complete semantic comparison against current proposition corpus",
+      "Definition of public building and EPC validity provisions plus current amendment chain",
+      "Full relevant proposition comparison"
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "1211614a80f4506b27a54339153c3d2b0c1f4cd28d6d1d6ff226240b09e02c14",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-c531d49871093284f2746c3a-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+     "originResultSha256": "56a705da13904bfc9aa00e5a5e108f906e5ef5e979ec9033ba10556c5474873f",
+     "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+     "subcodes": [
+      "AMENDMENT_CHAIN_INCOMPLETE"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-24a8db20d44833cf76e4b47ef33a22c63d861242d31d3f2222c38fa1f2a99d2c"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The user and at-least-250 m² threshold and visible front-page obligation match paragraph one. Paragraph three expressly permits a valid EPC at construction covering the whole building or unit instead; paragraph two separately requires an owner/right holder to supply a copy where distinct from the user. Art. 12.3.23 permits an existing valid public-building EPC for buildings up to 500 m² until 1 January 2025 with additional conditions. Distinguish the historical transition from the ongoing construction-EPC alternative.",
+      "id": "f1",
+      "path": "/conditions",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "7c351dacf0f23506b11465de155a69a29425dbb29a2e74a44b74498cbf80b38a",
+     "observationId": "lf-a56eb64ffa35b544bcc78130ccfaa5821e10315a09cba3ce767337e736ad95ed",
+     "openSourceGaps": [
+      "Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established.",
+      "Authentic commencement and current amendments, public-building definition and EPC validity provisions.",
+      "Authentic current public-building definition, EPC validity and transition provisions, specific user/owner and usable floor area facts.",
+      "Complete semantic comparison against current proposition corpus",
+      "Definition of public building and EPC validity provisions plus current amendment chain",
+      "Full relevant proposition comparison"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "fc2d30b2b9ff4ba96e134cc1bb47a380cf3a6a815af6ae20f3c92cab966182de",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-45f604530d6a6c727ec84e00-INITIAL_REVIEW-gpt62-lr7c-20261220-1731-a7c9.json",
+     "originResultSha256": "c09ef835fca69e33f206b93fc02d10799ec463e4ae1f29f24c4b570014aa200f",
+     "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+     "subcodes": [
+      "MISSING_EXCEPTION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-b53ac1d06f9716fa562a268a57c0fb8c38015ee5e56202f4f186ccc2fee990c6"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The display duty for a public building user and usable floor area of at least 250 square metres is supported. Paragraph 3 expressly permits a valid EPC at construction covering the entire building or unit instead of the nonresidential EPC for both display and supply duties. Paragraph 2 separately requires owner or applicable right holder, emphyteutic lessee or building-right holder to supply a copy where user is not that person. The proposition omits the material permitted certificate alternative, while the separate supply duty should not be attributed to the user. Public-building definition and actual floor area remain unverified. Related historical exception Article 12.3.23 (version 1431035, publisher start 2023-01-01) allows a still-valid public-building EPC for buildings of at most 500 square metres until 1 January 2025 at the latest; combined with Article 9.2.10/2 this covers 250-500 square metres. The old EPC loses validity upon issue of a nonresidential or small nonresidential EPC; measurement started before 1 January 2023 permitted submission by 1 February 2024 under the same limitations. The archived time window is elapsed, not a current exemption. This is separate from the continuing construction-EPC alternative. The incoming EXCEPTION_TO dependency was reviewed and bound at its current digest; no independent approval of the dependency is asserted.",
+      "id": "f1",
+      "missingSource": "Authentic current public-building definition, EPC validity and transition provisions, specific user/owner and usable floor area facts.",
+      "path": "/conditions",
+      "proposedCorrection": "Add the valid whole-building/unit construction EPC alternative, distinguish user display from owner/right-holder copy supply, bind public-building definition and applicable certificate validity. Preserve the linked historical exception only for its applicable time window; do not model it as a current exemption.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "7c351dacf0f23506b11465de155a69a29425dbb29a2e74a44b74498cbf80b38a",
+     "observationId": "lf-cf7e1348aa783c462827537bd1764051396abb179f4a01ac745eed1c275f4bc4",
+     "openSourceGaps": [
+      "Authentic Flemish Government decision and Belgian Official Gazette amendment chain through 2026-12-21; Codex publisher version dates are metadata, registry validity interval unset. No current legal force or executable entitlement established.",
+      "Authentic commencement and current amendments, public-building definition and EPC validity provisions.",
+      "Authentic current public-building definition, EPC validity and transition provisions, specific user/owner and usable floor area facts.",
+      "Complete semantic comparison against current proposition corpus",
+      "Definition of public building and EPC validity provisions plus current amendment chain",
+      "Full relevant proposition comparison"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "3d772e4889af663fb8bc6669e610e8d6b8397e725a5cea36c21875e5b0638574",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-c531d49871093284f2746c3a-INITIAL_REVIEW-chatgpt-20261220-lr7c-8d29b4.json",
+     "originResultSha256": "56a705da13904bfc9aa00e5a5e108f906e5ef5e979ec9033ba10556c5474873f",
+     "propositionId": "lk-dedd4148-b177-461e-9a75-4565f64faa8e",
+     "subcodes": [
+      "MISSING_EXCEPTION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-40c3a4cce339a0b15217d4a90a2bc3b605159da309d93be2876ae93aca6ccc6a"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "Entry 20 point 5(d) excludes materials and articles within Regulation 1935/2004 from both 5(a) and 5(b); the structured record has no exception. Point 5(c) was a temporary derogation through 1 January 2015 including sealants, PVC and exterior building products; 5(b) legacy-in-use exception pertains to marketing, not point 5(a) use.",
+      "id": "f1",
+      "path": "/exceptions",
+      "proposedCorrection": "Add 5(d) exclusion and historically date 5(c); keep placing-on-market restrictions and their legacy exception separately scoped.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "b7c07069f34810dd94b82786dedd3aea7a966710e0214f6e7c4a3bfd0efe16b4",
+     "observationId": "lf-e22deb8f1c959e4d21ffdfaafc6a208adea457138344e9168f0ab9511eedebe0",
+     "openSourceGaps": [
+      "Actual actor, product, supply/use and applicable exemption facts not supplied.",
+      "Authentic Regulation 276/2010 and subsequent entry 20 amendments; scope of Regulation 1935/2004",
+      "Complete authentic amendment chain and provision-level evidence-bound application/validity interval through 2026-12-19. Archived 22 June 2026 consolidation and identified Official Journal amendments support bounded text verification, not unrestricted current legal force.",
+      "Corpus-wide semantic comparison of equivalent actor, trigger and action.",
+      "Corpus-wide semantic comparison.",
+      "Full authentic amendment-chain and context verification not completed; generated annex context is truncated and misgrouped under Art. 135.",
+      "Point 5(d) is a material exception to both use and market-placement restrictions, not a legacy-use exception; the part-of-article denominator must remain explicit.",
+      "Provision-level authentic amendment chain and application/transition coverage after the archived 22 June 2026 consolidation have not been independently established as of 17 December 2026.",
+      "Verify tin-equivalent concentration, relevant part, public supply and enduring exclusion. Applicable amendments, full cross-references, exact Belgian company facts and other relevant Belgian provisions have not been independently established."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "54ece01ff9425844b42b3fa0634851ae89e6a6a379a287b37309a844027eef4a",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+     "originResultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+     "propositionId": "lk-edbc0e91-3f53-4d19-ad8a-40b65890a5d9",
+     "subcodes": [
+      "MISSING_EXCEPTION"
+     ]
+    }
+   ],
+   "findingTargetsSha256": "9a973324d279a95c3b582d3e7219290cbf86b4ff790abc59681084a9e1f0f7be",
+   "members": [
+    {
+     "digest": "ca5766b3296e6fc440a1c430f8a8e396b3fe85db01b075b204d5b4a40c20396b",
+     "id": "lk-2b49305b-14a3-4b88-ac5b-1e5522c30475"
+    },
+    {
+     "digest": "737d08556f8222b968b9790c20665d54c57597d38c00cb50e6f921003aebf785",
+     "id": "lk-aa7b0e32-5622-4c61-a901-a426bfdec103"
+    },
+    {
+     "digest": "7c351dacf0f23506b11465de155a69a29425dbb29a2e74a44b74498cbf80b38a",
+     "id": "lk-dedd4148-b177-461e-9a75-4565f64faa8e"
+    },
+    {
+     "digest": "b7c07069f34810dd94b82786dedd3aea7a966710e0214f6e7c4a3bfd0efe16b4",
+     "id": "lk-edbc0e91-3f53-4d19-ad8a-40b65890a5d9"
+    }
+   ],
+   "packageId": "lp-b895b1ea87eff5a2a4026505",
+   "role": "IMPROVER",
+   "session": "claude-20261223-lr7g-imp",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [],
+  "fence": 1125,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 1861
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
