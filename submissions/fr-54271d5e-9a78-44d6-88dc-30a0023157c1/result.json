@@ -1,0 +1,825 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-00d47ae95bfd1dbf12671726",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv7"
+  },
+  "baseCommit": "66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+  "startedAt": "2026-12-23T18:40:15Z",
+  "completedAt": "2026-12-23T18:43:48Z",
+  "assigned": [
+    "lk-5da094e0-2631-4c6a-a604-e6c6d9ce49a6",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000004",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000008",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000018",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000022",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000027",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000028",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000035",
+    "lk-95f954f3-206f-4115-b0aa-0eaccac81446"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5da094e0-2631-4c6a-a604-e6c6d9ce49a6",
+      "inputSha256": "040b9379d372c1a908cebff2cbc1f95bcf3390b9bbf6d19e6bbdf8e582512864",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The title gives only the main rule. That the same basis applies to the general concentration limits where the entry states no concentration is in the action, not in the title.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The record rightly says that the entries carrying this note were not listed. On its own it is a definition for reading other entries.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a5e88047de7e6da52a8fab3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the adaptations to technical progress that inserted or amended the cited Annex VI text: not in the archive; only the consolidated Dutch text of 1 July 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "040b9379d372c1a908cebff2cbc1f95bcf3390b9bbf6d19e6bbdf8e582512864",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000004",
+      "inputSha256": "99c5888f9040db18ae7f7643c71f80bad5cd3f8cffd03e387c6ba4df7ddd3cb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 1(2), (3) and (5) of the same consolidated text take some substances and mixtures out of the Regulation, for example non-isolated intermediates, waste, and medicinal or cosmetic products in the finished state for the end user. The record does not mention this scope limit. It is general to the whole Regulation and does not make the entry-level statement wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one limitation that the exclusions of Article 1 are not worked out here."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0/text",
+          "explanation": "Case (b) follows the text of Annex VI 1.2.1, but it turns on the physical state in the acute inhalation test. In Annex VII table 1.1 no conversion by physical state is given for the dermal or oral acute toxicity phrases or for repeated exposure, and the marked categories of this entry are of that kind, so case (b) is unlikely to have effect here.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e9"
+          ],
+          "proposedCorrection": "Optionally note that case (b) concerns acute toxicity by inhalation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b12a69a7e90ec1c87569b211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9aa23b18bb6b0e10007113d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46efc0f414bc450c7b41642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1350f41e21f60fd637b41dbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad9b094dd66f4a6fe9656048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c32a7b81f8af0b3a9ddb4bd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the adaptations to technical progress that inserted or amended the cited Annex VI text: not in the archive; only the consolidated Dutch text of 1 July 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "99c5888f9040db18ae7f7643c71f80bad5cd3f8cffd03e387c6ba4df7ddd3cb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000008",
+      "inputSha256": "1d95d5b000bdd6100c8b807d49e09fa42c3fa84a45bf30145d01ac1937a61c6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says that weaker solutions fall under Skin Corr. 1B or Skin Irrit. 2 and Eye Irrit. 2 without a lower end. The entry gives limits only down to 10 %; it assigns none of these below that. The quantities state the ranges exactly, so the record as a whole is right.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Write \"solutions from 10 % to below 90 % fall under Skin Corr. 1B or Skin Irrit. 2 and Eye Irrit. 2\"."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 1(2), (3) and (5) of the same consolidated text take some substances and mixtures out of the Regulation, for example non-isolated intermediates, waste, and medicinal or cosmetic products in the finished state for the end user. The record does not mention this scope limit. It is general to the whole Regulation and does not make the entry-level statement wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one limitation that the exclusions of Article 1 are not worked out here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20035bb141b637cd61990ac6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77075f83365a9dd160d3df4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c25c74e4780efc778b0b1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the adaptations to technical progress that inserted or amended the cited Annex VI text: not in the archive; only the consolidated Dutch text of 1 July 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "1d95d5b000bdd6100c8b807d49e09fa42c3fa84a45bf30145d01ac1937a61c6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000018",
+      "inputSha256": "4b5f4fde54b747cf54cbc7d1d1129ac142d82fd56a441e5ba0730bd608999715",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 1(2), (3) and (5) of the same consolidated text take some substances and mixtures out of the Regulation, for example non-isolated intermediates, waste, and medicinal or cosmetic products in the finished state for the end user. The record does not mention this scope limit. It is general to the whole Regulation and does not make the entry-level statement wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one limitation that the exclusions of Article 1 are not worked out here."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0/text",
+          "explanation": "Case (b) follows the text of Annex VI 1.2.1, but it turns on the physical state in the acute inhalation test. In Annex VII table 1.1 no conversion by physical state is given for the dermal or oral acute toxicity phrases or for repeated exposure, and the marked categories of this entry are of that kind, so case (b) is unlikely to have effect here.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e6"
+          ],
+          "proposedCorrection": "Optionally note that case (b) concerns acute toxicity by inhalation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb987be49ca8c05e27a9e124",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-330a43472ee619578e11ded9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79f7772af4076829865cf708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1350f41e21f60fd637b41dbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the adaptations to technical progress that inserted or amended the cited Annex VI text: not in the archive; only the consolidated Dutch text of 1 July 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "4b5f4fde54b747cf54cbc7d1d1129ac142d82fd56a441e5ba0730bd608999715",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000022",
+      "inputSha256": "3934de2499ce021b0b5a43e969ab45d21f791acf0813235b3e05991681075498",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 1(2), (3) and (5) of the same consolidated text take some substances and mixtures out of the Regulation, for example non-isolated intermediates, waste, and medicinal or cosmetic products in the finished state for the end user. The record does not mention this scope limit. It is general to the whole Regulation and does not make the entry-level statement wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one limitation that the exclusions of Article 1 are not worked out here."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0/text",
+          "explanation": "Case (b) follows the text of Annex VI 1.2.1, but it turns on the physical state in the acute inhalation test. In Annex VII table 1.1 no conversion by physical state is given for the dermal or oral acute toxicity phrases or for repeated exposure, and the marked categories of this entry are of that kind, so case (b) is unlikely to have effect here.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e6"
+          ],
+          "proposedCorrection": "Optionally note that case (b) concerns acute toxicity by inhalation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b148c6b7779ee0d9efefa74b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5ec70f5fd825186d0da513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-600ea3beb8af4effb58c8811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1350f41e21f60fd637b41dbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the adaptations to technical progress that inserted or amended the cited Annex VI text: not in the archive; only the consolidated Dutch text of 1 July 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "3934de2499ce021b0b5a43e969ab45d21f791acf0813235b3e05991681075498",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000027",
+      "inputSha256": "26fcc8c7075bd33a15efd221e38114f7388da030c93a448097fef1d0dd17fc4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 1(2), (3) and (5) of the same consolidated text take some substances and mixtures out of the Regulation, for example non-isolated intermediates, waste, and medicinal or cosmetic products in the finished state for the end user. The record does not mention this scope limit. It is general to the whole Regulation and does not make the entry-level statement wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one limitation that the exclusions of Article 1 are not worked out here."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0/text",
+          "explanation": "Case (b) follows the text of Annex VI 1.2.1, but it turns on the physical state in the acute inhalation test. In Annex VII table 1.1 the harmful-by-inhalation phrase R20 gives Acute Tox. 4 for gas, vapour and dust or mist alike, and STOT RE 2 has no conversion by physical state, so case (b) is unlikely to have effect here.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e9"
+          ],
+          "proposedCorrection": "Optionally note that case (b) concerns acute toxicity by inhalation."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The archived row does print \"C2\". Reading it as Note C and Note 2 is an inference, openly stated. Section 1.1.3 lists no Note \"C2\", and neighbouring diisocyanate rows carry the same mark or \"2\".",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8be4534fe6ce0b48be67c07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-989f0445580c5d2358f7be1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eff35322a56eebebc2acec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1350f41e21f60fd637b41dbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a5e88047de7e6da52a8fab3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the adaptations to technical progress that inserted or amended the cited Annex VI text: not in the archive; only the consolidated Dutch text of 1 July 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "26fcc8c7075bd33a15efd221e38114f7388da030c93a448097fef1d0dd17fc4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000028",
+      "inputSha256": "20bd4c784db5a04ad305d7104fc2332fe2afaaf0ede0bf9a76b58f5ea2b640d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 1(2), (3) and (5) of the same consolidated text take some substances and mixtures out of the Regulation, for example non-isolated intermediates, waste, and medicinal or cosmetic products in the finished state for the end user. The record does not mention this scope limit. It is general to the whole Regulation and does not make the entry-level statement wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one limitation that the exclusions of Article 1 are not worked out here."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "Checked in the archived row: items [1] and [2] do pair the 2-methyl name with \"tolueen-2,4\" and the 4-methyl name with \"tolueen-2,6\". The record leaves the names UNKNOWN and identifies the items by EC and CAS number, which is the right bound.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8be4534fe6ce0b48be67c07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-989f0445580c5d2358f7be1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eff35322a56eebebc2acec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc725bdef10cab3ee3818411",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1350f41e21f60fd637b41dbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the adaptations to technical progress that inserted or amended the cited Annex VI text: not in the archive; only the consolidated Dutch text of 1 July 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "20bd4c784db5a04ad305d7104fc2332fe2afaaf0ede0bf9a76b58f5ea2b640d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000035",
+      "inputSha256": "11ac69a617f1ab8522e28a548932e41e94635465af610c22e7a8ebbbcdb251b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/exceptions/0/text",
+          "explanation": "Subtilisin is one example. Entries 647-005-00-X to 647-013-00-3 list further enzymes individually, such as ficin, papain, pepsin A, trypsin and chymotrypsin, with the same four classifications as this group entry.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 1(2), (3) and (5) of the same consolidated text take some substances and mixtures out of the Regulation, for example non-isolated intermediates, waste, and medicinal or cosmetic products in the finished state for the end user. The record does not mention this scope limit. It is general to the whole Regulation and does not make the entry-level statement wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one limitation that the exclusions of Article 1 are not worked out here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3670a1a7646ceff0bb6ab110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3088bf5be07762514bd70cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616b430d7c030629e3190d18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9293e0dff69ca68bbf12b1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7cb615b726d8647631b3f87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b9f418bcb893a143755623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the adaptations to technical progress that inserted or amended the cited Annex VI text: not in the archive; only the consolidated Dutch text of 1 July 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "11ac69a617f1ab8522e28a548932e41e94635465af610c22e7a8ebbbcdb251b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-95f954f3-206f-4115-b0aa-0eaccac81446",
+      "inputSha256": "997d466aacad9d051cafff8bdfa33a871c31f2cd366300a459a535d7958c3b95",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The record rightly says that the entries carrying this note were not listed. On its own it is a definition for reading other entries.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f547678badd7ce05d5b20e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a5e88047de7e6da52a8fab3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and of the adaptations to technical progress that inserted or amended the cited Annex VI text: not in the archive; only the consolidated Dutch text of 1 July 2026 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "997d466aacad9d051cafff8bdfa33a871c31f2cd366300a459a535d7958c3b95",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.2
+    }
+  ],
+  "notes": "Each revision was judged on its own text first; the earlier findings and the improvement result were read afterwards, so blind is false. The earlier MAJOR findings (meaning of the asterisk; concentration ranges of acetic acid; separately listed proteases; four notes in one record) are resolved by exact quotations. Besides the listed passages, Articles 1, 61 and 62 and Annex VII table 1.1 were read in the archived consolidated text."
+}
