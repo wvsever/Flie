@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b841106af29648cd1af11c07",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-rv3"
+  },
+  "baseCommit": "0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+  "startedAt": "2026-12-23T11:17:52Z",
+  "completedAt": "2026-12-23T11:25:27Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    }
+  ],
+  "assigned": [
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000001",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000002",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000005",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000006",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000011",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000018",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000023",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000024",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000027",
+    "lk-6f5f8594-9a7a-4e16-a4cf-000000000029"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000001",
+      "inputSha256": "9f20134d267e47eb56b64c3a815ab4d9c3e44bb04f729e3942f17ed52502e02c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row marks H373**. Under Annex VI 1.2.2 the double asterisk means the route of exposure could not be excluded from the general hazard statement. The quotation shows the mark but the record does not explain it.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The entry gives Aquatic Acute 1 and Aquatic Chronic 1 but no M-factor. Article 10(5) and Annex VI 1.1.2.3 then require the manufacturer, importer or downstream user to assign one from available data.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row carries Note 1, which concerns mixtures: concentrations are the weight percentage of the metallic element relative to the total weight of the mixture. The quotation shows only '1'; the record excludes mixture classification, so nothing claimed is wrong.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77162c2f852fa4276dc7b85b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-d7d0c19e82d84893d7ec086d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23fe088294906c4aaf26fd87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7cb615b726d8647631b3f87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. No asterisked category in the classification column. Negative scenario: a lead compound not listed by name falls under group entry 082-001-00-6, not this entry.",
+      "attestation": {
+        "propositionSha256": "9f20134d267e47eb56b64c3a815ab4d9c3e44bb04f729e3942f17ed52502e02c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000002",
+      "inputSha256": "8ac6636a302667c30e196589eb3bcf81bb3d6567acf181267b3f887975c2f00c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row marks H373**. Under Annex VI 1.2.2 the double asterisk means the route of exposure could not be excluded from the general hazard statement. The quotation shows the mark but the record does not explain it.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The entry gives Aquatic Acute 1 and Aquatic Chronic 1 but no M-factor. Article 10(5) and Annex VI 1.1.2.3 then require the manufacturer, importer or downstream user to assign one from available data.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row carries Note 1, which concerns mixtures: concentrations are the weight percentage of the metallic element relative to the total weight of the mixture. The quotation shows only '1'; the record excludes mixture classification, so nothing claimed is wrong.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77162c2f852fa4276dc7b85b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-d7d0c19e82d84893d7ec086d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23fe088294906c4aaf26fd87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7cb615b726d8647631b3f87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. The English name follows the quoted Dutch name and C.I. Pigment Yellow 34. Negative scenario: C.I. Pigment Red 104 has its own entry 082-010-00-5.",
+      "attestation": {
+        "propositionSha256": "8ac6636a302667c30e196589eb3bcf81bb3d6567acf181267b3f887975c2f00c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000005",
+      "inputSha256": "96841aa7ff1fed5f3b2ee5c3c3650e18d2a3c2bc3085c25a6f7cbeb3373d867c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The entry covers two identified items, [1] CAS 25637-99-4 and [2] CAS 3194-55-6. The title gives only the general name; the quotation and the condition preserve both.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cea57926a7940808d1a7a9e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-417b290c31b0b1ec98d3c608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-632c54df0ae16bd915835b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. No asterisk, note or specific concentration limit in the row. H361 is the general statement without an f or d suffix. Negative scenario: other brominated substances are not covered by this entry.",
+      "attestation": {
+        "propositionSha256": "96841aa7ff1fed5f3b2ee5c3c3650e18d2a3c2bc3085c25a6f7cbeb3373d867c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000006",
+      "inputSha256": "78f23d29849f46626ee04ae22806bca65e53564d0093c7b62ba66574911f7e28",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The recited classification carries an asterisk at Acute Tox. 3 (three times) but the record never says what it means. Annex VI 1.2.1 makes an asterisked category a minimum classification only: it does not apply where the manufacturer or importer has data leading to a more severe category (that category then applies) or where the Annex VII translation table refines it. Without this the record reads as a fixed classification; the generic instruction to check notes does not disclose it, because the asterisk rule is not one of the lettered or numbered notes.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that asterisked categories are minimum classifications under Annex VI 1.2.1, with both displacement cases, and cite p-d520f30170dc33374bf3e302.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row sets specific concentration limits (STOT SE 1; H370 at C >= 10 % and STOT SE 2; H371 at 3 % <= C < 10 %), which Annex VI 1.1.2.3 requires for classifying mixtures containing the substance. They appear only in the quotation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention that the entry has specific concentration limits for STOT SE and give both ranges, without classifying any mixture."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row marks H370 **. Under Annex VI 1.2.2 the double asterisk means the route of exposure could not be excluded from the general hazard statement. The quotation shows the mark but the record does not explain it.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cea57926a7940808d1a7a9e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-417b290c31b0b1ec98d3c608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-632c54df0ae16bd915835b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. The quotation is accurate; the defect is the undisclosed minimum-classification rule."
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000011",
+      "inputSha256": "3cf42533dfb958445d11750fbb6b374cf4c7c46a08731fa72f55e8526dcba6c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row carries Note D: the entry lists the substance in stabilised form, and a supplier marketing it non-stabilised must add 'non-stabilised' to the name on the label. The condition refers to notes only in general.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name Note D and cite p-930f6f0e953276d4233783d4."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f66e88a38b87ccfaa33a82d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-a754d0696ddf18e32dc23463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-918344d1e1052b16c654f146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. No asterisked category. Negative scenario: glycidyl acrylate has a separate entry, 607-117-00-1.",
+      "attestation": {
+        "propositionSha256": "3cf42533dfb958445d11750fbb6b374cf4c7c46a08731fa72f55e8526dcba6c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000018",
+      "inputSha256": "c4371b15ec2345f114728e9fa3e00ab0fa3de5956ed5027aa5ac1481cc00e56d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The recited classification carries an asterisk at Acute Tox. 4 (twice) but the record never says what it means. Annex VI 1.2.1 makes an asterisked category a minimum classification only: it does not apply where the manufacturer or importer has data leading to a more severe category (that category then applies) or where the Annex VII translation table refines it. Without this the record reads as a fixed classification; the generic instruction to check notes does not disclose it, because the asterisk rule is not one of the lettered or numbered notes.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that asterisked categories are minimum classifications under Annex VI 1.2.1, with both displacement cases, and cite p-d520f30170dc33374bf3e302.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-330a43472ee619578e11ded9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-79f7772af4076829865cf708",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. The quotation is accurate; the defect is the undisclosed minimum-classification rule. The preceding context passage was only partly included in the bundle and is not listed as read."
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000023",
+      "inputSha256": "48c27bb217bd51a552aa26ad432e4e45decc560e837bbbbd3591c63179a76073",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "'Isophoronediamine' does not occur in the quoted row, which names 3-aminomethyl-3,5,5-trimethylcyclohexylamine (EC 220-666-8, CAS 2855-13-2). The common name is an addition; the index number in the title still identifies the entry unambiguously.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use the entry's chemical name in the title and action, or mark the common name as an editorial synonym."
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row gives an oral ATE of 1 030 mg/kg body weight and a specific concentration limit for Skin Sens. 1A; H317 of C >= 0,001 %, both to be used for mixtures under Annex VI 1.1.2.3. They appear only in the quotation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention both values as harmonised values of the entry, without classifying any mixture."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff5ec70f5fd825186d0da513",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-b148c6b7779ee0d9efefa74b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-600ea3beb8af4effb58c8811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. No asterisked category. Negative scenario: other cycloaliphatic amines are not covered by this entry.",
+      "attestation": {
+        "propositionSha256": "48c27bb217bd51a552aa26ad432e4e45decc560e837bbbbd3591c63179a76073",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000024",
+      "inputSha256": "5e7c8a38df84fadeb9a1813b763bafa0314ab6f410659f9df7e7152600570ad5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The recited classification carries an asterisk at Acute Tox. 4 (three times) but the record never says what it means. Annex VI 1.2.1 makes an asterisked category a minimum classification only: it does not apply where the manufacturer or importer has data leading to a more severe category (that category then applies) or where the Annex VII translation table refines it. Without this the record reads as a fixed classification; the generic instruction to check notes does not disclose it, because the asterisk rule is not one of the lettered or numbered notes.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that asterisked categories are minimum classifications under Annex VI 1.2.1, with both displacement cases, and cite p-d520f30170dc33374bf3e302.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/evidence/0/quote",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The archived row reads 'Dg' where neighbouring rows have the signal word code 'Dgr'. The quotation follows the archive exactly; the record does not rely on the signal word.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-263771f7a993e4b22c7c20a6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-94ce94e870db7869295a5c0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-771e4eb23667a61a8fc17685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. The quotation is accurate; the defect is the undisclosed minimum-classification rule."
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000027",
+      "inputSha256": "ac24514cc86d3d4fdbc2d7c3950ea8e74789d132f3953ce950100a0c80e9e5c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The recited classification carries an asterisk at Acute Tox. 4 and STOT RE 2 but the record never says what it means. Annex VI 1.2.1 makes an asterisked category a minimum classification only: it does not apply where the manufacturer or importer has data leading to a more severe category (that category then applies) or where the Annex VII translation table refines it. Without this the record reads as a fixed classification; the generic instruction to check notes does not disclose it, because the asterisk rule is not one of the lettered or numbered notes.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that asterisked categories are minimum classifications under Annex VI 1.2.1, with both displacement cases, and cite p-d520f30170dc33374bf3e302.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row sets specific concentration limits (H319, H315 and H335 at C >= 5 %; H334 at C >= 0,1 %), and the final column 'C2' stands for Notes C and 2. Note 2 defines the isocyanate concentration as free monomer by weight of the mixture; Note C requires the label to say whether a specific isomer or an isomer mixture is supplied. The record names none of this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the specific limits and Notes C and 2, citing p-930f6f0e953276d4233783d4 and p-20a09a9fee64c7c5c3456f6c, without classifying any mixture."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row marks H373**. Under Annex VI 1.2.2 the double asterisk means the route of exposure could not be excluded from the general hazard statement. The quotation shows the mark but the record does not explain it.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-989f0445580c5d2358f7be1b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-e8be4534fe6ce0b48be67c07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eff35322a56eebebc2acec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. The entry covers four identified items [1] to [4], as the title's 'entries' suggests. The quotation is accurate; the main defect is the undisclosed minimum-classification rule."
+    },
+    {
+      "propositionId": "lk-6f5f8594-9a7a-4e16-a4cf-000000000029",
+      "inputSha256": "efcf8b901a3431673d9d359291e42e5c954204557542f9883adeb927e5f37437",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The recited classification carries an asterisk at Acute Tox. 3 but the record never says what it means. Annex VI 1.2.1 makes an asterisked category a minimum classification only: it does not apply where the manufacturer or importer has data leading to a more severe category (that category then applies) or where the Annex VII translation table refines it. Without this the record reads as a fixed classification; the generic instruction to check notes does not disclose it, because the asterisk rule is not one of the lettered or numbered notes. The asterisk in the concentration-limit column has its own meaning under the same point: former acute-toxicity limits could not be converted, so acute toxicity may need particular attention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that asterisked categories are minimum classifications under Annex VI 1.2.1, with both displacement cases, and cite p-d520f30170dc33374bf3e302.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The row sets specific concentration limits (Resp. Sens. 1; H334 and Skin Sens. 1; H317 at C >= 0,5 %) and carries Note 2, under which the isocyanate concentration is free monomer by weight of the mixture. The record names neither.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention both limits and Note 2, citing p-20a09a9fee64c7c5c3456f6c, without classifying any mixture."
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The table row names no actor. 'Substance classifier' is a paraphrase; Article 4(1) and 4(3) address manufacturers, importers and downstream users, and the row e1 alone does not support any actor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name manufacturers, importers and downstream users and cite Article 4 (p-d96e06a8aeaa6bdf07a449d1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "The action only says to 'consider' the entry. Article 4(3) is stronger: a substance covered by an Annex VI Part 3 entry is classified in accordance with that entry, and Title II self-classification remains only for hazard classes, differentiations, forms or physical states the entry does not cover. The record claims no obligation, so this understates rather than misstates the effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add Article 4(3) as evidence and state the binding effect and the residual Title II classification, or link a proposition that does.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-989f0445580c5d2358f7be1b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Entry row compared field by field with the quotation."
+        },
+        {
+          "passageId": "p-e8be4534fe6ce0b48be67c07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eff35322a56eebebc2acec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9b38ee938a2e45c57ef8d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448cc3f543ca53a8d02bfbe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d520f30170dc33374bf3e302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930f6f0e953276d4233783d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20a09a9fee64c7c5c3456f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission delegated acts amending CLP Annex VI, Table 3 that are not incorporated in the archived consolidation of 1 July 2026 (including acts adopted but not yet applicable): none is archived, so later changes to this entry were not checked.",
+        "Authentic Official Journal text of the act that inserted or last amended this Annex VI entry: not archived; only the informative Dutch consolidation was read."
+      ],
+      "notes": "Entry number, EC and CAS numbers, classification codes and version (consolidation 1 July 2026) match the archived row. The quotation is accurate; the main defect is the undisclosed minimum-classification rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0fe81de033cae4fab7fdeaca4080ea97050c04c3",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.7
+    }
+  ]
+}
