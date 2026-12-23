@@ -24,6 +24,17 @@ test('a supervisor reads the dust rules on a Flemish site only', async ({ browse
   await page.goto(`/sites/${HARBOUR}`);
   await expect(page.getByRole('heading', { name: 'Country and region' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Dust on site (Flanders)' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Excavated soil (Wallonia)' })).toHaveCount(0);
+
+  // The Walloon rules for excavated soil, once the company switched them on.
+  await page.route('**/regional-rules', (route) =>
+    route.fulfill({ json: { rules: ['walloon-soil'] } }),
+  );
+  await page.reload();
+  const soil = page.getByRole('region', { name: 'Excavated soil (Wallonia)' });
+  await soil.getByText('When these rules do not apply').click();
+  await expect(soil).toContainText('at most 20 m³ in total');
+  await expectNoAxeViolations(page);
 
   const context = await browser.newContext();
   const supervisor = await context.newPage();

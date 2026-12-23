@@ -82,6 +82,8 @@ export interface CompanyChoiceValues {
   /** Regional rules shown on a site's page, each its own choice (BC39, ADR 0093). */
   readonly regionalDust: boolean;
   readonly regionalDewatering: boolean;
+  readonly regionalWalloonSoil: boolean;
+  readonly regionalBrusselsSoil: boolean;
 }
 
 /** The six worker-screen choices, in page order; one card on the page holds them. */
@@ -177,6 +179,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   // Shown since ADR 0075, before the choice existed; a further rule starts off.
   regionalDust: true,
   regionalDewatering: false,
+  regionalWalloonSoil: false,
+  regionalBrusselsSoil: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -262,6 +266,10 @@ export function readChoiceValues(
   if (typeof dust !== 'boolean') return { ok: false, field: 'regionalDust' };
   const dewatering = body['regionalDewatering'] ?? current.regionalDewatering;
   if (typeof dewatering !== 'boolean') return { ok: false, field: 'regionalDewatering' };
+  const walloonSoil = body['regionalWalloonSoil'] ?? current.regionalWalloonSoil;
+  if (typeof walloonSoil !== 'boolean') return { ok: false, field: 'regionalWalloonSoil' };
+  const brusselsSoil = body['regionalBrusselsSoil'] ?? current.regionalBrusselsSoil;
+  if (typeof brusselsSoil !== 'boolean') return { ok: false, field: 'regionalBrusselsSoil' };
   return {
     ok: true,
     values: {
@@ -280,6 +288,8 @@ export function readChoiceValues(
       mobilityCount: mobility,
       regionalDust: dust,
       regionalDewatering: dewatering,
+      regionalWalloonSoil: walloonSoil,
+      regionalBrusselsSoil: brusselsSoil,
     },
   };
 }
@@ -310,10 +320,7 @@ export function changedCards(
     changed.push('economicNotice');
   if (before.diaryTemperature !== after.diaryTemperature) changed.push('diaryTemperature');
   if (before.mobilityCount !== after.mobilityCount) changed.push('mobilityCount');
-  if (
-    before.regionalDust !== after.regionalDust ||
-    before.regionalDewatering !== after.regionalDewatering
-  )
+  if (REGIONAL_RULE_FIELDS.some((field) => before[field] !== after[field]))
     changed.push('regionalRules');
   return changed;
 }
@@ -378,16 +385,30 @@ export function issuedInvoiceArchiveUntilSql(
 }
 
 /** The regional site rules Flie holds; each is shown only where its region and its choice allow. */
-export type RegionalRule = 'dust' | 'dewatering';
+export type RegionalRule = 'dust' | 'dewatering' | 'walloon-soil' | 'brussels-soil';
+
+export const REGIONAL_RULE_FIELDS = [
+  'regionalDust',
+  'regionalDewatering',
+  'regionalWalloonSoil',
+  'regionalBrusselsSoil',
+] as const satisfies readonly (keyof CompanyChoiceValues)[];
+
+const REGIONAL_RULES: Readonly<
+  Record<(typeof REGIONAL_RULE_FIELDS)[number], { rule: RegionalRule; region: string }>
+> = {
+  regionalDust: { rule: 'dust', region: 'flanders' },
+  regionalDewatering: { rule: 'dewatering', region: 'flanders' },
+  regionalWalloonSoil: { rule: 'walloon-soil', region: 'wallonia' },
+  regionalBrusselsSoil: { rule: 'brussels-soil', region: 'brussels' },
+};
 
 /** The rules a site's page shows; none while the site's region is not recorded. */
 export function regionalRulesFor(
   region: string | null,
-  choices: Pick<CompanyChoiceValues, 'regionalDust' | 'regionalDewatering'>,
+  choices: Pick<CompanyChoiceValues, (typeof REGIONAL_RULE_FIELDS)[number]>,
 ): readonly RegionalRule[] {
-  if (region !== 'flanders') return [];
-  const rules: RegionalRule[] = [];
-  if (choices.regionalDust) rules.push('dust');
-  if (choices.regionalDewatering) rules.push('dewatering');
-  return rules;
+  return REGIONAL_RULE_FIELDS.filter(
+    (field) => choices[field] && REGIONAL_RULES[field].region === region,
+  ).map((field) => REGIONAL_RULES[field].rule);
 }

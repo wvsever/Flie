@@ -26,12 +26,23 @@ describe('regional rules on a site', () => {
     await set('region', 'flanders');
     expect(await rules()).toEqual(['dust']);
 
-    const choose = async (regionalDust: boolean, regionalDewatering: boolean) => {
+    const choose = async (
+      regionalDust: boolean,
+      regionalDewatering: boolean,
+      regionalWalloonSoil = false,
+      regionalBrusselsSoil = false,
+    ) => {
       const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
       const saved = await call('/api/v1/company-choices', {
         method: 'PUT',
         cookie: admin,
-        body: { ...current, regionalDust, regionalDewatering },
+        body: {
+          ...current,
+          regionalDust,
+          regionalDewatering,
+          regionalWalloonSoil,
+          regionalBrusselsSoil,
+        },
       });
       expect(saved.status).toBe(200);
       return (await json<{ changes: { regionalRules: unknown } }>(saved)).changes.regionalRules;
@@ -44,6 +55,11 @@ describe('regional rules on a site', () => {
       await set('region', region);
       expect(await rules()).toEqual([]);
     }
+    await choose(false, true, true, true);
+    await set('region', 'wallonia');
+    expect(await rules()).toEqual(['walloon-soil']);
+    await set('region', 'brussels');
+    expect(await rules()).toEqual(['brussels-soil']);
     await set('region', 'flanders');
     await set('state', 'archived');
     expect(await rules()).toEqual([]);

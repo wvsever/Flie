@@ -3209,6 +3209,60 @@ export const pagesNl: PageMessages = {
     'De vergunning kan andere voorwaarden opleggen, en voor een bemaling die vóór 1 juli 2025 is vergund of gemeld, gelden soms andere data.',
   'siteWater.source':
     'VLAREM II, bijlage 1, rubriek 53 (versie vanaf 3 november 2026) en art. 5.53.6.1.1 tot 5.53.6.1.6 (vanaf 8 april 2025), zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie deelt niets in, legt niets vast en dient niets in.',
+  'siteSoil.jump': 'Uitgegraven grond',
+  'siteSoil.others':
+    'Er zijn nog andere uitzonderingen, bijvoorbeeld voor wegen, spoorwegen en grond uit een sanering.',
+  'siteSoil.wallonia.title': 'Uitgegraven grond (Wallonië)',
+  'siteSoil.wallonia.scope': 'Voor grond die op deze werf wordt uitgegraven en afgevoerd.',
+  'siteSoil.wallonia.free': 'Wanneer deze regels niet gelden',
+  'siteSoil.wallonia.small':
+    'Er gaat in totaal hoogstens 20 m³ grond van de werf, de site is niet verdacht en de herkomst is altijd aan te tonen.',
+  'siteSoil.wallonia.stays':
+    'De grond wordt op de site zelf hergebruikt, in een gebied met hetzelfde of een minder gevoelig gebruik, en de site is niet verdacht.',
+  'siteSoil.wallonia.check':
+    'Laat de kwaliteit van de grond controleren voor hij de werf verlaat, of in de vergunde installatie waar hij naartoe gaat. De bouwheer beslist welke van de twee en draagt de kosten.',
+  'siteSoil.wallonia.noCheck':
+    'Er is geen controle nodig als in totaal hoogstens 400 m³ een niet-verdachte site verlaat, naar een site met hetzelfde of een minder gevoelig gebruik.',
+  'siteSoil.wallonia.notify':
+    'Meld het grondverzet elektronisch voor het begint. Wie beslist waar de grond heen gaat en het vervoer regelt, doet dat.',
+  'siteSoil.wallonia.answer':
+    'Wacht op het vervoersdocument: binnen 24 uur voor een vergunde installatie of stortplaats, anders binnen twee dagen. Komt er ook na een herinnering geen antwoord, dan geldt het als geweigerd.',
+  'siteSoil.wallonia.transport':
+    'Elk voertuig heeft het vervoersdocument in twee exemplaren bij zich, met het uur van vertrek en aankomst. De vervoerder bewaart een ondertekend exemplaar minstens vijf jaar.',
+  'siteSoil.wallonia.end':
+    'Meld het einde van het grondverzet naar elke bestemming binnen acht werkdagen.',
+  'siteSoil.wallonia.pollution':
+    'Vind je verontreiniging, verwittig dan meteen de bouwheer, de exploitant of wie het terrein bewaakt. De site geldt dan als verdacht.',
+  'siteSoil.wallonia.cost':
+    'De offerte en de factuur vermelden de kosten van het grondbeheer; bij de factuur hoort een afschrift van de documenten.',
+  'siteSoil.wallonia.source':
+    'Besluit van de Waalse Regering van 5 juli 2018 over het beheer en de traceerbaarheid van grond, tekst bijgewerkt tot 17 juni 2026, zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie weet niet of een site verdacht is, en meldt en registreert niets.',
+  'siteSoil.brussels.title': 'Uitgegraven grond (Brussel)',
+  'siteSoil.brussels.scope':
+    'Voor grond die in of op de bodem wordt gebruikt: om terreinen op te vullen, te nivelleren, te stabiliseren of op te hogen, niet in een constructie.',
+  'siteSoil.brussels.free': 'Wanneer er geen technisch verslag nodig is',
+  'siteSoil.brussels.small':
+    'Er wordt in totaal minder dan 250 m³ uitgegraven op een perceel dat niet in de inventaris van de bodemtoestand staat, of enkel in categorie 1.',
+  'siteSoil.brussels.outside':
+    'De grond komt van buiten Brussel, bedraagt in totaal minder dan 250 m³ en vertoont geen aanwijzingen van verontreiniging.',
+  'siteSoil.brussels.report':
+    'Voor de grond wordt gebruikt, stelt een bodemverontreinigingsdeskundige een technisch verslag op. De geregistreerde grondbeheerorganisatie heeft 30 dagen om het goed te keuren of aanvullingen te vragen.',
+  'siteSoil.brussels.who':
+    'Het verslag is ten laste van de eerste houder van de grond: de opdrachtgever van de grondwerken of, bij gebrek daaraan, de aannemer die ervoor verantwoordelijk is.',
+  'siteSoil.brussels.registered':
+    'De opdrachtgever van het vervoer en de vervoerder zijn allebei ingeschreven bij een grondbeheerorganisatie.',
+  'siteSoil.brussels.declare':
+    'Geef het vervoer aan voor het begint, en ook hergebruik op hetzelfde perceel. De organisatie antwoordt binnen vijf dagen; wacht op haar toelating.',
+  'siteSoil.brussels.mix':
+    'Meng geen partijen van verschillende kwaliteit om ze bruikbaar te maken, en hou ze gescheiden in de vrachtwagen.',
+  'siteSoil.brussels.documents':
+    'De opdrachtgever van het vervoer bezorgt de traceerbaarheidsdocumenten binnen vijf dagen na elk transport aan de organisatie.',
+  'siteSoil.brussels.receipt':
+    'Waar de grond wordt gebruikt, bevestigt de eindgebruiker of diens aannemer binnen vijftien dagen de ontvangen hoeveelheden en het gebruik.',
+  'siteSoil.brussels.contract':
+    'De aanbestedings- of contractdocumenten bevatten clausules die deze regels waarborgen.',
+  'siteSoil.brussels.source':
+    'Brudalex (besluit van 1 december 2016), art. 4.9.1 tot 4.9.14, van kracht sinds 1 augustus 2025, zoals gelezen op 23 december 2026. Documenten elektronisch uitwisselen wordt verplicht op 13 augustus 2027. Niet gevalideerd door een specialist. Flie raadpleegt de inventaris van de bodemtoestand niet, en geeft niets aan en registreert niets.',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',
@@ -4048,8 +4102,10 @@ export const pagesNl: PageMessages = {
   'choices.regional.question': 'Welke regels toont een werf in haar gewest?',
   'choices.regional.dust': 'Vlaanderen: stof bij werken in openlucht',
   'choices.regional.dewatering': 'Vlaanderen: grondwater verlagen',
+  'choices.regional.walloonSoil': 'Wallonië: uitgegraven grond',
+  'choices.regional.brusselsSoil': 'Brussel: uitgegraven grond',
   'choices.regional.note':
-    'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd. Flie heeft hier nog geen regels voor Brussel of Wallonië.',
+    'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',
   'choices.diary.question': 'Wat biedt het werfdagboek aan?',
   'choices.diary.temperature':

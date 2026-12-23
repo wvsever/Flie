@@ -2603,8 +2603,10 @@ async function companyChoices(): Promise<{
     diaryTemperature: true,
     // The yearly kilometres on the daily travel page (BC35); off in a new installation.
     mobilityCount: true,
-    // The Flemish rules for lowering groundwater (BC39); off in a new installation.
+    // Every regional rule Flie holds (BC39); all but the dust rules are off in a new installation.
     regionalDewatering: true,
+    regionalWalloonSoil: true,
+    regionalBrusselsSoil: true,
     version: 0,
   });
 }

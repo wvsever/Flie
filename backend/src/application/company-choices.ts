@@ -72,6 +72,8 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   mobilityCount: view.mobilityCount,
   regionalDust: view.regionalDust,
   regionalDewatering: view.regionalDewatering,
+  regionalWalloonSoil: view.regionalWalloonSoil,
+  regionalBrusselsSoil: view.regionalBrusselsSoil,
 });
 
 export async function getCompanyChoices(

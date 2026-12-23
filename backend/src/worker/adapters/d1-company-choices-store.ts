@@ -59,6 +59,8 @@ interface Row {
   mobility_count_by: string | null;
   regional_dust: number;
   regional_dewatering: number;
+  regional_walloon_soil: number;
+  regional_brussels_soil: number;
   regional_rules_changed_at: string | null;
   regional_rules_by: string | null;
   version: number;
@@ -112,7 +114,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.diary_temperature, c.diary_temperature_changed_at,
            u9.display_name AS diary_temperature_by,
            c.mobility_count, c.mobility_count_changed_at, u10.display_name AS mobility_count_by,
-           c.regional_dust, c.regional_dewatering, c.regional_rules_changed_at,
+           c.regional_dust, c.regional_dewatering, c.regional_walloon_soil,
+           c.regional_brussels_soil, c.regional_rules_changed_at,
            u11.display_name AS regional_rules_by,
            c.version
          FROM company_choices c
@@ -162,6 +165,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       mobilityCount: row.mobility_count === 1,
       regionalDust: row.regional_dust === 1,
       regionalDewatering: row.regional_dewatering === 1,
+      regionalWalloonSoil: row.regional_walloon_soil === 1,
+      regionalBrusselsSoil: row.regional_brussels_soil === 1,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -212,6 +217,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.mobilityCount ? 1 : 0,
       values.regionalDust ? 1 : 0,
       values.regionalDewatering ? 1 : 0,
+      values.regionalWalloonSoil ? 1 : 0,
+      values.regionalBrusselsSoil ? 1 : 0,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -227,8 +234,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_expense_receipts, worker_time_off, worker_snags, worker_trips,
                  worker_materials, worker_signature, economic_notice_count,
                  economic_notice_advice, payment_years, diary_temperature,
-                 mobility_count, regional_dust, regional_dewatering, version, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+                 mobility_count, regional_dust, regional_dewatering, regional_walloon_soil,
+                 regional_brussels_soil, version, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -239,7 +247,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_snags = ?, worker_trips = ?, worker_materials = ?, worker_signature = ?,
                  economic_notice_count = ?, economic_notice_advice = ?, payment_years = ?,
                  diary_temperature = ?, mobility_count = ?,
-                 regional_dust = ?, regional_dewatering = ?,
+                 regional_dust = ?, regional_dewatering = ?, regional_walloon_soil = ?,
+                 regional_brussels_soil = ?,
                  version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -257,7 +266,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'workerSnags', ?, 'workerTrips', ?, 'workerMaterials', ?, 'workerSignature', ?,
                'economicNoticeCount', ?, 'economicNoticeAdvice', ?,
                'paymentYears', ?, 'diaryTemperature', ?, 'mobilityCount', ?,
-               'regionalDust', ?, 'regionalDewatering', ?)
+               'regionalDust', ?, 'regionalDewatering', ?,
+               'regionalWalloonSoil', ?, 'regionalBrusselsSoil', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

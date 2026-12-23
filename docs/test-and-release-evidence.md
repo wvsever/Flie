@@ -59,3 +59,4 @@
 | [EV-24728521-40eb-4fe9-a060-fa44f71fb1ca](test-and-release-evidence-details.md#ev-24728521-40eb-4fe9-a060-fa44f71fb1ca) | Structured invoice file (BC38) |
 | [EV-75514920-cc9b-4113-a1b8-74a4edf468c8](test-and-release-evidence-details.md#ev-75514920-cc9b-4113-a1b8-74a4edf468c8) | The year's kilometres towards the mobility day (BC35) |
 | [EV-cfedf0da-7c66-46d7-8e0a-109933d8b063](test-and-release-evidence-details.md#ev-cfedf0da-7c66-46d7-8e0a-109933d8b063) | Regional rules as company choices, and groundwater in Flanders (BC39) |
+| [EV-a17b6e7d-2985-4845-9c0a-542724ecb96b](test-and-release-evidence-details.md#ev-a17b6e7d-2985-4845-9c0a-542724ecb96b) | Excavated soil in Wallonia and Brussels as regional rules (BC39) |

@@ -28,6 +28,8 @@ const DEFAULTS = {
   mobilityCount: false,
   regionalDust: true,
   regionalDewatering: false,
+  regionalWalloonSoil: false,
+  regionalBrusselsSoil: false,
 };
 
 let admin = '';
@@ -175,6 +177,8 @@ describe('company choices (ADR 0045)', () => {
         mobilityCount: 0,
         regionalDust: 1,
         regionalDewatering: 0,
+        regionalWalloonSoil: 0,
+        regionalBrusselsSoil: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -197,6 +201,8 @@ describe('company choices (ADR 0045)', () => {
         mobilityCount: 0,
         regionalDust: 1,
         regionalDewatering: 0,
+        regionalWalloonSoil: 0,
+        regionalBrusselsSoil: 0,
       },
     ]);
   });

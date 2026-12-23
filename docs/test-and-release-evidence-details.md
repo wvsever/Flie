@@ -2874,3 +2874,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screen:** `claim-statement-rules.spec.ts`, `claim-statement.spec.ts` and `e-invoice.spec.ts` (the reference in the file, on the card, and when it cannot be read).
 - **Browser:** `tests/e2e/public-contract.spec.ts` on desktop and mobile with Axe: an item typed by hand, 20 m above the list, the claim's new amount and the document.
 - **Not covered:** the printed page itself, the e-invoice file with a contract reference against OpenPeppol's validation rules, and a specialist's or a native speaker's review.
+
+## EV-a17b6e7d-2985-4845-9c0a-542724ecb96b
+
+**Excavated soil in Wallonia and Brussels as regional rules (BC39)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0130. Hosted CI for the pull request is the authoritative result.
+
+- **Choice, region and access:** `backend/test/worker/regional-rules-api.test.ts` and `company-choices-api.test.ts`: each rule only in its own region and only when switched on.
+- **Screen:** `site-regional-rules.spec.ts` (both cards, no answer, a site without a region) and `company-choices.spec.ts`; `tests/e2e/site-dust.spec.ts` for the Walloon card, on desktop and mobile with Axe, with the server's answer as a stub.
+- **Text:** read by an AI against the two saved decrees. Not covered: a specialist's or a native speaker's review.

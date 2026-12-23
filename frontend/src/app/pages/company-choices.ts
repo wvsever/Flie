@@ -103,6 +103,8 @@ export interface CompanyChoices {
   /** Regional rules on a site's page (BC39); absent from an older server. */
   readonly regionalDust?: boolean;
   readonly regionalDewatering?: boolean;
+  readonly regionalWalloonSoil?: boolean;
+  readonly regionalBrusselsSoil?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -526,6 +528,24 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
                 />
                 <span>{{ i18n.t('choices.regional.dewatering') }}</span>
               </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalWalloonSoil"
+                  [checked]="draftWalloonSoil()"
+                  (change)="draftWalloonSoil.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.walloonSoil') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalBrusselsSoil"
+                  [checked]="draftBrusselsSoil()"
+                  (change)="draftBrusselsSoil.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.brusselsSoil') }}</span>
+              </label>
             </fieldset>
             <p class="muted small">{{ i18n.t('choices.regional.note') }}</p>
             <p class="muted small" data-changed>{{ changed('regionalRules') }}</p>
@@ -663,6 +683,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftMobility = signal(false);
   protected readonly draftDust = signal(true);
   protected readonly draftDewatering = signal(false);
+  protected readonly draftWalloonSoil = signal(false);
+  protected readonly draftBrusselsSoil = signal(false);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
   protected readonly receiptYears = signal<number | null>(null);
@@ -787,6 +809,8 @@ export class CompanyChoicesPage implements OnInit {
     this.draftMobility.set(choices.mobilityCount === true);
     this.draftDust.set(choices.regionalDust ?? true);
     this.draftDewatering.set(choices.regionalDewatering === true);
+    this.draftWalloonSoil.set(choices.regionalWalloonSoil === true);
+    this.draftBrusselsSoil.set(choices.regionalBrusselsSoil === true);
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
   }
@@ -825,6 +849,8 @@ export class CompanyChoicesPage implements OnInit {
           mobilityCount: this.draftMobility(),
           regionalDust: this.draftDust(),
           regionalDewatering: this.draftDewatering(),
+          regionalWalloonSoil: this.draftWalloonSoil(),
+          regionalBrusselsSoil: this.draftBrusselsSoil(),
           version: current.version,
         }),
       );

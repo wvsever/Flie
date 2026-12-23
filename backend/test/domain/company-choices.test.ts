@@ -35,6 +35,8 @@ describe('company choices', () => {
       mobilityCount: false,
       regionalDust: true,
       regionalDewatering: false,
+      regionalWalloonSoil: false,
+      regionalBrusselsSoil: false,
     });
   });
 
