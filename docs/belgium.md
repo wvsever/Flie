@@ -167,6 +167,7 @@ From the CIaO web service page, the REST documentation introduction and its Cham
 4. **Create the REST channel in Chaman.** Log in on behalf of the company and complete the technical contact. Add a web service account of type REST, name it, choose its permissions, upload the certificate and validate. Chaman shows the client id, `self_service_expeditor_X`.
 5. **Test in simulation.** The page says tests are run in simulation (`services-sim.socialsecurity.be`) and that production holds only real data. The token endpoint is production's, also for simulation (user manual 1.4, p. 7).
 6. **Configure Flie.** In the company's own installation, set `OFFICIAL_ID_KEY` and the adapter's settings ([deployment](deployment.md#official-attendance-settings)) with the client id and the key converted to PKCS #8. On the **Official identifiers** page, enter each worker's national number, the employer's enterprise number and each site's place of work.
+7. **Run the qualification.** Follow the [runbook](ciao-qualification.md), which tests each operation and writes the evidence.
 
 **Unknown; ask RSZ through the contact centre link on the CIaO web service page** (tracked as questions 1 to 4 in [questions for RSZ](questions-for-rsz.md#simulation-access-and-onboarding)):
 

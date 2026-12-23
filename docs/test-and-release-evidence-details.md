@@ -2432,3 +2432,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Browser:** `tests/e2e/obligation-inventory.spec.ts` and `tests/e2e/accessibility.spec.ts`, 30 tests on mobile and desktop Chromium passed: the page is found from **Obligations**, passes Axe in three languages, fits 320 CSS pixels, and sends supervisors and workers away.
 - **Size:** first download 299.29 kB of 300 kB, unchanged; the page is a lazy chunk of 85 kB, 24 kB compressed.
 - **Not covered:** a specialist's or a native speaker's review of the rows; physical phones.
+
+## EV-94649886-846b-4392-9a3b-c9d8c06aa7a4
+
+**CIaO qualification run (BC33)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, invented answers. **Nothing was sent to RSZ and no adapter is qualified.** Hosted CI for the pull request is the authoritative result.
+
+- **Tests:** `backend/test/integrations/ciao-qualification.test.ts`, 10 tests passed: reading only by default; every operation once and only to the simulation address; an unknown arrival stops the run; a lost departure is found and not sent again; no token or test data; later remarks; a pack without person, company, declaration, id or token.
+- **Command:** `npm run qualify:ciao` without settings made no request and wrote a pack with 14 of 14 cases *not run*.
+- **Not run:** every case against RSZ's simulation, for lack of a registered company's access.
