@@ -1,0 +1,657 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-8ab09e35-fee3-49a7-a2e0-359cd31919e2",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 880,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-c639aee8c61ef8a99578eb2d",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "startedAt": "2026-12-23T13:17:57Z",
+      "completedAt": "2026-12-23T13:23:33Z",
+      "assigned": [
+        "lk-5e88b252-3e1f-437a-9957-8d23cd37c313",
+        "lk-5eb64146-ae50-4668-8dc3-f6dac509f450",
+        "lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a",
+        "lk-60b6ea66-fabf-4ffb-88c5-7e124c7f3c58",
+        "lk-6384ae63-20f5-42c1-bdef-fa16c03fe4c7",
+        "lk-64bd4ada-54b1-41f7-bd1d-f1cd6fce5502",
+        "lk-6d01c539-7f20-4888-a7bf-45c678918023",
+        "lk-6e554dd8-f3b5-4a83-9ca0-a4bc619f272d",
+        "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+        "lk-891a6e0f-3ada-4667-88f5-aa5f16fddae7"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-5e88b252-3e1f-437a-9957-8d23cd37c313",
+          "inputSha256": "40ec29305f308b2523ffd133af3c5aa8774eac7a96d48d18095145035079dfdf",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The 'without prejudice' clause is borne out by sector rules in the same decree that the record does not link: e.g. art. 5.6.1.3.19 \u00a7 3 (version from 1 January 2025) requires a definitively decommissioned flammable-liquid tank to be emptied, cleaned and removed within 36 months, with an expert certificate.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name art. 5.6.1.3.19 \u00a7 3 (and its underground and dangerous-liquid counterparts) as examples of the more specific rules in the limitation.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8fd9bf1f5938e6455e0a5c59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "40ec29305f308b2523ffd133af3c5aa8774eac7a96d48d18095145035079dfdf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 4.1.6.3 and art. 3.1.1 \u00a7 1 read in full in the archive with neighbouring arts. 4.1.6.1-4.1.6.2 and 4.1.0.1; wording matches. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version."
+        },
+        {
+          "propositionId": "lk-5eb64146-ae50-4668-8dc3-f6dac509f450",
+          "inputSha256": "a47b5dd347003d212101316a21aced6dba420f0d391ea60980cf7124ee59c721",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins two independent transitional rules of section 6.5.7: art. 6.5.7.1 (tanks first filled before 1 August 1995 are existing tanks, exempt from the prohibition/distance and construction/installation rules; a replacement tank must meet the chapter except those rules) and art. 6.5.7.2 (underground installations put into use before 1 January 2025 keep their next control date, then follow the five-yearly periodicity of art. 6.5.5.1). They have different subjects, triggers and consequences.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e6",
+                "e7"
+              ],
+              "proposedCorrection": "Split into (1) art. 6.5.7.1 existing-tank exemption and replacement rule, and (2) art. 6.5.7.2 retained control date with the art. 6.5.5.1 periodicity.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation says force on 9 December 2026 was not verified; the archived consolidation of 13 December 2026 lists arts. 6.5.7.1 and 6.5.7.2 (01/01/2025 - ...) as current with no future version.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Update the limitation to the 13 December 2026 consolidation check.",
+              "rootCause": "STALE_NOTE"
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "Cross-reference to lk-deb5acad-1ee4-4256-906a-17370f0b9c32, which is no longer ACTIVE (SPLIT into successors).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Point to the successor records.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ad2057b3fb29f367f1e29850",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78498d83e9de3a3fd789bb48",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "a47b5dd347003d212101316a21aced6dba420f0d391ea60980cf7124ee59c721",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": true
+          },
+          "notes": "Arts. 6.5.1.1, 6.5.5.1, 6.5.7.1 and 6.5.7.2 read in full in the archive; quotes match. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version."
+        },
+        {
+          "propositionId": "lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a",
+          "inputSha256": "7a4b999bbbd60d6ec60b61630900cf668bd3786e34f645a7d85b24df2fe783bc",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Section 5.6.1 itself disapplies the filling-place rules for tanks first classified on 1 June 2015: art. 5.6.1.2.12 \u00a7 1 (underground tanks, version from 1 January 2025) and art. 5.6.1.3.18 \u00a7 1 (above-ground tanks, version from 23 February 2017) state that 'de bepalingen van deze afdeling betreffende ... het vulpunt en de vulplaats' do not apply to flammable-liquid tanks not classified before 1 June 2015 and classified in rubric 6.4 from that date. Art. 5.6.1.1.10, first subparagraph 6\u00b0, governs exactly the tanker standing place and filling zones, so the record states the duty without a material exception (the record itself says transitions were not checked). In addition arts. 5.6.1.2.11 \u00a7 2 and 5.6.1.3.17 \u00a7 2 exempt existing tanks (permitted on 1 January 1993 etc.) from the section's rules on the construction and installation of 'het vulpunt', whose reach over 6\u00b0 should be assessed.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add an exception citing arts. 5.6.1.2.12 \u00a7 1 and 5.6.1.3.18 \u00a7 1 (filling place and filling point rules not applicable to tanks newly classified from 1 June 2015; replacement tanks must comply), and state the existing-tank exemption of arts. 5.6.1.2.11 \u00a7 2 and 5.6.1.3.17 \u00a7 2 as to the filling point; replace the 'no transition found' timing note.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Force on 9 December 2026 said not verified; the 13 December 2026 consolidation lists art. 5.6.1.1.10 (01/01/2025 - ...) as current.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Update the limitation.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a4f55eb337eb0996be2c044a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58194de3c671807a6bd4c83c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f246dbecdaaa85efcb04bbb9",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 5.6.1.2.12 \u00a7 1 / art. 5.6.1.3.18 \u00a7 1, basis of finding f1"
+            },
+            {
+              "passageId": "p-0ff62a3fd331e5eebcc43b26",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "art. 5.6.1.2.12 \u00a7 1 / art. 5.6.1.3.18 \u00a7 1, basis of finding f1"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "7a4b999bbbd60d6ec60b61630900cf668bd3786e34f645a7d85b24df2fe783bc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 5.6.1.1.10 (all points), 5.6.1.1.1, 5.6.1.1.11, 5.6.1.2.11, 5.6.1.2.12, 5.6.1.3.17 and 5.6.1.3.18 read in the archive. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version."
+        },
+        {
+          "propositionId": "lk-60b6ea66-fabf-4ffb-88c5-7e124c7f3c58",
+          "inputSha256": "0ea08c5d1dd5410bd0b240e24e94f02270af842f5a8843220d630b0dd3ef5d80",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-807c9b4f2b37d04fbf5e4f9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-768b93a23df1679a7815870d",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "0ea08c5d1dd5410bd0b240e24e94f02270af842f5a8843220d630b0dd3ef5d80",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 4.1.5.3 and the art. 1.1.2 definition of 'toezichthouder' read; wording matches; art. 3.1.1 scope and 4.1.0.1 read. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version. No other ACTIVE record states art. 4.1.5.3."
+        },
+        {
+          "propositionId": "lk-6384ae63-20f5-42c1-bdef-fa16c03fe4c7",
+          "inputSha256": "624d9cdeb1d5891fa44df828ce7191423e9d46aee6910430dc48c3032968d8f8",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins several duties with different actors, triggers and recipients: (a) the expert's or technician's signed certificate and coloured label after a placement check or periodic inspection (art. 5.17.4.2.9); (b) the filling permissions and prohibitions by label colour, including the orange transition period and its exceptional extension (art. 5.17.4.2.10, first to third and sixth subparagraphs, fourth first sentence), addressed to anyone filling or having a tank filled; (c) the operator's duty to restore the installation and have it re-checked after a red label; and (d) the expert's duty to report a red label within fourteen days to the supervisor and, in water-catchment or protection zones, the drinking-water company.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10"
+              ],
+              "proposedCorrection": "Split into (1) certificate and label by the expert/technician; (2) filling rules by label colour with the orange period and extension; (3) operator restoration and re-check after a red label; (4) the expert's 14-day red-label report.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "Cross-references to lk-6fdadc6a-677f-4814-8051-e6d010cd6126 and lk-9ade937a-2bd6-4335-a24d-b09763fd62d7, which are no longer ACTIVE (SPLIT).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Point to their successor records.",
+              "rootCause": "STALE_NOTE"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Force on 9 December 2026 said not verified; the 13 December 2026 consolidation lists arts. 5.17.4.2.9 and 5.17.4.2.10 (01/01/2025 - ...) as current.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Update the limitation.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c2b1588c5d46554f59dd24b2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c7e271f764e626da1757b8b",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "624d9cdeb1d5891fa44df828ce7191423e9d46aee6910430dc48c3032968d8f8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": true
+          },
+          "notes": "Arts. 5.17.4.2.9 and 5.17.4.2.10 read in full in the archive; all quotes match. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version."
+        },
+        {
+          "propositionId": "lk-64bd4ada-54b1-41f7-bd1d-f1cd6fce5502",
+          "inputSha256": "5d096ef47e2e10b8c77f8d7868baab4d1c730d8b9001bff0494163afeb568994",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Art. 5.2.1.3 \u00a7 1 lists eight elements of the work plan; the record (title, evidence e2 and action) stops at 7\u00b0 and omits 8\u00b0 'de maatregelen voor het opvangen van storingen of ongewenste neveneffecten en het voorkomen van hinder', which is in the same cited passage p-38a324f8aa802bc1163b60f1. A work plan drafted from the record would lack a mandatory element.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Add 8\u00b0 (measures to deal with malfunctions or undesired side effects and to prevent nuisance) to the title, the e2 quote and the action.",
+              "rootCause": "EXTRACTION"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "Cross-reference to lk-120df18c-37da-4568-8a69-ca33f7962ca9, which is no longer ACTIVE (SPLIT into the art. 5.2.1.8 records).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Point to the successor records.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4df04e4cd69152610309d09e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-38a324f8aa802bc1163b60f1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7058f639a69dc8efcec5e4f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-35ade0d11276f3da02893ce9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-577faf214a349a9bf2fde6ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-516a3862efc1c268a557b9e6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5df3a91da09e0d979d427f31",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d962927103e28698ba772ae8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c9e0fb7c6da089eb59498de1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a44b7d484f6d8240892251d",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "5d096ef47e2e10b8c77f8d7868baab4d1c730d8b9001bff0494163afeb568994",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Arts. 5.2.1.1 and 5.2.1.3 read in full in the archive; rubric 2.2.2 a) and h), 2.3.2 f) and 2.3.3 b) checked in the archived annex 1 rubric file. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version."
+        },
+        {
+          "propositionId": "lk-6d01c539-7f20-4888-a7bf-45c678918023",
+          "inputSha256": "a929366470bf8a7dcdeab5b63f240beab5ae6a915bb89caafdc8aaa0ec3530e1",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "The record joins distinct rules of annex 5.17.7 point 1 with different actors and triggers: the operator's (or appointee's) yearly functional test of the overfill system; the determination, before each filling, of the maximum quantity that may be added with a level-measuring system available at the filling zone (a filling-operation duty); and design and setting requirements for the systems (functional check possible before filling, 95 %/98 % settings, independence of overfill system and level measurement), which address system builders and are also set by the articles (e.g. art. 5.6.1.1.10, 4\u00b0).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "proposedCorrection": "Split into (1) the yearly test by the operator or appointee (with the expert check at periodic inspection as context); (2) the pre-filling determination of the maximum quantity and level availability at the filling zone; (3) the design and setting requirements, cross-referenced to the articles that impose them.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-54ff44ac08f26944db24fb6e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f8b3198ac9d0c083b26ed41",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "a929366470bf8a7dcdeab5b63f240beab5ae6a915bb89caafdc8aaa0ec3530e1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": true
+          },
+          "notes": "Annex 5.17.7 point 1 and the start of point 2.1 read in full in the archive; quotes match. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version."
+        },
+        {
+          "propositionId": "lk-6e554dd8-f3b5-4a83-9ca0-a4bc619f272d",
+          "inputSha256": "a45e58feb3d9cd4cab5d299ad9151d9e490d4739d40b21518faa19e3bcafe64e",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions/2",
+              "explanation": "Art. 4.5.4.1 \u00a7 4 (indoor noise of existing class 1 or 2 installations sharing a wall or floor with inhabited rooms must approach the annex 2.2.2 guide values as closely as possible, using BAT, measured in inhabited rooms) applies 'onverminderd \u00a7\u00a7 1-3' and is an independent substantive duty with its own trigger and measurement, not a condition of the \u00a7\u00a7 1-3 remediation-plan procedure.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Split \u00a7 4 into its own record (with its measurement rule and its 1 August 1997 compliance date unless the permit says otherwise) and keep \u00a7\u00a7 1-3 with annexes 4.5.2 and 4.5.3 here.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "\u00a7 1 is triggered by a limited acoustic study showing an excess of the guide values of annex 4.5.4, 4.5.5 and/or annex 2.2.2; the record only says 'the guide values'.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name the three annexes."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4ce6a96f227813279c4c5d42",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d43225701d011130d74ead4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8448aba6c102db380061212",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21738c00dcb7662a02e1193b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1792b638f9a25af1c84645e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9a9ca853e71ca12902216ac6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8378bec699a701a62f7a188",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "a45e58feb3d9cd4cab5d299ad9151d9e490d4739d40b21518faa19e3bcafe64e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 4.5.4.1 \u00a7\u00a7 1-5 and the afdeling 4.5.4 heading read in the archive; annex quotes match the cited passages. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version."
+        },
+        {
+          "propositionId": "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+          "inputSha256": "1e9a27df207bf70831e94c03787622abf58f16bcbfb5f6a0d160fd142f568857",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "The exception restates the core rule of the ACTIVE record lk-ed48f3df-2489-4fbc-9cb6-2043bab37615 (art. 4.4.7.2.1, operator determines the category from 1 January 2014); not a full duplicate, since this record states the annex rows.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e8"
+              ],
+              "proposedCorrection": "Replace the restatement with a short cross-reference to lk-ed48f3df-2489-4fbc-9cb6-2043bab37615."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-fd355f6b8c5aa3b9e6eca6b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47a5a6205711e214ab9e730b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a670db8708e3fb17d08efb8",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "1e9a27df207bf70831e94c03787622abf58f16bcbfb5f6a0d160fd142f568857",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Art. 4.4.7.2.1 and annex 4.4.7.1 heading, sand rows and footnote 5 read in the archive; quotes match. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version."
+        },
+        {
+          "propositionId": "lk-891a6e0f-3ada-4667-88f5-aa5f16fddae7",
+          "inputSha256": "7546e16168d7b46fcb40c8cf401617e0f4e70a39a5bc420486b136d139775aa6",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Cross-reference to lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2, which is no longer ACTIVE; its successors are lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7 and lk-0b77502a-857e-4527-bca9-97f3298afdb3.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Point to the two successor records.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-36009889948c072c96281874",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ceb0f7949bf00cb15f622ca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da0278e595518f6e219a7467",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c4875976d2ba53a0357235c5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffcd7dc2ffd53049c7630b34",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette publications of the VLAREM II amending decrees: not read; currency rests on the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and the table of contents of flemish-vlarem-ii-1995-codex-2026-12-13)."
+          ],
+          "attestation": {
+            "propositionSha256": "7546e16168d7b46fcb40c8cf401617e0f4e70a39a5bc420486b136d139775aa6",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish VLAREM II environmental conditions bind a Belgian construction company that operates the covered installation (yard, depot, fuel or dangerous-liquid tank, waste or crushing installation) in the Flemish Region.",
+            "blind": false
+          },
+          "notes": "Annex 5.17.6 points 1-7 read in full in the archive; quotes match; arts. 5.6.1.2.5 \u00a7 3 and 5.17.4.2.5 \u00a7 3 make it binding. Compared with the table of contents of the archived Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13: the cited article versions are listed as current with no end date and no future version."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.9
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.2
+        }
+      ],
+      "notes": "Blind attested only for members not listed in knownReviewExposure; all members verified independently against the archived VLAREM II text."
+    }
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "createdAt": "2026-12-23T13:23:47Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
