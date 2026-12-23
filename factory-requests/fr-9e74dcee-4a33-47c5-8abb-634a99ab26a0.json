@@ -1,0 +1,1136 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9e74dcee-4a33-47c5-8abb-634a99ab26a0",
+  "sessionId": "claude-20261223-b29-rv5",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 815,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-302c7417eaa4ec2510c7fb16",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b29-rv5"
+      },
+      "baseCommit": "a6e52ca9f271bd012e63cb070922e967ca7250ec",
+      "startedAt": "2026-12-23T11:28:56Z",
+      "completedAt": "2026-12-23T11:34:13Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-machinery-directive-2006-42",
+          "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+        },
+        {
+          "sourceId": "eu-machinery-regulation-2023-1230",
+          "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+        }
+      ],
+      "assigned": [
+        "lk-2b19df80-e16a-4db8-9ac3-d0a3b7c1000a",
+        "lk-56a1e8d4-a8d1-42b7-9c3e-ace8f13b000c",
+        "lk-6adf1b07-73d2-48b6-9fa1-fc7ab2e1000b",
+        "lk-9b07c3da-a16b-46c8-8d3f-7c9e24b1000c",
+        "lk-9db02e7c-0c9d-4ad2-91b5-ade8b4e1000f",
+        "lk-b19a7d2c-a6c2-48f1-9bd3-d1e7a3b2000a",
+        "lk-c78e0d19-e16a-4db8-9ac3-d0a3b7c1000b",
+        "lk-d4c197ef-a8d1-42b7-9c3e-ace8f13b000a",
+        "lk-dfe819c2-73d2-48b6-9fa1-fc7ab2e1000c",
+        "lk-f8e23c19-a6c2-48f1-9bd3-d1e7a3b20009"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-2b19df80-e16a-4db8-9ac3-d0a3b7c1000a",
+          "inputSha256": "a1d27dc717a8d24e201afd2606808e359e68fd85e3f7f5fd13d98b0b93ca6eeb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "The instructions (and, where possible, the machine) must also describe how the specific protective devices are used (\"met een beschrijving van het gebruik ervan\"). The action only says that they are identified.",
+              "proposedCorrection": "Add \"with a description of their use\".",
+              "rootCause": "EXTRACTION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "The quotations name no responsible party. Article 5(1) places the duty on the manufacturer or its authorised representative. A designer who is not the manufacturer within Article 2(i) has no duty of its own.",
+              "proposedCorrection": "Actor: \"Manufacturer or authorised representative\", with Article 5(1)(a) as evidence.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-16a28afd3f696c8d86e21d8f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-20520b6d24ae42a35cadf1e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c0a365b109f5faf60889055",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "a1d27dc717a8d24e201afd2606808e359e68fd85e3f7f5fd13d98b0b93ca6eeb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-56a1e8d4-a8d1-42b7-9c3e-ace8f13b000c",
+          "inputSha256": "dc53fce8902c44c6860ba7b853c40f48ebf90073e5e5451364d11e01cb6ca278",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The quotations name no responsible party. Article 5(1) places the duty on the manufacturer or its authorised representative. A designer who is not the manufacturer within Article 2(i) has no duty of its own.",
+              "proposedCorrection": "Actor: \"Manufacturer or authorised representative\", with Article 5(1)(a) as evidence.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0e1800d9f796e8464e77d84d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-43266a902fd890552970d989",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-06b60c2787da4c26788d3313",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "dc53fce8902c44c6860ba7b853c40f48ebf90073e5e5451364d11e01cb6ca278",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-6adf1b07-73d2-48b6-9fa1-fc7ab2e1000b",
+          "inputSha256": "6b3bf76182d52549df26ce74dde762ebcc32b3c3d13707909130517d6b4e8c3f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The quotations name no responsible party. Article 5(1) places the duty on the manufacturer or its authorised representative. A designer who is not the manufacturer within Article 2(i) has no duty of its own.",
+              "proposedCorrection": "Actor: \"Manufacturer or authorised representative\", with Article 5(1)(a) as evidence.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-20520b6d24ae42a35cadf1e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4fea486ad3a55f0cdc6cd8c8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-16a28afd3f696c8d86e21d8f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "6b3bf76182d52549df26ce74dde762ebcc32b3c3d13707909130517d6b4e8c3f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-9b07c3da-a16b-46c8-8d3f-7c9e24b1000c",
+          "inputSha256": "a2b75a71ab2d7c959d49dc1986899fc5fafb6dfa7474a2c28a3179d69e266fc7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0/text",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "\"Certain circuits\" is given without the purposes that the text names as examples (holding parts in position, protecting information, lighting the interior). The exception therefore looks open-ended. The derogation also covers the preceding isolation requirement, which the record does not state.",
+              "proposedCorrection": "Extend e2 to the end of the sentence, add the example purposes and say that the derogation also covers the isolation rule.",
+              "rootCause": "EXTRACTION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The quotations name no responsible party. Article 5(1) places the duty on the manufacturer or its authorised representative. A designer who is not the manufacturer within Article 2(i) has no duty of its own.",
+              "proposedCorrection": "Actor: \"Manufacturer or authorised representative\", with Article 5(1)(a) as evidence.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-83e0879684a386f15cd6a26a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-06b60c2787da4c26788d3313",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cb9fcd940e7ce337e75082a",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "a2b75a71ab2d7c959d49dc1986899fc5fafb6dfa7474a2c28a3179d69e266fc7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-9db02e7c-0c9d-4ad2-91b5-ade8b4e1000f",
+          "inputSha256": "23c00b8e8fe9430198cd32fe7a89e8913ba1f26154ac1af8f0668a9aedac6a1e",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "The sentence straight after the quoted one adds a stricter case: where an operator can reach the danger zone before the risk from the hazardous functions has ceased, the guard must also have a locking device that keeps it closed and locked until that risk has ceased. The record presents interlocking with a stop command as sufficient, which is wrong for machines with run-down time.",
+              "proposedCorrection": "Add the guard-locking rule with evidence from p-05c46cf3ffe33895b5a4a6fe and p-ade0229d07a57ae0aa090f7e, or add a condition that limits this record to cases where the danger zone cannot be reached before the risk has ceased and link a separate record.",
+              "rootCause": "EXTRACTION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The quotations name no responsible party. Article 5(1) places the duty on the manufacturer or its authorised representative. A designer who is not the manufacturer within Article 2(i) has no duty of its own.",
+              "proposedCorrection": "Actor: \"Manufacturer or authorised representative\", with Article 5(1)(a) as evidence.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ade0229d07a57ae0aa090f7e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ac57ddd7dffb7bcd0f7ed3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ]
+        },
+        {
+          "propositionId": "lk-b19a7d2c-a6c2-48f1-9bd3-d1e7a3b2000a",
+          "inputSha256": "67ab4af1d1caddb6754f2a508a85bca76e9278af33707f5ca36f2ca62da98db8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The actor is correct under Article 5(1), but the quotations do not name it.",
+              "proposedCorrection": "Add Article 5(1)(a) as evidence for the actor.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0e7ae0c0332a0d8cab440d8a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b34c4e51d6670b2128d3835",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1a7a32eed2e834f69fb9d999",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "67ab4af1d1caddb6754f2a508a85bca76e9278af33707f5ca36f2ca62da98db8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c78e0d19-e16a-4db8-9ac3-d0a3b7c1000b",
+          "inputSha256": "37fd42d45f6be1fe4f01eb7f7ecb8a0525fd6fe98a42468e72904514e6278171",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "explanation": "Point 1.3.8.1 gives the types allowed for guards designed to protect against moving transmission parts. The action reads as a duty always to fit guards; under point 1.3.7 guards or protective devices are needed where contact risks remain after design.",
+              "proposedCorrection": "Write: \"Where guards are used against hazards from moving transmission parts, use fixed guards or interlocking movable guards\", and refer to point 1.3.7.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "The next sentence says that interlocking movable guards should be used where frequent access is expected. The record omits this selection rule.",
+              "proposedCorrection": "Add it as a recommendation (\"zouden ... moeten worden gebruikt\").",
+              "rootCause": "EXTRACTION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The quotations name no responsible party. Article 5(1) places the duty on the manufacturer or its authorised representative. A designer who is not the manufacturer within Article 2(i) has no duty of its own.",
+              "proposedCorrection": "Actor: \"Manufacturer or authorised representative\", with Article 5(1)(a) as evidence.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f5",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4c0a365b109f5faf60889055",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16a28afd3f696c8d86e21d8f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ac57ddd7dffb7bcd0f7ed3c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "37fd42d45f6be1fe4f01eb7f7ecb8a0525fd6fe98a42468e72904514e6278171",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d4c197ef-a8d1-42b7-9c3e-ace8f13b000a",
+          "inputSha256": "bb444c8b969c72606a2cb670a88eba8fda491b5f8a3229dd980be8f97f455717",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The next paragraph applies the safety objectives of Directive 73/23/EEC (low voltage) to machinery and leaves conformity assessment and placing on the market, as regards electrical hazards, solely to this Directive. The record does not mention this.",
+              "proposedCorrection": "Add the second paragraph of point 1.5.1 as evidence and a reference.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The quotations name no responsible party. Article 5(1) places the duty on the manufacturer or its authorised representative. A designer who is not the manufacturer within Article 2(i) has no duty of its own.",
+              "proposedCorrection": "Actor: \"Manufacturer or authorised representative\", with Article 5(1)(a) as evidence.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-43266a902fd890552970d989",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ade0229d07a57ae0aa090f7e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e1800d9f796e8464e77d84d",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "bb444c8b969c72606a2cb670a88eba8fda491b5f8a3229dd980be8f97f455717",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-dfe819c2-73d2-48b6-9fa1-fc7ab2e1000c",
+          "inputSha256": "73bbd74c51665c13a43a514343fc68493c0bbd4ed5418f302b7a371fdc93e1dc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The quotations name no responsible party. Article 5(1) places the duty on the manufacturer or its authorised representative. A designer who is not the manufacturer within Article 2(i) has no duty of its own.",
+              "proposedCorrection": "Actor: \"Manufacturer or authorised representative\", with Article 5(1)(a) as evidence.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-20520b6d24ae42a35cadf1e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4fea486ad3a55f0cdc6cd8c8",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-16a28afd3f696c8d86e21d8f",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-2cb9fcd940e7ce337e75082a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ],
+          "attestation": {
+            "propositionSha256": "73bbd74c51665c13a43a514343fc68493c0bbd4ed5418f302b7a371fdc93e1dc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f8e23c19-a6c2-48f1-9bd3-d1e7a3b20009",
+          "inputSha256": "5204da57290de499ae9551beb20afbf72ed55afe18ec290ba0cced4c7d2df29f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "explanation": "Point 1.2.1 has four cumulative requirements. The fourth, that reasonably foreseeable human error during operation must not lead to hazardous situations, stands at the start of the next passage (p-9b34c4e51d6670b2128d3835) and is missing. The record reads as a full list of the fault cases.",
+              "proposedCorrection": "Add the fourth requirement with evidence from p-9b34c4e51d6670b2128d3835.",
+              "rootCause": "EXTRACTION",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e2"
+              ],
+              "explanation": "The text says \"normale bedrijfsbelasting\" (normal operating load). The record says \"foreseeable operating loads\"; \"foreseeable\" belongs to the omitted human error requirement.",
+              "proposedCorrection": "Write \"withstand normal operating loads and external influences\".",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The actor is correct under Article 5(1), but the quotations do not name it.",
+              "proposedCorrection": "Add Article 5(1)(a) as evidence for the actor.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+              "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f5",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The archived Regulation (EU) 2023/1230 repeals Directive 2006/42/EC from 20 January 2027 (Article 51(2)) and applies from that date (Article 54). The record only says that the transition must be verified, so the known end date is missing.",
+              "proposedCorrection": "Add timing: \"Directive 2006/42/EC is repealed from 20 January 2027; see Regulation (EU) 2023/1230, Articles 51, 52 and 54\", with that evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5da66a28f104979cea5df6aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b34c4e51d6670b2128d3835",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aaf5961641093c7dc6fe1966",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-b8f648b0edf8a653a62b4d25",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0b6022b364b868c51102e32",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce9350e7bf822f5194d77b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26ead602469a1923ba8f064a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bd60525390b43d8906f5cfe8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a06daab11490f2b92f419673",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at a6e52ca9f271bd012e63cb070922e967ca7250ec",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.8
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at a6e52ca9f271bd012e63cb070922e967ca7250ec",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 3.9
+        }
+      ]
+    }
+  },
+  "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+  "createdAt": "2026-12-23T11:34:14Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
