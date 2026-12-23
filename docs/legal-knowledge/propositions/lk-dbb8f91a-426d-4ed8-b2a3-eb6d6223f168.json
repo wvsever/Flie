@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-dbb8f91a-426d-4ed8-b2a3-eb6d6223f168",
   "kind": "prohibition",
-  "title": "REACH Annex XVII entry 19: covered arsenic-treated wood in housing",
+  "title": "REACH Annex XVII entry 19(4)(d): wood treated with type C CCA may not be used in housing, whatever the purpose",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -35,37 +35,78 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Met arseenverbindingen behandeld hout dat vóór 30 september 2007 in de Gemeenschap in gebruik was of dat overeenkomstig punt 4 in de handel is gebracht, mag op zijn plaats blijven en verder worden gebruikt tot het einde van zijn levensduur."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-7ef7e4bc8a2a7ad4d2eb612c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "a) stoffen en mengsels voor de verduurzaming van hout mogen alleen worden gebruikt in industriële installaties die van vacuüm- of druktechnologie gebruikmaken om hout te impregneren, als het oplossingen van anorganische verbindingen van koper, chroom en arseen (CCA) van type C zijn en als zij toegelaten zijn overeenkomstig artikel 5, lid 1, van Richtlijn 98/8/EG. Aldus behandeld hout mag niet in de handel worden gebracht voordat het verduurzamingsmiddel volledig is gefixeerd;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-f4cac420ae39a5a34e8d4111",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "6. Met CCA van type C behandeld hout dat vóór 30 september 2007 in de Gemeenschap in gebruik was of overeenkomstig punt 4 in de handel is gebracht:\n— mag worden gebruikt of hergebruikt onder de in punt 4, onder b), c) en d), vermelde voorwaarden;\n— mag in de handel worden gebracht onder de in punt 4, onder b), c) en d), vermelde voorwaarden."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-f4cac420ae39a5a34e8d4111",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "7. De lidstaten mogen toestaan dat met andere typen CCA-oplossingen behandeld hout dat vóór 30 september 2007 in de Gemeenschap in gebruik was:\n— onder de in punt 4, onder b), c) en d), vermelde voorwaarden wordt gebruikt of hergebruikt;\n— onder de in punt 4, onder b), c) en d), vermelde voorwaarden in de handel wordt gebracht."
     }
   ],
   "actor": {
-    "text": "Users of the treated wood described in point 4(a).",
-    "evidenceIds": ["e1"]
+    "text": "Anyone using wood treated as described in point 4(a): impregnated in an industrial vacuum or pressure installation with a type C solution of inorganic copper, chromium and arsenic compounds (CCA).",
+    "evidenceIds": ["e1", "e4"]
   },
   "action": {
-    "text": "Do not use the covered treated wood for housing construction, regardless of purpose.",
+    "text": "May not use this treated wood in housing, whatever the purpose.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
-  "exceptions": [
+  "conditions": [
     {
-      "text": "Point 5 permits specified previously used or lawfully marketed wood to remain in place until end of life.",
-      "evidenceIds": ["e3"]
+      "text": "The wood was treated with type C CCA under point 4(a).",
+      "evidenceIds": ["e1", "e4"]
+    },
+    {
+      "text": "The ban also applies when type C CCA-treated wood that was in use in the Community before 30 September 2007, or was placed on the market under point 4, is used or reused: point 6 allows this only under the conditions of point 4(b), (c) and (d).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Wood treated with other CCA types and in use before 30 September 2007: use or reuse needs a Member State permission and is then subject to the same point 4(d) ban.",
+      "evidenceIds": ["e6"]
     }
   ],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "Point 5: wood treated with arsenic compounds that was in use in the Community before 30 September 2007, or was placed on the market under point 4, may stay in place and continue to be used until the end of its service life. This covers wood that stays where it is, not reuse elsewhere.",
+      "evidenceIds": ["e3", "e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "30 September 2007 is the reference date for wood already in use.",
+      "evidenceIds": ["e3", "e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Entry 19 points 4(d) and 5. Verify the precise treatment and other point 4 limitations; remaining in situ is not unrestricted reuse or new installation.",
-    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+    "Entry 19 point 4(d), first indent, with points 5 to 7. For wood treated with other types of CCA solution, Member States may allow use or reuse under the conditions of point 4(b), (c) and (d), which include this housing ban; whether Belgium gave that permission is unknown. The entry does not define housing (woningbouw). The general ban and the point 4 conditions are set out in record lk-59b040c6-11c0-4b9e-8ef2-e02a3b8c5a35. Other wood preservatives are not covered.",
+    "Article 67(1) separately exempts scientific research and development (record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840).",
+    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
+    "Correction of 23 December 2026: read in the archived Dutch consolidation of 22 June 2026 (version 069.002), which states that it has no legal force. The authentic Official Journal texts of the regulation and its amendments were not read."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "39d3d72f7345c6423491d899e9543f09998335f6775e7e5418d0676b83a3d061",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: entry 19 point 4(d) forbids using CCA type C treated wood (point 4(a)) for housing, and point 5 lets such wood already in use stay in place until the end of its life. This binds a construction company that builds or renovates homes; point 6 adds conditions for reuse, as the limitation says."
-  }
+  "review": null
 }
