@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5bd2588ca3a3f0bee9ba458b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "98fb66c5563993b4f28f65c13d29b124afebd745",
+  "startedAt": "2026-12-23T17:54:56Z",
+  "completedAt": "2026-12-23T17:54:56Z",
+  "assigned": [
+    "lk-12a93317-035f-45da-97e2-b21706992adc",
+    "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+    "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+    "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12a93317-035f-45da-97e2-b21706992adc",
+      "inputSha256": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+      "outputSha256": "e6c8d36bf486a71ed8ba20f518f5689d38d4b5a8f6ef0f10886c53bed7d5c07f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "Annual examination, registration certificate and certificate of success are separate duties with different triggers.",
+          "resolutionNote": "Split into lk-06319986-d9d2-478e-9801-56031a7073cc, lk-548d6bf0-d7a2-4387-b677-1254587288a7, lk-47371b15-8c5c-471f-9bbb-6e3bedd9fb17.",
+          "resolutionEvidence": [
+            "p-c69e80e0b357dccf5427faa9",
+            "p-88df21327b582f3c6df7a416"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The admission routes of art. 3, § 1 stood only in the limitations.",
+          "resolutionNote": "Now stated as a condition with quotations in lk-06319986-d9d2-478e-9801-56031a7073cc; the registration record distinguishes registration from admission.",
+          "resolutionEvidence": [
+            "p-c69e80e0b357dccf5427faa9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "resolution": "BOUNDED",
+          "explanation": "Current applicability was not verified to the assessment date.",
+          "resolutionNote": "The archived Justel copy and Gazette were compared again; Justel lists no amendment. Later amendments or errata outside the archive remain unverified and are stated as such in the limitations and in legalValidity.",
+          "resolutionEvidence": [
+            "p-3728ec2b5358a99326993861"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac447c49f46d5cd9ecf1655d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-06319986-d9d2-478e-9801-56031a7073cc",
+        "lk-548d6bf0-d7a2-4387-b677-1254587288a7",
+        "lk-47371b15-8c5c-471f-9bbb-6e3bedd9fb17"
+      ],
+      "unreadSources": [
+        "Any erratum or amendment of the Brussels government decree of 31 March 2017 after the archived Justel copy"
+      ]
+    },
+    {
+      "propositionId": "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+      "inputSha256": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+      "outputSha256": "49030bca4c9a32528762a5a422e8e1e6940cf3f3b956505c3ac2529d175bb576",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The minimum duration of the activity is a different rule from the issue of certificates.",
+          "resolutionNote": "Split into lk-c9a2b9dc-5a00-4aac-96f6-ca67f22cc222, lk-846e5e0e-67fc-4a53-9eba-8320ae359c37; the multi-day assessment of art. 8, § 1, 4° was added.",
+          "resolutionEvidence": [
+            "p-75afc7f5ea0733a8392447ae",
+            "p-7b942d8ef2f499bf175b2c02"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "resolution": "RESOLVED",
+          "explanation": "The transitional rule of art. 19 on the start of the period was missing.",
+          "resolutionNote": "Stated and quoted as a historical exception in lk-846e5e0e-67fc-4a53-9eba-8320ae359c37.",
+          "resolutionEvidence": [
+            "p-0f8ef8b8f8f1efb1529573a1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "resolution": "BOUNDED",
+          "explanation": "Later amendments and errata were not verified.",
+          "resolutionNote": "The archived Justel copy and Gazette were compared again; Justel lists no amendment. Later amendments or errata outside the archive remain unverified and are stated as such in the limitations and in legalValidity.",
+          "resolutionEvidence": [
+            "p-3728ec2b5358a99326993861"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75afc7f5ea0733a8392447ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c09771de859b43a1d18bf4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b942d8ef2f499bf175b2c02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-c9a2b9dc-5a00-4aac-96f6-ca67f22cc222",
+        "lk-846e5e0e-67fc-4a53-9eba-8320ae359c37"
+      ],
+      "unreadSources": [
+        "Any erratum or amendment of the Brussels government decree of 31 March 2017 after the archived Justel copy"
+      ]
+    },
+    {
+      "propositionId": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+      "inputSha256": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+      "outputSha256": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "resolution": "BOUNDED",
+          "explanation": "The Dutch text says 20 days and the French text 20 working days, without an authoritative resolution.",
+          "resolutionNote": "Both readings are kept, the difference is marked as unresolved and the record says that no deadline may be computed from it.",
+          "resolutionEvidence": [
+            "p-8eb81eccb9cea10ef83fe3c7",
+            "p-a6ab8d4e1896a9e6a5f322a3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "resolution": "BOUNDED",
+          "explanation": "Later amendments and errata were not verified.",
+          "resolutionNote": "The archived Justel copy and Gazette were compared again; Justel lists no amendment. Later amendments or errata outside the archive remain unverified and are stated as such in the limitations and in legalValidity.",
+          "resolutionEvidence": [
+            "p-3728ec2b5358a99326993861"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations described the 3-hour rule of another article, and the timing cited a rule on the ordinance that does not belong to art. 7.",
+          "resolutionNote": "Both removed.",
+          "resolutionEvidence": [
+            "p-8eb81eccb9cea10ef83fe3c7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any erratum or amendment of the Brussels government decree of 31 March 2017 after the archived Justel copy"
+      ]
+    },
+    {
+      "propositionId": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+      "inputSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+      "outputSha256": "8891da803384f3e7c384f0603576a52cff982aa7e093527f099234369aee0edb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 15, §§ 2, 3 and 4 are separate bookkeeping rules.",
+          "resolutionNote": "Split into lk-fe0bb588-3d85-4855-8405-cecc7ad414fc, lk-cc43b985-4ed8-4f02-b8c7-d4ff3bfe4fa7, lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7.",
+          "resolutionEvidence": [
+            "p-6737430bf320608acbe5bc5b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "resolution": "RESOLVED",
+          "explanation": "Missing: non-taxable price, return breakdown and period totals (§ 3, e and f), daily totals per seat and rate (§ 4), carrying totals forward and the cash-register rule (§ 2).",
+          "resolutionNote": "All added with quotations in the successors.",
+          "resolutionEvidence": [
+            "p-6737430bf320608acbe5bc5b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "resolution": "RESOLVED",
+          "explanation": "The separate entry must state the nature of the goods sold; the record did not say so.",
+          "resolutionNote": "Stated in title and action of lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7.",
+          "resolutionEvidence": [
+            "p-6737430bf320608acbe5bc5b"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "resolution": "RESOLVED",
+          "explanation": "The record gave the date of the amending decree instead of the start date of the EUR 500 threshold.",
+          "resolutionNote": "10 January 2026 stated and quoted from the Justel footnote in lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7.",
+          "resolutionEvidence": [
+            "p-fcf29c92ca91b2f2e2b0fe6c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e01e5c7df24997a8d99795fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399ff3d2e901e953c78d07f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f808d90113ec6067d56a1d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-fe0bb588-3d85-4855-8405-cecc7ad414fc",
+        "lk-cc43b985-4ed8-4f02-b8c7-d4ff3bfe4fa7",
+        "lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-9f830dee-c302-4007-9404-443cb0f28178 and validate.history fr-da3046dc-2874-4237-a749-8266a91bf506",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Three records split into eight, one corrected in place, after open findings of earlier initial and final reviews. New independent reviews are needed."
+}
