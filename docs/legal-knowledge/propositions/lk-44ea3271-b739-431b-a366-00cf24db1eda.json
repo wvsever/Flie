@@ -18,20 +18,33 @@
     }
   ],
   "actor": {
-    "text": "Premium beneficiary and Flemish Government",
+    "text": "Premium beneficiary, who makes the request; the Flemish Government, which can grant the extension",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "A multi-year premium agreement can be extended once for at most five years; submit a reasoned request and amended dossier before the agreement deadline.",
+    "text": "The Flemish Government can extend a multi-year premium agreement once, by at most five years. To that end the beneficiary sends the agency a reasoned request, in writing or through the designated digital platform, together with an amended premium dossier as meant in Article 11.4.3, second paragraph.",
     "evidenceIds": ["e1"]
   },
   "conditions": [],
   "exceptions": [],
-  "timing": [],
-  "quantities": [],
+  "timing": [
+    {
+      "text": "The request is sent before the execution period (uitvoeringstermijn) stated in the multi-year premium agreement expires.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "One extension, of at most five years.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "limitations": [
     "Draft reading of archived Article 11.4.5. (Codex version 1413764; publisher start 2020-12-15T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
-    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
+    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+    "The execution period is not the same as other terms in the agreement, such as the term for the final dossier (Articles 11.4.6 and 11.4.12), which can end later. The article sets no term for the decision and gives no right to an extension.",
+    "Negative scenario: a request sent after the execution period but before the term for the final dossier is too late under this article.",
+    "LR5 improvement 2026-12-23: the term before which the request must be made identified as the execution period, with the form and addressee of the request and the deciding authority (review claude-20261223-rv16b, package lp-b66b36060381a050959c1fb3)."
   ],
   "review": null
 }
