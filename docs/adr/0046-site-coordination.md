@@ -54,3 +54,14 @@ Status: accepted by the project owner on 6 December 2026 under [D-a7dc4e58-4870-
 
 An AI reading of `walloon-site-coordination-exemptions-decree-2015-07-16`, not legal advice ([fifth reading](../legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)). Despite its saved name, the Walloon government decree of 16 July 2015 approves the technical regulation of 20 March 2015 of the commission for the coordination of sites under, on or above roads or waterways, on the exemptions of arts. 10, 12 and 19 of the Walloon decree of 30 April 2009. That is road-works coordination (programming, coordination and execution authorisation of road works), not the safety and health coordination of the royal decree of 25 January 2001 that this ADR applies. The saved annex holds only a cross-reference ("Voor het reglement, zie: 2015-03-20/09"), not the exemptions. Nothing in this ADR cites it, and nothing changes; it belongs to the Walloon road-works side of [BC16](../belgian-construction-plan.md#ticket-bc16) and [BC27](../belgian-construction-plan.md#ticket-bc27).
 
+
+## Amendment: counting from the plan and the chain (23 December 2026)
+
+Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), as the first slice of [BC37](../belgian-construction-plan.md#ticket-bc37). It stores nothing new, reads only what an administrator may already read and changes no rule. Built locally with synthetic data; no migration. Not validated by a specialist.
+
+- **On request.** In the administrator's form, **Count from the plan and the chain** reads the plan for 36 weeks (four requests of 63 days) from the recorded first working day, or from today without one, and the chain of the site's project.
+- **What it counts, in the browser.** The first and last planned day on the site; the days with a shift; the most people whose shifts overlap at one moment; man-days, as one person on one day however long the shift; and the contractors in the chain, each company once and never the client.
+- **At least, never the total.** The plan holds only the company's own work planned so far, and the chain only the companies recorded. The card says so and asks the office to raise the figures.
+- **Taken over by a person.** **Fill in these figures** puts them in the form, keeping a first day already typed. Nothing is saved, and the advice does not change, until the administrator saves.
+
+Not built here: each risk activity's own planned days, annex II's items, a gap in the ready-to-start check, and other companies' crews in the counts.

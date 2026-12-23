@@ -2770,6 +2770,16 @@ export const pagesFr: PageMessages = {
   'coordination.risk.overpressure': 'Travaux en surpression',
   'coordination.risk.explosives': 'Utilisation d’explosifs',
   'coordination.risk.heavy-prefabricated': 'Montage ou démontage d’éléments préfabriqués lourds',
+  'coordination.count.button': 'Compter à partir du planning et de la chaîne',
+  'coordination.count.plan':
+    'Planifié ici du {from} au {to} : {days} jours de travail, au plus {peak} personnes en même temps, {manDays} hommes-jours.',
+  'coordination.count.noPlan': 'Rien n’est planifié ici dans les 36 semaines à partir du {date}.',
+  'coordination.count.chain': 'Entrepreneurs dans la chaîne du projet : {count}.',
+  'coordination.count.noChain': 'Aucun entrepreneur n’est enregistré dans la chaîne du projet.',
+  'coordination.count.hint':
+    'Ceci ne compte que ce qui est déjà dans Flie. Augmentez les chiffres pour les travaux et équipes pas encore planifiés.',
+  'coordination.count.take': 'Reprendre ces chiffres',
+  'coordination.count.taken': 'Repris ci-dessous. Corrigez-les et enregistrez.',
   'coordination.save': 'Enregistrer',
   'coordination.saved': 'Enregistré.',
   'coordination.person': 'Coordinateur dans Flie (facultatif)',
@@ -3570,6 +3580,37 @@ export const pagesFr: PageMessages = {
   'withholdingProposal.rates':
     'Taux version {version}, d’après des textes lus jusqu’au {day}. Aucun spécialiste ne les a validés.',
   'inventory.link': 'Toutes les obligations et ce que Flie couvre',
+  'agreements.title': 'Conventions collectives de travail',
+  'agreements.linkHint':
+    'les conventions derrière les montants et dates de Flie, et depuis quand elles lient',
+  'agreements.back': 'Paramètres',
+  'agreements.intro':
+    'Les conventions de la construction (commission paritaire 124) derrière les montants et dates que Flie propose, et depuis quand chacune lie.',
+  'agreements.never':
+    'Cette liste n’est pas complète et aucun spécialiste ne l’a vérifiée. Votre secrétariat social sait quelles conventions s’appliquent à votre entreprise.',
+  'agreements.used': 'Utilisées par Flie',
+  'agreements.unused': 'Dans la liste, pas encore utilisées par Flie',
+  'agreements.number': 'N° {number}/CO/124 du {date}',
+  'agreements.changes': 'Modifie le n° {number}/CO/124.',
+  'agreements.state.not-yet': 'Pas encore en vigueur',
+  'agreements.state.in-force': 'En vigueur',
+  'agreements.state.ending': 'Expire bientôt',
+  'agreements.state.ended': 'Expirée',
+  'agreements.runs': 'Court du {from} au {until}.',
+  'agreements.runsOpen': 'Court à partir du {from}, sans date de fin.',
+  'agreements.followed': 'Suivie par le n° {number}/CO/124.',
+  'agreements.successorUnknown':
+    'Successeur inconnu : vérifiez auprès de votre secrétariat social.',
+  'agreements.binds.decree':
+    'Lie tous les employeurs de la CP 124 à partir du {from} : arrêté royal du {signed}, Moniteur belge du {published}.',
+  'agreements.binds.noDecree': 'Arrêté royal la rendant obligatoire pour tous : inconnu.',
+  'agreements.binds.notice':
+    'Sans cet arrêté, elle lie les employeurs non membres des organisations signataires à partir du {from}, sauf clause contraire écrite d’un contrat individuel : avis au Moniteur belge du {published}.',
+  'agreements.binds.noNotice': 'Date de l’avis au Moniteur belge : inconnue.',
+  'agreements.usedIn': 'Utilisée dans',
+  'agreements.law':
+    'Calcul des dates : loi du 5 décembre 1968, art. 25, 26, 31 et 32. Un arrêté royal rétroagit au début de la convention, au plus un an avant sa publication. Un avis compte quinze jours après sa publication.',
+  'agreements.version': 'Liste version {number} du {date}.',
   'inventory.title': 'Les obligations et ce que Flie couvre',
   'inventory.hint':
     'Les obligations qu’une entreprise de construction belge peut rencontrer, avec ce que Flie fait pour chacune. Ce qui n’est pas couvert reste à votre charge.',

@@ -19,6 +19,7 @@ const SCREENS: Readonly<
       // Economic unemployment in PC 124 (BC42 Part A, ADR 0064).
       '/plan/economic-unemployment',
       '/obligations/inventory',
+      '/settings/agreements',
       '/timesheets',
       '/sites',
       `/sites/${HARBOUR}`,

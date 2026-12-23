@@ -2734,6 +2734,16 @@ export const pagesNl: PageMessages = {
   'coordination.risk.explosives': 'Gebruik van springstoffen',
   'coordination.risk.heavy-prefabricated':
     'Montage of demontage van zware geprefabriceerde elementen',
+  'coordination.count.button': 'Tellen uit de planning en de keten',
+  'coordination.count.plan':
+    'Hier gepland van {from} tot en met {to}: {days} werkdagen, hoogstens {peak} mensen tegelijk, {manDays} mandagen.',
+  'coordination.count.noPlan': 'Hier is niets gepland in de 36 weken vanaf {date}.',
+  'coordination.count.chain': 'Aannemers in de keten van het project: {count}.',
+  'coordination.count.noChain': 'In de keten van het project staan geen aannemers.',
+  'coordination.count.hint':
+    'Dit telt alleen wat nu in Flie staat. Verhoog de cijfers voor werk en ploegen die nog niet gepland zijn.',
+  'coordination.count.take': 'Deze cijfers invullen',
+  'coordination.count.taken': 'Hieronder ingevuld. Verbeter ze en sla op.',
   'coordination.save': 'Opslaan',
   'coordination.saved': 'Opgeslagen.',
   'coordination.person': 'Coördinator in Flie (optioneel)',
@@ -3530,6 +3540,36 @@ export const pagesNl: PageMessages = {
   'withholdingProposal.rates':
     'Tarieven versie {version}, uit teksten gelezen tot {day}. Geen specialist heeft ze gevalideerd.',
   'inventory.link': 'Alle verplichtingen en wat Flie dekt',
+  'agreements.title': 'Collectieve arbeidsovereenkomsten',
+  'agreements.linkHint': 'de cao’s achter de bedragen en data van Flie, en vanaf wanneer ze binden',
+  'agreements.back': 'Instellingen',
+  'agreements.intro':
+    'De cao’s van de bouw (paritair comité 124) achter de bedragen en data die Flie voorstelt, en vanaf wanneer elke cao bindt.',
+  'agreements.never':
+    'Deze lijst is niet volledig en geen specialist heeft ze nagekeken. Je sociaal secretariaat weet welke cao’s voor je bedrijf gelden.',
+  'agreements.used': 'Gebruikt door Flie',
+  'agreements.unused': 'In de lijst, nog niet gebruikt door Flie',
+  'agreements.number': 'Nr. {number}/CO/124 van {date}',
+  'agreements.changes': 'Wijzigt nr. {number}/CO/124.',
+  'agreements.state.not-yet': 'Nog niet van kracht',
+  'agreements.state.in-force': 'Van kracht',
+  'agreements.state.ending': 'Loopt binnenkort af',
+  'agreements.state.ended': 'Afgelopen',
+  'agreements.runs': 'Loopt van {from} tot en met {until}.',
+  'agreements.runsOpen': 'Loopt vanaf {from}, zonder einddatum.',
+  'agreements.followed': 'Opgevolgd door nr. {number}/CO/124.',
+  'agreements.successorUnknown': 'Opvolger niet bekend: vraag het na bij je sociaal secretariaat.',
+  'agreements.binds.decree':
+    'Bindt elke werkgever van PC 124 vanaf {from}: koninklijk besluit van {signed}, Belgisch Staatsblad van {published}.',
+  'agreements.binds.noDecree':
+    'Koninklijk besluit dat de cao algemeen verbindend maakt: niet bekend.',
+  'agreements.binds.notice':
+    'Zonder dat besluit bindt ze werkgevers buiten de ondertekenende organisaties vanaf {from}, tenzij een individuele arbeidsovereenkomst er schriftelijk van afwijkt: bericht in het Belgisch Staatsblad van {published}.',
+  'agreements.binds.noNotice': 'Datum van het bericht in het Belgisch Staatsblad: niet bekend.',
+  'agreements.usedIn': 'Gebruikt in',
+  'agreements.law':
+    'Zo berekent Flie de data: wet van 5 december 1968, art. 25, 26, 31 en 32. Een koninklijk besluit werkt terug tot het begin van de cao, hoogstens één jaar vóór de bekendmaking. Een bericht telt vanaf vijftien dagen erna.',
+  'agreements.version': 'Lijst versie {number} van {date}.',
   'inventory.title': 'Verplichtingen en wat Flie dekt',
   'inventory.hint':
     'De verplichtingen die een Belgisch bouwbedrijf kan tegenkomen, met wat Flie voor elk doet. Wat niet gedekt is, blijft uw eigen taak.',

@@ -1842,3 +1842,17 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC34, BC3.
 
 **Owning detail** — [ADR 0073](adr/0073-proposed-withholding.md).
+
+## D-0cf2a34e-8154-45de-aa4c-571959003a1e
+
+**BC30, first slice: a shipped list of the collective agreements behind Flie's figures**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), within what the owner accepted in [D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776).
+
+**Decision and reason** — Twenty PC 124 agreements ship as code, each read in a text saved in `legal-sources/`. The browser works out from when each binds (Act of 5 December 1968, arts. 25, 26, 31 and 32) and warns 90 days before one ends. A repository check looks every number and date up in the saved text, so an entry cannot rest on memory. Nothing is stored and nothing is blocked.
+
+**Alternatives considered** — A table each company fills in; storing the "binds from" date; fetching agreements from FOD WASO.
+
+**Affected tickets** — BC30, BC35, BC5.
+
+**Owning detail** — [ADR 0074](adr/0074-collective-agreement-sources.md).

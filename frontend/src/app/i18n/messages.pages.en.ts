@@ -2697,6 +2697,16 @@ export const pagesEn = {
   'coordination.risk.overpressure': 'Work under overpressure',
   'coordination.risk.explosives': 'Use of explosives',
   'coordination.risk.heavy-prefabricated': 'Assembling or dismantling heavy prefabricated elements',
+  'coordination.count.button': 'Count from the plan and the chain',
+  'coordination.count.plan':
+    'Planned here from {from} to {to}: {days} working days, at most {peak} people at the same time, {manDays} man-days.',
+  'coordination.count.noPlan': 'Nothing is planned here in the 36 weeks from {date}.',
+  'coordination.count.chain': 'Contractors in the project’s chain: {count}.',
+  'coordination.count.noChain': 'No contractors are recorded in the project’s chain.',
+  'coordination.count.hint':
+    'This counts only what is in Flie so far. Raise the figures for work and crews not planned yet.',
+  'coordination.count.take': 'Fill in these figures',
+  'coordination.count.taken': 'Filled in below. Correct them and save.',
   'coordination.save': 'Save',
   'coordination.saved': 'Saved.',
   'coordination.person': 'Coordinator in Flie (optional)',
@@ -3470,6 +3480,36 @@ export const pagesEn = {
   'withholdingProposal.rates':
     'Rates version {version}, from texts read up to {day}. No specialist has validated them.',
   'inventory.link': 'All obligations and what Flie covers',
+  'agreements.title': 'Collective agreements',
+  'agreements.linkHint': 'the agreements behind Flie’s figures and dates, and from when they bind',
+  'agreements.back': 'Settings',
+  'agreements.intro':
+    'The construction agreements (joint committee 124) behind the figures and dates Flie suggests, and from when each one binds.',
+  'agreements.never':
+    'This list is not complete and no specialist has checked it. Your social secretariat knows which agreements apply to your company.',
+  'agreements.used': 'Used by Flie',
+  'agreements.unused': 'Listed, not used by Flie yet',
+  'agreements.number': 'No. {number}/CO/124 of {date}',
+  'agreements.changes': 'Changes no. {number}/CO/124.',
+  'agreements.state.not-yet': 'Not in force yet',
+  'agreements.state.in-force': 'In force',
+  'agreements.state.ending': 'Ends soon',
+  'agreements.state.ended': 'Ended',
+  'agreements.runs': 'Runs from {from} to {until}.',
+  'agreements.runsOpen': 'Runs from {from}, without an end date.',
+  'agreements.followed': 'Followed by no. {number}/CO/124.',
+  'agreements.successorUnknown':
+    'Successor not known: check the date with your social secretariat.',
+  'agreements.binds.decree':
+    'Binds every PC 124 employer from {from}: royal decree of {signed}, Belgian Gazette of {published}.',
+  'agreements.binds.noDecree': 'Royal decree making it binding on everyone: not known.',
+  'agreements.binds.notice':
+    'Without that decree it binds employers outside the signing organisations from {from}, unless a written individual contract says otherwise: notice in the Belgian Gazette of {published}.',
+  'agreements.binds.noNotice': 'Notice date in the Belgian Gazette: not known.',
+  'agreements.usedIn': 'Used in',
+  'agreements.law':
+    'How the dates are worked out: Act of 5 December 1968, arts. 25, 26, 31 and 32. A royal decree works back to the start of the agreement, at most one year before its publication. A notice counts from fifteen days after it.',
+  'agreements.version': 'List version {number} of {date}.',
   'inventory.title': 'Obligations and what Flie covers',
   'inventory.hint':
     'The obligations a Belgian construction company can meet, with what Flie does about each. What is not covered stays your own job.',
