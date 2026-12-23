@@ -13,8 +13,14 @@ import { hasPermission } from '../domain/roles';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
+
+/** A region whose rule for a new indoor gas installation the checklist shows (BC40). */
+export type GasRegion = 'flanders' | 'wallonia' | 'brussels';
 
 export interface ProjectCertificateStore {
+  /** The regions recorded on the project's active sites, once each. */
+  siteRegions(projectId: string): Promise<GasRegion[]>;
   /** The project's lines, by kind and name. */
   list(projectId: string): Promise<ProjectCertificate[]>;
   get(id: string): Promise<ProjectCertificate | null>;
@@ -31,6 +37,7 @@ export interface ProjectCertificateStore {
 export interface ProjectCertificateDeps {
   readonly certificates: ProjectCertificateStore;
   readonly store: Pick<SiteStore, 'getProject'>;
+  readonly choices: CompanyChoicesStore;
   readonly clock: { now(): string };
 }
 
@@ -45,12 +52,16 @@ export async function listCertificates(
   deps: ProjectCertificateDeps,
   actor: Actor | null,
   projectId: string,
-): Promise<Result<{ certificates: ProjectCertificate[] }>> {
+): Promise<Result<{ certificates: ProjectCertificate[]; gasRegions: GasRegion[] }>> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
   if (!UUID.test(projectId) || (await deps.store.getProject(projectId)) === null)
     return fail({ kind: 'not-found' });
-  return ok({ certificates: await deps.certificates.list(projectId) });
+  const { regionalGasProof } = await currentChoices(deps.choices);
+  return ok({
+    certificates: await deps.certificates.list(projectId),
+    gasRegions: regionalGasProof ? await deps.certificates.siteRegions(projectId) : [],
+  });
 }
 
 /** Adds one line. The browser chooses the id, so a repeated request returns the same one. */

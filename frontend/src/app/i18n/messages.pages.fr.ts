@@ -1407,6 +1407,21 @@ export const pagesFr: PageMessages = {
   'certificates.removed': 'Supprimé : {name}.',
   'certificates.named': '{kind} : {label}',
   'certificates.taken': 'Ce document est déjà enregistré. Supprimez-le d’abord pour le corriger.',
+  'certificates.gas.title': 'Nouvelle installation de gaz',
+  'certificates.gas.flanders':
+    'Flandre : avant la mise en service d’une installation intérieure entièrement ou partiellement neuve, l’utilisateur du réseau remet au gestionnaire de réseau une attestation de conformité. Elle montre que l’installation répond aux normes NBN en vigueur. L’arrêté ne dit pas qui l’établit.',
+  'certificates.gas.flanders.source':
+    'Arrêté du gouvernement flamand du 29 mai 2026, art. 72, en vigueur depuis le 26 juillet 2026',
+  'certificates.gas.wallonia':
+    'Wallonie : l’installateur remet au gestionnaire de réseau une déclaration de conformité avec un schéma de l’installation. Un organisme de contrôle agréé la valide par un rapport après un contrôle sur place. Le gestionnaire ne demande pas ce rapport si un installateur habilité a réalisé les travaux.',
+  'certificates.gas.wallonia.source':
+    'Arrêté du gouvernement wallon du 12 juillet 2007, art. 98, § 3',
+  'certificates.gas.brussels':
+    'Bruxelles : avant la mise en service du point d’accès, l’utilisateur du réseau remet au gestionnaire de réseau un rapport d’un installateur habilité ou d’un organisme de contrôle agréé. Il montre que l’installation répond aux règles.',
+  'certificates.gas.brussels.source':
+    'Règlement technique gaz, art. 3.20, § 2, dans la version applicable à partir du 1er janvier 2027 (décision 414 de Brugel). La version antérieure n’a pas été lue.',
+  'certificates.gas.note':
+    'Lu le 23 décembre 2026 et non validé par un spécialiste. Flie ne contrôle et n’envoie rien. Demandez au gestionnaire de réseau quels documents il lui faut.',
   'certificates.kind.electrical-inspection': 'Rapport de contrôle électrique',
   'certificates.kind.gas-installer': 'Gaz : déclaration de l’installateur',
   'certificates.kind.gas-inspection': 'Gaz : rapport de l’organisme de contrôle',
@@ -5041,8 +5056,10 @@ export const pagesFr: PageMessages = {
   'choices.regional.brusselsSoil': 'Bruxelles : terres excavées',
   'choices.regional.flemishSoil': 'Flandre : terres excavées',
   'choices.regional.flemishCrusher': 'Flandre : concasseur sur chantier',
+  'choices.regional.gasProof':
+    'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
   'choices.regional.note':
-    'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué.',
+    'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué. La règle sur le gaz figure avec les certificats d’un projet, pour les administrateurs seulement.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',
   'choices.diary.question': 'Que propose le journal de chantier ?',
   'choices.diary.temperature':

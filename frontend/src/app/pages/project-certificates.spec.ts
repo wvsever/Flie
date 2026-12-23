@@ -42,8 +42,8 @@ describe('ProjectCertificates (BC40)', () => {
     if (found === undefined) throw new Error(`no button ${label}`);
     return found;
   };
-  const answer = async (certificates: ProjectCertificate[]): Promise<void> => {
-    http.expectOne({ method: 'GET', url: PATH }).flush({ certificates });
+  const answer = async (certificates: ProjectCertificate[], more: object = {}): Promise<void> => {
+    http.expectOne({ method: 'GET', url: PATH }).flush({ certificates, ...more });
     await settle(fixture);
   };
 
@@ -80,6 +80,26 @@ describe('ProjectCertificates (BC40)', () => {
     expect(text('[data-kind="demolition"]')).toContain('Not applicable');
     expect(text('[data-kind="asbestos"]')).toContain('Not recorded');
     expect(text('[data-kind="warranty"]')).toContain('Warranty: Roof');
+  });
+
+  it('explains the gas papers per region of the project, unless it has no gas', async () => {
+    expect(root().querySelector('[data-gas]')).toBeNull();
+    const again = async (lines: ProjectCertificate[]): Promise<void> => {
+      button('Remove: Warranty: Roof').click();
+      http.expectOne({ method: 'DELETE', url: '/api/v1/project-certificates/c3' }).flush({});
+      await settle(fixture);
+      await answer([...lines, line({ id: 'c3', kind: 'warranty', label: 'Roof' })], {
+        gasRegions: ['brussels', 'flanders'],
+      });
+    };
+    const none = (kind: 'gas-installer' | 'gas-inspection') =>
+      line({ id: kind, kind, state: 'not-applicable' });
+    await again([none('gas-inspection')]);
+    expect(text('[data-gas]')).toMatch(/Flanders: .*art\. 72.*Brussels: .*1 January 2027/);
+    expect(text('[data-gas]')).not.toContain('Wallonia');
+    expect(text('[data-gas]')).toContain('not validated by a specialist');
+    await again([none('gas-inspection'), none('gas-installer')]);
+    expect(root().querySelector('[data-gas]')).toBeNull();
   });
 
   it('records a reference, a named warranty and what does not apply', async () => {

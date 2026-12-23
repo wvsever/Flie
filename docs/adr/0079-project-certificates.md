@@ -25,3 +25,16 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 
 - **Reusing the subcontractor dossier.** It is about a company or a worker and its documents expire; these belong to a project.
 - **A required list per region.** It would state duties that are not recorded as rules.
+
+## Amendment, 23 December 2026: papers for a new gas installation per region
+
+Status: accepted by the agent on the terms of [ADR 0093](0093-regional-rules-as-choices.md): advice behind one more company choice, `regional_gas_proof` (migration 0134), off until the administrator switches it on. Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+"No duty and no law on the screen" above was decided while the rules had not been approved one by one. The owner has since answered that each regional rule is a setting the company's administrator decides ([D-4a2d0403-edbe-44a6-8e69-02d820db58e1](../decisions-details.md#d-4a2d0403-edbe-44a6-8e69-02d820db58e1)).
+
+- **What it shows.** Below a project's checklist, for each region recorded on its active sites, what the gas network operator asks for a new installation, with the article. Nothing appears for an unknown region, or when both gas lines are marked *not applicable*.
+- **Flanders:** the network user submits a conformity certificate before a wholly or partly new indoor installation is used (`flemish-natural-gas-distribution-safety-decree-2026-05-29`, art. 72). The decree does not say who issues it, and the card says so.
+- **Wallonia:** the installer's declaration with a diagram, validated by an accredited body's report after an on-site check, unless a certified installer did the work (`walloon-gas-distribution-technical-regulation-2007`, art. 98, § 3).
+- **Brussels:** a report by a certified installer or an accredited body before the connection is put into service (`brugel-decision-414-2026-gas-technical-regulation`, art. 3.20, § 2). That version applies from 1 January 2027; the one before it was not read for this, and the card says so.
+- **One choice for three regions**, unlike the site rules, because it is one subject and a project shows only its own regions.
+- **What stays open:** the Flemish special technical provisions (art. 75), each operator's own forms, and changes to an existing installation in Wallonia and Brussels. The checklist still says *not recorded*, never *missing*.

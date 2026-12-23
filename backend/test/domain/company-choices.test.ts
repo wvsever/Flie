@@ -49,6 +49,7 @@ describe('company choices', () => {
       regionalBrusselsSoil: false,
       regionalFlemishSoil: false,
       regionalFlemishCrusher: false,
+      regionalGasProof: false,
     });
   });
 

@@ -2807,6 +2807,7 @@ async function companyChoices(): Promise<{
     regionalBrusselsSoil: true,
     regionalFlemishSoil: true,
     regionalFlemishCrusher: true,
+    regionalGasProof: true,
     version: 0,
   });
 }

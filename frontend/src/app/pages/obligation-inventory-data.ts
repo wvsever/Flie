@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 7, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 8, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -2184,16 +2184,16 @@ export const INVENTORY: readonly Obligation[] = [
       'L’attestation de conformité.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     note: text(
-      'The network user, your customer, submits it. Who may issue it is not in the text read.',
-      'De netgebruiker, uw klant, legt het voor. Wie het mag afleveren, staat niet in de gelezen tekst.',
-      'L’utilisateur du réseau, votre client, la présente. Le texte lu ne dit pas qui peut la délivrer.',
+      'The network user, your customer, submits it. Who may issue it is not in the text read. Once the company switches it on, Flie shows this beside a project’s certificates when a site is recorded in the region. Flie checks and sends nothing.',
+      'De netgebruiker, uw klant, legt het voor. Wie het mag afleveren, staat niet in de gelezen tekst. Zodra het bedrijf het aanzet, toont Flie dit bij de attesten van een project met een werf in het gewest. Flie controleert en verstuurt niets.',
+      'L’utilisateur du réseau, votre client, la présente. Le texte lu ne dit pas qui peut la délivrer. Une fois activé par l’entreprise, Flie le montre avec les certificats d’un projet dont un chantier est dans la région. Flie ne contrôle et n’envoie rien.',
     ),
     rules: [],
     registers: ['REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46'],
     tickets: ['BC40'],
-    adrs: [],
+    adrs: ['0079', '0093'],
   },
   {
     id: 'OBL-b0d39c79-8f6c-43ad-ad6b-653bccda0e67',
@@ -2219,16 +2219,57 @@ export const INVENTORY: readonly Obligation[] = [
       'La déclaration de l’installateur avec un schéma, validée par un organisme agréé sauf si l’installateur est habilité.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     note: text(
-      'The rules of Brussels have not been read.',
-      'De regels van Brussel zijn niet gelezen.',
-      'Les règles de Bruxelles n’ont pas été lues.',
+      'Once the company switches it on, Flie shows this beside a project’s certificates when a site is recorded in the region. Flie checks and sends nothing.',
+      'Zodra het bedrijf het aanzet, toont Flie dit bij de attesten van een project met een werf in het gewest. Flie controleert en verstuurt niets.',
+      'Une fois activé par l’entreprise, Flie le montre avec les certificats d’un projet dont un chantier est dans la région. Flie ne contrôle et n’envoie rien.',
     ),
     rules: [],
     registers: ['REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46'],
     tickets: ['BC40'],
-    adrs: [],
+    adrs: ['0079', '0093'],
+  },
+  {
+    id: 'OBL-64f40b40-2793-4a76-9af8-178149c504e0',
+    title: text(
+      'Prove that a gas installation meets the rules (Brussels)',
+      'Bewijzen dat een gasinstallatie aan de regels voldoet (Brussel)',
+      'Prouver qu’une installation de gaz répond aux règles (Bruxelles)',
+    ),
+    instruments: [
+      'Technical regulation for the Brussels gas network, art. 3.20, § 2 (Brugel decision 414 of 20 October 2026)',
+    ],
+    from: '2027-01-01',
+    until: null,
+    region: 'brussels',
+    actors: ['principal'],
+    trigger: text(
+      'Putting a connection into service.',
+      'Een aansluiting in dienst stellen.',
+      'La mise en service d’un point d’accès.',
+    ),
+    deadline: text(
+      'Before the connection is put into service.',
+      'Vóór de aansluiting in dienst gaat.',
+      'Avant la mise en service du point d’accès.',
+    ),
+    evidence: text(
+      'A report by a habilitated installer or a recognised inspection body.',
+      'Een verslag van een gehabiliteerde installateur of een erkend controleorganisme.',
+      'Un rapport d’un installateur habilité ou d’un organisme de contrôle agréé.',
+    ),
+    service: null,
+    coverage: 'advice',
+    note: text(
+      'The network user, your customer, submits it. The version before 1 January 2027 has not been read. Once the company switches it on, Flie shows this beside a project’s certificates when a site is recorded in the region. Flie checks and sends nothing.',
+      'De netgebruiker, uw klant, legt het voor. De versie van vóór 1 januari 2027 is niet gelezen. Zodra het bedrijf het aanzet, toont Flie dit bij de attesten van een project met een werf in het gewest. Flie controleert en verstuurt niets.',
+      'L’utilisateur du réseau, votre client, le présente. La version antérieure au 1er janvier 2027 n’a pas été lue. Une fois activé par l’entreprise, Flie le montre avec les certificats d’un projet dont un chantier est dans la région. Flie ne contrôle et n’envoie rien.',
+    ),
+    rules: [],
+    registers: ['REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46'],
+    tickets: ['BC40'],
+    adrs: ['0079', '0093'],
   },
   {
     id: 'OBL-6a80c51e-2ca4-4665-879e-edbba42931b0',

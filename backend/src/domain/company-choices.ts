@@ -125,6 +125,8 @@ export interface CompanyChoiceValues {
   readonly regionalBrusselsSoil: boolean;
   readonly regionalFlemishSoil: boolean;
   readonly regionalFlemishCrusher: boolean;
+  /** Per region, what the gas network operator asks, beside a project's certificates (BC40). */
+  readonly regionalGasProof: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -253,6 +255,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalBrusselsSoil: false,
   regionalFlemishSoil: false,
   regionalFlemishCrusher: false,
+  regionalGasProof: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -375,6 +378,8 @@ export function readChoiceValues(
   if (typeof flemishSoil !== 'boolean') return { ok: false, field: 'regionalFlemishSoil' };
   const flemishCrusher = body['regionalFlemishCrusher'] ?? current.regionalFlemishCrusher;
   if (typeof flemishCrusher !== 'boolean') return { ok: false, field: 'regionalFlemishCrusher' };
+  const gasProof = body['regionalGasProof'] ?? current.regionalGasProof;
+  if (typeof gasProof !== 'boolean') return { ok: false, field: 'regionalGasProof' };
   return {
     ok: true,
     values: {
@@ -403,6 +408,7 @@ export function readChoiceValues(
       regionalBrusselsSoil: brusselsSoil,
       regionalFlemishSoil: flemishSoil,
       regionalFlemishCrusher: flemishCrusher,
+      regionalGasProof: gasProof,
     },
   };
 }
@@ -433,7 +439,10 @@ export function changedCards(
     changed.push('economicNotice');
   if (before.diaryTemperature !== after.diaryTemperature) changed.push('diaryTemperature');
   if (before.mobilityCount !== after.mobilityCount) changed.push('mobilityCount');
-  if (REGIONAL_RULE_FIELDS.some((field) => before[field] !== after[field]))
+  if (
+    REGIONAL_RULE_FIELDS.some((field) => before[field] !== after[field]) ||
+    before.regionalGasProof !== after.regionalGasProof
+  )
     changed.push('regionalRules');
   if (before.groundPlansNote !== after.groundPlansNote) changed.push('groundPlansNote');
   if (before.equipmentRegister !== after.equipmentRegister) changed.push('equipmentRegister');

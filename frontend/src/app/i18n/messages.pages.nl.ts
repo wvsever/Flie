@@ -1389,6 +1389,21 @@ export const pagesNl: PageMessages = {
   'certificates.removed': 'Verwijderd: {name}.',
   'certificates.named': '{kind}: {label}',
   'certificates.taken': 'Dit document is al vastgelegd. Verwijder het eerst om het te verbeteren.',
+  'certificates.gas.title': 'Nieuwe gasinstallatie',
+  'certificates.gas.flanders':
+    'Vlaanderen: voor een geheel of gedeeltelijk nieuwe binneninstallatie in gebruik gaat, geeft de netgebruiker de netbeheerder een conformiteitsattest. Daaruit blijkt dat de installatie aan de geldende NBN-normen voldoet. Het besluit zegt niet wie het attest opstelt.',
+  'certificates.gas.flanders.source':
+    'Besluit van de Vlaamse Regering van 29 mei 2026, art. 72, van kracht sinds 26 juli 2026',
+  'certificates.gas.wallonia':
+    'Wallonië: de installateur geeft de netbeheerder een verklaring van conformiteit met een schema van de installatie. Een erkend controleorganisme controleert ter plaatse en bevestigt dat in een verslag. De netbeheerder vraagt dat verslag niet als een gehabiliteerde installateur (“installateur habilité”) het werk deed.',
+  'certificates.gas.wallonia.source':
+    'Besluit van de Waalse Regering van 12 juli 2007, art. 98, § 3',
+  'certificates.gas.brussels':
+    'Brussel: voor de aansluiting in dienst gaat, geeft de netgebruiker de netbeheerder een verslag van een gehabiliteerde installateur (“installateur habilité”) of een erkend controleorganisme. Daaruit blijkt dat de installatie aan de regels voldoet.',
+  'certificates.gas.brussels.source':
+    'Technisch reglement gas, art. 3.20, § 2, in de versie die geldt vanaf 1 januari 2027 (Brugel-beslissing 414). De versie van voor die datum is niet gelezen.',
+  'certificates.gas.note':
+    'Gelezen op 23 december 2026 en niet gevalideerd door een specialist. Flie controleert en verstuurt niets. Vraag de netbeheerder welke papieren hij nodig heeft.',
   'certificates.kind.electrical-inspection': 'Keuringsverslag elektriciteit',
   'certificates.kind.gas-installer': 'Gas: verklaring van de installateur',
   'certificates.kind.gas-inspection': 'Gas: verslag van de keuringsinstelling',
@@ -5000,8 +5015,9 @@ export const pagesNl: PageMessages = {
   'choices.regional.brusselsSoil': 'Brussel: uitgegraven grond',
   'choices.regional.flemishSoil': 'Vlaanderen: uitgegraven bodem',
   'choices.regional.flemishCrusher': 'Vlaanderen: puinbreker op de werf',
+  'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
   'choices.regional.note':
-    'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd.',
+    'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd. De regel over gas staat bij de attesten van een project, alleen voor beheerders.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',
   'choices.diary.question': 'Wat biedt het werfdagboek aan?',
   'choices.diary.temperature':

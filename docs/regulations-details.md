@@ -618,6 +618,8 @@ The proposal above is unchanged: the two reference kinds fit a Walloon project o
 
 Proposed, not built ([BC40](belgian-construction-plan.md#ticket-bc40), [BC27](belgian-construction-plan.md#ticket-bc27)): the handover checklist may cite art. 72 of the Flemish decree for a Flemish project from 26 July 2026, and art. 98, § 3 of the R.T.GAZ for a Walloon project, in place of "no legal basis shown" and of the ORES source line above. The route through Cerga or an inspection body stays sourced to operator guides. An optional on-site checklist for mechanical ground works near gas may cite chapter 8. Not saved or not in the copies: the special technical provisions, the Brussels rules, whether the 1971 wording still applies in Brussels and Wallonia, and a current G6/02. Status: research candidate; law read for Flanders and Wallonia; no rule.
 
+**Progress:** 23 December 2026: Brussels is partly answered. The gas technical regulation approved by Brugel decision 414 (`brugel-decision-414-2026-gas-technical-regulation`), art. 3.20, § 2, asks the network user for a report by an "installateur habilité" or a recognised inspection body before a connection is put into service; it applies from 1 January 2027, and the version before it was not read for this. The rules of the three regions are shown as advice beside a project's certificates when the company switches it on ([ADR 0079](adr/0079-project-certificates.md#amendment-23-december-2026-papers-for-a-new-gas-installation-per-region)). No engine rule, not validated by a specialist.
+
 ## REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8
 
 **Chemicals: REACH and CLP (P1)**

@@ -69,6 +69,38 @@ describe('project certificates', () => {
       ]);
   });
 
+  it('names the regions of the active sites once the company wants the gas lines', async () => {
+    const regions = async () =>
+      (await json<{ gasRegions: unknown }>(await call(PATH, { cookie: admin }))).gasRegions;
+    const sites = await env.DB.prepare('SELECT id FROM worksites LIMIT 3').all<{ id: string }>();
+    const [one, two, three] = sites.results.map((row) => row.id);
+    const place = (id: string | undefined, region: string | null, state = 'active') =>
+      env.DB.prepare('UPDATE worksites SET project_id = ?, region = ?, state = ? WHERE id = ?')
+        .bind(PROJECT, region, state, id)
+        .run();
+    await env.DB.prepare('UPDATE worksites SET region = NULL').run();
+    await place(one, 'wallonia');
+    await place(two, 'flanders');
+    await place(three, 'brussels', 'archived');
+    expect(await regions()).toEqual([]);
+
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, regionalGasProof: true },
+    });
+    expect(saved.status).toBe(200);
+    const { changes } = await json<{ changes: { regionalRules: unknown } }>(saved);
+    expect(changes.regionalRules).not.toBeNull();
+    expect(await regions()).toEqual(['flanders', 'wallonia']);
+    await place(two, 'wallonia');
+    expect(await regions()).toEqual(['wallonia']);
+    await place(one, null);
+    await place(two, null);
+    expect(await regions()).toEqual([]);
+  });
+
   it('refuses unknown kinds, a missing or extra name, and details of what does not apply', async () => {
     const problem = async (body: unknown): Promise<unknown[]> => {
       const response = await post(body);

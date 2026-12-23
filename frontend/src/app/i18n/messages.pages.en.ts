@@ -1366,6 +1366,20 @@ export const pagesEn = {
   'certificates.removed': 'Removed: {name}.',
   'certificates.named': '{kind}: {label}',
   'certificates.taken': 'This document is already recorded. Remove it first to correct it.',
+  'certificates.gas.title': 'New gas installation',
+  'certificates.gas.flanders':
+    'Flanders: before a wholly or partly new indoor installation is used, the network user gives the network operator a conformity certificate. It shows that the installation meets the NBN standards in force. The decree doesn’t say who issues it.',
+  'certificates.gas.flanders.source':
+    'Flemish government decree of 29 May 2026, art. 72, in force since 26 July 2026',
+  'certificates.gas.wallonia':
+    'Wallonia: the installer gives the network operator a declaration of conformity with a diagram of the installation. An accredited inspection body checks it on site and confirms it in a report. The operator doesn’t ask for that report when a certified installer (“installateur habilité”) did the work.',
+  'certificates.gas.wallonia.source': 'Walloon government decree of 12 July 2007, art. 98, § 3',
+  'certificates.gas.brussels':
+    'Brussels: before the connection is put into service, the network user gives the network operator a report by a certified installer (“installateur habilité”) or an accredited inspection body. The report shows that the installation meets the rules.',
+  'certificates.gas.brussels.source':
+    'Technical regulation for gas, art. 3.20, § 2, in the version that applies from 1 January 2027 (Brugel decision 414). The version before that date was not read.',
+  'certificates.gas.note':
+    'Read on 23 December 2026 and not validated by a specialist. Flie checks and sends nothing. Ask the network operator which papers it needs.',
   'certificates.kind.electrical-inspection': 'Electrical inspection report',
   'certificates.kind.gas-installer': 'Gas: installer’s declaration',
   'certificates.kind.gas-inspection': 'Gas: inspection body’s report',
@@ -4907,8 +4921,9 @@ export const pagesEn = {
   'choices.regional.brusselsSoil': 'Brussels: excavated soil',
   'choices.regional.flemishSoil': 'Flanders: excavated soil',
   'choices.regional.flemishCrusher': 'Flanders: rubble crusher on site',
+  'choices.regional.gasProof': 'New gas installation: what the network operator asks',
   'choices.regional.note':
-    'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked.',
+    'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked. The line on gas is beside a project’s certificates, for administrators only.',
   'choices.diary.title': 'Site diary: cold and hot days',
   'choices.diary.question': 'What does the site diary offer?',
   'choices.diary.temperature': 'A tick list of measures for a day marked as cold or hot',

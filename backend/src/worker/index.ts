@@ -2406,6 +2406,7 @@ function projectCertificateDeps(c: Context): projectCertificates.ProjectCertific
   return {
     certificates: new D1ProjectCertificateStore(c.env.DB),
     store: c.sites.store,
+    choices: new D1CompanyChoicesStore(c.env.DB),
     clock: c.sites.clock,
   };
 }

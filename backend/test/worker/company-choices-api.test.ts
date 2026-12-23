@@ -41,6 +41,7 @@ const DEFAULTS = {
   regionalBrusselsSoil: false,
   regionalFlemishSoil: false,
   regionalFlemishCrusher: false,
+  regionalGasProof: false,
 };
 
 let admin = '';
@@ -206,6 +207,7 @@ describe('company choices (ADR 0045)', () => {
         regionalBrusselsSoil: 0,
         regionalFlemishSoil: 0,
         regionalFlemishCrusher: 0,
+        regionalGasProof: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -241,6 +243,7 @@ describe('company choices (ADR 0045)', () => {
         regionalBrusselsSoil: 0,
         regionalFlemishSoil: 0,
         regionalFlemishCrusher: 0,
+        regionalGasProof: 0,
       },
     ]);
   });
