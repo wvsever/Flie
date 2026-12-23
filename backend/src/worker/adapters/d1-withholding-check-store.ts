@@ -40,10 +40,12 @@ const NEWEST_FIRST = 'c.checked_at DESC, c.recorded_at DESC, c.id DESC';
  * True for a check the retention run keeps past its period (ADR 0045): the latest check of its
  * company, by the same order the page reads it, while it names a project that is still active,
  * a contract still running with that company. The page's latest check never changes otherwise:
- * every earlier check of the company is older, so past its period too.
+ * every earlier check of the company is older, so past its period too. Also held: a check that a
+ * recorded payment relies on, until the payment itself is deleted (ADR 0053 amendment).
  */
 export const CHECK_HELD = `(
-  c.project_id IS NOT NULL
+  EXISTS (SELECT 1 FROM counterparty_payments cp WHERE cp.check_id = c.id)
+  OR c.project_id IS NOT NULL
   AND EXISTS (SELECT 1 FROM projects p WHERE p.id = c.project_id AND p.state = 'active')
   AND c.id = (SELECT l.id FROM withholding_checks l WHERE l.company_number = c.company_number
     ORDER BY l.checked_at DESC, l.recorded_at DESC, l.id DESC LIMIT 1))`;

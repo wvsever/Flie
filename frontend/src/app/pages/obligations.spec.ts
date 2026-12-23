@@ -33,6 +33,7 @@ describe('Obligations', () => {
     const ready = root.querySelector('flie-ready-check section');
     expect(ready?.getAttribute('aria-labelledby')).toBe('ready-heading');
     expect(ready?.querySelector('details')?.open).toBe(false);
+    expect(root.querySelector('a[href="/obligations/inventory"]')).toBeNull();
     http.verify();
   });
 
@@ -44,6 +45,9 @@ describe('Obligations', () => {
     const fixture = TestBed.createComponent(Obligations);
     fixture.detectChanges();
     await settle(fixture);
-    expect((fixture.nativeElement as HTMLElement).querySelector('flie-ready-check')).toBeNull();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('flie-ready-check')).toBeNull();
+    // Only administrators get the link to the obligation inventory (BC32).
+    expect(root.querySelector('a[href="/obligations/inventory"]')).not.toBeNull();
   });
 });

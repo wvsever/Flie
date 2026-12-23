@@ -31,3 +31,13 @@
 | [EV-cef7a05c-3210-4126-918e-3e32140919b2](test-and-release-evidence-details.md#ev-cef7a05c-3210-4126-918e-3e32140919b2) | Itemised quotations (B1, first slice) |
 | [EV-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9](test-and-release-evidence-details.md#ev-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9) | Invoices: progress claims, credit notes and gap-free numbers (B3, first slice) |
 | [EV-08f9cfbe-01d9-49d9-9712-0bda7a444a51](test-and-release-evidence-details.md#ev-08f9cfbe-01d9-49d9-9712-0bda7a444a51) | Economic unemployment in PC 124: notice helper (BC42, Part A) |
+| [EV-eb51871d-53ad-4836-9237-c3f576ec5c75](test-and-release-evidence-details.md#ev-eb51871d-53ad-4836-9237-c3f576ec5c75) | Obligation inventory and coverage matrix (BC32) |
+| [EV-94649886-846b-4392-9a3b-c9d8c06aa7a4](test-and-release-evidence-details.md#ev-94649886-846b-4392-9a3b-c9d8c06aa7a4) | CIaO qualification run (BC33) |
+| [EV-a390a359-9d61-44df-b924-cc607b22c636](test-and-release-evidence-details.md#ev-a390a359-9d61-44df-b924-cc607b22c636) | Company agents: identity, key and separate routes (ADR 0071, step 1) |
+| [EV-c7ce06f1-a245-4b79-86e2-675a239d392f](test-and-release-evidence-details.md#ev-c7ce06f1-a245-4b79-86e2-675a239d392f) | Company agents: proposals and their review (ADR 0071, step 2) |
+| [EV-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58](test-and-release-evidence-details.md#ev-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58) | Company agents: the connector, its guide and test papers (ADR 0071, step 3) |
+| [EV-410b0852-6813-4c2c-a881-6e42a213f3a8](test-and-release-evidence-details.md#ev-410b0852-6813-4c2c-a881-6e42a213f3a8) | Proposed withholding on a payment (BC34) |
+| [EV-876e9a05-6d1d-492e-a81c-3d44c42eda49](test-and-release-evidence-details.md#ev-876e9a05-6d1d-492e-a81c-3d44c42eda49) | Collective agreements behind Flie's figures (BC30) |
+| [EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a](test-and-release-evidence-details.md#ev-7a8a8845-fc88-4412-8bed-65cafbf5d03a) | A site's days, crew and contractors counted from the plan (BC37) |
+| [EV-79d10605-3a1e-4def-93d1-18f79265b83a](test-and-release-evidence-details.md#ev-79d10605-3a1e-4def-93d1-18f79265b83a) | What an invoice must state (BC38) |
+| [EV-d02f4257-51e8-49d7-8dca-2c06d89a39a5](test-and-release-evidence-details.md#ev-d02f4257-51e8-49d7-8dca-2c06d89a39a5) | Ten-year insurance and contractor recognition in the dossier (BC36) |

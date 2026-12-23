@@ -196,6 +196,34 @@ describe('invoice page', () => {
     await answer(detail({ version: 3 }));
   });
 
+  it('clears the form once a line is added, and keeps what is typed while the page reloads', async () => {
+    const { fixture, http, element } = await render(detail());
+    const field = (selector: string): HTMLInputElement => {
+      const input = element.querySelector<HTMLInputElement>(selector);
+      if (input === null) throw new Error(`${selector} missing`);
+      return input;
+    };
+    field('#line-hours').value = '7:30';
+    field('#line-price').value = '45';
+    element.querySelector<HTMLFormElement>('#invoice-add-heading ~ form')?.requestSubmit();
+    await settle(fixture);
+    http
+      .expectOne(`/api/v1/invoices/${ID}/lines`)
+      .flush({ line: {}, invoice: {}, replayed: false });
+    await settle(fixture);
+    expect(field('#line-price').value).toBe('');
+    http.expectOne(`/api/v1/invoices/${ID}`).flush(detail({ version: 3 }));
+    http.expectOne('/api/v1/invoices').flush(OVERVIEW);
+    await settle(fixture);
+    // The new line shows; the person types the next one before the last answer is in.
+    field('#line-hours').value = '5';
+    field('#line-price').value = '50';
+    http.expectOne('/api/v1/projects/p1/billable').flush(SOURCES);
+    await settle(fixture);
+    expect(field('#line-hours').value).toBe('5');
+    expect(field('#line-price').value).toBe('50');
+  });
+
   it('bills an accepted quotation line and advises, without refusing, above the quote', async () => {
     const quotedLine = {
       ...detail().lines[0],

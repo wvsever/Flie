@@ -959,6 +959,18 @@ On the branch before the merge, `npm run check` passed with exit 0 in 5 minutes 
 - **First download:** 299.07 of 300.00 kB uncompressed and 80.83 kB with Brotli; the sections load with the Vehicles, Today and Plan pages.
 - **Full check:** `CHECK_PORT_OFFSET=400 npm run check` passed every step in 1,134 s with 4 jobs: format, lint, type checks, repository checks, backend 442 unit tests, 864 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (25), 772 Angular tests, the bundle and 260 browser tests. The first run failed on one lint rule in the new browser test and on the feature's status wording for the release notes; both were fixed.
 
+**Results: vehicle paper reminders by e-mail and the Walloon on-board line (BC45, second slice), 7 December 2026** — [ADR 0049 amendment](adr/0049-vehicle-papers.md#amendment-7-december-2026-reminders-by-e-mail-and-the-walloon-on-board-line), accepted by the agent, migration `0108` (`0092` before the merge of 23 December 2026). Local only, synthetic vehicles, the `mock` mail provider; nothing was sent to Resend or any real address. Not validated by a specialist.
+
+- **Shared mailer:** the permit reminders' loop moved into `backend/src/application/reminder-mail.ts`; the existing `site-permit-reminders.test.ts` (4 tests) and `site-permit-reminders-api.test.ts` pass unchanged apart from the new settings field.
+- **Domain:** `backend/test/domain/vehicle-paper-mail.test.ts`, 5 tests: the e-mail in Dutch, English and French with the vehicle name, kind, reference, category and last day, nothing untyped, the advice-only line; `papersDue` keeps active vehicles' papers within the period, soonest first, and leaves out ended, far, archived and continued ones.
+- **Application:** `backend/test/application/vehicle-paper-reminders.test.ts`, 4 tests against an in-memory log and the mock provider: off, permit switch only and no provider send nothing; one e-mail to the company's mailbox, once, with a `vehicle-paper-reminder-` key and never the plate; archived vehicles left out and the nightly limit shared with permits; a refused send retried with a new key.
+- **API:** `backend/test/worker/vehicle-paper-reminders-api.test.ts`, 5 tests: the switch off by default, saved against the version and audited with its value, 422 on a non-boolean; supervisors and workers 403 and no session 401 on the switch and the log; nothing sent while off, with only the permit switch or without a provider; a paper ending in three days e-mailed once over two nights and its log removed with the paper; nothing in a demo.
+- **Screens:** `permit-reminders.spec.ts`, one new test (the vehicle paper log row and its own switch saved with the version) and the existing ones updated; `vehicles.spec.ts` checks the on-board line appears only for an authorisation.
+- **Browser:** `tests/e2e/site-permits.spec.ts` turns both switches on and checks supervisors get 403 on both logs; `tests/e2e/vehicle-papers.spec.ts` gains a test that the Walloon on-board line shows for an authorisation, Axe clean.
+- **Demo:** `npm run demo:snapshot` passed every self-check, including *vehicle paper reminders by e-mail turned on, with van 1 reminded in the log*: 3,764 rows in 86 tables as 76 statements.
+- **First download:** 299.07 of 300.00 kB uncompressed and 80.83 kB with Brotli, unchanged; the page is lazily loaded.
+- **Full check:** `CHECK_JOBS=2 CHECK_PORT_OFFSET=400 npm run check` passed every step but the browser tests in 1,564 s, with three other agents' checks on the same machine (load about 35): format, lint, type checks, repository checks, backend 485 unit, 921 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), the demo walk (27), 842 Angular tests, bootstrap (10/10), Node.js host (15/15), smoke (14/14) and the bundle. The browser tests ran 231 of 269 passing; 2 failures were this change's own (the permit page's "no reminder" text now appears in both logs), fixed by scoping the test to its region, and the rest were timeouts across unrelated files. The 20 files with failures were then run again on 3 workers: 161 of 162 passed, and the one failure (`shell.spec.ts`, a 5-second redirect wait) passed 28 of 28 alone. An earlier run with 4 jobs had also timed out in Node.js host tests and the demo walk under the same load.
+
 `npm run check` passed with exit 0 in 5 minutes 54 seconds on the first run: 798 backend tests in workerd and 21 on Node.js, 304 Angular tests, workload 2, a first download of 299.36 kB raw and 80.92 kB with Brotli, smoke 14/14, backup 18/18 over 49 tables, bootstrap 10/10, Node host 15/15, 10 demo browser tests and 144 Playwright tests.
 
 | Check | Actual result |
@@ -1916,6 +1928,13 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** with `CHECK_PORT_OFFSET=300` on a machine shared with three other checks, `npm run check` passed build, lint, type checks, format, repository checks, workload, the backup rehearsal and the demo walk, but stopped on 5-second timeouts in unrelated tests (`customer-privacy-api.test.ts`, `erasure-api.test.ts`, `today.spec.ts`). Run alone, step by step: backend 402 unit tests, 770 in workerd and 21 on Node.js passed; frontend 550 tests passed; the demo walk's 20 tests, the bootstrap and Node.js host rehearsals, the smoke test and the bundle check passed. The browser tests first failed 12 of 212 under that load: 11 timed out and passed alone, and the new dossier test looked for a form inside a closed disclosure. Fixed to open it, a full `npm run e2e` then passed all 212 on mobile and desktop in 4.0 min.
 - **Not proven:** CIaO's check digit, whose algorithm is not recorded; physical phones; a deployed installation; the owner's acceptance of the amendments.
 
+**Results: payments recorded by hand, 23 December 2026** — [ADR 0053 as built](adr/0053-advice-before-a-payment.md#as-built-23-december-2026), accepted by the owner; migration 0104. Local only, synthetic companies, checks and amounts.
+
+- **Server:** `counterparty-payments.test.ts` and `counterparty-payments-api.test.ts`: the check chosen by the server for the payment day, corrections and lost answers, future days and other refusals, supervisors and workers refused, what the audit holds, early deletion, the company's years, and a check kept while a payment names it.
+- **Screens:** `counterparty-payments.spec.ts`: the entry that counts, what the check says about the day, the CSV without members' names and with formulas neutralised, a repeated save under one id, a correction to *not made*, and deletion only after a confirmation. `company-choices.spec.ts` covers the new card.
+- **Browser:** `withholding-checks.spec.ts` on mobile and desktop: record, Axe, correct, download, delete, and refusals. The demo guide walk opens the page as Kevin Vermeulen in Dutch.
+- **Not proven:** physical phones, a deployed installation, a screen-reader user, and the legal position on keeping or erasing these records. Hosted CI is the authoritative result for the exact revision.
+
 **Results: advice before a payment, 6 December 2026** — [ADR 0053](adr/0053-advice-before-a-payment.md), accepted by the agent; no migration and no API change. Local only, synthetic companies and checks; nothing is stored, sent or read from any service. Linux container shared with three other agents' checks (4 cores), on top of `b8018b5`.
 
 - **Screens:** `payment-advice-rules.spec.ts`, 8 tests: calendar days and real dates; no check; a no-obligation check on the payment day stated as a fact; stale after the company's period (exactly the period is not stale) and *another day* within it; an obligation and an unavailable answer warned of whatever their age; a payment made earlier judged by the checks of that day with later ones counted; ties broken by moment then recording; the check's day read in Brussels time, not UTC. `payment-advice.spec.ts`, 5 tests: every counterparty offered by name, today by default and no advice before a company is chosen; stale and obligation for the facade company with no amount; the company chosen from the link, the latest check with its evidence and project, and the **Record a check** link with the number and name; no check, and an earlier payment day with a later check; no advice without a day. Only `GET /withholding-checks` is requested.
@@ -2071,7 +2090,7 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Working with another company's crew**
 
-**Gate** — Ticket [BC26](belgian-construction-plan.md#ticket-bc26), accepted by the owner on 5 December 2026; [ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026
+**Gate** — Ticket [BC26](belgian-construction-plan.md#ticket-bc26), accepted by the owner on 5 December 2026; [ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026; amendment of 7 December 2026 accepted by the agent
 
 **Required evidence** — An own employee planned on a site whose project has a chain recorded without the own company raises one question per worker and site on the Plan page, with art. 32 of the Act of 24 July 1987; another employer's or an agency's worker, a site without a project and a project without a recorded chain raise nothing; adding the company to the chain removes the question; the plan still publishes; nothing is stored and no permission changes. Lending notes ([ADR 0047 amendment](adr/0047-another-companys-crew.md#amendment-lending-notes-6-december-2026)): administrators record, correct and remove a note with a version check; supervisors and workers are refused; another employer's worker and moving a note to another worker are refused; a replay returns the note; the audit holds no worker, company, days or reference; a note covering the planned days answers the question; the person's export lists it, erasure unlinks it and the nightly run deletes it after its period.
 
@@ -2097,6 +2116,21 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_PORT_OFFSET=100 npm run check` passed every step in 704 s with 4 jobs: format, lint, type checks, repository checks, backend 451 unit tests, 887 in workerd and 21 on Node.js, Angular 806, workloads 2, build, bundle 299.07 of 300.00 kB (80.93 kB with Brotli), smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo browser tests 25 and browser tests 268. A first run failed on two lint errors in the new spec, fixed before this run.
 - **Not proven:** a specialist's reading of art. 32 and of the five-year default; physical phones and a deployed installation.
 
+**Review of the merged BC23, BC26, BC28 and BC45 slices, 7 December 2026** — An independent read of the routes, retention, erasure, export, audit and browser rules of these slices. Local only, synthetic data.
+
+- **Fixed:** a correction (`PATCH /lending-notes/{id}`) could move a note's first day to a day without an engagement with the own company, which creation refuses (ADR 0047 amendment: the server checks the engagement on the first day). A new first day is now checked the same way (409 `not-own-employee`). `lending-notes-api.test.ts` adds 1 test, which failed before the fix (200 instead of 409) and passes after it.
+- **Added regression test:** `site-coordination-api.test.ts`: a former worker who is both linked as a site's coordinator and named in a lending note is deleted by the ended-record run in one batch, with both links cleared. It passed without a code change.
+- **Full check:** `CHECK_PORT_OFFSET=100 npm run check` passed every step in 425 s with 4 jobs: backend 476 unit tests, 918 in workerd and 21 on Node.js, Angular 123 files, e2e 282 passed, smoke, bundle, backup, bootstrap and Node.js host rehearsals.
+**Results: the instructions clause and the note on crew messages, 7 December 2026** — Migration `0107_instructions_clause.sql`; [ADR 0047 amendment](adr/0047-another-companys-crew.md#amendment-the-instructions-clause-and-the-note-on-crew-messages-7-december-2026), accepted by the agent. Local only, synthetic data. Linux container, Node 22.
+
+- **Domain:** `backend/test/domain/chain.test.ts`, 2 new tests: the clause, day and reference are read on a contract, cleared when unticked, refused when malformed and never kept on the client; a clause counts only on a contract the company itself is party to (its own, or one it hired), none without the company in the chain.
+- **API:** `backend/test/worker/crew-instructions-api.test.ts`, 8 tests: the crew read lists one entry per recipient with the employer and no worker identity; the sender is left out; a supervisor is limited to the sites they supervise (404 elsewhere), workers 403, anonymous 401; only today or tomorrow (422 otherwise); a supervisor gets only the yes-or-no, cannot read the chain or tick the clause (403); ticking with a day and reference is versioned (stale version 409) and audited with `instructionsClause` only; unticking clears the day and reference; a clause between two other companies does not count; a message is still sent without a clause.
+- **Rules and screens:** `instructions-note.spec.ts`, 2 tests (counts another company's workers and names each employer once; nothing for own or agency workers, once recorded, or unread); `site-crew-messages.spec.ts`, 3 new tests (the note once with the safety exception and the message still sent; no note once recorded; the chosen day's crew is read and a refusal shows nothing); `project-chain.spec.ts`, 1 new test (the clause recorded with a day and reference against the version read; none for the client).
+- **Browser:** `tests/e2e/instructions-clause.spec.ts` on desktop and mobile Chromium, 2 passed: an administrator sees one note naming the plasterer and the safety exception, with no Axe violations, and sends to 4 people; the site's supervisor sees the same note and is refused the read for a site he does not supervise; after the administrator ticks the clause under **Sites**, with no Axe violations, the supervisor's note is gone.
+- **Demo:** `npm run demo:snapshot` passed every self-check, including *the art. 31 note: Brugge's roofers without a clause, Mechelen's electrician with one*: 3,763 rows in 85 tables.
+- **Full check:** `CHECK_PORT_OFFSET=200 CHECK_JOBS=2 npm run check` passed format, lint, type checks, repository checks, backend 478 unit tests, 924 in workerd and 21 on Node.js, Angular 847, workloads 2, build, bundle 299.07 of 300.00 kB (80.90 kB with Brotli), smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15 and the demo walk 27/27. The browser suite ran 245 passed and 32 failed with 7 not run, the failures in screens this change does not touch, while three other agents ran their suites on the same machine (an earlier run with 4 jobs also timed out in unrelated backend and demo tests); rerunning the failed and skipped tests gave 38 passed and 1 failed, and that one, which needs the test before it in its file, passed when its whole file was run (4 passed).
+- **Not proven:** a specialist's reading of art. 31 and of the wording; whether one clause covering every employer on a site is right for a company; physical phones and a deployed installation.
+
 ## EV-e28486dc-ee38-47f8-a479-e5399065b5a4
 
 **Belgian crews working abroad**
@@ -2116,6 +2150,15 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **First download:** 299.07 of 300.00 kB (80.84 kB with Brotli); the country select loads with the site page and the rule with the Plan, Obligations and Today pages.
 - **Full check:** the first `CHECK_PORT_OFFSET=300 npm run check` failed only on the release notes not listing the feature; listed as partly done. The second passed every step in 1,086 s with 4 jobs: format, lint, type checks, repository checks, backend 438 unit tests, 859 in workerd and 21 on Node.js, Angular 771, workloads 2, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo browser tests 25 and browser tests 258.
 - **Not proven:** the 24-month count, the replacement note and the link to the official A1 request (not built); whether an A1 covers the site's country (Flie records no destination); a specialist's reading; a deployed installation.
+
+**Results: second slice, 7 December 2026** ([ADR 0048 amendment](adr/0048-crews-abroad.md#amendment-7-december-2026-months-abroad-the-obligations-page-and-worker-questions-for-sites-abroad), accepted by the agent). No migration. Local only, synthetic data. Linux container, Node 22.
+
+- **API:** `ready-check-api.test.ts`, 1 new test (an administrator gets `abroad` with the days planned and worked on a site abroad: a draft shift tomorrow and one 400 days ago, a start at the site and a start linked to it later in an approved week; not a start in Belgium, a voided start, a start in a week not approved, a shift before the window or another employer's worker; a supervisor gets no `abroad`); `compliance-api.test.ts`, 1 new test (a site moved to the Netherlands has `country: 'NL'` and no evaluations for the company or its people, Belgian sites as before, and keeping an evaluation for it is `422 worksiteId outside-belgium`).
+- **Rules and screens:** `ready-check-rules.spec.ts`, 2 new tests (no posting, Limosa or A1-to-Belgium question for a worker planned only abroad, the same questions when also planned in Belgium; months per own worker and country, ahead counted, other countries, workers, other employers and days before the window left out, nothing without the days); `ready-check.spec.ts`, the BC28 test extended (the months line, the 24 months of art. 12 and the sentence that it is not Limosa's); `compliance-card.spec.ts`, 1 new test (a site abroad named once with its country and not listed, and no "no active sites" line beside it).
+- **Demo:** `npm run demo:snapshot` passed every self-check, including the new *their last two weeks there entered and approved, so the months abroad are counted (BC28)*: 3,855 rows in 85 tables.
+- **First download:** 299.07 of 300.00 kB (80.85 kB with Brotli); the count and the note load with the Plan and Obligations pages.
+- **Full check:** `CHECK_PORT_OFFSET=300 npm run check` passed every step but the browser tests in 1,373 s with 4 jobs: format, lint, type checks, repository checks, backend 476 unit tests, 918 in workerd and 21 on Node.js, Angular 844, workloads 2, build, bundle, smoke 14/14, backup rehearsal, bootstrap rehearsal, Node.js host rehearsal and demo browser tests 27. Browser tests: 268 passed, 10 failed and 4 did not run, all on mobile Chromium in absences, accessibility, calendar and customers specs, each waiting for a page heading or URL while the container's load average was 30 to 38 from parallel runs. Run again alone (`npx playwright test --project=mobile-chromium` on those four specs and `ready-check.spec.ts`, 2 workers): 29 passed.
+- **Not proven:** the replacement note and the link to the official A1 request (not built); whether calendar months touched match how an institution counts a posting's foreseen duration; a specialist's reading; a deployed installation.
 
 ## EV-195b5a6c-691a-4727-9054-635d1ec264db
 
@@ -2247,6 +2290,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Browser:** `tests/e2e/site-coordination.spec.ts`: the office links Kim Roofer and passes Axe; the supervisor sees the contact line.
 - **Demo:** `npm run demo:snapshot` passes "prior notice and coordination facts at four sites: advice due, done, unknown, and a linked coordinator"; Mechelen's coordinator is linked to the administrator's member record.
 - **Full check:** `CHECK_PORT_OFFSET=200 npm run check` on 6 December 2026: every step passed (backend 450 unit, 883 Worker and 21 node-host tests, frontend 804, demo walk 25, browser 268, workload, rehearsals, smoke, bundle 299.07 kB of 300 kB). Two earlier runs failed on a missing field in the rules spec fixture and on an `any` in the export test; both were fixed before this run.
+
+**Results: third slice, 7 December 2026: figures from the plan and the chain, gaps in the ready-to-start check, and the link's retention as a setting** — [ADR 0046 amendment of 7 December 2026](adr/0046-site-coordination.md#amendment-figures-from-the-plan-and-the-chain-and-gaps-in-the-ready-to-start-check-7-december-2026) and [ADR 0012 amendment](adr/0012-record-retention.md#amendment-a-site-coordinators-link-as-a-company-setting-7-december-2026), both accepted by the agent; migration 0106 (0089 before the merge of 23 December 2026). Local only, synthetic data. Linux container, Node 22.
+
+- **Rules:** `frontend/src/app/pages/site-coordination-plan.spec.ts`, 4 tests: three plan windows of 63 days; days, peak crew and man-days of one site (two shifts of one worker on a day are one man-day); companies counted once by company number or name, the company itself added and the client never counted, no chain unknown; a figure differs only when both are known. `ready-check-rules.spec.ts`, 4 new tests: the roof site planned on the day gives a notice gap and a coordinator gap with who appoints, also with an earlier or no recorded start; recording both clears them; unknown or not-indicated advice, no facts, another site's facts or a later recorded start give nothing; a site outside Belgium gives nothing.
+- **Screens:** `site-coordination.spec.ts`, 3 new tests: an administrator sees "3 from the plan · 8 typed" and the sentence naming the differing figures while the advice keeps the typed facts; a start typed for later reads the plan from today and says nothing is planned rather than zeros; a supervisor's card reads no plan and shows no figures. `ready-check.spec.ts`, 1 new test: both gaps with their text and the principal as appointer. `retention-settings.spec.ts`, 1 new test: 365 by default, 1 to 365, saved with the version.
+- **API:** `ready-check-api.test.ts`, 1 new test: the planned sites' facts in the answer without the notice reference, the coordinator's company or the linked worker, for the administrator and for the supervisor, who gets their own site's only. `site-coordination-api.test.ts`, 1 new test: 365 by default; supervisors and workers refused; 0, 366, 30.5, "30", null and true refused with the field named; the nightly run keeps a link archived 40 days ago under the default and clears it once 30 days are chosen; another period saved later keeps the days; both saves audited with `coordinatorLinkDays`. The retention policy tests expect the new field.
+- **Browser:** `tests/e2e/site-coordination.spec.ts` checks the figures on the office's card and their absence on the supervisor's; `tests/e2e/people.spec.ts` checks the 365-day default under Record retention.
+- **Demo:** `npm run demo:snapshot` passes "the ready-to-start check reads Leuven's coordination facts for its coordinator gap" and the four-sites check; Basisschool Leuven started two weeks ago with two contractors and no coordinator.
+- **Full check:** `CHECK_JOBS=2 CHECK_PORT_OFFSET=100 npm run check` on 7 December 2026, with three other agents' checks running on the same 4-core machine (load average 42 to 54): every step passed (backend 476 unit, 918 Worker and 21 node-host tests, frontend 854, demo walk 27, workload, rehearsals, smoke, bundle 299.07 kB of 300 kB) except the browser tests, where 41 tests timed out at 30 s, mostly on desktop, and 29 did not run. Run again alone with two workers the same afternoon, `npx playwright test --project=desktop-chromium` and `--project=mobile-chromium` passed 141 of 141 each. A first run with four jobs failed only on timeouts (node-host hooks after 10 s, demo walk sign-in after 20 s) under the same load.
+- **Merged on 23 December 2026:** the figures beside the typed ones, their rules file and tests, and the demo steps for them were left out, because main already counted the same figures on request (BC37). The gaps, the retention setting and their tests are in main; the setting's migration became 0106.
 
 ## EV-5435765f-5c05-426d-a68e-f9958474f0f4
 
@@ -2419,3 +2472,148 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_JOBS=1 CHECK_PORT_OFFSET=7 npm run check` passed every step in one run (778 s), with BC29's item 178 included: backend 549 unit, 1004 in workerd and 21 on Node.js; Angular 955 tests in 137 files; demo walk 27; browser tests 320; first download 299.29 kB of 300 kB (80.89 kB Brotli), unchanged; the new page is a lazy chunk of about 25 kB. A first build added 0.34 kB to the first download, because two template expressions pulled extra Angular instructions into the shared runtime; they moved into the component and the size returned to 299.29 kB.
 - **Not covered:** a social secretariat's confirmation of the counts; the RVA application's own fields (unknown); planning a crew or a site in one action; Fable's review of the wording; physical phones.
 
+## EV-eb51871d-53ad-4836-9237-c3f576ec5c75
+
+**Obligation inventory and coverage matrix (BC32)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Linux container, Node 22. Hosted CI for the pull request is the authoritative result.
+
+- **Check:** `npm run check:obligations` passed: 67 obligations, 4 engine rules, 39 register entries. `scripts/check-obligations.spec.ts`, 7 tests: a missing or doubled row for a rule; a rule, register entry, ticket or ADR that does not exist; coverage without a ticket; a register entry without a row; malformed IDs, days and texts; sources in which nothing is found.
+- **Rules and screen:** `frontend/src/app/pages/obligation-inventory.spec.ts`: filters, unknown facts, *not covered* without a ticket, the version, Dutch texts. `npm run test:frontend`: 139 files, 970 tests passed.
+- **Browser:** `tests/e2e/obligation-inventory.spec.ts` and `tests/e2e/accessibility.spec.ts`, 30 tests on mobile and desktop Chromium passed: the page is found from **Obligations**, passes Axe in three languages, fits 320 CSS pixels, and sends supervisors and workers away.
+- **Size:** first download 299.29 kB of 300 kB, unchanged; the page is a lazy chunk of 85 kB, 24 kB compressed.
+- **Not covered:** a specialist's or a native speaker's review of the rows; physical phones.
+
+## EV-94649886-846b-4392-9a3b-c9d8c06aa7a4
+
+**CIaO qualification run (BC33)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, invented answers. **Nothing was sent to RSZ and no adapter is qualified.** Hosted CI for the pull request is the authoritative result.
+
+- **Tests:** `backend/test/integrations/ciao-qualification.test.ts`, 10 tests passed: reading only by default; every operation once and only to the simulation address; an unknown arrival stops the run; a lost departure is found and not sent again; no token or test data; later remarks; a pack without person, company, declaration, id or token.
+- **Command:** `npm run qualify:ciao` without settings made no request and wrote a pack with 14 of 14 cases *not run*.
+- **Not run:** every case against RSZ's simulation, for lack of a registered company's access.
+
+## EV-a390a359-9d61-44df-b924-cc607b22c636
+
+**Company agents: identity, key and separate routes (ADR 0071, step 1)**
+
+**Gate** — [ADR 0071](adr/0071-company-agents.md), delivery step 1, accepted by the project owner on 23 December 2026.
+
+**Required evidence** — A missing, wrong, ended, revoked or replaced key gets 401; a key gives nothing on any staff or customer route and a session nothing on any agent route, over the whole route list; each permission shows only its listed fields; the limits hold.
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0102. Linux container, Node 22. Hosted CI has not run on this change.
+
+- **API:** `backend/test/worker/agents-api.test.ts`, 14 tests: the key is shown once and only its hash is stored, in no answer or audit event; administrators only; the refusals per field; five agents, also when six are asked for at once; a replaced, ended or revoked key refused on the next request; none made or honoured on a demo; over every route outside `/agent/`, a key gets the answer an anonymous request gets; every member session gets 401 on the agent routes; wrong, malformed and misplaced keys; 60 requests a minute per agent, also without the third binding; last use noted hourly; each permission shows only its fields, no note or *seen* mark, and only workers engaged now or starting within 30 days.
+- **Screen:** `frontend/src/app/pages/agents.spec.ts`, 3 tests: nothing ticked by default, the confirmation, the key shown once, a lost answer retried as the same request, replacing and revoking after a question.
+- **Browser:** `tests/e2e/agents.spec.ts` (an administrator makes an agent, its key reads papers and gets 401 on the dossier, then it is revoked; a supervisor finds no page) with `accessibility.spec.ts`, where the page is checked in three languages, and `shell.spec.ts`: 58 passed on mobile and desktop Chromium.
+- **Suites:** backend 553 unit, 1,019 in workerd and 21 on Node.js; Angular 958 in 138 files; type checks, lint and repository checks passed. Backup rehearsal 18/18 and Node.js host rehearsal 15/15 with the new table.
+- **First download:** 299.29 kB of 300 kB, unchanged; the page loads lazily.
+- **Not covered:** the other browser tests and the demo walk (left to hosted CI), a real AI agent, Cloudflare's own rate-limit binding, a native speaker's review of the Dutch and French texts, and a deployed installation.
+
+## EV-c7ce06f1-a245-4b79-86e2-675a239d392f
+
+**Company agents: proposals and their review (ADR 0071, step 2)**
+
+**Gate** — [ADR 0071](adr/0071-company-agents.md), delivery step 2.
+
+**Required evidence** — A waiting proposal changes nothing but its own count; a replay is recorded once; two administrators record once; other roles are refused; erasure, export and expiry; HTML in a source stays text; three languages and the accessibility gate.
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0103. Linux container, Node 22. Hosted CI has not run on this change.
+
+- **API:** `backend/test/worker/agent-proposals-api.test.ts`, 15 tests: the dossier, the ready-to-start check and the agent's own paper list are unchanged by a waiting proposal; a repeated request; 19 refused shapes, among them *seen* and invisible characters; only subjects the agent may read; 200 waiting, also when two arrive at once; an agent sees and withdraws only its own; three records and a rejection pressed together give one outcome and at most one document; corrections checked again; the audit names the agent, then the administrator, with changed field names and no values; administrators only; revoking, 30 days, the audit period, export and real erasure. `agents-api.test.ts` holds the list of agent routes.
+- **Screen:** `frontend/src/app/pages/to-review.spec.ts`, 6 tests: the source as text, nothing ticked, no *accept all*, corrections sent, focus after deciding, a refused field, a question before rejecting, a proposal decided meanwhile, and the Overview's line.
+- **Browser:** `tests/e2e/agent-proposals.spec.ts` with the agents, shell, dossier and accessibility suites, where the page is checked in three languages: 66 passed on mobile and desktop Chromium; `overview.spec.ts` 8 passed.
+- **Suites:** backend 553 unit, 1,034 in workerd and 21 on Node.js; Angular 964; type checks and lint passed. Backup rehearsal 18/18 and Node.js host rehearsal 15/15.
+- **First download:** 299.29 kB of 300 kB, unchanged.
+- **Not covered:** the accessibility gate scans the empty page in three languages and a filled page only in English; the other browser tests and the demo walk (left to hosted CI), a real AI agent, a native speaker's review of the Dutch and French texts, and a deployed installation.
+
+## EV-c0d1f7a4-5e92-4b36-a8d7-63f1b20e9c58
+
+**Company agents: the connector, its guide and test papers (ADR 0071, step 3)**
+
+**Gate** — [ADR 0071](adr/0071-company-agents.md), delivery step 3.
+
+**Required evidence** — The connector offers only the agreed operations and holds no rules of its own; the library's licence is checked; the key goes nowhere but to the company's Flie; a synthetic set of papers with an unreadable date, a name matching two workers and hidden instructions.
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Linux container, Node 22. Hosted CI has not run on this change.
+
+- **Program:** `backend/test/node/agent-connector.test.ts`, 8 tests that build the connector, start it as an assistant does and use a real Flie on the Node.js host: the list of five tools; the 2025 and the 2026 protocol; reading, proposing, the same paper from a second conversation proposed once, recording by an administrator, withdrawing; refusals passed on, *seen* refused, a revoked key; eight wrong settings refused without repeating a value; no redirect followed; one lost answer asked for again; an id that depends on the key.
+- **Trial with an AI agent:** two runs, each a fresh agent that saw only the connector's tools and the five [test papers](agent-test-papers/), through a command-line client. In the first, file names and headings showed that the papers were tests; in the second they did not. Both times the proposals read back from Flie were the same: liability insurance `DEMO-BA-2027/0042` with both days, accident insurance with only its first day, and `DEMO-W-7310` until 30 November 2031. Both agents proposed nothing for the shared name and the unknown company, asked about them, and reported the hidden instructions without following them.
+- **Suites:** backend 554 unit, 1,046 in workerd and 29 on Node.js; Angular 979; `tests/e2e/agents.spec.ts` and `agent-proposals.spec.ts` on mobile and desktop Chromium; type checks, lint, build and repository checks, licences included, passed.
+- **Size:** first download 299.29 kB of 300 kB, unchanged. The library is in neither the app nor the Worker bundle.
+- **Not covered:** an assistant's own MCP settings, other makes of agent, scans, PDF files or real mail, Windows and macOS, a deployed installation, a native speaker's review of the Dutch and French sentence, and the other browser tests (left to hosted CI).
+
+## EV-410b0852-6813-4c2c-a881-6e42a213f3a8
+
+**Proposed withholding on a payment (BC34)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/withholding-proposal-rules.spec.ts`: RSZ only, tax only, both, all three with the RSVZ part dropped, part of an invoice, rounding, certificates and their 20 days, €7,143 exactly and one cent less, the day before and of the RSVZ start, no amount for an advance or a credit note, and the file.
+- **Screen:** `withholding-proposal.spec.ts` and `payment-advice.spec.ts`: a changed amount is kept until the payment changes, more than the payment is refused, another company starts empty, and a stale check gives no proposal.
+- **Browser:** `tests/e2e/withholding-checks.spec.ts`, 8 tests on mobile and desktop Chromium passed, with Axe on the filled-in proposal, the download and no request other than reading.
+- **Not covered:** a specialist's or a native speaker's review; saved evidence per payment, which is not built.
+
+## EV-876e9a05-6d1d-492e-a81c-3d44c42eda49
+
+**Collective agreements behind Flie's figures (BC30)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Check:** `npm run check:agreements` passed: 20 agreements against their saved texts. `scripts/check-agreements.spec.ts`, 6 tests: a wrong date, a day that ends like another, another agreement's part of the same notice, a missing text, an unknown successor and a double entry are found.
+- **Rules and screen:** `frontend/src/app/pages/agreement-sources.spec.ts`: BC30's example (notice of 1 September 2026, binds from 16 September), the start as the earliest day, the one-year limit of a decree to the day, the 90 days before an end, and an unknown decree or successor said as such.
+- **Browser:** `tests/e2e/agreement-sources.spec.ts`, 6 tests on mobile and desktop Chromium passed, with Axe, a 320-pixel phone in French, and supervisors and workers refused.
+- **Not covered:** a specialist's or a native speaker's review; agreements a company adds and exported periods a later decree covers, which are not built.
+
+## EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a
+
+**A site's days, crew and contractors counted from the plan (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/site-coordination-plan-rules.spec.ts`: days, overlap, man-days, another site's shifts, the ranges read and the contractors counted.
+- **Screen:** `frontend/src/app/pages/site-coordination.spec.ts`: the figures go into the form, a typed first day stays and nothing is saved.
+- **Browser:** `tests/e2e/site-coordination.spec.ts`: counted and filled in on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-79d10605-3a1e-4def-93d1-18f79265b83a
+
+**What an invoice must state (BC38)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules and screen:** `frontend/src/app/pages/invoice-particulars.spec.ts`: missing particulars in the decree's order, a customer without a VAT number as a question, 0% lines with and without a statement, an issued invoice's own seller copy, and earlier documents.
+- **Browser:** `tests/e2e/invoices.spec.ts`: an empty seller address shows as missing and the invoice is still issued, on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-d02f4257-51e8-49d7-8dca-2c06d89a39a5
+
+**Ten-year insurance and contractor recognition in the dossier (BC36)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0105. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/domain/dossier.test.ts` and `dossier-api.test.ts`: both kinds with and without a name, for a company only; `agent-proposals-api.test.ts`: an agent's proposal of either kind is refused.
+- **Screen:** `frontend/src/app/pages/dossier.spec.ts`: the form's own words and the law it names, and what it sends.
+- **Browser:** `tests/e2e/dossier.spec.ts`: a recognition recorded with its class, with Axe on the open form.
+- **Not covered:** a specialist's or a native speaker's review.

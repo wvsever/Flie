@@ -136,6 +136,24 @@ describe('lending notes', () => {
     expect(await reason(before)).toBe('not-own-employee');
   });
 
+  it('refuses moving the first day of a note to before the own engagement', async () => {
+    const created = await note(await add(BODY));
+    const moved = await call(`/api/v1/lending-notes/${created.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { startsOn: '2025-12-01', endsOn: '2025-12-05', version: 1 },
+    });
+    expect(moved.status).toBe(409);
+    expect(await reason(moved)).toBe('not-own-employee');
+    // A change that keeps the first day is not checked again.
+    const later = await call(`/api/v1/lending-notes/${created.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { endsOn: '2026-12-12', version: 1 },
+    });
+    expect(later.status).toBe(200);
+  });
+
   it('keeps a note on its worker and refuses moving it to another worker', async () => {
     const created = await note(await add(BODY));
     const moved = await call(`/api/v1/lending-notes/${created.id}`, {

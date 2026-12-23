@@ -986,6 +986,10 @@ class LegalContextTests(unittest.TestCase):
         self.assertTrue(any("cited annex 6, chapitres 1, 2 et 3" in m for m in diagnostics))
         self.assertTrue(any("cited annex 99, hoofdstuk 4" in m for m in diagnostics))
         self.assertFalse(any(f"cited annex {n}," in m for n in (7, 8) for m in diagnostics))
+        self.assertEqual(len([m for m in diagnostics if "annex 7, hoofdstuk 5 is cited without naming" in m]), 1)
+        self.assertFalse(any("annex 8," in m for m in diagnostics))
+        self.assertIn("only a placeholder", candidates[units[1].article]["why"])
+        self.assertNotIn("only a placeholder", candidates[units[2].article]["why"])
         self.assertIn("not resolved at chapter level", context.render(bundle, {}, "test"))
         limited = context.gather(*args, limits={"neighbours": 0, "outbound": 0})
         self.assertEqual(limited["missing"], diagnostics)
@@ -999,6 +1003,18 @@ class LegalContextTests(unittest.TestCase):
                 self.assertIn(passage, rendered)
         self.assertIn("hoofdstuk 1 of 2", rendered)
         self.assertIn("not resolved at chapter level", rendered)
+
+    def test_chapter_citation_without_instrument_follows_its_explicit_attribution(self):
+        refs = context.chapter_annex_references
+        # VLAREM II art. 5.9.2.3 names its instrument once and cites the same annex again without it.
+        self.assertEqual(refs("vermeld in bijlage 5.9., hoofdstuk 1 of 2 bij dit besluit, onder controle. "
+                              "In afwijking gelden de voorwaarden, vermeld in bijlage 5.9, hoofdstuk 3 (foliebassins)."),
+                         [("5.9", "hoofdstuk 1 of 2", True), ("5.9", "hoofdstuk 3", True)])
+        self.assertEqual(refs("bijlage 4, hoofdstuk I. Zie bijlage 5.28, hoofdstuk 4, of een andere code."),
+                         [("4", "hoofdstuk I", False), ("5.28", "hoofdstuk 4", False)])
+        self.assertEqual(refs("bijlage 5, hoofdstuk 1 bij dit besluit en bijlage 5, hoofdstuk 2 (tabel) van het besluit "
+                              "van 1 januari 1980; annexe 5, chapitre 3 de l'arrêté du 1er janvier 1980"),
+                         [("5", "hoofdstuk 1", True)])
 
     def test_plural_annex_context_renders_both_original_locators(self):
         sid = "flemish-vlarem-ii-1995"
