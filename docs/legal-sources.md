@@ -1825,6 +1825,8 @@ Read on 5 December 2026 from `regulation-883-2004` (consolidated to 31 July 2019
 
 *8 December 2026:* Regulation (EU) 2026/2359 (`regulation-2026-2359`) amends both Regulations and is in force from 1 November 2026, but its posting, A1 and unemployment changes (883/2004 art. 12; 987/2009 arts. 14 to 16) apply only from 2 November 2028, and a posting that started before then keeps the old art. 12 (883/2004 art. 87 ter(4)). The consolidations of 1 November 2026 (`regulation-883-2004-consolidated-2026-11-01`, `regulation-987-2009-consolidated-2026-11-01`) already print that 2028 wording; the wording of 987/2009 arts. 14 to 16 in force today is in `regulation-987-2009-consolidated-2018-01-01`, and `regulation-883-2004` stays right for today apart from art. 11(5) and the deleted art. 87 bis(2) ([REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304)).
 
+*23 December 2026:* an employer requests the A1 on the social security portal, *Werken in het buitenland* (`https://www.socialsecurity.be/site_nl/employer/applics/gotot/index.htm`; French under `site_fr`, no English page), with a secure sign-in (an RSZ service page, not law; read that day).
+
 ### Dimona (royal decree of 5 November 2002)
 
 Read on 5 December 2026 from `dimona-royal-decree-2002` (text to 31 March 2022). The start is declared at the latest when the worker starts; the end at the latest on the first working day after it (arts. 8 and 9). For an agency worker the agency gives the user's number and the assignment dates (art. 6).

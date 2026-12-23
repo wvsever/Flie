@@ -1,6 +1,6 @@
 # ADR 0043 — Catena adapter
 
-Status: proposed on 5 December 2026 for ticket [BC2](../belgian-construction-plan.md#ticket-bc2) and accepted by the project owner the same day. Nothing is built. Register entry: [D-a3ed2802-fc60-4789-a6de-92a02ebc42f4](../decisions-details.md#d-a3ed2802-fc60-4789-a6de-92a02ebc42f4). Builds on [ADR 0030](0030-project-chain.md) (the chain by hand) and follows the pattern of [ADR 0018](0018-ciao-adapter.md) (the CIaO adapter). Not exercised against RSZ: that needs a company with its own RSZ access.
+Status: proposed on 5 December 2026 for ticket [BC2](../belgian-construction-plan.md#ticket-bc2) and accepted by the project owner the same day. The read step is built locally ([amendment of 23 December 2026](#amendment-23-december-2026-the-read-step-built)); declaring is not. Register entry: [D-a3ed2802-fc60-4789-a6de-92a02ebc42f4](../decisions-details.md#d-a3ed2802-fc60-4789-a6de-92a02ebc42f4). Builds on [ADR 0030](0030-project-chain.md) (the chain by hand) and follows the pattern of [ADR 0018](0018-ciao-adapter.md) (the CIaO adapter). Not exercised against RSZ: that needs a company with its own RSZ access.
 
 ## Context
 
@@ -49,3 +49,17 @@ On 5 December 2026 the owner asked for an adapter rather than none ([open questi
 - **Personal data:** none beyond ADR 0030; a self-employed party's company number and name were already there.
 - **Not in this decision:** declarations for ready-mixed concrete deliveries, mandates, automatic or scheduled sending, and any production use before a company's qualification run.
 - **Alternative considered:** no integration (the first wording of D-B), which leaves every company typing references twice and the chain drifting from RSZ's; and writing first, which would help only declaring contractors and carries the unknown-answer risk before reading has proven the contract.
+
+## Amendment, 23 December 2026: the read step, built
+
+Built locally as the second part of [BC33](../belgian-construction-plan.md#ticket-bc33), within the decision above; no migration. The published OpenAPI 1.2.0 and manual were fetched again on 23 December 2026 and have the recorded hashes. Nothing has run against RSZ and no company has qualified it.
+
+- **What it does.** On a project's chain an administrator presses **Fetch from Catena**, chooses one of the declarations in which the company takes part, and sees it beside the chain: in both, with the differences in dates, amount and hirer; only in Catena; only in Flie; and in Flie without a company number. Companies are matched by Belgian company number, never by name. Where two lines carry the same number, the one with the same hirer goes first.
+- **Taking over.** **Use this reference** opens the existing declaration form with the reference filled in. Catena gives no day of declaration, so a person types it. Dates and amounts are shown and not copied. The contract does not say whether an amount includes VAT, and the page says so.
+- **Searches only.** `POST /declarations/search`, `/contracts/search` and `/subcontractingRelationships/search`. At most 50 declarations, and 200 contracts and 200 relationships of the chosen one; the page says when there are more.
+- **Nothing is stored,** not even the fetch moment, so the migration in *What is stored* waits for a step that needs it. Contact persons, coordinators, addresses of companies and justifications are dropped in the adapter and never reach the browser.
+- **Answers.** A search has no unknown outcome: it is read, refused (with the last part of RSZ's problem type), not answered, or not in the published form. In the last three cases Flie shows nothing of it.
+- **Tokens.** The code moved to `backend/src/integrations/rsz/rsz-tokens.ts` as decided. It uses production's token endpoint, as the REST developer guide says for CIaO; the OpenAPI file names another, so the first simulation run must show which one applies.
+- **Settings.** `CATENA_ADAPTER`, `CATENA_ENVIRONMENT`, `CATENA_CLIENT_ID`, `CATENA_KEY_ALGORITHM` and the secret `CATENA_PRIVATE_KEY`. Without all five the page shows nothing new. The local mock of the other RSZ services also answers for Catena, with invented data marked as such.
+
+Not built: remarks, declaring in Catena and its unknown-answer lookup, storing Catena's ids, and the qualification script.

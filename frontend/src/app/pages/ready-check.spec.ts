@@ -320,6 +320,22 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
             { workerId: 'w1', country: 'NL', date: '2025-03-10', source: 'worked' },
             { workerId: 'w1', country: 'NL', date: TOMORROW, source: 'planned' },
           ],
+          stays: [
+            {
+              worksiteId: 's9',
+              workerId: 'w3',
+              workerName: 'Cas (synthetic)',
+              firstOn: '2025-04-01',
+              lastOn: '2026-01-30',
+            },
+            {
+              worksiteId: 's9',
+              workerId: 'w2',
+              workerName: 'Ben (synthetic)',
+              firstOn: TOMORROW,
+              lastOn: TOMORROW,
+            },
+          ],
         },
       }),
     );
@@ -346,6 +362,14 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
     );
     expect(text()).toContain('no more than 24 months');
     expect(text()).toContain('This is not the 24 months of a Limosa declaration');
+    // ADR 0048 amendment of 23 December 2026: asked, not decided, with the official request page.
+    expect(text()).toContain('Possible replacement of a posted worker');
+    expect(text()).toMatch(
+      /Ben \(synthetic\)’s first day planned or worked at Breda works is .*, after the last planned day there of Cas \(synthetic\) \(30 Jan 2026\)\./,
+    );
+    expect(root.querySelector<HTMLAnchorElement>('a[target="_blank"]')?.href).toBe(
+      'https://www.socialsecurity.be/site_nl/employer/applics/gotot/index.htm',
+    );
   });
 
   // BC23, ADR 0046 amendment of 7 December 2026.

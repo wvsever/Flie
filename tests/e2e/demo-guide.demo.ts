@@ -494,6 +494,10 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   await expect(mechelen).toContainText('Hiaat');
   await expect(mechelen).toContainText('geen aangifte van werken ingevuld');
   await expect(section).toContainText('Klaar:');
+  // Breda: Wout came after Bram's last planned day there; Jens was there with Bram (BC28).
+  const replacement = section.getByRole('listitem').filter({ hasText: 'Bram Claes' });
+  await expect(replacement).toHaveCount(1);
+  await expect(replacement).toContainText('van Wout De Smet op Werf Breda');
   // From Tuesday to Thursday the posted roofer, with no Limosa recorded, is a question.
   const checked = weekday(day ?? 0);
   if (checked >= 2 && checked <= 4) {
