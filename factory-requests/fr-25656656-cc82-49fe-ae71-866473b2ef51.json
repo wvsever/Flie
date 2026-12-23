@@ -1,0 +1,340 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-25656656-cc82-49fe-ae71-866473b2ef51",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 875,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-d1f1176a59806df11c58f511",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+      "startedAt": "2026-12-23T13:17:57Z",
+      "completedAt": "2026-12-23T13:23:33Z",
+      "assigned": [
+        "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+        "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+        "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+          "inputSha256": "f5000b194ec161dfa325a58aafe2e21e2ac7df4c41f47a7c6aa730ebdd25357e",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins at least four separately enforceable duties of VLAREM II art. 5.16.3.3, \u00a7 3: (1\u00b0) operations where refrigerant may escape are reserved to competent refrigeration technicians; (2\u00b0, first and second sentences) precautions against escaping refrigerant and maintenance to EN 378 with regular examination by a competent technician; (2\u00b0, third sentence) immediate repair of a detected leak followed by a new leak-tightness check; (2\u00b0, last sentence) entry of the examination results in a register open to the supervising official, a sentence the 2025 Flemish enforcement decree lists on its own. The duties have different triggers and partly different actors (operator, technicians), and the precautions duty is filed as a condition.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4"
+              ],
+              "proposedCorrection": "Split into atomic successors: (a) \u00a7 3, 1\u00b0 (competent technicians for refrigerant-escape operations); (b) \u00a7 3, 2\u00b0, precautions and EN 378 maintenance with regular examination, with \u00a7 3, 3\u00b0 (permit may set modalities and frequency) as a condition; (c) \u00a7 3, 2\u00b0, immediate repair and new leak-tightness check on detected leakage; (d) \u00a7 3, 2\u00b0, last sentence, register of examination results. Each keeps the art. 5.16.3.1 scope (subrubric 16.3) and notes the cross-application by art. 6.8.1.2, fourth paragraph.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The limitation says non-classified installations fall under chapter 6.8 and cites lk-3d7bce21 and lk-14e59202, but art. 6.8.1.2, fourth paragraph, itself applies art. 5.16.3.3, \u00a7 3, 1\u00b0, 2\u00b0 and 3\u00b0, to fixed non-classified refrigeration installations and heat pumps with fluorinated greenhouse gases or ozone-depleting substances (outside the 500 W hermetic exclusion). lk-14e59202 is SPLIT; the cross-application is stated in its successor lk-d21f2907-e579-4274-b4ee-6bf044251d45.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State that \u00a7 3, 1\u00b0-3\u00b0, also applies to fixed non-classified F-gas/ODS installations through art. 6.8.1.2, fourth paragraph, and refer to lk-d21f2907 instead of the split record lk-14e59202.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation says the version in force on 9 December 2026 was not verified. The dated Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 lists art. 5.16.3.3 as '(01/01/2026 - ...)' and gives \u00a7 3, 1\u00b0-3\u00b0, word for word as quoted; the definition of 'bevoegde koeltechnicus' in art. 1.1.2 is unchanged in the version from 11 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-11 and -12).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Record that the Codex copy of 13 December 2026 shows the 1 January 2026 version still in force with the same wording, and that the art. 1.1.2 definition is unchanged in its version from 11 December 2026.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-96c670cf8f08b43a3ea7fe58",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7f587e773f780f5c9fe9d66f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af0b0f3ae797ef9bb50013eb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e42692225315c930593290ce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5e16bd475214ec7e16606597",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da4e59eb4615ddfcd60b4639",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-407d00c046de4acd9048f66a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a0a5d3e4559a080f3aa57ff",
+              "outcome": "CONTEXT_ONLY",
+              "note": "definition of bevoegde koeltechnicus"
+            },
+            {
+              "passageId": "p-9d383e2397d2f6602ebad21a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 6.8.1.2, fourth paragraph, cross-applies \u00a7 3, 1\u00b0-3\u00b0"
+            },
+            {
+              "passageId": "p-778907386ee56bb7f3ba5602",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5ad147a377f2db4c0ea67b11",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f6be92769453c9643f4fb0e2",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-f3480a381e2960978446f584",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "EN 378 (technical standard referenced by \u00a7 3, 2\u00b0; not archived, not law)",
+            "Belgian Official Gazette amending decrees after the Codex copy of 13 December 2026 (not archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "f5000b194ec161dfa325a58aafe2e21e2ac7df4c41f47a7c6aa730ebdd25357e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction or HVAC company operating a classified refrigeration installation or heat pump (subrubric 16.3), or a fixed non-classified F-gas/ODS installation through art. 6.8.1.2, is covered.",
+            "blind": true
+          },
+          "notes": "All five quotations verified against flemish-vlarem-ii-1995 and the full art. 5.16.3.3 in the Codex copy of 13 December 2026; art. 5.16.3.1 scope and art. 1.1.2 definition read. No ACTIVE duplicate found in propositions/."
+        },
+        {
+          "propositionId": "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+          "inputSha256": "40604bc1bdaf3619d031175ebb884d2ae60fa690bd72e9f2fb084ff56190f5d3",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins two separate rules of VLAREM II art. 6.8.1.1: the first paragraph reserving the listed work to a VLAREL-recognised refrigeration technician holding a certificate of the matching category, and the second paragraph requiring the company where the technician works to be recognised as a refrigeration company for installation, maintenance, repair and decommissioning. The second rule has another actor and a narrower activity set, and the four exemptions are each expressly limited to 'het eerste lid'. On the text they do not lift the company-recognition requirement. Combined in one record (title, action and exceptions), the trainee, art. 3(3), ODS-under-3-kg and manufacturer-site exemptions read as if they also exempted the company.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "proposedCorrection": "Split into (a) art. 6.8.1.1, first paragraph, with the third to sixth paragraph exemptions and the art. 6.8.1.2 chapter exclusion for hermetic systems of 500 W or less; (b) art. 6.8.1.1, second paragraph, company recognition for installation, maintenance, repair and decommissioning, with the art. 6.8.1.2 exclusion, stating that the first-paragraph exemptions are not stated for it.",
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/exceptions/4/text",
+              "explanation": "The exclusion refers to lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd for the rest of art. 6.8.1.2; that record is SPLIT (successors lk-ab06291e-62fb-4c21-a646-8309e070764b, lk-7f2f0cab-1e65-4283-b610-ae50d6195315, lk-d21f2907-e579-4274-b4ee-6bf044251d45).",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e7"
+              ],
+              "proposedCorrection": "Refer to the active successors of lk-14e59202 instead of the split record.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-47b41c6dcc4cef7f7b796aea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9d383e2397d2f6602ebad21a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-51bbddf11ef40c0360f1cb2d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25d840d888a8c364ddafb12a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex 13 December 2026 text of art. 6.8.1.1, identical"
+            },
+            {
+              "passageId": "p-778907386ee56bb7f3ba5602",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-814a94a09a6922dd4e00b772",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-59d3933244af80437ad06d9b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e42692225315c930593290ce",
+              "outcome": "CONTEXT_ONLY",
+              "note": "parallel art. 5.16.3.3, \u00a7 1bis, for classified installations; not a duplicate"
+            },
+            {
+              "passageId": "p-2a0a5d3e4559a080f3aa57ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-81b6bad31d0cf4cf49f9650f",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-36e238dc91ad289c98f8ff58",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2024/590 on ozone-depleting substances (not archived); whether the art. 23 Regulation 1005/2009 reference is now read to it stays unknown, as the record states",
+            "Belgian Official Gazette amending decrees after the Codex copy of 13 December 2026 (not archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "40604bc1bdaf3619d031175ebb884d2ae60fa690bd72e9f2fb084ff56190f5d3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction and installation companies installing or servicing heat pumps, refrigeration or air-conditioning on non-classified sites in Flanders are directly covered.",
+            "blind": false
+          },
+          "notes": "Not blind: the record's own limitations describe earlier reviews of this record (knownReviewExposure). Law verified independently: all nine quotations match flemish-vlarem-ii-1995 and the Codex copy of 13 December 2026 (both arts. still '26/11/2022 - ...'); EU currency claims checked against the archived Regulation 2024/573 (art. 37(1) and (5), annex X: art. 4 to art. 5) and Implementing Regulation 2024/2215 (arts. 3(3), 10, 11). No ACTIVE duplicate found."
+        },
+        {
+          "propositionId": "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+          "inputSha256": "5e8d9a1629f5dec033d354247f4090244a9bbbbafec16ddc00af2a5847b1553d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f42711f05f4679c5faac87a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc02c977cf5ad294cfc2ca20",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-16c9e0023593f4500d38f76d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-11a91a3184500a34c2a9d770",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex 13 December 2026 text of art. 5.2.2.5bis.2, identical"
+            },
+            {
+              "passageId": "p-8053d248a6bb6cf97d86e720",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e1bce604a095c9d9da21b6d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c8b3578ede7a198e7bdfb3b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c991a069bd967bd2ba75c67",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e01702574341aa8190530a2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dc0441e31a57ebdf7cfb59b3",
+              "outcome": "NO_RELEVANT_CLAIM"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette amending decrees after the Codex copy of 13 December 2026 (not archived)"
+          ],
+          "attestation": {
+            "propositionSha256": "5e8d9a1629f5dec033d354247f4090244a9bbbbafec16ddc00af2a5847b1553d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies only where a construction company operates a classified installation for storing and treating waste electrical and electronic equipment (subsection 5.2.2.5bis), as the record states; relevance is low.",
+            "blind": true
+          },
+          "notes": "All seven quotations match flemish-vlarem-ii-1995 and the Codex copy of 13 December 2026 (art. '01/10/2019 - ...'); the four exemptions are limited as in the text; the Implementing Regulation 2024/2215 claims (arts. 3(3), 10, 11) were checked against the archived text. One rule with its exceptions; no ACTIVE duplicate (siblings lk-bf4834ea and lk-dc34dd42 state the first and second paragraphs)."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 13.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at c8a385ddd4fd1fb0828614f9cce77d79866f310f",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.4
+        }
+      ]
+    }
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "createdAt": "2026-12-23T13:23:52Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
