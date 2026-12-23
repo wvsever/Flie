@@ -195,6 +195,7 @@ export function paperName(i18n: I18n, paper: Pick<VehiclePaper, 'kind' | 'catego
           </div>
           @if (kind() === 'exceptional-transport') {
             <p class="muted small">{{ i18n.t('vehiclePapers.categoryHint') }}</p>
+            <p class="muted small" data-on-board>{{ i18n.t('vehiclePapers.onBoardHint') }}</p>
           }
           <div class="row-actions">
             <button
