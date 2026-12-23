@@ -1,0 +1,692 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-510be053-2206-414c-9075-23d30a9fbc2c",
+  "sessionId": "claude-20261223-rec365",
+  "operation": "submit.reconciliation",
+  "parameters": {
+    "packageId": "lp-dab9f56c3c01ca69251a663a",
+    "fence": 789,
+    "records": [
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-1a64931c3630223c8e3c51a84bc3321708c73c6ce4e4fff91667d3b38b2291e8",
+              "assessmentSha256": "1a64931c3630223c8e3c51a84bc3321708c73c6ce4e4fff91667d3b38b2291e8",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json"
+            },
+            {
+              "assessmentId": "qa-7fcaa0b6f8bbe40cd4dc7529fd03df57da6b15ea3f381c5e276835e81e0b17e1",
+              "assessmentSha256": "7fcaa0b6f8bbe40cd4dc7529fd03df57da6b15ea3f381c5e276835e81e0b17e1",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "a19aec49ea2b8c36c92d66ecb504286e656fbce07e1b42b0ab4af0ed27f4ba31",
+          "propositionId": "lk-0ef33276-41d0-40ab-91b7-fd31debe5504",
+          "results": [
+            {
+              "completedAt": "2026-12-17T16:28:50Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "e007bf60938a20416e07a6a32a40177b62ecda51a5f5c36b36e00390d1c27151",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json",
+              "resultSha256": "2197c897792375b27013eb33d007d937edab9e3070b1806df42eae7f842fbdd1",
+              "reviewerSession": "chatgpt-20261217-agent14-env"
+            },
+            {
+              "completedAt": "2026-12-17T16:55:09Z",
+              "disposition": "REJECT",
+              "itemSha256": "f0bab606d48bfd7716db55e82d4d2f0240cfa75b8a0e1bc8e73de100c2a8a25a",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json",
+              "resultSha256": "d4882afb39bf27e0d14a2fc50e972c87733fbfb5b3d4f8ff71025fe3957e789e",
+              "reviewerSession": "gpt62-20261217-agent14-env"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+          }
+        },
+        "packageId": "lp-dab9f56c3c01ca69251a663a",
+        "fence": 789,
+        "reviewerSession": "claude-20261223-rec365",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "VERIFIED_RECONCILIATION",
+        "differenceDimensions": [
+          "EVIDENCE_AVAILABILITY",
+          "SCOPE",
+          "ACTOR"
+        ],
+        "scope": "Decree of the Flemish Government of 1 October 2026 (NUMAC 2026008291) arts. 41 and 42, and annex 3, art. 1 of the enforcement decree of 23 May 2025 in the version from 11 December 2026.",
+        "conclusion": "The source that was missing for one review is now archived. The version of annex 3, art. 1 from 11 December 2026 reads \"titel III titel IX van het decreet van 5 april 1995\" in point 1°, which matches the insertion ordered by art. 41 and its date in art. 42. The passage sets the competence of restoration authorities, so it gives a company no duty. The limitation in the record that the enforcement decree is not archived is out of date. What title IX itself requires is outside this narrow record. This record closes no finding, promotes nothing and does not confirm present legal force.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json": "Withheld a decision because annex 3 and title IX had not been read. Annex 3 is now read and confirms the insertion; title IX is not needed for a record that only states the insertion.",
+          "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json": "Rejects as context without a company duty and already notes that the missing-source remark had to be reconsidered. The archived annex supports both points."
+        },
+        "evidence": [
+          {
+            "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+            "passageSha256": "8f74f9351fde438aac50edfa4651fa1d32395fee72e179a1b10052c45a878fa2",
+            "provision": "Decree of 1 October 2026 art. 41 and annex 1, table 1",
+            "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+            "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-045547985e3d7e305a6b281d",
+            "passageSha256": "53015e2db107e363a8d7f588fb99bbae5429c7511eb8e5b96a183da05bcc81d7",
+            "provision": "Decree of 1 October 2026 art. 42",
+            "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+            "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-35b37ef3347d954bf1d65541",
+            "passageSha256": "47ab7698dbaf5eddc6ce0ac9edd8a2edac741eb94d406062d29e384bcad9e1a3",
+            "provision": "Omgevingshandhavingsbesluit annex 3, art. 1 (version from 11 December 2026)",
+            "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+            "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b",
+            "versionId": ""
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+              "assessmentSha256": "21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json"
+            },
+            {
+              "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+              "assessmentSha256": "ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+          "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+          "results": [
+            {
+              "completedAt": "2026-12-17T16:28:50Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "caa06ac2b7890f76d72b788667edecb82116d8a38e6c84b1f846cc957cd9f2cf",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json",
+              "resultSha256": "2197c897792375b27013eb33d007d937edab9e3070b1806df42eae7f842fbdd1",
+              "reviewerSession": "chatgpt-20261217-agent14-env"
+            },
+            {
+              "completedAt": "2026-12-17T16:55:09Z",
+              "disposition": "REJECT",
+              "itemSha256": "d54eb35202fc2dfd86aadf072f8fc562aa360ba2623dc474478ae2e741d76e23",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json",
+              "resultSha256": "d4882afb39bf27e0d14a2fc50e972c87733fbfb5b3d4f8ff71025fe3957e789e",
+              "reviewerSession": "gpt62-20261217-agent14-env"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+          }
+        },
+        "packageId": "lp-dab9f56c3c01ca69251a663a",
+        "fence": 789,
+        "reviewerSession": "claude-20261223-rec365",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "EVIDENCE_AVAILABILITY",
+          "ACTOR",
+          "SCOPE",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "Decree of the Flemish Government of 1 October 2026 (NUMAC 2026008291) art. 28 and annex 1, tables 1 and 2 (particulate matter), Codex and Justel renderings.",
+        "conclusion": "Both reviews found the values plausible and doubted only the flattened order of the 2030 daily rows. The separate Justel rendering gives the same rows in the same order: PM2.5 25 µg/m³ and PM10 45 µg/m³ daily, each at most 18 times a calendar year, and 10 and 20 µg/m³ annually. Table 2 gives PM2.5 25 µg/m³ annually and PM10 50 µg/m³ daily (at most 35 times) and 40 µg/m³ annually. The figures in the record agree with both renderings. The values are for ambient air and not for a site or workplace. The remaining difference is rejection for relevance against withholding a decision. The authentic Gazette page and any postponement of attainment dates were not checked, and the findings on them stay open. This record closes no finding, promotes nothing and does not confirm present legal force.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-c636a6d36ddab6909467fc20-INITIAL_REVIEW-chatgpt-20261217-agent14-env.json": "Withheld a decision until the table order was confirmed. Two independent publisher renderings now agree; the authentic page and postponements remain open.",
+          "docs/legal-knowledge/review/results/lp-eff3835d49cc135812ed39d2-INITIAL_REVIEW-gpt62-20261217-agent14-env.json": "Rejects because the values are ambient standards and recommends separating pollutants, periods and dates. The text supports the first point; the second concerns the form of the record."
+        },
+        "evidence": [
+          {
+            "passageId": "p-b6421ecf9b4749c9fd9549ba",
+            "passageSha256": "a6fd9b1383efdaf475f60d86480536610843ef557a23c05bcb4de1bf5bc53bc7",
+            "provision": "Decree of 1 October 2026 art. 28",
+            "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+            "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+            "passageSha256": "8f74f9351fde438aac50edfa4651fa1d32395fee72e179a1b10052c45a878fa2",
+            "provision": "Decree of 1 October 2026 art. 41 and annex 1, table 1",
+            "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+            "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-34ff4f1999c948f908f13343",
+            "passageSha256": "825fe4ecc3c6816d3aa64fe8e4e205976c8d6016087a06e161f5019c7da709c6",
+            "provision": "Decree of 1 October 2026 annex 1, table 2",
+            "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+            "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-3b8c9b1ab66197682e0e280e",
+            "passageSha256": "65bc40dc95e726933e748e8b5b21f7ea48f4ea5f395b9714f18ef87204dd0bf2",
+            "provision": "Decree of 1 October 2026 (Justel, NUMAC 2026008291) annex 1, table 1",
+            "sourceId": "flemish-air-quality-decree-2026-10-01",
+            "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+            "versionId": ""
+          },
+          {
+            "passageId": "p-bc4cc69ded4a1e3280a5ed36",
+            "passageSha256": "f2db51977281974129859116d8977e61ba8b21c4a7e0f91c946b6981912e6342",
+            "provision": "Decree of 1 October 2026 (Justel, NUMAC 2026008291) annex 1, table 2",
+            "sourceId": "flemish-air-quality-decree-2026-10-01",
+            "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f",
+            "versionId": ""
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-460647f4dac585cf13df81e65b530c9202414f93f66b64631fa6d225d6308ed6",
+              "assessmentSha256": "460647f4dac585cf13df81e65b530c9202414f93f66b64631fa6d225d6308ed6",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+            },
+            {
+              "assessmentId": "qa-772616c561847c5e5bcd7e6d50beaa05758eaa0c895806e08e6a5ebcc3a3f089",
+              "assessmentSha256": "772616c561847c5e5bcd7e6d50beaa05758eaa0c895806e08e6a5ebcc3a3f089",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "bf4a4935b49ddcc54e1eaaa17b76d4656f269a7a3768eaa81bc0c19b508a2370",
+          "propositionId": "lk-c68de29f-98bd-4686-bf5a-64088950aba2",
+          "results": [
+            {
+              "completedAt": "2026-12-15T09:58:00Z",
+              "disposition": "REJECT",
+              "itemSha256": "73075f989f7e39284562b3cc8fe02c9f98c4e0fe7316bbcce1670431cb4afcce",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+              "resultSha256": "c8f7d5fac997f3768ec28b00b4551fbd3e1de68a5f096d942276f7bab127a589",
+              "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+            },
+            {
+              "completedAt": "2026-12-17T20:10:33Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "759c9dd8277f3f5c208c5054725df397947010e5fcce7fd498b18a171d7a5208",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+              "resultSha256": "21e5cd5ca60365d5ea77c9eab7b3860738f4aecaf1f1cf4213c078e00b3b45fe",
+              "reviewerSession": "gpt62-energy-20261217-a4"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+          }
+        },
+        "packageId": "lp-dab9f56c3c01ca69251a663a",
+        "fence": 789,
+        "reviewerSession": "claude-20261223-rec365",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "ACTOR",
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY"
+        ],
+        "scope": "Energiedecreet art. 12.6.1 § 4: retention of grant-application data at the single desk, archived Codex version 1504095 (from 2024-05-27).",
+        "conclusion": "The paragraph allows retention up to fifteen years after the refusal or payment decision, and longer where necessary for once-only grants or intervals above fifteen years. It governs the desk, not the invoices or files of a contractor. The reviews agree on this and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and notes that \"single grant portal controller\" does not name the two controllers of § 3. That is a wording point the record still has to resolve.",
+          "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Supports the period and the exception, warns against using it as a general retention rule, and misses only proof of present force."
+        },
+        "evidence": [
+          {
+            "passageId": "p-0bdfd8764df95ba7b277d968",
+            "passageSha256": "24fed69baf7e60096734e267897f57e22c62d2141a20131f2b949b4dc53e5414",
+            "provision": "Energiedecreet art. 12.6.1 § 4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "versionId": "1504095"
+          },
+          {
+            "passageId": "p-35218e4af3ce3dedd082daad",
+            "passageSha256": "80d13a134dffdbfa674a999625bb647e4c6adbc9d79262fe38801671ed447501",
+            "provision": "Energiedecreet art. 12.6.1 § 3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "versionId": "1504095"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+              "assessmentSha256": "e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+            },
+            {
+              "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+              "assessmentSha256": "ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-0359b2c58df66db8a3f4f842-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "64b4c07dc3d478abcc07cd8a7abd5529e10c366a8986d04ff73bd2da0782a912",
+          "propositionId": "lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5",
+          "results": [
+            {
+              "completedAt": "2026-12-17T22:05:04Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "cb15606f79df58d5eaa1e8da5dfa93d9eda7ee32d52114278b69ee5d86e27e29",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-0359b2c58df66db8a3f4f842-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+              "resultSha256": "bed02f4350189a5c7477bc548662ff5782f0ab35863978f8a456323adbbe630e",
+              "reviewerSession": "gpt62-energy-20261217-a4"
+            },
+            {
+              "completedAt": "2026-12-15T09:58:00Z",
+              "disposition": "REJECT",
+              "itemSha256": "6fb09445773a4a13066941858db2c22dafd67b4724ced58e038b20e4cf7c2572",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+              "resultSha256": "c8f7d5fac997f3768ec28b00b4551fbd3e1de68a5f096d942276f7bab127a589",
+              "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+          }
+        },
+        "packageId": "lp-dab9f56c3c01ca69251a663a",
+        "fence": 789,
+        "reviewerSession": "claude-20261223-rec365",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "ACTOR",
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "Energiedecreet art. 12.6.1 § 3: staff access, confidentiality and security for the single desk, archived Codex version 1504095 (from 2024-05-27).",
+        "conclusion": "The paragraph limits access to staff who assess applications, requires a staff list, confidentiality and security measures, limits disability data to the status, and allocates the controller role by task. All of this binds the designated service, the network operator or its operating company. The reviews agree on the content and differ in relevance, in how strictly to separate the duties, and in proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-0359b2c58df66db8a3f4f842-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Reads the same duties and withholds a pass for the missing amendment chain.",
+          "docs/legal-knowledge/review/results/lp-85520ed255e140270db1ea0a-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and lists the separate duties. It rightly says that the disability rule limits purpose and is not an exception to confidentiality, although the record files it under exceptions."
+        },
+        "evidence": [
+          {
+            "passageId": "p-35218e4af3ce3dedd082daad",
+            "passageSha256": "80d13a134dffdbfa674a999625bb647e4c6adbc9d79262fe38801671ed447501",
+            "provision": "Energiedecreet art. 12.6.1 § 3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "versionId": "1504095"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-23b073854fc452f1d20a7f10e8b770a4d72c9cf67f75aff76917019882ce3f8f",
+              "assessmentSha256": "23b073854fc452f1d20a7f10e8b770a4d72c9cf67f75aff76917019882ce3f8f",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+            },
+            {
+              "assessmentId": "qa-9c21239b218ceaa5d9a5a37b76cc0dd3bfaeffe666684fea3f2fd34034ba4e35",
+              "assessmentSha256": "9c21239b218ceaa5d9a5a37b76cc0dd3bfaeffe666684fea3f2fd34034ba4e35",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "3402a3f944c8d8acad6fe910afeb44763b44c39fc31cac92e8164cf78255f9a9",
+          "propositionId": "lk-d37e5fa9-e7c3-4ad6-a91b-d528398440b8",
+          "results": [
+            {
+              "completedAt": "2026-12-15T09:43:49.363Z",
+              "disposition": "REJECT",
+              "itemSha256": "1c838d6569a94e82223a12b42d5e9f9e48f6a63ce5da2d5a8e7b15eddee6aba6",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+              "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+              "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+            },
+            {
+              "completedAt": "2026-12-17T20:29:24Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "67ad1b8b3b90d2978f9c6692899df1ed9f57d24fccc69e39dc2f882468c49c02",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+              "resultSha256": "59845f4b61e9c417fe14693addb08c81ad2b2aa3c44d41af4d42615bf71d64f0",
+              "reviewerSession": "gpt62-energy-20261217-a4"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+          }
+        },
+        "packageId": "lp-dab9f56c3c01ca69251a663a",
+        "fence": 789,
+        "reviewerSession": "claude-20261223-rec365",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "ACTOR",
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY"
+        ],
+        "scope": "Energiedecreet art. 4.1.26 § 2: use of the regional public domain by the network operator, archived Codex version 1315788 (from 2018-01-01).",
+        "conclusion": "The paragraph is a power of the Flemish Government towards the network operator, exercised through the domain manager, as a derogation from § 1. No permit for a contractor follows. The reviews agree and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and notes that the link with § 1 and the three instruments should be explicit. The paragraph names all three.",
+          "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "States the same discretionary power and excludes any contractor entitlement; withholds a pass for present force."
+        },
+        "evidence": [
+          {
+            "passageId": "p-edcdce3b6fbc14d5990fd1b0",
+            "passageSha256": "37a737af34e725fe276046d55a03747337cf41ab17b128d26b74181e41da58e1",
+            "provision": "Energiedecreet art. 4.1.26 § 2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "versionId": "1315788"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-4d0903da1fc382317d00c85880528a27fb90d00df2dffb68e80ac529acf9f23e",
+              "assessmentSha256": "4d0903da1fc382317d00c85880528a27fb90d00df2dffb68e80ac529acf9f23e",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-0fa6adc06c5a766e1946e2aa-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+            },
+            {
+              "assessmentId": "qa-a6848ccb9b413cad2af717505fce8eb2ef64caf36444dcce093a6bdb3e78eb0b",
+              "assessmentSha256": "a6848ccb9b413cad2af717505fce8eb2ef64caf36444dcce093a6bdb3e78eb0b",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "41dc0b82ea4312c494f10c9b3db03d85aa63d3b509feebd254f1d1e15bd9eac3",
+          "propositionId": "lk-e682a680-4854-4652-84d4-d13325a6e583",
+          "results": [
+            {
+              "completedAt": "2026-12-17T19:55:24Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "134f37d2baf6cf46557a33dbd10abc6d0540e2856d24fd67f34a3aa6e1a38d81",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-0fa6adc06c5a766e1946e2aa-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+              "resultSha256": "43026ff846a5509e899e933f773fd5d6106dfaf66d1426396cf18b179b6ab227",
+              "reviewerSession": "gpt62-energy-20261217-a4"
+            },
+            {
+              "completedAt": "2026-12-14T19:32:34.196Z",
+              "disposition": "REJECT",
+              "itemSha256": "be40cd2494f9e1071ab217e1b00d5afce8a83f4d937686be939805d219cf2829",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+              "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+              "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+          }
+        },
+        "packageId": "lp-dab9f56c3c01ca69251a663a",
+        "fence": 789,
+        "reviewerSession": "claude-20261223-rec365",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "ACTOR",
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY"
+        ],
+        "scope": "Energiedecreet art. 7.1/2.1: construction of cogeneration and renewable energy facilities as of societal interest, archived Codex version 1356267 (from 2018-12-24).",
+        "conclusion": "The article classifies the construction as of societal interest, subject to contrary provisions, and lets the Government set capacity conditions. It grants no permit and no exemption. Both reviews say this and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-0fa6adc06c5a766e1946e2aa-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Makes the same distinction, refers the consequences to planning law, and withholds a pass for present force.",
+          "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and asks for the limit that classification is not a permit. The wording supports that limit."
+        },
+        "evidence": [
+          {
+            "passageId": "p-cfc7bc71d6f26e9d4a2a057a",
+            "passageSha256": "bf595344bc386e96db4499b3b0e125df9346cd1afaef384ccb1aed2601af0890",
+            "provision": "Energiedecreet art. 7.1/2.1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "versionId": "1356267"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-1da9a24caabdc221f02eed97bf0e7986124efbec3e40200c1101905f25424ea0",
+              "assessmentSha256": "1da9a24caabdc221f02eed97bf0e7986124efbec3e40200c1101905f25424ea0",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+            },
+            {
+              "assessmentId": "qa-85fae546fe320085a96abaada19eb047ffbdda89d268d9643cdbbc4305406187",
+              "assessmentSha256": "85fae546fe320085a96abaada19eb047ffbdda89d268d9643cdbbc4305406187",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "0a82d2c9ac3bc3900d3be795a2f066fd65f9f4bbe802053a60ad08dc128b8ee1",
+          "propositionId": "lk-e6e9eb9e-04fc-41eb-96ba-79548482bd24",
+          "results": [
+            {
+              "completedAt": "2026-12-17T20:10:33Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "459f186fdcb6a42df8b2e72a70fdc0f66bdb237618f789782315bb0c5d6aa15d",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+              "resultSha256": "21e5cd5ca60365d5ea77c9eab7b3860738f4aecaf1f1cf4213c078e00b3b45fe",
+              "reviewerSession": "gpt62-energy-20261217-a4"
+            },
+            {
+              "completedAt": "2026-12-14T19:32:34.196Z",
+              "disposition": "REJECT",
+              "itemSha256": "61ac51d57d3910a04499878525f4b4ee49874af0663b6408b28f041ab1961445",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+              "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+              "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+          }
+        },
+        "packageId": "lp-dab9f56c3c01ca69251a663a",
+        "fence": 789,
+        "reviewerSession": "claude-20261223-rec365",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "ACTOR",
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY",
+          "REMEDIATION_STRATEGY"
+        ],
+        "scope": "Energiedecreet art. 12.7.1 § 2: personal data in the energy data platform, archived Codex version 1443382 (from 2022-03-21).",
+        "conclusion": "The paragraph names VEKA as responsible and lists the contractor and installer among the persons whose data are processed. Being a data subject gives no access right here, because the Government sets the access conditions. The reviews agree on this and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-89a3dd2a44eed1b6f40b4c66-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Reads the same roles, denies contractor access, and withholds a pass for present force.",
+          "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and separates categories, controller, data subjects and delegated rules. The paragraph indeed contains these as separate statements."
+        },
+        "evidence": [
+          {
+            "passageId": "p-fff24569c72a9cdd62ed5752",
+            "passageSha256": "6dab79429e46b81a3f92da89faf6711dff64b865d1924567c3ec1014eaa59a78",
+            "provision": "Energiedecreet art. 12.7.1 § 2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "versionId": "1443382"
+          }
+        ],
+        "blockers": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "target": {
+          "assessments": [
+            {
+              "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+              "assessmentSha256": "120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+            },
+            {
+              "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+              "assessmentSha256": "c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "resultReference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+            }
+          ],
+          "dependencyDigests": {},
+          "digestVersion": "2",
+          "phase": "INITIAL_REVIEW",
+          "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+          "policyVersion": "2.1.0",
+          "propositionDigest": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+          "propositionId": "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6",
+          "results": [
+            {
+              "completedAt": "2026-12-15T09:43:49.363Z",
+              "disposition": "REJECT",
+              "itemSha256": "59ecea1aeab356a8bcaf52b8fd615766b378c0e473f663bdb01e01f19a67211b",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+              "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+              "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+            },
+            {
+              "completedAt": "2026-12-17T20:29:24Z",
+              "disposition": "INCOMPLETE",
+              "itemSha256": "d99a5eaeaf0bde6261c969f9eaf57f0b8eb8298bba999359408cac9db7efb4cf",
+              "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+              "reference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+              "resultSha256": "59845f4b61e9c417fe14693addb08c81ad2b2aa3c44d41af4d42615bf71d64f0",
+              "reviewerSession": "gpt62-energy-20261217-a4"
+            }
+          ],
+          "sourceDigests": {
+            "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+          }
+        },
+        "packageId": "lp-dab9f56c3c01ca69251a663a",
+        "fence": 789,
+        "reviewerSession": "claude-20261223-rec365",
+        "reviewerFamily": "Opus",
+        "reviewedOn": "2026-12-23",
+        "outcome": "JUSTIFIED_DIFFERENCE",
+        "differenceDimensions": [
+          "ACTOR",
+          "SCOPE",
+          "EVIDENCE_AVAILABILITY"
+        ],
+        "scope": "Energiedecreet art. 4/1.1.13 § 2: joint application for domain permission and environmental permit for thermal networks, archived Codex version 1490017 (from 2023-12-17).",
+        "conclusion": "The paragraph supports the joint application, the ten-day request, the thirty-day decision with two starting points, the single fifteen-day extension only for the second case, and tacit domain permission. Tacit permission does not extend to the environmental permit. Both reviews read it this way and differ in relevance and proof of present force. This record closes no finding, promotes nothing and does not confirm present legal force; the archived Codex version and its start date are publisher metadata, and the authentic amendment chain stays unverified.",
+        "comparisons": {
+          "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "Keeps the rejection and spells out that the extension applies only outside a public inquiry. The text confirms this.",
+          "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "Gives the same periods and the same limit on tacit permission, and withholds a pass for present force."
+        },
+        "evidence": [
+          {
+            "passageId": "p-5d18ae878df0162c81bbf12a",
+            "passageSha256": "f0800a010b2386bd42d6323e08882615c779cbe35fc9020e4c4f2e8ea003de35",
+            "provision": "Energiedecreet art. 4/1.1.13 § 2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "versionId": "1490017"
+          }
+        ],
+        "blockers": []
+      }
+    ]
+  },
+  "baseCommit": "ebc2ed23b2432338af79a2d76ac81133a543a7ee",
+  "createdAt": "2026-12-23T11:10:55Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
