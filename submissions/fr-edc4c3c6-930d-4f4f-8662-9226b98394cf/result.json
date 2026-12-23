@@ -1,0 +1,776 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cc86d66cc284ed9fc0288b4c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+  "startedAt": "2026-12-23T11:52:53Z",
+  "completedAt": "2026-12-23T11:58:06Z",
+  "assigned": [
+    "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+    "lk-706711d3-e828-4e53-9730-a88642876483",
+    "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+    "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+    "lk-9171b990-599f-4633-b210-92e067e9ce47",
+    "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+    "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+    "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+    "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+    "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+      "inputSha256": "8cbf8a40db5e947477b89b5a84bdd4661299c43a3bb1ad82a307eb87cdcf0112",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the archived Flemish government decree of 16 October 2026, Chapter 5, amends VLAREBO arts. 62, 135, 137, 140, 155 and inserts 157/1-157/2; Chapter 5 (arts. 22-29) also amends arts. 211 and 212 (archived future versions 1553785 and 1553786 from 6 December 2026). The conclusion that the articles of this record are not amended stays correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add arts. 211 and 212 to the list of VLAREBO articles amended by Chapter 5 of the decree of 16 October 2026.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e00eb355a6fcd537cf0338",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-706711d3-e828-4e53-9730-a88642876483": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the VLAREBO articles and their amending acts: not archived, not checked; only the archived Codex Vlaanderen consolidation (flemish-vlarebo-2007) was read. Codes of good practice and OVAM standard procedures: not archived as law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "8cbf8a40db5e947477b89b5a84bdd4661299c43a3bb1ad82a307eb87cdcf0112",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works contractor of Flemish earthworks without a technical report: a construction company in that role carries the after-works quantity report.",
+        "blind": true
+      },
+      "notes": "Art. 200, second paragraph (version 1520657) read in full with its subsection heading D (works without a technical report), arts. 158, 159, 173, 173/1, 174/1; no later or future version archived. Not a duplicate of lk-706711d3 (different trigger and timing)."
+    },
+    {
+      "propositionId": "lk-706711d3-e828-4e53-9730-a88642876483",
+      "inputSha256": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the archived Flemish government decree of 16 October 2026, Chapter 5, amends VLAREBO arts. 62, 135, 137, 140, 155 and inserts 157/1-157/2; Chapter 5 (arts. 22-29) also amends arts. 211 and 212 (archived future versions 1553785 and 1553786 from 6 December 2026). The conclusion that the articles of this record are not amended stays correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add arts. 211 and 212 to the list of VLAREBO articles amended by Chapter 5 of the decree of 16 October 2026.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b5d8f93331c28ffc46611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e00eb355a6fcd537cf0338",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the VLAREBO articles and their amending acts: not archived, not checked; only the archived Codex Vlaanderen consolidation (flemish-vlarebo-2007) was read. Codes of good practice and OVAM standard procedures: not archived as law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works contractor of Flemish earthworks without a technical report that transports soil materials: a construction company in that role reports before transport.",
+        "blind": true
+      },
+      "notes": "Arts. 173 (incl. second paragraph override), 173/1 §§1-3 and 200 first paragraph (version 1520657) verified; six data items match; §2 and §3 correctly stated. lk-48235cfe states the §2 exception separately and is cross-referenced, not a duplicate."
+    },
+    {
+      "propositionId": "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+      "inputSha256": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the VLAREBO articles and their amending acts: not archived, not checked; only the archived Codex Vlaanderen consolidation (flemish-vlarebo-2007) was read. Codes of good practice and OVAM standard procedures: not archived as law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish earthworks requiring a technical report with transport to a storage, cleaning or dredging-spoil facility, which a construction company commonly carries out.",
+        "blind": false
+      },
+      "notes": "Art. 190 §2 first paragraph (version 1356563) is passive; reporter and deadline correctly left unknown; seven data items match. Future versions archived concern arts. 62-157/2, 211, 212 only."
+    },
+    {
+      "propositionId": "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+      "inputSha256": "acc397d6a34efe554d88eda84192c27c4c8632ee3c8189b1dd88c46254080073",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the archived Flemish government decree of 16 October 2026, Chapter 5, amends VLAREBO arts. 62, 135, 137, 140, 155 and inserts 157/1-157/2; Chapter 5 (arts. 22-29) also amends arts. 211 and 212 (archived future versions 1553785 and 1553786 from 6 December 2026). The conclusion that the articles of this record are not amended stays correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add arts. 211 and 212 to the list of VLAREBO articles amended by Chapter 5 of the decree of 16 October 2026.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b5d8f93331c28ffc46611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f",
+        "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the VLAREBO articles and their amending acts: not archived, not checked; only the archived Codex Vlaanderen consolidation (flemish-vlarebo-2007) was read. Codes of good practice and OVAM standard procedures: not archived as law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "acc397d6a34efe554d88eda84192c27c4c8632ee3c8189b1dd88c46254080073",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish earthworks requiring a technical report drawn up later at a facility, which a construction company may carry out.",
+        "blind": true
+      },
+      "notes": "Art. 173/1 §1 first paragraph and §§2-3 (version 1356545) and art. 190 §2 verified; actor correctly left unnamed. Overlaps in scope with lk-7dd97d76 but rests on a separate provision and is linked by DEPENDS_ON, not a duplicate."
+    },
+    {
+      "propositionId": "lk-9171b990-599f-4633-b210-92e067e9ce47",
+      "inputSha256": "11b4b09c52eb95a3d2a2c1703cb52abbd9e8886c9e5fe813f0b2a8e0e318c362",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3d3e56c52256521450770ea3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211a0a16ab69d9fd54fad1d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb0e26abd8d88e0c81e6d97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81a5676c58d5407c79e14f09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e24bb05df6e631048bfbff36",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2cbe065bf1affb44895dc88f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-190e473b2c77fe39c29bc926",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb92c516f96038dc542bba95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f35e07cd7ab84c0668ecf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65f4a05bd43f104430b3bc88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e00eb355a6fcd537cf0338",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the VLAREBO articles and their amending acts: not archived, not checked; only the archived Codex Vlaanderen consolidation (flemish-vlarebo-2007) was read. Codes of good practice and OVAM standard procedures: not archived as law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "11b4b09c52eb95a3d2a2c1703cb52abbd9e8886c9e5fe813f0b2a8e0e318c362",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Use of small quantities of soil materials in Flemish earthworks, where a construction company is commonly the works contractor in the art. 198-199 procedure.",
+        "blind": false
+      },
+      "notes": "Arts. 161 §§1,4, 162, 168 §5, 169, 182 §2, 192, 196, 197, 198, 199 (versions from 1 April 2019) verified; option ('kan') and passive actor correctly stated."
+    },
+    {
+      "propositionId": "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+      "inputSha256": "fbac87131bc07ac5bb1aedcd8ca19f81a79ea465730ceda80d92357307e40713",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4613ac0cc13557defaa4b94f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd2c1bd1894b612c1eaa928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3997170ee9cfef5e708127",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b8f6596f4517a004d3865321",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf45410f94ed1d44358ad3be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0f61b35826dae2b9e41d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b8318dac3173ea2343bd56",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the VLAREBO articles and their amending acts: not archived, not checked; only the archived Codex Vlaanderen consolidation (flemish-vlarebo-2007) was read. Codes of good practice and OVAM standard procedures: not archived as law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "fbac87131bc07ac5bb1aedcd8ca19f81a79ea465730ceda80d92357307e40713",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Deep excavation earthworks in Flanders requiring a technical report; the initiator (bouwheer) may be a construction company developing its own project.",
+        "blind": true
+      },
+      "notes": "Art. 180, second paragraph, 18° (version 1526757 from 2 June 2025) and art. 175 verified; no later version archived; amending act not archived as stated."
+    },
+    {
+      "propositionId": "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+      "inputSha256": "6cf5da607fc8630746b5e8b562bbaa7be10f9e2940c9d61bf807947d60919f7b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the archived Flemish government decree of 16 October 2026, Chapter 5, amends VLAREBO arts. 62, 135, 137, 140, 155 and inserts 157/1-157/2; Chapter 5 (arts. 22-29) also amends arts. 211 and 212 (archived future versions 1553785 and 1553786 from 6 December 2026). The conclusion that the articles of this record are not amended stays correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add arts. 211 and 212 to the list of VLAREBO articles amended by Chapter 5 of the decree of 16 October 2026.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e00eb355a6fcd537cf0338",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the VLAREBO articles and their amending acts: not archived, not checked; only the archived Codex Vlaanderen consolidation (flemish-vlarebo-2007) was read. Codes of good practice and OVAM standard procedures: not archived as law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "6cf5da607fc8630746b5e8b562bbaa7be10f9e2940c9d61bf807947d60919f7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works contractor of Flemish earthworks without a technical report: a construction company in that role holds the client's declaration.",
+        "blind": false
+      },
+      "notes": "Art. 173/1 §1 second paragraph second sentence verified; literal reading of §2 and unknowns correctly bounded."
+    },
+    {
+      "propositionId": "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+      "inputSha256": "1863675b7e9f06f562cd84162d700f4da5e3331eb7b1945579b3f7ef7c34cf52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc9eb74291e939f5a293bc2c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-eea9bafb0106b803be1ddab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fcb983536f16b0c5bfc1f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ffea5390e2e603f823a234",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2205b0fa5c00b10c7caea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5642b37efec4129ba9c6eb51",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1a4b09e2bd864e8c79ed5b02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-979efdf8ebc0919ef15bd0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-891ed3edc4e3fb3cafc42768",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the Energiebesluit and Energiedecreet articles and their amendment chain: not archived, not checked; only the archived Codex Vlaanderen consolidations (flemish-energy-decree-2010, flemish-energy-decree-2009) were read. VEKA, OVAM and Vlaamse Nutsregulator forms and procedures: not law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "1863675b7e9f06f562cd84162d700f4da5e3331eb7b1945579b3f7ef7c34cf52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it applies for CHP certificates for a CHP installation in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 6.2.2 §1 items 1°-5°, final-application deadline and §4 (version 1482778) and art. 6.2.3 verified; the 2026-05-29 energy-climate amending decree does not amend these articles. One submission with its own timing and bar, linked records cover §1 incomplete-dossier and §4 definitions."
+    },
+    {
+      "propositionId": "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+      "inputSha256": "e011231854a5d58b49942c2c4fc1dbb9bb95d50675107379fa1bfeb12b70b7be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e9db44510cd4d8b286de9997",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fa8bf92af0effead3587a19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e8af39db2e5730b1e5b70ed",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d030e7d678baa89435ee3b0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883643dd6a8a7fb2e7bd4929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b9bf07febef307ac233e18d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the Energiebesluit and Energiedecreet articles and their amendment chain: not archived, not checked; only the archived Codex Vlaanderen consolidations (flemish-energy-decree-2010, flemish-energy-decree-2009) were read. VEKA, OVAM and Vlaamse Nutsregulator forms and procedures: not law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "e011231854a5d58b49942c2c4fc1dbb9bb95d50675107379fa1bfeb12b70b7be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it is a large or grouped consumer above 5 GWh surrendering green certificates itself, or a supplier.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.15 (version 1512720) and Energiedecreet art. 7.1.10 §3 5° (version 1540849 and future 1547375) verified; same wording in both."
+    },
+    {
+      "propositionId": "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+      "inputSha256": "035bccef05a468047d2d5d6b52e557b85831f94a2bed65644a505f0d1bd7ade4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The new inspection report 'als vermeld in artikel 6.1.4' is stated without noting that art. 6.1.4, § 3 (version 1414436) says the inspection-report obligation of § 1 does not apply to installations producing electricity from solar energy, and § 1, third paragraph lifts the biennial report where the grid operator makes all measurements. Art. 6.1.5 does not itself say whether these carve-outs reach the change-notification report; the literal text supports the record, but the open question is worth recording.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "Add a limitation that whether art. 6.1.4, § 3 (solar installations) or § 1, third paragraph lifts the new inspection report of art. 6.1.5 is not stated in the text and stays unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb1975b01d992c64b96452a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5e2bf23a491936487cd332",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) publication of the Energiebesluit and Energiedecreet articles and their amendment chain: not archived, not checked; only the archived Codex Vlaanderen consolidations (flemish-energy-decree-2010, flemish-energy-decree-2009) were read. VEKA, OVAM and Vlaamse Nutsregulator forms and procedures: not law, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "035bccef05a468047d2d5d6b52e557b85831f94a2bed65644a505f0d1bd7ade4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it is the certificate beneficiary of a green-electricity expertise dossier in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.5 (version 1414437) read in full, with art. 6.1.4; quotes and the expertise/standard dossier split verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 33.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ],
+  "notes": "Blind false for members listed in knownReviewExposure; law verified independently in the archived sources."
+}
