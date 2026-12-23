@@ -3564,6 +3564,60 @@ export const pagesEn = {
     'The permit can set other conditions, and some dates differ for a dewatering permitted or notified before 1 July 2025.',
   'siteWater.source':
     'VLAREM II, annex 1, rubric 53 (version from 3 November 2026) and arts. 5.53.6.1.1 to 5.53.6.1.6 (from 8 April 2025), as read on 23 December 2026. Not validated by a specialist. Flie classifies, records and files nothing.',
+  'siteSoil.jump': 'Excavated soil',
+  'siteSoil.others':
+    'Other exceptions exist, for example for roads, railways and soil from a clean-up.',
+  'siteSoil.wallonia.title': 'Excavated soil (Wallonia)',
+  'siteSoil.wallonia.scope': 'For soil dug up on this site and taken away.',
+  'siteSoil.wallonia.free': 'When these rules do not apply',
+  'siteSoil.wallonia.small':
+    'The soil taken off the site is at most 20 m³ in total, the site is not suspect and the origin can be shown at any time.',
+  'siteSoil.wallonia.stays':
+    'The soil is reused on the site itself, in a zone with the same or a less sensitive use, and the site is not suspect.',
+  'siteSoil.wallonia.check':
+    'Have the quality of the soil checked before it leaves the site, or in a permitted installation it goes to. The client decides which and pays for the check.',
+  'siteSoil.wallonia.noCheck':
+    'No check is needed when in total at most 400 m³ leaves a site that is not suspect, for a site with the same or a less sensitive use.',
+  'siteSoil.wallonia.notify':
+    'Notify the move electronically before it starts. Whoever decides where the soil goes and arranges the transport does this.',
+  'siteSoil.wallonia.answer':
+    'Wait for the transport document: within 24 hours for a permitted installation or landfill, otherwise within two days. Without an answer after a reminder, it counts as refused.',
+  'siteSoil.wallonia.transport':
+    'Every vehicle carries the transport document in two copies, with the hours of departure and arrival. The carrier keeps a signed copy for at least five years.',
+  'siteSoil.wallonia.end':
+    'Notify the end of the move to each destination within eight working days.',
+  'siteSoil.wallonia.pollution':
+    'If you find pollution, tell the client, the operator or whoever guards the land at once. The site then counts as suspect.',
+  'siteSoil.wallonia.cost':
+    'The quote and the invoice state the cost of managing the soil, with a copy of the documents added to the invoice.',
+  'siteSoil.wallonia.source':
+    'Decree of the Walloon Government of 5 July 2018 on the management and traceability of soil, text updated to 17 June 2026, as read on 23 December 2026. Not validated by a specialist. Flie does not know whether a site is suspect, and notifies and records nothing.',
+  'siteSoil.brussels.title': 'Excavated soil (Brussels)',
+  'siteSoil.brussels.scope':
+    'For soil used in or on the ground: to fill, level, stabilise or raise land, not inside a structure.',
+  'siteSoil.brussels.free': 'When no technical report is needed',
+  'siteSoil.brussels.small':
+    'In all, less than 250 m³ is dug from a plot that is not in the soil inventory, or only in category 1.',
+  'siteSoil.brussels.outside':
+    'The soil comes from outside Brussels, is less than 250 m³ in total and shows no signs of pollution.',
+  'siteSoil.brussels.report':
+    'Before the soil is used, a soil pollution expert draws up a technical report. The registered soil management organisation has 30 days to approve it or ask for more.',
+  'siteSoil.brussels.who':
+    'The report is at the expense of the first holder of the soil: the client of the earthworks or, failing that, the contractor responsible for them.',
+  'siteSoil.brussels.registered':
+    'Whoever orders the transport and the carrier are both registered with a soil management organisation.',
+  'siteSoil.brussels.declare':
+    'Declare the transport before it starts, and also reuse on the same plot. The organisation answers within five days; wait for its permission.',
+  'siteSoil.brussels.mix':
+    'Do not mix lots of different quality to make them usable, and keep them apart in the lorry.',
+  'siteSoil.brussels.documents':
+    'Whoever ordered the transport sends the traceability documents to the organisation within five days after each trip.',
+  'siteSoil.brussels.receipt':
+    'Where the soil is used, the end user or their contractor confirms the quantities received and their use within fifteen days.',
+  'siteSoil.brussels.contract':
+    'Tender or contract documents contain clauses that secure these rules.',
+  'siteSoil.brussels.source':
+    'Brudalex (decree of 1 December 2016), arts. 4.9.1 to 4.9.14, in force since 1 August 2025, as read on 23 December 2026. Electronic exchange of the documents becomes compulsory on 13 August 2027. Not validated by a specialist. Flie does not consult the soil inventory, and declares and records nothing.',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',
@@ -4689,8 +4743,10 @@ export const pagesEn = {
   'choices.regional.question': 'Which rules does a site show in its region?',
   'choices.regional.dust': 'Flanders: dust from works in the open air',
   'choices.regional.dewatering': 'Flanders: lowering groundwater',
+  'choices.regional.walloonSoil': 'Wallonia: excavated soil',
+  'choices.regional.brusselsSoil': 'Brussels: excavated soil',
   'choices.regional.note':
-    'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked. Flie has no rules for Brussels or Wallonia here yet.',
+    'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked.',
   'choices.diary.title': 'Site diary: cold and hot days',
   'choices.diary.question': 'What does the site diary offer?',
   'choices.diary.temperature': 'A tick list of measures for a day marked as cold or hot',

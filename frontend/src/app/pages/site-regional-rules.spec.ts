@@ -52,6 +52,36 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     expect(root().querySelector('input, button, form, select')).toBeNull();
   });
 
+  it.each<[SiteRegion, string, string, readonly string[]]>([
+    [
+      'wallonia',
+      'walloon-soil',
+      'Excavated soil (Wallonia)',
+      ['in total at most 400 m³', 'within eight working days', 'at most 20 m³', '(art. 28)'],
+    ],
+    [
+      'brussels',
+      'brussels-soil',
+      'Excavated soil (Brussels)',
+      ['a soil pollution expert', 'within fifteen days', 'less than 250 m³', '(art. 4.9.13)'],
+    ],
+  ])('shows the soil rules of %s', async (region, rule, title, parts) => {
+    render(region);
+    http.expectOne(URL).flush({ rules: [rule] });
+    await settle(fixture);
+    expect(headings()).toEqual([title]);
+    for (const part of [...parts, 'Not validated by a specialist'])
+      expect(root().textContent).toContain(part);
+    expect(root().querySelector('input, button, form, select')).toBeNull();
+  });
+
+  it('shows no rule of another region when the answer cannot be read', async () => {
+    render('wallonia');
+    http.expectOne(URL).error(new ProgressEvent('offline'));
+    await settle(fixture);
+    expect(headings()).toEqual([]);
+  });
+
   it('shows nothing the company switched off', async () => {
     render('flanders');
     http.expectOne(URL).flush({ rules: [] });
@@ -67,10 +97,9 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
   });
 
   it.each<[SiteRegion | null, Worksite['state']]>([
-    ['brussels', 'active'],
-    ['wallonia', 'active'],
     [null, 'active'],
     ['flanders', 'archived'],
+    ['wallonia', 'archived'],
   ])('asks and shows nothing for region %s, %s', (region, state) => {
     render(region, state);
     http.expectNone(URL);

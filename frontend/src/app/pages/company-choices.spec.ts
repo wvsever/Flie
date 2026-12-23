@@ -152,6 +152,8 @@ describe('CompanyChoicesPage', () => {
       'mobilityCount',
       'regionalDust',
       'regionalDewatering',
+      'regionalWalloonSoil',
+      'regionalBrusselsSoil',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -169,6 +171,8 @@ describe('CompanyChoicesPage', () => {
       'Each worker’s kilometres of the year, towards the mobility day',
       'Flanders: dust from works in the open air',
       'Flanders: lowering groundwater',
+      'Wallonia: excavated soil',
+      'Brussels: excavated soil',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -189,6 +193,8 @@ describe('CompanyChoicesPage', () => {
       'diaryTemperature',
       'mobilityCount',
       'regionalDewatering',
+      'regionalWalloonSoil',
+      'regionalBrusselsSoil',
     ])
       root.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${name}"]`)?.click();
     fixture.detectChanges();
@@ -230,6 +236,8 @@ describe('CompanyChoicesPage', () => {
       accidentYears: 10,
       weatherListActivity: null,
       limosaSeen: false,
+      regionalWalloonSoil: true,
+      regionalBrusselsSoil: true,
       version: 0,
     });
     request.flush({

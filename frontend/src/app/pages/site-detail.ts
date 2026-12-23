@@ -311,6 +311,9 @@ export class SiteDetail implements OnInit {
       ...(this.regionalRules().includes('dewatering')
         ? [{ id: 'site-water-heading', label: 'siteWater.title' as const }]
         : []),
+      ...(this.regionalRules().some((rule) => rule.endsWith('-soil'))
+        ? [{ id: 'site-soil-heading', label: 'siteSoil.jump' as const }]
+        : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },
       { id: `snags-heading-${site.id}`, label: 'snags.title' },

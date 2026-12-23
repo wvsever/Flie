@@ -3656,6 +3656,60 @@ export const pagesFr: PageMessages = {
     'Le permis peut fixer d’autres conditions, et certaines dates diffèrent pour un rabattement autorisé ou notifié avant le 1er juillet 2025.',
   'siteWater.source':
     'VLAREM II, annexe 1, rubrique 53 (version à partir du 3 novembre 2026) et art. 5.53.6.1.1 à 5.53.6.1.6 (à partir du 8 avril 2025), lus le 23 décembre 2026. Non validé par un spécialiste. Flie ne classe, n’enregistre et n’introduit rien.',
+  'siteSoil.jump': 'Terres excavées',
+  'siteSoil.others':
+    'Il existe d’autres exceptions, par exemple pour les routes, les chemins de fer et les terres issues d’un assainissement.',
+  'siteSoil.wallonia.title': 'Terres excavées (Wallonie)',
+  'siteSoil.wallonia.scope': 'Pour les terres excavées sur ce chantier et évacuées.',
+  'siteSoil.wallonia.free': 'Quand ces règles ne s’appliquent pas',
+  'siteSoil.wallonia.small':
+    'Les terres évacuées ne dépassent pas 20 m³ au total, le site n’est pas suspect et l’origine peut être démontrée à tout moment.',
+  'siteSoil.wallonia.stays':
+    'Les terres sont réutilisées sur le site même, dans une zone d’usage identique ou moins sensible, et le site n’est pas suspect.',
+  'siteSoil.wallonia.check':
+    'Faites contrôler la qualité des terres avant qu’elles quittent le site, ou dans l’installation autorisée où elles vont. Le maître d’ouvrage choisit et supporte les frais.',
+  'siteSoil.wallonia.noCheck':
+    'Aucun contrôle n’est requis lorsque 400 m³ au plus au total quittent un site non suspect, vers un site d’usage identique ou moins sensible.',
+  'siteSoil.wallonia.notify':
+    'Notifiez le mouvement par voie électronique avant qu’il commence. C’est à la personne qui décide de la destination et organise le transport de le faire.',
+  'siteSoil.wallonia.answer':
+    'Attendez le document de transport : dans les 24 heures pour une installation autorisée ou un centre d’enfouissement, sinon dans les deux jours. Sans réponse après un rappel, il est réputé refusé.',
+  'siteSoil.wallonia.transport':
+    'Chaque véhicule transporte le document de transport en deux exemplaires, avec les heures de départ et d’arrivée. Le transporteur en conserve un exemplaire signé pendant au moins cinq ans.',
+  'siteSoil.wallonia.end':
+    'Notifiez la fin du mouvement vers chaque destination dans les huit jours ouvrables.',
+  'siteSoil.wallonia.pollution':
+    'Si vous découvrez une pollution, avertissez aussitôt le maître d’ouvrage, l’exploitant ou le gardien du terrain. Le site est alors considéré comme suspect.',
+  'siteSoil.wallonia.cost':
+    'L’offre et la facture mentionnent le coût de la gestion des terres ; une copie des documents est jointe à la facture.',
+  'siteSoil.wallonia.source':
+    'Arrêté du Gouvernement wallon du 5 juillet 2018 relatif à la gestion et à la traçabilité des terres, texte mis à jour au 17 juin 2026, lu le 23 décembre 2026. Non validé par un spécialiste. Flie ne sait pas si un site est suspect, et ne notifie ni n’enregistre rien.',
+  'siteSoil.brussels.title': 'Terres excavées (Bruxelles)',
+  'siteSoil.brussels.scope':
+    'Pour les terres utilisées dans ou sur le sol : pour remblayer, niveler, stabiliser ou rehausser un terrain, hors construction.',
+  'siteSoil.brussels.free': 'Quand aucun rapport technique n’est requis',
+  'siteSoil.brussels.small':
+    'Au total, moins de 250 m³ sont excavés sur une parcelle qui ne figure pas à l’inventaire de l’état du sol, ou seulement en catégorie 1.',
+  'siteSoil.brussels.outside':
+    'Les terres viennent de l’extérieur de Bruxelles, font moins de 250 m³ au total et ne présentent aucun indice de pollution.',
+  'siteSoil.brussels.report':
+    'Avant l’utilisation des terres, un expert en pollution du sol établit un rapport technique. L’organisation de gestion des terres enregistrée dispose de 30 jours pour l’approuver ou demander des compléments.',
+  'siteSoil.brussels.who':
+    'Le rapport est à charge du premier détenteur des terres : le donneur d’ordre des travaux de terrassement ou, à défaut, l’entrepreneur qui en est responsable.',
+  'siteSoil.brussels.registered':
+    'Le donneur d’ordre du transport et le transporteur sont tous deux inscrits auprès d’une organisation de gestion des terres.',
+  'siteSoil.brussels.declare':
+    'Déclarez le transport avant qu’il commence, de même que la réutilisation sur la même parcelle. L’organisation répond dans les cinq jours ; attendez son autorisation.',
+  'siteSoil.brussels.mix':
+    'Ne mélangez pas des lots de qualité différente pour les rendre utilisables, et gardez-les séparés dans le camion.',
+  'siteSoil.brussels.documents':
+    'Le donneur d’ordre du transport remet les documents de traçabilité à l’organisation dans les cinq jours suivant chaque transport.',
+  'siteSoil.brussels.receipt':
+    'Là où les terres sont utilisées, l’utilisateur final ou son entrepreneur confirme dans les quinze jours les quantités reçues et leur usage.',
+  'siteSoil.brussels.contract':
+    'Les documents de marché ou contractuels contiennent des clauses garantissant ces règles.',
+  'siteSoil.brussels.source':
+    'Brudalex (arrêté du 1er décembre 2016), art. 4.9.1 à 4.9.14, en vigueur depuis le 1er août 2025, lus le 23 décembre 2026. L’échange électronique des documents devient obligatoire le 13 août 2027. Non validé par un spécialiste. Flie ne consulte pas l’inventaire de l’état du sol, et ne déclare ni n’enregistre rien.',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',
@@ -4818,8 +4872,10 @@ export const pagesFr: PageMessages = {
   'choices.regional.question': 'Quelles règles un chantier montre-t-il dans sa région ?',
   'choices.regional.dust': 'Flandre : poussière des travaux en plein air',
   'choices.regional.dewatering': 'Flandre : rabattement de nappe',
+  'choices.regional.walloonSoil': 'Wallonie : terres excavées',
+  'choices.regional.brusselsSoil': 'Bruxelles : terres excavées',
   'choices.regional.note':
-    'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué. Flie n’a pas encore ici de règles pour Bruxelles ou la Wallonie.',
+    'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',
   'choices.diary.question': 'Que propose le journal de chantier ?',
   'choices.diary.temperature':

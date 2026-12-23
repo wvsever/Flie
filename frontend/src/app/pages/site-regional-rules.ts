@@ -12,6 +12,7 @@ import { Api } from '../api/api';
 import type { Worksite } from '../api/models';
 import { SiteDewateringCard } from './site-dewatering';
 import { hasDustRules, SiteDustCard } from './site-dust';
+import { SiteSoilCard } from './site-soil';
 
 /**
  * The regional rules the company shows on a site's page (BC39, ADR 0093). The server answers which
@@ -20,7 +21,7 @@ import { hasDustRules, SiteDustCard } from './site-dust';
  */
 @Component({
   selector: 'flie-site-regional-rules',
-  imports: [SiteDustCard, SiteDewateringCard],
+  imports: [SiteDustCard, SiteDewateringCard, SiteSoilCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (shown().includes('dust')) {
@@ -28,6 +29,12 @@ import { hasDustRules, SiteDustCard } from './site-dust';
     }
     @if (shown().includes('dewatering')) {
       <flie-site-dewatering />
+    }
+    @if (shown().includes('walloon-soil')) {
+      <flie-site-soil region="wallonia" />
+    }
+    @if (shown().includes('brussels-soil')) {
+      <flie-site-soil region="brussels" />
     }
   `,
 })
@@ -37,8 +44,10 @@ export class SiteRegionalRules {
   /** The rules on the page now, so it can link to their cards. */
   readonly shownRules = output<readonly string[]>();
   private readonly siteId = computed(() => this.site().id);
-  /** Every rule built so far is Flemish, so no other site asks. */
-  private readonly asks = computed(() => hasDustRules(this.site()));
+  /** A site without a recorded region has no regional rules to ask for. */
+  private readonly asks = computed(
+    () => this.site().state === 'active' && (this.site().region ?? null) !== null,
+  );
   private readonly rules = signal<readonly string[]>([]);
   protected readonly shown = computed(() => (this.asks() ? this.rules() : []));
 
@@ -52,7 +61,7 @@ export class SiteRegionalRules {
   }
 
   private async load(siteId: string): Promise<void> {
-    let rules: readonly string[] = ['dust'];
+    let rules: readonly string[] = hasDustRules(this.site()) ? ['dust'] : [];
     try {
       rules = (
         await this.api.get<{ rules: readonly string[] }>(`/worksites/${siteId}/regional-rules`)

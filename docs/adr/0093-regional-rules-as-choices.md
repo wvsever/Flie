@@ -33,3 +33,14 @@ Not built: a record of the notification or permit for a dewatering, the quality 
 - **One switch for all regional rules.** The owner asked for the administrator to decide on each.
 - **A calculator for the class.** Rubric 53 counts all groundwater extractions of the same site together, which Flie does not know, so its answer could be wrong in a way that costs the company a permit.
 - **Sending the choices with the site itself.** The offline copy and every site list would then carry a setting that only one card reads.
+
+## Amendment, 23 December 2026: excavated soil in Wallonia and in Brussels
+
+Status: accepted by the agent on 23 December 2026 on the same terms: two more rules, each with its own choice, off until the administrator switches it on (migration 0130). Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+- **Wallonia** (`walloon-soil-traceability-decree-2018`, text updated to 17 June 2026), arts. 2, 6, 17, 20, 23 and 25 to 28: the quality check and who pays for it, the exemption up to 400 m³, the electronic notice before a move, the transport document and what no answer means, the end-of-move notice within eight working days, pollution found during the works, and the cost on the quote and invoice. In total at most 20 m³ from a site that is not suspect is outside these rules.
+- **Brussels** (`brussels-brudalex-2016`, title IV, chapter 9, in force since 1 August 2025), arts. 4.9.1, 4.9.2 and 4.9.9 to 4.9.13: the technical report and its two exemptions below 250 m³, registration with a soil management organisation, the declaration before transport or reuse on the plot, the documents within five days and the receipt within fifteen days.
+- **What the cards leave open.** They say that other exceptions exist. Flie does not know whether a site is suspect or in the soil inventory, asks for no volume, and notifies and records nothing. The file fees of the Walloon decree are left out because they are indexed and the indexed amounts are not saved.
+- **A site in every region asks the server** which rules it shows. Only a Flemish site has a rule to fall back on when the answer cannot be read.
+
+Not built: the soil rules of Flanders (VLAREBO), the Brussels waste transport document, recycled aggregates, and a record of the documents.

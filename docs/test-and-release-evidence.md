@@ -73,3 +73,4 @@
 | [EV-78c1a700-cb82-4e6a-92ca-92f779da7a26](test-and-release-evidence-details.md#ev-78c1a700-cb82-4e6a-92ca-92f779da7a26) | The day a Limosa receipt was seen, as a company choice (BC36 with BC4) |
 | [EV-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c](test-and-release-evidence-details.md#ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c) | GIPOD on Flemish permits and the lines on signs for the crew (BC16) |
 | [EV-9dd805c8-1548-4c9c-b71d-fc2876b0d50b](test-and-release-evidence-details.md#ev-9dd805c8-1548-4c9c-b71d-fc2876b0d50b) | Renovation premium sheet per invoice (BC17) |
+| [EV-a17b6e7d-2985-4845-9c0a-542724ecb96b](test-and-release-evidence-details.md#ev-a17b6e7d-2985-4845-9c0a-542724ecb96b) | Excavated soil in Wallonia and Brussels as regional rules (BC39) |

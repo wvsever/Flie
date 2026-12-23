@@ -37,6 +37,8 @@ const DEFAULTS = {
   accidentYears: 10,
   weatherListActivity: null,
   limosaSeen: false,
+  regionalWalloonSoil: false,
+  regionalBrusselsSoil: false,
 };
 
 let admin = '';
@@ -198,6 +200,8 @@ describe('company choices (ADR 0045)', () => {
         accidentYears: 10,
         weatherListActivity: null,
         limosaSeen: 0,
+        regionalWalloonSoil: 0,
+        regionalBrusselsSoil: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -229,6 +233,8 @@ describe('company choices (ADR 0045)', () => {
         accidentYears: 10,
         weatherListActivity: null,
         limosaSeen: 0,
+        regionalWalloonSoil: 0,
+        regionalBrusselsSoil: 0,
       },
     ]);
   });

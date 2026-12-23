@@ -550,7 +550,7 @@ Track applicable contract/insurance/permit conditions, defects and acceptance, P
 
 **Dust rules, 23 December 2026** — A site recorded in Flanders shows administrators and supervisors the dust measures and speed limits of VLAREM II, chapter 6.12, as advice with its source ([ADR 0075](adr/0075-flemish-dust-rules.md), built locally).
 
-**Regional rules as choices, 23 December 2026** — The administrator chooses which regional rules sites show. The Flemish rules for lowering groundwater, off by default, join the dust rules ([ADR 0093](adr/0093-regional-rules-as-choices.md), built locally; evidence [EV-cfedf0da-7c66-46d7-8e0a-109933d8b063](test-and-release-evidence-details.md#ev-cfedf0da-7c66-46d7-8e0a-109933d8b063)).
+**Regional rules as choices, 23 December 2026** — The administrator chooses which regional rules sites show. The Flemish rules for lowering groundwater, off by default, join the dust rules ([ADR 0093](adr/0093-regional-rules-as-choices.md), built locally; evidence [EV-cfedf0da-7c66-46d7-8e0a-109933d8b063](test-and-release-evidence-details.md#ev-cfedf0da-7c66-46d7-8e0a-109933d8b063)). The rules for excavated soil in Wallonia and in Brussels follow, also off by default (migration 0130; evidence [EV-a17b6e7d-2985-4845-9c0a-542724ecb96b](test-and-release-evidence-details.md#ev-a17b6e7d-2985-4845-9c0a-542724ecb96b)).
 
 **Delivery tickets** [BC9](belgian-construction-plan.md#ticket-bc9), [BC39](belgian-construction-plan.md#ticket-bc39).
 

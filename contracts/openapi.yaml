@@ -7230,7 +7230,12 @@ paths:
                 type: object
                 required: [rules]
                 properties:
-                  rules: { type: array, items: { type: string, enum: [dust, dewatering] } }
+                  rules:
+                    {
+                      type: array,
+                      items:
+                        { type: string, enum: [dust, dewatering, walloon-soil, brussels-soil] },
+                    }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -8211,7 +8216,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, regionalWalloonSoil, regionalBrusselsSoil, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8267,6 +8272,8 @@ paths:
                 accidentYears: { type: integer, minimum: 1, maximum: 30 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
+                regionalWalloonSoil: { type: boolean }
+                regionalBrusselsSoil: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -12118,6 +12125,8 @@ components:
           accidentYears,
           weatherListActivity,
           limosaSeen,
+          regionalWalloonSoil,
+          regionalBrusselsSoil,
           changes,
           version,
         ]
@@ -12226,6 +12235,12 @@ components:
             Whether administrators record, per worker posted to Belgium, the day they saw the Limosa receipt (ADR 0031
             amendment of 23 December 2026). False by default: a new day is refused (409 choice-off) and stored days are
             left out of every answer except the person's export. Switching it off deletes no day.
+        regionalWalloonSoil:
+          type: boolean
+          description: Whether sites in Wallonia show the rules for excavated soil (BC39); off by default.
+        regionalBrusselsSoil:
+          type: boolean
+          description: Whether sites in Brussels show the rules for excavated soil (BC39); off by default.
         changes:
           type: object
           required:

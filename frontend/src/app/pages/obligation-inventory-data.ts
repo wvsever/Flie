@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 4, date: '2026-12-23' } as const;
+export const INVENTORY_VERSION = { number: 5, date: '2026-12-23' } as const;
 
 export interface Text {
   readonly en: string;
@@ -1797,9 +1797,9 @@ export const INVENTORY: readonly Obligation[] = [
     region: 'wallonia',
     actors: [],
     trigger: text(
-      'Moving excavated soil; below 400 m³ from a non-suspect site no quality control is needed, under conditions.',
-      'Vervoer van uitgegraven bodem; onder 400 m³ van een niet-verdachte site is onder voorwaarden geen kwaliteitscontrole nodig.',
-      'Le déplacement de terres excavées ; sous 400 m³ d’un site non suspect, aucun contrôle de qualité n’est requis, sous conditions.',
+      'Moving excavated soil; up to 400 m³ from a non-suspect site no quality control is needed, under conditions.',
+      'Vervoer van uitgegraven bodem; tot 400 m³ van een niet-verdachte site is onder voorwaarden geen kwaliteitscontrole nodig.',
+      'Le déplacement de terres excavées ; jusqu’à 400 m³ d’un site non suspect, aucun contrôle de qualité n’est requis, sous conditions.',
     ),
     deadline: null,
     evidence: text(
@@ -1808,11 +1808,11 @@ export const INVENTORY: readonly Obligation[] = [
       'Le document de transport, conservé au moins cinq ans par le transporteur, et la notification électronique de fin de mouvement.',
     ),
     service: null,
-    coverage: 'not-covered',
+    coverage: 'advice',
     rules: [],
     registers: ['REG-a72cab9c-7b96-411c-93f5-a0770ae45bca'],
     tickets: ['BC39'],
-    adrs: [],
+    adrs: ['0093'],
   },
   {
     id: 'OBL-8fa58799-8b59-4dda-95de-42d12869a22e',
