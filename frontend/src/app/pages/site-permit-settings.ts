@@ -6,6 +6,7 @@ import { I18n } from '../i18n/i18n.service';
 interface Settings {
   readonly reminderDays: number;
   readonly emailReminders: boolean;
+  readonly vehiclePaperEmailReminders?: boolean;
   readonly version: number;
 }
 
@@ -55,7 +56,7 @@ interface Settings {
           <span class="muted">
             ·
             {{
-              settings()?.emailReminders
+              settings()?.emailReminders || settings()?.vehiclePaperEmailReminders
                 ? i18n.t('permitReminders.linkOn')
                 : i18n.t('permitReminders.linkOff')
             }}</span

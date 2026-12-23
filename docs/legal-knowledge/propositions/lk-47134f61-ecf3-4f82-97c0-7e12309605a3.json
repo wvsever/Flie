@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-47134f61-ecf3-4f82-97c0-7e12309605a3",
   "kind": "obligation",
-  "title": "REACH Annex XVII entry 63: recovered PVC traceability evidence",
+  "title": "REACH Annex XVII entry 63(18): suppliers must give enforcement authorities, on request, evidence that PVC claimed as recovered is recovered",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -25,41 +25,49 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Claims dat het pvc in ingevoerde voorwerpen afkomstig is van terugwinning, moeten vergezeld gaan van een door een onafhankelijke derde afgegeven certificaat dat de traceerbaarheid en het gehalte aan gerecycleerd materiaal op gelijkwaardige wijze aantoont."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-e7fea338050d01d6074f7c96",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Certificaten die de traceerbaarheid en het gehalte aan gerecycleerd materiaal aantonen, zoals die welke zijn ontwikkeld overeenkomstig EN 15343:2007 of gelijkwaardige erkende normen, kunnen worden gebruikt om dergelijke claims voor in de Unie geproduceerde pvc-voorwerpen te staven."
     }
   ],
   "actor": {
-    "text": "Suppliers of articles containing recovered rigid PVC.",
+    "text": "Suppliers of PVC articles containing recovered rigid PVC.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Submit evidence substantiating recovery claims to national enforcement authorities upon request.",
+    "text": "Must submit to the national enforcement authorities, on their request, documentary evidence substantiating the claim that the PVC in the articles is recovered.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Claims for imported articles require an independent third-party certificate demonstrating traceability and recycled content equivalently.",
-      "evidenceIds": ["e2"]
+      "text": "PVC articles produced in the Union: certificates proving traceability and recycled content, such as those developed under EN 15343:2007 or equivalent recognised standards, may be used to substantiate the claim. This is an option, not the only permitted evidence.",
+      "evidenceIds": ["e3"]
     },
     {
-      "text": "Claims about recovered PVC content.",
-      "evidenceIds": ["e1"]
+      "text": "Imported articles: the claim must be accompanied by a certificate issued by an independent third party that gives equivalent proof of traceability and recycled content.",
+      "evidenceIds": ["e2"]
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "On request of the national enforcement authorities.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Entry 63 point 18. Imported article recovery claims require an independent third-party certificate as specified in evidence e2. For EU-produced articles read the separate EN 15343:2007 or equivalent recognized standards wording. Supports procurement documentation; not a universal contractor certification duty.",
-    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+    "Entry 63 point 18, evidence paragraph. The duty rests on the supplier; it is not a general certification duty for contractors who buy or install the articles. EN 15343:2007 is not archived and was not read. The Belgian enforcement authority was not identified. The text sets no period for answering a request.",
+    "Article 67(1) separately exempts scientific research and development (record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840).",
+    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
+    "Correction of 23 December 2026: read in the archived Dutch consolidation of 22 June 2026 (version 069.002), which states that it has no legal force. The authentic Official Journal texts of the regulation and its amendments were not read."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "38c2540a914d0735bb7f411ff2479a2a31d8c6d6510c520b60bb04e06af8140c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex XVII entry 63 point 18 was read with points 15 to 17 and is quoted correctly. The duty is the supplier's, but it supports a company that installs recovered-PVC profiles in keeping the supplier's evidence with its product list."
-  }
+  "review": null
 }
