@@ -5,6 +5,7 @@ import { mockCatena } from '../integrations/mock/mock-catena';
 import { RszTokens } from '../integrations/rsz/rsz-tokens';
 import type { Env } from './env';
 import { LOOPBACK_HOSTS } from './official-providers';
+import { rszSettings } from './rsz-settings';
 
 type CatenaEnv = Pick<
   Env,
@@ -28,24 +29,17 @@ export function catenaReader(
 ): CatenaReader | null {
   if (env.OFFICIAL_ATTENDANCE_MOCK === 'enabled' && LOOPBACK_HOSTS.has(hostname))
     return mockCatena();
-  const environment = env.CATENA_ENVIRONMENT;
-  const algorithm = env.CATENA_KEY_ALGORITHM;
-  const clientId = env.CATENA_CLIENT_ID?.trim() ?? '';
-  const privateKeyPem = env.CATENA_PRIVATE_KEY ?? '';
-  if (
-    env.CATENA_ADAPTER !== 'enabled' ||
-    (environment !== 'simulation' && environment !== 'production') ||
-    (algorithm !== 'RS256' && algorithm !== 'ES384') ||
-    clientId === '' ||
-    !privateKeyPem.includes('BEGIN PRIVATE KEY')
-  )
-    return null;
-  const tokens = new RszTokens(
-    { clientId, privateKeyPem, algorithm, scope: CATENA_SCOPE },
-    fetchImpl,
-  );
+  const settings = rszSettings({
+    adapter: env.CATENA_ADAPTER,
+    environment: env.CATENA_ENVIRONMENT,
+    clientId: env.CATENA_CLIENT_ID,
+    algorithm: env.CATENA_KEY_ALGORITHM,
+    privateKey: env.CATENA_PRIVATE_KEY,
+  });
+  if (settings === null) return null;
+  const tokens = new RszTokens({ ...settings.token, scope: CATENA_SCOPE }, fetchImpl);
   return new CatenaProvider({
-    environment,
+    environment: settings.environment,
     accessToken: () => tokens.accessToken(),
     fetch: fetchImpl,
   });

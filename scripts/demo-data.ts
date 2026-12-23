@@ -339,6 +339,7 @@ const projectIds: Record<ProjectKey, string> = {
   flats: randomUUID(),
   school: randomUUID(),
   offices: randomUUID(),
+  townHall: randomUUID(),
   finished: randomUUID(),
 };
 const siteProject: Record<SiteKey, ProjectKey | null> = {
@@ -1430,6 +1431,172 @@ async function workingTimeArrangements(): Promise<void> {
 }
 
 /**
+ * The wage categories of two of the crew (BC35, ADR 0077): the Gent worker moved from II to II A
+ * last Wednesday, and the first worker is in III and leads a crew. The others have none recorded,
+ * so the payroll export shows what is missing.
+ */
+async function wageCategories(): Promise<void> {
+  const from = `${today.slice(0, 4)}-01-01`;
+  for (const value of [
+    { workerId: workerOf(SATURDAY_WORK.key), category: 'II', crewLeader: false, startsOn: from },
+    {
+      workerId: workerOf(SATURDAY_WORK.key),
+      category: 'II-A',
+      crewLeader: false,
+      startsOn: addDays(lastWeek, 2),
+    },
+    { workerId: workerOf('e1'), category: 'III', crewLeader: true, startsOn: from },
+  ])
+    await api('admin', 'POST', '/payroll/wage-categories', { ...value, id: randomUUID() });
+}
+
+/**
+ * The certificate checklist of the flats project (BC40, ADR 0079): two documents present, one that
+ * does not apply and a warranty; the rest shows as not recorded. Synthetic references only.
+ */
+async function projectCertificates(): Promise<void> {
+  const present = { state: 'present', issuer: 'Inspection body (demo)', issuedOn: lastWeek };
+  for (const line of [
+    { ...present, kind: 'electrical-inspection', reference: 'SYNTH-ELEC-01' },
+    { ...present, kind: 'airtightness', reference: 'SYNTH-AIR-01' },
+    { kind: 'demolition', state: 'not-applicable' },
+    { state: 'present', kind: 'warranty', label: 'Roof (demo)', reference: 'SYNTH-ROOF-10' },
+  ])
+    await api('admin', 'POST', `/projects/${projectIds.flats}/certificates`, {
+      id: randomUUID(),
+      ...line,
+    });
+}
+
+/**
+ * The town hall is a synthetic municipality's contract (BC25, ADR 0082): one claim is paid, and the
+ * second waits for the invoice the municipality's record asked for. It falls under subcategory D8
+ * (BC31, ADR 0083), for which the company's recorded class 2 is too low, and its chain has a third
+ * level. No site is linked, so nothing is planned there.
+ */
+async function publicContract(): Promise<void> {
+  const project = projectIds.townHall;
+  const party = async (body: Record<string, unknown>): Promise<string> =>
+    (
+      await api<{ party: { id: string } }>('admin', 'POST', `/projects/${project}/chain`, {
+        id: randomUUID(),
+        ...body,
+      })
+    ).party.id;
+  const authority = await party({ role: 'client', name: text.town });
+  let above = await party({
+    role: 'main-contractor',
+    parentId: authority,
+    name: text.company,
+    companyNumber: '0123456749',
+    ownCompany: true,
+  });
+  above = await party({
+    role: 'subcontractor',
+    parentId: above,
+    name: text.roofer,
+    companyNumber: '0876543270',
+  });
+  for (const name of [text.gutters, text.zinc])
+    above = await party({ role: 'subcontractor', parentId: above, name });
+  const own = (body: Record<string, unknown>): Promise<unknown> =>
+    api('admin', 'POST', '/company-recognitions', { id: randomUUID(), ...body });
+  // The company's prevention documents (BC37, ADR 0084): the yearly plan ends soon.
+  const year = Number(today.slice(0, 4));
+  for (const document of [
+    {
+      kind: 'global-plan',
+      reference: 'SYNTH-GPP',
+      startsOn: `${String(year - 2)}-01-01`,
+      endsOn: `${String(year + 2)}-12-31`,
+    },
+    {
+      kind: 'action-plan',
+      reference: 'SYNTH-JAP',
+      startsOn: addDays(today, -335),
+      endsOn: addDays(today, 30),
+    },
+    {
+      kind: 'external-service',
+      organisation: text.preventionService,
+      startsOn: `${String(year - 3)}-01-01`,
+    },
+  ])
+    await api('admin', 'POST', '/prevention-documents', { id: randomUUID(), ...document });
+  await own({
+    category: 'D8',
+    recognitionClass: 2,
+    registerNumber: 'SYNTH-0001',
+    provisional: false,
+    validUntil: null,
+  });
+  await own({
+    category: 'D',
+    recognitionClass: 4,
+    registerNumber: 'SYNTH-0001',
+    provisional: true,
+    validUntil: addDays(today, 100),
+  });
+  await api('admin', 'PUT', `/projects/${project}/public-contract`, {
+    version: 0,
+    authority: text.town,
+    reference: 'SYNTH-PUB-2026-01',
+    guaranteeBasisPoints: 500,
+    warrantyMonths: 12,
+    processingDays: 30,
+    category: 'D8',
+    estimatedValueCents: 38_000_000,
+    orderedOn: addDays(today, -120),
+    completedOn: null,
+    provisionalOn: null,
+    finalOn: null,
+  });
+  const received = { projectId: project, version: 0, suspendedDays: 0 };
+  await api('admin', 'PUT', `/public-claims/${randomUUID()}`, {
+    ...received,
+    label: '1',
+    amountCents: 3_250_000,
+    receivedOn: addDays(today, -60),
+    recordOn: addDays(today, -48),
+    invoiceOn: addDays(today, -45),
+    paidOn: addDays(today, -33),
+  });
+  await api('admin', 'PUT', `/public-claims/${randomUUID()}`, {
+    ...received,
+    label: '2',
+    amountCents: 4_180_000,
+    receivedOn: addDays(today, -12),
+    recordOn: addDays(today, -2),
+    invoiceOn: null,
+    paidOn: null,
+  });
+}
+
+/**
+ * Last week's travel of the same two (BC35, ADR 0077 amendment): the first drove the other in the
+ * van on Monday and Tuesday, and on Wednesday the Gent worker came by train and bus.
+ */
+async function travelDays(): Promise<void> {
+  const driver = workerOf('e1');
+  const rider = workerOf(SATURDAY_WORK.key);
+  for (const [workerId, day, role, kilometres] of [
+    [driver, 0, 'driver-staff', 74],
+    [rider, 0, 'passenger', 62.5],
+    [driver, 1, 'driver-staff', 74],
+    [rider, 1, 'passenger', 62.5],
+    [rider, 2, 'train', 58],
+    [rider, 2, 'own', 6.4],
+  ] as const)
+    await api('admin', 'POST', '/payroll/travel-days', {
+      id: randomUUID(),
+      workerId,
+      date: addDays(lastWeek, day),
+      role,
+      kilometres,
+    });
+}
+
+/**
  * The social secretariat uses the construction committee for manual workers from 1 January of
  * this year (BC29, ADR 0050). Nothing is recorded for other staff, so the page says they are
  * normally under 200 and the social secretariat confirms it.
@@ -2268,6 +2435,7 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
     subcontractingLevels: 1,
     priorNotice: true,
   },
+  townHall: { contractValueExclVatEur: 400_000 },
   school: {
     contractValueExclVatEur: 42_000,
     contractRole: 'subcontractor',
@@ -2537,6 +2705,12 @@ async function companyChoices(): Promise<{
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     weatherListActivity: 'yes',
+    // The site diary's cold and heat tick list (BC37); off in a new installation.
+    diaryTemperature: true,
+    // The yearly kilometres on the daily travel page (BC35); off in a new installation.
+    mobilityCount: true,
+    // The Flemish rules for lowering groundwater (BC39); off in a new installation.
+    regionalDewatering: true,
     version: 0,
   });
 }
@@ -2608,6 +2782,65 @@ async function withholdingChecks(): Promise<{
 }
 
 /**
+ * Invoices received from suppliers (BC38, ADR 0080): the roofer's, linked to the project whose
+ * chain holds it, and the facade company's invoice and credit note, still without a project.
+ * Invented numbers and amounts; the VAT is under reverse charge.
+ */
+async function supplierInvoices(): Promise<{ recorded: number; linked: number }> {
+  const daysAgo = (days: number): string =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+      new Date(now - days * 86_400_000),
+    );
+  const { counterparties } = await api<{
+    counterparties: { companyNumber: string; name: string; projectIds: string[] }[];
+  }>('admin', 'GET', '/withholding-checks');
+  const roofer = counterparties.find((company) => company.companyNumber === '0876543270');
+  const facades = { companyNumber: '0203040596', supplierName: text.withholdingFacades };
+  const documents = [
+    {
+      kind: 'invoice',
+      companyNumber: '0876543270',
+      supplierName: roofer?.name ?? 'Roofing (demo)',
+      number: 'SYNTH-DAK-0002',
+      issuedOn: daysAgo(14),
+      dueOn: daysAgo(-16),
+      netCents: 482_000,
+      projectId: roofer?.projectIds[0] ?? null,
+    },
+    {
+      kind: 'invoice',
+      ...facades,
+      number: 'SYNTH-GEVEL-0001',
+      issuedOn: daysAgo(35),
+      dueOn: daysAgo(5),
+      netCents: 393_000,
+    },
+    {
+      kind: 'credit-note',
+      ...facades,
+      number: 'SYNTH-GEVEL-C001',
+      issuedOn: daysAgo(9),
+      netCents: 25_000,
+    },
+  ];
+  for (const document of documents)
+    await api('admin', 'POST', '/supplier-invoices', {
+      id: randomUUID(),
+      vatCents: 0,
+      ...document,
+    });
+  const { invoices } = await api<{ invoices: { projectId: string | null }[] }>(
+    'admin',
+    'GET',
+    '/supplier-invoices',
+  );
+  return {
+    recorded: invoices.length,
+    linked: invoices.filter((invoice) => invoice.projectId !== null).length,
+  };
+}
+
+/**
  * Payments recorded by hand (BC3, ADR 0053 amendment): to the roofer today, resting on this
  * morning's check, and eleven days ago with a typing mistake corrected, when the service had given
  * no answer; to the facade company twenty days ago, after a check that reported an obligation.
@@ -2643,6 +2876,8 @@ async function counterpartyPayments(): Promise<{ payments: number; corrected: nu
     paidOn: daysAgo(20),
     amountCents: 196_500,
     invoiceReference: 'SYNTH-GEVEL-0001',
+    // 35% and 15% of an invented €3,930 without VAT (BC34); the VAT is under reverse charge.
+    withheld: { rszCents: 137_550, taxCents: 58_950, rsvzCents: 0 },
   });
   const { companies } = await api<{ companies: { payments: number }[] }>(
     'admin',
@@ -3685,6 +3920,10 @@ async function siteDiary(): Promise<number> {
       version: 0,
       weather: entry.weather,
       note: entry.note,
+      // The frost day's tick list (BC37), as the foreman left it.
+      ...(entry.weather === 'frost'
+        ? { dayMark: 'cold', measures: ['heating', 'heating-on', 'warm-drinks'] }
+        : {}),
     });
   }
   return days.length;
@@ -4023,6 +4262,14 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
 ]);
 const DATE_COLUMNS = new Set([
+  'ordered_on',
+  'completed_on',
+  'provisional_on',
+  'final_on',
+  'received_on',
+  'record_on',
+  'invoice_on',
+  'paid_on',
   'starts_on',
   'ends_on',
   'week_start',
@@ -4031,6 +4278,8 @@ const DATE_COLUMNS = new Set([
   'absence_date',
   'from_date',
   'trip_date',
+  // Daily travel (BC35).
+  'travel_date',
   // Expense receipts (BC14): the day of the expense.
   'spent_on',
   // Purchases (BC13): when material is needed, ordered, expected and delivered.
@@ -4307,6 +4556,8 @@ async function main(): Promise<void> {
     const sheetHealth = await workstationSheet(agencyEngagement);
     await catchUpRest();
     await workingTimeArrangements();
+    await wageCategories();
+    await travelDays();
     await jointCommittee();
     const economicDays = await economicUnemployment();
     const crewDays = await crewEconomicUnemployment();
@@ -4321,11 +4572,14 @@ async function main(): Promise<void> {
     const declared = await declarations();
     const scoped = await regionsAndScope();
     const chained = await projectChain();
+    await projectCertificates();
+    await publicContract();
     const lending = await lendingChain();
     const lent = await lendingNote();
     const quoted = await quotation();
     const withholding = await withholdingChecks();
     const paid = await counterpartyPayments();
+    const received = await supplierInvoices();
     const choices = await companyChoices();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(
@@ -4748,6 +5002,10 @@ async function main(): Promise<void> {
       [
         'three payments to counterparties recorded by hand, one corrected',
         paid.payments === 3 && paid.corrected === 1,
+      ],
+      [
+        'three documents received from suppliers, one linked to a project',
+        received.recorded === 3 && received.linked === 1,
       ],
       [
         'a company choice away from its default: evidence asked on every withholding check',

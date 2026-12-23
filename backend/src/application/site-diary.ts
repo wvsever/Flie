@@ -6,7 +6,7 @@
  * gets not-found, so other ids reveal nothing. Derived from the session's role and assignments,
  * never from the request body.
  *
- * What: the server returns the stored entry (weather and note) and the day's time sessions at
+ * What: the server returns the stored entry (weather, note, cold and heat measures) and the day's time sessions at
  * the site with each worker's name and employer. The browser adds work orders, photos and snags
  * from their own routes and words what was not recorded. Nothing here blocks other work.
  */
@@ -19,6 +19,8 @@ import {
   readDiaryContent,
   sameDiaryContent,
   sessionsAtSite,
+  NO_MEASURES,
+  type DayMeasures,
   type DiaryWeather,
   type WorkerSession,
 } from '../domain/site-diary';
@@ -29,18 +31,19 @@ import {
   type TimeEvent,
 } from '../domain/time';
 import { addDays } from '../domain/timesheets';
+import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { DiaryEntry, SiteDiaryStore } from './site-diary-ports';
 import { today } from './sites';
 import type { TimeDeps } from './time';
 
-export interface SiteDiaryDeps extends TimeDeps {
+export interface SiteDiaryDeps extends TimeDeps, Pick<CompanyChoicesDeps, 'choices'> {
   readonly siteDiary: SiteDiaryStore;
 }
 
 /** The entry as the API returns it. */
-export interface DiaryEntryJson {
+export interface DiaryEntryJson extends DayMeasures {
   readonly weather: DiaryWeather | null;
   readonly note: string;
   readonly version: number;
@@ -67,6 +70,8 @@ export interface DiaryDay {
   readonly sessions: readonly DiarySession[];
   /** Whether the caller may still write this day's entry: the site is active and the day recent. */
   readonly canWrite: boolean;
+  /** Whether the company offers the cold and heat tick list (BC37); shapes the page only. */
+  readonly temperatureList: boolean;
 }
 
 export interface DiaryWriteOutcome {
@@ -83,6 +88,8 @@ const asBody = (body: unknown): Body =>
 const entryJson = (entry: DiaryEntry): DiaryEntryJson => ({
   weather: entry.weather,
   note: entry.note,
+  dayMark: entry.dayMark,
+  measures: entry.measures,
   version: entry.version,
   updatedByName: entry.updatedByName,
   updatedAt: entry.updatedAt,
@@ -214,9 +221,10 @@ export async function readDiaryDay(
   const scope = await diaryScope(deps, actor, worksiteId, date);
   if (!scope.ok) return scope;
   const day = scope.value.date;
-  const [entry, sessions] = await Promise.all([
+  const [entry, sessions, choices] = await Promise.all([
     deps.siteDiary.get(worksiteId, day),
     daySessions(deps, worksiteId, day),
+    currentChoices(deps.choices),
   ]);
   const people = new Map(
     (await deps.siteDiary.people([...new Set(sessions.map((s) => s.workerId))], day)).map((p) => [
@@ -239,11 +247,12 @@ export async function readDiaryDay(
       breakMs: session.breakMs,
     })),
     canWrite: scope.value.siteActive && isWritableDay(day, scope.value.today),
+    temperatureList: choices.diaryTemperature,
   });
 }
 
 /**
- * Writes a site's diary entry for a day: the weather and the note. `version` is the version the
+ * Writes a site's diary entry for a day: the weather, the note and the measures ticked. `version` is the version the
  * writer saw, 0 when there was no entry. Sending what is stored again changes nothing and
  * answers as a replay, so a retried request is safe; any other change against an older version
  * is `stale-version`.
@@ -261,10 +270,10 @@ export async function writeDiaryEntry(
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
     return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
-  const content = readDiaryContent(body);
+  const existing = await deps.siteDiary.get(worksiteId, date);
+  const content = readDiaryContent(body, existing ?? NO_MEASURES);
   if (!content.ok) return fail({ kind: 'invalid', ...content.refusal });
 
-  const existing = await deps.siteDiary.get(worksiteId, date);
   if (existing !== null && sameDiaryContent(existing, content.content))
     return ok({ entry: entryJson(existing), replayed: true });
   if (!isWritableDay(date, scope.value.today))

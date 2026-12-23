@@ -44,6 +44,28 @@ async function reason(response: Response): Promise<string | undefined> {
 }
 
 describe('planning shifts', () => {
+  // The office's counts read an answer this long again in halves (frontend shared/plan-reads.ts).
+  it('returns the first 2,000 shifts of a range, and all of them in shorter ranges', async () => {
+    await env.DB.prepare(
+      `WITH RECURSIVE n (i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 2099)
+       INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at)
+       SELECT 'synthetic-' || i, ?, ?, date('2026-03-02', '+' || (i / 50) || ' days'),
+         '07:00', '15:00', ?, '2026-03-01T00:00:00.000Z' FROM n`,
+    )
+      .bind(ROBIN, SITE.harbour, DEMO.admin)
+      .run();
+    const count = async (from: string, to: string): Promise<number> =>
+      (
+        await json<{ shifts: unknown[] }>(
+          await call(`/api/v1/plan?from=${from}&to=${to}`, { cookie: admin }),
+        )
+      ).shifts.length;
+    expect(await count('2026-03-02', '2026-04-12')).toBe(2000);
+    expect(
+      (await count('2026-03-02', '2026-03-22')) + (await count('2026-03-23', '2026-04-12')),
+    ).toBe(2100);
+  });
+
   it('plans shifts back to back, refuses overlaps and replays a repeated request', async () => {
     const first = shift();
     expect((await post('/plan/shifts', first)).status).toBe(201);

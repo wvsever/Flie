@@ -468,7 +468,7 @@ export const pagesEn = {
   'workRules.intro':
     'Type the hours your work rules state once. Since 1 June 2026 the work rules may state a framework instead of fixed hours: the days of the week, a daily window, minimum and maximum daily hours, and normal and maximum weekly hours (Work Rules Act, art. 6, § 1, 1°). The plan then shows a quiet note on a shift outside them. Optional: with nothing entered, no note appears.',
   'workRules.fixedHint':
-    'If your work rules state fixed hours, tick their days and enter their start and end as the window. Fixed hours that differ from one day to the next cannot be entered yet.',
+    'If your work rules state fixed hours, tick their days and enter their start and end as the window.',
   'workRules.todayTitle': 'In force today',
   'workRules.todayNone': 'No hours entered. The plan shows no notes.',
   'workRules.todayCleared': 'No hours stated since {from}. The plan shows no notes.',
@@ -498,6 +498,11 @@ export const pagesEn = {
   'workRules.days': 'Days of the week',
   'workRules.windowStart': 'Earliest start',
   'workRules.windowEnd': 'Latest end',
+  'workRules.otherDays': 'Days with other hours',
+  'workRules.otherDaysHint':
+    'Only for a day that differs from the hours above, such as a shorter Friday. Leave the others empty.',
+  'workRules.dayStart': '{day}: start',
+  'workRules.dayEnd': '{day}: end',
   'workRules.minDailyLabel': 'Minimum hours a day (optional)',
   'workRules.maxDailyLabel': 'Maximum hours a day (optional)',
   'workRules.normalWeeklyLabel': 'Normal hours a week (optional)',
@@ -1305,6 +1310,249 @@ export const pagesEn = {
   'catena.differs.amount':
     '{flie} without VAT in Flie, {catena} in Catena, which does not say whether VAT is included.',
   'catena.differs.hiredBy': 'Hired by {flie} in Flie, by company number {catena} in Catena.',
+  'handover.back': 'Projects & sites',
+  'handover.title': 'Handover dossier',
+  'handover.loading': 'Reading the project’s lists…',
+  'handover.intro':
+    'What Flie holds for this project’s handover. What is not recorded is named, so you see what is still open. Flie certifies nothing and does not say that the dossier is complete.',
+  'handover.cut':
+    'This project has more material bookings or accepted work orders than Flie lists at once. Older ones may be missing below.',
+  'handover.file': 'Dossier file',
+  'handover.download': 'Download as CSV',
+  'handover.earlier': 'Compare with an earlier download',
+  'handover.earlierHint': 'Choose the CSV file. It stays on this device.',
+  'handover.same': 'Nothing changed since {day}.',
+  'handover.changes': '{count} changes since {day}',
+  'handover.added': 'New: {now}',
+  'handover.gone': 'No longer in the dossier. Before: {before}',
+  'handover.changed': 'Before: {before}. Now: {now}',
+  'handover.none': 'Nothing recorded.',
+  'handover.notHeld':
+    'Not held in Flie: plans and as-built drawings, product documents of the materials, and the coordinator’s post-intervention file. Add those yourself.',
+  'handover.open': 'Open the handover dossier',
+  'handover.photos': 'Photos: {count}',
+  'handover.file.not-a-dossier': 'This is not a handover file from Flie.',
+  'handover.file.other-project': 'This file is from another project.',
+  'handover.section.certificates': 'Certificates and warranties',
+  'handover.section.work': 'Work orders',
+  'handover.section.signatures': 'Customer’s signature on accepted work',
+  'handover.section.photos': 'Photos of the work',
+  'handover.section.materials': 'Materials used',
+  'handover.section.snags': 'Snags',
+  'handover.state.present': 'Present',
+  'handover.state.not-applicable': 'Not applicable',
+  'handover.state.not-recorded': 'Not recorded',
+  'handover.state.signed': 'Signed',
+  'certificates.title': 'Certificates and warranties',
+  'certificates.intro':
+    'Keep track of the documents others issue for this project, by reference. Flie issues none, keeps no copy and does not say which ones the project needs.',
+  'certificates.summary': '{present} present, {none} not applicable, {open} not recorded',
+  'certificates.present': 'Present',
+  'certificates.notRecorded': 'Not recorded',
+  'certificates.notApplicable': 'Not applicable',
+  'certificates.notApplicableOne': 'Not applicable: {name}',
+  'certificates.record': 'Record',
+  'certificates.recordOne': 'Record: {name}',
+  'certificates.remove': 'Remove',
+  'certificates.removeOne': 'Remove: {name}',
+  'certificates.addWarranty': 'Add a warranty',
+  'certificates.addOther': 'Add another document',
+  'certificates.label': 'Name of the warranty or document',
+  'certificates.reference': 'Reference (optional)',
+  'certificates.issuer': 'Issued by, a company or body (optional)',
+  'certificates.issuedOn': 'Date (optional)',
+  'certificates.save': 'Save',
+  'certificates.saved': 'Recorded: {name}.',
+  'certificates.removed': 'Removed: {name}.',
+  'certificates.named': '{kind}: {label}',
+  'certificates.taken': 'This document is already recorded. Remove it first to correct it.',
+  'certificates.kind.electrical-inspection': 'Electrical inspection report',
+  'certificates.kind.gas-installer': 'Gas: installer’s declaration',
+  'certificates.kind.gas-inspection': 'Gas: inspection body’s report',
+  'certificates.kind.energy-performance': 'Energy performance certificate or declaration',
+  'certificates.kind.airtightness': 'Airtightness test report',
+  'certificates.kind.asbestos': 'Asbestos certificate or inventory',
+  'certificates.kind.demolition': 'Demolition certificate',
+  'certificates.kind.warranty': 'Warranty',
+  'certificates.kind.other': 'Other document',
+  'publicContract.title': 'Public works contract',
+  'publicContract.intro':
+    'For a contract with a public authority: Flie works out the payment and acceptance periods from the days you record. It files no claim, computes no interest and says nothing about other contracts.',
+  'publicContract.mark': 'This is a public works contract',
+  'publicContract.unmark': 'Not a public contract',
+  'publicContract.unmarked': 'This project is no longer marked as a public contract.',
+  'publicContract.terms': 'Contract terms',
+  'publicContract.changeTerms': 'Change the terms',
+  'publicContract.claim': 'Claim',
+  'publicContract.claimName': 'Claim {label}',
+  'publicContract.addClaim': 'Add a claim',
+  'publicContract.noClaims': 'No claims recorded yet.',
+  'publicContract.change': 'Change',
+  'publicContract.changeOne': 'Change {name}',
+  'publicContract.remove': 'Remove',
+  'publicContract.removeOne': 'Remove {name}',
+  'publicContract.removed': '{name} removed.',
+  'publicContract.saved': 'Saved.',
+  'publicContract.badValue': 'Check the amounts, the percentage and the numbers.',
+  'publicContract.badOrder':
+    'A day comes too early: nothing on a claim can be before the authority received it, and the final acceptance cannot be before the provisional one.',
+  'publicContract.late': 'Late',
+  'publicContract.source':
+    'Royal decree of 14 January 2013, arts. 25, 69, 92, 93 and 95, as in force since 1 January 2025; no specialist has checked this. Calendar days: check whether a period that ends on a weekend or public holiday runs on. An older contract can follow earlier rules, and your contract documents can set other terms.',
+  'publicContract.noGuarantee': 'No guarantee recorded.',
+  'publicContract.guaranteeNoValue':
+    'Guarantee of {percentage}. Fill in the contract value under the project’s scope to see the amounts.',
+  'publicContract.guaranteeOf': 'Guarantee of {percentage} of the contract value: {amount}.',
+  'publicContract.guaranteeBelow':
+    'Below an award amount of €50,000 the authority may not ask for a guarantee.',
+  'publicContract.dueFirst':
+    'Guarantee to be returned after the provisional acceptance: {first}; after the final acceptance: {second}. Less what you may owe the authority.',
+  'publicContract.dueAll':
+    'Guarantee to be returned in full: {amount}, less what you may owe the authority.',
+  'publicContract.provisionalBy':
+    'Record of provisional acceptance, or of its refusal, due by {day}, once the test results are known.',
+  'publicContract.provisional': 'Provisional acceptance on {day}.',
+  'publicContract.warrantyEnds':
+    'Warranty ends on {day}. The record of final acceptance, or of its refusal, is made between {from} and that day.',
+  'publicContract.final': 'Final acceptance on {day}.',
+  'publicContract.eInvoice.expected':
+    'An electronic invoice in the European standard (EN 16931) is expected, with the contract reference.',
+  'publicContract.eInvoice.check': 'Electronic invoice: check the contract documents.',
+  'publicContract.eInvoice.unknown':
+    'Fill in the estimated value and the day of tender or order to see whether an electronic invoice is expected.',
+  'publicContract.received': 'Received by the authority on {day}.',
+  'publicContract.waitingRecord': 'The authority’s record has not arrived yet.',
+  'publicContract.invoiceDue': 'Send the invoice by {day}: five days after the authority’s record.',
+  'publicContract.invoiced': 'Invoice sent on {day}.',
+  'publicContract.invoiceLate':
+    'Invoice late by (days): {count}. Those days are added to the payment period.',
+  'publicContract.payBy': 'Payment due by {day}.',
+  'publicContract.payBySuspended':
+    'Payment due by {day}, and a day later for each day the invoice is still missing.',
+  'publicContract.paid': 'Paid on {day}.',
+  'publicContract.lateBy':
+    'Late by (days): {count}. If you met your own obligations, interest and €40 are due without a reminder (art. 69, §§ 1 and 2).',
+  'publicContract.processing.30': '30 days',
+  'publicContract.processing.60': '60 days, for an authority recognised for health care',
+  'publicContract.field.label': 'Number or name of the claim',
+  'publicContract.field.amount': 'Amount without VAT (€)',
+  'publicContract.field.receivedOn': 'Received by the authority, with the detailed statement',
+  'publicContract.field.recordOn': 'Authority’s record received (optional)',
+  'publicContract.field.invoiceOn': 'Invoice sent (optional)',
+  'publicContract.field.suspendedDays': 'Other suspended days',
+  'publicContract.field.paidOn': 'Paid (optional)',
+  'publicContract.field.authority': 'Contracting authority',
+  'publicContract.field.reference': 'Contract reference (optional)',
+  'publicContract.field.guarantee': 'Guarantee (%)',
+  'publicContract.field.warrantyMonths': 'Warranty in months, 0 for a single acceptance',
+  'publicContract.field.processingDays': 'Payment period',
+  'publicContract.field.estimatedValue': 'Estimated contract value without VAT (€, optional)',
+  'publicContract.field.orderedOn': 'Tendered or ordered on (optional)',
+  'publicContract.field.completedOn':
+    'Works completed, or request for acceptance received (optional)',
+  'publicContract.field.provisionalOn': 'Provisional acceptance (optional)',
+  'publicContract.field.finalOn': 'Final acceptance (optional)',
+  'recognitions.title': 'Contractor recognitions',
+  'recognitions.linkHint':
+    'Your categories and classes, compared with what a public works contract needs.',
+  'recognitions.intro':
+    'Type them from your certificate. Flie does not look them up in the official list and does not decide which category works belong to.',
+  'recognitions.list': 'Recorded recognitions',
+  'recognitions.none': 'No recognition recorded.',
+  'recognitions.one': '{category}, class {class}',
+  'recognitions.provisional': 'Provisional',
+  'recognitions.validUntil': 'Valid until {date}',
+  'recognitions.ended': 'Ended on {date}',
+  'recognitions.renewBy': 'Ask for the extension by {date}, three months before it ends.',
+  'recognitions.remove': 'Remove',
+  'recognitions.removeOne': 'Remove {name}',
+  'recognitions.removed': '{name} removed.',
+  'recognitions.add': 'Record a recognition',
+  'recognitions.category': 'Category or subcategory',
+  'recognitions.class': 'Class',
+  'recognitions.number': 'Register number (optional)',
+  'recognitions.until': 'Last day (required if provisional)',
+  'recognitions.isProvisional': 'This is a provisional recognition',
+  'recognitions.record': 'Record',
+  'recognitions.recorded': '{name} recorded.',
+  'recognitions.taken': 'This category is already recorded. Remove it first to change it.',
+  'recognitions.untilNeeded': 'Fill in the last day of a provisional recognition.',
+  'recognitions.law':
+    'Act of 20 March 1991, art. 10; royal decree of 26 September 1991, arts. 3, 4, 5 and 14. No specialist has checked this.',
+  'publicChain.title': 'Recognition and subcontractors',
+  'publicChain.own': 'Your recognitions',
+  'publicChain.share':
+    'A subcontractor must meet the recognition rules for its own share. Flie does not know the category of that share.',
+  'publicChain.print': 'Print the list of subcontractors',
+  'publicChain.noSubcontractors': 'No subcontractors in this project’s chain of companies.',
+  'publicChain.source':
+    'Act of 20 March 1991, art. 3; royal decree of 26 September 1991, arts. 2 to 5; royal decree of 14 January 2013, arts. 12/1, 12/3 and 78/1. The limit on levels is for contracts in a fraud-sensitive sector placed by a contracting authority. Suppliers without installation, inspection bodies and temporary work agencies do not count as subcontractors there. No specialist has checked this.',
+  'publicChain.tooDeep':
+    'Deeper than {max} levels. One more level is possible with the authority’s prior written consent, or after unforeseeable circumstances reported to it in writing within thirty days.',
+  'publicChain.levelOf': 'level {level}',
+  'publicChain.levelUnknown': 'level not known: record who hired this company',
+  'publicChain.notRecorded': 'recognition not recorded',
+  'publicChain.recorded': 'recognition recorded: {label}',
+  'publicChain.endedOne': 'recognition ended on {date}: {label}',
+  'publicChain.unnamed': 'without a category',
+  'publicChain.listTitle': 'List of subcontractors',
+  'publicChain.name': 'Company',
+  'publicChain.level': 'Level',
+  'publicChain.hiredBy': 'Hired by',
+  'publicChain.contact': 'Contact details',
+  'publicChain.representatives': 'Legal representatives',
+  'publicChain.listDate':
+    'Drawn up on {date}. The authority receives this list at the latest when execution starts (royal decree of 14 January 2013, art. 12/1).',
+  'publicChain.class.no-category':
+    'Choose the category from the contract documents to see the class it needs.',
+  'publicChain.class.no-value':
+    'Fill in the contract value under the project’s scope to see the class it needs.',
+  'publicChain.class.older':
+    'Flie only knows the class amounts from 1 June 2024. Check the class for this older contract yourself.',
+  'publicChain.class.below':
+    'No recognition needed in {category} up to an estimated value of {amount}.',
+  'publicChain.class.covered':
+    'Class {needed} or higher needed in {category} for {amount}; recorded: class {held}.',
+  'publicChain.class.not-covered':
+    'Class {needed} or higher needed in {category} for {amount}; recorded: class {held}. That is not enough.',
+  'publicChain.class.none':
+    'Class {needed} or higher needed in {category} for {amount}; no valid recognition recorded for it.',
+  'publicContract.field.category': 'Recognition category in the contract documents (optional)',
+  'publicContract.categoryNone': 'Not recorded',
+  'prevention.title': 'Prevention documents',
+  'prevention.linkHint':
+    'Your global prevention plan, yearly action plan and external prevention service, by reference.',
+  'prevention.intro':
+    'Record where you keep each document and which period it covers. Flie keeps no copy, writes no plan and does not judge the content.',
+  'prevention.kind.global-plan': 'Global prevention plan',
+  'prevention.kind.action-plan': 'Yearly action plan',
+  'prevention.kind.external-service': 'External prevention service',
+  'prevention.state.not-recorded': 'Not recorded',
+  'prevention.state.current': 'Current',
+  'prevention.state.ends-soon': 'Ends soon',
+  'prevention.state.ended': 'Ended',
+  'prevention.state.future': 'Not started yet',
+  'prevention.draftBy':
+    'If you have a Committee for prevention and protection at work, it receives the draft of the next plan by {day}.',
+  'prevention.remove': 'Remove',
+  'prevention.removeOne': 'Remove {name}, {period}',
+  'prevention.removed': '{name} removed.',
+  'prevention.add': 'Record a document',
+  'prevention.kind': 'Kind',
+  'prevention.organisation': 'Name of the service',
+  'prevention.startsOn': 'First day',
+  'prevention.endsOn': 'Last day',
+  'prevention.endsOnOptional': 'Last day (optional)',
+  'prevention.reference': 'Reference, such as a file number (optional)',
+  'prevention.record': 'Record',
+  'prevention.recorded': '{name} recorded.',
+  'prevention.period': '{from} to {to}',
+  'prevention.from': 'From {from}',
+  'prevention.taken':
+    'A document of this kind from the same day is already recorded. Remove it first to change it.',
+  'prevention.badEnd': 'Fill in a last day that is not before the first day.',
+  'prevention.law':
+    'Code of well-being at work, arts. I.2-8 (global prevention plan, five years), I.2-9 (yearly action plan), I.2-10 and II.3-2. “Ends soon” starts 90 days before the last day; that is Flie’s choice. No specialist has checked this.',
   'chain.title': 'Chain of companies ({count})',
   'chain.empty': 'No companies recorded yet. Start with the client.',
   'chain.own': 'our company',
@@ -2020,6 +2268,11 @@ export const pagesEn = {
   'payroll.periodCatchUp':
     'Minutes stay on the day they were worked. Hours a worker takes as catch-up rest are paid when the rest is granted (royal decree no. 213, art. 7); your payroll office applies this. For Saturday hours the 50% supplement is still paid when the hours are worked.',
   'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
+  'payroll.wageLink': 'Wage categories per worker',
+  'payroll.travelLink': 'Daily travel per worker',
+  'payroll.withoutWage':
+    'No wage category recorded on some days for: {names}. Their lines stay in the file with an empty wage_category column.',
+  'payroll.withoutWageLink': 'Record categories',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
   'payroll.weatherLink': 'Hours lost to weather stops, per month',
@@ -3182,6 +3435,42 @@ export const pagesEn = {
   'siteDust.article': '(art. {articles})',
   'siteDust.source':
     'VLAREM II, chapter 6.12, binding on contractors since 1 January 2017, as read on 23 December 2026. Not validated by a specialist. Flie records nothing here and blocks nothing.',
+  'siteWater.title': 'Lowering groundwater (Flanders)',
+  'siteWater.scope':
+    'For a dewatering that is technically needed to carry out works or lay utilities.',
+  'siteWater.free': 'No notification or permit under rubric 53 when all four limits are met:',
+  'siteWater.day': 'less than 1,000 m³ pumped a day',
+  'siteWater.year': 'less than 10,000 m³ pumped a year',
+  'siteWater.depth': 'groundwater lowered to at most 4 m below ground level',
+  'siteWater.duration': 'at most 14 days after the dewatering starts',
+  'siteWater.zone':
+    'This does not hold inside a type III protection zone around a drinking-water source.',
+  'siteWater.classes': 'Otherwise the net volume pumped decides:',
+  'siteWater.class.small': 'up to 30,000 m³: class 3, a notification',
+  'siteWater.class.middle':
+    'more than 30,000 and up to 180,000 m³: class 3 when the groundwater stays within 4 m below ground level and at most 1,000 m³ a day is pumped, otherwise class 2, a permit',
+  'siteWater.class.large': 'more than 180,000 m³: class 1, a permit',
+  'siteWater.more': 'Conditions for a dewatering in class 1, 2 or 3',
+  'siteWater.pump':
+    'A recognised drilling company places the pump and reports each flow meter by the third working day after placing it, and again after removing it.',
+  'siteWater.meter':
+    'Write down each flow meter’s reading on the first five working days, then every week.',
+  'siteWater.well':
+    'Place at least one monitoring well: one more for each further 150 m of an excavation’s edge, and one per 400 m along a line. Not needed when the water flows by gravity to a collecting pit.',
+  'siteWater.control':
+    'The pumps are controlled automatically, so the groundwater drops no further than each building phase needs.',
+  'siteWater.cascade':
+    'In this order: pump less or return the water to the ground, use it, discharge it to surface water or a rainwater drain, and only then to the sewer.',
+  'siteWater.sewer':
+    'More than 10 m³ an hour to a public sewer needs the express consent of the operator of the treatment plant it leads to.',
+  'siteWater.stop':
+    'Lower the groundwater no longer than the phase needs. If the project stops for more than four weeks, adjust the dewatering to a plan approved by an expert.',
+  'siteWater.sample':
+    'Within 20 m of a plot with a known or possible soil pollution risk, a recognised laboratory samples and analyses the water.',
+  'siteWater.permit':
+    'The permit can set other conditions, and some dates differ for a dewatering permitted or notified before 1 July 2025.',
+  'siteWater.source':
+    'VLAREM II, annex 1, rubric 53 (version from 3 November 2026) and arts. 5.53.6.1.1 to 5.53.6.1.6 (from 8 April 2025), as read on 23 December 2026. Not validated by a specialist. Flie classifies, records and files nothing.',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',
@@ -3825,11 +4114,141 @@ export const pagesEn = {
     'This browser could not suggest a translation. Write the version yourself.',
   'crewMessages.suggestedShown': 'Translation suggested by a translator and sent by {name}.',
   // Counterparty withholding checks (BC3, ADR 0041).
+  'wageCategories.back': 'Payroll export',
+  'wageCategories.title': 'Wage categories',
+  'wageCategories.intro':
+    'Record which category each manual worker of a construction employer (PC 124) is in, and from when. The payroll file repeats it on the worker’s lines. The employer decides the category; Flie suggests none and stores no wage.',
+  'wageCategories.addTitle': 'Record a category',
+  'wageCategories.worker': 'Worker',
+  'wageCategories.workerChoose': 'Choose a worker',
+  'wageCategories.category': 'Category',
+  'wageCategories.named': 'Category {category}',
+  'wageCategories.foreman': 'Foreman (meestergast)',
+  'wageCategories.none': 'No category stated',
+  'wageCategories.crewLeader':
+    'Leads a crew (ploegbaas): helped by several workers, and works along',
+  'wageCategories.from': 'From',
+  'wageCategories.add': 'Record',
+  'wageCategories.listTitle': 'Recorded',
+  'wageCategories.noneToday': 'No category today',
+  'wageCategories.leads': '{category}, leads a crew',
+  'wageCategories.since': '{value}, from {from}',
+  'wageCategories.remove': 'Remove',
+  'wageCategories.removeOne': 'Remove for {name}: {value}',
+  'wageCategories.empty': 'No categories recorded yet.',
+  'wageCategories.unknownWorker': 'Unknown worker',
+  'wageCategories.added': 'Recorded for {name}: {value}.',
+  'wageCategories.removed': 'Removed for {name}: {value}.',
+  'wageCategories.dateTaken':
+    'This worker already has a category from that date. Remove it first to correct it.',
+  'wageCategories.minimum':
+    'Flie does not show the minimum hourly wage: it changes every quarter, and Flie has no agreement that states the current amounts. Look it up at the federal employment service:',
+  'wageCategories.minimumLink': 'minimumlonen.be',
+  'wageCategories.source':
+    'Source: collective agreement of 12 June 2014 on worker categories (123570/CO/124), as changed in 2019, 2020 and 2022. The descriptions are shortened and have not been validated by a specialist.',
+  'wageCategories.hint.I':
+    'Very simple work, or starting out without a full-time construction diploma. The employer assesses a starter after 9 months at the latest, and pays at least category I A after a good result (art. 4).',
+  'wageCategories.hint.I-A':
+    'Category I work with more than average ability, or starting out with a full-time construction diploma or after individual training in a company. Those starters earn at least category II after 6 months and move to II A within 24 months (art. 5).',
+  'wageCategories.hint.II':
+    'Not fully familiar with one of the trades of categories III and IV, or some skill in the usual work (art. 6).',
+  'wageCategories.hint.II-A':
+    'Category II work with more than average ability; also drivers of vehicles with a payload under 18 tonnes (art. 7).',
+  'wageCategories.hint.III':
+    'Thorough knowledge of a trade, practised for at least three years with normal skill and output (art. 8).',
+  'wageCategories.hint.IV':
+    'Clearly more skilled than category III; also certain machine operators with two years of practice (art. 9).',
+  'wageCategories.hint.foreman':
+    'Organises and leads several crews. The hourly wage is at least 20% above category IV (art. 13).',
+  'wageCategories.hint.none':
+    'From this date the payroll file shows no category for the worker, for example after a move to office work.',
+  'travelDays.title': 'Daily travel',
+  'travelDays.intro':
+    'Record how each manual worker of a construction employer (PC 124) travelled and how many kilometres that day, there and back. The month downloads as a file for the payroll office. Flie stores no address and works out no allowance.',
+  'travelDays.addTitle': 'Record a day',
+  'travelDays.date': 'Day',
+  'travelDays.role': 'How they travelled',
+  'travelDays.km': 'Kilometres that day',
+  'travelDays.kmHint':
+    'The total really travelled, there and back, with at most one decimal. For the train, the kilometres on the train ticket. Record a mixed trip once per way of travelling.',
+  'travelDays.badKm': 'Enter the kilometres as a number up to 2,000, with at most one decimal.',
+  'travelDays.listTitle': 'Recorded',
+  'travelDays.month': 'Month',
+  'travelDays.monthTotal': '{km} km this month',
+  'travelDays.dayTotal': '{date}: {km} km',
+  'travelDays.short':
+    'Under 10 km that day: the mobility allowance starts at 10 km a day (art. 5 § 1).',
+  'travelDays.value': '{role}, {km} km',
+  'travelDays.on': '{value}, on {date}',
+  'travelDays.empty': 'No travel recorded for this month.',
+  'travelDays.download': 'Download this month (CSV)',
+  'travelDays.roleTaken':
+    'This worker already has kilometres for that day and way of travelling. Remove them first to correct them.',
+  'travelDays.future': 'Choose today or an earlier day: only kilometres really travelled count.',
+  'travelDays.source':
+    'Source: collective agreement of 30 September 2019 on travel costs (156421/CO/124), as changed in 2023 and 2026. The descriptions are shortened and have not been validated by a specialist.',
+  'travelYear.title': 'Kilometres in {year}',
+  'travelYear.intro':
+    'Counts towards the mobility day, which the sector agreement gives from {limit} km a year with a mobility allowance.',
+  'travelYear.total': '{km} of {limit} km',
+  'travelYear.reached':
+    'By these kilometres the worker has a right to a mobility day, taken in agreement with you by 31 March {next}.',
+  'travelYear.empty': 'No kilometres that count this year.',
+  'travelYear.limits':
+    'Only days recorded in Flie and still kept are counted: days driving staff in full, other days from 10 km, the bicycle not at all. Source: PC 124 agreement of 5 February 2026 (201204/CO/124), art. 5, and of 30 September 2019, art. 10. Whether the 2026 agreement is generally binding is not known in Flie, and no specialist has checked this.',
+  'travelDays.role.passenger': 'Passenger in a company vehicle',
+  'travelDays.role.driver-staff': 'Drove staff in a company vehicle',
+  'travelDays.role.driver-alone': 'Drove alone at the employer’s request',
+  'travelDays.role.driver-other': 'Drove a company vehicle without staff, otherwise',
+  'travelDays.role.own': 'Own transport, not the train',
+  'travelDays.role.train': 'Train',
+  'travelDays.role.bicycle': 'Bicycle',
+  'travelDays.hint.passenger': 'Carried to the site and back; the passenger rate ({article}).',
+  'travelDays.hint.driver-staff':
+    'Drove staff outside working hours in the employer’s vehicle. The driver’s rate counts for the whole trip, also the part driven alone ({article}).',
+  'travelDays.hint.driver-alone':
+    'Went to the site alone in a company vehicle at the employer’s request, when shared transport was not possible ({article}).',
+  'travelDays.hint.driver-other':
+    'Carried no staff, and it was not at the employer’s request or shared transport was possible; the passenger rate ({article}).',
+  'travelDays.hint.own':
+    'By their own means other than the train, such as a car or bus ({article}).',
+  'travelDays.hint.train':
+    'The kilometres on the train ticket or on the railway’s website ({article}).',
+  'travelDays.hint.bicycle':
+    'A bicycle allowance replaces the travel costs and the mobility allowance ({article}).',
   'withholding.title': 'Withholding checks',
   'withholding.hint':
     'Record what the official withholding-obligation service reported for a company you pay. Checks are never changed: record a new one to correct a mistake.',
   'withholding.never':
     'Flie does not consult the service, compute an amount to withhold or say that a payment may be made. It shows what was recorded here and how old it is.',
+  'withholding.neverService':
+    'Flie asks the service only when you press the button. This page computes no amount to withhold and does not say that a payment may be made.',
+  'withholdingConsult.title': 'Ask RSZ’s service',
+  'withholdingConsult.hint':
+    'Sends only this company number to RSZ. Ask only about a company you have or are considering a contract with.',
+  'withholdingConsult.ask': 'Ask the service',
+  'withholdingConsult.busy': 'Asking…',
+  'withholdingConsult.numberFirst': 'Fill in a valid company number first.',
+  'withholdingConsult.answer': 'Answer for {number}, {when}',
+  'withholdingConsult.social': 'Social debts (RSZ and RSVZ)',
+  'withholdingConsult.tax': 'Tax debts',
+  'withholdingConsult.obligation': 'obligation to withhold, {percentage}%',
+  'withholdingConsult.no-obligation': 'no obligation',
+  'withholdingConsult.not-in-domain': 'not in the service’s scope (grey)',
+  'withholdingConsult.until': 'the service says until {day}',
+  'withholdingConsult.reference': 'Reference {reference}',
+  'withholdingConsult.use': 'Fill in this answer',
+  'withholdingConsult.useHint': 'Nothing is recorded until you save the check.',
+  'withholdingConsult.mock': 'Test data: nothing comes from RSZ',
+  'withholdingConsult.simulation':
+    'RSZ simulation: invented data, so it cannot be recorded as a check',
+  'withholdingConsult.refused': 'RSZ refused the request ({code}). There is no answer.',
+  'withholdingConsult.unreadable':
+    'RSZ’s answer was not in the published form, so Flie shows none of it. Consult the service yourself.',
+  'withholdingConsult.unavailable':
+    'RSZ gave no answer. That is not “no obligation”: try again or consult the service yourself.',
+  'withholdingConsult.noToken':
+    'RSZ gave no access. Whoever manages this installation checks the BillRetainment settings.',
   'withholding.service': 'Open the official withholding service',
   'withholding.counterparties': 'Companies you pay',
   'withholding.staleRule':
@@ -3989,6 +4408,22 @@ export const pagesEn = {
   'choices.workerFields.on': 'Yes: workers may type them, never required',
   'choices.workerFields.note':
     'Either way the office can fill in or correct both at approval, and they appear in the accountant’s file and in the invoices for a period. A worker’s screens stay simple unless the company needs more.',
+  'choices.mobility.title': 'Daily travel: the year’s kilometres',
+  'choices.mobility.question': 'What does the daily travel page add up?',
+  'choices.mobility.count': 'Each worker’s kilometres of the year, towards the mobility day',
+  'choices.mobility.note':
+    'Off by default. Only administrators see the count. It uses the travel you already record and stores nothing more; switching it off deletes nothing.',
+  'choices.regional.title': 'Regional rules on a site’s page',
+  'choices.regional.question': 'Which rules does a site show in its region?',
+  'choices.regional.dust': 'Flanders: dust from works in the open air',
+  'choices.regional.dewatering': 'Flanders: lowering groundwater',
+  'choices.regional.note':
+    'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked. Flie has no rules for Brussels or Wallonia here yet.',
+  'choices.diary.title': 'Site diary: cold and hot days',
+  'choices.diary.question': 'What does the site diary offer?',
+  'choices.diary.temperature': 'A tick list of measures for a day marked as cold or hot',
+  'choices.diary.note':
+    'Off by default. The foreman or the office marks the day; Flie measures nothing and shows no temperature. Days already marked stay in the diary when you switch it off.',
   'choices.workerScreens.title': 'What a worker’s phone shows',
   'choices.workerScreens.question':
     'Checking in and out is a worker’s main task, so Today shows only that and the day’s duties. Switch on what your workers should also do on the phone.',
@@ -4072,7 +4507,7 @@ export const pagesEn = {
   // A proposed withholding on a payment (BC34, ADR 0073).
   'withholdingProposal.title': 'Proposed withholding',
   'withholdingProposal.hint':
-    'Fill in the payment and what the official service shows on the day you pay. Flie proposes the amounts; you confirm or change them. Agree them with your accountant. Nothing is saved, sent or paid.',
+    'Fill in the payment and what the official service shows on the day you pay. Flie proposes the amounts; you confirm or change them. Agree them with your accountant. Flie sends and pays nothing, and saves the amounts only if you record the payment.',
   'withholdingProposal.kind': 'What you pay',
   'withholdingProposal.kind.invoice': 'An invoice, or part of one',
   'withholdingProposal.kind.advance': 'An advance without an invoice',
@@ -4110,6 +4545,7 @@ export const pagesEn = {
     'Fill in each amount to withhold; together they can’t be more than the payment without VAT.',
   'withholdingProposal.rest': 'Withheld: {withheld}. Left for the company: {rest}, VAT included.',
   'withholdingProposal.download': 'Download the list for your bank or accountant',
+  'withholdingProposal.record': 'Record this payment',
   'withholdingProposal.rates':
     'Rates version {version}, from texts read up to {day}. No specialist has validated them.',
   'inventory.link': 'All obligations and what Flie covers',
@@ -4187,11 +4623,76 @@ export const pagesEn = {
   'inventory.back': 'Back to Obligations',
   // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
   'withholding.payments': 'Payments you recorded, with the check behind each',
+  // Invoices received from suppliers (BC38, ADR 0080).
+  'withholding.supplierInvoices': 'Invoices you received from suppliers',
+  'supplierInvoices.title': 'Supplier invoices',
+  'supplierInvoices.hint':
+    'Record an invoice or credit note you received, link it to a project and start its payment from here.',
+  'supplierInvoices.never':
+    'Flie keeps the main facts only. Keep the invoice itself in your accounting. Flie does not approve, book or pay it, and does not say it is valid.',
+  'supplierInvoices.addTitle': 'Record an invoice',
+  'supplierInvoices.file': 'Invoice file (optional)',
+  'supplierInvoices.fileHint':
+    'The XML file of a structured invoice, as you receive it over Peppol. It is read on this device and not sent. Without a file, fill in the fields.',
+  'supplierInvoices.addressedTo':
+    'Addressed to: {name}, {number}. Check that this is your company.',
+  'supplierInvoices.missing':
+    'Not found in the file: {list}. An invoice must state these (royal decree no. 1, art. 5, § 1). Consider asking the supplier for a corrected one.',
+  'supplierInvoices.missing.number': 'number',
+  'supplierInvoices.missing.date': 'date',
+  'supplierInvoices.missing.supplier': 'supplier’s name and address',
+  'supplierInvoices.missing.supplier-vat-number': 'supplier’s VAT number',
+  'supplierInvoices.missing.customer': 'your name and address',
+  'supplierInvoices.missing.customer-vat-number': 'your VAT number',
+  'supplierInvoices.missing.description': 'description of what was delivered',
+  'supplierInvoices.missing.amounts': 'amounts without VAT and of the VAT',
+  'supplierInvoices.missing.earlier-invoice': 'the invoice this credit note corrects',
+  'supplierInvoices.totalsDiffer':
+    'The amounts in the file do not add up to its total. Compare them with the invoice.',
+  'supplierInvoices.payable':
+    'The file asks {amount}, which is not its total. An advance may have been deducted.',
+  'supplierInvoices.kind': 'Document',
+  'supplierInvoices.kind.invoice': 'Invoice',
+  'supplierInvoices.kind.credit-note': 'Credit note',
+  'supplierInvoices.supplier': 'Supplier',
+  'supplierInvoices.companyNumber': 'Belgian company number',
+  'supplierInvoices.number': 'Number',
+  'supplierInvoices.issuedOn': 'Date',
+  'supplierInvoices.dueOn': 'Due date (optional)',
+  'supplierInvoices.net': 'Amount without VAT (€)',
+  'supplierInvoices.vat': 'VAT on it (€)',
+  'supplierInvoices.project': 'Project',
+  'supplierInvoices.projectOf': 'Project of {number}',
+  'supplierInvoices.noProject': 'No project yet',
+  'supplierInvoices.save': 'Save',
+  'supplierInvoices.saved': '{number} saved.',
+  'supplierInvoices.alreadyRecorded':
+    'This document is already recorded: same supplier, number and date.',
+  'supplierInvoices.listTitle': 'Recorded',
+  'supplierInvoices.none': 'Nothing recorded yet.',
+  'supplierInvoices.truncated': 'Only the 1,000 latest are shown.',
+  'supplierInvoices.due': 'due {day}',
+  'supplierInvoices.amounts': '{net} without VAT, {vat} VAT',
+  'supplierInvoices.keptUntil': 'kept until the end of {year}',
+  'supplierInvoices.notKnown': 'Not in a project’s chain and never checked.',
+  'supplierInvoices.pay': 'Before you pay',
+  'supplierInvoices.payNamed': 'Before you pay {number}',
+  'supplierInvoices.remove': 'Remove',
+  'supplierInvoices.removeNamed': 'Remove {number}',
+  'supplierInvoices.confirm': 'Remove {number}? This cannot be undone.',
+  'supplierInvoices.removed': '{number} removed.',
+  'supplierInvoices.linked': 'Project of {number} saved.',
+  'supplierInvoices.problem.not-xml':
+    'This is not an XML file Flie can read. A PDF cannot be read: fill in the fields.',
+  'supplierInvoices.problem.not-an-invoice':
+    'This XML file is not an invoice or credit note in the format used on Peppol (UBL).',
+  'supplierInvoices.problem.not-euro': 'Only documents in euro can be recorded.',
+  'supplierInvoices.problem.too-large': 'This file is too large to read (25 MB at most).',
   'payments.title': 'Payments to companies',
   'payments.hint':
     'Record what your company paid a company, by hand. Each payment keeps the withholding check that counted on that day: the latest one made on or before it.',
   'payments.never':
-    'Flie makes and blocks no payment and never says one is cleared. This page computes no amount to withhold. A payment to a self-employed person is personal data: record only what your company needs.',
+    'Flie makes and blocks no payment and never says one is cleared. The amounts withheld are the ones you enter or confirm. A payment to a self-employed person is personal data: record only what your company needs.',
   'payments.record': 'Record a payment',
   'payments.recordFor': 'Payments to {name}',
   'payments.correctTitle': 'Correct a payment',
@@ -4201,6 +4702,12 @@ export const pagesEn = {
     'What this company received, without any amount you withheld. For example 1250.50.',
   'payments.zeroHint': 'Enter 0 if this payment was not made.',
   'payments.invoice': 'Invoice reference (optional)',
+  'payments.withheldTitle': 'Amounts you withheld (€, optional)',
+  'payments.withheldHint':
+    'What you withheld from this payment and paid to the authority instead. Leave all three empty if you do not want to record it; enter 0 if you withheld nothing.',
+  'payments.withheldPart': '{name}: {amount}',
+  'payments.withheldShown': 'Withheld: {parts}',
+  'payments.withheldNone': 'Nothing withheld',
   'payments.save': 'Save the payment',
   'payments.cancel': 'Cancel the correction',
   'payments.saved': 'Payment saved.',
@@ -4313,6 +4820,26 @@ export const pagesEn = {
     'What happened on the site: work done, visits, problems. Do not write about anyone’s health.',
   'diary.save': 'Save',
   'diary.saved': 'Saved.',
+  'diary.mark': 'Cold or hot day',
+  'diary.mark.none': 'Not marked',
+  'diary.mark.cold': 'Cold day',
+  'diary.mark.hot': 'Hot day',
+  'diary.measures': 'Measures taken',
+  'diary.measuresHint':
+    'You decide whether the day counts as cold or hot. An empty box does not say a measure was required or missing. Articles of the Code of well-being at work; no specialist has checked this list.',
+  'diary.noMeasures': 'no measures ticked',
+  'diary.measure.cold.heating':
+    'Heaters at outdoor workplaces, from 1 November to 31 March (art. V.1-6)',
+  'diary.measure.cold.heating-on': 'Heaters switched on (art. V.1-6)',
+  'diary.measure.cold.clothing': 'Clothing that protects against the cold (art. V.1-4)',
+  'diary.measure.cold.warm-drinks': 'Warm drinks, free of charge (art. V.1-4)',
+  'diary.measure.cold.less-exposure': 'Shorter exposure or other working methods (art. V.1-4)',
+  'diary.measure.hot.cool-drinks': 'Cool drinks, free of charge (art. V.1-11)',
+  'diary.measure.hot.rest': 'Work alternated with rest periods (art. V.1-11)',
+  'diary.measure.hot.sun-shelter': 'Shelter from the sun or adapted work (art. V.1-12)',
+  'diary.measure.hot.sun-gear': 'Protective equipment against direct sun (art. V.1-12)',
+  'diary.measure.hot.clothing': 'Clothing that protects against the heat (art. V.1-4)',
+  'diary.measure.hot.lighter-work': 'Lighter work or adapted hours (art. V.1-4)',
   'diary.noNote': 'No note written.',
   'diary.readOnly': 'A note can be written for today and the six days before, on an active site.',
   'diary.lastChanged': 'Last changed by {name}, {when}.',
@@ -4462,6 +4989,45 @@ export const pagesEn = {
     'Earlier invoices for the same work, if there are any: Flie finds only earlier progress claims',
   'invoices.particular.other-statements':
     'Statements that other VAT rules ask for, such as for the reduced rate for renovation',
+  'eInvoice.title': 'Structured e-invoice',
+  'eInvoice.noVatNumber':
+    'This customer has no VAT number on the invoice, so Flie offers no structured file. A business customer’s VAT number goes in the customer’s details before you issue the invoice.',
+  'eInvoice.intro':
+    'For a business customer in Belgium, the default is a structured invoice sent over the Peppol network. Flie makes the file and does not send it: load it into your own Peppol provider or invoicing tool.',
+  'eInvoice.reference': 'Reference your customer asked for',
+  'eInvoice.referenceHint':
+    'The format needs one, such as an order number or the name of the person who ordered. It goes into the file only.',
+  'eInvoice.unit': 'What does the unit “{unit}” mean?',
+  'eInvoice.choose': 'Choose…',
+  'eInvoice.zero': 'Why is there no VAT on “{label}”?',
+  'eInvoice.zero.reverse-charge': 'The customer owes the VAT (reverse charge)',
+  'eInvoice.zero.exempt': 'Exempt from VAT',
+  'eInvoice.needs': 'The file still needs:',
+  'eInvoice.needs.seller': 'Your company’s name and address, under Invoices',
+  'eInvoice.needs.seller-number':
+    'Your Belgian VAT number, with correct check digits, under Invoices',
+  'eInvoice.needs.customer': 'The customer’s name and address',
+  'eInvoice.needs.customer-number':
+    'A Belgian VAT number for the customer, with correct check digits. Flie makes no file for a customer abroad',
+  'eInvoice.needs.due-date': 'A payment term, so that there is a due date',
+  'eInvoice.needs.lines': 'At least one line, each with a description',
+  'eInvoice.needs.buyer-reference': 'The customer’s reference',
+  'eInvoice.needs.unit': 'What each unit you typed yourself means',
+  'eInvoice.needs.zero-reason': 'The reason for each 0% rate',
+  'eInvoice.needs.exempt-statement':
+    'The statement that says why the supply is exempt, on the tax code',
+  'eInvoice.needs.totals':
+    'Amounts that add up the way the format asks. Make this one in your invoicing tool',
+  'eInvoice.issuedAlready':
+    'An issued invoice no longer changes. If something is missing from the invoice itself, correct it with a credit note and issue a new one, or make the file in your invoicing tool.',
+  'eInvoice.afterIssue':
+    'Nothing is missing. You can download the file once the invoice has its number.',
+  'eInvoice.noIban':
+    'Your bank account is not in the file, because it is empty or not a valid IBAN.',
+  'eInvoice.download': 'Download the e-invoice file',
+  'eInvoice.about': 'About this file',
+  'eInvoice.hint':
+    'The file follows Peppol BIS Billing 3.0 as read by Flie. Your Peppol provider checks it against all the rules before sending; Flie does not. It states Belgium as the country of both addresses and uses both company numbers as Peppol addresses. The default comes from royal decree no. 1 on VAT, art. 13ter; exceptions exist, so ask your accountant.',
   'invoices.advice.no-due-date': 'There is no payment term, so no due date is printed.',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',

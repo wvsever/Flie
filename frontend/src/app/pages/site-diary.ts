@@ -16,12 +16,16 @@ import type { PageKey } from '../i18n/messages';
 import { formatMoment } from '../shared/crew-messages';
 import { deliveriesOn } from '../shared/purchases';
 import {
+  DAY_MEASURES,
   DIARY_NOTE_MAX,
   DIARY_WEATHER,
   clockTime,
   formatWorked,
+  isDayMark,
   isDiaryWeather,
   summarize,
+  type DayMark,
+  type DayMeasure,
   type DiaryEntry,
   type DiarySummary,
   type DiaryWeather,
@@ -80,6 +84,24 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
     .note {
       white-space: pre-line;
       overflow-wrap: anywhere;
+    }
+    .ticks {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+    .tick {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      min-height: 2.75rem;
+    }
+    .tick input {
+      flex: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: 0.25rem;
     }
     .facts {
       display: grid;
@@ -150,6 +172,40 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
                 ></textarea>
                 <p id="diary-note-hint" class="small muted">{{ i18n.t('diary.noteHint') }}</p>
               </div>
+              @if (diary.temperatureList) {
+                <div class="field">
+                  <label class="field-label" for="diary-mark">{{ i18n.t('diary.mark') }}</label>
+                  <select id="diary-mark" (change)="setMark($any($event.target).value)">
+                    <option value="" [selected]="mark() === null">
+                      {{ i18n.t('diary.mark.none') }}
+                    </option>
+                    @for (option of marks; track option) {
+                      <option [value]="option" [selected]="mark() === option">
+                        {{ i18n.t(markKey(option)) }}
+                      </option>
+                    }
+                  </select>
+                </div>
+                @if (mark(); as mark) {
+                  <fieldset class="ticks" aria-describedby="diary-measures-hint">
+                    <legend class="field-label">{{ i18n.t('diary.measures') }}</legend>
+                    @for (measure of list(mark); track measure) {
+                      <label class="tick">
+                        <input
+                          type="checkbox"
+                          [name]="measure"
+                          [checked]="ticked().has(measure)"
+                          (change)="tick(measure, $any($event.target).checked)"
+                        />
+                        <span>{{ i18n.t(measureKey(mark, measure)) }}</span>
+                      </label>
+                    }
+                    <p id="diary-measures-hint" class="small muted">
+                      {{ i18n.t('diary.measuresHint') }}
+                    </p>
+                  </fieldset>
+                }
+              }
               <button type="submit" class="btn btn-primary" [disabled]="busy() || !changed()">
                 {{ i18n.t('diary.save') }}
               </button>
@@ -169,6 +225,11 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
               </li>
             </ul>
             <p class="small muted">{{ i18n.t('diary.readOnly') }}</p>
+          }
+          @if (!diary.canWrite || !diary.temperatureList) {
+            @if (storedMeasures(diary.entry); as line) {
+              <p>{{ line }}</p>
+            }
           }
           @if (diary.entry; as entry) {
             <p class="small muted">
@@ -294,6 +355,7 @@ export class SiteDiary implements OnInit {
   readonly date = input<string | undefined>(undefined);
 
   protected readonly weathers = DIARY_WEATHER;
+  protected readonly marks: readonly DayMark[] = ['cold', 'hot'];
   protected readonly noteMax = DIARY_NOTE_MAX;
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly day = signal('');
@@ -304,14 +366,22 @@ export class SiteDiary implements OnInit {
   protected readonly siteLabel = computed(() => this.diary()?.siteLabel ?? '');
   protected readonly weather = signal<DiaryWeather | null>(null);
   protected readonly note = signal('');
+  protected readonly mark = signal<DayMark | null>(null);
+  protected readonly ticked = signal<ReadonlySet<DayMeasure>>(new Set());
   protected readonly busy = signal(false);
   protected readonly saved = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly changed = computed(() => {
     const entry = this.diary()?.entry ?? null;
     const note = this.note().trim();
-    if (entry === null) return this.weather() !== null || note !== '';
-    return entry.weather !== this.weather() || entry.note !== note;
+    const stored = entry?.measures ?? [];
+    return (
+      (entry?.weather ?? null) !== this.weather() ||
+      (entry?.note ?? '') !== note ||
+      (entry?.dayMark ?? null) !== this.mark() ||
+      stored.length !== this.ticked().size ||
+      stored.some((measure) => !this.ticked().has(measure))
+    );
   });
 
   ngOnInit(): void {
@@ -401,10 +471,49 @@ export class SiteDiary implements OnInit {
   private showEntry(entry: DiaryEntry | null): void {
     this.weather.set(entry?.weather ?? null);
     this.note.set(entry?.note ?? '');
+    this.mark.set(entry?.dayMark ?? null);
+    this.ticked.set(new Set(entry?.measures ?? []));
   }
 
   protected setWeather(value: string): void {
     this.weather.set(isDiaryWeather(value) ? value : null);
+  }
+
+  /** Another mark has another list, so its ticks start empty. */
+  protected setMark(value: string): void {
+    this.mark.set(isDayMark(value) ? value : null);
+    this.ticked.set(new Set());
+  }
+
+  protected tick(measure: DayMeasure, on: boolean): void {
+    this.ticked.update((ticked) => {
+      const next = new Set(ticked);
+      if (on) next.add(measure);
+      else next.delete(measure);
+      return next;
+    });
+  }
+
+  protected list(mark: DayMark): readonly DayMeasure[] {
+    return DAY_MEASURES[mark];
+  }
+
+  protected markKey(mark: DayMark): PageKey {
+    return `diary.mark.${mark}`;
+  }
+
+  protected measureKey(mark: DayMark, measure: DayMeasure): PageKey {
+    return `diary.measure.${mark}.${measure}` as PageKey;
+  }
+
+  /** The day's mark and ticks in words; null when nobody marked the day. */
+  protected storedMeasures(entry: DiaryEntry | null): string | null {
+    const mark = entry?.dayMark ?? null;
+    if (mark === null) return null;
+    const measures = (entry?.measures ?? []).map((one) => this.i18n.t(this.measureKey(mark, one)));
+    return `${this.i18n.t(this.markKey(mark))}: ${
+      measures.length === 0 ? this.i18n.t('diary.noMeasures') : measures.join(' · ')
+    }`;
   }
 
   protected async save(event: Event): Promise<void> {
@@ -423,6 +532,9 @@ export class SiteDiary implements OnInit {
           version: diary.entry?.version ?? 0,
           weather: this.weather(),
           note: this.note(),
+          ...(diary.temperatureList === true
+            ? { dayMark: this.mark(), measures: [...this.ticked()] }
+            : {}),
         },
       );
       this.diary.set({ ...diary, entry: result.entry });

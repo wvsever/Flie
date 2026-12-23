@@ -139,6 +139,16 @@ describe('erasing a person', () => {
       .bind(crypto.randomUUID(), person.workerId)
       .run();
     await env.DB.prepare(
+      "INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?, ?, 'II', '2026-03-02', '2026-03-03T07:00:00.000Z')",
+    )
+      .bind(crypto.randomUUID(), person.workerId)
+      .run();
+    await env.DB.prepare(
+      "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, '2026-03-02', 'train', 420, '2026-03-03T07:00:00.000Z')",
+    )
+      .bind(crypto.randomUUID(), person.workerId)
+      .run();
+    await env.DB.prepare(
       "INSERT INTO dossier_documents (id, worker_id, kind, reference, valid_from, created_at, updated_at) VALUES (?, ?, 'limosa', 'SYNTH-L1', '2026-03-02', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
     )
       .bind(crypto.randomUUID(), person.workerId)
@@ -203,6 +213,8 @@ describe('erasing a person', () => {
     expect(await count('worker_official_ids WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('dossier_documents WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('working_time_arrangements WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('wage_categories WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('travel_days WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('safety_qualifications WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('weather_stop_workers WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('weather_stops WHERE id = ?', stopId)).toBe(1);

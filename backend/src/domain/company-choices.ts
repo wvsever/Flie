@@ -90,6 +90,16 @@ export interface CompanyChoiceValues {
    * changes wording; 'no' also keeps hours lost to a weather stop out of the payroll file.
    */
   readonly weatherListActivity: WeatherListActivity | null;
+  /** Whether the site diary offers the cold and heat tick list (BC37, ADR 0051 amendment). */
+  readonly diaryTemperature: boolean;
+  /**
+   * Whether the daily travel page adds up each worker's kilometres of a year towards the PC 124
+   * mobility day (ADR 0077 amendment); off by default.
+   */
+  readonly mobilityCount: boolean;
+  /** Regional rules shown on a site's page, each its own choice (BC39, ADR 0093). */
+  readonly regionalDust: boolean;
+  readonly regionalDewatering: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -138,7 +148,10 @@ export type ChoiceCard =
   | 'workerScreens'
   | 'economicNotice'
   | 'groundPlansNote'
-  | 'weatherList';
+  | 'weatherList'
+  | 'diaryTemperature'
+  | 'mobilityCount'
+  | 'regionalRules';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -150,6 +163,9 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'economicNotice',
   'groundPlansNote',
   'weatherList',
+  'diaryTemperature',
+  'mobilityCount',
+  'regionalRules',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -184,6 +200,11 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   economicNoticeAdvice: null,
   groundPlansNote: true,
   weatherListActivity: null,
+  diaryTemperature: false,
+  mobilityCount: false,
+  // Shown since ADR 0075, before the choice existed; a further rule starts off.
+  regionalDust: true,
+  regionalDewatering: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -199,6 +220,9 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     economicNotice: null,
     groundPlansNote: null,
     weatherList: null,
+    diaryTemperature: null,
+    mobilityCount: null,
+    regionalRules: null,
   },
   version: 0,
 };
@@ -207,7 +231,7 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the economic-unemployment count,
+ * `paymentYears`, `workerInvoiceFields`, `diaryTemperature`, `mobilityCount`, a regional rule, a worker-screen choice, the notice count,
  * `groundPlansNote` or the weather-list answer, from a page saved before that choice existed, keeps
  * the current value; null clears the count to
  * unknown.
@@ -270,6 +294,14 @@ export function readChoiceValues(
     !(WEATHER_LIST_ACTIVITIES as readonly unknown[]).includes(weatherList)
   )
     return { ok: false, field: 'weatherListActivity' };
+  const temperature = body['diaryTemperature'] ?? current.diaryTemperature;
+  if (typeof temperature !== 'boolean') return { ok: false, field: 'diaryTemperature' };
+  const mobility = body['mobilityCount'] ?? current.mobilityCount;
+  if (typeof mobility !== 'boolean') return { ok: false, field: 'mobilityCount' };
+  const dust = body['regionalDust'] ?? current.regionalDust;
+  if (typeof dust !== 'boolean') return { ok: false, field: 'regionalDust' };
+  const dewatering = body['regionalDewatering'] ?? current.regionalDewatering;
+  if (typeof dewatering !== 'boolean') return { ok: false, field: 'regionalDewatering' };
   return {
     ok: true,
     values: {
@@ -286,6 +318,10 @@ export function readChoiceValues(
       economicNoticeAdvice: count === null ? null : (advice as ChoiceAdvice | null),
       groundPlansNote,
       weatherListActivity: weatherList as WeatherListActivity | null,
+      diaryTemperature: temperature,
+      mobilityCount: mobility,
+      regionalDust: dust,
+      regionalDewatering: dewatering,
     },
   };
 }
@@ -316,6 +352,13 @@ export function changedCards(
     changed.push('economicNotice');
   if (before.groundPlansNote !== after.groundPlansNote) changed.push('groundPlansNote');
   if (before.weatherListActivity !== after.weatherListActivity) changed.push('weatherList');
+  if (before.diaryTemperature !== after.diaryTemperature) changed.push('diaryTemperature');
+  if (before.mobilityCount !== after.mobilityCount) changed.push('mobilityCount');
+  if (
+    before.regionalDust !== after.regionalDust ||
+    before.regionalDewatering !== after.regionalDewatering
+  )
+    changed.push('regionalRules');
   return changed;
 }
 
@@ -376,4 +419,19 @@ export function issuedInvoiceArchiveUntilSql(
   years = String(INVOICE_ARCHIVE_YEARS),
 ): string {
   return `printf('%04d-12-31', CAST(${year} AS INTEGER) + ${years})`;
+}
+
+/** The regional site rules Flie holds; each is shown only where its region and its choice allow. */
+export type RegionalRule = 'dust' | 'dewatering';
+
+/** The rules a site's page shows; none while the site's region is not recorded. */
+export function regionalRulesFor(
+  region: string | null,
+  choices: Pick<CompanyChoiceValues, 'regionalDust' | 'regionalDewatering'>,
+): readonly RegionalRule[] {
+  if (region !== 'flanders') return [];
+  const rules: RegionalRule[] = [];
+  if (choices.regionalDust) rules.push('dust');
+  if (choices.regionalDewatering) rules.push('dewatering');
+  return rules;
 }

@@ -1938,3 +1938,130 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — BC13, BC38, BC7.
 
 **Owning detail** — [ADR 0086](adr/0086-purchases-and-deliveries.md).
+
+## D-9fc9849c-d9fa-4585-934b-ae6dfa26d495
+
+**The owner accepts recording wage category and daily travel per worker for the payroll export**
+
+**Status** — Decided by the project owner on 23 December 2026, on a decision card with three options. Settles the recording asked for in item 37.
+
+**Decision and reason** — Administrators record each manual worker's wage category and daily travel: the role and the day's total kilometres, never a location. Both are personal data, go into the payroll export, and are part of a person's data export and erasure. A payroll office asks for these facts, and Flie had neither.
+
+**Alternatives considered** — Only the wage category; neither.
+
+**Affected tickets** — BC35, BC5.
+
+**Owning detail** — [ADR 0077](adr/0077-wage-categories.md) for the wage category, and its amendment for daily travel.
+
+## D-64ee91a8-7d57-4d91-80e5-b8815ac028c8
+
+**BC40, first slice: a checklist per project of the certificates others issue**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
+
+**Decision and reason** — Administrators record per project which certificates and warranties are present, by reference, and which do not apply. Everything else shows as "not recorded", because Flie does not know which ones a project needs.
+
+**Alternatives considered** — Reusing the subcontractor dossier; a required list per region.
+
+**Affected tickets** — BC40.
+
+**Owning detail** — [ADR 0079](adr/0079-project-certificates.md).
+
+## D-6d79312d-1fae-4e12-889b-41d46bdd405a
+
+**Received invoices by their main facts**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6), as step 2 of [D-3a9722da-0993-46f9-ab21-ba75ac04c46b](#d-3a9722da-0993-46f9-ab21-ba75ac04c46b).
+
+**Decision and reason** — The browser reads a supplier's structured invoice file; Flie stores its main facts once, without a project until a person links one, and starts the payment step from it. The file is not kept, so Flie does not become the company's archive.
+
+**Alternatives considered** — Keeping the file; waiting for an access point; proposing a project.
+
+**Affected tickets** — BC38, BC34, B4.
+
+**Owning detail** — [ADR 0080](adr/0080-supplier-invoices.md).
+
+## D-1a4c691f-d643-44a0-923e-12dcfaebefcb
+
+**Asking RSZ's withholding service from the check form**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner asked for the adapter the same day.
+
+**Decision and reason** — One company per press, nothing stored until the administrator saves the check, no answer never read as no obligation, and simulation answers never recorded. Off unless a company configures its own access. This saves retyping RSZ's answer without Flie vouching for it.
+
+**Alternatives considered** — Recording the check without a person; asking for every company on a schedule.
+
+**Affected tickets** — BC34, BC3.
+
+**Owning detail** — [ADR 0081](adr/0081-billretainment-consultation.md).
+
+## D-f50c52e5-77e5-4261-84ed-246620e9dab1
+
+**Public works contracts: claims, payment and acceptance periods**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — The server keeps the facts and the browser works out every period, so a corrected day corrects its deadlines. Administrators only in this slice. Days are calendar days and never moved, no interest is computed, and a passed deadline refuses nothing.
+
+**Owning detail** — [ADR 0082](adr/0082-public-works-contracts.md).
+
+## D-2bbd86f5-66fd-4be8-a2a2-49d5a20fc1f1
+
+**Contractor recognition and the chain on a public works contract**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 6 December 2026.
+
+**Decision and reason** — The office types its recognitions and the contract's category; the browser compares. No class is judged for a subcontractor, because the category of its share is not known, and the printed list leaves contacts and representatives blank so that no new personal data is stored.
+
+**Owning detail** — [ADR 0083](adr/0083-contractor-recognition.md).
+
+## D-faa90762-5e83-4ffb-aeb1-3179daf410d7
+
+**References to the company's prevention documents**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — A reference and days per plan and for the external service, no copy and no person, because the plans can hold health and incident details. The page says "not recorded", never "missing".
+
+**Owning detail** — [ADR 0084](adr/0084-prevention-documents.md).
+
+## D-82809b75-fcc1-4fc0-82e4-bd8472cd7e3b
+
+**A handover dossier assembled per project**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); the owner accepted the ticket on 5 December 2026.
+
+**Decision and reason** — The browser assembles the dossier from lists it may already read and compares it with an earlier file on the device, so Flie keeps no second record. What is not recorded is named, and the page never says a dossier is complete.
+
+**Owning detail** — [ADR 0085](adr/0085-handover-dossier.md).
+
+## D-8ce4f230-cb85-48c2-984a-689a435e2d48
+
+**A structured invoice file the company sends itself**
+
+**Status** — Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
+
+**Decision and reason** — The browser makes the Peppol BIS file of an issued invoice between Belgian businesses, and the company loads it into its own provider or tool. It is the first step of [D-3a9722da-0993-46f9-ab21-ba75ac04c46b](#d-3a9722da-0993-46f9-ab21-ba75ac04c46b). What the invoice does not hold is asked or listed, never guessed. The owner's questions for B4 stay open.
+
+**Owning detail** — [ADR 0092](adr/0092-structured-invoice-file.md).
+
+## D-4a2d0403-edbe-44a6-8e69-02d820db58e1
+
+**Six open questions become company settings**
+
+**Status** — Decided by the project owner on 23 December 2026, in answer to six questions put to them that day: "Make them all configuration settings so the administrator of the construction company can decide".
+
+**Decision and reason** — Flie builds each of these as a setting under **Company choices**, and the company's administrator decides:
+
+1. BC36 (item 36): record per posted worker that the Limosa receipt was seen.
+2. BC35 (item 37): count a driver's kilometres towards the yearly 28,500 km.
+3. BC37 (items 39 and 94): an accident and first-aid log with the facts for the insurer's declaration, and a register of equipment inspections.
+4. BC39: which regional rules Flie shows.
+5. BC27: the ready-to-start note that utility plans are not recorded as received ([ADR 0069](adr/0069-ground-works-gap-and-walloon-notice.md)).
+6. BC44: a first-aid card on the worker's phone.
+
+**How the agent reads it** — A new setting is off until the administrator switches it on, because the first three record facts about people. The utility-plans note is already shown and stays on by default. Switching a setting off stops new records and deletes nothing. For BC39, each further regional rule may be built with its own setting, without a separate yes; the conditions of [D-9adaa761-e128-4acb-9d71-4ce982a5802a](#d-9adaa761-e128-4acb-9d71-4ce982a5802a) still hold: one rule at a time, its text and effective date saved and recorded, advice only, marked as not validated.
+
+**What it does not settle** — How long health data is kept and who may see it needs the safeguards of the Act of 30 July 2018, art. 9 (item 94), and a specialist's view before real use.
+
+**Affected tickets** — BC27, BC35, BC36, BC37, BC39, BC44.

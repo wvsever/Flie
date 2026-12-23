@@ -2806,3 +2806,184 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `purchases.spec.ts` (shared and page), `deliveries.spec.ts` and `site-diary.spec.ts` in `frontend/src/app`.
 - **Browser:** `tests/e2e/purchases.spec.ts`: ten asked, ten ordered, eight recorded offline with a photographed note and counted once, two short on the project, no price in what the worker's phone receives, on desktop and mobile with Axe.
 - **Not covered:** the supplier's invoice, a physical phone, and a native speaker's review of the Dutch and French texts.
+
+## EV-c264880e-6c51-44f6-b009-4540e7b62d52
+
+**Wage categories in the payroll file (BC35)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0129 (numbered 0109 until it was combined with other pull requests). Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/wage-categories-api.test.ts`, 5 tests: dated values, a repeated request, a date already taken, an audit without the category, refused values and roles, and the payroll week with a change on a Wednesday. The privacy, erasure and ended-record tests cover the export and both deletions.
+- **Clean-up defect:** the ended-record test failed with a foreign-key error before the clean-up deleted both record kinds, and passes after.
+- **Screens:** `wage-categories.spec.ts` and `payroll.spec.ts`: the category that counts on a day, crew leaders, no crew mark for a foreman, the two last columns, and who has no category.
+- **Browser:** `tests/e2e/wage-categories.spec.ts`: recorded, refused twice for one date and removed, with Axe, on desktop and mobile; supervisors and workers refused.
+- **Not covered:** a payroll provider's import of the two columns; a specialist's or a native speaker's review.
+
+## EV-df8ce0a5-deea-48d9-ae93-8461ae808c0c
+
+**Daily travel per worker (BC35)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0111. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/travel-days-api.test.ts`: a mixed trip, one month at a time, a repeated request, a total already there, an audit without role or distance, refused values, a future day and refused roles. The privacy, erasure and retention tests cover the export and both deletions.
+- **Screen and file:** `travel-days.spec.ts`: reading kilometres, exact sums, the note under 10 km, the CSV's lines, recording and removing.
+- **Browser:** `tests/e2e/travel-days.spec.ts`: recorded, downloaded and removed, with Axe, on desktop and mobile; supervisors and workers refused.
+- **Not covered:** a payroll provider's import of the file; a specialist's or a native speaker's review.
+
+## EV-728ff552-4b77-4fe6-a6ae-a09846faf25b
+
+**Certificate checklist per project (BC40)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0112. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/project-certificates-api.test.ts`: references, named warranties, what does not apply, a repeated request, a kind already recorded, an audit without references, refused values and roles. `retention-ended-api.test.ts`: the lines go with an archived project.
+- **Screen:** `frontend/src/app/pages/project-certificates.spec.ts`: the three states, recording, removing and a kind just taken.
+- **Browser:** `tests/e2e/project-certificates.spec.ts` on desktop and mobile, with Axe and keyboard focus.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-f39a1703-5352-4abb-9585-7ed54dee8607
+
+**Withheld amounts saved with a payment (BC34)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0113. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `counterparty-payments.test.ts` and `counterparty-payments-api.test.ts`: amounts kept with each revision, none recorded, incomplete or impossible amounts refused, and none on a payment that was not made.
+- **Screens and file:** `counterparty-payments.spec.ts` and `withholding-proposal.spec.ts`: entered by hand, carried over from the proposal once and only for the same company, prefilled in a correction, and in the CSV.
+- **Browser:** `tests/e2e/withholding-checks.spec.ts`: from the proposal to the saved payment, on desktop and mobile.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-57a833d5-461a-41f1-9569-fd033dfb90a6
+
+**Invoices received from suppliers (BC38)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0115. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `backend/test/worker/supplier-invoices-api.test.ts`: recorded once, a repeated request, the same document refused, refused values, project linked and gone, removal, refused roles, an audit without content and the nightly deletion.
+- **Reading and screen:** `supplier-invoice-file.spec.ts` and `supplier-invoices.spec.ts`: facts, missing particulars, totals and refused files; nothing sent before saving; the step to the payment.
+- **Browser:** `tests/e2e/supplier-invoices.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a file from a real access point or accounting package; a specialist's or a native speaker's review.
+
+## EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616
+
+**Asking RSZ's withholding service (BC34)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, with invented answers shaped like the published contract. Hosted CI for the pull request is the authoritative result. **Nothing was sent to RSZ and no company has qualified the adapter.**
+
+- **Reading and asking:** `backend/test/integrations/billretainment-reader.test.ts`: both parts, answers that contradict themselves or name another company, refusals, timeouts, no token, and the settings.
+- **Server:** `backend/test/worker/withholding-checks-api.test.ts`: off by default, one company, nothing stored, refused roles and numbers.
+- **Screen:** `withholding-consult.spec.ts`: asks only when pressed, never offers a simulation answer, and says why there is none.
+- **Browser:** `tests/e2e/withholding-consult.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** RSZ's simulation, its access procedure and token endpoint; a specialist's or a native speaker's review.
+
+## EV-146c5ffe-f84f-45ee-821e-f639e8f95d57
+
+**Public works contracts, claims and periods (BC25)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0116. Hosted CI for the pull request is the authoritative result.
+
+- **Periods:** `frontend/src/app/pages/public-contract-rules.spec.ts`: the ticket's example (record on 20 March, invoice due 25 March, sent on 27 March, payment due 3 April, late by one day on 4 April), suspensions, the guarantee by halves, the warranty and the e-invoice advice.
+- **Server:** `backend/test/worker/public-contracts-api.test.ts`: roles, bounds, day order, versions, a replayed claim and undoing the marking; `retention-ended-api.test.ts`: deletion with the project.
+- **Supervisor:** the same file and `site-public-contract.spec.ts`: days without amounts, only for the supervisor's own site.
+- **Screen:** `frontend/src/app/pages/project-public-contract.spec.ts`; `tests/e2e/public-contract.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review, and whether a period ending on a weekend or holiday runs on.
+
+## EV-4d9b8a71-15a6-419d-831d-3748b9b9e79c
+
+**Contractor recognition and the chain (BC31)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0117. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/recognition-rules.spec.ts`: the class for each amount, the ticket's €400,000 in category D, the thresholds, what one recognition brings for another, the extension day and the levels.
+- **Server:** `backend/test/worker/recognitions-api.test.ts`: roles, one line per category, a replay, removal, the audit, and a subcontractor's recognition found by company number.
+- **Screens:** `project-recognition.spec.ts` with the printed list, `company-recognitions.spec.ts`; `tests/e2e/recognitions.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-2fdf8acb-2480-4115-b7bf-80aa08ce066c
+
+**References to prevention documents (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0118. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/prevention-rules.spec.ts`: the proposed last day, each state, a plan that follows on and one that leaves a gap, and the Committee's day.
+- **Server:** `backend/test/worker/prevention-documents-api.test.ts`: roles, bounds, a replay, removal and the audit.
+- **Screen:** `prevention-documents.spec.ts`; `tests/e2e/prevention-documents.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-8bf37272-f7d0-43d0-ae76-0081edb9f958
+
+**Cold and heat tick list in the site diary (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0119. Hosted CI for the pull request is the authoritative result.
+
+- **Rules and server:** `backend/test/domain/site-diary.test.ts`, `backend/test/worker/site-diary-api.test.ts`: each day's own list, ticks kept when a page leaves them out, a replay, a wrong measure refused; `company-choices` tests for the choice.
+- **Screen:** `site-diary.spec.ts` (no list by default, no temperature shown), `company-choices.spec.ts`; `tests/e2e/site-diary.spec.ts` on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
+
+## EV-c4a3427e-524a-4573-a4ef-bbf5078324d7
+
+**Handover dossier per project (BC40)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/handover-rules.spec.ts`: every part, what is not recorded, the file read back, another project's file refused, and the changes.
+- **Screen:** `project-handover.spec.ts`; `tests/e2e/project-certificates.spec.ts` downloads a dossier, changes a certificate and compares, on desktop and mobile, with Axe.
+- **Not covered:** a project at the server's list limits; a specialist's or a native speaker's review.
+
+## EV-24728521-40eb-4fe9-a060-fa44f71fb1ca
+
+**Structured invoice file (BC38)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/e-invoice.spec.ts`: the file read back as the invoice, VAT groups, a credit note's signs, earlier claims, everything that can be missing, addresses and bank accounts; the card on a draft and on an issued invoice.
+- **Screen:** `tests/e2e/invoices.spec.ts` downloads the file of an issued progress claim, on desktop and mobile, with Axe.
+- **Outside the repository, once:** six synthetic files against the UBL 2.1 schemas and OpenPeppol's rules of release 2026.11, without errors ([how](adr/0092-structured-invoice-file.md#how-it-was-checked)).
+- **Not covered:** a real provider or recipient; a specialist's or a native speaker's review.
+
+## EV-75514920-cc9b-4113-a1b8-74a4edf468c8
+
+**The year's kilometres towards the mobility day (BC35)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0127. Hosted CI for the pull request is the authoritative result.
+
+- **Count and access:** `backend/test/worker/travel-days-api.test.ts`: nothing added up while the choice is off; the 10 km a day, driving staff, the bicycle and both ends of the year; earlier years refused; supervisors, workers and visitors refused. `company-choices-api.test.ts` covers the choice itself.
+- **Screen:** `travel-days.spec.ts` and `company-choices.spec.ts`; `tests/e2e/travel-days.spec.ts` on desktop and mobile with Axe, with the switched-on answer as a stub because the choice is one row for the whole company.
+- **Not covered:** a real year of travel; a specialist's or a native speaker's review.
+
+## EV-cfedf0da-7c66-46d7-8e0a-109933d8b063
+
+**Regional rules as company choices, and groundwater in Flanders (BC39)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0128. Hosted CI for the pull request is the authoritative result.
+
+- **Choice, region and access:** `backend/test/worker/regional-rules-api.test.ts` and `company-choices-api.test.ts`: each rule on its own, no rule for another or unknown region or an archived site, another site and a worker refused.
+- **Screen:** `site-regional-rules.spec.ts` (the limits and classes, a rule switched off, no answer) and `company-choices.spec.ts`; `tests/e2e/site-dust.spec.ts` as the site's supervisor, on desktop and mobile with Axe, with the switched-on answer as a stub.
+- **Not covered:** a specialist's or a native speaker's review.

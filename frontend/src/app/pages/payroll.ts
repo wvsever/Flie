@@ -56,6 +56,8 @@ import { PayrollMappingEditor } from './payroll-mapping';
           <a routerLink="agency-invoices" [queryParams]="{ week: week() }">{{
             i18n.t('payroll.agencyLink')
           }}</a>
+          · <a routerLink="wage-categories">{{ i18n.t('payroll.wageLink') }}</a> ·
+          <a routerLink="travel-days">{{ i18n.t('payroll.travelLink') }}</a>
         </p>
         <p class="small">
           <a routerLink="weather-stops">{{ i18n.t('payroll.weatherLink') }}</a>
@@ -193,6 +195,14 @@ import { PayrollMappingEditor } from './payroll-mapping';
             @if (file().restDaysKept.length > 0) {
               <p class="notice">
                 {{ i18n.t('payroll.restDaysKept', { days: restDaysText(file().restDaysKept) }) }}
+              </p>
+            }
+            @if (file().withoutWageCategory.length > 0) {
+              <p class="notice" data-without-wage>
+                {{
+                  i18n.t('payroll.withoutWage', { names: file().withoutWageCategory.join(', ') })
+                }}
+                <a routerLink="wage-categories">{{ i18n.t('payroll.withoutWageLink') }}</a>
               </p>
             }
             @if (data.agencyWorkers === 'leave-out' && file().agency.length > 0) {
@@ -428,7 +438,14 @@ export class Payroll implements OnInit {
   protected readonly file = computed(() => {
     const data = this.data();
     return data === null
-      ? { lines: [], restDaysKept: [], missing: [], heldBack: [], agency: [] }
+      ? {
+          lines: [],
+          restDaysKept: [],
+          withoutWageCategory: [],
+          missing: [],
+          heldBack: [],
+          agency: [],
+        }
       : buildPayrollFile(data);
   });
   protected readonly result = computed(() => {

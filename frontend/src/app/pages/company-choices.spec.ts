@@ -101,6 +101,9 @@ describe('CompanyChoicesPage', () => {
       'Invoices: Flie as the company’s archive',
       'Receipts: supplier and invoice number from workers',
       'What a worker’s phone shows',
+      'Site diary: cold and hot days',
+      'Daily travel: the year’s kilometres',
+      'Regional rules on a site’s page',
       'Economic unemployment: which days count for the notice',
       'Ground works without utility plans',
       'Weather stops: is your work on the 1981 list?',
@@ -134,8 +137,13 @@ describe('CompanyChoicesPage', () => {
       'workerMaterials',
       'workerSignature',
       'workerDeliveries',
+      'diaryTemperature',
+      'mobilityCount',
+      'regionalDust',
+      'regionalDewatering',
     ]);
-    expect(boxes.every((box) => !box.checked)).toBe(true);
+    // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
+    expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
     expect(boxes.map((box) => box.closest('label')?.textContent.trim())).toEqual([
       'Workers hand in expense receipts',
       'Workers ask for time off in Flie',
@@ -144,6 +152,10 @@ describe('CompanyChoicesPage', () => {
       'Workers book material on work orders',
       'Customer signs on the worker’s phone',
       'Workers record deliveries of material',
+      'A tick list of measures for a day marked as cold or hot',
+      'Each worker’s kilometres of the year, towards the mobility day',
+      'Flanders: dust from works in the open air',
+      'Flanders: lowering groundwater',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -156,7 +168,13 @@ describe('CompanyChoicesPage', () => {
     radio('subcontractorCounting', 'direct-only').click();
     radio('invoiceArchive', 'true').click();
     radio('workerInvoiceFields', 'true').click();
-    for (const name of ['workerTimeOff', 'workerSignature'])
+    for (const name of [
+      'workerTimeOff',
+      'workerSignature',
+      'diaryTemperature',
+      'mobilityCount',
+      'regionalDewatering',
+    ])
       root.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${name}"]`)?.click();
     fixture.detectChanges();
     expect(root.querySelector('[data-archive-note]')?.textContent).toContain(
@@ -187,6 +205,10 @@ describe('CompanyChoicesPage', () => {
       economicNoticeAdvice: null,
       groundPlansNote: true,
       weatherListActivity: null,
+      diaryTemperature: true,
+      mobilityCount: true,
+      regionalDust: true,
+      regionalDewatering: true,
       version: 0,
     });
     request.flush({

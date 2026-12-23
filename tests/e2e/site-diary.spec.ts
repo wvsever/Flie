@@ -61,6 +61,47 @@ test('a supervisor opens the site diary from the site page and writes the day’
   await adminContext.close();
 });
 
+// BC37 (ADR 0051 amendment): off by default; a foreman's ticks land in the day's entry.
+test('the office switches the cold and heat list on and a supervisor ticks a cold day', async ({
+  browser,
+}) => {
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await signInAs(admin, /Alex Admin/);
+  await admin.goto('/settings/choices');
+  const choice = admin.getByLabel('A tick list of measures for a day marked as cold or hot');
+  await choice.check();
+  await admin.getByRole('button', { name: 'Save' }).click();
+  await expect(admin.getByText('Choices saved.')).toBeVisible();
+
+  const samContext = await browser.newContext();
+  const sam = await samContext.newPage();
+  await signInAs(sam, /Sam Supervisor/);
+  await sam.goto(`/sites/${HARBOUR_SITE}/diary`);
+  await sam.getByLabel('Cold or hot day').selectOption('hot');
+  await sam.getByLabel('Cold or hot day').selectOption('cold');
+  const drinks = sam.getByLabel(/^Warm drinks/);
+  await drinks.check();
+  await expectNoAxeViolations(sam);
+  await sam.getByRole('button', { name: 'Save' }).click();
+  await expect(sam.getByText('Saved.')).toBeVisible();
+  await sam.reload();
+  await expect(drinks).toBeChecked();
+
+  // Unmarked and off again, so the other browser project starts from the same place.
+  await sam.getByLabel('Cold or hot day').selectOption('');
+  await sam.getByRole('button', { name: 'Save' }).click();
+  await expect(sam.getByText('Saved.')).toBeVisible();
+  await choice.uncheck();
+  await admin.getByRole('button', { name: 'Save' }).click();
+  await expect(admin.getByText('Choices saved.')).toBeVisible();
+  await sam.reload();
+  await expect(sam.getByLabel('Note for the day')).toBeVisible();
+  await expect(sam.getByLabel('Cold or hot day')).toHaveCount(0);
+  await samContext.close();
+  await adminContext.close();
+});
+
 test('a worker has no site diary', async ({ page }) => {
   await signInAs(page, /Robin Worker/);
   await page.goto(`/sites/${HARBOUR_SITE}/diary`);

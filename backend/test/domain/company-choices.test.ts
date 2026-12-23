@@ -35,6 +35,10 @@ describe('company choices', () => {
       // Accepted by the owner on 16 December 2026; a company may switch it off.
       groundPlansNote: true,
       weatherListActivity: null,
+      diaryTemperature: false,
+      mobilityCount: false,
+      regionalDust: true,
+      regionalDewatering: false,
     });
   });
 
@@ -48,6 +52,18 @@ describe('company choices', () => {
       field: 'groundPlansNote',
     });
     expect(changedCards(DEFAULT_CHOICES, off)).toEqual(['groundPlansNote']);
+  });
+
+  it('keeps the current diary tick list when a body leaves the choice out', () => {
+    const on = { ...DEFAULT_CHOICES, diaryTemperature: true };
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['diaryTemperature'];
+    expect(readChoiceValues(older, on)).toEqual({ ok: true, values: on });
+    expect(readChoiceValues({ ...older, diaryTemperature: 1 })).toEqual({
+      ok: false,
+      field: 'diaryTemperature',
+    });
+    expect(changedCards(DEFAULT_CHOICES, on)).toEqual(['diaryTemperature']);
   });
 
   it('keeps the current worker-screen choices when a body leaves them out, as one card', () => {

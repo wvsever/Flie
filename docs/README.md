@@ -110,6 +110,16 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Private-customer contract checks decision | [docs/adr/0087-private-customer-contract-checks.md](adr/0087-private-customer-contract-checks.md) |
 | Weather stops decision | [docs/adr/0091-weather-stops.md](adr/0091-weather-stops.md) |
 | Purchases and deliveries decision | [docs/adr/0086-purchases-and-deliveries.md](adr/0086-purchases-and-deliveries.md) |
+| Regional site rules as company choices decision | [docs/adr/0093-regional-rules-as-choices.md](adr/0093-regional-rules-as-choices.md) |
+| Wage categories in the payroll file decision | [docs/adr/0077-wage-categories.md](adr/0077-wage-categories.md) |
+| Certificate checklist per project decision | [docs/adr/0079-project-certificates.md](adr/0079-project-certificates.md) |
+| Public works contracts decision | [docs/adr/0082-public-works-contracts.md](adr/0082-public-works-contracts.md) |
+| Contractor recognition decision | [docs/adr/0083-contractor-recognition.md](adr/0083-contractor-recognition.md) |
+| Prevention documents decision | [docs/adr/0084-prevention-documents.md](adr/0084-prevention-documents.md) |
+| Handover dossier decision | [docs/adr/0085-handover-dossier.md](adr/0085-handover-dossier.md) |
+| Structured invoice file decision | [docs/adr/0092-structured-invoice-file.md](adr/0092-structured-invoice-file.md) |
+| Supplier invoices decision | [docs/adr/0080-supplier-invoices.md](adr/0080-supplier-invoices.md) |
+| Asking RSZ's withholding service | [docs/adr/0081-billretainment-consultation.md](adr/0081-billretainment-consultation.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
 | Welcome record and workstation sheet decision | [docs/adr/0065-welcome-record.md](adr/0065-welcome-record.md) |
 | Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |

@@ -127,6 +127,12 @@ export interface DeletedCounterpartyPayments {
   readonly auditEvents: number;
 }
 
+/** Invoices received from suppliers past the years for payments (BC38, ADR 0080). */
+export interface DeletedSupplierInvoices {
+  readonly invoices: number;
+  readonly auditEvents: number;
+}
+
 /** Lending notes past their period (BC26, ADR 0012 amendment), with their audit events. */
 export interface DeletedLendingNotes {
   readonly notes: number;
@@ -147,6 +153,8 @@ export interface RecordsSweepRecord {
   readonly withholdingChecks: DeletedWithholdingChecks;
   /** Payments past the years chosen on Company choices (ADR 0053 amendment); always looked at. */
   readonly counterpartyPayments: DeletedCounterpartyPayments;
+  /** Suppliers' invoices past the same years (ADR 0080); always looked at. */
+  readonly supplierInvoices: DeletedSupplierInvoices;
   /** Lending notes past the ended-record period, or five years without one; always looked at. */
   readonly lendingNotes: DeletedLendingNotes;
   readonly years: RecordYears & {
@@ -172,6 +180,8 @@ export interface DeletedTime {
   readonly approvals: number;
   /** Agency invoice lines of the weeks that went (BC15, ADR 0038). */
   readonly agencyInvoiceLines: number;
+  /** Daily travel of the weeks that went (BC35, ADR 0077). */
+  readonly travelDays: number;
   readonly auditEvents: number;
 }
 
@@ -298,6 +308,8 @@ export interface RetentionStore {
     beforeDay: LocalDate,
     limit: number,
   ): Promise<DeletedCounterpartyPayments>;
+  /** Deletes suppliers' invoices issued before `beforeDay`, oldest first, with their audit events. */
+  deleteOldSupplierInvoices(beforeDay: LocalDate, limit: number): Promise<DeletedSupplierInvoices>;
   /**
    * Deletes lending notes whose last day is before `beforeDay`, oldest first, with their audit
    * events (BC26, ADR 0012 amendment of 6 December 2026).

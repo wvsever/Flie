@@ -17,6 +17,7 @@ import {
   hoursLabel,
   weekdayName,
   workRulesOn,
+  type DayWindow,
   type WorkRulesFramework,
   type WorkRulesHours,
 } from '../shared/work-rules';
@@ -38,6 +39,9 @@ const MAX_REFERENCE = 160;
   imports: [RouterLink, WorkRulesSuggestion],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    summary {
+      padding: 0.5rem 0;
+    }
     fieldset {
       border: 0;
       margin: 0;
@@ -162,6 +166,36 @@ const MAX_REFERENCE = 160;
               />
             </div>
           </div>
+          <details [open]="otherHours()" (toggle)="otherHours.set($any($event.target).open)">
+            <summary>{{ i18n.t('workRules.otherDays') }}</summary>
+            <p class="muted small">{{ i18n.t('workRules.otherDaysHint') }}</p>
+            @for (day of days(); track day) {
+              <div class="form-row">
+                <div class="field grow">
+                  <label class="field-label" [for]="'work-rules-start-' + day">{{
+                    i18n.t('workRules.dayStart', { day: dayName(day) })
+                  }}</label>
+                  <input
+                    [id]="'work-rules-start-' + day"
+                    type="time"
+                    [value]="dayTexts()[day]?.start ?? ''"
+                    (input)="setDay(day, 'start', $any($event.target).value)"
+                  />
+                </div>
+                <div class="field grow">
+                  <label class="field-label" [for]="'work-rules-end-' + day">{{
+                    i18n.t('workRules.dayEnd', { day: dayName(day) })
+                  }}</label>
+                  <input
+                    [id]="'work-rules-end-' + day"
+                    type="time"
+                    [value]="dayTexts()[day]?.end ?? ''"
+                    (input)="setDay(day, 'end', $any($event.target).value)"
+                  />
+                </div>
+              </div>
+            }
+          </details>
           <div class="form-row">
             <div class="field grow">
               <label class="field-label" for="work-rules-min-day">{{
@@ -276,6 +310,10 @@ export class WorkRulesHoursPage implements OnInit {
   protected readonly days = signal<readonly number[]>([1, 2, 3, 4, 5]);
   protected readonly windowStart = signal('');
   protected readonly windowEnd = signal('');
+  protected readonly otherHours = signal(false);
+  protected readonly dayTexts = signal<Readonly<Record<number, { start: string; end: string }>>>(
+    {},
+  );
   protected readonly minDaily = signal('');
   protected readonly maxDaily = signal('');
   protected readonly normalWeekly = signal('');
@@ -304,11 +342,33 @@ export class WorkRulesHoursPage implements OnInit {
     this.days.set(on ? [...rest, day].sort((a, b) => a - b) : rest);
   }
 
+  protected setDay(day: number, part: 'start' | 'end', text: string): void {
+    this.dayTexts.update((texts) => ({
+      ...texts,
+      [day]: { ...(texts[day] ?? { start: '', end: '' }), [part]: text },
+    }));
+  }
+
+  /** The days with hours of their own; one empty time takes the general one. Null: end not after start. */
+  private dayWindows(): DayWindow[] | null {
+    const windows: DayWindow[] = [];
+    for (const day of this.days()) {
+      const { start, end } = this.dayTexts()[day] ?? { start: '', end: '' };
+      const windowStart = start === '' ? this.windowStart() : start;
+      const windowEnd = end === '' ? this.windowEnd() : end;
+      if (windowStart === this.windowStart() && windowEnd === this.windowEnd()) continue;
+      if (windowEnd <= windowStart) return null;
+      windows.push({ day, windowStart, windowEnd });
+    }
+    return windows;
+  }
+
   /** Into the form only; the plan does not say what a normal week is, so that field stays. */
   protected useSuggestion(found: SuggestedFramework): void {
     this.days.set(found.days.map(({ day }) => day));
     this.windowStart.set(found.windowStart);
     this.windowEnd.set(found.windowEnd);
+    this.dayTexts.set({});
     this.minDaily.set(String(found.minDailyMinutes / 60));
     this.maxDaily.set(String(found.maxDailyMinutes / 60));
     this.maxWeekly.set(String(found.maxWeeklyMinutes / 60));
@@ -321,6 +381,9 @@ export class WorkRulesHoursPage implements OnInit {
     const parts = [
       hours.days.map((day) => this.dayName(day)).join(', '),
       `${hours.windowStart}–${hours.windowEnd}`,
+      ...(hours.dayWindows ?? []).map(
+        (own) => `${this.dayName(own.day)} ${own.windowStart}–${own.windowEnd}`,
+      ),
     ];
     const add = (key: MessageKey, minutes: number | null): void => {
       if (minutes !== null) parts.push(this.i18n.t(key, { hours: hoursLabel(minutes) }));
@@ -344,6 +407,7 @@ export class WorkRulesHoursPage implements OnInit {
       this.notice.set({ text: this.i18n.t('workRules.noDays'), error: true });
       return;
     }
+    const dayWindows = this.dayWindows();
     const startsOn = this.startsOn();
     const reference = this.reference().trim();
     const [minDailyMinutes, maxDailyMinutes, normalWeeklyMinutes, maxWeeklyMinutes] = [
@@ -354,6 +418,7 @@ export class WorkRulesHoursPage implements OnInit {
     ].map((text) => this.minutes(text));
     // A number the field could not read is said here; sent, it would read as "none stated".
     if (
+      dayWindows === null ||
       [minDailyMinutes, maxDailyMinutes, normalWeeklyMinutes, maxWeeklyMinutes].some(Number.isNaN)
     ) {
       this.notice.set({ text: this.i18n.t('workRules.invalid'), error: true });
@@ -366,6 +431,7 @@ export class WorkRulesHoursPage implements OnInit {
         days: this.days(),
         windowStart: this.windowStart(),
         windowEnd: this.windowEnd(),
+        dayWindows,
         minDailyMinutes,
         maxDailyMinutes,
         normalWeeklyMinutes,

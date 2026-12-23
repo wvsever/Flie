@@ -475,7 +475,7 @@ export const pagesNl: PageMessages = {
   'workRules.intro':
     'Typ één keer de uren die je arbeidsreglement vermeldt. Sinds 1 juni 2026 mag het arbeidsreglement in plaats van vaste uren een kader vermelden: de dagen van de week, een dagelijks tijdvenster, minimum- en maximumuren per dag, en normale en maximale uren per week (Arbeidsreglementenwet, art. 6, § 1, 1°). De planning toont dan een rustige opmerking bij een shift daarbuiten. Optioneel: zonder gegevens verschijnt geen opmerking.',
   'workRules.fixedHint':
-    'Vermeldt je arbeidsreglement vaste uren, vink dan de dagen aan en vul begin en einde in als tijdvenster. Vaste uren die van dag tot dag verschillen kunnen nog niet ingevuld worden.',
+    'Vermeldt je arbeidsreglement vaste uren, vink dan de dagen aan en vul begin en einde in als tijdvenster.',
   'workRules.todayTitle': 'Vandaag van kracht',
   'workRules.todayNone': 'Geen uren ingevuld. De planning toont geen opmerkingen.',
   'workRules.todayCleared': 'Geen uren vermeld sinds {from}. De planning toont geen opmerkingen.',
@@ -505,6 +505,11 @@ export const pagesNl: PageMessages = {
   'workRules.days': 'Dagen van de week',
   'workRules.windowStart': 'Vroegste begin',
   'workRules.windowEnd': 'Laatste einde',
+  'workRules.otherDays': 'Dagen met andere uren',
+  'workRules.otherDaysHint':
+    'Alleen voor een dag die afwijkt van de uren hierboven, zoals een kortere vrijdag. Laat de andere leeg.',
+  'workRules.dayStart': '{day}: begin',
+  'workRules.dayEnd': '{day}: einde',
   'workRules.minDailyLabel': 'Minimumuren per dag (optioneel)',
   'workRules.maxDailyLabel': 'Maximumuren per dag (optioneel)',
   'workRules.normalWeeklyLabel': 'Normale uren per week (optioneel)',
@@ -1328,6 +1333,251 @@ export const pagesNl: PageMessages = {
     '{flie} zonder btw in Flie, {catena} in Catena, dat niet zegt of de btw inbegrepen is.',
   'catena.differs.hiredBy':
     'Ingeschakeld door {flie} in Flie, door ondernemingsnummer {catena} in Catena.',
+  'handover.back': 'Projecten & werven',
+  'handover.title': 'Opleverdossier',
+  'handover.loading': 'De lijsten van het project worden gelezen…',
+  'handover.intro':
+    'Wat Flie heeft voor de oplevering van dit project. Wat niet is vastgelegd, staat erbij, zodat je ziet wat nog openstaat. Flie attesteert niets en zegt niet dat het dossier volledig is.',
+  'handover.cut':
+    'Dit project heeft meer materiaalboekingen of aanvaarde werkbonnen dan Flie in één keer toont. Oudere kunnen hieronder ontbreken.',
+  'handover.file': 'Dossierbestand',
+  'handover.download': 'Downloaden als CSV',
+  'handover.earlier': 'Vergelijken met een eerdere download',
+  'handover.earlierHint': 'Kies het CSV-bestand. Het blijft op dit toestel.',
+  'handover.same': 'Niets gewijzigd sinds {day}.',
+  'handover.changes': '{count} wijzigingen sinds {day}',
+  'handover.added': 'Nieuw: {now}',
+  'handover.gone': 'Niet meer in het dossier. Voordien: {before}',
+  'handover.changed': 'Voordien: {before}. Nu: {now}',
+  'handover.none': 'Niets vastgelegd.',
+  'handover.notHeld':
+    'Niet in Flie: plannen en as-builttekeningen, productdocumenten van de materialen en het postinterventiedossier van de coördinator. Voeg die zelf toe.',
+  'handover.open': 'Opleverdossier openen',
+  'handover.photos': 'Foto’s: {count}',
+  'handover.file.not-a-dossier': 'Dit is geen opleverbestand van Flie.',
+  'handover.file.other-project': 'Dit bestand is van een ander project.',
+  'handover.section.certificates': 'Attesten en waarborgen',
+  'handover.section.work': 'Werkbonnen',
+  'handover.section.signatures': 'Handtekening van de klant op aanvaard werk',
+  'handover.section.photos': 'Foto’s van het werk',
+  'handover.section.materials': 'Gebruikte materialen',
+  'handover.section.snags': 'Opleverpunten',
+  'handover.state.present': 'Aanwezig',
+  'handover.state.not-applicable': 'Niet van toepassing',
+  'handover.state.not-recorded': 'Niet vastgelegd',
+  'handover.state.signed': 'Getekend',
+  'certificates.title': 'Attesten en waarborgen',
+  'certificates.intro':
+    'Houd bij welke documenten anderen voor dit project afleveren, met hun referentie. Flie levert er geen af, bewaart geen kopie en zegt niet welke het project nodig heeft.',
+  'certificates.summary': '{present} aanwezig, {none} niet van toepassing, {open} niet vastgelegd',
+  'certificates.present': 'Aanwezig',
+  'certificates.notRecorded': 'Niet vastgelegd',
+  'certificates.notApplicable': 'Niet van toepassing',
+  'certificates.notApplicableOne': 'Niet van toepassing: {name}',
+  'certificates.record': 'Vastleggen',
+  'certificates.recordOne': 'Vastleggen: {name}',
+  'certificates.remove': 'Verwijderen',
+  'certificates.removeOne': 'Verwijderen: {name}',
+  'certificates.addWarranty': 'Een waarborg toevoegen',
+  'certificates.addOther': 'Een ander document toevoegen',
+  'certificates.label': 'Naam van de waarborg of het document',
+  'certificates.reference': 'Referentie (optioneel)',
+  'certificates.issuer': 'Afgeleverd door, een bedrijf of instelling (optioneel)',
+  'certificates.issuedOn': 'Datum (optioneel)',
+  'certificates.save': 'Opslaan',
+  'certificates.saved': 'Vastgelegd: {name}.',
+  'certificates.removed': 'Verwijderd: {name}.',
+  'certificates.named': '{kind}: {label}',
+  'certificates.taken': 'Dit document is al vastgelegd. Verwijder het eerst om het te verbeteren.',
+  'certificates.kind.electrical-inspection': 'Keuringsverslag elektriciteit',
+  'certificates.kind.gas-installer': 'Gas: verklaring van de installateur',
+  'certificates.kind.gas-inspection': 'Gas: verslag van de keuringsinstelling',
+  'certificates.kind.energy-performance': 'Energieprestatiecertificaat of EPB-aangifte',
+  'certificates.kind.airtightness': 'Verslag luchtdichtheidstest',
+  'certificates.kind.asbestos': 'Asbestattest of asbestinventaris',
+  'certificates.kind.demolition': 'Sloopattest',
+  'certificates.kind.warranty': 'Waarborg',
+  'certificates.kind.other': 'Ander document',
+  'publicContract.title': 'Overheidsopdracht voor werken',
+  'publicContract.intro':
+    'Voor een opdracht van een overheid: Flie berekent de betalings- en opleveringstermijnen uit de dagen die je vastlegt. Het dient geen schuldvordering in, berekent geen intrest en zegt niets over andere contracten.',
+  'publicContract.mark': 'Dit is een overheidsopdracht voor werken',
+  'publicContract.unmark': 'Geen overheidsopdracht',
+  'publicContract.unmarked': 'Dit project is niet langer gemarkeerd als overheidsopdracht.',
+  'publicContract.terms': 'Voorwaarden van de opdracht',
+  'publicContract.changeTerms': 'Voorwaarden wijzigen',
+  'publicContract.claim': 'Schuldvordering',
+  'publicContract.claimName': 'Schuldvordering {label}',
+  'publicContract.addClaim': 'Schuldvordering toevoegen',
+  'publicContract.noClaims': 'Nog geen schuldvorderingen vastgelegd.',
+  'publicContract.change': 'Wijzigen',
+  'publicContract.changeOne': '{name} wijzigen',
+  'publicContract.remove': 'Verwijderen',
+  'publicContract.removeOne': '{name} verwijderen',
+  'publicContract.removed': '{name} verwijderd.',
+  'publicContract.saved': 'Opgeslagen.',
+  'publicContract.badValue': 'Kijk de bedragen, het percentage en de getallen na.',
+  'publicContract.badOrder':
+    'Een dag valt te vroeg: niets bij een schuldvordering kan vóór de ontvangst door de overheid vallen, en de definitieve oplevering niet vóór de voorlopige.',
+  'publicContract.late': 'Te laat',
+  'publicContract.source':
+    'Koninklijk besluit van 14 januari 2013, art. 25, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Kalenderdagen: ga na of een termijn die op een weekend of feestdag eindigt, doorloopt. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
+  'publicContract.noGuarantee': 'Geen borgtocht vastgelegd.',
+  'publicContract.guaranteeNoValue':
+    'Borgtocht van {percentage}. Vul de contractwaarde in bij de omvang van het project om de bedragen te zien.',
+  'publicContract.guaranteeOf': 'Borgtocht van {percentage} van de contractwaarde: {amount}.',
+  'publicContract.guaranteeBelow':
+    'Onder een gunningsbedrag van € 50.000 mag de overheid geen borgtocht eisen.',
+  'publicContract.dueFirst':
+    'Vrij te geven borgtocht na de voorlopige oplevering: {first}; na de definitieve oplevering: {second}. Min wat je de overheid eventueel verschuldigd bent.',
+  'publicContract.dueAll':
+    'Volledig vrij te geven borgtocht: {amount}, min wat je de overheid eventueel verschuldigd bent.',
+  'publicContract.provisionalBy':
+    'Proces-verbaal van voorlopige oplevering, of van weigering, uiterlijk op {day}, zodra de proefresultaten gekend zijn.',
+  'publicContract.provisional': 'Voorlopige oplevering op {day}.',
+  'publicContract.warrantyEnds':
+    'De waarborgtermijn eindigt op {day}. Het proces-verbaal van definitieve oplevering, of van weigering, wordt opgesteld tussen {from} en die dag.',
+  'publicContract.final': 'Definitieve oplevering op {day}.',
+  'publicContract.eInvoice.expected':
+    'Een elektronische factuur volgens de Europese norm (EN 16931) wordt verwacht, met de referentie van de opdracht.',
+  'publicContract.eInvoice.check': 'Elektronische factuur: kijk de opdrachtdocumenten na.',
+  'publicContract.eInvoice.unknown':
+    'Vul de geraamde waarde en de dag van de aanbesteding of bestelling in om te zien of een elektronische factuur verwacht wordt.',
+  'publicContract.received': 'Door de overheid ontvangen op {day}.',
+  'publicContract.waitingRecord': 'Het proces-verbaal van de overheid is nog niet aangekomen.',
+  'publicContract.invoiceDue':
+    'Verstuur de factuur uiterlijk op {day}: vijf dagen na het proces-verbaal van de overheid.',
+  'publicContract.invoiced': 'Factuur verstuurd op {day}.',
+  'publicContract.invoiceLate':
+    'Factuur te laat (dagen): {count}. Die dagen komen bij de betalingstermijn.',
+  'publicContract.payBy': 'Te betalen uiterlijk op {day}.',
+  'publicContract.payBySuspended':
+    'Te betalen uiterlijk op {day}, en een dag later voor elke dag dat de factuur nog ontbreekt.',
+  'publicContract.paid': 'Betaald op {day}.',
+  'publicContract.lateBy':
+    'Te laat (dagen): {count}. Als je je eigen verplichtingen nakwam, zijn intrest en € 40 verschuldigd zonder ingebrekestelling (art. 69, §§ 1 en 2).',
+  'publicContract.processing.30': '30 dagen',
+  'publicContract.processing.60': '60 dagen, voor een overheid erkend voor gezondheidszorg',
+  'publicContract.field.label': 'Nummer of naam van de schuldvordering',
+  'publicContract.field.amount': 'Bedrag zonder btw (€)',
+  'publicContract.field.receivedOn': 'Ontvangen door de overheid, met de gedetailleerde staat',
+  'publicContract.field.recordOn': 'Proces-verbaal van de overheid ontvangen (optioneel)',
+  'publicContract.field.invoiceOn': 'Factuur verstuurd (optioneel)',
+  'publicContract.field.suspendedDays': 'Andere geschorste dagen',
+  'publicContract.field.paidOn': 'Betaald (optioneel)',
+  'publicContract.field.authority': 'Aanbestedende overheid',
+  'publicContract.field.reference': 'Referentie van de opdracht (optioneel)',
+  'publicContract.field.guarantee': 'Borgtocht (%)',
+  'publicContract.field.warrantyMonths': 'Waarborgtermijn in maanden, 0 voor één enkele oplevering',
+  'publicContract.field.processingDays': 'Betalingstermijn',
+  'publicContract.field.estimatedValue':
+    'Geraamde waarde van de opdracht zonder btw (€, optioneel)',
+  'publicContract.field.orderedOn': 'Aanbesteed of besteld op (optioneel)',
+  'publicContract.field.completedOn':
+    'Werken voltooid, of vraag tot oplevering ontvangen (optioneel)',
+  'publicContract.field.provisionalOn': 'Voorlopige oplevering (optioneel)',
+  'publicContract.field.finalOn': 'Definitieve oplevering (optioneel)',
+  'recognitions.title': 'Erkenningen als aannemer',
+  'recognitions.linkHint':
+    'Je categorieën en klassen, vergeleken met wat een overheidsopdracht voor werken vraagt.',
+  'recognitions.intro':
+    'Neem ze over van je getuigschrift. Flie zoekt ze niet op in de officiële lijst en beslist niet tot welke categorie werken behoren.',
+  'recognitions.list': 'Vastgelegde erkenningen',
+  'recognitions.none': 'Geen erkenning vastgelegd.',
+  'recognitions.one': '{category}, klasse {class}',
+  'recognitions.provisional': 'Voorlopig',
+  'recognitions.validUntil': 'Geldig tot {date}',
+  'recognitions.ended': 'Geëindigd op {date}',
+  'recognitions.renewBy': 'Vraag de verlenging uiterlijk op {date}, drie maanden vóór het einde.',
+  'recognitions.remove': 'Verwijderen',
+  'recognitions.removeOne': '{name} verwijderen',
+  'recognitions.removed': '{name} verwijderd.',
+  'recognitions.add': 'Een erkenning vastleggen',
+  'recognitions.category': 'Categorie of ondercategorie',
+  'recognitions.class': 'Klasse',
+  'recognitions.number': 'Registratienummer (optioneel)',
+  'recognitions.until': 'Laatste dag (verplicht bij een voorlopige erkenning)',
+  'recognitions.isProvisional': 'Dit is een voorlopige erkenning',
+  'recognitions.record': 'Vastleggen',
+  'recognitions.recorded': '{name} vastgelegd.',
+  'recognitions.taken': 'Deze categorie is al vastgelegd. Verwijder ze eerst om ze te wijzigen.',
+  'recognitions.untilNeeded': 'Vul de laatste dag van een voorlopige erkenning in.',
+  'recognitions.law':
+    'Wet van 20 maart 1991, art. 10; koninklijk besluit van 26 september 1991, art. 3, 4, 5 en 14. Geen specialist heeft dit nagekeken.',
+  'publicChain.title': 'Erkenning en onderaannemers',
+  'publicChain.own': 'Je erkenningen',
+  'publicChain.share':
+    'Een onderaannemer moet voor zijn eigen deel aan de erkenningsregels voldoen. Flie kent de categorie van dat deel niet.',
+  'publicChain.print': 'Lijst van onderaannemers afdrukken',
+  'publicChain.noSubcontractors': 'Geen onderaannemers in de keten van bedrijven van dit project.',
+  'publicChain.source':
+    'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Geen specialist heeft dit nagekeken.',
+  'publicChain.tooDeep':
+    'Dieper dan {max} niveaus. Eén extra niveau kan met voorafgaand schriftelijk akkoord van de overheid, of na onvoorzienbare omstandigheden die binnen dertig dagen schriftelijk gemeld zijn.',
+  'publicChain.levelOf': 'niveau {level}',
+  'publicChain.levelUnknown': 'niveau niet gekend: leg vast wie dit bedrijf inschakelde',
+  'publicChain.notRecorded': 'erkenning niet vastgelegd',
+  'publicChain.recorded': 'erkenning vastgelegd: {label}',
+  'publicChain.endedOne': 'erkenning geëindigd op {date}: {label}',
+  'publicChain.unnamed': 'zonder categorie',
+  'publicChain.listTitle': 'Lijst van onderaannemers',
+  'publicChain.name': 'Bedrijf',
+  'publicChain.level': 'Niveau',
+  'publicChain.hiredBy': 'Ingeschakeld door',
+  'publicChain.contact': 'Contactgegevens',
+  'publicChain.representatives': 'Wettelijke vertegenwoordigers',
+  'publicChain.listDate':
+    'Opgemaakt op {date}. De overheid krijgt deze lijst uiterlijk bij de aanvang van de uitvoering (koninklijk besluit van 14 januari 2013, art. 12/1).',
+  'publicChain.class.no-category':
+    'Kies de categorie uit de opdrachtdocumenten om te zien welke klasse nodig is.',
+  'publicChain.class.no-value':
+    'Vul de contractwaarde in bij de omvang van het project om te zien welke klasse nodig is.',
+  'publicChain.class.older':
+    'Flie kent alleen de klassebedragen vanaf 1 juni 2024. Kijk de klasse voor deze oudere opdracht zelf na.',
+  'publicChain.class.below':
+    'Geen erkenning nodig in {category} tot een geraamde waarde van {amount}.',
+  'publicChain.class.covered':
+    'Klasse {needed} of hoger nodig in {category} voor {amount}; vastgelegd: klasse {held}.',
+  'publicChain.class.not-covered':
+    'Klasse {needed} of hoger nodig in {category} voor {amount}; vastgelegd: klasse {held}. Dat volstaat niet.',
+  'publicChain.class.none':
+    'Klasse {needed} of hoger nodig in {category} voor {amount}; daarvoor is geen geldige erkenning vastgelegd.',
+  'publicContract.field.category': 'Erkenningscategorie in de opdrachtdocumenten (optioneel)',
+  'publicContract.categoryNone': 'Niet vastgelegd',
+  'prevention.title': 'Preventiedocumenten',
+  'prevention.linkHint':
+    'Je globaal preventieplan, jaaractieplan en externe preventiedienst, met een referentie.',
+  'prevention.intro':
+    'Leg vast waar je elk document bewaart en welke periode het dekt. Flie bewaart geen kopie, schrijft geen plan en beoordeelt de inhoud niet.',
+  'prevention.kind.global-plan': 'Globaal preventieplan',
+  'prevention.kind.action-plan': 'Jaaractieplan',
+  'prevention.kind.external-service': 'Externe preventiedienst',
+  'prevention.state.not-recorded': 'Niet vastgelegd',
+  'prevention.state.current': 'Lopend',
+  'prevention.state.ends-soon': 'Eindigt binnenkort',
+  'prevention.state.ended': 'Geëindigd',
+  'prevention.state.future': 'Nog niet begonnen',
+  'prevention.draftBy':
+    'Als je een Comité voor preventie en bescherming op het werk hebt, krijgt het het ontwerp van het volgende plan uiterlijk op {day}.',
+  'prevention.remove': 'Verwijderen',
+  'prevention.removeOne': '{name}, {period} verwijderen',
+  'prevention.removed': '{name} verwijderd.',
+  'prevention.add': 'Een document vastleggen',
+  'prevention.kind': 'Soort',
+  'prevention.organisation': 'Naam van de dienst',
+  'prevention.startsOn': 'Eerste dag',
+  'prevention.endsOn': 'Laatste dag',
+  'prevention.endsOnOptional': 'Laatste dag (optioneel)',
+  'prevention.reference': 'Referentie, zoals een dossiernummer (optioneel)',
+  'prevention.record': 'Vastleggen',
+  'prevention.recorded': '{name} vastgelegd.',
+  'prevention.period': '{from} tot en met {to}',
+  'prevention.from': 'Vanaf {from}',
+  'prevention.taken':
+    'Er is al een document van deze soort vanaf dezelfde dag vastgelegd. Verwijder het eerst om het te wijzigen.',
+  'prevention.badEnd': 'Vul een laatste dag in die niet vóór de eerste dag valt.',
+  'prevention.law':
+    'Codex over het welzijn op het werk, art. I.2-8 (globaal preventieplan, vijf jaar), I.2-9 (jaaractieplan), I.2-10 en II.3-2. “Eindigt binnenkort” begint 90 dagen vóór de laatste dag; dat is een keuze van Flie. Geen specialist heeft dit nagekeken.',
   'chain.title': 'Keten van bedrijven ({count})',
   'chain.empty': 'Nog geen bedrijven vastgelegd. Begin met de opdrachtgever.',
   'chain.own': 'ons bedrijf',
@@ -2056,6 +2306,11 @@ export const pagesNl: PageMessages = {
   'payroll.periodCatchUp':
     'Minuten blijven op de dag waarop ze gewerkt zijn. Uren die een werknemer als inhaalrust neemt, worden betaald wanneer de rust wordt toegekend (koninklijk besluit nr. 213, art. 7); je loonbureau past dat toe. Voor zaterdagen wordt de toeslag van 50% toch betaald wanneer de uren gepresteerd worden.',
   'payroll.periodEmpty': 'Nog geen goedgekeurde uren of verlof in deze periode.',
+  'payroll.wageLink': 'Looncategorie per werknemer',
+  'payroll.travelLink': 'Dagelijkse verplaatsingen per werknemer',
+  'payroll.withoutWage':
+    'Op sommige dagen geen looncategorie vastgelegd voor: {names}. Hun lijnen blijven in het bestand met een lege kolom wage_category.',
+  'payroll.withoutWageLink': 'Categorieën vastleggen',
   'payroll.agencyLink': 'Facturen van uitzendkantoren: de gefactureerde uren naast de goedgekeurde',
   'payroll.weatherLink': 'Uren verloren door weerstilstand, per maand',
   'agency.title': 'Facturen van uitzendkantoren',
@@ -3235,6 +3490,43 @@ export const pagesNl: PageMessages = {
   'siteDust.article': '(art. {articles})',
   'siteDust.source':
     'VLAREM II, hoofdstuk 6.12, verplicht voor aannemers sinds 1 januari 2017, zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie legt hier niets vast en blokkeert niets.',
+  'siteWater.title': 'Grondwater verlagen (Vlaanderen)',
+  'siteWater.scope':
+    'Voor een bemaling die technisch nodig is om werken uit te voeren of nutsvoorzieningen aan te leggen.',
+  'siteWater.free':
+    'Geen melding of vergunning volgens rubriek 53 als aan alle vier de grenzen is voldaan:',
+  'siteWater.day': 'minder dan 1.000 m³ opgepompt per dag',
+  'siteWater.year': 'minder dan 10.000 m³ opgepompt per jaar',
+  'siteWater.depth': 'grondwater verlaagd tot hoogstens 4 m onder het maaiveld',
+  'siteWater.duration': 'hoogstens 14 dagen na de opstart van de bemaling',
+  'siteWater.zone':
+    'Dit geldt niet binnen een beschermingszone type III rond een drinkwaterwinning.',
+  'siteWater.classes': 'Anders beslist het netto opgepompte volume:',
+  'siteWater.class.small': 'tot 30.000 m³: klasse 3, een melding',
+  'siteWater.class.middle':
+    'meer dan 30.000 en tot 180.000 m³: klasse 3 als het grondwater binnen 4 m onder het maaiveld blijft en er hoogstens 1.000 m³ per dag wordt opgepompt, anders klasse 2, een vergunning',
+  'siteWater.class.large': 'meer dan 180.000 m³: klasse 1, een vergunning',
+  'siteWater.more': 'Voorwaarden voor een bemaling in klasse 1, 2 of 3',
+  'siteWater.pump':
+    'Een erkend boorbedrijf plaatst de pomp en meldt elke debietmeter uiterlijk de derde werkdag na de plaatsing, en opnieuw na de ontmanteling.',
+  'siteWater.meter':
+    'Noteer de stand van elke debietmeter op de eerste vijf werkdagen en daarna elke week.',
+  'siteWater.well':
+    'Plaats minstens één peilput: één extra per bijkomende 150 m omtrek van een bouwput, en één per 400 m bij een lijnbemaling. Niet nodig als het water gravitair naar een verzamelput loopt.',
+  'siteWater.control':
+    'De pompen worden automatisch gestuurd, zodat het grondwater niet verder daalt dan elke bouwfase vraagt.',
+  'siteWater.cascade':
+    'In deze volgorde: minder oppompen of het water weer in de grond brengen, het nuttig gebruiken, lozen in oppervlaktewater of een regenwaterafvoer, en pas dan in de riolering.',
+  'siteWater.sewer':
+    'Meer dan 10 m³ per uur in de openbare riolering vraagt de uitdrukkelijke toelating van de exploitant van de zuiveringsinstallatie waarop die is aangesloten.',
+  'siteWater.stop':
+    'Verlaag het grondwater niet langer dan de fase vraagt. Ligt het project langer dan vier weken stil, pas de bemaling dan aan volgens een plan dat een deskundige goedkeurt.',
+  'siteWater.sample':
+    'Binnen 20 m van een perceel met een bekend of mogelijk risico op bodemverontreiniging neemt en analyseert een erkend laboratorium een staal van het water.',
+  'siteWater.permit':
+    'De vergunning kan andere voorwaarden opleggen, en voor een bemaling die vóór 1 juli 2025 is vergund of gemeld, gelden soms andere data.',
+  'siteWater.source':
+    'VLAREM II, bijlage 1, rubriek 53 (versie vanaf 3 november 2026) en art. 5.53.6.1.1 tot 5.53.6.1.6 (vanaf 8 april 2025), zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie deelt niets in, legt niets vast en dient niets in.',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',
@@ -3898,11 +4190,143 @@ export const pagesNl: PageMessages = {
   'crewMessages.suggestedShown':
     'Vertaling voorgesteld door een vertaler en verstuurd door {name}.',
   // Controles van de inhoudingsplicht (BC3, ADR 0041).
+  'wageCategories.back': 'Loonexport',
+  'wageCategories.title': 'Looncategorieën',
+  'wageCategories.intro':
+    'Leg vast in welke categorie elke arbeider van een bouwwerkgever (PC 124) zit, en vanaf wanneer. Het loonbestand herhaalt die op de lijnen van de werknemer. De werkgever bepaalt de categorie; Flie stelt er geen voor en bewaart geen loon.',
+  'wageCategories.addTitle': 'Een categorie vastleggen',
+  'wageCategories.worker': 'Werknemer',
+  'wageCategories.workerChoose': 'Kies een werknemer',
+  'wageCategories.category': 'Categorie',
+  'wageCategories.named': 'Categorie {category}',
+  'wageCategories.foreman': 'Meestergast',
+  'wageCategories.none': 'Geen categorie opgegeven',
+  'wageCategories.crewLeader':
+    'Is ploegbaas: krijgt hulp van verschillende arbeiders en werkt zelf mee',
+  'wageCategories.from': 'Vanaf',
+  'wageCategories.add': 'Vastleggen',
+  'wageCategories.listTitle': 'Vastgelegd',
+  'wageCategories.noneToday': 'Vandaag geen categorie',
+  'wageCategories.leads': '{category}, ploegbaas',
+  'wageCategories.since': '{value}, vanaf {from}',
+  'wageCategories.remove': 'Verwijderen',
+  'wageCategories.removeOne': 'Verwijderen voor {name}: {value}',
+  'wageCategories.empty': 'Nog geen categorieën vastgelegd.',
+  'wageCategories.unknownWorker': 'Onbekende werknemer',
+  'wageCategories.added': 'Vastgelegd voor {name}: {value}.',
+  'wageCategories.removed': 'Verwijderd voor {name}: {value}.',
+  'wageCategories.dateTaken':
+    'Deze werknemer heeft al een categorie vanaf die datum. Verwijder die eerst om ze te verbeteren.',
+  'wageCategories.minimum':
+    'Flie toont het minimumuurloon niet: het verandert elk kwartaal, en Flie heeft geen cao met de huidige bedragen. Zoek het op bij de FOD Werkgelegenheid:',
+  'wageCategories.minimumLink': 'minimumlonen.be',
+  'wageCategories.source':
+    'Bron: cao van 12 juni 2014 over de arbeiderscategorieën (123570/CO/124), gewijzigd in 2019, 2020 en 2022. De omschrijvingen zijn ingekort en niet door een specialist gevalideerd.',
+  'wageCategories.hint.I':
+    'Zeer eenvoudig werk, of een starter zonder bouwdiploma van voltijds onderwijs. De werkgever beoordeelt een starter uiterlijk na 9 maanden en betaalt bij een goede beoordeling minstens categorie I A (art. 4).',
+  'wageCategories.hint.I-A':
+    'Werk van categorie I met meer dan gemiddelde bekwaamheid, of een starter met een bouwdiploma van voltijds onderwijs of na een individuele beroepsopleiding. Die starters verdienen na 6 maanden minstens categorie II en gaan binnen 24 maanden naar II A (art. 5).',
+  'wageCategories.hint.II':
+    'Niet volledig vertrouwd met een van de beroepen van categorie III en IV, of enige vaardigheid in het gewone werk (art. 6).',
+  'wageCategories.hint.II-A':
+    'Werk van categorie II met meer dan gemiddelde bekwaamheid; ook chauffeurs van voertuigen met een laadvermogen onder 18 ton (art. 7).',
+  'wageCategories.hint.III':
+    'Grondige kennis van een vak, minstens drie jaar uitgeoefend met normale vaardigheid en normaal rendement (art. 8).',
+  'wageCategories.hint.IV':
+    'Duidelijk bekwamer dan categorie III; ook bepaalde machinebestuurders met twee jaar praktijk (art. 9).',
+  'wageCategories.hint.foreman':
+    'Organiseert en leidt verschillende ploegen. Het uurloon ligt minstens 20% boven categorie IV (art. 13).',
+  'wageCategories.hint.none':
+    'Vanaf deze datum toont het loonbestand geen categorie voor de werknemer, bijvoorbeeld na een overstap naar kantoorwerk.',
+  'travelDays.title': 'Dagelijkse verplaatsingen',
+  'travelDays.intro':
+    'Leg vast hoe elke arbeider van een bouwwerkgever (PC 124) zich verplaatste en hoeveel kilometer die dag, heen en terug. De maand is te downloaden als bestand voor het loonsecretariaat. Flie bewaart geen adres en berekent geen vergoeding.',
+  'travelDays.addTitle': 'Een dag vastleggen',
+  'travelDays.date': 'Dag',
+  'travelDays.role': 'Hoe ze zich verplaatsten',
+  'travelDays.km': 'Kilometer die dag',
+  'travelDays.kmHint':
+    'Het werkelijk afgelegde totaal, heen en terug, met hoogstens één decimaal. Voor de trein: de kilometers op de treinkaart. Leg een gemengde rit per vervoerswijze apart vast.',
+  'travelDays.badKm': 'Vul de kilometers in als een getal tot 2.000, met hoogstens één decimaal.',
+  'travelDays.listTitle': 'Vastgelegd',
+  'travelDays.month': 'Maand',
+  'travelDays.monthTotal': '{km} km deze maand',
+  'travelDays.dayTotal': '{date}: {km} km',
+  'travelDays.short':
+    'Minder dan 10 km die dag: de mobiliteitsvergoeding begint bij 10 km per dag (art. 5 § 1).',
+  'travelDays.value': '{role}, {km} km',
+  'travelDays.on': '{value}, op {date}',
+  'travelDays.empty': 'Geen verplaatsingen vastgelegd voor deze maand.',
+  'travelDays.download': 'Deze maand downloaden (CSV)',
+  'travelDays.roleTaken':
+    'Deze werknemer heeft al kilometers voor die dag en vervoerswijze. Verwijder die eerst om ze te verbeteren.',
+  'travelDays.future':
+    'Kies vandaag of een vroegere dag: alleen werkelijk afgelegde kilometers tellen.',
+  'travelDays.source':
+    'Bron: collectieve arbeidsovereenkomst van 30 september 2019 over de reiskosten (156421/CO/124), gewijzigd in 2023 en 2026. De omschrijvingen zijn ingekort en niet door een specialist gevalideerd.',
+  'travelYear.title': 'Kilometers in {year}',
+  'travelYear.intro':
+    'Telt mee voor de mobiliteitsdag, die de sector-cao geeft vanaf {limit} km per jaar met een mobiliteitsvergoeding.',
+  'travelYear.total': '{km} van {limit} km',
+  'travelYear.reached':
+    'Volgens deze kilometers heeft de arbeider recht op een mobiliteitsdag, op te nemen in overleg met u tegen 31 maart {next}.',
+  'travelYear.empty': 'Geen kilometers die dit jaar meetellen.',
+  'travelYear.limits':
+    'Alleen dagen die in Flie zijn vastgelegd en nog bewaard worden, tellen mee: dagen met personeelsvervoer volledig, andere dagen vanaf 10 km, de fiets niet. Bron: cao PC 124 van 5 februari 2026 (201204/CO/124), art. 5, en van 30 september 2019, art. 10. Of de cao van 2026 algemeen verbindend is, weet Flie niet, en geen specialist heeft dit nagekeken.',
+  'travelDays.role.passenger': 'Passagier in een bedrijfsvoertuig',
+  'travelDays.role.driver-staff': 'Vervoerde personeel met een bedrijfsvoertuig',
+  'travelDays.role.driver-alone': 'Reed alleen op vraag van de werkgever',
+  'travelDays.role.driver-other': 'Reed anders met een bedrijfsvoertuig zonder personeel',
+  'travelDays.role.own': 'Eigen vervoer, niet de trein',
+  'travelDays.role.train': 'Trein',
+  'travelDays.role.bicycle': 'Fiets',
+  'travelDays.hint.passenger':
+    'Meegereden naar de werf en terug; het tarief voor passagiers ({article}).',
+  'travelDays.hint.driver-staff':
+    'Vervoerde personeel buiten de werkuren met een voertuig van de werkgever. Het tarief voor de chauffeur geldt voor de hele rit, ook het deel alleen ({article}).',
+  'travelDays.hint.driver-alone':
+    'Ging alleen naar de werf met een bedrijfsvoertuig op vraag van de werkgever, toen collectief vervoer niet mogelijk was ({article}).',
+  'travelDays.hint.driver-other':
+    'Vervoerde geen personeel, en het was niet op vraag van de werkgever of collectief vervoer was mogelijk; het tarief voor passagiers ({article}).',
+  'travelDays.hint.own':
+    'Op eigen kracht met een ander vervoermiddel dan de trein, zoals auto of bus ({article}).',
+  'travelDays.hint.train':
+    'De kilometers op de treinkaart of op de website van de NMBS ({article}).',
+  'travelDays.hint.bicycle':
+    'Een fietsvergoeding vervangt de reiskosten en de mobiliteitsvergoeding ({article}).',
   'withholding.title': 'Controles inhoudingsplicht',
   'withholding.hint':
     'Leg vast wat de officiële dienst voor de inhoudingsplicht meldde voor een bedrijf dat je betaalt. Controles worden nooit gewijzigd: leg een nieuwe vast om een fout recht te zetten.',
   'withholding.never':
     'Flie raadpleegt de dienst niet, berekent geen in te houden bedrag en zegt niet dat een betaling mag gebeuren. Het toont wat hier werd vastgelegd en hoe oud het is.',
+  'withholding.neverService':
+    'Flie bevraagt de dienst alleen wanneer je op de knop drukt. Deze pagina berekent geen in te houden bedrag en zegt niet dat een betaling mag gebeuren.',
+  'withholdingConsult.title': 'De dienst van de RSZ bevragen',
+  'withholdingConsult.hint':
+    'Stuurt alleen dit ondernemingsnummer naar de RSZ. Vraag alleen een bedrijf op waarmee je een contract hebt of overweegt.',
+  'withholdingConsult.ask': 'Bevraag de dienst',
+  'withholdingConsult.busy': 'Bezig met vragen…',
+  'withholdingConsult.numberFirst': 'Vul eerst een geldig ondernemingsnummer in.',
+  'withholdingConsult.answer': 'Antwoord voor {number}, {when}',
+  'withholdingConsult.social': 'Sociale schulden (RSZ en RSVZ)',
+  'withholdingConsult.tax': 'Fiscale schulden',
+  'withholdingConsult.obligation': 'inhoudingsplicht, {percentage}%',
+  'withholdingConsult.no-obligation': 'geen inhoudingsplicht',
+  'withholdingConsult.not-in-domain': 'niet in het toepassingsgebied van de dienst (grijs)',
+  'withholdingConsult.until': 'volgens de dienst tot {day}',
+  'withholdingConsult.reference': 'Referentie {reference}',
+  'withholdingConsult.use': 'Vul dit antwoord in',
+  'withholdingConsult.useHint': 'Er wordt niets vastgelegd tot je de controle opslaat.',
+  'withholdingConsult.mock': 'Testgegevens: niets komt van de RSZ',
+  'withholdingConsult.simulation':
+    'Simulatie van de RSZ: verzonnen gegevens, dus niet vast te leggen als controle',
+  'withholdingConsult.refused': 'De RSZ weigerde de vraag ({code}). Er is geen antwoord.',
+  'withholdingConsult.unreadable':
+    'Het antwoord van de RSZ had niet de gepubliceerde vorm, dus Flie toont er niets van. Raadpleeg de dienst zelf.',
+  'withholdingConsult.unavailable':
+    'De RSZ gaf geen antwoord. Dat is niet “geen inhoudingsplicht”: probeer opnieuw of raadpleeg de dienst zelf.',
+  'withholdingConsult.noToken':
+    'De RSZ gaf geen toegang. Wie deze installatie beheert, kijkt de instellingen van BillRetainment na.',
   'withholding.service': 'Open de officiële dienst voor de inhoudingsplicht',
   'withholding.counterparties': 'Bedrijven die je betaalt',
   'withholding.staleRule':
@@ -4068,6 +4492,23 @@ export const pagesNl: PageMessages = {
   'choices.workerFields.on': 'Ja: werknemers mogen ze invullen, nooit verplicht',
   'choices.workerFields.note':
     'Hoe dan ook kan het kantoor beide invullen of verbeteren bij de goedkeuring, en ze staan in het bestand voor de boekhouder en in de facturen van een periode. De schermen van een werknemer blijven eenvoudig, tenzij het bedrijf meer nodig heeft.',
+  'choices.mobility.title': 'Dagelijkse verplaatsingen: kilometers van het jaar',
+  'choices.mobility.question': 'Wat telt de pagina met dagelijkse verplaatsingen op?',
+  'choices.mobility.count': 'De kilometers van elke arbeider in het jaar, voor de mobiliteitsdag',
+  'choices.mobility.note':
+    'Standaard uit. Alleen beheerders zien de telling. Ze gebruikt de verplaatsingen die u al vastlegt en bewaart niets extra; uitschakelen verwijdert niets.',
+  'choices.regional.title': 'Regels per gewest op de werfpagina',
+  'choices.regional.question': 'Welke regels toont een werf in haar gewest?',
+  'choices.regional.dust': 'Vlaanderen: stof bij werken in openlucht',
+  'choices.regional.dewatering': 'Vlaanderen: grondwater verlagen',
+  'choices.regional.note':
+    'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd. Flie heeft hier nog geen regels voor Brussel of Wallonië.',
+  'choices.diary.title': 'Werfdagboek: koude en warme dagen',
+  'choices.diary.question': 'Wat biedt het werfdagboek aan?',
+  'choices.diary.temperature':
+    'Een afvinklijst met maatregelen voor een dag die als koud of warm is aangeduid',
+  'choices.diary.note':
+    'Standaard uit. De ploegbaas of het kantoor duidt de dag aan; Flie meet niets en toont geen temperatuur. Dagen die al zijn aangeduid, blijven in het dagboek als je dit uitzet.',
   'choices.workerScreens.title': 'Wat de telefoon van een werknemer toont',
   'choices.workerScreens.question':
     'In- en uitchecken is de hoofdtaak van een werknemer, dus Vandaag toont alleen dat en de plichten van de dag. Zet aan wat uw werknemers ook op de telefoon doen.',
@@ -4152,7 +4593,7 @@ export const pagesNl: PageMessages = {
   // A proposed withholding on a payment (BC34, ADR 0073).
   'withholdingProposal.title': 'Voorgestelde inhouding',
   'withholdingProposal.hint':
-    'Vul de betaling in en wat de officiële dienst toont op de dag dat je betaalt. Flie stelt de bedragen voor; jij bevestigt of wijzigt ze. Spreek ze af met je boekhouder. Er wordt niets opgeslagen, verstuurd of betaald.',
+    'Vul de betaling in en wat de officiële dienst toont op de dag dat je betaalt. Flie stelt de bedragen voor; jij bevestigt of wijzigt ze. Spreek ze af met je boekhouder. Flie verstuurt en betaalt niets, en bewaart de bedragen alleen als je de betaling vastlegt.',
   'withholdingProposal.kind': 'Wat je betaalt',
   'withholdingProposal.kind.invoice': 'Een factuur of een deel ervan',
   'withholdingProposal.kind.advance': 'Een voorschot zonder factuur',
@@ -4191,6 +4632,7 @@ export const pagesNl: PageMessages = {
   'withholdingProposal.rest':
     'Ingehouden: {withheld}. Blijft voor het bedrijf: {rest}, btw inbegrepen.',
   'withholdingProposal.download': 'Download de lijst voor je bank of boekhouder',
+  'withholdingProposal.record': 'Deze betaling vastleggen',
   'withholdingProposal.rates':
     'Tarieven versie {version}, uit teksten gelezen tot {day}. Geen specialist heeft ze gevalideerd.',
   'inventory.link': 'Alle verplichtingen en wat Flie dekt',
@@ -4268,11 +4710,75 @@ export const pagesNl: PageMessages = {
   'inventory.back': 'Terug naar Verplichtingen',
   // Payments to counterparties recorded by hand (BC3, ADR 0053 amendment).
   'withholding.payments': 'Betalingen die je vastlegde, met de controle achter elke betaling',
+  // Invoices received from suppliers (BC38, ADR 0080).
+  'withholding.supplierInvoices': 'Facturen die je van leveranciers ontving',
+  'supplierInvoices.title': 'Leveranciersfacturen',
+  'supplierInvoices.hint':
+    'Leg een ontvangen factuur of creditnota vast, koppel ze aan een project en start de betaling van hieruit.',
+  'supplierInvoices.never':
+    'Flie bewaart alleen de hoofdgegevens. Bewaar de factuur zelf in je boekhouding. Flie keurt ze niet goed, boekt of betaalt ze niet, en zegt niet dat ze geldig is.',
+  'supplierInvoices.addTitle': 'Een factuur vastleggen',
+  'supplierInvoices.file': 'Factuurbestand (optioneel)',
+  'supplierInvoices.fileHint':
+    'Het XML-bestand van een gestructureerde factuur, zoals je het via Peppol ontvangt. Het wordt op dit toestel gelezen en niet verstuurd. Zonder bestand vul je de velden in.',
+  'supplierInvoices.addressedTo': 'Gericht aan: {name}, {number}. Kijk na of dit je bedrijf is.',
+  'supplierInvoices.missing':
+    'Niet gevonden in het bestand: {list}. Een factuur moet dit vermelden (koninklijk besluit nr. 1, art. 5, § 1). Vraag de leverancier eventueel een verbeterde.',
+  'supplierInvoices.missing.number': 'nummer',
+  'supplierInvoices.missing.date': 'datum',
+  'supplierInvoices.missing.supplier': 'naam en adres van de leverancier',
+  'supplierInvoices.missing.supplier-vat-number': 'btw-nummer van de leverancier',
+  'supplierInvoices.missing.customer': 'je naam en adres',
+  'supplierInvoices.missing.customer-vat-number': 'je btw-nummer',
+  'supplierInvoices.missing.description': 'omschrijving van wat geleverd is',
+  'supplierInvoices.missing.amounts': 'bedrag zonder btw en btw-bedrag',
+  'supplierInvoices.missing.earlier-invoice': 'de factuur die deze creditnota verbetert',
+  'supplierInvoices.totalsDiffer':
+    'De bedragen in het bestand geven samen niet het totaal ervan. Vergelijk ze met de factuur.',
+  'supplierInvoices.payable':
+    'Het bestand vraagt {amount}, en dat is niet het totaal. Mogelijk is een voorschot afgetrokken.',
+  'supplierInvoices.kind': 'Document',
+  'supplierInvoices.kind.invoice': 'Factuur',
+  'supplierInvoices.kind.credit-note': 'Creditnota',
+  'supplierInvoices.supplier': 'Leverancier',
+  'supplierInvoices.companyNumber': 'Belgisch ondernemingsnummer',
+  'supplierInvoices.number': 'Nummer',
+  'supplierInvoices.issuedOn': 'Datum',
+  'supplierInvoices.dueOn': 'Vervaldag (optioneel)',
+  'supplierInvoices.net': 'Bedrag zonder btw (€)',
+  'supplierInvoices.vat': 'Btw erop (€)',
+  'supplierInvoices.project': 'Project',
+  'supplierInvoices.projectOf': 'Project van {number}',
+  'supplierInvoices.noProject': 'Nog geen project',
+  'supplierInvoices.save': 'Bewaren',
+  'supplierInvoices.saved': '{number} bewaard.',
+  'supplierInvoices.alreadyRecorded':
+    'Dit document is al vastgelegd: zelfde leverancier, nummer en datum.',
+  'supplierInvoices.listTitle': 'Vastgelegd',
+  'supplierInvoices.none': 'Nog niets vastgelegd.',
+  'supplierInvoices.truncated': 'Alleen de 1.000 recentste worden getoond.',
+  'supplierInvoices.due': 'vervalt op {day}',
+  'supplierInvoices.amounts': '{net} zonder btw, {vat} btw',
+  'supplierInvoices.keptUntil': 'bewaard tot eind {year}',
+  'supplierInvoices.notKnown': 'Niet in de keten van een project en nooit gecontroleerd.',
+  'supplierInvoices.pay': 'Voor je betaalt',
+  'supplierInvoices.payNamed': 'Voor je {number} betaalt',
+  'supplierInvoices.remove': 'Verwijderen',
+  'supplierInvoices.removeNamed': '{number} verwijderen',
+  'supplierInvoices.confirm': '{number} verwijderen? Dit kan niet ongedaan gemaakt worden.',
+  'supplierInvoices.removed': '{number} verwijderd.',
+  'supplierInvoices.linked': 'Project van {number} bewaard.',
+  'supplierInvoices.problem.not-xml':
+    'Dit is geen XML-bestand dat Flie kan lezen. Een pdf kan niet gelezen worden: vul de velden in.',
+  'supplierInvoices.problem.not-an-invoice':
+    'Dit XML-bestand is geen factuur of creditnota in het formaat van Peppol (UBL).',
+  'supplierInvoices.problem.not-euro': 'Alleen documenten in euro kunnen vastgelegd worden.',
+  'supplierInvoices.problem.too-large': 'Dit bestand is te groot om te lezen (hoogstens 25 MB).',
   'payments.title': 'Betalingen aan bedrijven',
   'payments.hint':
     'Leg met de hand vast wat je bedrijf aan een ander bedrijf betaalde. Elke betaling bewaart de controle inhoudingsplicht die op die dag telde: de laatste van op of vóór die dag.',
   'payments.never':
-    'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. Deze pagina berekent geen in te houden bedrag. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
+    'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. De ingehouden bedragen zijn die welke jij invult of bevestigt. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
   'payments.record': 'Een betaling vastleggen',
   'payments.recordFor': 'Betalingen aan {name}',
   'payments.correctTitle': 'Een betaling verbeteren',
@@ -4281,6 +4787,12 @@ export const pagesNl: PageMessages = {
   'payments.amountHint': 'Wat dit bedrijf ontving, zonder wat je inhield. Bijvoorbeeld 1250,50.',
   'payments.zeroHint': 'Vul 0 in als deze betaling niet gebeurde.',
   'payments.invoice': 'Factuurreferentie (optioneel)',
+  'payments.withheldTitle': 'Bedragen die je inhield (€, optioneel)',
+  'payments.withheldHint':
+    'Wat je van deze betaling inhield en aan de overheid betaalde. Laat de drie velden leeg als je dit niet wilt vastleggen; vul 0 in als je niets inhield.',
+  'payments.withheldPart': '{name}: {amount}',
+  'payments.withheldShown': 'Ingehouden: {parts}',
+  'payments.withheldNone': 'Niets ingehouden',
   'payments.save': 'Betaling bewaren',
   'payments.cancel': 'Verbetering annuleren',
   'payments.saved': 'Betaling bewaard.',
@@ -4396,6 +4908,26 @@ export const pagesNl: PageMessages = {
     'Wat er op de werf gebeurde: uitgevoerd werk, bezoeken, problemen. Schrijf niets over iemands gezondheid.',
   'diary.save': 'Opslaan',
   'diary.saved': 'Opgeslagen.',
+  'diary.mark': 'Koude of warme dag',
+  'diary.mark.none': 'Niet aangeduid',
+  'diary.mark.cold': 'Koude dag',
+  'diary.mark.hot': 'Warme dag',
+  'diary.measures': 'Genomen maatregelen',
+  'diary.measuresHint':
+    'Jij beslist of de dag als koud of warm telt. Een leeg vakje zegt niet dat een maatregel nodig was of ontbrak. Artikelen van de codex over het welzijn op het werk; geen specialist heeft deze lijst nagekeken.',
+  'diary.noMeasures': 'geen maatregelen aangevinkt',
+  'diary.measure.cold.heating':
+    'Verwarming op arbeidsplaatsen in open lucht, van 1 november tot 31 maart (art. V.1-6)',
+  'diary.measure.cold.heating-on': 'Verwarming aangezet (art. V.1-6)',
+  'diary.measure.cold.clothing': 'Kledij die tegen de kou beschermt (art. V.1-4)',
+  'diary.measure.cold.warm-drinks': 'Warme dranken, gratis (art. V.1-4)',
+  'diary.measure.cold.less-exposure': 'Kortere blootstelling of andere werkmethodes (art. V.1-4)',
+  'diary.measure.hot.cool-drinks': 'Verfrissende dranken, gratis (art. V.1-11)',
+  'diary.measure.hot.rest': 'Werk afgewisseld met rusttijden (art. V.1-11)',
+  'diary.measure.hot.sun-shelter': 'Beschutting tegen de zon of aangepast werk (art. V.1-12)',
+  'diary.measure.hot.sun-gear': 'Beschermingsmiddelen tegen rechtstreekse zon (art. V.1-12)',
+  'diary.measure.hot.clothing': 'Kledij die tegen de warmte beschermt (art. V.1-4)',
+  'diary.measure.hot.lighter-work': 'Lichter werk of aangepaste uren (art. V.1-4)',
   'diary.noNote': 'Geen notitie geschreven.',
   'diary.readOnly':
     'Een notitie kan worden geschreven voor vandaag en de zes dagen ervoor, op een actieve werf.',
@@ -4548,6 +5080,45 @@ export const pagesNl: PageMessages = {
     'Eerdere facturen voor hetzelfde werk, als die er zijn: Flie vindt alleen eerdere vorderingen op het contract',
   'invoices.particular.other-statements':
     'Vermeldingen die andere btw-regels vragen, zoals bij het verlaagde tarief voor renovatie',
+  'eInvoice.title': 'Gestructureerde e-factuur',
+  'eInvoice.noVatNumber':
+    'Op deze factuur staat geen btw-nummer van de klant, dus biedt Flie geen gestructureerd bestand aan. Het btw-nummer van een zakelijke klant vul je in bij de klantgegevens voordat je de factuur uitreikt.',
+  'eInvoice.intro':
+    'Voor een zakelijke klant in België is een gestructureerde factuur via het Peppol-netwerk de standaard. Flie maakt het bestand en verstuurt het niet: laad het in bij je eigen Peppol-aanbieder of facturatieprogramma.',
+  'eInvoice.reference': 'Referentie die je klant vroeg',
+  'eInvoice.referenceHint':
+    'Het formaat vraagt er een, zoals een bestelnummer of de naam van wie bestelde. Ze komt alleen in het bestand.',
+  'eInvoice.unit': 'Wat betekent de eenheid “{unit}”?',
+  'eInvoice.choose': 'Kies…',
+  'eInvoice.zero': 'Waarom is er geen btw op “{label}”?',
+  'eInvoice.zero.reverse-charge': 'De klant is de btw verschuldigd (btw verlegd)',
+  'eInvoice.zero.exempt': 'Vrijgesteld van btw',
+  'eInvoice.needs': 'Het bestand heeft nog nodig:',
+  'eInvoice.needs.seller': 'De naam en het adres van je bedrijf, onder Facturen',
+  'eInvoice.needs.seller-number':
+    'Je Belgische btw-nummer, met een juist controlegetal, onder Facturen',
+  'eInvoice.needs.customer': 'De naam en het adres van de klant',
+  'eInvoice.needs.customer-number':
+    'Een Belgisch btw-nummer van de klant, met een juist controlegetal. Voor een klant in het buitenland maakt Flie geen bestand',
+  'eInvoice.needs.due-date': 'Een betalingstermijn, zodat er een vervaldag is',
+  'eInvoice.needs.lines': 'Minstens één lijn, elk met een omschrijving',
+  'eInvoice.needs.buyer-reference': 'De referentie van de klant',
+  'eInvoice.needs.unit': 'Wat elke eenheid betekent die je zelf typte',
+  'eInvoice.needs.zero-reason': 'De reden voor elk tarief van 0%',
+  'eInvoice.needs.exempt-statement':
+    'De vermelding die zegt waarom er vrijstelling is, op de btw-code',
+  'eInvoice.needs.totals':
+    'Bedragen die kloppen zoals het formaat het vraagt. Maak deze in je facturatieprogramma',
+  'eInvoice.issuedAlready':
+    'Een uitgereikte factuur verandert niet meer. Ontbreekt er iets op de factuur zelf, verbeter ze dan met een creditnota en reik een nieuwe uit, of maak het bestand in je facturatieprogramma.',
+  'eInvoice.afterIssue':
+    'Er ontbreekt niets. Je kunt het bestand downloaden zodra de factuur haar nummer heeft.',
+  'eInvoice.noIban':
+    'Je bankrekening staat niet in het bestand, omdat ze leeg is of geen geldige IBAN is.',
+  'eInvoice.download': 'E-factuurbestand downloaden',
+  'eInvoice.about': 'Over dit bestand',
+  'eInvoice.hint':
+    'Het bestand volgt Peppol BIS Billing 3.0 zoals Flie het las. Je Peppol-aanbieder controleert het vóór verzending op alle regels; Flie doet dat niet. Het vermeldt België als land van beide adressen en gebruikt beide ondernemingsnummers als Peppol-adres. De standaard komt uit koninklijk besluit nr. 1 over de btw, art. 13ter; er zijn uitzonderingen, dus vraag het aan je boekhouder.',
   'invoices.advice.no-due-date':
     'Er is geen betalingstermijn, dus er wordt geen vervaldag gedrukt.',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',

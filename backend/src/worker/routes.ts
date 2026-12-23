@@ -42,10 +42,29 @@ export type RouteId =
   | 'project.chain.add'
   | 'project.catena.read'
   | 'chainParty.update'
+  // A project's certificate checklist (BC40, ADR 0079).
+  | 'project.certificates.list'
+  | 'project.certificates.add'
+  | 'projectCertificate.remove'
+  // A project's public works contract and its claims (BC25, ADR 0082).
+  | 'project.publicContract.get'
+  | 'project.publicContract.save'
+  | 'project.publicContract.remove'
+  | 'worksite.publicContract.get'
+  | 'publicClaim.save'
+  | 'publicClaim.remove'
+  | 'project.recognitions.list'
+  | 'preventionDocuments.list'
+  | 'preventionDocuments.add'
+  | 'preventionDocument.remove'
+  | 'companyRecognitions.list'
+  | 'companyRecognitions.add'
+  | 'companyRecognition.remove'
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
   | 'worksite.dossier.get'
+  | 'worksite.regionalRules.get'
   | 'agencyInvoices.get'
   | 'agencyInvoiceLines.create'
   | 'agencyInvoiceLine.update'
@@ -197,6 +216,15 @@ export type RouteId =
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
+  // Wage categories per worker, from a date (BC35, ADR 0077).
+  | 'wageCategories.list'
+  | 'wageCategories.add'
+  | 'wageCategory.remove'
+  // Daily travel per worker (BC35, ADR 0077 amendment).
+  | 'travelDays.list'
+  | 'travelDays.add'
+  | 'travelYear.read'
+  | 'travelDay.remove'
   | 'payrollPolicy.get'
   // Company choices (ADR 0045).
   | 'companyChoices.get'
@@ -314,6 +342,8 @@ export type RouteId =
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
+  // Asks RSZ's service for one company; stores nothing (BC34, ADR 0081).
+  | 'withholdingChecks.consult'
   | 'withholdingCheckRetention.preview'
   | 'withholdingCheckSettings.get'
   | 'withholdingCheckSettings.update'
@@ -322,6 +352,11 @@ export type RouteId =
   | 'counterpartyPayments.record'
   | 'counterpartyPayments.deleteCompany'
   | 'counterpartyPaymentRetention.preview'
+  // Invoices received from suppliers (BC38, ADR 0080).
+  | 'supplierInvoices.list'
+  | 'supplierInvoices.record'
+  | 'supplierInvoice.link'
+  | 'supplierInvoice.remove'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -498,6 +533,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
+  {
+    path: '/worksites/:id/regional-rules',
+    methods: { GET: 'worksite.regionalRules.get' },
+  },
   { path: '/worksites/:id/dossier', methods: { GET: 'worksite.dossier.get' } },
   { path: '/agency-invoices', methods: { GET: 'agencyInvoices.get' } },
   { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
@@ -540,6 +579,36 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/projects/:id/catena', methods: { POST: 'project.catena.read' } },
   { path: '/chain-parties/:id', methods: { PATCH: 'chainParty.update' } },
+  {
+    path: '/projects/:id/certificates',
+    methods: { GET: 'project.certificates.list', POST: 'project.certificates.add' },
+  },
+  { path: '/project-certificates/:id', methods: { DELETE: 'projectCertificate.remove' } },
+  {
+    path: '/projects/:id/public-contract',
+    methods: {
+      GET: 'project.publicContract.get',
+      PUT: 'project.publicContract.save',
+      DELETE: 'project.publicContract.remove',
+    },
+  },
+  { path: '/worksites/:id/public-contract', methods: { GET: 'worksite.publicContract.get' } },
+  // Contractor recognitions (BC31, ADR 0083).
+  { path: '/projects/:id/recognitions', methods: { GET: 'project.recognitions.list' } },
+  {
+    path: '/company-recognitions',
+    methods: { GET: 'companyRecognitions.list', POST: 'companyRecognitions.add' },
+  },
+  {
+    path: '/prevention-documents',
+    methods: { GET: 'preventionDocuments.list', POST: 'preventionDocuments.add' },
+  },
+  { path: '/prevention-documents/:id', methods: { DELETE: 'preventionDocument.remove' } },
+  { path: '/company-recognitions/:id', methods: { DELETE: 'companyRecognition.remove' } },
+  {
+    path: '/public-claims/:id',
+    methods: { PUT: 'publicClaim.save', DELETE: 'publicClaim.remove' },
+  },
   {
     path: '/projects/:id/visits',
     methods: { GET: 'project.visits.list', POST: 'project.visits.create' },
@@ -797,6 +866,17 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
   {
+    path: '/payroll/wage-categories',
+    methods: { GET: 'wageCategories.list', POST: 'wageCategories.add' },
+  },
+  { path: '/payroll/wage-categories/:id', methods: { DELETE: 'wageCategory.remove' } },
+  {
+    path: '/payroll/travel-days',
+    methods: { GET: 'travelDays.list', POST: 'travelDays.add' },
+  },
+  { path: '/payroll/travel-year', methods: { GET: 'travelYear.read' } },
+  { path: '/payroll/travel-days/:id', methods: { DELETE: 'travelDay.remove' } },
+  {
     path: '/company-choices',
     methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },
   },
@@ -836,6 +916,10 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/withholding-checks',
     methods: { GET: 'withholdingChecks.list', POST: 'withholdingChecks.record' },
   },
+  {
+    path: '/withholding-consultations',
+    methods: { POST: 'withholdingChecks.consult' },
+  },
   // What the nightly run would delete with each number of years kept (ADR 0045): advice only.
   { path: '/withholding-check-retention', methods: { GET: 'withholdingCheckRetention.preview' } },
   {
@@ -856,6 +940,13 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/counterparty-payment-retention',
     methods: { GET: 'counterpartyPaymentRetention.preview' },
   },
+  // Invoices received from suppliers (BC38, ADR 0080). Only the linked project ever changes.
+  {
+    path: '/supplier-invoices',
+    methods: { GET: 'supplierInvoices.list', POST: 'supplierInvoices.record' },
+  },
+  { path: '/supplier-invoices/:id', methods: { DELETE: 'supplierInvoice.remove' } },
+  { path: '/supplier-invoices/:id/project', methods: { PUT: 'supplierInvoice.link' } },
   // Expense receipts by photo (BC14, ADR 0037).
   {
     path: '/expense-receipts',

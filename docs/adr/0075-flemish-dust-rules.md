@@ -28,6 +28,8 @@ The Dutch text paraphrases the decree and the French is Flie's own translation; 
 
 Not built: a record of the measures taken or of the instructions given, the points of annex 6.12 themselves, the Brussels and Walloon rules, and the other parts of BC39. Each further regional rule needs its own saved text, ADR and acceptance by the owner.
 
+**Since 23 December 2026**, [ADR 0093](0093-regional-rules-as-choices.md): the company's administrator can switch this card off, and a further rule becomes a company choice instead of needing the owner's separate acceptance.
+
 ## Alternatives considered
 
 - **Administrators only.** Offered to the owner, who chose both.

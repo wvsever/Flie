@@ -64,6 +64,7 @@ import { D1VisitStore } from './adapters/d1-visit-store';
 import * as crewMessages from '../application/crew-messages';
 import type { CrewMessageDeps } from '../application/crew-messages';
 import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
+import { readRegionalRules } from '../application/regional-rules';
 import * as siteDiary from '../application/site-diary';
 import type { SiteDiaryDeps } from '../application/site-diary';
 import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
@@ -201,10 +202,26 @@ import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as siteSafetyRecords from '../application/site-safety-records';
 import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
 import * as withholdingChecks from '../application/withholding-checks';
+import { consultRetainment } from '../application/bill-retainment';
+import { billRetainmentReader } from './bill-retainment-reader';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
+import * as supplierInvoices from '../application/supplier-invoices';
+import { D1SupplierInvoiceStore } from './adapters/d1-supplier-invoice-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
 import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
+import * as wageCategories from '../application/wage-categories';
+import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
+import * as travelDays from '../application/travel-days';
+import * as projectCertificates from '../application/project-certificates';
+import * as publicContracts from '../application/public-contracts';
+import { D1PublicContractStore } from './adapters/d1-public-contract-store';
+import * as prevention from '../application/prevention-documents';
+import { D1PreventionDocumentStore } from './adapters/d1-prevention-document-store';
+import * as recognitions from '../application/recognitions';
+import { D1RecognitionStore } from './adapters/d1-recognition-store';
+import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
+import { D1TravelDayStore } from './adapters/d1-travel-day-store';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import * as workRulesHours from '../application/work-rules-hours';
 import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
@@ -814,6 +831,10 @@ const SITE_HANDLERS = {
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
   'dossierDocument.update': siteMutation((c, b) => updateDocument(c.sites, c.actor, id(c), b)),
+  'worksite.regionalRules.get': siteRead(
+    (c) => readRegionalRules(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
   'worksite.dossier.get': siteRead(
     (c) => readSiteDossier(c.sites, c.actor, id(c)),
     (value) => value,
@@ -1906,14 +1927,25 @@ function withholdingCheckDeps(c: Context): withholdingChecks.WithholdingCheckDep
 }
 
 const WITHHOLDING_CHECK_HANDLERS = {
-  'withholdingChecks.list': siteRead(
-    (c) =>
-      withholdingChecks.listWithholdingChecks(
+  'withholdingChecks.list': async (c) =>
+    respond(
+      c,
+      await withholdingChecks.listWithholdingChecks(
         withholdingCheckDeps(c),
         c.actor,
         c.url.searchParams.get('companyNumber'),
       ),
-    (value) => value,
+      (value) => ({
+        ...value,
+        service: billRetainmentReader(c.env, c.url.hostname)?.mode ?? null,
+      }),
+    ),
+  'withholdingChecks.consult': siteMutation((c, b) =>
+    consultRetainment(
+      { service: billRetainmentReader(c.env, c.url.hostname), clock: c.sites.clock },
+      c.actor,
+      b,
+    ),
   ),
   'withholdingChecks.record': (c) =>
     withJson(c, async (body) => {
@@ -1976,6 +2008,39 @@ const COUNTERPARTY_PAYMENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Invoices received from suppliers (BC38, ADR 0080). */
+function supplierInvoiceDeps(c: Context): supplierInvoices.SupplierInvoiceDeps {
+  return {
+    supplierInvoices: new D1SupplierInvoiceStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    years: new D1RetentionStore(c.env.DB),
+  };
+}
+
+const SUPPLIER_INVOICE_HANDLERS = {
+  'supplierInvoices.list': siteRead(
+    (c) => supplierInvoices.listSupplierInvoices(supplierInvoiceDeps(c), c.actor),
+    (value) => value,
+  ),
+  'supplierInvoices.record': (c) =>
+    withJson(c, async (body) => {
+      const result = await supplierInvoices.recordSupplierInvoice(
+        supplierInvoiceDeps(c),
+        c.actor,
+        body,
+      );
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'supplierInvoice.link': siteMutation((c, b) =>
+    supplierInvoices.linkSupplierInvoice(supplierInvoiceDeps(c), c.actor, id(c), b),
+  ),
+  'supplierInvoice.remove': siteRead(
+    (c) => supplierInvoices.removeSupplierInvoice(supplierInvoiceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Working-time arrangements (BC22, ADR 0044 amendment of 6 December 2026). */
 function arrangementDeps(c: Context): workingTimeArrangements.ArrangementDeps {
   return {
@@ -2027,6 +2092,182 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
     }),
   'weekendNotice.remove': siteRead(
     (c) => weekendWork.removeNotice(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Wage categories per worker, from a date (BC35, ADR 0077). */
+function wageCategoryDeps(c: Context): wageCategories.WageCategoryDeps {
+  return {
+    categories: new D1WageCategoryStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+const WAGE_CATEGORY_HANDLERS = {
+  'wageCategories.list': siteRead(
+    (c) => wageCategories.listWageCategories(wageCategoryDeps(c), c.actor),
+    (value) => value,
+  ),
+  'wageCategories.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await wageCategories.addWageCategory(wageCategoryDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'wageCategory.remove': siteRead(
+    (c) => wageCategories.removeWageCategory(wageCategoryDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** A project's public works contract and its claims (BC25, ADR 0082). */
+function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
+  return {
+    contracts: new D1PublicContractStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
+
+const PUBLIC_CONTRACT_HANDLERS = {
+  'project.publicContract.get': siteRead(
+    (c) => publicContracts.getPublicContract(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.publicContract.save': siteMutation((c, b) =>
+    publicContracts.savePublicContract(publicContractDeps(c), c.actor, id(c), b),
+  ),
+  'project.publicContract.remove': siteRead(
+    (c) => publicContracts.removePublicContract(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.publicContract.get': siteRead(
+    (c) => publicContracts.getSitePublicContract(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'publicClaim.save': siteMutation((c, b) =>
+    publicContracts.savePublicClaim(publicContractDeps(c), c.actor, id(c), b),
+  ),
+  'publicClaim.remove': siteRead(
+    (c) => publicContracts.removePublicClaim(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** References to the company's prevention documents (BC37, ADR 0084). */
+function preventionDeps(c: Context): prevention.PreventionDocumentDeps {
+  return { documents: new D1PreventionDocumentStore(c.env.DB), clock: c.sites.clock };
+}
+
+const PREVENTION_HANDLERS = {
+  'preventionDocuments.list': siteRead(
+    (c) => prevention.listPreventionDocuments(preventionDeps(c), c.actor),
+    (value) => value,
+  ),
+  'preventionDocuments.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await prevention.addPreventionDocument(preventionDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'preventionDocument.remove': siteRead(
+    (c) => prevention.removePreventionDocument(preventionDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Contractor recognitions, the company's own and its chain's (BC31, ADR 0083). */
+function recognitionDeps(c: Context): recognitions.RecognitionDeps {
+  return {
+    recognitions: new D1RecognitionStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+const RECOGNITION_HANDLERS = {
+  'project.recognitions.list': siteRead(
+    (c) => recognitions.listChainRecognitions(recognitionDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'companyRecognitions.list': siteRead(
+    (c) => recognitions.listRecognitions(recognitionDeps(c), c.actor),
+    (value) => value,
+  ),
+  'companyRecognitions.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await recognitions.addRecognition(recognitionDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'companyRecognition.remove': siteRead(
+    (c) => recognitions.removeRecognition(recognitionDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** A project's certificate checklist (BC40, ADR 0079). */
+function projectCertificateDeps(c: Context): projectCertificates.ProjectCertificateDeps {
+  return {
+    certificates: new D1ProjectCertificateStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+const PROJECT_CERTIFICATE_HANDLERS = {
+  'project.certificates.list': siteRead(
+    (c) => projectCertificates.listCertificates(projectCertificateDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.certificates.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await projectCertificates.addCertificate(
+        projectCertificateDeps(c),
+        c.actor,
+        id(c),
+        body,
+      );
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'projectCertificate.remove': siteRead(
+    (c) => projectCertificates.removeCertificate(projectCertificateDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Daily travel per worker (BC35, ADR 0077 amendment). */
+function travelDayDeps(c: Context): travelDays.TravelDayDeps {
+  return {
+    travel: new D1TravelDayStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+  };
+}
+
+const TRAVEL_DAY_HANDLERS = {
+  'travelDays.list': siteRead(
+    (c) => travelDays.listTravelDays(travelDayDeps(c), c.actor, c.url.searchParams.get('month')),
+    (value) => value,
+  ),
+  'travelYear.read': siteRead(
+    (c) => travelDays.travelYear(travelDayDeps(c), c.actor, c.url.searchParams.get('year')),
+    (value) => value,
+  ),
+  'travelDays.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await travelDays.addTravelDay(travelDayDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'travelDay.remove': siteRead(
+    (c) => travelDays.removeTravelDay(travelDayDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -3299,7 +3540,14 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_SAFETY_RECORD_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
+  ...SUPPLIER_INVOICE_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
+  ...WAGE_CATEGORY_HANDLERS,
+  ...TRAVEL_DAY_HANDLERS,
+  ...PROJECT_CERTIFICATE_HANDLERS,
+  ...PUBLIC_CONTRACT_HANDLERS,
+  ...RECOGNITION_HANDLERS,
+  ...PREVENTION_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
@@ -3400,6 +3648,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     siteDiary: new D1SiteDiaryStore(env.DB),
     weatherStops: new D1WeatherStopStore(env.DB),
     weekendNotices: new D1WeekendNoticeStore(env.DB),
+    choices: new D1CompanyChoicesStore(env.DB),
     snags: new D1SnagStore(env.DB),
     groundWorks: new D1GroundWorksStore(env.DB),
     photos: new D1PhotoStore(env.DB),
@@ -3423,7 +3672,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     planning: new D1PlanningStore(env.DB),
     absenceRequests: new D1AbsenceRequestStore(env.DB),
     payroll: new D1PayrollStore(env.DB),
-    choices: new D1CompanyChoicesStore(env.DB),
+    wageCategories: new D1WageCategoryStore(env.DB),
     retention: new D1RetentionStore(env.DB),
     objects: objectStore(env),
     sha256Hex: sha256OfBytes,

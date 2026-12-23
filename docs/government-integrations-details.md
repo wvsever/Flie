@@ -28,6 +28,8 @@
 
 **Progress** — 3 December 2026 ([analysis](open-questions-analysis-2026-12-03.md#withholding-and-payroll-rule-qualification)): the published contract was read: BillRetainment REST v2.1 with `retainmentObligations/search` (1 to 200 companies; `noObligation`, `obligation` or `notInDomain` per part, with the percentage) and `paymentPreparations` for the social part only. Access is requested from RSZ by e-mail, and RSZ's test scenarios say end-to-end tests in simulation are validated before production use is allowed. RSZ limits consultation to the legal purpose. Nothing was sent; no adapter exists.
 
+**Progress** — 23 December 2026: an administrator can ask the service about one company from the check form ([ADR 0081](adr/0081-billretainment-consultation.md)): `retainmentObligations/search` only, off unless configured, tested with invented answers. Nothing was sent to RSZ and no company has qualified it.
+
 ## INT-ec582f58-5223-4656-b33d-9484a743a6b5
 
 **Limosa, KBO, Dimona and RSVZ**
