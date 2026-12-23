@@ -188,6 +188,9 @@ describe('ReadyCheckSection', () => {
       noticePostedOn: null,
       startLetterSentOn: null,
       mustStartBy: null,
+      gipodReference: null,
+      gipodRequestedOn: null,
+      gipodEnteredOn: null,
       version: 1,
     };
     answer(TOMORROW, [a1], undefined, [container]);

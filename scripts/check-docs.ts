@@ -59,9 +59,10 @@ function proseLines(markdown: string): string[] {
 const sectionBudget = 8_000;
 const lineBudget = 1_000;
 const tierTwoExemptions: Record<string, { sections: string[]; longLines: number }> = {
-  'STATUS.md': { sections: [], longLines: 28 },
+  'STATUS.md': { sections: [], longLines: 2 },
   'ROADMAP.md': { sections: ['Belgian construction expansion (proposed)'], longLines: 4 },
   'docs/README.md': { sections: ['Documentation index'], longLines: 0 },
+  'docs/belgian-construction-plan.md': { sections: ['Delivery queue'], longLines: 3 },
   'docs/agent-guidance.md': { sections: [], longLines: 1 },
   'docs/deployment.md': { sections: ['Local development'], longLines: 6 },
   'docs/implementation-plan.md': { sections: ['Ordered implementation backlog'], longLines: 15 },

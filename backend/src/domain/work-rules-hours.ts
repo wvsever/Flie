@@ -8,6 +8,13 @@
  */
 import { isLocalDate } from './dates';
 
+/** The hours of one weekday that differ from the general window (a shorter Friday, for example). */
+export interface DayWindow {
+  readonly day: number;
+  readonly windowStart: string;
+  readonly windowEnd: string;
+}
+
 /** The framework the work rules state. Fixed hours are a framework with one window. */
 export interface WorkRulesFramework {
   /** ISO weekdays, 1 Monday to 7 Sunday, ascending and without repeats. */
@@ -15,6 +22,8 @@ export interface WorkRulesFramework {
   /** The daily window, HH:MM in the company's time zone; the end is after the start. */
   readonly windowStart: string;
   readonly windowEnd: string;
+  /** Days with another window, ascending; empty when every day has the general one. */
+  readonly dayWindows: readonly DayWindow[];
   readonly minDailyMinutes: number | null;
   readonly maxDailyMinutes: number | null;
   readonly normalWeeklyMinutes: number | null;
@@ -44,7 +53,7 @@ export type WorkRulesProblem =
   | { readonly field: 'id'; readonly reason: 'uuid' }
   | { readonly field: 'startsOn'; readonly reason: 'date' }
   | { readonly field: 'hours'; readonly reason: 'format' }
-  | { readonly field: 'days'; readonly reason: 'format' }
+  | { readonly field: 'days' | 'dayWindows'; readonly reason: 'format' }
   | { readonly field: 'windowStart' | 'windowEnd'; readonly reason: 'format' }
   | { readonly field: 'windowEnd'; readonly reason: 'before-start' }
   | { readonly field: MinutesField; readonly reason: 'range' }
@@ -65,6 +74,23 @@ function readDays(value: unknown): number[] | null {
     days.push(day);
   }
   return days;
+}
+
+/** One entry per day at most, ascending, only for days the work rules name; absent means none. */
+function readDayWindows(value: unknown, days: readonly number[]): DayWindow[] | null {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) return null;
+  const windows: DayWindow[] = [];
+  for (const item of value as unknown[]) {
+    const { day, windowStart, windowEnd } = record(item) ?? {};
+    if (typeof day !== 'number' || !days.includes(day)) return null;
+    if (day <= (windows[windows.length - 1]?.day ?? 0)) return null;
+    if (typeof windowStart !== 'string' || !CLOCK.test(windowStart)) return null;
+    if (typeof windowEnd !== 'string' || !CLOCK.test(windowEnd)) return null;
+    if (windowEnd <= windowStart) return null;
+    windows.push({ day, windowStart, windowEnd });
+  }
+  return windows;
 }
 
 function readMinutes(value: unknown, max: number): number | null | 'bad' {
@@ -89,6 +115,9 @@ function readFramework(
     return { ok: false, problem: { field: 'windowEnd', reason: 'format' } };
   if (windowEnd <= windowStart)
     return { ok: false, problem: { field: 'windowEnd', reason: 'before-start' } };
+
+  const dayWindows = readDayWindows(body['dayWindows'], days);
+  if (dayWindows === null) return { ok: false, problem: { field: 'dayWindows', reason: 'format' } };
 
   const minutes: Partial<Record<MinutesField, number | null>> = {};
   const limits: [MinutesField, number][] = [
@@ -116,6 +145,7 @@ function readFramework(
       days,
       windowStart,
       windowEnd,
+      dayWindows,
       minDailyMinutes: min,
       maxDailyMinutes: maxDay,
       normalWeeklyMinutes: normal,
@@ -157,12 +187,16 @@ export function readWorkRulesHours(
   return { ok: true, value: { id, startsOn, hours, reference } };
 }
 
+const dayWindowsKey = (hours: WorkRulesFramework): string =>
+  hours.dayWindows.map((w) => `${String(w.day)} ${w.windowStart} ${w.windowEnd}`).join(',');
+
 const sameHours = (a: WorkRulesFramework | null, b: WorkRulesFramework | null): boolean =>
   a === null || b === null
     ? a === b
     : a.days.join(',') === b.days.join(',') &&
       a.windowStart === b.windowStart &&
       a.windowEnd === b.windowEnd &&
+      dayWindowsKey(a) === dayWindowsKey(b) &&
       a.minDailyMinutes === b.minDailyMinutes &&
       a.maxDailyMinutes === b.maxDailyMinutes &&
       a.normalWeeklyMinutes === b.normalWeeklyMinutes &&
