@@ -32,9 +32,12 @@ SOFT_FILES = 120
 PREPARE_MINUTES = 10
 # Batch recovery must fit inside the preparation timeout, unlike ordinary sync.
 SYNC_WAKE_GRACE_SECONDS = 120
-# One durable bypass per skipped PR, at most three skipped PRs and twelve inspected per batch.
-LOOKAHEAD = 12
-MAX_DEFERRED = 3
+# Three durable bypasses per skipped PR, at most eight skipped PRs and 24 inspected per batch.
+# With one bypass, each application PR that had been skipped once stopped every later legal group until it merged.
+MAX_OVERTAKES = 3
+# Three skips ended the search at the fourth application PR and left later legal PRs to merge singly.
+LOOKAHEAD = 24
+MAX_DEFERRED = 8
 DEFER_MARKER = "<!-- flie-merge-queue:batch-deferral:v1 -->"
 # Only this human-readable acquisition backlog has an explicitly supported line merge.
 SHARED_TEXT = {"docs/texts-to-download.md"}
@@ -85,6 +88,8 @@ _recovery_spec.loader.exec_module(_recovery)
 # Legal tooling retains static checks and legal regressions but has no
 # application/browser jobs. Keep its budget conservative until sampled.
 WORKLOAD_SETUP = {"markdown": 45, "legal": 180, "legal-tooling": 360, "queue-tooling": 180, "full": 600}
+# One corpus validation serves every member of these groups, so a batch relieves busy runners instead of loading them.
+PRESSURE_EXEMPT = {"markdown", "legal"}
 WORKLOAD_LIMIT = {"markdown": 480, "legal": 1100, "legal-tooling": 1800, "queue-tooling": 1100, "full": 2200}
 
 
@@ -215,6 +220,10 @@ def workload_estimate(profiles):
     return mode, setup + sum(profile["marginal"] for profile in profiles) + risk
 
 
+def workload_budget(mode, pressure):
+    return WORKLOAD_LIMIT[mode] * (100 if mode in PRESSURE_EXEMPT else pressure) // 100
+
+
 def workload_admits(profiles, candidate, pressure, hard_files):
     combined = profiles + [candidate]
     if sum(len(profile["paths"]) for profile in combined) > hard_files:
@@ -223,7 +232,7 @@ def workload_admits(profiles, candidate, pressure, hard_files):
         # Keep the queue head available for ordinary single-PR fallback.
         return True
     mode, cost = workload_estimate(combined)
-    if cost > WORKLOAD_LIMIT[mode] * pressure // 100:
+    if cost > workload_budget(mode, pressure):
         return False
     # Compare like-for-like: one combined validation versus independent
     # validations of the same members. Observed exact-head timings inform
@@ -498,6 +507,57 @@ def admission_reason(error):
     return codes.get(str(error), "OTHER_INELIGIBLE")
 
 
+# Syncs a publication may have received since its last own green CI.
+INHERITED_CI_SYNCS = 3
+
+
+def inherited_ci(q, pr, base):
+    """The earlier green head of a publication whose own CI a legal group may reuse, or None.
+
+    Owner decision of 23 December 2026: a legal publication that was green and has since only been synchronized with
+    main does not run CI alone again before a group. The group's CI and LR7 still test the exact tree that reaches
+    main. Every commit since the green head must be a merge of main (or the navigation it regenerates), the
+    publication's own files must be byte-identical, and no CI run since then may have failed. Ordinary single merges
+    never use this.
+    """
+    head, ref = pr["head"]["sha"], pr["head"]["ref"]
+    if not q.publication_id(ref) or local_store(q) is None:
+        return None
+
+    def files(base, head):
+        return {f["filename"]: f for f in comparison_for(q, base, head)["files"]}
+
+    current = files(base, head)
+    if _scope.classify(list(current)) != "legal" or comparison_for(q, base, head)["behind_by"]:
+        return None
+    if q.ci_state(q.ci_runs(head), head, ref) == "failed":
+        return None
+    commit = head
+    for _ in range(INHERITED_CI_SYNCS):
+        parents = [p["sha"] for p in q.api("GET", f"/git/commits/{commit}")["parents"]]
+        if len(parents) == 1:
+            changed = files(parents[0], commit)
+            if not changed or not set(changed) <= NAV_PATHS:
+                return None
+            parents = [p["sha"] for p in q.api("GET", f"/git/commits/{parents[0]}")["parents"]]
+        if len(parents) != 2 or comparison_for(q, base, parents[1])["ahead_by"]:
+            return None
+        commit = parents[0]
+        state = q.ci_state(q.ci_runs(commit), commit, ref)
+        if state == "failed":
+            return None
+        if state == "success":
+            def own(changes):
+                return {path: (f["status"], f["sha"]) for path, f in changes.items() if path not in NAV_PATHS}
+            return commit if own(files(base, commit)) == own(current) else None
+    return None
+
+
+def require_legal_when_inherited(cache, heads, paths):
+    require(not any(("inherited-ci", head) in cache for head in heads) or _scope.classify(paths) == "legal",
+            "source CI is not green")
+
+
 def member_changes(q, pr, owner, base, cache, preparing=False):
     if not eligible(q, pr, owner):
         batch_diagnostic(q, "eligibility", pr=pr["number"], head=pr["head"]["sha"],
@@ -544,8 +604,10 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         runs = q.ci_runs(head)
         state, runs, _ = q.ci_approval_state(pr, base, runs)
         if state != "success":
-            batch_diagnostic(q, "source_ci", pr=number, head=head, state=state)
-        require(state == "success", "source CI is not green")
+            inherited = inherited_ci(q, pr, base)
+            batch_diagnostic(q, "source_ci", pr=number, head=head, state=state, inheritedFrom=inherited)
+            require(inherited is not None, "source CI is not green")
+            cache[("inherited-ci", head)] = inherited
         cache[("workload-ci", head)] = runs
         remember_ci_duration(q, runs, head)
     require(not q.unresolved_threads(number), "source has unresolved conversations")
@@ -725,6 +787,7 @@ def exact_blobs(q, shas, cache):
 
 
 RECONCILIATIONS = "docs/legal-knowledge/review/history-reconciliations/"
+REPAIRS = "docs/legal-knowledge/review/evidence-repairs/"
 
 
 def legal_write_ids(path):
@@ -735,13 +798,13 @@ def legal_write_ids(path):
             return {path}
         if path.startswith(("docs/legal-knowledge/review/assessments/",
                             "docs/legal-knowledge/review/temporal-attestations/",
-                            RECONCILIATIONS)):
+                            RECONCILIATIONS, REPAIRS)):
             return {path, Path(path).stem}
     return set()
 
 
 def record_refs(value):
-    """Find explicit proposition, assessment, attestation, reconciliation and result identities."""
+    """Find explicit proposition, assessment, attestation, reconciliation, repair and result identities."""
     refs, todo = set(), [value]
     while todo:
         item = todo.pop()
@@ -751,12 +814,12 @@ def record_refs(value):
         elif isinstance(item, list):
             todo.extend(item)
         elif isinstance(item, str) and (PROP_ID.fullmatch(item)
-                or re.fullmatch(r"(?:qa|ta|hr)-[0-9a-f]{64}", item)
+                or re.fullmatch(r"(?:qa|ta|hr|er)-[0-9a-f]{64}", item)
                 or (_scope.LEGAL_RECORD.fullmatch(item)
                     and item.startswith(("docs/legal-knowledge/review/results/",
                                          "docs/legal-knowledge/review/assessments/",
                                          "docs/legal-knowledge/review/temporal-attestations/",
-                                         RECONCILIATIONS)))):
+                                         RECONCILIATIONS, REPAIRS)))):
             refs.add(item)
     return refs
 
@@ -770,9 +833,11 @@ def decode_record(raw):
         raise Ineligible("invalid legal record in batch") from error
 
 
-def reconciliation_target(record):
-    target = record.get("target")
-    pid = target.get("propositionId") if isinstance(target, dict) else None
+def pinned_proposition(path, record):
+    """The proposition whose reviews a reconciliation or evidence repair pins."""
+    for key in ("target",) if path.startswith(RECONCILIATIONS) else ("receipt", "proposal"):
+        record = record.get(key) if isinstance(record, dict) else None
+    pid = record.get("propositionId") if isinstance(record, dict) else None
     require(isinstance(pid, str) and PROP_ID.fullmatch(pid), "invalid legal record in batch")
     return pid
 
@@ -783,8 +848,9 @@ def member_dependency_check(q, members, cache):
     Independent reviews of unchanged records can batch. A reference to a
     proposition, assessment, attestation or result written by another member
     cannot establish independence merely by merging both trees together.
-    A history reconciliation pins every current review of its target, so any
-    record of another member about that same proposition also depends on it.
+    A history reconciliation pins every current review of its target, and an
+    evidence repair pins one assessment and its evidence, so any record of
+    another member about that same proposition also depends on it.
     """
     if len(members) < 2:
         return
@@ -807,8 +873,8 @@ def member_dependency_check(q, members, cache):
                 else:
                     cache[key] = record_refs(decode_record(raw))
             refs.update(cache[key])
-            if change["path"].startswith(RECONCILIATIONS):
-                targets.add(reconciliation_target(decode_record(blobs[change["sha"]])))
+            if change["path"].startswith((RECONCILIATIONS, REPAIRS)):
+                targets.add(pinned_proposition(change["path"], decode_record(blobs[change["sha"]])))
         member_refs.append(refs)
         member_targets.append(targets)
     for i, refs in enumerate(member_refs):
@@ -979,6 +1045,7 @@ def combined_changes(q, data, owner):
         require(len(changes) <= file_limit(q), "group exceeds file bound")
     require(supported_paths([c["path"] for c in changes]),
             "combined group mixes code with legal records or unsupported paths")
+    require_legal_when_inherited(cache, [head for _, head in data["members"]], [c["path"] for c in changes])
     member_dependency_check(q, members, cache)
     return tree_of(q, data["base"], cache), coalesce_changes(q, data["base"], changes, cache)
 
@@ -1041,8 +1108,8 @@ def may_defer(q, pr, skipped):
     if "queue:priority" in q.labels(pr) or len(skipped) >= MAX_DEFERRED:
         return False
     comments = q.pages(f"/issues/{pr['number']}/comments")
-    return not any((c.get("user") or {}).get("login") == BOT
-                   and (c.get("body") or "").startswith(DEFER_MARKER) for c in comments)
+    return sum((c.get("user") or {}).get("login") == BOT
+               and (c.get("body") or "").startswith(DEFER_MARKER) for c in comments) < MAX_OVERTAKES
 
 
 def record_deferrals(q, skipped):
@@ -1053,8 +1120,8 @@ def record_deferrals(q, skipped):
             return False
     for pr in skipped:
         q.api("POST", f"/issues/{pr['number']}/comments", {
-            "body": DEFER_MARKER + "\nThe queue may overtake this PR once for a compatible integration batch. "
-            "Future batches must respect its place in the queue."})
+            "body": DEFER_MARKER + f"\nA compatible integration batch overtakes this PR. That can happen at most {MAX_OVERTAKES} times; "
+            "after that, batches respect its place in the queue."})
     return True
 
 
@@ -1171,7 +1238,7 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
                 mode, cost = workload_estimate(profiles + [profile])
                 batch_diagnostic(q, "workload_rejection", pr=pr["number"], base=base,
                                  mode=mode, estimatedSeconds=cost, pressure=pressure,
-                                 budgetSeconds=WORKLOAD_LIMIT[mode] * pressure // 100,
+                                 budgetSeconds=workload_budget(mode, pressure),
                                  fileCount=sum(len(p["paths"]) for p in profiles + [profile]),
                                  fileCap=hard_limit, independentSeconds=independent_workload(profiles + [profile]),
                                  previousEstimate=workload_estimate(profiles)[1] if profiles else 0,
@@ -1179,6 +1246,8 @@ def scan_once(q, listed, owner, base, size, preparing=False, required_first=None
                 raise Ineligible("group exceeds adaptive workload budget or reduces predicted throughput")
             require(supported_paths([c["path"] for c in changes + additions]),
                     "combined group mixes code with legal records or unsupported paths")
+            require_legal_when_inherited(cache, [p["head"]["sha"] for p in selected + [pr]],
+                                         [c["path"] for c in changes + additions])
             member_dependency_check(q, members + [additions], cache)
             coalesce_changes(q, base, changes + additions, cache, preview=True)
         except (Ineligible, urllib.error.HTTPError) as error:
@@ -1587,7 +1656,8 @@ def reconcile_group(q, pr, owner, owner_token, listed=None):
             require(eligible(q, source, owner) and source["head"]["sha"] == sha
                     and not q.unresolved_threads(number)
                     and q.queue_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
-                    and q.ci_approval_state(source, data["base"], q.ci_runs(sha))[0] == "success",
+                    and (q.ci_approval_state(source, data["base"], q.ci_runs(sha))[0] == "success"
+                         or inherited_ci(q, source, data["base"]) is not None),
                     "source eligibility, CI or review changed")
         require(q.main_sha() == data["base"], "main changed before merge")
         # Same restricted review-only App; every constituent is queue-authorized.
@@ -1910,8 +1980,15 @@ def prepare(q, listed, owner, base, size):
     for pr in selected:
         # Re-read membership and exact head before any write.
         fresh = q.api("GET", f"/pulls/{pr['number']}")
-        if not eligible(q, fresh, owner) or fresh["head"]["sha"] != pr["head"]["sha"]:
+        if not eligible(q, fresh, owner):
             return "fallback"
+        if fresh["head"]["sha"] != pr["head"]["sha"]:
+            # The requested sync of a publication can land between the scan and this read. Prepare the new head;
+            # it still needs its own green CI and the complete final admission. Any other push ends preparation.
+            if not q.publication_id(fresh["head"]["ref"]):
+                return "fallback"
+            batch_diagnostic(q, "preparation_head_moved", pr=pr["number"], base=base,
+                             previous=pr["head"]["sha"], head=fresh["head"]["sha"])
         head = fresh["head"]["sha"]
         comparison = comparison_for(q, base, head)
         (stale if comparison["behind_by"] and q.publication_id(fresh["head"]["ref"]) else current).append(fresh)
@@ -1923,7 +2000,7 @@ def prepare(q, listed, owner, base, size):
                      staleMembers=len(stale), currentMembers=len(current),
                      prepared=[p["number"] for p in selected],
                      stale=[p["number"] for p in stale], current=[p["number"] for p in current],
-                     estimatedReservationSeconds=preparation_budget(q, 600))
+                     estimatedReservationSeconds=preparation_budget(q, 900))
     # Start/approve checks on all current members, not just the first one.
     # Unlisted original runs now get bounded grace while other members start CI.
     waiting = []
@@ -1931,6 +2008,12 @@ def prepare(q, listed, owner, base, size):
     q._batch_pending_ci_capture = pending
     try:
         for pr in current:
+            inherited = inherited_ci(q, pr, base)
+            if inherited is not None:
+                # Do not approve the held run either: the group's CI replaces it.
+                batch_diagnostic(q, "inherited_ci", pr=pr["number"], head=pr["head"]["sha"], base=base,
+                                 greenHead=inherited)
+                continue
             state = group_ci(q, pr, "ci.yml", nonblocking=True)
             if state not in ("busy", "success"):
                 return "fallback"
