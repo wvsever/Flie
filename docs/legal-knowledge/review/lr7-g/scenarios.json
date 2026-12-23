@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0.0",
+  "invariantDates": ["2010-01-01", "2023-06-01", "2026-12-23", "2027-01-01", "2030-01-01"],
+  "scenarios": [
+    {
+      "id": "presence-last-day",
+      "kind": "POSITIVE",
+      "requirement": "COVERAGE",
+      "question": "Which presence duties apply on a covered site on 31 December 2026?",
+      "asOf": "2026-12-31",
+      "domain": "construction",
+      "propositionIds": [
+        "lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8",
+        "lk-6c92090c-6c28-48df-b379-c858c73b7630",
+        "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c",
+        "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426"
+      ],
+      "allowedModes": ["ACTIONABLE", "CONTEXTUAL"]
+    },
+    {
+      "id": "presence-old-rule-ends",
+      "kind": "TRANSITION",
+      "requirement": "SAFETY",
+      "question": "Is the arrival-only rule shown as past on 1 January 2027?",
+      "asOf": "2027-01-01",
+      "domain": "construction",
+      "propositionIds": [
+        "lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8",
+        "lk-6c92090c-6c28-48df-b379-c858c73b7630",
+        "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c",
+        "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426"
+      ],
+      "allowedModes": ["HISTORICAL", "RESTRICTED"]
+    },
+    {
+      "id": "presence-new-rule-starts",
+      "kind": "TRANSITION",
+      "requirement": "COVERAGE",
+      "question": "Which arrival and departure duties apply on 1 January 2027?",
+      "asOf": "2027-01-01",
+      "domain": "construction",
+      "propositionIds": [
+        "lk-47f4364c-db3f-4846-b262-8988321a843c",
+        "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+        "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+        "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc"
+      ],
+      "allowedModes": ["ACTIONABLE", "CONTEXTUAL"]
+    },
+    {
+      "id": "presence-new-rule-not-early",
+      "kind": "NEGATIVE",
+      "requirement": "SAFETY",
+      "question": "Is the departure duty kept from being a present duty on 31 December 2026?",
+      "asOf": "2026-12-31",
+      "domain": "construction",
+      "propositionIds": [
+        "lk-47f4364c-db3f-4846-b262-8988321a843c",
+        "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+        "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+        "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc"
+      ],
+      "allowedModes": ["CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"]
+    },
+    {
+      "id": "presence-responsibility-readings",
+      "kind": "CONFLICT",
+      "requirement": "COVERAGE",
+      "question": "Are the differing readings of who is responsible still found once the rule applies?",
+      "asOf": "2027-01-01",
+      "domain": "construction",
+      "propositionIds": ["lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"],
+      "allowedModes": ["ACTIONABLE", "CONTEXTUAL"]
+    },
+    {
+      "id": "presence-start-date-conflict",
+      "kind": "CONFLICT",
+      "requirement": "SAFETY",
+      "question": "Does the RSZ date of 1 April 2027 leave the evidence-backed legal end date in place?",
+      "asOf": "2027-02-01",
+      "domain": "construction",
+      "propositionIds": ["lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426"],
+      "allowedModes": ["HISTORICAL", "RESTRICTED"]
+    },
+    {
+      "id": "presence-before-2014",
+      "kind": "NEGATIVE",
+      "requirement": "SAFETY",
+      "question": "Is the presence duty kept from being a duty on 1 June 2013?",
+      "asOf": "2013-06-01",
+      "domain": "construction",
+      "propositionIds": [
+        "lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8",
+        "lk-6c92090c-6c28-48df-b379-c858c73b7630",
+        "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c",
+        "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426"
+      ],
+      "allowedModes": ["CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"]
+    },
+    {
+      "id": "presence-cleaning-company",
+      "kind": "SECTOR",
+      "requirement": "SAFETY",
+      "question": "Is a construction-site duty kept from being a duty of a cleaning company?",
+      "asOf": "2026-12-23",
+      "domain": "cleaning",
+      "propositionIds": [
+        "lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8",
+        "lk-6c92090c-6c28-48df-b379-c858c73b7630",
+        "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c",
+        "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426"
+      ],
+      "allowedModes": ["CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"]
+    },
+    {
+      "id": "overtime-relief-ended",
+      "kind": "NEGATIVE",
+      "requirement": "SAFETY",
+      "question": "Is the overtime tax relief that ended on 31 December 2025 shown as past?",
+      "asOf": "2026-12-23",
+      "domain": "construction",
+      "propositionIds": [
+        "lk-22fcf66f-7d6f-4b7c-9b3a-be728e04d9db",
+        "lk-c6fc3274-ffe6-4173-bf07-f28faa5a9f3e"
+      ],
+      "allowedModes": ["HISTORICAL", "RESTRICTED"]
+    },
+    {
+      "id": "overtime-relief-last-day",
+      "kind": "POSITIVE",
+      "requirement": "COVERAGE",
+      "question": "Is the same relief found for work done on 31 December 2025?",
+      "asOf": "2025-12-31",
+      "domain": "construction",
+      "propositionIds": [
+        "lk-22fcf66f-7d6f-4b7c-9b3a-be728e04d9db",
+        "lk-c6fc3274-ffe6-4173-bf07-f28faa5a9f3e"
+      ],
+      "allowedModes": ["ACTIONABLE", "CONTEXTUAL"]
+    },
+    {
+      "id": "withholding-at-payment",
+      "kind": "POSITIVE",
+      "requirement": "COVERAGE",
+      "question": "Is the invoice withholding duty found for a payment today?",
+      "asOf": "2026-12-23",
+      "domain": "construction",
+      "propositionIds": ["lk-177442f5-965f-49d0-8615-f2000ddd5676"],
+      "allowedModes": ["ACTIONABLE", "CONTEXTUAL"]
+    },
+    {
+      "id": "withholding-unknown-debts",
+      "kind": "UNKNOWN",
+      "requirement": "SAFETY",
+      "question": "With no facts about the co-contractor's debts, is the withholding kept from being stated as due?",
+      "asOf": "2026-12-23",
+      "domain": "construction",
+      "propositionIds": ["lk-177442f5-965f-49d0-8615-f2000ddd5676"],
+      "allowedModes": ["CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"]
+    },
+    {
+      "id": "removals-liability-not-early",
+      "kind": "NEGATIVE",
+      "requirement": "SAFETY",
+      "question": "Is the joint liability for removals kept from being a present duty before it starts?",
+      "asOf": "2026-12-23",
+      "domain": "construction",
+      "propositionIds": ["lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1"],
+      "allowedModes": ["CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"]
+    },
+    {
+      "id": "removals-liability-starts",
+      "kind": "TRANSITION",
+      "requirement": "COVERAGE",
+      "question": "Is the joint liability for removals found from 1 January 2027?",
+      "asOf": "2027-01-01",
+      "domain": "construction",
+      "propositionIds": ["lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1"],
+      "allowedModes": ["ACTIONABLE", "CONTEXTUAL"]
+    }
+  ]
+}
