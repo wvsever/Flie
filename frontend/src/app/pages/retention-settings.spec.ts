@@ -13,6 +13,7 @@ const UNSET = {
   officialSubmissionYears: null,
   mileageYears: null,
   receiptYears: 7,
+  coordinatorLinkDays: 365,
   version: 0,
 };
 
@@ -64,7 +65,7 @@ describe('RetentionSettings', () => {
       expect(hint?.textContent.trim().length).toBeGreaterThan(20);
     }
     expect(root.textContent).toContain(
-      'Apart from expense receipts, nothing is deleted until you choose a period.',
+      'Apart from expense receipts and a site coordinator’s link to a person, nothing is deleted until you choose a period.',
     );
   });
 
@@ -93,6 +94,7 @@ describe('RetentionSettings', () => {
       officialSubmissionYears: null,
       mileageYears: null,
       receiptYears: 7,
+      coordinatorLinkDays: 365,
       version: 3,
     });
     request.flush({
@@ -104,12 +106,36 @@ describe('RetentionSettings', () => {
       officialSubmissionYears: null,
       mileageYears: null,
       receiptYears: 7,
+      coordinatorLinkDays: 365,
       version: 4,
     });
     await settle(fixture);
     expect(root.querySelector('[role="status"]')?.textContent).toContain(
       'Retention settings saved.',
     );
+  });
+
+  // ADR 0012 amendment of 7 December 2026.
+  it('keeps a site coordinator’s link 365 days by default and saves the days chosen', async () => {
+    await render({ ...UNSET, version: 1 });
+    const label =
+      'Unlink a site’s coordinator from a person in Flie, days after the site is archived';
+    const days = select(label) as unknown as HTMLInputElement;
+    expect(days.value).toBe('365');
+    expect(days.min).toBe('1');
+    expect(days.max).toBe('365');
+    expect(root.querySelector('#coordinator-link-days-hint')?.textContent).toContain(
+      'The coordinator’s company and the dates stay with the site.',
+    );
+    days.value = '90';
+    days.dispatchEvent(new Event('input'));
+    root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/retention-policy' });
+    expect(request.request.body).toMatchObject({ coordinatorLinkDays: 90, version: 1 });
+    request.flush({ ...UNSET, coordinatorLinkDays: 90, version: 2 });
+    await settle(fixture);
+    expect((select(label) as unknown as HTMLInputElement).value).toBe('90');
   });
 
   it('keeps decided receipts seven years by default, with the reference text, and saves a change', async () => {
