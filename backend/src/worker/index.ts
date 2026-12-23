@@ -2032,6 +2032,7 @@ const SITE_SAFETY_RECORD_HANDLERS = {
         coordination: new D1SiteCoordinationStore(c.env.DB),
         safetyRecords: new D1SiteSafetyRecordStore(c.env.DB),
         dossiers: new D1InspectionDossierLog(c.env.DB),
+        prevention: new D1PreventionDocumentStore(c.env.DB),
         choices: new D1CompanyChoicesStore(c.env.DB),
         equipment: new D1EquipmentInspectionStore(c.env.DB),
       },

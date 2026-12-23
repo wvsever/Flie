@@ -11789,6 +11789,18 @@ components:
             toolboxTalks:
               type: array
               items: { $ref: '#/components/schemas/SiteSafetyRecord' }
+            prevention:
+              type: array
+              description: The company's prevention plans and external service of the period (ADR 0084).
+              items:
+                type: object
+                required: [kind, reference, organisation, startsOn, endsOn]
+                properties:
+                  kind: { type: string, enum: [global-plan, action-plan, external-service] }
+                  reference: { type: [string, 'null'] }
+                  organisation: { type: [string, 'null'] }
+                  startsOn: { type: string, format: date }
+                  endsOn: { type: [string, 'null'], format: date }
             temporaryMobile: { type: string, enum: ['yes', 'no', unknown] }
             requiredKinds: { type: array, items: { type: string } }
             noticeSentOn: { type: [string, 'null'], format: date }

@@ -51,6 +51,12 @@ export function latestInspections(all: readonly EquipmentInspection[]): Equipmen
   });
 }
 
+type PreventionKind = 'global-plan' | 'action-plan' | 'external-service';
+const PREVENTION_KINDS: readonly PreventionKind[] = [
+  'global-plan',
+  'action-plan',
+  'external-service',
+];
 type PaperKind = 'limosa' | 'a1' | 'work-permit' | 'accident-insurance' | 'liability-insurance';
 interface Days {
   readonly from: string;
@@ -116,6 +122,13 @@ export interface InspectionDossier {
   } | null;
   readonly wellBeing: {
     readonly toolboxTalks: readonly SiteSafetyRecord[];
+    readonly prevention: readonly {
+      readonly kind: PreventionKind;
+      readonly reference: string | null;
+      readonly organisation: string | null;
+      readonly startsOn: string;
+      readonly endsOn: string | null;
+    }[];
     readonly temporaryMobile: 'yes' | 'no' | 'unknown';
     readonly requiredKinds: readonly SafetyKind[];
     readonly noticeSentOn: string | null;
@@ -136,6 +149,7 @@ export type EvidenceItem =
   | 'toolbox-talk'
   | 'notice'
   | 'coordinator'
+  | `prevention.${PreventionKind}`
   | `safety.${SafetyKind}`;
 
 /**
@@ -209,6 +223,17 @@ export function evidence(dossier: InspectionDossier): EvidenceLine[] {
       detail: present([wellBeing.coordinatorCompany]),
       days:
         wellBeing.coordinatorAppointedOn === null ? [] : [once(wellBeing.coordinatorAppointedOn)],
+    });
+  }
+  for (const kind of wellBeing === null ? [] : PREVENTION_KINDS) {
+    const held = wellBeing?.prevention.filter((document) => document.kind === kind) ?? [];
+    const days = held.map((document) => ({ from: document.startsOn, until: document.endsOn }));
+    lines.push({
+      item: `prevention.${kind}`,
+      who: null,
+      state: covered(days, from, to),
+      detail: held.flatMap((document) => present([document.organisation, document.reference])),
+      days,
     });
   }
   const records = (
@@ -379,5 +404,5 @@ export const OUTSIDE: Readonly<Record<Inspector, readonly string[]>> = {
     'equipment',
     'health',
   ],
-  'well-being': ['plan', 'prevention', 'equipment', 'accidents', 'chemicals', 'health'],
+  'well-being': ['plan', 'equipment', 'accidents', 'chemicals', 'health'],
 };

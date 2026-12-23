@@ -153,6 +153,22 @@ describe('evidence', () => {
   it('lists the safety kinds the site asks for, and an exemption', () => {
     const wellBeing = {
       toolboxTalks: [],
+      prevention: [
+        {
+          kind: 'external-service' as const,
+          reference: null,
+          organisation: 'Example Service (demo)',
+          startsOn: '2020-01-01',
+          endsOn: null,
+        },
+        {
+          kind: 'action-plan' as const,
+          reference: 'SYNTH-AP',
+          organisation: null,
+          startsOn: '2020-01-01',
+          endsOn: FROM,
+        },
+      ],
       temporaryMobile: 'no' as const,
       requiredKinds: ['crane' as const],
       noticeSentOn: null,
@@ -180,6 +196,9 @@ describe('evidence', () => {
     expect(states(dossier)).toEqual({
       'site notice': 'not-recorded',
       'site coordinator': 'recorded',
+      'site prevention.global-plan': 'not-recorded',
+      'site prevention.action-plan': 'partly',
+      'site prevention.external-service': 'recorded',
       'site risk-assessment': 'not-recorded',
       'site toolbox-talk': 'not-recorded',
       'kim engagement': 'recorded',

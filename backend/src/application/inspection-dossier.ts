@@ -12,6 +12,7 @@ import { isLocalDate, type LocalDate } from '../domain/dates';
 import type { DocumentKind } from '../domain/dossier';
 import type { EquipmentInspection } from '../domain/equipment-inspections';
 import { hasPermission } from '../domain/roles';
+import type { PreventionFields } from '../domain/prevention-documents';
 import type { SafetyKind } from '../domain/safety';
 import type { SiteSafetyRecord } from '../domain/site-safety-records';
 import { addDays } from '../domain/timesheets';
@@ -19,6 +20,7 @@ import type { DossierDeps } from './dossier';
 import type { Actor } from './identity-ports';
 import type { DeclarationDeps } from './declarations';
 import { listEquipmentInspections, type EquipmentInspectionDeps } from './equipment-inspections';
+import type { PreventionDocumentStore } from './prevention-documents';
 import { fail, ok, type Result } from './result';
 import type { SafetyDeps } from './safety';
 import type { SiteCoordinationDeps } from './site-coordination';
@@ -102,6 +104,8 @@ export interface InspectionDossier {
   } | null;
   readonly wellBeing: {
     readonly toolboxTalks: readonly SiteSafetyRecord[];
+    /** The company's prevention plans and external service of the period (ADR 0084). */
+    readonly prevention: readonly PreventionFields[];
     readonly temporaryMobile: string;
     readonly requiredKinds: readonly SafetyKind[];
     readonly noticeSentOn: LocalDate | null;
@@ -129,7 +133,10 @@ export type InspectionDossierDeps = TimeDeps &
   SiteCoordinationDeps &
   SiteSafetyRecordDeps &
   EquipmentInspectionDeps &
-  Pick<DeclarationDeps, 'declarations'> & { readonly dossiers: InspectionDossierLog };
+  Pick<DeclarationDeps, 'declarations'> & {
+    readonly dossiers: InspectionDossierLog;
+    readonly prevention: Pick<PreventionDocumentStore, 'list'>;
+  };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -181,15 +188,23 @@ export async function makeInspectionDossier(
   const engagements = crew.engagements.filter(inPeriod);
   const employerIds = [...new Set(engagements.map((engagement) => engagement.employerId))];
 
-  const [qualifications, documents, declarations, temporaryMobile, required, coordination] =
-    await Promise.all([
-      deps.safety.listForWorkers(workerIds),
-      social ? deps.dossier.listCurrentFor({ workerIds, employerIds }) : [],
-      social ? deps.declarations.listForSite(worksiteId) : [],
-      social ? null : deps.safety.getTemporaryMobile(worksiteId),
-      social ? null : deps.safety.getRequirements(worksiteId),
-      social ? null : deps.coordination.get(worksiteId),
-    ]);
+  const [
+    qualifications,
+    documents,
+    declarations,
+    temporaryMobile,
+    required,
+    coordination,
+    prevention,
+  ] = await Promise.all([
+    deps.safety.listForWorkers(workerIds),
+    social ? deps.dossier.listCurrentFor({ workerIds, employerIds }) : [],
+    social ? deps.declarations.listForSite(worksiteId) : [],
+    social ? null : deps.safety.getTemporaryMobile(worksiteId),
+    social ? null : deps.safety.getRequirements(worksiteId),
+    social ? null : deps.coordination.get(worksiteId),
+    social ? [] : deps.prevention.list(),
+  ]);
 
   const register = await listEquipmentInspections(deps, actor);
   if (!register.ok) return register;
@@ -276,6 +291,15 @@ export async function makeInspectionDossier(
             (record) =>
               record.kind === 'toolbox-talk' && record.doneOn >= from && record.doneOn <= to,
           ),
+          prevention: prevention
+            .filter(inPeriod)
+            .map(({ kind, reference, organisation, startsOn, endsOn }) => ({
+              kind,
+              reference,
+              organisation,
+              startsOn,
+              endsOn,
+            })),
           temporaryMobile: temporaryMobile ?? 'unknown',
           requiredKinds: required?.kinds ?? [],
           noticeSentOn: coordination?.noticeSentOn ?? null,

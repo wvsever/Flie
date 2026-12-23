@@ -10,7 +10,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 
 - **Two kinds of inspector**, on a page opened from the site page, for administrators only, for at most 31 days that are not after today.
   - *Social inspection:* declarations of works, each person's employer and posting status, working time at the site, Limosa, A1 and recorded work permits, each employer's accident and liability insurance, basic safety training, and risk assessments.
-  - *Well-being at work inspection:* the prior notice, the coordinator's company and the day of appointment, risk assessments, toolbox talks in the period, basic safety training unless the site is recorded as not temporary or mobile, and the qualifications the company requires there.
+  - *Well-being at work inspection:* the prior notice, the coordinator's company and the day of appointment, risk assessments, toolbox talks in the period, the company's prevention plans and external service of the period ([ADR 0084](0084-prevention-documents.md)), basic safety training unless the site is recorded as not temporary or mobile, and the qualifications the company requires there.
 - **The server scopes and audits.** One request returns only the chosen scope and writes an audit event first, so no dossier is made unrecorded. The event names the inspection, the days and the number of people, never a name. The dossier itself is not stored.
 - **Who is in it.** Everyone assigned to the site or with time recorded there in the period, so somebody who has left is still named. Flie does not read a former worker's or an archived company's papers, and the dossier says "not read" instead of "not recorded".
 - **What is open comes first.** The browser lists what is not recorded or covers only some of the days, then what is recorded, then what an inspector may ask for that this dossier does not hold. It never says "required" or "complete".
@@ -22,7 +22,7 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 
 Anybody who prints a dossier holds personal data outside Flie; the company decides who gets it. A person's data export does not list the dossiers they were named in, because the audit keeps no names.
 
-Not in this slice: the company's prevention documents, which another pull request adds, the equipment inspection register, a dossier for a municipality or the police (permits), the official registrations of presence, a line for the copy of the declaration kept on site, and a list of earlier dossiers.
+Not in this slice: a dossier for a municipality or the police (permits), the official registrations of presence, a line for the copy of the declaration kept on site, and a list of earlier dossiers.
 
 Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
 

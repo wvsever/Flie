@@ -358,11 +358,13 @@ export class SiteInspection implements OnInit {
     const item = this.i18n.t(
       (line.item.startsWith('safety.')
         ? `safety.kind.${line.item.slice('safety.'.length)}`
-        : ['limosa', 'a1', 'work-permit', 'accident-insurance', 'liability-insurance'].includes(
-              line.item,
-            )
-          ? `dossier.kind.${line.item}`
-          : `inspection.item.${line.item}`) as MessageKey,
+        : line.item.startsWith('prevention.')
+          ? `prevention.kind.${line.item.slice('prevention.'.length)}`
+          : ['limosa', 'a1', 'work-permit', 'accident-insurance', 'liability-insurance'].includes(
+                line.item,
+              )
+            ? `dossier.kind.${line.item}`
+            : `inspection.item.${line.item}`) as MessageKey,
     );
     return line.who === null ? item : `${line.who}: ${item}`;
   }
