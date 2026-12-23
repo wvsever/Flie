@@ -1,0 +1,737 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T10:25:15Z",
+  "executorCommit": "22dc362c9d9d6e6b45c8474ae71dde6706fcd3a8",
+  "requestCommit": "b71f35e21eaa0369d9e339d028385f18fafae1ec",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6720515578,
+   "processPeakRssBytes": 694833152,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6720515397,
+   "waitedChildCpuNanoseconds": 1893357000,
+   "waitedChildPeakRssBytes": 694833152
+  },
+  "runAttempt": "1",
+  "runId": "51308757187",
+  "startedAt": "2026-12-23T10:25:06Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-d70a222d-28f2-45db-a55e-fc7a48bf3cb2",
+ "requestSha256": "c0947d68c4e04c2101c84cbe32ad838fbe58c5d7f6b7bd02c8a968ece541176f",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "06c8debfa30073da9cb121a84c31d83cbd75aaa2fc149c65e077494454fd8c07",
+   "digestVersion": "2",
+   "executorCommit": "22dc362c9d9d6e6b45c8474ae71dde6706fcd3a8",
+   "mainCommit": "22dc362c9d9d6e6b45c8474ae71dde6706fcd3a8",
+   "propositionDigests": {
+    "lk-554d663e-8b4d-455a-8365-baf03cd53cee": "8cbf8a40db5e947477b89b5a84bdd4661299c43a3bb1ad82a307eb87cdcf0112",
+    "lk-706711d3-e828-4e53-9730-a88642876483": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70",
+    "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da",
+    "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d": "acc397d6a34efe554d88eda84192c27c4c8632ee3c8189b1dd88c46254080073",
+    "lk-9171b990-599f-4633-b210-92e067e9ce47": "11b4b09c52eb95a3d2a2c1703cb52abbd9e8886c9e5fe813f0b2a8e0e318c362",
+    "lk-baccbdbd-5446-492c-923a-828d4096c1ec": "fbac87131bc07ac5bb1aedcd8ca19f81a79ea465730ceda80d92357307e40713",
+    "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45": "6cf5da607fc8630746b5e8b562bbaa7be10f9e2940c9d61bf807947d60919f7b",
+    "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63": "1863675b7e9f06f562cd84162d700f4da5e3331eb7b1945579b3f7ef7c34cf52",
+    "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2": "e011231854a5d58b49942c2c4fc1dbb9bb95d50675107379fa1bfeb12b70b7be",
+    "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a": "035bccef05a468047d2d5d6b52e557b85831f94a2bed65644a505f0d1bd7ade4"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "ee5c228f8cff0dfab4741585a2e992638f651656eb42aaf5322ebf9d66ecfb3b",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "7f89fcd17150e8f9b3a00fe7b858ca3737e7d7cf423520574ebcfc86269d749c"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against c6dbf556dbe6; main is 22dc362c9d9d",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "91795cad2cf4ad332e5d3757f34cda709841cf8647e439623db5d4871801c64a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 91795cad2cf4; this record has 8cbf8a40db5e",
+      "propositionId": "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8cbf8a40db5e947477b89b5a84bdd4661299c43a3bb1ad82a307eb87cdcf0112",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-25f01f101b82cc522e5f68f3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-25f01f101b82cc522e5f68f3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8aa9def2dcd80669b66cd5f3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2d72bfa64d923795dc21819e",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f80ce151c8ea2359416d4352",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-48c01337e07fd6fc22e13b6d",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-554d663e-8b4d-455a-8365-baf03cd53cee",
+    "valid": true
+   },
+   {
+    "currentDigest": "faadd40d3606390895a5b8486f92368a07bbb505475f0a8a69e38734502a0499",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest faadd40d3606; this record has d5cb6285cc07",
+      "propositionId": "lk-706711d3-e828-4e53-9730-a88642876483",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d5cb6285cc0717fbcad35f6cebfdbcba8ce14ac004e5164fea1cf093f4c22c70",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8aa9def2dcd80669b66cd5f3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-25f01f101b82cc522e5f68f3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-25f01f101b82cc522e5f68f3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-25f01f101b82cc522e5f68f3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-295fd8943f03fcd11670796f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2d72bfa64d923795dc21819e",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f80ce151c8ea2359416d4352",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-48c01337e07fd6fc22e13b6d",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-48c01337e07fd6fc22e13b6d",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-706711d3-e828-4e53-9730-a88642876483",
+    "valid": true
+   },
+   {
+    "currentDigest": "2a238cca83b64ba37c48d5b5d8b74b90835b345e4e40ffea7662b76675eded66",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2a238cca83b6; this record has 9b2818be3cd7",
+      "propositionId": "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9b2818be3cd7b9ce4c1f78e276387ba6cf6cde6ec86a6c7ec6caf6990722c5da",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fcd344d321691957008896b5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-fcd344d321691957008896b5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fcd344d321691957008896b5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fcd344d321691957008896b5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fcd344d321691957008896b5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fcd344d321691957008896b5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fcd344d321691957008896b5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fcd344d321691957008896b5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f80ce151c8ea2359416d4352",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-48c01337e07fd6fc22e13b6d",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+    "valid": true
+   },
+   {
+    "currentDigest": "3d35efa3772ae134a27736399c18fa041a451a16c013ab83dda470e8948610b6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3d35efa3772a; this record has acc397d6a34e",
+      "propositionId": "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "acc397d6a34efe554d88eda84192c27c4c8632ee3c8189b1dd88c46254080073",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8aa9def2dcd80669b66cd5f3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-fcd344d321691957008896b5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-295fd8943f03fcd11670796f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f80ce151c8ea2359416d4352",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-48c01337e07fd6fc22e13b6d",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+    "valid": true
+   },
+   {
+    "currentDigest": "cd774b949cce3d445d25dc52f4bc72e2e0ec5c0f833810e3f1881eb6f757cf9e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cd774b949cce; this record has 11b4b09c52eb",
+      "propositionId": "lk-9171b990-599f-4633-b210-92e067e9ce47",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "11b4b09c52eb95a3d2a2c1703cb52abbd9e8886c9e5fe813f0b2a8e0e318c362",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-211a0a16ab69d9fd54fad1d6",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-adb0e26abd8d88e0c81e6d97",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-81a5676c58d5407c79e14f09",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-81a5676c58d5407c79e14f09",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-219013ce0d38d0a56b7e895d",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8f35e07cd7ab84c0668ecf47",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f80ce151c8ea2359416d4352",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2d72bfa64d923795dc21819e",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9171b990-599f-4633-b210-92e067e9ce47",
+    "valid": true
+   },
+   {
+    "currentDigest": "b84cfcb4e1e86549c04b64ce36f82e26e2bccf70a17e28845e7c3be0b0bc3193",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b84cfcb4e1e8; this record has fbac87131bc0",
+      "propositionId": "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fbac87131bc07ac5bb1aedcd8ca19f81a79ea465730ceda80d92357307e40713",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ffd2c1bd1894b612c1eaa928",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ffd2c1bd1894b612c1eaa928",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ffd2c1bd1894b612c1eaa928",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bf45410f94ed1d44358ad3be",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4613ac0cc13557defaa4b94f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4613ac0cc13557defaa4b94f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-48c01337e07fd6fc22e13b6d",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f80ce151c8ea2359416d4352",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-baccbdbd-5446-492c-923a-828d4096c1ec",
+    "valid": true
+   },
+   {
+    "currentDigest": "7bced2a07bf6ecabb77c267dd92bf273abef5b0f473b82029b187f0e7b12f4f0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7bced2a07bf6; this record has 6cf5da607fc8",
+      "propositionId": "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6cf5da607fc8630746b5e8b562bbaa7be10f9e2940c9d61bf807947d60919f7b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8aa9def2dcd80669b66cd5f3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-295fd8943f03fcd11670796f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2d72bfa64d923795dc21819e",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f80ce151c8ea2359416d4352",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-48c01337e07fd6fc22e13b6d",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+    "valid": true
+   },
+   {
+    "currentDigest": "68fcb5dec92994377f734df60927d940bb130b8a18a54563b3da24f0e920fe21",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 68fcb5dec929; this record has 1863675b7e9f",
+      "propositionId": "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1863675b7e9f06f562cd84162d700f4da5e3331eb7b1945579b3f7ef7c34cf52",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eea9bafb0106b803be1ddab4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eea9bafb0106b803be1ddab4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-eea9bafb0106b803be1ddab4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-eea9bafb0106b803be1ddab4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-eea9bafb0106b803be1ddab4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-eea9bafb0106b803be1ddab4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-eea9bafb0106b803be1ddab4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-eea9bafb0106b803be1ddab4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-eea9bafb0106b803be1ddab4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-0b2205b0fa5c00b10c7caea2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-979efdf8ebc0919ef15bd0f7",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e6cdcb22-446a-400b-af8f-494eb46aaf63",
+    "valid": true
+   },
+   {
+    "currentDigest": "33e05fd4b8a07138be206899c9d0364c92e4e8d86cacb524d63a2b989be3766c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 33e05fd4b8a0; this record has e011231854a5",
+      "propositionId": "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e011231854a5d58b49942c2c4fc1dbb9bb95d50675107379fa1bfeb12b70b7be",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fa8bf92af0effead3587a19b",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-fa8bf92af0effead3587a19b",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-883643dd6a8a7fb2e7bd4929",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fa8bf92af0effead3587a19b",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fa8bf92af0effead3587a19b",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2",
+    "valid": true
+   },
+   {
+    "currentDigest": "4de929e6b5f684af75c427532d3818ed922de5707495d46b1836389344cfc674",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4de929e6b5f6; this record has 035bccef05a4",
+      "propositionId": "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "035bccef05a468047d2d5d6b52e557b85831f94a2bed65644a505f0d1bd7ade4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 10
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 11,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
