@@ -1,0 +1,574 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T13:59:16Z",
+  "executorCommit": "ab291581967a9c0dd54b08679dae60146e19c69d",
+  "requestCommit": "b772a7442b54155a3e0ab6e75135e9c8ac901c32",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6047413379,
+   "processPeakRssBytes": 724058112,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6047413439,
+   "waitedChildCpuNanoseconds": 1577705000,
+   "waitedChildPeakRssBytes": 724058112
+  },
+  "runAttempt": "1",
+  "runId": "51349710189",
+  "startedAt": "2026-12-23T13:59:09Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-cc4b9237-611b-43c6-b67a-19f4c1898993",
+ "requestSha256": "72c19dc7e936d54b3bc3443586d033ec384e74613347cb5b3d3b2f339f669f1f",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "3710f58cef6c7016125d05250f6c8cd3a867cd5d2b64559efbf24f846afb76cd",
+   "digestVersion": "2",
+   "executorCommit": "ab291581967a9c0dd54b08679dae60146e19c69d",
+   "mainCommit": "ab291581967a9c0dd54b08679dae60146e19c69d",
+   "propositionDigests": {
+    "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc": "cc772120f9a002900bf432ab0044f505d6ccacd5580eeb68e2e224e1636a3dc2",
+    "lk-47f4364c-db3f-4846-b262-8988321a843c": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea",
+    "lk-57eb9e5f-8aba-4471-a767-051a1448963e": "640c61188242d55bbe989b50cb6bb3f61553fb4cba1b6c347d1cc05a7fdc763f",
+    "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe": "a58466b02274895f06fedf3e2e9ab423308a24fd52e2af63e1424ef6583957e6",
+    "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3": "137a7527c114e8d9ffb108911ae7b50402788d723bbd9a4d7ffe0d00c5377ad2"
+   },
+   "sourcesDigest": "41317165a9a78f798c532c3ab8d1865ce4f2ab5f7dd54b5c8714d4b62e641c9c",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "2dd17e61fbed93fcc25f2253928d58ef657a80b10d565dd71095fd4573097c80",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "b755c8edad31933e8e086e25c3ec41f4dc26dd46d21ad9dc1e9be7e0024250ef"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "5c7b793ca9de4b6044bb4e3cb9a6337751179e1381c9255c0dbf1f8e0ff0aa21",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5c7b793ca9de; this record has 00d8ab1134de",
+      "propositionId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-28c919c227d4b4a905e3c395",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-28c919c227d4b4a905e3c395",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-47597634d45b168bbc6e784a",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-adde38ff67dfbc2ddda3fed0",
+      "sourceId": "rsz-ciao-employer-page",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8e9bd7ac6be1801242e271d9",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8e9bd7ac6be1801242e271d9",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-91d278f8b0e1fb6715456796",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-28c919c227d4b4a905e3c395",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+    "valid": true
+   },
+   {
+    "currentDigest": "f1693af6e6f8d65643428561f24c5f6f9c7d47405d01a514eb5751e086f87352",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f1693af6e6f8; this record has a58466b02274",
+      "propositionId": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a58466b02274895f06fedf3e2e9ab423308a24fd52e2af63e1424ef6583957e6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-47597634d45b168bbc6e784a",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d8919dc1c0c81555db9cadb4",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d8919dc1c0c81555db9cadb4",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-adde38ff67dfbc2ddda3fed0",
+      "sourceId": "rsz-ciao-employer-page",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-47634b600e5998c07f35c260",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-47634b600e5998c07f35c260",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+    "valid": true
+   },
+   {
+    "currentDigest": "cc566ade7077dd78bc71c48dc04251bb4ed435aae8b2cceb90478820bfbbad14",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cc566ade7077; this record has 640c61188242",
+      "propositionId": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "640c61188242d55bbe989b50cb6bb3f61553fb4cba1b6c347d1cc05a7fdc763f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-217a232c81a3b94c5be967dc",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6393a50b6bff817441c78085",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6393a50b6bff817441c78085",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6393a50b6bff817441c78085",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-47597634d45b168bbc6e784a",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-adde38ff67dfbc2ddda3fed0",
+      "sourceId": "rsz-ciao-employer-page",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+    "valid": true
+   },
+   {
+    "currentDigest": "7c3ebf92b91381617d99fb3c91628c82809b691314033ab26fe92dd12cb56cdb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7c3ebf92b913; this record has cc772120f9a0",
+      "propositionId": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "cc772120f9a002900bf432ab0044f505d6ccacd5580eeb68e2e224e1636a3dc2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-53b2450c31c8663d5ce8efed",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-47597634d45b168bbc6e784a",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-adde38ff67dfbc2ddda3fed0",
+      "sourceId": "rsz-ciao-employer-page",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-08e7192b9c52777d0f568d10",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-08e7192b9c52777d0f568d10",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-08e7192b9c52777d0f568d10",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+      "sourceId": "presence-registration-act-2013-12-08",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+    "valid": true
+   },
+   {
+    "currentDigest": "68ad84b471ad3d7e43aaea1b037a1157bddee7ed2dc200dce2da6feb1bf8507a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 68ad84b471ad; this record has 137a7527c114",
+      "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "137a7527c114e8d9ffb108911ae7b50402788d723bbd9a4d7ffe0d00c5377ad2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-28c919c227d4b4a905e3c395",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-28c919c227d4b4a905e3c395",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-47597634d45b168bbc6e784a",
+      "sourceId": "programme-act-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "sourceId": "royal-decree-2026-09-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-adde38ff67dfbc2ddda3fed0",
+      "sourceId": "rsz-ciao-employer-page",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cc1ac5656cb7c8a297212a25",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-cc1ac5656cb7c8a297212a25",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-976cc57040869f2d6e6edf55",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-976cc57040869f2d6e6edf55",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-976cc57040869f2d6e6edf55",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e01b3160d1def5dbaedfc178",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-79e9124f888cb4daa6157adf",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ee04b3b8141936e8c30f75e0",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-4285dc389eb540e669b39235",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0641e6d451465f0caf204963",
+      "sourceId": "rsz-ciao-employer-page",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-21f732a0a8e2cc773b8ef4da",
+      "sourceId": "liantis-checkinatwork-postponement-2026-09-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-976cc57040869f2d6e6edf55",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-8e9bd7ac6be1801242e271d9",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "sourceId": "welfare-act-1996",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 5
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 5,
+   "valid": 5
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
