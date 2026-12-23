@@ -142,6 +142,51 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.record_deferrals(q, deferred))
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
 
+    @patch.object(batch, "prepare_candidates")
+    @patch.object(batch, "eligible", return_value=True)
+    @patch.object(batch, "group_ci", return_value="busy")
+    def test_preparation_follows_a_publication_synchronized_after_the_scan(self, ci, eligible, candidates):
+        scanned = [source(1, A, "legal-factory/publish/fr-a"), source(2, B, "legal-factory/publish/fr-b")]
+        candidates.return_value = scanned
+        live = {1: source(1, OLD, "legal-factory/publish/fr-a"), 2: scanned[1]}
+        def api(method, path):
+            if path.startswith("/pulls/"):
+                return live[int(path.split("/")[-1])]
+            return {"behind_by": 0}
+        q = SimpleNamespace(main_sha=lambda: BASE, api=api, notice=Mock(),
+                            publication_id=lambda ref: ref.startswith("legal-factory/"))
+        self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "busy")
+        self.assertEqual([c.args[1]["head"]["sha"] for c in ci.call_args_list], [OLD, B])
+        # An ordinary push is not a requested synchronization.
+        scanned[0]["head"]["ref"] = live[1]["head"]["ref"] = "claude/other"
+        self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
+        eligible.return_value = False
+        self.assertEqual(batch.prepare(q, scanned, "owner", BASE, 4), "fallback")
+
+    @patch.object(batch, "member_changes")
+    def test_legal_prs_behind_application_prs_form_one_batch(self, changes):
+        # 23 December 2026: four application PRs at the front ended the search and later legal PRs merged singly.
+        prs = [source(i, format(i, "040x")) for i in range(1, 30)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p, in_flight_first=lambda p: p,
+                            notice=Mock(), pages=lambda path: [])
+        q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
+        incompatible = set(range(1, 9))
+        def changed(q, pr, owner, base, cache, **kw):
+            if pr["number"] in incompatible:
+                raise batch.Ineligible("incompatible")
+            return [{"path": f"docs/{pr['number']}.md"}]
+        changes.side_effect = changed
+        deferred = []
+        data = batch.choose(q, prs, "owner", BASE, 8, deferred)
+        self.assertEqual([m[0] for m in data["members"]], list(range(9, 17)))
+        self.assertEqual([p["number"] for p in deferred], list(range(1, 9)))
+        incompatible.add(9)
+        self.assertIsNone(batch.choose(q, prs, "owner", OLD, 8))
+        incompatible = {i for i in range(1, 30) if i % 4}
+        changes.reset_mock()
+        self.assertEqual([m[0] for m in batch.choose(q, prs, "owner", BASE, 8)["members"]], [4, 8])
+        self.assertLessEqual(changes.call_count, batch.LOOKAHEAD)
+
     @patch.object(batch, "member_changes")
     def test_alternate_cohort_preserves_durable_fairness_and_reserved_head(self, changes):
         prs = [source(i, format(i, "040x")) for i in range(1, 4)]
@@ -790,6 +835,17 @@ class BatchTests(unittest.TestCase):
                 check(members, blobs)
         check([[a], [review]], {A: target(first), OLD: {"items": [{"propositionId": second}]}})
         check([[a, review], [b]], {A: target(first), OLD: about_first, B: target(second)})
+        # An evidence repair pins its assessment and proposition in the same way.
+        repair = {"path": "docs/legal-knowledge/review/evidence-repairs/er-" + "c" * 64 + ".json", "sha": B}
+        repaired = {"receipt": {"proposal": {"propositionId": first}}}
+        self.assertTrue(batch.supported_paths([repair["path"], a["path"]]))
+        check([[repair], [review]], {B: repaired, OLD: {"items": [{"propositionId": second}]}})
+        for members, blobs in (([[repair], [review]], {B: repaired, OLD: about_first}),
+                               ([[a], [repair]], {A: target(first), B: repaired})):
+            with self.assertRaisesRegex(batch.Ineligible, "cross-member legal proposition dependency"):
+                check(members, blobs)
+        with self.assertRaisesRegex(batch.Ineligible, "invalid legal record in batch"):
+            check([[a], [repair]], {A: target(second), B: {"receipt": []}})
         for broken in ({}, {"target": None}, {"target": {"propositionId": "lk-x"}}):
             with self.assertRaisesRegex(batch.Ineligible, "invalid legal record in batch"):
                 check([[a], [b]], {A: broken, B: target(second)})
@@ -1482,8 +1538,12 @@ class BatchTests(unittest.TestCase):
         large = {"paths": ["docs/legal-knowledge/review/runs/large.jsonl"], "mode": "legal",
                  "marginal": 464, "observed": 0}
         self.assertTrue(batch.workload_admits([small], large, 63, 10000))
-        self.assertFalse(batch.workload_admits([small], large, 50, 10000))
+        # Busy runners do not split legal groups: one corpus validation replaces several.
+        self.assertTrue(batch.workload_admits([small], large, 50, 10000))
+        self.assertFalse(batch.workload_admits([small], dict(large, marginal=1000), 100, 10000))
         self.assertFalse(batch.workload_admits([small], large, 100, 1))
+        self.assertEqual([batch.workload_budget(mode, 50) for mode in ("markdown", "legal", "legal-tooling", "full")],
+                         [480, 1100, 900, 1100])
 
     def test_source_mergeability_unknown_requires_exact_proof_not_metadata(self):
         q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True,
