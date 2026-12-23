@@ -1559,6 +1559,10 @@ function welcomeDeps(c: Context): welcome.WelcomeDeps {
 }
 
 const WELCOME_HANDLERS = {
+  'engagement.welcome.get': siteRead(
+    (c) => welcome.readEngagementWelcome(welcomeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'welcomeRecords.create': (c) =>
     withJson(c, async (body) => {
       const result = await welcome.recordWelcome(welcomeDeps(c), c.actor, body);

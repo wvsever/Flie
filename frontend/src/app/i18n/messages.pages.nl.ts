@@ -1494,6 +1494,11 @@ export const pagesNl: PageMessages = {
   'workers.eraseConfirm': 'Definitief wissen',
   'workers.erased': 'Gewist',
   'workers.eraseDone': 'Gewist. Het record heet nu {label}.',
+  'workers.welcome': 'Onthaal',
+  'workers.welcomeFor': 'Onthaal van {name}',
+  'workers.welcomeHint':
+    'Voor een nieuwe werknemer, ook wie vandaag of morgen niet gepland is. De onthaaldag is hoogstens 31 dagen geleden. Alleen advies: voor wie langer geleden begon, vraagt Flie niets.',
+  'workers.welcomeSaved': 'Bewaard.',
   'workers.category': 'Arbeider',
   'workers.categoryFor': 'Arbeider: {name}',
   'workers.category.unknown': 'Niet ingevuld',
@@ -3227,7 +3232,7 @@ export const pagesNl: PageMessages = {
   'welcome.health.no': 'Nee',
   'welcome.saveSheet': 'Fiche bewaren',
   'welcome.exists':
-    'Voor deze tewerkstelling is al een onthaal geregistreerd. Open de controle opnieuw.',
+    'Voor deze tewerkstelling is al een onthaal geregistreerd. Laad de pagina opnieuw.',
   'welcome.colleagueInactive': 'Die collega is niet meer actief. Kies een andere.',
   'welcome.erased': 'De gegevens van deze werknemer zijn gewist.',
   'welcome.stale':

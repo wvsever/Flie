@@ -270,6 +270,7 @@ export type RouteId =
   | 'sitePermitSettings.update'
   | 'sitePermitReminders.list'
   | 'me.sitePermits'
+  | 'engagement.welcome.get'
   | 'welcomeRecords.create'
   | 'welcomeRecord.remove'
   | 'workstationSheet.save'
@@ -588,6 +589,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
   // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065).
+  { path: '/engagements/:id/welcome', methods: { GET: 'engagement.welcome.get' } },
   { path: '/welcome-records', methods: { POST: 'welcomeRecords.create' } },
   { path: '/welcome-records/:id', methods: { DELETE: 'welcomeRecord.remove' } },
   {

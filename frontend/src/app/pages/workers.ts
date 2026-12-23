@@ -14,12 +14,13 @@ import { EndDate } from '../shared/end-date';
 import { holdFocus } from '../shared/focus';
 import { formatCompanyNumber } from './chain';
 import { EraseWorker } from './erase-worker';
+import { WorkerWelcome, welcomeEngagement } from './worker-welcome';
 import { counterpartyNamed, type WithholdingListing } from './withholding-check-rules';
 import { localToday } from '../shared/today';
 
 @Component({
   selector: 'flie-workers',
-  imports: [EndDate, EraseWorker],
+  imports: [EndDate, EraseWorker, WorkerWelcome],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     /* On a phone a worker's actions no longer fit beside each other: one column of equal
@@ -210,6 +211,14 @@ import { localToday } from '../shared/today';
                     }
                   </div>
                 }
+                @if (!worker.erased && welcomeEngagementOf(worker); as engagement) {
+                  <!-- A newcomer's welcome and workstation sheet (BC44, ADR 0065). -->
+                  <flie-worker-welcome
+                    [engagementId]="engagement.id"
+                    [name]="worker.displayName"
+                    [colleagues]="colleagues()"
+                  />
+                }
               </li>
             }
           </ul>
@@ -287,6 +296,12 @@ export class Workers implements OnInit {
     const linked = new Set(this.workers().map((worker) => worker.userId));
     return this.members().filter((member) => member.status === 'active' && !linked.has(member.id));
   });
+  /** Who may have accompanied a newcomer (BC44): the server refuses anyone inactive. */
+  protected readonly colleagues = computed(() =>
+    this.workers()
+      .filter((worker) => worker.active && !worker.erased)
+      .map((worker) => ({ id: worker.id, name: worker.displayName })),
+  );
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
@@ -342,6 +357,10 @@ export class Workers implements OnInit {
 
   protected openEngagement(worker: Worker): Engagement | null {
     return worker.engagements.find((engagement) => engagement.endsOn === null) ?? null;
+  }
+
+  protected welcomeEngagementOf(worker: Worker): Engagement | null {
+    return welcomeEngagement(worker.engagements, this.today());
   }
 
   protected readonly categories: readonly WorkerCategory[] = ['unknown', 'manual', 'other'];
