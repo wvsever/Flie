@@ -310,11 +310,32 @@ export type RouteId =
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide'
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
-  | 'readyCheck.get';
+  | 'readyCheck.get'
+  // The company's agents (ADR 0071), managed by administrators.
+  | 'agents.list'
+  | 'agents.create'
+  | 'agents.key.replace'
+  | 'agents.revoke'
+  // Agent routes: only these ids start with `agent.`, and only these accept an agent's key.
+  | 'agent.self'
+  | 'agent.papers'
+  | 'agent.proposals.list'
+  | 'agent.proposals.create'
+  | 'agent.proposal.withdraw'
+  // What agents proposed, reviewed by administrators.
+  | 'agentProposals.list'
+  | 'agentProposals.count'
+  | 'agentProposal.record'
+  | 'agentProposal.reject';
 
 /** A route served to customers, never to members (ADR 0029). */
 export function isCustomerRoute(route: RouteId): boolean {
   return route.startsWith('customer.');
+}
+
+/** A route served to the company's agents, never to members or customers (ADR 0071). */
+export function isAgentRoute(route: RouteId): boolean {
+  return route.startsWith('agent.');
 }
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -338,6 +359,20 @@ interface RouteDefinition {
 const ROUTES: readonly RouteDefinition[] = [
   { path: '/health', methods: { GET: 'health' } },
   { path: '/company', methods: { GET: 'company.get', PATCH: 'company.update' } },
+  { path: '/agents', methods: { GET: 'agents.list', POST: 'agents.create' } },
+  { path: '/agents/:id/key', methods: { POST: 'agents.key.replace' } },
+  { path: '/agents/:id/revoke', methods: { POST: 'agents.revoke' } },
+  { path: '/agent/self', methods: { GET: 'agent.self' } },
+  { path: '/agent/papers', methods: { GET: 'agent.papers' } },
+  {
+    path: '/agent/proposals',
+    methods: { GET: 'agent.proposals.list', POST: 'agent.proposals.create' },
+  },
+  { path: '/agent/proposals/:id/withdraw', methods: { POST: 'agent.proposal.withdraw' } },
+  { path: '/agent-proposals', methods: { GET: 'agentProposals.list' } },
+  { path: '/agent-proposals/count', methods: { GET: 'agentProposals.count' } },
+  { path: '/agent-proposals/:id/record', methods: { POST: 'agentProposal.record' } },
+  { path: '/agent-proposals/:id/reject', methods: { POST: 'agentProposal.reject' } },
   { path: '/session', methods: { GET: 'session.get', DELETE: 'session.delete' } },
   { path: '/auth/methods', methods: { GET: 'auth.methods' } },
   { path: '/auth/login', methods: { POST: 'auth.login' } },

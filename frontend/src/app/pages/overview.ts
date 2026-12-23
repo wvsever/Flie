@@ -16,6 +16,7 @@ import { Session } from '../session/session.service';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
 import { Icon } from '../shared/icon';
 import { DossierReminder } from './dossier-reminder';
+import { ProposalsReminder } from './proposals-reminder';
 import { ObligationsSummary } from './obligations-summary';
 import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
@@ -28,6 +29,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     DossierReminder,
     Icon,
     ObligationsSummary,
+    ProposalsReminder,
     ReadyReminder,
     RouterLink,
     SitePermitReminder,
@@ -165,6 +167,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
         <p class="notice notice-error" role="alert">{{ error }}</p>
       }
       @if (session.isAdmin()) {
+        <flie-proposals-reminder />
         <flie-dossier-reminder />
         <flie-site-permit-reminder />
         <flie-vehicle-paper-reminder />

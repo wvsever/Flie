@@ -11,6 +11,7 @@ import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/a
 const SMALL: Readonly<Record<LimitKind, LimitRule>> = {
   auth: { limit: 2, periodSeconds: 60 },
   mutation: { limit: 2, periodSeconds: 60 },
+  agent: { limit: 2, periodSeconds: 60 },
 };
 
 function limited(): { AUTH_RATE_LIMIT: RateLimit; MUTATION_RATE_LIMIT: RateLimit } {
