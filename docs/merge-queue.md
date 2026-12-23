@@ -75,6 +75,8 @@ Concurrent merges and digest-bound results: a Factory publication's IMPROVEMENT 
 
 Since 23 December 2026 a publication of only ordinary initial and final reviews is not refused as a whole when a proposition that some of its results rely on (not one they review) has changed: `publish.sync` leaves those results out, lists them in `withheld` and publishes the others after the full checks.
 
+The same holds for the quality assessments in such a publication. When a reviewed proposition itself has changed, `publish.sync` leaves out only the assessment of that proposition. The review result is published unchanged, objections included: it is history for the changed proposition and still counts for the others. A result that is left out takes its own assessments with it, and only if each of them is outdated too. Any other defect in an assessment still refuses the whole sync.
+
 A result with an objection to a current proposition (any disposition other than a clean `PASS`, or a blocked item) is never left out: the whole sync is refused, so that the objection cannot disappear from readiness.
 
 One review file with two objections was left out of #1273 before that rule existed. The owner decided on 23 December 2026 to restore it unchanged. The history guard accepts its changed dependency only for that exact path and content (`RESTORED_RESULTS` in `scripts/legal-factory.py`). The withheld results are never published; their propositions need a new review. The queue never edits propositions or results.
