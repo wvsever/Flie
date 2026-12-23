@@ -17,11 +17,21 @@ export interface AgentRow {
   readonly displayName: string;
   readonly companyPapers: boolean;
   readonly workerPapers: boolean;
-  readonly state: 'active' | 'expired' | 'revoked';
+  readonly state: 'active' | 'paused' | 'expired' | 'revoked';
+  /** The address of an assistant connected by signing in (ADR 0076); null for one with a key. */
+  readonly connectedWith: string | null;
   readonly keyExpiresAt: string;
   readonly createdByName: string;
   readonly lastUsedAt: string | null;
   readonly version: number;
+}
+
+interface AgentList {
+  readonly agents: AgentRow[];
+  /** The web address an assistant connects to. */
+  readonly address: string;
+  /** Whether an assistant may connect by signing in here. */
+  readonly signIn: boolean;
 }
 
 interface AgentWithKey {
@@ -71,7 +81,7 @@ const DEFAULT_KEY_DAYS = 90;
               (focus)="$any($event.target).select()"
             />
             <button type="button" class="btn btn-secondary" (click)="copy(shown.key)">
-              {{ copied() ? i18n.t('common.copied') : i18n.t('agents.copy') }}
+              {{ copied() === shown.key ? i18n.t('common.copied') : i18n.t('agents.copy') }}
             </button>
           </div>
         </div>
@@ -87,15 +97,17 @@ const DEFAULT_KEY_DAYS = 90;
               </div>
               @if (agent.state !== 'revoked') {
                 <div class="row-actions">
-                  <button
-                    type="button"
-                    class="btn btn-secondary"
-                    [disabled]="busy()"
-                    [attr.aria-label]="i18n.t('agents.replaceFor', { name: agent.displayName })"
-                    (click)="replace(agent)"
-                  >
-                    {{ i18n.t('agents.replace') }}
-                  </button>
+                  @if (agent.connectedWith === null) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      [attr.aria-label]="i18n.t('agents.replaceFor', { name: agent.displayName })"
+                      (click)="replace(agent)"
+                    >
+                      {{ i18n.t('agents.replace') }}
+                    </button>
+                  }
                   <button
                     type="button"
                     class="btn btn-danger"
@@ -115,6 +127,26 @@ const DEFAULT_KEY_DAYS = 90;
           }
         </ul>
       </section>
+      @if (address(); as address) {
+        <section class="card" aria-labelledby="agent-address-heading">
+          <h2 id="agent-address-heading">{{ i18n.t('agents.address') }}</h2>
+          <p>{{ i18n.t(signIn() ? 'agents.addressSignIn' : 'agents.addressKey') }}</p>
+          <div class="form-row">
+            <input
+              class="grow mono"
+              readonly
+              autocomplete="off"
+              [value]="address"
+              [attr.aria-label]="i18n.t('agents.address')"
+              (focus)="$any($event.target).select()"
+            />
+            <button type="button" class="btn btn-secondary" (click)="copy(address)">
+              {{ copied() === address ? i18n.t('common.copied') : i18n.t('agents.copyAddress') }}
+            </button>
+          </div>
+          <p class="notice">{{ i18n.t('agents.addressShared') }}</p>
+        </section>
+      }
       <form
         class="card form"
         aria-labelledby="agent-new-heading"
@@ -200,7 +232,10 @@ export class Agents implements OnInit {
   protected readonly loaded = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
-  protected readonly copied = signal(false);
+  protected readonly address = signal<string | null>(null);
+  protected readonly signIn = signal(false);
+  /** What was copied last. */
+  protected readonly copied = signal<string | null>(null);
   /** The key just made: shown once, never stored. */
   protected readonly shown = signal<{ name: string; key: string } | null>(null);
 
@@ -229,8 +264,15 @@ export class Agents implements OnInit {
       this.i18n.t(`agents.${agent.state}`),
       ...(agent.companyPapers ? [this.i18n.t('agents.company')] : []),
       ...(agent.workerPapers ? [this.i18n.t('agents.worker')] : []),
+      ...(agent.connectedWith === null
+        ? []
+        : [this.i18n.t('agents.connectedWith', { host: agent.connectedWith })]),
       ...(agent.state === 'active'
-        ? [this.i18n.t('agents.until', { date: date(agent.keyExpiresAt) })]
+        ? [
+            this.i18n.t(agent.connectedWith === null ? 'agents.until' : 'agents.connectedUntil', {
+              date: date(agent.keyExpiresAt),
+            }),
+          ]
         : []),
       agent.lastUsedAt === null
         ? this.i18n.t('agents.neverUsed')
@@ -240,12 +282,15 @@ export class Agents implements OnInit {
   }
 
   private async load(): Promise<void> {
-    this.agents.set((await this.api.get<{ agents: AgentRow[] }>('/agents')).agents);
+    const list = await this.api.get<AgentList>('/agents');
+    this.agents.set(list.agents);
+    this.address.set(list.address);
+    this.signIn.set(list.signIn);
     this.loaded.set(true);
   }
 
   private show({ agent, key }: AgentWithKey): void {
-    this.copied.set(false);
+    this.copied.set(null);
     this.shown.set(key === null ? null : { name: agent.displayName, key });
     // A repeated request: the agent was made, but the answer with its key was lost.
     if (key === null) this.error.set(this.i18n.t('agents.keyLost'));
@@ -295,10 +340,10 @@ export class Agents implements OnInit {
     });
   }
 
-  protected async copy(key: string): Promise<void> {
+  protected async copy(text: string): Promise<void> {
     try {
-      await navigator.clipboard.writeText(key);
-      this.copied.set(true);
+      await navigator.clipboard.writeText(text);
+      this.copied.set(text);
     } catch {
       // Clipboard can be blocked; the read-only field remains selectable.
     }
