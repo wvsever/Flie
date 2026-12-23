@@ -1,0 +1,78 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T11:51:40Z",
+  "executorCommit": "6f175e5a6762000c57ff8d34142bfc7a906dbfd2",
+  "requestCommit": "3c1b33e67105a1a9a9e6bb61fbdd1d24abd75ee1",
+  "resourceUsage": {
+   "processCpuNanoseconds": 19719294,
+   "processPeakRssBytes": 692764672,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 19718984,
+   "waitedChildCpuNanoseconds": 151201000,
+   "waitedChildPeakRssBytes": 692764672
+  },
+  "runAttempt": "1",
+  "runId": "51325063804",
+  "startedAt": "2026-12-23T11:51:40Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 1479,
+   "path": "responses/fr-32f904c9-f001-4358-96ed-63ef20c762a6/plan.json",
+   "sha256": "8406a8065d5e1823b399e45dbc34801ff0d738bb1cebadbbbc5d28c6cb079b6a"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-32f904c9-f001-4358-96ed-63ef20c762a6",
+ "requestSha256": "7ec2e4687190c5582eb7702b82130e77c3a4aa3cf2efb0b7577ade8ddf459a5d",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "6196cce2dcc27c2ffa6759da982929431ab1ff69a6a8feda45fae6a635eac861",
+    "id": "lk-873324c6-b57f-4bb5-bbf2-4c8f78196032",
+    "pinnedDigest": "6196cce2dcc27c2ffa6759da982929431ab1ff69a6a8feda45fae6a635eac861",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-p1002-20261214-ten: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-9b86633d220396842e4c0cf7-INITIAL_REVIEW-chatgpt-p1002-20261214-ten.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "6196cce2dcc27c2ffa6759da982929431ab1ff69a6a8feda45fae6a635eac861",
+      "id": "lk-873324c6-b57f-4bb5-bbf2-4c8f78196032"
+     }
+    ],
+    "packageId": "lp-040033e91c59aa973b512557",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-881c4feb57a64c87f59f9040"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-b26-orch",
+ "status": "OK"
+}
