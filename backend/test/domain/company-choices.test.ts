@@ -18,6 +18,7 @@ describe('company choices', () => {
       agencyAttendance: 'rsz-service',
       withholdingYears: 7,
       withholdingEvidence: 'optional',
+      paymentYears: 7,
       invoiceArchive: false,
       workerInvoiceFields: false,
       // A worker's phone shows no extra card until the company switches it on.
