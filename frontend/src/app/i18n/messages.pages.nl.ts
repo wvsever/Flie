@@ -3763,7 +3763,7 @@ export const pagesNl: PageMessages = {
   // A proposed withholding on a payment (BC34, ADR 0073).
   'withholdingProposal.title': 'Voorgestelde inhouding',
   'withholdingProposal.hint':
-    'Vul de betaling in en wat de officiële dienst toont op de dag dat je betaalt. Flie stelt de bedragen voor; jij bevestigt of wijzigt ze. Spreek ze af met je boekhouder. Er wordt niets opgeslagen, verstuurd of betaald.',
+    'Vul de betaling in en wat de officiële dienst toont op de dag dat je betaalt. Flie stelt de bedragen voor; jij bevestigt of wijzigt ze. Spreek ze af met je boekhouder. Flie verstuurt en betaalt niets, en bewaart de bedragen alleen als je de betaling vastlegt.',
   'withholdingProposal.kind': 'Wat je betaalt',
   'withholdingProposal.kind.invoice': 'Een factuur of een deel ervan',
   'withholdingProposal.kind.advance': 'Een voorschot zonder factuur',
@@ -3802,6 +3802,7 @@ export const pagesNl: PageMessages = {
   'withholdingProposal.rest':
     'Ingehouden: {withheld}. Blijft voor het bedrijf: {rest}, btw inbegrepen.',
   'withholdingProposal.download': 'Download de lijst voor je bank of boekhouder',
+  'withholdingProposal.record': 'Deze betaling vastleggen',
   'withholdingProposal.rates':
     'Tarieven versie {version}, uit teksten gelezen tot {day}. Geen specialist heeft ze gevalideerd.',
   'inventory.link': 'Alle verplichtingen en wat Flie dekt',
@@ -3883,7 +3884,7 @@ export const pagesNl: PageMessages = {
   'payments.hint':
     'Leg met de hand vast wat je bedrijf aan een ander bedrijf betaalde. Elke betaling bewaart de controle inhoudingsplicht die op die dag telde: de laatste van op of vóór die dag.',
   'payments.never':
-    'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. Deze pagina berekent geen in te houden bedrag. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
+    'Flie doet of blokkeert geen betaling en zegt nooit dat een betaling vrijgegeven is. De ingehouden bedragen zijn die welke jij invult of bevestigt. Een betaling aan een zelfstandige is een persoonsgegeven: leg alleen vast wat je bedrijf nodig heeft.',
   'payments.record': 'Een betaling vastleggen',
   'payments.recordFor': 'Betalingen aan {name}',
   'payments.correctTitle': 'Een betaling verbeteren',
@@ -3892,6 +3893,12 @@ export const pagesNl: PageMessages = {
   'payments.amountHint': 'Wat dit bedrijf ontving, zonder wat je inhield. Bijvoorbeeld 1250,50.',
   'payments.zeroHint': 'Vul 0 in als deze betaling niet gebeurde.',
   'payments.invoice': 'Factuurreferentie (optioneel)',
+  'payments.withheldTitle': 'Bedragen die je inhield (€, optioneel)',
+  'payments.withheldHint':
+    'Wat je van deze betaling inhield en aan de overheid betaalde. Laat de drie velden leeg als je dit niet wilt vastleggen; vul 0 in als je niets inhield.',
+  'payments.withheldPart': '{name}: {amount}',
+  'payments.withheldShown': 'Ingehouden: {parts}',
+  'payments.withheldNone': 'Niets ingehouden',
   'payments.save': 'Betaling bewaren',
   'payments.cancel': 'Verbetering annuleren',
   'payments.saved': 'Betaling bewaard.',

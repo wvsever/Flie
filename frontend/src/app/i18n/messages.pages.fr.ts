@@ -3802,7 +3802,7 @@ export const pagesFr: PageMessages = {
   // A proposed withholding on a payment (BC34, ADR 0073).
   'withholdingProposal.title': 'Retenue proposée',
   'withholdingProposal.hint':
-    'Indiquez le paiement et ce que le service officiel affiche le jour où vous payez. Flie propose les montants ; vous les confirmez ou les modifiez. Convenez-en avec votre comptable. Rien n’est enregistré, envoyé ni payé.',
+    'Indiquez le paiement et ce que le service officiel affiche le jour où vous payez. Flie propose les montants ; vous les confirmez ou les modifiez. Convenez-en avec votre comptable. Flie n’envoie et ne paie rien, et ne conserve les montants que si vous enregistrez le paiement.',
   'withholdingProposal.kind': 'Ce que vous payez',
   'withholdingProposal.kind.invoice': 'Une facture, ou une partie',
   'withholdingProposal.kind.advance': 'Un acompte sans facture',
@@ -3842,6 +3842,7 @@ export const pagesFr: PageMessages = {
   'withholdingProposal.rest':
     'Retenu : {withheld}. Reste pour l’entreprise : {rest}, TVA comprise.',
   'withholdingProposal.download': 'Télécharger la liste pour votre banque ou comptable',
+  'withholdingProposal.record': 'Enregistrer ce paiement',
   'withholdingProposal.rates':
     'Taux version {version}, d’après des textes lus jusqu’au {day}. Aucun spécialiste ne les a validés.',
   'inventory.link': 'Toutes les obligations et ce que Flie couvre',
@@ -3924,7 +3925,7 @@ export const pagesFr: PageMessages = {
   'payments.hint':
     'Enregistrez à la main ce que votre entreprise a payé à une autre. Chaque paiement garde le contrôle de retenue qui comptait ce jour-là : le dernier fait ce jour ou avant.',
   'payments.never':
-    'Flie n’effectue ni ne bloque aucun paiement et ne dit jamais qu’un paiement est autorisé. Cette page ne calcule aucun montant à retenir. Un paiement à un indépendant est une donnée personnelle : n’enregistrez que ce dont votre entreprise a besoin.',
+    'Flie n’effectue ni ne bloque aucun paiement et ne dit jamais qu’un paiement est autorisé. Les montants retenus sont ceux que vous indiquez ou confirmez. Un paiement à un indépendant est une donnée personnelle : n’enregistrez que ce dont votre entreprise a besoin.',
   'payments.record': 'Enregistrer un paiement',
   'payments.recordFor': 'Paiements à {name}',
   'payments.correctTitle': 'Corriger un paiement',
@@ -3934,6 +3935,12 @@ export const pagesFr: PageMessages = {
     'Ce que cette entreprise a reçu, sans les montants retenus. Par exemple 1250,50.',
   'payments.zeroHint': 'Indiquez 0 si ce paiement n’a pas eu lieu.',
   'payments.invoice': 'Référence de la facture (facultatif)',
+  'payments.withheldTitle': 'Montants retenus (€, facultatif)',
+  'payments.withheldHint':
+    'Ce que vous avez retenu sur ce paiement et versé à l’administration. Laissez les trois champs vides si vous ne voulez pas l’enregistrer ; indiquez 0 si vous n’avez rien retenu.',
+  'payments.withheldPart': '{name} : {amount}',
+  'payments.withheldShown': 'Retenu : {parts}',
+  'payments.withheldNone': 'Rien n’a été retenu',
   'payments.save': 'Enregistrer le paiement',
   'payments.cancel': 'Annuler la correction',
   'payments.saved': 'Paiement enregistré.',

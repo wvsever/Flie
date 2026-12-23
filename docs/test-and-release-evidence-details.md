@@ -2702,3 +2702,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Screen:** `frontend/src/app/pages/project-certificates.spec.ts`: the three states, recording, removing and a kind just taken.
 - **Browser:** `tests/e2e/project-certificates.spec.ts` on desktop and mobile, with Axe and keyboard focus.
 - **Not covered:** a specialist's or a native speaker's review.
+
+## EV-f39a1703-5352-4abb-9585-7ed54dee8607
+
+**Withheld amounts saved with a payment (BC34)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, migration 0113. Hosted CI for the pull request is the authoritative result.
+
+- **Server:** `counterparty-payments.test.ts` and `counterparty-payments-api.test.ts`: amounts kept with each revision, none recorded, incomplete or impossible amounts refused, and none on a payment that was not made.
+- **Screens and file:** `counterparty-payments.spec.ts` and `withholding-proposal.spec.ts`: entered by hand, carried over from the proposal once and only for the same company, prefilled in a correction, and in the CSV.
+- **Browser:** `tests/e2e/withholding-checks.spec.ts`: from the proposal to the saved payment, on desktop and mobile.
+- **Not covered:** a specialist's or a native speaker's review.

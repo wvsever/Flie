@@ -3699,7 +3699,7 @@ export const pagesEn = {
   // A proposed withholding on a payment (BC34, ADR 0073).
   'withholdingProposal.title': 'Proposed withholding',
   'withholdingProposal.hint':
-    'Fill in the payment and what the official service shows on the day you pay. Flie proposes the amounts; you confirm or change them. Agree them with your accountant. Nothing is saved, sent or paid.',
+    'Fill in the payment and what the official service shows on the day you pay. Flie proposes the amounts; you confirm or change them. Agree them with your accountant. Flie sends and pays nothing, and saves the amounts only if you record the payment.',
   'withholdingProposal.kind': 'What you pay',
   'withholdingProposal.kind.invoice': 'An invoice, or part of one',
   'withholdingProposal.kind.advance': 'An advance without an invoice',
@@ -3737,6 +3737,7 @@ export const pagesEn = {
     'Fill in each amount to withhold; together they can’t be more than the payment without VAT.',
   'withholdingProposal.rest': 'Withheld: {withheld}. Left for the company: {rest}, VAT included.',
   'withholdingProposal.download': 'Download the list for your bank or accountant',
+  'withholdingProposal.record': 'Record this payment',
   'withholdingProposal.rates':
     'Rates version {version}, from texts read up to {day}. No specialist has validated them.',
   'inventory.link': 'All obligations and what Flie covers',
@@ -3818,7 +3819,7 @@ export const pagesEn = {
   'payments.hint':
     'Record what your company paid a company, by hand. Each payment keeps the withholding check that counted on that day: the latest one made on or before it.',
   'payments.never':
-    'Flie makes and blocks no payment and never says one is cleared. This page computes no amount to withhold. A payment to a self-employed person is personal data: record only what your company needs.',
+    'Flie makes and blocks no payment and never says one is cleared. The amounts withheld are the ones you enter or confirm. A payment to a self-employed person is personal data: record only what your company needs.',
   'payments.record': 'Record a payment',
   'payments.recordFor': 'Payments to {name}',
   'payments.correctTitle': 'Correct a payment',
@@ -3828,6 +3829,12 @@ export const pagesEn = {
     'What this company received, without any amount you withheld. For example 1250.50.',
   'payments.zeroHint': 'Enter 0 if this payment was not made.',
   'payments.invoice': 'Invoice reference (optional)',
+  'payments.withheldTitle': 'Amounts you withheld (€, optional)',
+  'payments.withheldHint':
+    'What you withheld from this payment and paid to the authority instead. Leave all three empty if you do not want to record it; enter 0 if you withheld nothing.',
+  'payments.withheldPart': '{name}: {amount}',
+  'payments.withheldShown': 'Withheld: {parts}',
+  'payments.withheldNone': 'Nothing withheld',
   'payments.save': 'Save the payment',
   'payments.cancel': 'Cancel the correction',
   'payments.saved': 'Payment saved.',

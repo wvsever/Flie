@@ -1,4 +1,8 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { PaymentDrafts } from '../shared/payment-draft';
 import { settle } from '../testing/settle';
 import { WithholdingProposal } from './withholding-proposal';
 
@@ -7,6 +11,9 @@ describe('WithholdingProposal (BC34, ADR 0073)', () => {
   let root: HTMLElement;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
     fixture = TestBed.createComponent(WithholdingProposal);
     fixture.componentRef.setInput('companyNumber', '0417497106');
     fixture.componentRef.setInput('companyName', 'Facades Example (synthetic)');
@@ -44,6 +51,30 @@ describe('WithholdingProposal (BC34, ADR 0073)', () => {
     expect(text('[data-line="rsz"]')).toContain('35% without VAT. Act of 27 June 1969, art. 30bis');
     // Below 7,143 euro no certificate is asked.
     expect(root.querySelector('#certificate-debt-rsz')).toBeNull();
+  });
+
+  it('takes the confirmed amounts to the payments page, but not for a later day', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    await fill('proposal-invoice', '1000');
+    await fill('proposal-payment', '1000');
+    await tick(0);
+    const button = (): HTMLButtonElement | undefined =>
+      [...root.querySelectorAll('button')].find((b) =>
+        b.textContent.includes('Record this payment'),
+      );
+    button()?.click();
+    expect(navigate).toHaveBeenCalledWith(['/withholding-checks/payments'], {
+      queryParams: { number: '0417497106' },
+    });
+    expect(TestBed.inject(PaymentDrafts).take()).toMatchObject({
+      companyNumber: '0417497106',
+      paidOn: '2026-12-23',
+      amountCents: 65_000,
+      withheld: { rszCents: 35_000, taxCents: 0, rsvzCents: 0 },
+    });
+    fixture.componentRef.setInput('paymentDay', '2999-01-01');
+    await settle(fixture);
+    expect(button()).toBeUndefined();
   });
 
   it('keeps a changed amount until the payment changes, and refuses more than the payment', async () => {

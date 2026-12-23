@@ -2533,6 +2533,8 @@ async function counterpartyPayments(): Promise<{ payments: number; corrected: nu
     paidOn: daysAgo(20),
     amountCents: 196_500,
     invoiceReference: 'SYNTH-GEVEL-0001',
+    // 35% and 15% of an invented €3,930 without VAT (BC34); the VAT is under reverse charge.
+    withheld: { rszCents: 137_550, taxCents: 58_950, rsvzCents: 0 },
   });
   const { companies } = await api<{ companies: { payments: number }[] }>(
     'admin',

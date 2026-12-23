@@ -8509,6 +8509,12 @@ paths:
                 paidOn: { type: string, format: date }
                 amountCents: { type: integer, minimum: 0, maximum: 10000000000 }
                 invoiceReference: { type: [string, 'null'], maxLength: 100 }
+                withheld:
+                  description: >-
+                    What was withheld (BC34). Null records nothing about it; it must be null when amountCents is 0.
+                  oneOf:
+                    - { $ref: '#/components/schemas/WithheldAmounts' }
+                    - { type: 'null' }
                 corrects:
                   type: [object, 'null']
                   required: [paymentId, revision]
@@ -12418,6 +12424,16 @@ components:
         attempts: { type: integer, minimum: 1 }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
+    WithheldAmounts:
+      type: object
+      description: >-
+        The amounts the office withheld from a payment, per debt, in euro cents (BC34, ADR 0073
+        amendment). Flie withholds and pays nothing.
+      required: [rszCents, taxCents, rsvzCents]
+      properties:
+        rszCents: { type: integer, minimum: 0, maximum: 10000000000 }
+        taxCents: { type: integer, minimum: 0, maximum: 10000000000 }
+        rsvzCents: { type: integer, minimum: 0, maximum: 10000000000 }
     CounterpartyPaymentEntry:
       type: object
       required:
@@ -12429,6 +12445,7 @@ components:
           paidOn,
           amountCents,
           invoiceReference,
+          withheld,
           check,
           recordedBy,
           recordedByName,
@@ -12442,6 +12459,10 @@ components:
         paidOn: { type: string, format: date }
         amountCents: { type: integer, minimum: 0, description: 0 when the payment was not made. }
         invoiceReference: { type: [string, 'null'] }
+        withheld:
+          oneOf:
+            - { $ref: '#/components/schemas/WithheldAmounts' }
+            - { type: 'null' }
         check:
           type: [object, 'null']
           description: The latest check consulted on or before paidOn when this entry was recorded.

@@ -115,7 +115,7 @@ test('a check names the project it is for, filled in from the link, and is advis
   await expect(advice).toHaveCount(0);
 });
 
-test('before a payment, the office sees what its checks say about the day it pays, and nothing is saved', async ({
+test('before a payment, the office sees what its checks say about the day it pays, and saves only the payment it records', async ({
   page,
 }) => {
   // BC3, ADR 0053: advice in the browser from the recorded checks; no block.
@@ -199,6 +199,23 @@ test('before a payment, the office sees what its checks say about the day it pay
   await expect(
     page.getByRole('region', { name: `Paying ${name}` }).locator('[data-advice="obligation"]'),
   ).toBeVisible();
+
+  // The confirmed amounts are taken to the payments page, where the office saves them.
+  await proposal.getByLabel('Invoice number (optional)').fill('SYNTH-INV-2');
+  await proposal.getByLabel('Whole invoice, without VAT').fill('1000');
+  await proposal.getByLabel('This payment, without VAT').fill('1000');
+  await proposal.getByLabel('Social debts (RSZ)', { exact: true }).check();
+  await proposal.getByRole('button', { name: 'Record this payment' }).click();
+  await expect(page).toHaveURL(/\/withholding-checks\/payments\?number=\d{10}$/);
+  const record = page.getByRole('form', { name: 'Record a payment' });
+  await expect(record.getByLabel('Amount paid (€)')).toHaveValue('650.00');
+  await expect(record.getByLabel('Invoice reference (optional)')).toHaveValue('SYNTH-INV-2');
+  await expect(record.getByLabel('Social debts (RSZ)')).toHaveValue('350.00');
+  await expectNoAxeViolations(page);
+  await record.getByRole('button', { name: 'Save the payment' }).click();
+  await expect(
+    page.getByRole('region', { name: `Payments to ${name}` }).locator('[data-withheld]'),
+  ).toHaveText('Withheld: Social debts (RSZ): €350.00');
 });
 
 test('the office records a payment, corrects it, downloads the CSV and deletes it on request', async ({
