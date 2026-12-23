@@ -1,0 +1,949 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-43a274ae-00e3-4492-8d83-8c05c2c34b6e",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1071,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-8e09609e22f7115d53809a94",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+      "startedAt": "2026-12-23T19:35:10Z",
+      "completedAt": "2026-12-23T19:45:56Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-permit-decree-2014",
+          "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+        }
+      ],
+      "assigned": [
+        "lk-049eff59-18f7-46dc-a9b6-038018acc777",
+        "lk-080d82a9-833a-4715-8a10-2d88d13eda66",
+        "lk-094b16cf-3765-4d54-9197-718ba89652df",
+        "lk-1e16879b-8a51-4bcd-9cb8-2f1d6bc08684",
+        "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+        "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+        "lk-8d1905c8-ea5a-4e4a-84d3-33793b6eac6d",
+        "lk-910f502f-5d67-4930-a03c-85dcdc6a481b",
+        "lk-93589747-222b-4e1c-96c3-a6e0718c930f",
+        "lk-95df0a2e-0e40-435f-a276-1c1d9bb3726c",
+        "lk-c2687d0a-492a-4e32-97b2-782ba483e9da"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-049eff59-18f7-46dc-a9b6-038018acc777",
+          "inputSha256": "40b159cb70e21800528a48e83725a4064e4b3cc30bc72cec59b3961b75867a7b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "explanation": "The timing entry states the installation deadline of Rainwater Regulation 2023 art. 5 (install and take into use the tank or facility at the latest when the covered construction or paving is taken into use, and keep it in use), which is a separate substantive rule with a different trigger from the form declaration that is the action; it is correctly sourced but not a time element of signing the declaration.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e5",
+                "e9"
+              ],
+              "proposedCorrection": "Keep the art. 5 deadline as context in a limitation or in a separate record on art. 5, or say expressly that it times the installation and not the declaration.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-212daf195571fd61271f5526",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-23bd28b35633b3b2a8129220",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58196b2bd8e7347c458c3990",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3b325da54cf5b29399eb0f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-77c0ef9e8592b31b2bf060e3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a7a414670d1896b5cdad735",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Environmental Permit Decree of 25 April 2014 and the article of the Omgevingsvergunningsbesluit that makes addendum B25a a required part of the file were not read; not material to the content of the declaration."
+          ],
+          "attestation": {
+            "propositionSha256": "40b159cb70e21800528a48e83725a4064e4b3cc30bc72cec59b3961b75867a7b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applicants and notifiers of Flemish urban-development acts, typically with their contractor, use addendum B25a of the Omgevingsvergunningsbesluit.",
+            "blind": true
+          },
+          "notes": "Checked against Codex item 1534814 (form annex, from 1 December 2025, no end date; no later item contains addendum B25a) and Rainwater Regulation 2023 art. 5 (from 2 October 2023, open). Limitations describe an earlier improvement on a previous digest; no conclusion on this digest was seen. No other ACTIVE record states this declaration."
+        },
+        {
+          "propositionId": "lk-080d82a9-833a-4715-8a10-2d88d13eda66",
+          "inputSha256": "71efdd66fa410668811fbd90e31a761e78454ca0c175d89fa5881e293cc90035",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-83c67ba6d43ea239a9150349",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ea842eab46bdcc3baf1bc11",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3b8bd9b46aa3b76dba20ca20",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Art. 46 of the Environmental Permit Decree of 25 April 2014 was not read (the record bounds this)."
+          ],
+          "attestation": {
+            "propositionSha256": "71efdd66fa410668811fbd90e31a761e78454ca0c175d89fa5881e293cc90035",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company or its client applying for an environmental permit under the simplified procedure in Flanders is the applicant concerned.",
+            "blind": false
+          },
+          "notes": "Art. 84 is the only archived version (1283700, from 23 February 2017, no end date). Second paragraph quoted exactly; the first paragraph is excluded. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-094b16cf-3765-4d54-9197-718ba89652df",
+          "inputSha256": "5eddcc10031ff152f33ec5e7b4a43d2cc36e0c4b756c354814240fa30b7f0271",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The actor text adds that in practice the building owner is often assisted by a contractor or architect placing the poster; art. 20 names only the applicant (vergunningsaanvrager) and no archived text supports the practice statement.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e2",
+                "e5"
+              ],
+              "proposedCorrection": "Drop the practice clause from the actor or move it to a limitation marked as non-legal context.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e313a34afdb0ca8fb67069d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3fe5fa88679354ee7ccc497d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-811dad4af07d3bea43a88ce4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-124b06157e6f0ad1d9dcaf17",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-11c668eb2968b13daa032291",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-65e10b08c4ee354c1f1947c2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0791e2afb41eac631eca06a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-15669fa538a338555791d202",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3969f3eee05d7e7949b87027",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "5eddcc10031ff152f33ec5e7b4a43d2cc36e0c4b756c354814240fa30b7f0271",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Permit applicants, often assisted by their contractor on site, must post the public-inquiry poster for Flemish environmental-permit applications subject to a public inquiry.",
+            "blind": false
+          },
+          "notes": "Art. 20 version 1283635 (from 23 February 2017) is the only archived version, open-ended; arts. 16 and 18 also open. The A3-on-A2 statement is correctly given as the non-binding explanatory report reading; the mobile-installation exception follows art. 16, fourth paragraph. No duplicate ACTIVE record (art. 59 decision poster lk-795e0b5b is a separate rule)."
+        },
+        {
+          "propositionId": "lk-1e16879b-8a51-4bcd-9cb8-2f1d6bc08684",
+          "inputSha256": "35243f309b4d6b020a1c9403c2071e92cc9d71573c9f407039399f1813f17483",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "The record says art. 17, \u00a7\u00a7 3 and 4, of the decree of 25 April 2014 were not read, but they are archived (flemish-permit-decree-2014, version 1382418 from 1 September 2019): the simplified procedure does not apply to projects whose application must include an EIA, a safety report or an appropriate assessment, nor to projects needing a municipal-council decision on a municipal road under art. 31. Stating them would complete the consequence sentence.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the not-read limitation by the content of art. 17, \u00a7\u00a7 3 and 4, of the decree of 25 April 2014 (flemish-permit-decree-2014, p-20818f5d529b7a4d6e4fe6bc and p-d404a2c2e05d2279ac855364), or leave the consequence to lk-f3d8d795 only.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6f225306456045a321d9def3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-15669fa538a338555791d202",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a39630564231c3c48a68b3d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-69895b3f44ba44374f4103b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f3c4c9293170448c0da47777",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46771a9dc3f2b05ce4723aa3",
+              "outcome": "CONTEXT_ONLY",
+              "note": "flemish-permit-decree-2014 art. 17 \u00a7 1"
+            },
+            {
+              "passageId": "p-ce3621ff4b2c0a36eec7c686",
+              "outcome": "CONTEXT_ONLY",
+              "note": "flemish-permit-decree-2014 art. 17 \u00a7 2"
+            },
+            {
+              "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+              "outcome": "CONTEXT_ONLY",
+              "note": "flemish-permit-decree-2014 art. 17 \u00a7 3"
+            },
+            {
+              "passageId": "p-d404a2c2e05d2279ac855364",
+              "outcome": "CONTEXT_ONLY",
+              "note": "flemish-permit-decree-2014 art. 17 \u00a7 4"
+            }
+          ],
+          "unreadSources": [
+            "DABM art. 5.1.1 and the VLAREM I classification list were not read; they matter only for applying the definition to a given installation."
+          ],
+          "attestation": {
+            "propositionSha256": "35243f309b4d6b020a1c9403c2071e92cc9d71573c9f407039399f1813f17483",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Art. 12 version 1283627 (from 23 February 2017, open) and art. 11 version 1406270 (from 23 October 2020, open) checked; the definition and the four deemed-significant cases are quoted exactly. No duplicate ACTIVE record; lk-f3d8d795 covers art. 11 and is cross-referenced."
+        },
+        {
+          "propositionId": "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+          "inputSha256": "ef2b5995c405c564bd7bc0e3d364a24e688ad514c5fd96bc572d2665b4368159",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-5e852954790032a399c3d2f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-32e33dc16e3d55ae29dc54c0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4fca4e60d9b76ab34f1a436",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7586c4a72d68980d67d91330",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a1b569eaf483168d9cd65c91",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-413f6dff82de3eb96e2d2524",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-db62df27f549c3d1595f9a97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7ca809d0683194046d32f895",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c0164bf024c85d4d3b0c00c9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f9552c33c2fc2862b760b576",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d7a4fccf269555d4f8f83cd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03c47f66de1acf65fdf8a19a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f0429990d80e1b406a810b27",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5f92665e9bd4c39ee58ae73",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b41d391572d3f468a95d5425",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fff6dbcbbd1b6f0504f76b6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f5e1dfb8ffe3504d59ace167",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b64ca42d38b6b67f6895f3df",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc44b9d31c668224be67d042",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-60d43bc6973bd5f55f1a3a30",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b1ebeed58d3a71c17d879b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-598982f71e4140d4a06dc4f5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 1.4"
+            },
+            {
+              "passageId": "p-0c8063a1ad7f92270adf7575",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 1.5"
+            },
+            {
+              "passageId": "p-ba59975285746dbdc3d93c41",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 1.6"
+            }
+          ],
+          "unreadSources": [
+            "VCRO art. 4.4.1, \u00a7 3 and art. 1.1.3, \u00a7 2, 46\u00b0, of the Integrated Water Policy Decree were not read; the record bounds this."
+          ],
+          "attestation": {
+            "propositionSha256": "ef2b5995c405c564bd7bc0e3d364a24e688ad514c5fd96bc572d2665b4368159",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies and building owners relying on any exemption of the Flemish permit-free acts decree are bound by these general limits.",
+            "blind": false
+          },
+          "notes": "Arts. 1.2 to 1.6 checked in Justel and in the Codex versions (1278933, 1285442, 1354741, 1299054, 1512635; all open-ended); the art. 1.3 Justel misplacement is correctly resolved by the Codex text and both amending articles. The record joins five general limits with one consequence (the exemptions do not apply); the non-split is explained as the companion scope record and is accepted. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+          "inputSha256": "22b87b5d35f1b7416ca4dfbd879c93665a9f97502b66dc032c283580109f75fe",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The limitation names lk-ee178905-8769-4ce3-8812-a3e4156cf2e5 as the companion proposition on art. 7.1, but that record is SPLIT; the ACTIVE successors are lk-01c1d237-09a3-4152-9eee-3e3420ac79cd (art. 7.1, first paragraph) and lk-d1a78b41-8337-430f-99a5-f24cccc2fe61 (art. 7.1, second paragraph).",
+              "resolution": "OPEN",
+              "proposedCorrection": "Point the limitation to the two successor records.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ed5e1ae7866cf652e1b9ccb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d99b55289ffa103f47c16146",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-415c8a8feaa7de46905f3b29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8875e1801c927d596c64b197",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc97b77cfc8a04a3df02d513",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5e852954790032a399c3d2f7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-261f462533f1b4e97905c671",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cbd7e860d2a5a3d63def2606",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-18adde10734ce595d8e147f5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f0429990d80e1b406a810b27",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 7.2"
+            },
+            {
+              "passageId": "p-427aa42350050312011d13eb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 1.1"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "22b87b5d35f1b7416ca4dfbd879c93665a9f97502b66dc032c283580109f75fe",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors placing temporary constructions (site units, tents) in Flanders may rely on this exemption when its conditions are met.",
+            "blind": false
+          },
+          "notes": "Art. 7.2 Codex version 1285453 (from 23 February 2017, open) matches the Justel text; art. 1.1, 4\u00b0 in Codex version 1539331 (from 1 March 2026) keeps the property definition; art. 1.1 does not define spatially vulnerable areas, so the VCRO reading is correctly labelled. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-8d1905c8-ea5a-4e4a-84d3-33793b6eac6d",
+          "inputSha256": "0885a92b221a81b4092b803cb553905a9a23ca51ccba36f6f7e37845c3d9969c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-4a670db8708e3fb17d08efb8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a81824dcea2fa57d8d5fe02",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-881f420ca36d5cf9967370da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e88c1571299869c1bd31f039",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-43a2c3799b69fe5f7930a825",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9394f3dcd2d465bc22b58fdc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-87fd1d1174fb9dab07442b57",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63fd265cf3468851b75d0c71",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ec79adfa2d6eab029f540493",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-956f8099e695859204a9cc85",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex copy 2026-12-13, heading of art. 4.4.7.2.3"
+            },
+            {
+              "passageId": "p-8dc8e2bd37f276f9b1c4456c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex copy 2026-12-13, text of art. 4.4.7.2.3 (indexed under 4.4.7.2.4)"
+            },
+            {
+              "passageId": "p-be980b3ae35cb4e9833397d9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex copy 2026-12-13, art. 4.4.7.2.4"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-5123126d-fcac-4e8b-bc2e-dffc8ee28213": "23b6701a0d84f7fff32f0758afcb9208668b0ad3c77a5fa7acbcc1c11ac7a4a9"
+          },
+          "attestation": {
+            "propositionSha256": "0885a92b221a81b4092b803cb553905a9a23ca51ccba36f6f7e37845c3d9969c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Arts. 4.4.7.2.4 (from 1 October 2019), 4.4.7.2.3 (from 23 February 2017) and 4.4.7.1.1 (from 19 April 2013) checked in the Codex copy of 13 December 2026, open-ended; the industrial-emissions amendment decree of 1 October 2026 amends art. 4.4.7.2.10, not these. Dependency lk-5123126d read; its digest recomputed with legal-review.py proposition_digest at the base commit. Not a duplicate of lk-5123126d (scope rule versus the record-keeping duty)."
+        },
+        {
+          "propositionId": "lk-910f502f-5d67-4930-a03c-85dcdc6a481b",
+          "inputSha256": "0b15b588a7240da3e17fa69337f1675cfe7fc5c5d3142df29474a005055b3609",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Art. 6.5.7.1 of the same chapter 6.5 (version from 1 January 2025, open-ended in the Codex copy of 13 December 2026) provides that, without prejudice to the other provisions of the chapter, the chapter's prohibition and distance rules and its construction and installation methods do not apply to existing tanks, i.e. tanks first filled before 1 August 1995, and that a replacement tank must comply. Art. 6.5.2.1 lists the permitted above-ground tank types (materials, pressure-tested plastics, accepted alternative systems), which is a construction requirement; the record states it as applying to every chapter 6.5 above-ground tank without this transitional exception, which materially changes its scope for older dwellings. The companion record on art. 6.5.2.2 (lk-9fdbc1e4) already states the art. 6.5.7.1 rule.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add an exception: by art. 6.5.7.1 (p-ad2057b3fb29f367f1e29850; Codex copy p-4b6ed137effd4bbebb26293e) the tank-type requirement does not apply to existing tanks first filled before 1 August 1995, but a replacement tank must meet it; whether art. 6.5.2.1 is a construction method within art. 6.5.7.1 is the reading also used for art. 6.5.2.2.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/7",
+              "explanation": "The improvement limitation says the water-catchment reservation states the type I rule with evidence e16 and e17, but the record has no e17; the type I rule is carried by e15 and e16.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e15",
+                "e16"
+              ],
+              "proposedCorrection": "Correct the evidence reference to e15 and e16.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c5f4b7eabea63239b772b123",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2b6f00368beb26670be05275",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-de8440efc0ed7a8a85333b39",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03e73f6c3f5f174fa8148992",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0f774482b41e248fe316019b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-28bbdbf39532d9e4451d2714",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a9bf651e42ad60929745d4da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-eebc543041c06a7aaa448dce",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-979e99f35465cf5f126c90a1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cffc124eaa6637b16eef6c5a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-91403191b54437be8b997a28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d55bf7c4a66ae024c0ecbe42",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d00e896e3ab464ce1ecc982d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a9209bfe4a3b843a56a674a7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5c83d20e92824fc138baf3ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6dfefa481af95077a88b2796",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dc8f97b9824d5261ebc0ba88",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c23db7b867ae67cb3117ef2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad2057b3fb29f367f1e29850",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 6.5.7.1, basis of finding f1"
+            },
+            {
+              "passageId": "p-4b6ed137effd4bbebb26293e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex copy 2026-12-13 art. 6.5.7.1"
+            },
+            {
+              "passageId": "p-12967bd428d69a3270de0d25",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex copy 2026-12-13 art. 6.5.2.1"
+            }
+          ],
+          "unreadSources": [
+            "Delineation decisions and maps of water-catchment areas and protection zones are not archived; the record bounds this."
+          ],
+          "attestation": {
+            "propositionSha256": "0b15b588a7240da3e17fa69337f1675cfe7fc5c5d3142df29474a005055b3609",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Art. 6.5.2.1 (from 20 September 2013) and art. 6.5.1.1 (from 1 January 2025) checked in the Codex copy of 13 December 2026, open-ended; water-catchment decree arts. 2 to 4 and list I checked. No duplicate ACTIVE record (lk-9fdbc1e4 covers art. 6.5.2.2, lk-e6206e3f art. 6.5.3.1)."
+        },
+        {
+          "propositionId": "lk-93589747-222b-4e1c-96c3-a6e0718c930f",
+          "inputSha256": "78354520623461baa786c9dac1a7b8799eee97a8a742d05149497774e92d999c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-38712ff1d1888cf6e9c0c7f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5727c4816cc103089e9f2a2c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c1820457c7641312c85cab86",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-085f82ec373050ef6fec98f5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-06ff185623b00c193c398d18",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f8087dcd65b95b70472648a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1bbe4a3d0b85997d8d9927e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5e7fcaf9ca0561c8fe65d511",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex copy 2026-12-13 art. 5.6.1.3.14"
+            },
+            {
+              "passageId": "p-201905f211fadb5043ece27a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex copy 2026-12-13 art. 5.6.1.3.17"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "78354520623461baa786c9dac1a7b8799eee97a8a742d05149497774e92d999c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "notes": "Art. 5.6.1.3.14 (from 1 January 2025) checked in full in the Codex copy of 13 December 2026, open-ended; transitional arts. 5.6.1.3.17 and 5.6.1.3.18 read and their first-inspection dates are past. The intervals, the limited-inspection-only categories and the \u00a74 deviation are stated exactly. No duplicate ACTIVE record (lk-20dd1b6f is the parallel rule for dangerous liquids, art. 5.17.4.3.16). Limitations describe an improvement on a previous digest; no conclusion on this digest was seen."
+        },
+        {
+          "propositionId": "lk-95df0a2e-0e40-435f-a276-1c1d9bb3726c",
+          "inputSha256": "3c5ea31bb36e13a0f948ba2a3882b36529635a35f0fae8b06152cc6e7489ae28",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f9a8256f1287253ae89bd351",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-31a9b1f7cc90ed2b6bcf7077",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-290828fc9f7061f4ff54a415",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f5d8e3da607c1b7aa02d0740",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1b3baec7ac5ac4e19fad4614",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c1df3e74eae1355ec5fdc61",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fd93bcee6c371474c714f946",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dffde2ef1225cdc00b7a3de4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3bb15fa879f5f8c67804c15e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-17cf42dd3bf93ad30592b222",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-74a27d9d46563458b224dda1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4eedb8a127291e7d94c33c59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4bf4b06b5480e65b89710d1e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-13f7484cf3f6215e8987e104",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-adc21ca0ac2d4ca8a4fc0c2c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79763a97e0243d22d1ccc04c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c7f5aa1adbf73d8e8e7bd4da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e07083c122ce08a951e49c8b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex copy 2026-12-13 art. 2.5.1.1"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "3c5ea31bb36e13a0f948ba2a3882b36529635a35f0fae8b06152cc6e7489ae28",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_CHECKED",
+            "blind": false
+          },
+          "notes": "Annex 2.5.2 (from 1 January 2024), art. 2.5.1.1 (from 11 December 2026) and art. 2.5.1.2 (from 4 October 2014) checked in the Codex copy of 13 December 2026; the air-quality amendment decree of 1 October 2026 does not amend annex 2.5.2. Values, averaging periods, methods and the protection-zone rule match. No duplicate ACTIVE record."
+        },
+        {
+          "propositionId": "lk-c2687d0a-492a-4e32-97b2-782ba483e9da",
+          "inputSha256": "8b29b2b15d7766989aaf1c385fb50fd435e1a7097904b51741ee94b1f450e984",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-477e9be3f82bd2897ab5a1a6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f52c36f1694baf6daa770830",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0b1acf7eddd53505303ef8b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aa137cd6d2f0c5231ed05703",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f3dd292e2fedd6f569638292",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c76b5aa119c5162bef01dd2b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1b0e006bf276bf16a4b3df62",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-261f462533f1b4e97905c671",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cbd7e860d2a5a3d63def2606",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-18adde10734ce595d8e147f5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b541768d2287376dc4b720b1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 8.1"
+            },
+            {
+              "passageId": "p-0c5037e404305ffe199b0c98",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Codex art. 8.2"
+            }
+          ],
+          "attestation": {
+            "propositionSha256": "8b29b2b15d7766989aaf1c385fb50fd435e1a7097904b51741ee94b1f450e984",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors re-arranging listed utility, sports, park or railway sites in Flanders may rely on this exemption when its conditions are met.",
+            "blind": false
+          },
+          "notes": "Arts. 8.1 (Codex 1539383) and 8.2 (Codex 1539387), both from 1 March 2026 and open-ended, match the Justel text; art. 16 of the decree of 6 February 2026 confirms the 100 m2/40 m2 limits and new item 4. The list and conditions are one exemption. No duplicate ACTIVE record."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 13.2,
+          "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 4.0,
+          "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1"
+        }
+      ],
+      "notes": "Blind attestation false for the members listed in knownReviewExposure. Laws verified against the archived binding texts at the base commit; one MAJOR finding (lk-910f502f, missing art. 6.5.7.1 existing-tank exception)."
+    }
+  },
+  "baseCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+  "createdAt": "2026-12-23T19:46:16Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
