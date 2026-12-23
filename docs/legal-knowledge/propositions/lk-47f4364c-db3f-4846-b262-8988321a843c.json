@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-47f4364c-db3f-4846-b262-8988321a843c",
   "kind": "obligation",
   "title": "Registration on construction sites at each arrival and departure, with own means when the social security online application is used (Programme Act 2026, art. 127)",
@@ -8,7 +8,7 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Art. 127 amends art. 31sexies: the words 'en dagelijks' (and daily) are deleted from § 1 and § 1 is completed with 'bij elke aankomst en vertrek' (at each arrival and departure), so registration moves from a daily registration to a registration at every arrival and every departure.",
+    "text": "Art. 127 amends art. 31sexies: the words 'en dagelijks' (and daily) are deleted from § 1 and § 1 is completed with 'bij elke aankomst en vertrek' (at each arrival and departure), so registration moves from a daily registration to a registration at every arrival and every departure. Art. 127, 4° also repeals § 3 of art. 31sexies (its former content is not in this source); that removes a provision and creates no exception to the registration duty.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
@@ -17,16 +17,11 @@
       "evidenceIds": ["e2"]
     }
   ],
-  "exceptions": [
-    {
-      "text": "Art. 127, 4°, repeals § 3 of art. 31sexies; the content of the repealed § 3 is not in this source.",
-      "evidenceIds": ["e1"]
-    }
-  ],
+  "exceptions": [],
   "timing": [
     {
-      "text": "Section 1 (arts. 124 to 129) enters into force on a date set by the King and at the latest on 1 January 2027.",
-      "evidenceIds": ["e3"]
+      "text": "Art. 127 applies from 1 January 2027: the royal decree of 16 September 2026, art. 8, puts chapter 1 of title 6 of the Programme Act into force on that date, within the Act's limit (art. 129) of a date set by the King and at the latest 1 January 2027. RSZ guidance (not law) says the registration obligation takes effect only on 1 April 2027.",
+      "evidenceIds": ["e4", "e5", "e3", "e6"]
     }
   ],
   "quantities": [],
@@ -84,6 +79,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze afdeling treedt in werking op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027."
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Treden in werking op 1 januari 2027:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-ciao-employer-page",
+      "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283",
+      "passageId": "p-adde38ff67dfbc2ddda3fed0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Om een volledig functionele toepassing te garanderen en u de tijd te geven om u voldoende voor te bereiden, zal de registratieverplichting pas in werking treden op 1 april 2027."
     }
   ],
   "secondOpinions": [
@@ -100,14 +125,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "5010c95f7dd9c976d3a981cb31f40cc9b40188939c9f981a4cca2f9bf3bae8cd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 127 and 129 of the Programme Act of 30 May 2026 and arts. 31bis and 31sexies of the saved Welfare Act; they support registration at each arrival and departure, the own-means rule for the social security online application and the repeal of § 3. The new line on Chamber documents 028, 037 and 042 matches those documents, which are not law and change no rule; it applies to persons a construction company sends to a site of at least EUR 500,000."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e4", "e5", "e3", "e6"],
+      "note": "Default under D-047877e9-2593-41f5-8123-bc55b8264a28: 1 January 2027, the date the royal decree of 16 September 2026, art. 8 sets for chapter 1 of title 6 of the Programme Act of 30 May 2026, within the Act's own limit (art. 129) of a date set by the King and at the latest 1 January 2027. RSZ and other guidance give 1 April 2027 (Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, conflict 1; D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc); the company's administrator sets the date it applies, recorded as the company's own unvalidated value."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived Programme Act or royal decree; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-23"
   }
 }
