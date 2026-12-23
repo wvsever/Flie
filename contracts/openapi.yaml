@@ -7591,6 +7591,7 @@ paths:
                 riskActivities:
                   type: [array, 'null']
                   items: { $ref: '#/components/schemas/RiskActivity' }
+                riskActivityDays: { $ref: '#/components/schemas/RiskActivityDays' }
                 workingDays: { type: [integer, 'null'], minimum: 1, maximum: 3650 }
                 peakWorkers: { type: [integer, 'null'], minimum: 1, maximum: 10000 }
                 manDays: { type: [integer, 'null'], minimum: 1, maximum: 1000000 }
@@ -9796,6 +9797,7 @@ paths:
                           surface,
                           annexV,
                           riskActivities,
+                          riskActivityDays,
                           workingDays,
                           peakWorkers,
                           manDays,
@@ -9814,6 +9816,7 @@ paths:
                             type: [array, 'null'],
                             items: { $ref: '#/components/schemas/RiskActivity' },
                           }
+                        riskActivityDays: { $ref: '#/components/schemas/RiskActivityDays' }
                         workingDays: { type: [integer, 'null'] }
                         peakWorkers: { type: [integer, 'null'] }
                         manDays: { type: [integer, 'null'] }
@@ -11628,6 +11631,13 @@ components:
           explosives,
           heavy-prefabricated,
         ]
+    RiskActivityDays:
+      description: >-
+        The planned working days of the site's risk activities, by activity; only activities in riskActivities
+        are kept, and null means none is recorded.
+      type: [object, 'null']
+      propertyNames: { $ref: '#/components/schemas/RiskActivity' }
+      additionalProperties: { type: integer, minimum: 1, maximum: 3650 }
     AccidentFields:
       type: object
       required:
@@ -11846,6 +11856,7 @@ components:
           surface,
           annexV,
           riskActivities,
+          riskActivityDays,
           workingDays,
           peakWorkers,
           manDays,
@@ -11866,6 +11877,7 @@ components:
         annexV: { type: [boolean, 'null'] }
         riskActivities:
           { type: [array, 'null'], items: { $ref: '#/components/schemas/RiskActivity' } }
+        riskActivityDays: { $ref: '#/components/schemas/RiskActivityDays' }
         workingDays: { type: [integer, 'null'] }
         peakWorkers: { type: [integer, 'null'] }
         manDays: { type: [integer, 'null'] }

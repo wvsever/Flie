@@ -310,6 +310,7 @@ export type ReadyCoordination = Pick<
   | 'surface'
   | 'annexV'
   | 'riskActivities'
+  | 'riskActivityDays'
   | 'workingDays'
   | 'peakWorkers'
   | 'manDays'

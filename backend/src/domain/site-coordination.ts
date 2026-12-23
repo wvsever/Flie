@@ -26,12 +26,16 @@ export const RISK_ACTIVITIES = [
 ] as const;
 export type RiskActivity = (typeof RISK_ACTIVITIES)[number];
 
+export type RiskActivityDays = Readonly<Partial<Record<RiskActivity, number>>>;
+
 export interface SiteCoordinationFacts {
   readonly startsOn: LocalDate | null;
   readonly surface: SiteSurface | null;
   readonly annexV: boolean | null;
   /** [] when the site has none of them; null when not recorded. */
   readonly riskActivities: readonly RiskActivity[] | null;
+  /** The planned working days of the activities above that have them recorded; null for none. */
+  readonly riskActivityDays: RiskActivityDays | null;
   readonly workingDays: number | null;
   readonly peakWorkers: number | null;
   readonly manDays: number | null;
@@ -61,6 +65,7 @@ export const EMPTY_FACTS: SiteCoordinationFacts = {
   surface: null,
   annexV: null,
   riskActivities: null,
+  riskActivityDays: null,
   workingDays: null,
   peakWorkers: null,
   manDays: null,
@@ -83,6 +88,9 @@ const COUNTS = {
 } as const;
 
 export type CoordinationProblem = { readonly field: string; readonly reason: string };
+
+const isWorkingDays = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= COUNTS.workingDays;
 
 /** One line of text: trimmed, inner whitespace collapsed; undefined when not a string or too long. */
 const line = (raw: unknown, max: number): string | null | undefined => {
@@ -153,6 +161,21 @@ export function readCoordinationFacts(
       riskActivities = RISK_ACTIVITIES.filter((activity) => raw.includes(activity));
     else return bad('riskActivities', 'unknown-activity');
   }
+  let riskActivityDays = current.riskActivityDays;
+  if (has('riskActivityDays')) {
+    const raw = body['riskActivityDays'];
+    if (raw === null) riskActivityDays = null;
+    else if (typeof raw !== 'object' || Array.isArray(raw))
+      return bad('riskActivityDays', 'unknown-activity');
+    else {
+      const entries = Object.entries(raw as Record<string, unknown>);
+      if (entries.some(([activity]) => !(RISK_ACTIVITIES as readonly string[]).includes(activity)))
+        return bad('riskActivityDays', 'unknown-activity');
+      if (entries.some(([, days]) => !isWorkingDays(days))) return bad('riskActivityDays', 'range');
+      riskActivityDays = raw;
+    }
+  }
+  riskActivityDays = daysOfActivities(riskActivityDays, riskActivities);
   const workingDays = count('workingDays');
   if (workingDays === undefined) return bad('workingDays', 'range');
   const peakWorkers = count('peakWorkers');
@@ -198,6 +221,7 @@ export function readCoordinationFacts(
       surface,
       annexV,
       riskActivities,
+      riskActivityDays,
       workingDays,
       peakWorkers,
       manDays,
@@ -212,11 +236,24 @@ export function readCoordinationFacts(
   };
 }
 
+/** The days of the activities the site has, in the decree's order; null when none is left. */
+function daysOfActivities(
+  days: RiskActivityDays | null,
+  activities: readonly RiskActivity[] | null,
+): RiskActivityDays | null {
+  const kept = (activities ?? []).flatMap((activity) => {
+    const value = days?.[activity];
+    return value === undefined ? [] : [[activity, value] as const];
+  });
+  return kept.length === 0 ? null : Object.fromEntries(kept);
+}
+
 /** Whether two sets of facts are the same, so saving them again changes nothing. */
 export function sameFacts(a: SiteCoordinationFacts, b: SiteCoordinationFacts): boolean {
   return (Object.keys(EMPTY_FACTS) as (keyof SiteCoordinationFacts)[]).every((key) =>
-    key === 'riskActivities'
-      ? (a.riskActivities?.join() ?? null) === (b.riskActivities?.join() ?? null)
+    // Both the list and the days come in the decree's order.
+    key === 'riskActivities' || key === 'riskActivityDays'
+      ? JSON.stringify(a[key]) === JSON.stringify(b[key])
       : a[key] === b[key],
   );
 }

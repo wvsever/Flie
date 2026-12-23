@@ -3698,6 +3698,7 @@ async function siteCoordination(): Promise<string[]> {
         surface: 'under-500',
         annexV: false,
         riskActivities: ['burial-sinking-falling'],
+        riskActivityDays: { 'burial-sinking-falling': 4 },
         workingDays: 8,
         peakWorkers: 4,
         contractors: 2,

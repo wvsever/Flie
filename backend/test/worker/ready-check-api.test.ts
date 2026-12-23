@@ -298,6 +298,7 @@ describe('the ready-to-start check reads', () => {
       surface: 'under-500',
       annexV: null,
       riskActivities: ['burial-sinking-falling'],
+      riskActivityDays: null,
       workingDays: 8,
       peakWorkers: null,
       manDays: null,

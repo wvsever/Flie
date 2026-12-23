@@ -3512,6 +3512,10 @@ export const pagesFr: PageMessages = {
   'coordination.notice.title': 'Avis préalable à l’inspection du travail',
   'coordination.notice.likelyRisk':
     'Un avis préalable semble nécessaire : une activité à risque sur un chantier de plus de cinq jours ouvrables (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.likelyRiskDays':
+    'Un avis préalable semble nécessaire : les activités à risque durent ensemble {days} jours ouvrables, soit plus de cinq (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.readings':
+    'Les activités à risque enregistrées durent ensemble {days} jours ouvrables, soit cinq au plus, mais le chantier dure plus longtemps. L’art. 45, 1° peut viser l’une ou l’autre durée : vérifiez auprès de votre conseiller en prévention ou de l’inspection du travail.',
   'coordination.notice.likelySize':
     'Un avis préalable semble nécessaire : l’importance présumée de l’art. 26, § 2 (art. 45, 2°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
   'coordination.notice.notIndicated':
@@ -3534,6 +3538,10 @@ export const pagesFr: PageMessages = {
     'Avec un seul entrepreneur enregistré, l’arrêté ne demande pas de coordinateur.',
   'coordination.coordinator.oneMore':
     'Dès qu’un entrepreneur supplémentaire intervient, un coordinateur doit être désigné (art. 4nonies et 14).',
+  'coordination.chainNote.one':
+    'La chaîne du projet mentionne {count} entrepreneurs, mais un seul est enregistré ici. Si un autre travaille sur ce chantier, corrigez le nombre : dès que des circonstances imprévues amènent à faire appel à un entrepreneur supplémentaire, un coordinateur doit être désigné, sauf force majeure (art. 4nonies et 14).',
+  'coordination.chainNote.unrecorded':
+    'La chaîne du projet mentionne {count} entrepreneurs, mais aucun nombre n’est enregistré ici. Notez combien travaillent sur ce chantier : à partir de deux, un coordinateur doit être désigné (art. 4decies et 15).',
   'coordination.coordinator.unknown':
     'On ne sait pas si un coordinateur est nécessaire : le nombre d’entrepreneurs n’est pas enregistré (art. 4 et 4septiesdecies). {appointer}',
   'coordination.coordinator.recorded': 'Coordinateur enregistré comme désigné le {date}.',
@@ -3573,6 +3581,7 @@ export const pagesFr: PageMessages = {
   'coordination.risk.none': 'Aucune',
   'coordination.risk.some': 'Une ou plusieurs',
   'coordination.risk.which': 'Quelles activités',
+  'coordination.risk.days': 'Jours ouvrables prévus : {activity}',
   'coordination.risk.burial-sinking-falling':
     'Risque d’ensevelissement, d’enlisement ou de chute, comme des tranchées de plus de 1,20 m, un travail près de sables mouvants ou de vase, ou une chute de 5 m ou plus',
   'coordination.risk.chemical-biological':

@@ -151,6 +151,7 @@ export interface ReadyCoordination {
   readonly surface: string | null;
   readonly annexV: boolean | null;
   readonly riskActivities: readonly string[] | null;
+  readonly riskActivityDays: Readonly<Partial<Record<string, number>>> | null;
   readonly workingDays: number | null;
   readonly peakWorkers: number | null;
   readonly manDays: number | null;
@@ -544,6 +545,7 @@ export async function readyCheckInputs(
       surface: facts.surface,
       annexV: facts.annexV,
       riskActivities: facts.riskActivities,
+      riskActivityDays: facts.riskActivityDays,
       workingDays: facts.workingDays,
       peakWorkers: facts.peakWorkers,
       manDays: facts.manDays,

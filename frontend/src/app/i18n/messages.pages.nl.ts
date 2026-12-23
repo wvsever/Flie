@@ -3475,6 +3475,10 @@ export const pagesNl: PageMessages = {
   'coordination.notice.title': 'Voorafgaande kennisgeving aan de arbeidsinspectie',
   'coordination.notice.likelyRisk':
     'Een voorafgaande kennisgeving lijkt nodig: een risicovolle werkzaamheid op een werf van meer dan vijf werkdagen (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+  'coordination.notice.likelyRiskDays':
+    'Een voorafgaande kennisgeving lijkt nodig: de risicovolle werkzaamheden duren samen {days} werkdagen, meer dan vijf (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+  'coordination.notice.readings':
+    'De genoteerde risicovolle werkzaamheden duren samen {days} werkdagen, niet meer dan vijf, maar de werf duurt langer. Art. 45, 1° kan over beide duren gaan. Vraag het na bij je preventieadviseur of de arbeidsinspectie.',
   'coordination.notice.likelySize':
     'Een voorafgaande kennisgeving lijkt nodig: de vermoedelijke omvang van art. 26, § 2 (art. 45, 2°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
   'coordination.notice.notIndicated':
@@ -3497,6 +3501,10 @@ export const pagesNl: PageMessages = {
     'Met één aannemer ingevuld vraagt het besluit geen coördinator.',
   'coordination.coordinator.oneMore':
     'Zodra een bijkomende aannemer wordt ingeschakeld, moet een coördinator worden aangesteld (art. 4nonies en 14).',
+  'coordination.chainNote.one':
+    'In de keten van het project staan {count} aannemers, maar hier is er maar één genoteerd. Werkt er nog een op deze werf, verbeter dan het aantal: zodra door onvoorziene omstandigheden een bijkomende aannemer wordt ingeschakeld, moet een coördinator worden aangesteld, behalve bij overmacht (art. 4nonies en 14).',
+  'coordination.chainNote.unrecorded':
+    'In de keten van het project staan {count} aannemers, maar hier is geen aantal genoteerd. Noteer hoeveel er op deze werf werken: vanaf twee moet een coördinator worden aangesteld (art. 4decies en 15).',
   'coordination.coordinator.unknown':
     'Onbekend of een coördinator nodig is: het aantal aannemers is niet ingevuld (art. 4 en 4septiesdecies). {appointer}',
   'coordination.coordinator.recorded': 'Coördinator genoteerd als aangesteld op {date}.',
@@ -3536,6 +3544,7 @@ export const pagesNl: PageMessages = {
   'coordination.risk.none': 'Geen ervan',
   'coordination.risk.some': 'Eén of meer',
   'coordination.risk.which': 'Welke werkzaamheden',
+  'coordination.risk.days': 'Geplande werkdagen: {activity}',
   'coordination.risk.burial-sinking-falling':
     'Gevaar van bedelving, wegzinken of vallen, zoals sleuven dieper dan 1,20 m, werken bij drijfzand of slib, of een valhoogte van 5 m of meer',
   'coordination.risk.chemical-biological':

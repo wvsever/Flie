@@ -3421,6 +3421,10 @@ export const pagesEn = {
   'coordination.notice.title': 'Prior notice to the labour inspection',
   'coordination.notice.likelyRisk':
     'A prior notice appears to be needed: a risk activity on a site of more than five working days (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+  'coordination.notice.likelyRiskDays':
+    'A prior notice appears to be needed: the risk activities take {days} working days together, more than five (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+  'coordination.notice.readings':
+    'The recorded risk activities take {days} working days together, not more than five, but the site takes longer. Art. 45, 1° can be read as either duration, so check with your prevention adviser or the labour inspection.',
   'coordination.notice.likelySize':
     'A prior notice appears to be needed: the expected size of art. 26, § 2 (art. 45, 2°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
   'coordination.notice.notIndicated':
@@ -3443,6 +3447,10 @@ export const pagesEn = {
     'With one contractor recorded, the decree asks for no coordinator.',
   'coordination.coordinator.oneMore':
     'As soon as another contractor is called in, a coordinator has to be appointed (arts. 4nonies and 14).',
+  'coordination.chainNote.one':
+    'The project’s chain of companies names {count} contractors, but only one is recorded here. If another one works on this site, correct the number: a coordinator has to be appointed as soon as another contractor is called in because of unforeseen circumstances, except in force majeure (arts. 4nonies and 14).',
+  'coordination.chainNote.unrecorded':
+    'The project’s chain of companies names {count} contractors, but no number is recorded here. Record how many work on this site: with two or more, a coordinator has to be appointed (arts. 4decies and 15).',
   'coordination.coordinator.unknown':
     'Unknown whether a coordinator is needed: the number of contractors is not recorded (arts. 4 and 4septiesdecies). {appointer}',
   'coordination.coordinator.recorded': 'Coordinator recorded as appointed on {date}.',
@@ -3482,6 +3490,7 @@ export const pagesEn = {
   'coordination.risk.none': 'None of them',
   'coordination.risk.some': 'One or more',
   'coordination.risk.which': 'Which activities',
+  'coordination.risk.days': 'Planned working days: {activity}',
   'coordination.risk.burial-sinking-falling':
     'Risk of burial, sinking or falling, such as trenches deeper than 1.20 m, work near quicksand or silt, or a fall of 5 m or more',
   'coordination.risk.chemical-biological': 'Chemical or biological agents with a particular risk',

@@ -38,6 +38,8 @@ describe('noticeAdvice (royal decree of 25 January 2001, arts. 45 and 46)', () =
     expect(noticeAdvice(ROOF)).toEqual({
       state: 'likely',
       grounds: ['risk'],
+      activityDays: null,
+      readingsDiffer: false,
       sendBy: '2027-01-05',
       postBy: '2027-01-10',
       late: false,
@@ -47,6 +49,42 @@ describe('noticeAdvice (royal decree of 25 January 2001, arts. 45 and 46)', () =
 
   it('says not indicated for a risk activity on a site of five working days or fewer', () => {
     expect(noticeAdvice({ ...ROOF, workingDays: 5 }).state).toBe('not-indicated');
+  });
+
+  it('advises a notice when the activities alone take more than five days, whatever the site takes', () => {
+    const activities = {
+      ...ROOF,
+      riskActivities: ['burial-sinking-falling', 'diving'],
+      riskActivityDays: { 'burial-sinking-falling': 4, diving: 2 },
+    } as const;
+    for (const workingDays of [null, 5])
+      expect(noticeAdvice({ ...activities, workingDays })).toMatchObject({
+        state: 'likely',
+        grounds: ['risk'],
+        activityDays: 6,
+        readingsDiffer: false,
+        missing: [],
+      });
+  });
+
+  it('keeps advising a notice when only the site takes more than five days, and says so', () => {
+    const short = { ...ROOF, riskActivityDays: { 'burial-sinking-falling': 4 } } as const;
+    expect(noticeAdvice(short)).toMatchObject({
+      state: 'likely',
+      activityDays: 4,
+      readingsDiffer: true,
+    });
+    // Unknown while one activity has no days, and beside the point when the size decides.
+    expect(
+      noticeAdvice({ ...short, riskActivities: ['burial-sinking-falling', 'diving'] })
+        .readingsDiffer,
+    ).toBe(false);
+    expect(noticeAdvice({ ...short, manDays: 501 }).readingsDiffer).toBe(false);
+    // Five days or fewer for the activities do not settle a site whose duration is unknown.
+    expect(noticeAdvice({ ...short, workingDays: null })).toMatchObject({
+      state: 'unknown',
+      missing: ['workingDays', 'manDays'],
+    });
   });
 
   it('shows unknown when the risk activities are not recorded, and names them', () => {
