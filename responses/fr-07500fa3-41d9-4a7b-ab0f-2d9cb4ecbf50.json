@@ -1,0 +1,117 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-23T11:03:00Z",
+  "executorCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "requestCommit": "0e1fac37402340d6646913faac48dca6ad8432f3",
+  "resourceUsage": {
+   "processCpuNanoseconds": 3454219065,
+   "processPeakRssBytes": 382222336,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 3454218828,
+   "waitedChildCpuNanoseconds": 2455000,
+   "waitedChildPeakRssBytes": 382222336
+  },
+  "runAttempt": "1",
+  "runId": "51315784575",
+  "startedAt": "2026-12-23T11:02:57Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2799,
+   "path": "responses/fr-07500fa3-41d9-4a7b-ab0f-2d9cb4ecbf50/package.json",
+   "sha256": "6dec4c3361e8b661b878fb3c639bc97ee4cc41f7fe7c071cacdbf0b367a90c71"
+  },
+  {
+   "bytes": 35866,
+   "path": "responses/fr-07500fa3-41d9-4a7b-ab0f-2d9cb4ecbf50/reconciliation-review.json",
+   "sha256": "d21d27af86e767ea9b3d28c2d21012fc0c3ca53a2f1b4d6e4375ab2799ee0e0d"
+  }
+ ],
+ "operation": "reconciliation.define",
+ "requestId": "fr-07500fa3-41d9-4a7b-ab0f-2d9cb4ecbf50",
+ "requestSha256": "6f7182e3bf75a20a1252b832efe32157d55d97190fe5bbd6e970d530136f1087",
+ "result": {
+  "manifestSha256": "80baa698a0378620cbd6792974638ea656d6816ce56e9bd85e78a559099a2034",
+  "package": {
+   "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+   "members": [
+    {
+     "digest": "b63057aa9ff926d09cbc6e25d6ab6086b3db18bc4bc7983f77f9ad197ffc4009",
+     "id": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc"
+    },
+    {
+     "digest": "d5aa443cad9e6d61ca321b32660d0378b570b21d9b0e4eb4128d6e2a5d7c5dc1",
+     "id": "lk-5c3def68-cf3f-479f-bf39-992551d347bd"
+    },
+    {
+     "digest": "d578e473e8c422c36d4e00f7d0182888b396f6609a9bf4a0da81aeda63920b22",
+     "id": "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34"
+    },
+    {
+     "digest": "50d02c28636fb2c414500275764dacbbe9a9e79de8377531fb7e5722ce54ae9c",
+     "id": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa"
+    },
+    {
+     "digest": "aefa2be245277c0861696a3f3cfb00fb9b1f414a1362c52b03944fb2845165c9",
+     "id": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4"
+    },
+    {
+     "digest": "ebe9fe4b1837cd546c2b69ad46b03a7432cbda70d7146834bde3576f858ae472",
+     "id": "lk-830a6449-8678-4c52-84fc-25b64953de63"
+    },
+    {
+     "digest": "8478ec386220f7ac5ed6ef54b609b625b37e70d1d919de47d2e44f8230efb932",
+     "id": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0"
+    }
+   ],
+   "packageId": "lp-1fba8a9ab3ce7f3b7d7b061e",
+   "protocolVersion": "1.1.0",
+   "reconciliationTargetDigests": {
+    "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc": "e0b0e354438213a9e76512ff3b23e186f8057c2b99917d55f56c35cb898f1497",
+    "lk-5c3def68-cf3f-479f-bf39-992551d347bd": "01d8cb17a7202489dbcc96256bea9b28661f3b5a06afa74bb35c9462b4ebcf92",
+    "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34": "9e78a3d761c4d1946e18252e844eb6482ce17a31ae4e4bec9600f0221fc760c2",
+    "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa": "150904c0469d3254eb2eb40a4c47cdc2d55c5e4dc31d503512585b110389b6df",
+    "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4": "5b9337f49ca984aa7018f105258643ecddc2cab343fd1308c81685d07f92c804",
+    "lk-830a6449-8678-4c52-84fc-25b64953de63": "aeb4b832e68fab2386cccdbc7db006bd7adffba87e3d5d4d69c5a42a8cef2b19",
+    "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0": "c2f06131b4d19583c72b4953e48271d0197b828cb726db6192c6c242dc05d43a"
+   },
+   "scope": "reconciliation:5337812f29b436c30937207d4fcf3149954f95bdfca5672583e446eaf0152dc8",
+   "selectors": [
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-5c3def68-cf3f-479f-bf39-992551d347bd"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-830a6449-8678-4c52-84fc-25b64953de63"
+    },
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0"
+    }
+   ],
+   "size": 7
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "opus-rc279-20261223-a",
+ "status": "OK"
+}
