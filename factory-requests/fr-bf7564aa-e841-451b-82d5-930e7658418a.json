@@ -1,0 +1,3038 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-bf7564aa-e841-451b-82d5-930e7658418a",
+  "sessionId": "claude-20261223-b29-im4",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1007,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-2397dfde340ce1290d8aeaa9",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b29-im4"
+      },
+      "baseCommit": "7cac414a7964fe771090e44916011dde576410bb",
+      "startedAt": "2026-12-23T17:04:31Z",
+      "completedAt": "2026-12-23T17:18:57Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-construction-products-regulation-2024-3110",
+          "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+        },
+        {
+          "sourceId": "eu-construction-products-regulation-305-2011",
+          "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97"
+        },
+        {
+          "sourceId": "eu-cyber-resilience-act-2024-2847",
+          "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+        }
+      ],
+      "assigned": [
+        "lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008",
+        "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002",
+        "lk-bc91d7a2-73d2-48b6-9fa1-fc7ab2e10003",
+        "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006",
+        "lk-c5d12a90-a39d-4c72-9b56-8e21d4f9a000",
+        "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004",
+        "lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009",
+        "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a",
+        "lk-f6a20c91-c48a-49e1-8d72-b7c1a6e20007"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008",
+          "inputSha256": "958e3955a104c3b384bdac21959f2fce18bc2db2359419d1efbfaede385d3e8f",
+          "outputSha256": "ed2c4b89e96e44de55cf1a52df5c53e3485900e0c14fec890d2adf174ddf287c",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. The rule is part of the instructions for the legacy Annex III declaration.",
+              "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+              "resolutionEvidence": [
+                "e6",
+                "e7",
+                "e8",
+                "e11",
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "[claude-20261223-b29-rv4 f2] The same point 7 continues with \"mag echter\": performance, in particular structural behaviour, may be expressed by reference to product documents or structural design calculations, if those documents are attached. The record does not mention this.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Add the exception and link lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The exception for product documents and structural design calculations, with the duty to attach them, is added with both quotations. The EXCEPTION_TO edge stands on the record for that permission (lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009), which the limitations name.",
+              "resolutionEvidence": [
+                "e9",
+                "e10"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b29-rv4 f3] The next sentence also forbids showing levels or classes from the reference documents only by simple references to those documents. It is a parallel restriction that this record does not cover.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Optionally record it separately.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The parallel prohibition of showing levels or classes only by simple references is added to the action with a quotation. It stays in this record: same actor, same subject, same exception.",
+              "resolutionEvidence": [
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-60e46085affd611f54d758d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2457267a355bf37f9d3170d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21e3af36dbb925f88cafd1f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bbd34437fd40b6eaf4159d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c84cc56b78ecb35871dfe4bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b8be3e2eeaf188a183105b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94c50eb987d20c318053d11b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+            "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002",
+          "inputSha256": "6cfc0af1a4281ae120aac270546e1145f58512e24372a6843b04f5b1620d243b",
+          "outputSha256": "6201d328377c0311922d34b2f564d0dbcc07aa9b140c9b4f60f4922b40fa1f4f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. Art. 14(b) of Regulation 2024/3110 has a narrower wording for heritage products: made in a way suited exclusively to heritage conservation, in a non-series process.",
+              "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 5 concerns only products covered by a harmonised standard, so the Article 95(4) route is left out. Article 14(b) of Regulation 2024/3110 and its narrower wording are named in the limitations.",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[claude-20261223-b29-rv4 f2] \"Officially protected works\" leaves out the two grounds in Art. 5(c): protection as part of a designated area, or because of special architectural or historic merit, both under applicable national rules. It also leaves out that the renovation must be adequate (\"deugdelijke renovatie\"). All cumulative conditions are joined in one sentence.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Write out the two protection grounds and the adequate renovation purpose, and split the conditions, all required.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The conditions are separate entries, all required. The two alternative protection grounds, the national rules and the adequate renovation are written out.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b29-rv4 f3] Without a declaration of performance the CE marking may not be affixed (Art. 8(2)).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Optionally add the consequence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The consequence of Article 8(2) is added to the action with a quotation.",
+              "resolutionEvidence": [
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-207cc40094fed988e22b6f34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1977f3824c7beae5273a959d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21e3af36dbb925f88cafd1f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bbd34437fd40b6eaf4159d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c84cc56b78ecb35871dfe4bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b8be3e2eeaf188a183105b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-87108e84f0fba0e0bceb9d31",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d27db463c9c43826ba194f26",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian or regional provisions that require essential characteristics to be declared, and the regional heritage rules that decide official protection: not checked.",
+            "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are."
+          ]
+        },
+        {
+          "propositionId": "lk-bc91d7a2-73d2-48b6-9fa1-fc7ab2e10003",
+          "inputSha256": "11d5060e76a86ae103e6eadc2a55657b472de4ec317d436184cdb911916bcab4",
+          "outputSha256": "2a8af80c2f040d13e6054d2cf835b40242c535c0d7ac87d1ffe76d180f4a4bff",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "[claude-20261223-b29-rv4 f1] The record states a present obligation, but Art. 71(2) of the archived Regulation makes Art. 30 applicable only from 11 December 2027; the earlier dates concern only Art. 14 and Chapter IV. Under Art. 69(2), products placed on the market before 11 December 2027 are subject to the requirements only if substantially modified from that date. The limitation asks to verify the dates, although the archived text gives them.",
+              "evidenceIds": [
+                "e3"
+              ],
+              "proposedCorrection": "Add timing \"applies from 11 December 2027\" and the Art. 69(2) transition for earlier products, with evidence from passages p-3ea3848bfd46c583fe14ae28 and p-ba1646247e866b97c7381d0d.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Checked: Article 71(2) and Article 69(2) say this. The application date of 11 December 2027 and the transition for earlier products are now in timing and the date is in the title.",
+              "resolutionEvidence": [
+                "e17",
+                "e18",
+                "e19",
+                "e20"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[claude-20261223-b29-rv4 f2] \"Covered software product\" is not defined. Art. 2(1) requires an intended or reasonably foreseeable direct or indirect data connection to a device or network, and Art. 2(2) to (7) exclude several product groups. Making available and placing on the market require a commercial activity (Art. 3).",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add the Art. 2 scope and the commercial activity condition with evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The Article 2(1) scope, the exclusions of Article 2(2) to (7), and the definitions of manufacturer, placing on the market and making available (commercial activity) are added with quotations.",
+              "resolutionEvidence": [
+                "e6",
+                "e11",
+                "e12",
+                "e13",
+                "e16",
+                "e14",
+                "e15",
+                "e4",
+                "e7",
+                "e8"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b29-rv4 f3] Art. 30(4) also requires the identification number of the notified body after the CE marking when that body is involved in the full quality assurance procedure (module H). The record does not mention this.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add it as a conditional addition or link a separate record.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The identification number of the notified body under module H is added as a conditional requirement, including who affixes it.",
+              "resolutionEvidence": [
+                "e9",
+                "e10"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f35a479a4a1a4154b9473965",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b6516009617b218514f78b9a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c2c7843493d81204bde08b6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-06e14e157108e240e7387bd8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ea3848bfd46c583fe14ae28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90b34054b794b3e4673b4c87",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ba1646247e866b97c7381d0d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-70201ad3917d77b3225f5446",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2856719725e1360c89075a0b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-18602c49d135914bb55807d3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Article 30 of Regulation (EC) No 765/2008, general principles of the CE marking: not archived.",
+            "Authentic Official Journal text of Regulation (EU) 2024/2847, corrigenda, delegated and implementing acts and later amendments: not archived (only the information-only Dutch consolidation)."
+          ]
+        },
+        {
+          "propositionId": "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006",
+          "inputSha256": "ce73e3d686467c01c71e8026c0dd1da3f276ca0c61a9177ecb914e44fdd57e56",
+          "outputSha256": "ccf165c97b4b0d63252a82548efa975f28e362aa09e7efefd14c54ef2db0c426",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone.",
+              "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+              "resolutionEvidence": [
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b29-rv4 f2] The wording can be read as a free choice. Under Art. 17(5), from the end of the coexistence period the harmonised standard is the only means for a product it covers, without prejudice to Arts. 36 to 38.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add that the basis follows from the product: point 6a where a harmonised standard covers it, point 6b where the declaration is based on a European technical assessment issued for it; link lk-c86f2a19-e4b7-4a2d-9f31-c1b8d7a20001.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The action now ties each point to its basis, and a condition with the Article 17(5) quotation says that the harmonised standard is the only means from the end of the coexistence period. The Article 17(5) record is named in the limitations without an edge, because it is being split in another package.",
+              "resolutionEvidence": [
+                "e5",
+                "e3",
+                "e4"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b29-rv4 f3] The same instruction lists the data to fill in under each option (for 6a: standard reference and date, notified body number; for 6b: assessment document, technical assessment, assessment body, notified body number). The record only says \"complete\".",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Optionally add these data or record them separately.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The data required under points 6a and 6b are added as conditions with quotations.",
+              "resolutionEvidence": [
+                "e3",
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-60e46085affd611f54d758d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-82682cb35a04b6fa866b93c5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2457267a355bf37f9d3170d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21e3af36dbb925f88cafd1f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bbd34437fd40b6eaf4159d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c84cc56b78ecb35871dfe4bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b8be3e2eeaf188a183105b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94c50eb987d20c318053d11b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e90ffcb715feae6d942a0e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ecc13c86707b7afdf25a327",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ec8a77e04073ce27ced9c91a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+            "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-c5d12a90-a39d-4c72-9b56-8e21d4f9a000",
+          "inputSha256": "cbc9523afa15c9b4bf5104a81da0625443f3fed93d81a1dc112e5bf8994dbe2f",
+          "outputSha256": "a53c259028dd58da283248b020df8741a1df1ba7b0aad17ec820f342aac764e4",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "[claude-20261223-b29-rv4 f1] \"Check website alternative under Article 7(3)\" is a work note, not a statement of law, and no evidence supports it. Art. 7(3), in the cited passage, is an express derogation from paragraphs 1 and 2: the copy may be made available on a website under conditions set by delegated act, which must keep it available for at least the Art. 11(2) period. It therefore changes both the main duty and the paper-copy rule.",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "proposedCorrection": "Replace the note with the Art. 7(3) derogation, quote it as evidence, and state that the conditions in the delegated act were not verified.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The work note is replaced by the Article 7(3) derogation with a quotation. No delegated act with the conditions was found in the archive; that is stated as unknown.",
+              "resolutionEvidence": [
+                "e13"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[claude-20261223-b29-rv4 f2] The paper copy on request (Art. 7(2)) is an additional duty, not an exception. It is listed with the single copy per batch, which is a relaxation.",
+              "evidenceIds": [
+                "e3"
+              ],
+              "proposedCorrection": "Move the paper copy on request to the action or conditions.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The paper copy on request is moved to the action.",
+              "resolutionEvidence": [
+                "e3"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[claude-20261223-b29-rv4 f3] Art. 7(1) is passive and names no actor. \"Supplier\" is not a term of the Regulation. Arts. 11, 13(2) and 14(2) give the roles of manufacturer, importer and distributor.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Use \"economic operator making the product available on the market\" and mark it as derived from Arts. 13 and 14, or state that Art. 7(1) names no actor.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "\"Supplier\" is replaced by the economic operator that makes the product available. The record says that Article 7(1) names no actor and that this is derived from Articles 13(2) and 14(2), which are quoted.",
+              "resolutionEvidence": [
+                "e1",
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "[claude-20261223-b29-rv4 f4] The duty presupposes that a declaration of performance must exist (Art. 4(1)) and that no Art. 5 derogation was used. The language rule of Art. 7(4), the language or languages required by the Member State, is also missing.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add both points as conditions, with evidence.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Article 4(1), the Article 5 derogations and the language rule of Article 7(4) are added as conditions with quotations. The Belgian language determination was not found in the archive and is stated as unknown.",
+              "resolutionEvidence": [
+                "e6",
+                "e7",
+                "e9"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "[claude-20261223-b29-rv4 f5] The limitation names Arts. 94 and 95 of Regulation 2024/3110 and makes application depend on them, so the gap is flagged. The restriction itself (only products under the legacy standards or assessment documents of Art. 95(3) and (4), by Art. 95(8)) is archived and can be stated.",
+              "proposedCorrection": "Turn the limitation into a condition with evidence from passages p-b00b697c73e5c88ab1c28501 and p-a0e7fd422e46bd34110ee851.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown.",
+              "resolutionEvidence": [
+                "e10",
+                "e11",
+                "e12",
+                "e14"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6da735cd94bc537ff30d551c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ad1fd343adb27cf46189bfa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-207cc40094fed988e22b6f34",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e1686134e6ec20da0b19ef3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21e3af36dbb925f88cafd1f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bbd34437fd40b6eaf4159d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c84cc56b78ecb35871dfe4bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b8be3e2eeaf188a183105b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1977f3824c7beae5273a959d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2457267a355bf37f9d3170d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dcb68ae8096fae7c27cef5cb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb5c7cd097c01a0abdc9390d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Commission delegated act that sets the website conditions of Article 7(3) of Regulation 305/2011: not found in the archive.",
+            "Belgian rule on the language of the declaration of performance (Article 7(4)): not found in the archive.",
+            "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+            "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004",
+          "inputSha256": "0b56d18f88d47e3c1638acb2851e00b5aee25c93f18f671e002dfd635eafdebc",
+          "outputSha256": "dc1c3982e42cc1f8033f1ca14b9a77bfb4b17051cd094729e69168e2f3205a0c",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. Regulation 2024/3110 has its own continuity rule in Art. 87(6).",
+              "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. The continuity rule of Article 87(6) of Regulation 2024/3110 is named in the limitations. The tension with Article 38 quater(1)(a), products without a published harmonised standard, is recorded as open.",
+              "resolutionEvidence": [
+                "e6",
+                "e7",
+                "e8",
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b29-rv4 f2] Art. 38 quater(6) protects declarations for products that have been placed on the market in line with the alternative standards or specifications. \"Existing declarations\" is wider: it also covers a declaration that was drawn up while the product was not yet placed on the market. Only the actor text hints at the limit. The wording \"in line with\" those standards is also only implied.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Write: \"Declarations of performance for construction products placed on the market in accordance with those standards or specifications remain valid ...\".",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The action is limited to declarations for products placed on the market in accordance with those standards or specifications, and a condition says that other declarations do not meet the wording.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[claude-20261223-b29-rv4 f3] The provision names no actor. \"Manufacturer or recipient\" is an inference that the record does not mark as such.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Say that the rule concerns the declaration itself, or mark the actor as inferred.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The actor now says that the provision names no actor and marks the persons concerned as an inference.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b29-rv4 f4] The rule derogates from Art. 38 bis(3) and stands beside the cut-off for new declarations in Art. 38 quater(5). The record names neither.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name Art. 38 bis(3) and link lk-7e4c2b01-a37b-4ce2-9d81-b6c21f3a0003.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Article 38 bis(3) is named and quoted, and recorded as an unresolved EXCEPTION_TO reference because no record exists for it. The cut-off of paragraph 5 is quoted and its record is named in the limitations. No edge to that record was added: paragraph 6 derogates from Article 38 bis(3), not from paragraph 5.",
+              "resolutionEvidence": [
+                "e2",
+                "e5",
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-0d619f982065a3bb9535f9dd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3fae0e2843764e1bc65203aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21e3af36dbb925f88cafd1f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bbd34437fd40b6eaf4159d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c84cc56b78ecb35871dfe4bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b8be3e2eeaf188a183105b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fc423f2178b9677ffdab8c7d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fe1406cbad7490704ea03d0c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2024/2747: not archived.",
+            "Commission implementing acts under Articles 38 bis(4) and 38 quater of Regulation 305/2011: none found in the archive; existence unknown.",
+            "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+            "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009",
+          "inputSha256": "de2daee8a9b486f1c0da5a5ee11d53be77205c73afb320e621346528c2503a2f",
+          "outputSha256": "8bdb846b94f3cf4aa94c2748ab51a4bcdcb9e790c8e1e8059720fd9d797fb687",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. The rule is part of the instructions for the legacy Annex III declaration.",
+              "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+              "resolutionEvidence": [
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b29-rv4 f2] The permission begins with \"echter\": it is an exception to the preceding rule that performance must be explicit and not given only by a formula or by simple references. The record states only the attachment duty and not that this way of expressing performance is itself a permission.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "State the permission and the attachment duty together, and link lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The action states the permission together with the duty to attach, the kind is now \"exception\", the preceding rule is quoted, and an EXCEPTION_TO edge links lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-60e46085affd611f54d758d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2457267a355bf37f9d3170d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21e3af36dbb925f88cafd1f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bbd34437fd40b6eaf4159d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c84cc56b78ecb35871dfe4bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b8be3e2eeaf188a183105b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94c50eb987d20c318053d11b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+            "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a",
+          "inputSha256": "de2d56ef3b9be0565061024bc5debd5ab015ab6e7a2522948bde8e39f997dee8",
+          "outputSha256": "1bca8f8397ddb37bd27189851a1b456c0fff0299ded74102dd940ee9e3e730d7",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. The rule is part of the instructions for the legacy Annex III declaration.",
+              "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e2"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b29-rv4 f2] The text says these items are the minimum (\"moeten minimaal\") to be stated separately for each variant. The action drops \"at least\", so the list can be read as complete.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Write \"state at least ... separately and clearly for each product variant\".",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The action and title now say \"at least\", and the action says that the list is a minimum.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-94c50eb987d20c318053d11b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2457267a355bf37f9d3170d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21e3af36dbb925f88cafd1f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bbd34437fd40b6eaf4159d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c84cc56b78ecb35871dfe4bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b8be3e2eeaf188a183105b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6e90ffcb715feae6d942a0e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-60e46085affd611f54d758d4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+            "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+          ]
+        },
+        {
+          "propositionId": "lk-f6a20c91-c48a-49e1-8d72-b7c1a6e20007",
+          "inputSha256": "aa3606bf9ac4be9269ddc2f5d8d3e65fec885fce1fa4dcb958571266aac133a4",
+          "outputSha256": "a9304292ca749157453f067ce6a4c255f1e0da8c56b3a64673a832532b281f45",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[claude-20261223-b29-rv4 f1] The record states the rule for every construction product without a scope condition. The archived Regulation (EU) 2024/3110 settles this point: Art. 94 repeals Regulation 305/2011 from 8 January 2026 except the listed articles and Annexes III and V (repealed from 8 January 2040), and Art. 95(8) says that the surviving articles apply only to products covered by the legacy harmonised standards of Art. 95(3) or the legacy European assessment documents of Art. 95(4). The limitation only says that the transition must be verified; it does not state this restriction, so the record can be applied to a product that is governed by Regulation 2024/3110 alone. The rule is part of the instructions for the legacy Annex III declaration.",
+              "proposedCorrection": "Add the condition that the product is covered by a harmonised standard whose reference was in the Art. 17(5) list and in force on 8 January 2026 and has not been withdrawn, or by a European assessment document of Art. 95(4) of Regulation 2024/3110. Cite Art. 94 (passage p-b00b697c73e5c88ab1c28501) and Art. 95(3), (4) and (8) (passage p-a0e7fd422e46bd34110ee851) and record the repeal date of 8 January 2040. Consider an edge to the existing record on Art. 94 (lk-d85d324a-cd81-47df-b44c-3cca93bb528b).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Checked against Articles 94 and 95(3), (4) and (8). The legacy-regime condition is now a condition with those quotations, and the repeal from 8 January 2040 is in timing. The binding text is quoted directly, so no edge to the Article 94 record was added. The archive also contains Implementing Decision (EU) 2026/284, which added standards to the list after 8 January 2026; how these fit Article 95(3) and (8) is kept as an explicit unknown. Article 95(8) lists articles, not annexes; the record says that the limit reaches Annex III through Article 6(4).",
+              "resolutionEvidence": [
+                "e11",
+                "e12",
+                "e13",
+                "e14",
+                "e10"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[claude-20261223-b29-rv4 f2] The record gives NPD without its limits, so a declaration with NPD for every characteristic would seem correct. Art. 6(3) requires the performance of at least one relevant essential characteristic (c), of characteristics linked to the intended use, taking account of the provisions where the manufacturer intends to make the product available (e), and, with a European technical assessment, of all characteristics in that assessment (g).",
+              "evidenceIds": [
+                "e3"
+              ],
+              "proposedCorrection": "Add these limits from Art. 6(3)(c), (e) and (g) as conditions or exceptions, with evidence from passage p-2457267a355bf37f9d3170d7.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The limits of Article 6(3)(c), (e) and (g) are added as conditions with quotations, and Article 6(3)(b) and (f) are quoted for the duty itself. Which national provisions count under (e) is stated as unknown.",
+              "resolutionEvidence": [
+                "e7",
+                "e8",
+                "e9",
+                "e5",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-60e46085affd611f54d758d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a39c7382efb235c5d9cb52a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87108e84f0fba0e0bceb9d31",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2457267a355bf37f9d3170d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a0e7fd422e46bd34110ee851",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b00b697c73e5c88ab1c28501",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21e3af36dbb925f88cafd1f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0bbd34437fd40b6eaf4159d9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8c1b14ed5c0312d77b8fdb6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ac1d4dbf47abcc1e3ac5dcf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c84cc56b78ecb35871dfe4bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b8be3e2eeaf188a183105b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94c50eb987d20c318053d11b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian or regional provisions that require the performance of a characteristic to be declared for an intended use: not identified.",
+            "Official Journal list under Article 17(5) of Regulation 305/2011: OJ C 92 of 9 March 2018, p. 139, and entries 7 to 12 of Annex I to Implementing Decision (EU) 2019/451 are not archived; entries 1 to 6, Annex II and entries 13 to 17 are.",
+            "Official Journal list of European assessment documents under Article 22 of Regulation 305/2011: not archived."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-795c19d4-268d-452e-b4b5-637685ddfd8d",
+          "result": "PASS",
+          "kind": "EVIDENCE"
+        },
+        {
+          "command": "validate.proposition fr-795c19d4-268d-452e-b4b5-637685ddfd8d",
+          "result": "PASS",
+          "kind": "GRAPH"
+        },
+        {
+          "command": "validate.history fr-4d7b00cf-f359-4e40-910a-db84c17cf023",
+          "result": "PASS",
+          "kind": "OTHER"
+        }
+      ]
+    },
+    "propositions": {
+      "lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008",
+        "kind": "prohibition",
+        "title": "Regulation 305/2011, Annex III, instructions for point 7: the declaration of performance must state performance clearly and explicitly, not only by a formula for the recipient to apply or by simple references to reference documents (legacy products only)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatie moet op duidelijke en expliciete wijze worden aangegeven."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Daarom mag de prestatie in de prestatieverklaring niet worden beschreven door uitsluitend een berekeningsformule op te nemen die door de ontvangers dient te worden toegepast."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-a39c7382efb235c5d9cb52a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien een bouwproduct onder een geharmoniseerde norm valt of in overeenstemming is met een daarvoor verstrekte Europese technische beoordeling, stelt de fabrikant een prestatieverklaring op wanneer een dergelijk product in de handel wordt gebracht."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voorts moeten de in de referentiedocumenten aangegeven prestatieniveaus of -klassen in de eigenlijke prestatieverklaring worden weergegeven; deze mogen in de prestatieverklaring bijgevolg niet uitsluitend worden weergegeven door simpele verwijzingen naar die documenten."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-2457267a355bf37f9d3170d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatieverklaring wordt opgesteld volgens het model in bijlage III."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van Verordening (EU) nr. 305/2011 zijn alleen van toepassing op producten die onder de in lid 3 van dit artikel bedoelde normen vallen of op producten die onder de in lid 4 van dit artikel bedoelde Europese beoordelingsdocumenten vallen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geharmoniseerde normen waarvan de referentienummers zijn opgenomen in de overeenkomstig artikel 17, lid 5, van Verordening (EU) nr. 305/2011 bekendgemaakte lijst en die op 8 januari 2026 van kracht zijn, blijven uit hoofde van Verordening (EU) nr. 305/2011 geldig totdat ze door de Commissie of anderszins worden ingetrokken."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Europese beoordelingsdocumenten waarvan de referentienummers uiterlijk op 8 januari 2026 in de overeenkomstig artikel 22 van Verordening (EU) nr. 305/2011 bekendgemaakte lijst zijn opgenomen, blijven geldig tot 9 januari 2031, tenzij ze om andere redenen zijn vervallen."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatie, met name wat het structureel gedrag van een bouwproduct betreft, mag echter worden uitgedrukt door te verwijzen naar de respectieve productdocumenten of de berekeningen voor het structureel ontwerp."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In dit geval moeten de desbetreffende documenten bij de prestatieverklaring worden gevoegd."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-b00b697c73e5c88ab1c28501",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verordening (EU) nr. 305/2011 wordt ingetrokken met ingang van 8 januari 2026, met uitzondering van artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van die verordening en de bijlagen III en V daarbij, die worden ingetrokken met ingang van 8 januari 2040."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer drawing up a declaration of performance",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Must state the performance clearly and explicitly in the declaration of performance. Must not describe performance only by a calculation formula that recipients have to apply. Performance levels or classes given in the reference documents must be shown in the declaration itself and must not be shown only by simple references to those documents.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The declaration of performance is drawn up according to the model in Annex III (Article 6(4)); this rule is part of the instructions to that model.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "The product is covered by a harmonised standard whose reference is in the list published under Article 17(5) of Regulation (EU) No 305/2011 and that was in force on 8 January 2026, as long as that standard has not been withdrawn; OR by a European assessment document whose reference was in the Article 22 list by 8 January 2026 and that is still valid. The articles of Regulation 305/2011 that remain, including Article 6, which prescribes the Annex III model, apply only to those products (Regulation (EU) 2024/3110, Article 95(3), (4) and (8)).",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Performance, in particular structural behaviour, may be expressed by reference to the respective product documents or the structural design calculations. The documents concerned must then be attached to the declaration of performance.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Annex III is among the provisions of Regulation (EU) No 305/2011 that were kept when the rest was repealed from 8 January 2026; repeal follows from 8 January 2040 (Regulation (EU) 2024/3110, Article 94).",
+            "evidenceIds": [
+              "e11"
+            ]
+          },
+          {
+            "text": "A European assessment document that keeps a product in the legacy regime remains valid until 9 January 2031, unless it lapses earlier for another reason (Article 95(4)).",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: which products are still in the legacy regime. The Article 17(5) list is only partly archived: Implementing Decision (EU) 2019/451 as published (annex entries 1 to 6 and Annex II) and Implementing Decision (EU) 2026/284 (entries 13 to 17). The main list (OJ C 92 of 9 March 2018, p. 139) and entries 7 to 12 are not archived. The Article 22 list of European assessment documents is not archived either.",
+          "Implementing Decision (EU) 2026/284 added entries 13 to 17 to the Article 17(5) list with effect from 9 February 2026, after the date of 8 January 2026 in Article 95(3). The archived texts do not say how products covered only by those later entries fit the wording of Article 95(3) and (8): UNKNOWN.",
+          "For products governed by Regulation (EU) 2024/3110 that Regulation has its own rules, which are not covered here (its declaration of performance and conformity is a different document). When they start to apply to a product family depends on implementing acts (Article 95(9)); that was not established for any family.",
+          "The permission to refer to product documents or structural design calculations has its own record (lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009).",
+          "Both prohibitions concern stating performance \"only\" in that way; the text does not forbid adding a formula or a reference to an explicit statement of performance.",
+          "Article 95(8) of Regulation 2024/3110 lists articles, not annexes; that Annex III is limited to legacy products follows from its use through Article 6(4).",
+          "Regulation 305/2011 was read in the archived Dutch consolidation dated 29 May 2026, which has no legal force of its own; the English wording is a translation.",
+          "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+        ],
+        "review": null
+      },
+      "lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009",
+        "kind": "exception",
+        "title": "Regulation 305/2011, Annex III, instructions for point 7: performance, in particular structural behaviour, may be expressed by reference to product documents or structural design calculations if these are attached to the declaration of performance (legacy products only)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatie, met name wat het structureel gedrag van een bouwproduct betreft, mag echter worden uitgedrukt door te verwijzen naar de respectieve productdocumenten of de berekeningen voor het structureel ontwerp."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In dit geval moeten de desbetreffende documenten bij de prestatieverklaring worden gevoegd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-a39c7382efb235c5d9cb52a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien een bouwproduct onder een geharmoniseerde norm valt of in overeenstemming is met een daarvoor verstrekte Europese technische beoordeling, stelt de fabrikant een prestatieverklaring op wanneer een dergelijk product in de handel wordt gebracht."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatie moet op duidelijke en expliciete wijze worden aangegeven. Daarom mag de prestatie in de prestatieverklaring niet worden beschreven door uitsluitend een berekeningsformule op te nemen die door de ontvangers dient te worden toegepast."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voorts moeten de in de referentiedocumenten aangegeven prestatieniveaus of -klassen in de eigenlijke prestatieverklaring worden weergegeven; deze mogen in de prestatieverklaring bijgevolg niet uitsluitend worden weergegeven door simpele verwijzingen naar die documenten."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-2457267a355bf37f9d3170d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatieverklaring wordt opgesteld volgens het model in bijlage III."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van Verordening (EU) nr. 305/2011 zijn alleen van toepassing op producten die onder de in lid 3 van dit artikel bedoelde normen vallen of op producten die onder de in lid 4 van dit artikel bedoelde Europese beoordelingsdocumenten vallen."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geharmoniseerde normen waarvan de referentienummers zijn opgenomen in de overeenkomstig artikel 17, lid 5, van Verordening (EU) nr. 305/2011 bekendgemaakte lijst en die op 8 januari 2026 van kracht zijn, blijven uit hoofde van Verordening (EU) nr. 305/2011 geldig totdat ze door de Commissie of anderszins worden ingetrokken."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Europese beoordelingsdocumenten waarvan de referentienummers uiterlijk op 8 januari 2026 in de overeenkomstig artikel 22 van Verordening (EU) nr. 305/2011 bekendgemaakte lijst zijn opgenomen, blijven geldig tot 9 januari 2031, tenzij ze om andere redenen zijn vervallen."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-b00b697c73e5c88ab1c28501",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verordening (EU) nr. 305/2011 wordt ingetrokken met ingang van 8 januari 2026, met uitzondering van artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van die verordening en de bijlagen III en V daarbij, die worden ingetrokken met ingang van 8 januari 2040."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer drawing up a declaration of performance",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "May express the performance of the product, in particular its structural behaviour, by referring to the respective product documents or the structural design calculations. Must then attach the documents concerned to the declaration of performance.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "This is an exception (\"echter\") to the preceding instructions: performance must be stated clearly and explicitly, not only by a calculation formula for the recipient to apply, and not only by simple references to reference documents.",
+            "evidenceIds": [
+              "e1",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "The declaration of performance is drawn up according to the model in Annex III (Article 6(4)); this rule is part of the instructions to that model.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The product is covered by a harmonised standard whose reference is in the list published under Article 17(5) of Regulation (EU) No 305/2011 and that was in force on 8 January 2026, as long as that standard has not been withdrawn; OR by a European assessment document whose reference was in the Article 22 list by 8 January 2026 and that is still valid. The articles of Regulation 305/2011 that remain, including Article 6, which prescribes the Annex III model, apply only to those products (Regulation (EU) 2024/3110, Article 95(3), (4) and (8)).",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Annex III is among the provisions of Regulation (EU) No 305/2011 that were kept when the rest was repealed from 8 January 2026; repeal follows from 8 January 2040 (Regulation (EU) 2024/3110, Article 94).",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "A European assessment document that keeps a product in the legacy regime remains valid until 9 January 2031, unless it lapses earlier for another reason (Article 95(4)).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: which products are still in the legacy regime. The Article 17(5) list is only partly archived: Implementing Decision (EU) 2019/451 as published (annex entries 1 to 6 and Annex II) and Implementing Decision (EU) 2026/284 (entries 13 to 17). The main list (OJ C 92 of 9 March 2018, p. 139) and entries 7 to 12 are not archived. The Article 22 list of European assessment documents is not archived either.",
+          "Implementing Decision (EU) 2026/284 added entries 13 to 17 to the Article 17(5) list with effect from 9 February 2026, after the date of 8 January 2026 in Article 95(3). The archived texts do not say how products covered only by those later entries fit the wording of Article 95(3) and (8): UNKNOWN.",
+          "For products governed by Regulation (EU) 2024/3110 that Regulation has its own rules, which are not covered here (its declaration of performance and conformity is a different document). When they start to apply to a product family depends on implementing acts (Article 95(9)); that was not established for any family.",
+          "The permission and the duty to attach are kept in one record because the text allows the reference only together with the attached documents.",
+          "The archived text does not define \"product documents\" and gives structural behaviour as the main example (\"met name\"), not as the only case.",
+          "Article 95(8) of Regulation 2024/3110 lists articles, not annexes; that Annex III is limited to legacy products follows from its use through Article 6(4).",
+          "Regulation 305/2011 was read in the archived Dutch consolidation dated 29 May 2026, which has no legal force of its own; the English wording is a translation.",
+          "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The instructions for point 7 allow this way of expressing performance as an exception to the rule that performance must be stated explicitly in the declaration itself."
+          }
+        ]
+      },
+      "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002",
+        "kind": "exception",
+        "title": "Regulation 305/2011, Article 5(c): no declaration of performance needed for a product made traditionally or for heritage conservation in a non-industrial process for the adequate renovation of officially protected construction works (legacy products only)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-207cc40094fed988e22b6f34",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien uniale of nationale bepalingen er niet toe verplichten de essentiële kenmerken aan te geven waar de bouwproducten zullen worden gebruikt, kan een fabrikant in afwijking van artikel 4, lid 1, bij het in de handel brengen van een onder een geharmoniseerde norm vallend bouwproduct afzien van de opstelling van een prestatieverklaring wanneer:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-207cc40094fed988e22b6f34",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het bouwproduct op een traditionele manier of met het oog op monumentenzorg in een niet-industrieel proces is vervaardigd voor de deugdelijke renovatie van bouwwerken die, overeenkomstig de toepasselijke nationale regels, als onderdeel van een geklasseerd gebied of vanwege hun bijzondere architecturale of historische waarde, officieel beschermd zijn."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-1977f3824c7beae5273a959d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als een prestatieverklaring door de fabrikant niet overeenkomstig de artikelen 4 en 6 is opgesteld, mag de CE-markering niet worden aangebracht."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van Verordening (EU) nr. 305/2011 zijn alleen van toepassing op producten die onder de in lid 3 van dit artikel bedoelde normen vallen of op producten die onder de in lid 4 van dit artikel bedoelde Europese beoordelingsdocumenten vallen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geharmoniseerde normen waarvan de referentienummers zijn opgenomen in de overeenkomstig artikel 17, lid 5, van Verordening (EU) nr. 305/2011 bekendgemaakte lijst en die op 8 januari 2026 van kracht zijn, blijven uit hoofde van Verordening (EU) nr. 305/2011 geldig totdat ze door de Commissie of anderszins worden ingetrokken."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-b00b697c73e5c88ab1c28501",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verordening (EU) nr. 305/2011 wordt ingetrokken met ingang van 8 januari 2026, met uitzondering van artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van die verordening en de bijlagen III en V daarbij, die worden ingetrokken met ingang van 8 januari 2040."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "May, by derogation from Article 4(1), refrain from drawing up a declaration of performance when placing on the market a product made traditionally or for heritage conservation for the renovation of officially protected construction works. Without a declaration of performance the CE marking may not be affixed (Article 8(2)).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "All conditions below must be met together.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "The product is covered by a harmonised standard whose reference is in the list published under Article 17(5) of Regulation (EU) No 305/2011 and that was in force on 8 January 2026, as long as that standard has not been withdrawn. The articles of Regulation 305/2011 that remain, including Article 5, no longer apply to products outside the legacy regime of Regulation (EU) 2024/3110, Article 95(3), (4) and (8).",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "No Union or national provision requires the essential characteristics to be declared where the products are to be used.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The product is covered by a harmonised standard.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The product was manufactured in a traditional manner, or with a view to heritage conservation, in a non-industrial process.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "The product was manufactured for the adequate (\"deugdelijke\") renovation of construction works.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Those construction works are officially protected under the applicable national rules, on one of two grounds: as part of a designated area, OR because of their special architectural or historic merit.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Article 5 is among the provisions of Regulation (EU) No 305/2011 that were kept when the rest was repealed from 8 January 2026; repeal follows from 8 January 2040 (Regulation (EU) 2024/3110, Article 94).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: which products are still in the legacy regime. The Article 17(5) list is only partly archived: Implementing Decision (EU) 2019/451 as published (annex entries 1 to 6 and Annex II) and Implementing Decision (EU) 2026/284 (entries 13 to 17). The main list (OJ C 92 of 9 March 2018, p. 139) and entries 7 to 12 are not archived.",
+          "Implementing Decision (EU) 2026/284 added entries 13 to 17 to the Article 17(5) list with effect from 9 February 2026, after the date of 8 January 2026 in Article 95(3). The archived texts do not say how products covered only by those later entries fit the wording of Article 95(3) and (8): UNKNOWN.",
+          "For products governed by Regulation (EU) 2024/3110 that Regulation has its own rules, which are not covered here (Article 14(b) is the matching derogation, with narrower wording: made in a way suitable only for heritage conservation, in a non-series process). When they start to apply to a product family depends on implementing acts (Article 95(9)); that was not established for any family.",
+          "Belgian or regional provisions that require essential characteristics to be declared, and the regional heritage rules that decide when works are officially protected, were not checked; the derogation depends on them.",
+          "The Dutch wording does not make clear whether \"in a non-industrial process\" qualifies only the manufacture with a view to heritage conservation or also the traditional manner: UNKNOWN on the archived text.",
+          "Regulation 305/2011 was read in the archived Dutch consolidation dated 29 May 2026, which has no legal force of its own; the English wording is a translation.",
+          "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+        ],
+        "review": null
+      },
+      "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006",
+        "kind": "obligation",
+        "title": "Regulation 305/2011, Annex III, instructions for points 6a and 6b: the declaration of performance must contain and complete only one of the two bases, the harmonised standard (6a) or the European technical assessment issued for the product (6b) (legacy products only)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Aangezien een fabrikant een prestatieverklaring alleen kan opstellen op basis van hetzij een geharmoniseerde norm, hetzij een voor het product afgegeven Europese technische beoordeling, moeten deze twee opties onder punt 6a en 6b als alternatief worden gezien, waarvan er slechts één in de prestatieverklaring wordt opgenomen en ingevuld."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-a39c7382efb235c5d9cb52a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien een bouwproduct onder een geharmoniseerde norm valt of in overeenstemming is met een daarvoor verstrekte Europese technische beoordeling, stelt de fabrikant een prestatieverklaring op wanneer een dergelijk product in de handel wordt gebracht."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien punt 6a van toepassing is en de prestatieverklaring dus gebaseerd is op een geharmoniseerde norm, vermeld dan alle onderstaande informatie:\na) referentienummer en datum van afgifte (referentiedatum) van de geharmoniseerde norm, en\nb) identificatienummer van de aangemelde instantie(s)."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien punt 6b van toepassing is en de prestatieverklaring dus gebaseerd is op een voor het product afgegeven Europese technische beoordeling, vermeld dan alle onderstaande informatie:\na) nummer en datum van afgifte van het Europees beoordelingsdocument;\nb) nummer en datum van afgifte van de Europese technische beoordeling;\nc) naam van de technische beoordelingsinstantie, en\nd) identificatienummer van de aangemelde instantie(s)."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-82682cb35a04b6fa866b93c5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onverminderd de artikelen 36 tot en met 38, is vanaf de einddatum van de co-existentieperiode de geharmoniseerde norm de enige wijze voor het opstellen van een prestatieverklaring voor een bouwproduct dat onder deze norm valt."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-2457267a355bf37f9d3170d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatieverklaring wordt opgesteld volgens het model in bijlage III."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van Verordening (EU) nr. 305/2011 zijn alleen van toepassing op producten die onder de in lid 3 van dit artikel bedoelde normen vallen of op producten die onder de in lid 4 van dit artikel bedoelde Europese beoordelingsdocumenten vallen."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geharmoniseerde normen waarvan de referentienummers zijn opgenomen in de overeenkomstig artikel 17, lid 5, van Verordening (EU) nr. 305/2011 bekendgemaakte lijst en die op 8 januari 2026 van kracht zijn, blijven uit hoofde van Verordening (EU) nr. 305/2011 geldig totdat ze door de Commissie of anderszins worden ingetrokken."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Europese beoordelingsdocumenten waarvan de referentienummers uiterlijk op 8 januari 2026 in de overeenkomstig artikel 22 van Verordening (EU) nr. 305/2011 bekendgemaakte lijst zijn opgenomen, blijven geldig tot 9 januari 2031, tenzij ze om andere redenen zijn vervallen."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-b00b697c73e5c88ab1c28501",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verordening (EU) nr. 305/2011 wordt ingetrokken met ingang van 8 januari 2026, met uitzondering van artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van die verordening en de bijlagen III en V daarbij, die worden ingetrokken met ingang van 8 januari 2040."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer drawing up a declaration of performance",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Must include and complete only one of these points in the declaration of performance: point 6a where the declaration is based on a harmonised standard, or point 6b where it is based on a European technical assessment issued for the product.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The basis is not always a free choice. From the end date of the coexistence period the harmonised standard is the only means of drawing up a declaration of performance for a product covered by that standard, without prejudice to Articles 36 to 38 (Article 17(5)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Under point 6a the declaration must give the reference number and date of issue of the harmonised standard, and the identification number of the notified body or bodies.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Under point 6b the declaration must give the number and date of issue of the European assessment document, the number and date of issue of the European technical assessment, the name of the technical assessment body, and the identification number of the notified body or bodies.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The declaration of performance is drawn up according to the model in Annex III (Article 6(4)); this rule is part of the instructions to that model.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The product is covered by a harmonised standard whose reference is in the list published under Article 17(5) of Regulation (EU) No 305/2011 and that was in force on 8 January 2026, as long as that standard has not been withdrawn; OR by a European assessment document whose reference was in the Article 22 list by 8 January 2026 and that is still valid. The articles of Regulation 305/2011 that remain, including Article 6, which prescribes the Annex III model, apply only to those products (Regulation (EU) 2024/3110, Article 95(3), (4) and (8)).",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Annex III is among the provisions of Regulation (EU) No 305/2011 that were kept when the rest was repealed from 8 January 2026; repeal follows from 8 January 2040 (Regulation (EU) 2024/3110, Article 94).",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "A European assessment document that keeps a product in the legacy regime remains valid until 9 January 2031, unless it lapses earlier for another reason (Article 95(4)).",
+            "evidenceIds": [
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: which products are still in the legacy regime. The Article 17(5) list is only partly archived: Implementing Decision (EU) 2019/451 as published (annex entries 1 to 6 and Annex II) and Implementing Decision (EU) 2026/284 (entries 13 to 17). The main list (OJ C 92 of 9 March 2018, p. 139) and entries 7 to 12 are not archived. The Article 22 list of European assessment documents is not archived either.",
+          "Implementing Decision (EU) 2026/284 added entries 13 to 17 to the Article 17(5) list with effect from 9 February 2026, after the date of 8 January 2026 in Article 95(3). The archived texts do not say how products covered only by those later entries fit the wording of Article 95(3) and (8): UNKNOWN.",
+          "For products governed by Regulation (EU) 2024/3110 that Regulation has its own rules, which are not covered here (its declaration of performance and conformity is a different document). When they start to apply to a product family depends on implementing acts (Article 95(9)); that was not established for any family.",
+          "The coexistence rule of Article 17(5) has its own record (lk-c86f2a19-e4b7-4a2d-9f31-c1b8d7a20001 and any successors). The coexistence dates differ per standard and are not stated here.",
+          "Article 95(4), second sentence, and Article 95(5) of Regulation 2024/3110 set further limits on placing products on the market on the basis of European technical assessments. They bear on point 6b and are not worked out here; see lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67 for Article 95(4).",
+          "Article 95(8) of Regulation 2024/3110 lists articles, not annexes; that Annex III is limited to legacy products follows from its use through Article 6(4).",
+          "Regulation 305/2011 was read in the archived Dutch consolidation dated 29 May 2026, which has no legal force of its own; the English wording is a translation.",
+          "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+        ],
+        "review": null
+      },
+      "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a",
+        "kind": "obligation",
+        "title": "Regulation 305/2011, Annex III section 2: a manufacturer that uses one declaration of performance for several product types must state at least the declaration number, the identification code and the declared performance separately and clearly for each product variant (legacy products only)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-94c50eb987d20c318053d11b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als een fabrikant één enkele prestatieverklaring voor verschillende producttypen wil indienen, moeten minimaal de volgende onderdelen voor iedere productvariant apart en duidelijk worden vermeld: het nummer van de prestatieverklaring, de identificatiecode onder punt 1 en de aangegeven prestatie(s) onder punt 7."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-2457267a355bf37f9d3170d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatieverklaring wordt opgesteld volgens het model in bijlage III."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van Verordening (EU) nr. 305/2011 zijn alleen van toepassing op producten die onder de in lid 3 van dit artikel bedoelde normen vallen of op producten die onder de in lid 4 van dit artikel bedoelde Europese beoordelingsdocumenten vallen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geharmoniseerde normen waarvan de referentienummers zijn opgenomen in de overeenkomstig artikel 17, lid 5, van Verordening (EU) nr. 305/2011 bekendgemaakte lijst en die op 8 januari 2026 van kracht zijn, blijven uit hoofde van Verordening (EU) nr. 305/2011 geldig totdat ze door de Commissie of anderszins worden ingetrokken."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Europese beoordelingsdocumenten waarvan de referentienummers uiterlijk op 8 januari 2026 in de overeenkomstig artikel 22 van Verordening (EU) nr. 305/2011 bekendgemaakte lijst zijn opgenomen, blijven geldig tot 9 januari 2031, tenzij ze om andere redenen zijn vervallen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-b00b697c73e5c88ab1c28501",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verordening (EU) nr. 305/2011 wordt ingetrokken met ingang van 8 januari 2026, met uitzondering van artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van die verordening en de bijlagen III en V daarbij, die worden ingetrokken met ingang van 8 januari 2040."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer that wants to use one declaration of performance for several product types",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Must state at least the following separately and clearly for each product variant: the number of the declaration of performance, the identification code under point 1 and the declared performance under point 7. The text sets this as a minimum, not as a complete list.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The manufacturer chooses to use one single declaration of performance for different product types.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The declaration of performance is drawn up according to the model in Annex III (Article 6(4)); this rule is part of the instructions to that model.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "The product is covered by a harmonised standard whose reference is in the list published under Article 17(5) of Regulation (EU) No 305/2011 and that was in force on 8 January 2026, as long as that standard has not been withdrawn; OR by a European assessment document whose reference was in the Article 22 list by 8 January 2026 and that is still valid. The articles of Regulation 305/2011 that remain, including Article 6, which prescribes the Annex III model, apply only to those products (Regulation (EU) 2024/3110, Article 95(3), (4) and (8)).",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Annex III is among the provisions of Regulation (EU) No 305/2011 that were kept when the rest was repealed from 8 January 2026; repeal follows from 8 January 2040 (Regulation (EU) 2024/3110, Article 94).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "A European assessment document that keeps a product in the legacy regime remains valid until 9 January 2031, unless it lapses earlier for another reason (Article 95(4)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: which products are still in the legacy regime. The Article 17(5) list is only partly archived: Implementing Decision (EU) 2019/451 as published (annex entries 1 to 6 and Annex II) and Implementing Decision (EU) 2026/284 (entries 13 to 17). The main list (OJ C 92 of 9 March 2018, p. 139) and entries 7 to 12 are not archived. The Article 22 list of European assessment documents is not archived either.",
+          "Implementing Decision (EU) 2026/284 added entries 13 to 17 to the Article 17(5) list with effect from 9 February 2026, after the date of 8 January 2026 in Article 95(3). The archived texts do not say how products covered only by those later entries fit the wording of Article 95(3) and (8): UNKNOWN.",
+          "For products governed by Regulation (EU) 2024/3110 that Regulation has its own rules, which are not covered here (its declaration of performance and conformity is a different document). When they start to apply to a product family depends on implementing acts (Article 95(9)); that was not established for any family.",
+          "Article 95(8) of Regulation 2024/3110 lists articles, not annexes; that Annex III is limited to legacy products follows from its use through Article 6(4).",
+          "Regulation 305/2011 was read in the archived Dutch consolidation dated 29 May 2026, which has no legal force of its own; the English wording is a translation.",
+          "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+        ],
+        "review": null
+      },
+      "lk-f6a20c91-c48a-49e1-8d72-b7c1a6e20007": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-f6a20c91-c48a-49e1-8d72-b7c1a6e20007",
+        "kind": "obligation",
+        "title": "Regulation 305/2011, Article 6(3) and Annex III point 7: the declaration of performance must list the essential characteristics for the intended use with the declared performance, and \"NPD\" where none is declared, but not for every characteristic (legacy products only)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de lijst van essentiële kenmerken die voor het/de onder punt 2 aangegeven beoogde gebruik(en) in de geharmoniseerde technische specificatie zijn bepaald, en"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de aangegeven prestatie voor elk essentieel kenmerk vermeld in niveaus, klassen of in een beschrijving met betrekking tot deze kenmerken."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-60e46085affd611f54d758d4",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor kenmerken waar geen prestatie voor is aangegeven, moeten de letters „NPD” (No Performance Determined — geen prestatie bepaald) worden vermeld."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-a39c7382efb235c5d9cb52a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien een bouwproduct onder een geharmoniseerde norm valt of in overeenstemming is met een daarvoor verstrekte Europese technische beoordeling, stelt de fabrikant een prestatieverklaring op wanneer een dergelijk product in de handel wordt gebracht."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-87108e84f0fba0e0bceb9d31",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de lijst van essentiële kenmerken die voor het aangegeven beoogde gebruik in de geharmoniseerde technische specificatie zijn bepaald;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-2457267a355bf37f9d3170d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de in de lijst vermelde essentiële kenmerken waarvoor geen prestaties zijn aangegeven, de letters „NPD” (No Performance Determined — geen prestatie bepaald);"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-2457267a355bf37f9d3170d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de prestaties van minstens één essentieel kenmerk van het bouwproduct dat relevant is voor het(de) aangegeven beoogde gebruik(en);"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-2457267a355bf37f9d3170d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de prestaties van die essentiële kenmerken van het bouwproduct die verband houden met het beoogde gebruik of de beoogde gebruiksvormen, met inoverwegingneming van de bepalingen met betrekking tot het beoogde gebruik of de beoogde gebruiksvormen waar de fabrikant voornemens is het product op de markt aan te bieden;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-2457267a355bf37f9d3170d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien voor dat product een Europese technische beoordeling is verstrekt, de prestaties van het bouwproduct in niveaus of klassen, of in een beschrijving, met betrekking tot alle essentiële kenmerken die in de betrokken Europese technische beoordeling zijn aangegeven."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-2457267a355bf37f9d3170d7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatieverklaring wordt opgesteld volgens het model in bijlage III."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van Verordening (EU) nr. 305/2011 zijn alleen van toepassing op producten die onder de in lid 3 van dit artikel bedoelde normen vallen of op producten die onder de in lid 4 van dit artikel bedoelde Europese beoordelingsdocumenten vallen."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geharmoniseerde normen waarvan de referentienummers zijn opgenomen in de overeenkomstig artikel 17, lid 5, van Verordening (EU) nr. 305/2011 bekendgemaakte lijst en die op 8 januari 2026 van kracht zijn, blijven uit hoofde van Verordening (EU) nr. 305/2011 geldig totdat ze door de Commissie of anderszins worden ingetrokken."
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Europese beoordelingsdocumenten waarvan de referentienummers uiterlijk op 8 januari 2026 in de overeenkomstig artikel 22 van Verordening (EU) nr. 305/2011 bekendgemaakte lijst zijn opgenomen, blijven geldig tot 9 januari 2031, tenzij ze om andere redenen zijn vervallen."
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-b00b697c73e5c88ab1c28501",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verordening (EU) nr. 305/2011 wordt ingetrokken met ingang van 8 januari 2026, met uitzondering van artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van die verordening en de bijlagen III en V daarbij, die worden ingetrokken met ingang van 8 januari 2040."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer drawing up a declaration of performance",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Must list in the declaration of performance the essential characteristics that the harmonised technical specification lays down for the declared intended use, and give the declared performance for each by level, class or description. Must state the letters \"NPD\" (No Performance Determined) for listed characteristics for which no performance is declared.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "NPD cannot be used for every characteristic: the declaration must contain the performance of at least one essential characteristic of the product that is relevant for the declared intended use (Article 6(3)(c)).",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "The declaration must contain the performance of those essential characteristics that are related to the intended use, taking into consideration the provisions on that intended use where the manufacturer intends to make the product available on the market (Article 6(3)(e)).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "Where a European technical assessment has been issued for the product, the declaration must contain the performance, by level, class or description, for all essential characteristics contained in that assessment (Article 6(3)(g)).",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "The declaration of performance is drawn up according to the model in Annex III (Article 6(4)); this rule is part of the instructions to that model.",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "The product is covered by a harmonised standard whose reference is in the list published under Article 17(5) of Regulation (EU) No 305/2011 and that was in force on 8 January 2026, as long as that standard has not been withdrawn; OR by a European assessment document whose reference was in the Article 22 list by 8 January 2026 and that is still valid. The articles of Regulation 305/2011 that remain, including Article 6, which prescribes the Annex III model, apply only to those products (Regulation (EU) 2024/3110, Article 95(3), (4) and (8)).",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Annex III is among the provisions of Regulation (EU) No 305/2011 that were kept when the rest was repealed from 8 January 2026; repeal follows from 8 January 2040 (Regulation (EU) 2024/3110, Article 94).",
+            "evidenceIds": [
+              "e14"
+            ]
+          },
+          {
+            "text": "A European assessment document that keeps a product in the legacy regime remains valid until 9 January 2031, unless it lapses earlier for another reason (Article 95(4)).",
+            "evidenceIds": [
+              "e13"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: which products are still in the legacy regime. The Article 17(5) list is only partly archived: Implementing Decision (EU) 2019/451 as published (annex entries 1 to 6 and Annex II) and Implementing Decision (EU) 2026/284 (entries 13 to 17). The main list (OJ C 92 of 9 March 2018, p. 139) and entries 7 to 12 are not archived. The Article 22 list of European assessment documents is not archived either.",
+          "Implementing Decision (EU) 2026/284 added entries 13 to 17 to the Article 17(5) list with effect from 9 February 2026, after the date of 8 January 2026 in Article 95(3). The archived texts do not say how products covered only by those later entries fit the wording of Article 95(3) and (8): UNKNOWN.",
+          "For products governed by Regulation (EU) 2024/3110 that Regulation has its own rules, which are not covered here (its declaration of performance and conformity is a different document). When they start to apply to a product family depends on implementing acts (Article 95(9)); that was not established for any family.",
+          "Belgian or regional provisions that require the performance of a characteristic to be declared for a given intended use were not identified. Whether NPD is allowed for a given characteristic of a given product is therefore UNKNOWN here.",
+          "The other content that Article 6(2) and (3) requires in the declaration is not covered here.",
+          "Article 95(8) of Regulation 2024/3110 lists articles, not annexes; that Annex III is limited to legacy products follows from its use through Article 6(4).",
+          "Regulation 305/2011 was read in the archived Dutch consolidation dated 29 May 2026, which has no legal force of its own; the English wording is a translation.",
+          "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+        ],
+        "review": null
+      },
+      "lk-c5d12a90-a39d-4c72-9b56-8e21d4f9a000": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-c5d12a90-a39d-4c72-9b56-8e21d4f9a000",
+        "kind": "obligation",
+        "title": "Regulation 305/2011, Article 7: a copy of the declaration of performance must be supplied, on paper or electronically, for each product made available on the market, and on paper if the recipient asks for it (legacy products only)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Van elk product dat op de markt wordt aangeboden, wordt op papier of in elektronische vorm een exemplaar van de prestatieverklaring verstrekt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien echter een partij van hetzelfde product aan een enkele gebruiker wordt geleverd, mag deze vergezeld gaan van één enkel exemplaar van de prestatieverklaring op papier of in elektronische vorm."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de ontvanger dat wenst, wordt een exemplaar van de prestatieverklaring op papier verstrekt."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-6da735cd94bc537ff30d551c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij zorgen ervoor dat de fabrikant de in artikel 11, lid 1, tweede alinea, bedoelde technische documentatie heeft opgesteld, dat de prestatieverklaring conform de artikelen 4 en 6 is, dat op het product indien vereist de CE-markering is aangebracht en dat het product vergezeld gaat van de vereiste documenten, en dat de fabrikant voldoet aan de voorschriften van artikel 11, leden 4 en 5."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-1ad1fd343adb27cf46189bfa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Alvorens een bouwproduct op de markt aan te bieden, zorgen distributeurs ervoor dat op het product, waar vereist, de CE-markering is aangebracht en dat het vergezeld gaat van de krachtens deze verordening vereiste documenten"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-a39c7382efb235c5d9cb52a5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien een bouwproduct onder een geharmoniseerde norm valt of in overeenstemming is met een daarvoor verstrekte Europese technische beoordeling, stelt de fabrikant een prestatieverklaring op wanneer een dergelijk product in de handel wordt gebracht."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-207cc40094fed988e22b6f34",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kan een fabrikant in afwijking van artikel 4, lid 1, bij het in de handel brengen van een onder een geharmoniseerde norm vallend bouwproduct afzien van de opstelling van een prestatieverklaring wanneer:"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-8e1686134e6ec20da0b19ef3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„het op de markt aanbieden” : het in het kader van een handelsactiviteit, al dan niet tegen betaling, verstrekken van een bouwproduct met het oog op distributie of gebruik op de uniale markt;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De prestatieverklaring wordt verstrekt in de taal of talen die de lidstaat waar het product op de markt wordt aangeboden, voorschrijft."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van Verordening (EU) nr. 305/2011 zijn alleen van toepassing op producten die onder de in lid 3 van dit artikel bedoelde normen vallen of op producten die onder de in lid 4 van dit artikel bedoelde Europese beoordelingsdocumenten vallen."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geharmoniseerde normen waarvan de referentienummers zijn opgenomen in de overeenkomstig artikel 17, lid 5, van Verordening (EU) nr. 305/2011 bekendgemaakte lijst en die op 8 januari 2026 van kracht zijn, blijven uit hoofde van Verordening (EU) nr. 305/2011 geldig totdat ze door de Commissie of anderszins worden ingetrokken."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Europese beoordelingsdocumenten waarvan de referentienummers uiterlijk op 8 januari 2026 in de overeenkomstig artikel 22 van Verordening (EU) nr. 305/2011 bekendgemaakte lijst zijn opgenomen, blijven geldig tot 9 januari 2031, tenzij ze om andere redenen zijn vervallen."
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-bbdf6f0e1d06c809a7d446a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van de leden 1 en 2 mag het exemplaar van de prestatieverklaring onder de door de Commissie bij gedelegeerde handelingen overeenkomstig artikel 60 vast te stellen voorwaarden op een website ter beschikking worden gesteld. Deze voorwaarden garanderen onder meer dat de prestatieverklaring ten minste voor de in artikel 11, lid 2, bedoelde periode beschikbaar blijft."
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-b00b697c73e5c88ab1c28501",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verordening (EU) nr. 305/2011 wordt ingetrokken met ingang van 8 januari 2026, met uitzondering van artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van die verordening en de bijlagen III en V daarbij, die worden ingetrokken met ingang van 8 januari 2040."
+          }
+        ],
+        "actor": {
+          "text": "Economic operator that makes the construction product available on the market. Article 7(1) is written in the passive and names no actor; this is derived from the duties of importers (Article 13(2)) and distributors (Article 14(2)) to ensure that the required documents accompany the product.",
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Must supply a copy of the declaration of performance, on paper or in electronic form, for each product that is made available on the market. Must supply a paper copy if the recipient wishes it.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A declaration of performance has to exist: the manufacturer must draw it up when placing on the market a product that is covered by a harmonised standard or conforms to a European technical assessment issued for it (Article 4(1)), unless it lawfully relied on a derogation in Article 5.",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "The product is made available on the market: supplied for distribution or use on the Union market in the course of a commercial activity, whether or not in return for payment (Article 2(16)).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "The declaration must be supplied in the language or languages required by the Member State where the product is made available (Article 7(4)).",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "The product is covered by a harmonised standard whose reference is in the list published under Article 17(5) of Regulation (EU) No 305/2011 and that was in force on 8 January 2026, as long as that standard has not been withdrawn; OR by a European assessment document whose reference was in the Article 22 list by 8 January 2026 and that is still valid. The articles of Regulation 305/2011 that remain, including Article 7, apply only to those products (Regulation (EU) 2024/3110, Article 95(3), (4) and (8)).",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Where a batch of the same product is supplied to a single user, it may be accompanied by one single copy of the declaration of performance, on paper or in electronic form.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "By derogation from Article 7(1) and (2), the copy may be made available on a website, under conditions that the Commission sets by delegated act. Those conditions must ensure, among other things, that the declaration remains available for at least the period in Article 11(2) (Article 7(3)).",
+            "evidenceIds": [
+              "e13"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Article 7 is among the provisions of Regulation (EU) No 305/2011 that were kept when the rest was repealed from 8 January 2026; repeal follows from 8 January 2040 (Regulation (EU) 2024/3110, Article 94).",
+            "evidenceIds": [
+              "e14"
+            ]
+          },
+          {
+            "text": "A European assessment document that keeps a product in the legacy regime remains valid until 9 January 2031, unless it lapses earlier for another reason (Article 95(4)).",
+            "evidenceIds": [
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: which products are still in the legacy regime. The Article 17(5) list is only partly archived: Implementing Decision (EU) 2019/451 as published (annex entries 1 to 6 and Annex II) and Implementing Decision (EU) 2026/284 (entries 13 to 17). The main list (OJ C 92 of 9 March 2018, p. 139) and entries 7 to 12 are not archived. The Article 22 list of European assessment documents is not archived either.",
+          "Implementing Decision (EU) 2026/284 added entries 13 to 17 to the Article 17(5) list with effect from 9 February 2026, after the date of 8 January 2026 in Article 95(3). The archived texts do not say how products covered only by those later entries fit the wording of Article 95(3) and (8): UNKNOWN.",
+          "For products governed by Regulation (EU) 2024/3110 that Regulation has its own rules, which are not covered here (Article 16 on supplying the declaration of performance and conformity). When they start to apply to a product family depends on implementing acts (Article 95(9)); that was not established for any family.",
+          "UNKNOWN: the conditions for the website route. No delegated act under Article 7(3) was found in the archive, so whether a given website meets the conditions cannot be determined here.",
+          "UNKNOWN: which language or languages Belgium requires for the declaration of performance under Article 7(4). No such provision was found in the archive.",
+          "Regulation 305/2011 was read in the archived Dutch consolidation dated 29 May 2026, which has no legal force of its own; the English wording is a translation.",
+          "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+        ],
+        "review": null
+      },
+      "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004",
+        "kind": "exception",
+        "title": "Regulation 305/2011, Article 38 quater(6): declarations of performance for products placed on the market in accordance with crisis standards or common specifications stay valid after the implementing act or the emergency phase ends, unless there is sufficient reason to suspect a risk or underperformance (legacy products only)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-0d619f982065a3bb9535f9dd",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 38 bis, lid 3, blijven de prestatieverklaringen voor bouwproducten die in overeenstemming met de in lid 1 van dit artikel bedoelde normen of gemeenschappelijke specificaties in de handel zijn gebracht, geldig na het verstrijken of de intrekking van een op grond van lid 3 van dit artikel vastgestelde uitvoeringshandeling en na het verstrijken of deactiveren van de noodsituatie op de interne markt, tenzij er voldoende redenen zijn om aan te nemen dat bouwproducten die onder die normen of gemeenschappelijke specificaties vallen een risico voor de gezondheid of veiligheid van mensen vormen of de aangegeven prestaties niet leveren."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-3fae0e2843764e1bc65203aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 38 ter tot en met 38 quinquies van deze verordening zijn alleen van toepassing tijdens de noodfase voor de interne markt die overeenkomstig artikel 18 van Verordening (EU) 2024/2747 is geactiveerd."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-3fae0e2843764e1bc65203aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 38 ter tot en met 38 quinquies van deze verordening zijn alleen van toepassing indien de Commissie op grond van artikel 28 van Verordening (EU) 2024/2747 een uitvoeringshandeling met betrekking tot onder deze verordening vallende bouwproducten heeft vastgesteld."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-3fae0e2843764e1bc65203aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 38 ter tot en met 38 quinquies van deze verordening zijn alleen van toepassing op bouwproducten die op grond van artikel 18, lid 4, van Verordening (EU) 2024/2747 als crisisrelevante goederen zijn aangemerkt."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97",
+            "passageId": "p-0d619f982065a3bb9535f9dd",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Vanaf de dag na het verstrijken of deactiveren van de noodfase voor de interne markt is het niet langer mogelijk om prestatieverklaringen op basis van de normen of gemeenschappelijke specificaties als bedoeld in de in lid 1 van dit artikel bedoelde uitvoeringshandeling, op te stellen."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van Verordening (EU) nr. 305/2011 zijn alleen van toepassing op producten die onder de in lid 3 van dit artikel bedoelde normen vallen of op producten die onder de in lid 4 van dit artikel bedoelde Europese beoordelingsdocumenten vallen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Geharmoniseerde normen waarvan de referentienummers zijn opgenomen in de overeenkomstig artikel 17, lid 5, van Verordening (EU) nr. 305/2011 bekendgemaakte lijst en die op 8 januari 2026 van kracht zijn, blijven uit hoofde van Verordening (EU) nr. 305/2011 geldig totdat ze door de Commissie of anderszins worden ingetrokken."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-a0e7fd422e46bd34110ee851",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Europese beoordelingsdocumenten waarvan de referentienummers uiterlijk op 8 januari 2026 in de overeenkomstig artikel 22 van Verordening (EU) nr. 305/2011 bekendgemaakte lijst zijn opgenomen, blijven geldig tot 9 januari 2031, tenzij ze om andere redenen zijn vervallen."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-b00b697c73e5c88ab1c28501",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verordening (EU) nr. 305/2011 wordt ingetrokken met ingang van 8 januari 2026, met uitzondering van artikel 2, de artikelen 4 tot en met 9, de artikelen 11 tot en met 18, de artikelen 27 en 28, de artikelen 36 tot en met 40, de artikelen 47 tot en met 49, de artikelen 52 en 53, artikel 55, en de artikelen 60 tot en met 64 van die verordening en de bijlagen III en V daarbij, die worden ingetrokken met ingang van 8 januari 2040."
+          }
+        ],
+        "actor": {
+          "text": "The provision names no actor. It concerns the validity of the declarations of performance, and so matters to the manufacturer that drew them up and to anyone who relies on them (inference).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Declarations of performance for construction products placed on the market in accordance with the standards or common specifications referred to in Article 38 quater(1) remain valid after the implementing act expires or is withdrawn and after the internal market emergency expires or is deactivated. This derogates from Article 38 bis(3), under which Articles 38 ter to 38 quinquies apply only during the emergency phase.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The product was placed on the market in accordance with the standards or common specifications in a Commission implementing act under Article 38 quater(1). A declaration for a product that was not placed on the market does not meet this wording.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The Commission has adopted an implementing act on the basis of Article 28 of Regulation (EU) 2024/2747 for construction products covered by Regulation 305/2011 (Article 38 bis(1)).",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "The product has been designated as a crisis-relevant good under Article 18(4) of Regulation (EU) 2024/2747 (Article 38 bis(2)).",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "This concerns existing declarations only. From the day after the emergency phase expires or is deactivated, no new declarations may be drawn up on the basis of those standards or common specifications (Article 38 quater(5)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "The product is covered by a harmonised standard whose reference is in the list published under Article 17(5) of Regulation (EU) No 305/2011 and that was in force on 8 January 2026, as long as that standard has not been withdrawn; OR by a European assessment document whose reference was in the Article 22 list by 8 January 2026 and that is still valid. The articles of Regulation 305/2011 that remain, including Articles 36 to 40, apply only to those products (Regulation (EU) 2024/3110, Article 95(3), (4) and (8)).",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The declarations do not stay valid on this basis if there is sufficient reason to believe that products covered by those standards or common specifications present a risk to the health or safety of persons or do not deliver the declared performance.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "After the implementing act expires or is withdrawn, and after the internal market emergency expires or is deactivated.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Article 38 quater is among the provisions of Regulation (EU) No 305/2011 that were kept when the rest was repealed from 8 January 2026; repeal follows from 8 January 2040 (Regulation (EU) 2024/3110, Article 94).",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "A European assessment document that keeps a product in the legacy regime remains valid until 9 January 2031, unless it lapses earlier for another reason (Article 95(4)).",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: which products are still in the legacy regime. The Article 17(5) list is only partly archived: Implementing Decision (EU) 2019/451 as published (annex entries 1 to 6 and Annex II) and Implementing Decision (EU) 2026/284 (entries 13 to 17). The main list (OJ C 92 of 9 March 2018, p. 139) and entries 7 to 12 are not archived. The Article 22 list of European assessment documents is not archived either.",
+          "Implementing Decision (EU) 2026/284 added entries 13 to 17 to the Article 17(5) list with effect from 9 February 2026, after the date of 8 January 2026 in Article 95(3). The archived texts do not say how products covered only by those later entries fit the wording of Article 95(3) and (8): UNKNOWN.",
+          "For products governed by Regulation (EU) 2024/3110 that Regulation has its own rules, which are not covered here (Article 87(6) is its continuity rule). When they start to apply to a product family depends on implementing acts (Article 95(9)); that was not established for any family.",
+          "The cut-off for new declarations in Article 38 quater(5) has its own record (lk-7e4c2b01-a37b-4ce2-9d81-b6c21f3a0003). Paragraph 6 stands beside it and derogates from Article 38 bis(3), not from paragraph 5.",
+          "The text does not say by when the product must have been placed on the market, for example where a declaration was drawn up during the emergency phase and the product was placed on the market only afterwards: UNKNOWN.",
+          "No implementing act under Article 38 quater(1) and no activation of an emergency phase was found in the archive; whether one exists is UNKNOWN. Regulation (EU) 2024/2747 is not archived.",
+          "Article 38 quater(1)(a) also provides for products for which no harmonised standard has been published. How that fits the limit of Article 95(8) to products covered by legacy standards or assessment documents is not explained in the archived texts.",
+          "Regulation 305/2011 was read in the archived Dutch consolidation dated 29 May 2026, which has no legal force of its own; the English wording is a translation.",
+          "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+        ],
+        "review": null,
+        "unresolvedReferences": [
+          {
+            "type": "EXCEPTION_TO",
+            "citation": "Regulation (EU) No 305/2011, Article 38 bis(3)",
+            "sourceId": "eu-construction-products-regulation-305-2011",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Paragraph 6 derogates expressly from Article 38 bis(3). There is no separate record on that paragraph; it is quoted here."
+          }
+        ]
+      },
+      "lk-bc91d7a2-73d2-48b6-9fa1-fc7ab2e10003": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-bc91d7a2-73d2-48b6-9fa1-fc7ab2e10003",
+        "kind": "obligation",
+        "title": "CRA Article 30: from 11 December 2027 the manufacturer must affix the CE marking for software on the EU declaration of conformity or on the website accompanying the software before placing it on the market",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-08eb28ef-900f-4ffa-bde0-51784be06bad"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-f35a479a4a1a4154b9473965",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor producten met digitale elementen in de vorm van software wordt de CE-markering aangebracht hetzij op de in artikel 28 bedoelde EU-conformiteitsverklaring, hetzij op de website die bij het softwareproduct hoort."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-f35a479a4a1a4154b9473965",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In het laatste geval is het relevante gedeelte van de website eenvoudig en rechtstreeks toegankelijk voor consumenten."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-f35a479a4a1a4154b9473965",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De CE-markering wordt aangebracht voordat het product met digitale elementen in de handel wordt gebracht."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-b6516009617b218514f78b9a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "“fabrikant”: een natuurlijke of rechtspersoon die producten met digitale elementen ontwikkelt of vervaardigt of die producten met digitale elementen laat ontwerpen, ontwikkelen of vervaardigen, en die onder zijn naam of merk tegen betaling, met een verdienmodel of gratis in de handel brengt;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer met die conformiteitsbeoordelingsprocedure is aangetoond dat het product met digitale elementen voldoet aan de essentiële cyberbeveiligingsvereisten van deel I van bijlage I en dat de door de fabrikant ingestelde processen voldoen aan de essentiële cyberbeveiligingsvereisten van deel II van bijlage I, stellen de fabrikanten de EU-conformiteitsverklaring op overeenkomstig artikel 28 en brengen zij de CE-markering aan overeenkomstig artikel 30."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is van toepassing op op de markt aangeboden producten met digitale elementen waarvan het beoogde doel of het redelijkerwijs voorzienbaar gebruik een directe of indirecte logische of fysieke gegevensverbinding met een apparaat of netwerk omvat."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-5c2c7843493d81204bde08b6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "“in de handel brengen”: een product met digitale elementen voor het eerst in de Unie op de markt aanbieden;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-5c2c7843493d81204bde08b6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "“op de markt aanbieden”: het in het kader van een handelsactiviteit, al dan niet tegen betaling, verstrekken van een product met digitale elementen met het oog op distributie of gebruik op de markt van de Unie;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-f35a479a4a1a4154b9473965",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De CE-markering wordt gevolgd door het identificatienummer van de aangemelde instantie, indien die instantie betrokken is bij de in artikel 32 bedoelde conformiteitsbeoordelingsprocedure op basis van volledige kwaliteitsborging (op basis van module H)."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-f35a479a4a1a4154b9473965",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het identificatienummer van de aangemelde instantie wordt aangebracht door die instantie zelf dan wel overeenkomstig haar instructies door de fabrikant of de gemachtigde vertegenwoordiger van de fabrikant."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is niet van toepassing op producten met digitale elementen waarop de volgende rechtshandelingen van de Unie van toepassing zijn:\na)\nVerordening (EU) 2017/745;\nb)\nVerordening (EU) 2017/746;\nc)\nVerordening (EU) 2019/2144."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is niet van toepassing op producten met digitale elementen die zijn gecertificeerd overeenkomstig Verordening (EU) 2018/1139."
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is niet van toepassing op uitrusting die binnen het toepassingsgebied van Richtlijn 2014/90/EU van het Europees Parlement en de Raad ( 1 ) valt."
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-06e14e157108e240e7387bd8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is niet van toepassing op reserveonderdelen die op de markt worden aangeboden ter vervanging van identieke componenten in producten door digitale elementen en die zijn vervaardigd volgens dezelfde specificaties als de componenten die zij beogen te vervangen."
+          },
+          {
+            "id": "e15",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-06e14e157108e240e7387bd8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is niet van toepassing op producten met digitale elementen die uitsluitend voor doeleinden van nationale veiligheid of voor defensiedoeleinden zijn ontwikkeld of gewijzigd, noch op producten die specifiek zijn ontworpen voor de verwerking van gerubriceerde informatie."
+          },
+          {
+            "id": "e16",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-06e14e157108e240e7387bd8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Commissie is bevoegd om overeenkomstig artikel 61 gedelegeerde handelingen vast te stellen om deze verordening aan te vullen door nader te bepalen of een dergelijke beperking of uitsluiting noodzakelijk is, welke producten en regels daarbij betrokken zijn en, voor zover relevant, wat het toepassingsgebied van de beperking is."
+          },
+          {
+            "id": "e17",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-3ea3848bfd46c583fe14ae28",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+          },
+          {
+            "id": "e18",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-90b34054b794b3e4673b4c87",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
+          },
+          {
+            "id": "e19",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-ba1646247e866b97c7381d0d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor producten met digitale elementen die vóór 11 december 2027 in de handel zijn gebracht, gelden de vereisten van deze verordening alleen indien die producten vanaf die datum ingrijpend worden gewijzigd."
+          },
+          {
+            "id": "e20",
+            "sourceId": "eu-cyber-resilience-act-2024-2847",
+            "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+            "passageId": "p-ba1646247e866b97c7381d0d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van lid 2 van dit artikel zijn de in artikel 14 vastgestelde verplichtingen van toepassing op alle producten met digitale elementen die binnen het toepassingsgebied van deze verordening vallen en die vóór 11 december 2027 in de handel zijn gebracht."
+          }
+        ],
+        "actor": {
+          "text": "Manufacturer: whoever develops or manufactures products with digital elements, or has them designed, developed or manufactured, and markets them under its own name or trademark, whether for payment, with monetisation or free of charge (Article 3(13)).",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Must affix the CE marking for a product with digital elements in the form of software either on the EU declaration of conformity referred to in Article 28 or on the website accompanying the software product. If the website is used, the relevant section must be easily and directly accessible to consumers.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The software is a product with digital elements that is made available on the market and whose intended purpose or reasonably foreseeable use includes a direct or indirect logical or physical data connection to a device or network (Article 2(1)).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The software is placed on the market: first made available on the Union market, that is supplied for distribution or use in the course of a commercial activity, whether or not in return for payment.",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "The conformity assessment procedure has demonstrated that the product and the processes of the manufacturer meet the essential cybersecurity requirements of Annex I, Parts I and II (Article 13(12)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "If a notified body is involved in the conformity assessment procedure based on full quality assurance (module H), its identification number must follow the CE marking. That number is affixed by the body itself or, under its instructions, by the manufacturer or its authorised representative (Article 30(4)).",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The Regulation does not apply to products with digital elements to which Regulation (EU) 2017/745, 2017/746 or 2019/2144 applies, products certified under Regulation (EU) 2018/1139, equipment within the scope of Directive 2014/90/EU, certain identical spare parts, products developed or modified exclusively for national security or defence purposes, and products specifically designed to process classified information (Article 2(2), (3), (4), (6) and (7)).",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15"
+            ]
+          },
+          {
+            "text": "For products covered by other Union rules on the same risks, the Commission may specify by delegated act that application of the Regulation is limited or excluded (Article 2(5)).",
+            "evidenceIds": [
+              "e16"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Before the product is placed on the market.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "The Regulation applies from 11 December 2027 (Article 71(2)). Article 30 is not among the provisions that apply earlier (Article 14 from 11 September 2026; Chapter IV from 11 June 2026).",
+            "evidenceIds": [
+              "e17",
+              "e18"
+            ]
+          },
+          {
+            "text": "Products placed on the market before 11 December 2027 are covered only if they are substantially modified from that date (Article 69(2)). The derogation in Article 69(3) concerns only the Article 14 obligations.",
+            "evidenceIds": [
+              "e19",
+              "e20"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Whether a given software product is covered, or who is its manufacturer, is not decided here; that includes Flie.",
+          "Article 29 makes the CE marking subject to the general principles in Article 30 of Regulation (EC) No 765/2008. That Regulation is not archived and was not read.",
+          "No delegated act under Article 2(5) and no implementing act under Article 30(6) was found in the archive; whether one exists is UNKNOWN.",
+          "Read in the archived Dutch consolidated text, which is for information only; the authentic Official Journal text, corrigenda, delegated and implementing acts and later amendments are not archived. The English wording is a translation.",
+          "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "7cac414a7964fe771090e44916011dde576410bb",
+  "createdAt": "2026-12-23T17:18:59Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
