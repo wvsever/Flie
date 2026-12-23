@@ -50,11 +50,20 @@ The worker reads the latest CI run of the exact head ([ADR 0062](adr/0062-ci-rou
 | Running for longer | `queue:waiting` with the run's age; no longer holds later PRs |
 | Failed for a verified infrastructure cause | `queue:waiting`; the failed jobs of that run are re-run on the same head, up to `FLIE_MERGE_QUEUE_INFRA_RETRIES` times (default 2, 0 to 5) |
 | Infrastructure failure after the last retry | `queue:blocked`, with the cause; re-run the run once the service recovers |
+| Only `Audit dependencies` failed, the PR is behind main, and main's `package-lock.json` has changed since the PR last merged main | Synchronized with main for fresh CI, without a person removing `queue:blocked` ([why](#dependency-audit-failures)) |
 | Any other failure | `queue:blocked`, with the failing job, step and run link; push a fix |
 
 A failure is infrastructure only when every failed job is explained by the runner or the network: an `Infrastructure failure` annotation (written by `.github/scripts/ci-retry.py` after its bounded download retries), a lost-runner annotation, a job cancelled before any step failed, or failures only in set-up, checkout, cache restoration and Chromium or Poppler installation. An `npm ci` failure without that annotation, such as a lockfile mismatch, is not.
 
 A `publish.sync` request still unanswered after `FLIE_MERGE_QUEUE_FACTORY_GIVE_UP_MINUTES` (default 240) marks the publication `queue:blocked` and stops holding later PRs; until then the Factory request workflow is re-dispatched at most once per 15 minutes, and only when no Factory run is queued or running. A PR whose evaluation raises an error is reported and skipped without holding later PRs. Each sweep writes every decision, with its reason, to the run's job summary and annotations. The three bounds are optional repository variables.
+
+#### Dependency audit failures
+
+A new security advisory fails the audit on every open PR at once, though none of them caused it. The lockfile update that repairs it reaches the other PRs only through main, so the queue synchronizes them itself. Publications still go through the Factory's `publish.sync`.
+
+- The run's annotations must name `Audit dependencies` as the only failed check. Any other or unrecognized failure keeps the PR blocked until someone pushes a fix.
+- Synchronizing moves the PR's merge base, so a PR that stays red is retried only after main's lockfile changes again.
+- The audit itself, its severity threshold and the required exact-head CI are unchanged.
 
 ### Queue order and labels
 
