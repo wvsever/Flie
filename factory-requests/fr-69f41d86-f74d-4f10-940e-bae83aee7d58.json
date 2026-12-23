@@ -1,0 +1,1474 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-69f41d86-f74d-4f10-940e-bae83aee7d58",
+  "sessionId": "claude-20261223-b38-im1",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 858,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-9f1dc3936be3ead9179d84f8",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b38-im1"
+      },
+      "baseCommit": "2145c5788e23e1841a3a419af86e560b89a6e557",
+      "startedAt": "2026-12-23T12:14:23Z",
+      "completedAt": "2026-12-23T12:20:07Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        }
+      ],
+      "assigned": [
+        "lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94",
+        "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+        "lk-442912f8-44e1-429a-9dc0-af77221fec81",
+        "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840",
+        "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+        "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94",
+          "inputSha256": "3582ba345f224366266cd0c8fe418e84b1c3b438a77fd00db642647f9558c119",
+          "outputSha256": "1a85357f694516b5f0a05d2743e12fdde54d7ba1d3bd9aa1e03cb977aef709bb",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "[chatgpt-p1007-20261214-2110 f1] The denominator is not explicit; CJEU C-106/14 interprets the Article 33 threshold per constituent article in a complex product, not on total product mass. The Dutch wording on Article 59 is misleading; identification on the Candidate List must be explicit.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Article 59(1) identification, the definitions of article, supplier and recipient (consumers excluded) and the strict threshold are now quoted and stated. The per-constituent-article denominator is kept as an explicit unknown because judgment C-106/14 is not archived and cannot be quoted; the limitation reports what the reviewer read and warns against using total product weight.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "evidenceIds": [
+                "e1"
+              ],
+              "missingSource": "CJEU 10 September 2015, C-106/14 (ECLI:EU:C:2015:576, CELEX 62014CJ0106): not in the archive; cited from the review finding only"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d551cd1f36c9232f749b1a78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7d95b8eb8cf9320e142e1339",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f617aa86353f6ff4884692a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ebb6fb022813f85c87bd67d0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "CJEU 10 September 2015, C-106/14 (ECLI:EU:C:2015:576, CELEX 62014CJ0106): not in the archive; cited from the review finding only",
+            "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+            "Current Candidate List"
+          ]
+        },
+        {
+          "propositionId": "lk-442912f8-44e1-429a-9dc0-af77221fec81",
+          "inputSha256": "9a3f05d9443b434e42b1ce4907c888a73dc432b498d377fa6e98e7874d92ec7b",
+          "outputSha256": "6d735e89bea5742400f390dc5ee11a3da94212e1f5ed0527b8f3bb36694e590e",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "[chatgpt-p1007-20261214-2110 f1] The denominator is not stated and the Article 59(1) identification condition is vague. CJEU C-106/14, paragraph 82 and operative part 2, establishes the constituent-article calculation for complex products.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "The Article 59(1) identification condition and the definitions of article and supplier are now quoted; the strict 0.1% w/w threshold, 45 days and free supply are kept. The denominator is an explicit unknown because judgment C-106/14 is not archived and cannot be quoted. The Dutch quotation is unchanged and its odd wording is recorded as a limitation.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "missingSource": "CJEU 10 September 2015, C-106/14 (ECLI:EU:C:2015:576, CELEX 62014CJ0106): not in the archive; cited from the review finding only",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d551cd1f36c9232f749b1a78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7d95b8eb8cf9320e142e1339",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f617aa86353f6ff4884692a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ebb6fb022813f85c87bd67d0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "CJEU 10 September 2015, C-106/14 (ECLI:EU:C:2015:576, CELEX 62014CJ0106): not in the archive; cited from the review finding only",
+            "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+            "Current Candidate List"
+          ]
+        },
+        {
+          "propositionId": "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+          "inputSha256": "586e72cea0f5e9f6dca576da89ed153f7f92d0063fbe326e8f836c1faec281b5",
+          "outputSha256": "8ed67eab1207b6cd1378e3675af9d1578ed8beffd699f41dcd3e902f4450cfc6",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "[chatgpt-p1007-20261214-2110 f1] Article 38(1) refers to reporting before commencing or continuing the use, while Article 39(2) gives the initial six-month compliance period. The record leaves timing empty and only says to verify the interaction.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Timing now states both provisions with quotations and says that the six months run from receipt of the registration number and are not a new period per use. The Article 39(2) record is linked, the Article 37(4) triggers are quoted, and the Title V exclusions of Article 2(5) and 2(7) are exceptions. The combined effect after the six months is left open in a limitation.",
+              "resolutionEvidence": [
+                "e1",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e13"
+              ],
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e571e655b5e613a0a76d0342",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-687c240e00982f442c81be8f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4a2eef3daa1605daeeef493",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5eba2ac8f73340b35fe4a69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ab8c8c096a20fac97f8fd66",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7ea385996f766e3e8ff88ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21c708815638de2519f21b00",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b1dde55bfca38f7c8047a24c",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read"
+          ]
+        },
+        {
+          "propositionId": "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840",
+          "inputSha256": "79b4735e0186ce36d7ab664c3670958f7de941dbc9eadbb87956f7aa2db5abb9",
+          "outputSha256": "eb795a7a0d0ba5415b51ae09e216e5304149cf1e860b0267e77a9e8524ba51e1",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "[chatgpt-p1007-20261214-2110 f1] The scientific R&D exception lacks its controlled-conditions and strict annual quantity boundary; entry-specific PPORD and the Article 67(2) scope are not explicit. A generic R&D label could wrongly permit industrial use.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The Article 3(23) definition with controlled conditions and less than 1 tonne per year is quoted, product and process research is separated with its entry-specific maximum, and Article 67(2) and the Article 2(1) and 2(2) exclusions are added. The existing record for Article 3(23), lk-de20d719-fd52-40de-bf9f-6ea9934a08ea, is REJECTED, so the definition is quoted directly and not linked.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ],
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f06b49443e3e56821b12955",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a07f77b8a62028b95d18ec41",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+            "Individual Annex XVII entries other than those covered by their own records",
+            "Acts replacing the directives cited in Articles 2 and 67(2)"
+          ]
+        },
+        {
+          "propositionId": "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+          "inputSha256": "cdb3abe04b930e31d183be7d60abea2990b0bb6325deeba13c1fb458280a369f",
+          "outputSha256": "4a394de345f5a03b67acd7ab28c80e377bd27a3ad0d226a8f7a5879ed2e97407",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[chatgpt-p1007-20261214-2110 f1] Article 2(6) expressly excludes Title IV for specified finished mixtures intended for the final user; the Article 31(4) public-sale exception alone is not the complete scope boundary.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The Article 2(6) exclusion is quoted with each of its four categories and stated as an exception next to the unchanged Article 31(4) exception; the independent triggers of Article 31(1)(b), (c) and 31(3) are named in the limitation.",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2c07e7517fbd8b506c025bb2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a3c7d6537782822f2fabb8b0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7ea385996f766e3e8ff88ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21c708815638de2519f21b00",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+            "The product legislation named in Article 2(6)"
+          ],
+          "notes": "The older finding on Article 31(4) (chatgpt-p1-007-20261212-0951 f1) was made on digest 677a8bc186 and is already met by the current exception."
+        },
+        {
+          "propositionId": "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32",
+          "inputSha256": "729e2395b6bf50c0d3896b22ad68cb65e531945f9daf9d041e41a407c81b3507",
+          "outputSha256": "23fcd6d1800883908799f0d18fabf873d884354f68711fce05274dadccf499e5",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[chatgpt-p1007-20261214-2110 f1] Article 2(6) excludes specified finished mixtures intended for the final user from Title IV even if no SDS is required; that exclusion is absent. The recipient is not explicit in the action.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "The Article 2(6) exclusion is quoted with each category and stated as an exception. The action names the recipient and the Article 3(34) definition is a condition. The scope stays limited to points (c) and (d); points (a) and (b) and the update duty remain separate.",
+              "resolutionEvidence": [
+                "e7",
+                "e8",
+                "e9",
+                "e10",
+                "e11",
+                "e12"
+              ],
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-87a45f3b3b6510e099eb0a9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7ea385996f766e3e8ff88ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21c708815638de2519f21b00",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb2becad2c0a1f877a0eb532",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal text and full amendment chain of Regulation (EC) No 1907/2006; only the archived Dutch consolidation was read",
+            "The product legislation named in Article 2(6)"
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-35581598-82f6-4592-995d-3761d3ac1838",
+          "result": "PASS",
+          "kind": "EVIDENCE"
+        },
+        {
+          "command": "validate.history fr-9ef69bb4-f974-4c2c-baa3-1890a6227232",
+          "result": "PASS",
+          "kind": "OTHER"
+        }
+      ],
+      "notes": "Improvement of six REACH records after the independent reviews of 14 December 2026."
+    },
+    "propositions": {
+      "lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94",
+        "kind": "obligation",
+        "title": "REACH Article 33(1): article suppliers give professional recipients safe-use information on listed substances above 0.1%",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-d551cd1f36c9232f749b1a78",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Elke leverancier van een voorwerp dat een stof bevat die aan de criteria van artikel 57 voldoet en overeenkomstig artikel 59, lid 1, in een concentratie van meer dan 0,1 gewichtsprocent (g/g) is gemeten, verstrekt de afnemer van het voorwerp voldoende aan de leverancier bekende informatie om een veilig gebruik van dat voorwerp mogelijk te maken, waaronder ten minste de naam van de stof."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-7d95b8eb8cf9320e142e1339",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De procedure van de leden 2 tot en met 10 van dit artikel wordt toegepast voor de vaststelling van stoffen die aan de criteria van artikel 57 voldoen en voor de opstelling van een lijst van stoffen die in aanmerking komen om uiteindelijk in bijlage XIV te worden opgenomen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4f617aa86353f6ff4884692a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„voorwerp”: een object waaraan tijdens de productie een speciale vorm, oppervlak of patroon wordt gegeven waardoor zijn functie in hogere mate wordt bepaald dan door de chemische samenstelling;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-2e4a24c202e00d56f870bdd5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„leverancier van een voorwerp”: een producent of importeur van een voorwerp, een distributeur of andere actor in de toeleveringsketen die een voorwerp op de markt brengt;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-2e4a24c202e00d56f870bdd5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„afnemer van een voorwerp”: industrieel of beroepsmatig gebruiker, of distributeur, aan wie een voorwerp wordt geleverd; consumenten zijn geen afnemers van een voorwerp;"
+          }
+        ],
+        "actor": {
+          "text": "Supplier of an article: a producer or importer of an article, a distributor or another actor in the supply chain placing an article on the market.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Must provide the recipient of the article with sufficient information, available to the supplier, to allow safe use of the article, including at least the name of the substance.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The article contains a substance that meets the criteria of Article 57 and is identified in accordance with Article 59(1), the procedure for identifying such substances and establishing the candidate list for Annex XIV.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "Article means an object which during production is given a special shape, surface or design which determines its function to a greater degree than its chemical composition.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Recipient of the article means an industrial or professional user, or a distributor, to whom an article is supplied; consumers are not recipients. No request is needed.",
+            "evidenceIds": [
+              "e1",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Concentration above 0.1% weight by weight (w/w); exactly 0.1% does not meet this threshold.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Denominator not settled here: the archived text does not say whether, for a complex product assembled from several articles, the 0.1% is measured per constituent article or on the whole product. An independent reviewer reports that the Court of Justice (C-106/14, 10 September 2015) decided for each constituent article that keeps its status as an article. That judgment is not in the archive, so this record does not state it as a verified rule; until it is archived and checked, a result based on total product weight should not be treated as proof that the duty does not apply.",
+          "The archived Dutch wording links Article 59(1) to the measured concentration; Article 59(1) itself is about identifying the substances and the list, and the record reads it that way. The authoritative language versions and the current Candidate List were not checked. Consumer requests fall under Article 33(2).",
+          "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-442912f8-44e1-429a-9dc0-af77221fec81": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-442912f8-44e1-429a-9dc0-af77221fec81",
+        "kind": "obligation",
+        "title": "REACH Article 33(2): article suppliers answer a consumer request on listed substances above 0.1% free of charge within 45 days",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-d551cd1f36c9232f749b1a78",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Op verzoek van een consument verstrekt elke leverancier van een voorwerp dat een stof bevat die aan de criteria van artikel 57 voldoet en overeenkomstig artikel 59, lid 1, in een concentratie van meer dan 0,1 gewichtsprocent (g/g) is gemeten, de consument voldoende aan de leverancier bekende informatie om een veilig gebruik van dat voorwerp mogelijk te maken, waaronder ten minste de naam van de stof."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-d551cd1f36c9232f749b1a78",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De desbetreffende informatie wordt gratis verstrekt binnen 45 dagen na ontvangst van het verzoek."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-7d95b8eb8cf9320e142e1339",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De procedure van de leden 2 tot en met 10 van dit artikel wordt toegepast voor de vaststelling van stoffen die aan de criteria van artikel 57 voldoen en voor de opstelling van een lijst van stoffen die in aanmerking komen om uiteindelijk in bijlage XIV te worden opgenomen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4f617aa86353f6ff4884692a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„voorwerp”: een object waaraan tijdens de productie een speciale vorm, oppervlak of patroon wordt gegeven waardoor zijn functie in hogere mate wordt bepaald dan door de chemische samenstelling;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-2e4a24c202e00d56f870bdd5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„leverancier van een voorwerp”: een producent of importeur van een voorwerp, een distributeur of andere actor in de toeleveringsketen die een voorwerp op de markt brengt;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-2e4a24c202e00d56f870bdd5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„afnemer van een voorwerp”: industrieel of beroepsmatig gebruiker, of distributeur, aan wie een voorwerp wordt geleverd; consumenten zijn geen afnemers van een voorwerp;"
+          }
+        ],
+        "actor": {
+          "text": "Supplier of an article: a producer or importer of an article, a distributor or another actor in the supply chain placing an article on the market.",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Must, on request of a consumer, provide the consumer with sufficient information, available to the supplier, to allow safe use of the article, including at least the name of the substance, free of charge.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The article contains a substance that meets the criteria of Article 57 and is identified in accordance with Article 59(1), the procedure for identifying such substances and establishing the candidate list for Annex XIV.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "text": "Article means an object which during production is given a special shape, surface or design which determines its function to a greater degree than its chemical composition.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "A consumer requests the information. Consumers are not recipients of an article under Article 3(35); the duty towards industrial or professional users and distributors is in Article 33(1).",
+            "evidenceIds": [
+              "e1",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Within 45 days of receipt of the request.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Concentration above 0.1% weight by weight (w/w); exactly 0.1% does not meet this threshold.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Denominator not settled here: the archived text does not say whether, for a complex product assembled from several articles, the 0.1% is measured per constituent article or on the whole product. An independent reviewer reports that the Court of Justice (C-106/14, 10 September 2015) decided for each constituent article that keeps its status as an article. That judgment is not in the archive, so this record does not state it as a verified rule; until it is archived and checked, a result based on total product weight should not be treated as proof that the duty does not apply.",
+          "The archived Dutch wording links Article 59(1) to the measured concentration; Article 59(1) itself is about identifying the substances and the list, and the record reads it that way. The authoritative language versions and the current Candidate List were not checked. Article 33(1) imposes a separate supply-chain duty.",
+          "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+        "kind": "obligation",
+        "title": "REACH Article 38(1): downstream users report to the Agency before starting or continuing certain uses of a registered substance",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e571e655b5e613a0a76d0342",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Alvorens een downstreamgebruiker begint of doorgaat met een bepaald gebruik van een door een actor eerder in de toeleveringsketen overeenkomstig artikel 6 of 18 geregistreerde stof, deelt hij de in lid 2 van dit artikel genoemde informatie aan het Agentschap mee indien hij:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e571e655b5e613a0a76d0342",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "overeenkomstig artikel 37, lid 4, een chemischeveiligheidsrapport moet opstellen; of"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e571e655b5e613a0a76d0342",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een beroep doet op de vrijstelling in artikel 37, lid 4, onder c) of onder f)."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De meldingsplicht van de leden 1 tot en met 4 van dit artikel geldt niet voor stoffen die de downstreamgebruiker als zodanig of in een"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in hoeveelheden van minder dan 1 ton per jaar voor dat specifieke gebruik gebruikt, tenzij de downstreamgebruiker gebruikmaakt van de uitzondering van artikel 37, lid 4, onder c)."
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f4a2eef3daa1605daeeef493",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Binnen zes maanden na ontvangst van een registratienummer dat hun door hun leveranciers in een veiligheidsinformatieblad wordt meegedeeld, moeten de downstreamgebruikers aan de voorschriften van artikel 38 voldoen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e5eba2ac8f73340b35fe4a69",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De downstreamgebruiker van een stof, als zodanig of in een ►M3 mengsel ◄ , stelt een chemischeveiligheidsrapport overeenkomstig bijlage XII op voor elk gebruik dat niet overeenkomt met de voorwaarden die beschreven zijn in een blootstellingsscenario dat, of in voorkomend geval in een gebruiks- en blootstellingscategorie die, hem in een veiligheidsinformatieblad is verstrekt of voor elk gebruik dat hem door zijn leverancier is afgeraden."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e5eba2ac8f73340b35fe4a69",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de downstreamgebruiker gebruikt in totaal minder dan 1 ton van de stof als zodanig of in een of meer ►M3 mengsels ◄ per jaar;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-3ab8c8c096a20fac97f8fd66",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de downstreamgebruiker gebruikt de stof voor onderzoek en ontwikkeling gericht op producten en procedés, en de risico's voor de gezondheid van de mens en voor het milieu worden afdoende beheerst, overeenkomstig de wettelijke voorschriften inzake de bescherming van werknemers en het milieu."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a7ea385996f766e3e8ff88ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bepalingen van de titels II, V, VI en VII zijn niet van toepassing voor zover een stof wordt gebruikt:"
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a7ea385996f766e3e8ff88ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in geneesmiddelen voor menselijk of diergeneeskundig gebruik die binnen het toepassingsgebied van Verordening (EG) nr. 726/2004, Richtlijn 2001/82/EG van het Europees Parlement en de Raad van 6 november 2001 tot vaststelling van een communautair wetboek betreffende geneesmiddelen voor diergeneeskundig gebruik ( 6 ) en Richtlijn 2001/83/EG van het Europees Parlement en de Raad van 6 november 2001 tot vaststelling van een communautair wetboek betreffende geneesmiddelen voor menselijk gebruik ( 7 ) vallen;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a7ea385996f766e3e8ff88ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in levensmiddelen of diervoeder overeenkomstig Verordening (EG) nr. 178/2002, mede bij gebruik:"
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-21c708815638de2519f21b00",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Vrijgesteld van de titels II, V en VI zijn:"
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-21c708815638de2519f21b00",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de in bijlage IV opgenomen stoffen, omdat vanwege hun intrinsieke eigenschappen de risico's die ze veroorzaken op grond van toereikende informatie minimaal worden geacht;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-21c708815638de2519f21b00",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de onder bijlage V vallende stoffen, omdat registratie van deze stoffen ongeschikt of onnodig wordt geacht en omdat het feit dat zij van deze titels zijn vrijgesteld, de doelstellingen van deze verordening onverlet laat;"
+          },
+          {
+            "id": "e16",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b1dde55bfca38f7c8047a24c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "overeenkomstig titel II geregistreerde stoffen, als zodanig of in ►M3 mengsels ◄ , die uit de Gemeenschap worden uitgevoerd door een actor in de toeleveringsketen en in de Gemeenschap worden wederingevoerd door dezelfde of een andere actor in dezelfde toeleveringsketen die aantoont:"
+          },
+          {
+            "id": "e17",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-b1dde55bfca38f7c8047a24c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "stoffen, als zodanig, in ►M3 mengsels ◄ of in voorwerpen, die zijn geregistreerd overeenkomstig titel II en die in de Gemeenschap worden teruggewonnen indien:"
+          }
+        ],
+        "actor": {
+          "text": "Downstream user of a substance registered upstream under Article 6 or 18.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Must report the information listed in Article 38(2) to the Agency before commencing or continuing a particular use of the substance, where one of the reporting triggers applies.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Trigger (a): the downstream user has to prepare a chemical safety report under Article 37(4), that is, for any use outside the conditions described in an exposure scenario, or where appropriate a use and exposure category, communicated in a safety data sheet, or for any use the supplier advises against, unless an Article 37(4) exemption applies.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e7"
+            ]
+          },
+          {
+            "text": "Trigger (b): the downstream user relies on the exemption in Article 37(4)(c) (use of less than 1 tonne per year in total) or (f) (use for product and process orientated research and development with risks adequately controlled).",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Article 38(5): reporting under paragraphs 1–4 is not required for a substance, on its own or in a mixture, used in quantities strictly below one tonne per year for the particular use, unless the downstream user relies on Article 37(4)(c). This exception does not itself create a reporting trigger.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Title V, which contains Articles 37 to 39, does not apply to the extent that a substance is used in medicinal products for human or veterinary use, or in food or feedingstuffs, within the scope of the legislation named in Article 2(5).",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e12"
+            ]
+          },
+          {
+            "text": "Article 2(7) exempts from Title V the substances in Annex IV, substances covered by Annex V, and, under the conditions listed there, registered substances that are exported and re-imported and registered substances that are recovered in the Community.",
+            "evidenceIds": [
+              "e13",
+              "e14",
+              "e15",
+              "e16",
+              "e17"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Article 38(1): the report is made before the particular use is commenced or continued.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Article 39(2): downstream users must comply with Article 38 within six months of receiving a registration number communicated by their suppliers in a safety data sheet. This compliance period runs from that receipt; the text does not give a new period for each later use or change.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Less than one tonne of the substance per year for the particular use; exactly one tonne is outside this exemption. Distinguish from the total annual use test in Article 37(4)(c).",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 38(1) and Article 39(2) are both quoted; how they combine for a use that starts after the six months have ended is not stated in the archived text and is not decided here. Later changes to reported information fall under Article 38(3) (without delay). Article 38(5) is an exception, not a trigger.",
+          "Draft reading of archived Dutch consolidation of 22 June 2026; verify authentic text, amendments, scope, effective period and exceptions independently. No executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234",
+            "evidenceIds": [
+              "e6"
+            ],
+            "note": "Article 39(2) sets the six-month period for complying with Article 38."
+          }
+        ]
+      },
+      "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840",
+        "kind": "prohibition",
+        "title": "REACH Article 67(1): restricted substances may be manufactured, marketed or used only under the Annex XVII conditions",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4b433aad6f1dd344db8bc976",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "of voorwerp waarvoor in bijlage XVII een beperking is opgenomen, mag niet worden vervaardigd, in de handel worden gebracht of worden gebruikt tenzij aan de voorwaarden van die beperking wordt voldaan."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4b433aad6f1dd344db8bc976",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6f06b49443e3e56821b12955",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„wetenschappelijk onderzoek en wetenschappelijke ontwikkeling”: elke wetenschappelijke proefneming, analyse of chemisch onderzoek uitgevoerd onder gecontroleerde omstandigheden in een hoeveelheid van minder dan 1 ton per jaar;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4b433aad6f1dd344db8bc976",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In bijlage XVII wordt bepaald wanneer de beperking niet van toepassing is op onderzoek en ontwikkeling gericht op producten en procedés en wordt de vrijgestelde maximumhoeveelheid gespecificeerd."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6f06b49443e3e56821b12955",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„onderzoek en ontwikkeling gericht op producten en procedés”: elke wetenschappelijke ontwikkeling in verband met de ontwikkeling van een product, de verdere ontwikkeling van een stof, als zodanig, in ►M3 mengsels ◄ of in voorwerpen, waarbij proefinstallaties of productie-experimenten worden gebruikt om het productieprocedé te ontwikkelen en/of de toepassingsgebieden van de stof te testen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4b433aad6f1dd344db8bc976",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Lid 1 is niet van toepassing op het gebruik van stoffen in cosmetische producten, als gedefinieerd in Richtlijn 76/768/EEG, wat betreft beperkingen die betrekking hebben op de risico's voor de gezondheid van de mens binnen het toepassingsgebied van die richtlijn."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a07f77b8a62028b95d18ec41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is niet van toepassing op:"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a07f77b8a62028b95d18ec41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "radioactieve stoffen die binnen het toepassingsgebied van Richtlijn 96/29/Euratom van de Raad van 13 mei 1996 tot vaststelling van de basisnormen voor de bescherming van de gezondheid der bevolking en der werkers tegen de aan ioniserende straling verbonden gevaren ( 1 ) vallen;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a07f77b8a62028b95d18ec41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "stoffen, als zodanig of in een ►M3 mengsel ◄ of voorwerp, die onder douanetoezicht vallen, tenzij zij worden bewerkt of verwerkt, en stoffen die in tijdelijke opslag zijn, zich in een vrije zone of een vrij entrepot bevinden met het oog op wederuitvoer, of in transito zijn;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a07f77b8a62028b95d18ec41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "niet-geïsoleerde tussenproducten;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a07f77b8a62028b95d18ec41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het vervoer van gevaarlijke stoffen en gevaarlijke stoffen in gevaarlijke ►M3 mengsels ◄ per spoor, over de weg, over de binnenwateren, over zee of door de lucht."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a07f77b8a62028b95d18ec41",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Afvalstoffen, als omschreven in Richtlijn 2006/12/EG van het Europees Parlement en de Raad ( 2 ), zijn geen stof, ►M3 mengsel ◄ of voorwerp in de zin van artikel 3 van deze verordening."
+          }
+        ],
+        "actor": {
+          "text": "Actor manufacturing, placing on the market or using a substance, mixture or article covered by Annex XVII.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Must not manufacture, place on the market or use a substance on its own, in a mixture or in an article for which Annex XVII contains a restriction, unless the conditions of that restriction are met.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "An Annex XVII restriction covers the substance, mixture or article and activity.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Scientific research and development: the prohibition does not apply to the manufacture, placing on the market or use of a substance in scientific research and development, defined in Article 3(23) as scientific experimentation, analysis or chemical research carried out under controlled conditions in a volume of less than 1 tonne per year. Exactly 1 tonne or more is outside the definition.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "Product and process orientated research and development (Article 3(22)) is a different category: it is exempt only if Annex XVII says so for the restriction, and up to the maximum exempted quantity specified there.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Cosmetic products (Article 67(2)): paragraph 1 does not apply to the use of substances in cosmetic products as defined in Directive 76/768/EEC, with regard to restrictions addressing risks to human health within the scope of that directive. Other restrictions still apply.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The Regulation as a whole does not apply to radioactive substances within the scope of Directive 96/29/Euratom, substances under customs supervision under the conditions of Article 2(1)(b), non-isolated intermediates, and the carriage of dangerous substances; waste is not a substance, mixture or article under Article 3.",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Not a universal ban: the scope, concentration limits, dates and derogations of the individual Annex XVII entry decide what is allowed and must be read for each case. Article 67(3), on stricter national restrictions until 1 June 2013, is historical and not a current permission. Directives 76/768/EEC, 96/29/Euratom and 2006/12/EC are cited as in the archived text; whether later acts replace these references is not established here.",
+          "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-a6b0f73e-d5a8-4efb-9480-5b271b139872",
+        "kind": "obligation",
+        "title": "REACH Article 31(1)(a): the supplier provides a safety data sheet for a hazardous substance or mixture",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-2c07e7517fbd8b506c025bb2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een overeenkomstig bijlage II opgesteld veiligheidsinformatieblad:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-2c07e7517fbd8b506c025bb2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien een stof of mengsel voldoet aan de criteria voor indeling als gevaarlijk overeenkomstig Verordening (EG) nr. 1272/2008; of"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a3c7d6537782822f2fabb8b0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het veiligheidsinformatieblad dient niet te worden verstrekt voor aan het grote publiek aangeboden of verkochte gevaarlijke stoffen of mengsels die vergezeld gaan van voldoende informatie om gebruikers in staat te stellen de nodige maatregelen op het gebied van de bescherming van de gezondheid, de veiligheid en het milieu te nemen, tenzij een downstreamgebruiker of distributeur daarom vraagt."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a7ea385996f766e3e8ff88ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het bepaalde in titel IV is niet van toepassing op de volgende voor de eindgebruiker bestemde ►M3 mengsels ◄ in afgewerkte vorm:"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a7ea385996f766e3e8ff88ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "geneesmiddelen voor menselijk en diergeneeskundig gebruik die binnen het toepassingsgebied van Verordening (EG) nr. 726/2004 en Richtlijn 2001/82/EG vallen en die gedefinieerd zijn in Richtlijn 2001/83/EG;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-21c708815638de2519f21b00",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "cosmetische producten, als gedefinieerd in Richtlijn 76/768/EEG;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-21c708815638de2519f21b00",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "medische hulpmiddelen die binnendringend zijn of in direct contact komen met het lichaam, voor zover er communautaire voorschriften voor de indeling en kenmerking van gevaarlijke stoffen en ►M3 mengsels ◄ voorhanden zijn die eenzelfde niveau van informatie en bescherming verzekeren als Richtlijn 1999/45/EG;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-21c708815638de2519f21b00",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in levensmiddelen of veevoeder overeenkomstig Verordening (EG) nr. 178/2002, mede bij gebruik:"
+          }
+        ],
+        "actor": {
+          "text": "Supplier of a substance or mixture classified as hazardous under CLP.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Must provide the recipient of the substance or mixture with a safety data sheet compiled in accordance with Annex II.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Substance or mixture meets CLP hazardous classification criteria.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Article 2(6): Title IV, which contains Articles 31 to 36, does not apply to the following mixtures in the finished state intended for the final user: medicinal products for human or veterinary use; cosmetic products; medical devices that are invasive or used in direct contact with the body, in so far as Community rules on classification and labelling ensure the same level of information and protection; and food or feedingstuffs, each within the legislation named there.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "Article 31(4): no SDS need be supplied for hazardous substances or mixtures offered or sold to the general public when sufficient accompanying information enables necessary protection of health, safety and the environment, unless a downstream user or distributor requests the SDS.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Do not infer that a construction company must receive an SDS automatically when the public-sale exception applies; a request by a downstream user or distributor defeats that exception. CLP classification must be checked. Article 31(1)(b) and (c) and the request-based Article 31(3) are separate triggers with their own records and are not limited by this record. The Article 2(6) list covers finished mixtures for the final user only, not substances on their own.",
+          "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32",
+        "kind": "obligation",
+        "title": "REACH Article 32(1)(c) and (d): the supplier informs the recipient of restrictions and risk management when no safety data sheet is required",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-87a45f3b3b6510e099eb0a9e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "die geen veiligheidsinformatieblad overeenkomstig artikel 31 hoeft in te dienen, verstrekt de afnemer de volgende informatie:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-87a45f3b3b6510e099eb0a9e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de bijzonderheden van eventuele krachtens titel VIII opgelegde beperkingen;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-87a45f3b3b6510e099eb0a9e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "andere beschikbare toepasselijke informatie over de stof die nodig is voor de vaststelling en toepassing van passende risicobeheersmaatregelen"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-87a45f3b3b6510e099eb0a9e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "inclusief de specifieke omstandigheden die uit de toepassing van bijlage XI, punt 3, voortvloeien."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-87a45f3b3b6510e099eb0a9e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in lid 1 bedoelde informatie wordt gratis op papier of elektronisch verstrekt uiterlijk bij de eerste levering"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-87a45f3b3b6510e099eb0a9e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "na 1 juni 2007."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a7ea385996f766e3e8ff88ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het bepaalde in titel IV is niet van toepassing op de volgende voor de eindgebruiker bestemde ►M3 mengsels ◄ in afgewerkte vorm:"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-a7ea385996f766e3e8ff88ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "geneesmiddelen voor menselijk en diergeneeskundig gebruik die binnen het toepassingsgebied van Verordening (EG) nr. 726/2004 en Richtlijn 2001/82/EG vallen en die gedefinieerd zijn in Richtlijn 2001/83/EG;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-21c708815638de2519f21b00",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "cosmetische producten, als gedefinieerd in Richtlijn 76/768/EEG;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-21c708815638de2519f21b00",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "medische hulpmiddelen die binnendringend zijn of in direct contact komen met het lichaam, voor zover er communautaire voorschriften voor de indeling en kenmerking van gevaarlijke stoffen en ►M3 mengsels ◄ voorhanden zijn die eenzelfde niveau van informatie en bescherming verzekeren als Richtlijn 1999/45/EG;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-21c708815638de2519f21b00",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in levensmiddelen of veevoeder overeenkomstig Verordening (EG) nr. 178/2002, mede bij gebruik:"
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-2e4a24c202e00d56f870bdd5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„afnemer van een stof of een ►M3 mengsel ◄ ”: downstreamgebruiker of distributeur aan wie een stof of een ►M3 mengsel ◄ geleverd wordt;"
+          }
+        ],
+        "actor": {
+          "text": "Supplier of a substance on its own or in a mixture not required to provide a safety data sheet under Article 31.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Must provide the recipient with the details of any restriction imposed under Title VIII and with other available and relevant information about the substance that is necessary to enable appropriate risk management measures to be identified and applied, including specific conditions resulting from the application of Annex XI, section 3; free of charge, on paper or electronically.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "No safety data sheet required under Article 31.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "Recipient of a substance or mixture means a downstream user or distributor to whom it is supplied.",
+            "evidenceIds": [
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Article 2(6): Title IV, which contains Articles 31 to 36, does not apply to the following mixtures in the finished state intended for the final user: medicinal products for human or veterinary use; cosmetic products; medical devices that are invasive or used in direct contact with the body, in so far as Community rules on classification and labelling ensure the same level of information and protection; and food or feedingstuffs, each within the legislation named there.",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "No later than the first delivery of the substance on its own or in a mixture after 1 June 2007.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 32(1)(a) and (b) specify additional information. Article 32(3) separately requires updating and providing revised information to prior recipients supplied within the preceding twelve months; that distinct obligation is not represented by this first-delivery record.",
+          "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "2145c5788e23e1841a3a419af86e560b89a6e557",
+  "createdAt": "2026-12-23T12:20:09Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
