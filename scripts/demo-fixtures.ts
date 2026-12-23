@@ -921,8 +921,6 @@ export const INVOICE_TEXT: Record<
     readonly vatNumber: string;
     readonly bankAccount: string;
     readonly customerAddress: string;
-    readonly standardRate: string;
-    readonly reducedRate: string;
     readonly reducedNote: string;
     readonly progress: readonly [string, string, string];
     readonly labour: string;
@@ -935,8 +933,6 @@ export const INVOICE_TEXT: Record<
     vatNumber: 'BE0000000000 (demo)',
     bankAccount: 'BE00 0000 0000 0000 (demo)',
     customerAddress: 'Klantenlaan 2\n9999 Voorbeeldstad (demo)',
-    standardRate: '21% (demo)',
-    reducedRate: '6% renovatie (demo)',
     reducedNote: 'Verlaagd tarief voor renovatie: voorwaarden nakijken met de boekhouder (demo).',
     progress: ['Vorderingsstaat 1', 'Vorderingsstaat 2', 'Vorderingsstaat 3'],
     labour: 'Regiewerk dakherstelling',
@@ -948,8 +944,6 @@ export const INVOICE_TEXT: Record<
     vatNumber: 'BE0000000000 (démo)',
     bankAccount: 'BE00 0000 0000 0000 (démo)',
     customerAddress: 'Avenue des Clients 2\n9999 Villexemple (démo)',
-    standardRate: '21 % (démo)',
-    reducedRate: '6 % rénovation (démo)',
     reducedNote: 'Taux réduit pour rénovation : vérifier les conditions avec le comptable (démo).',
     progress: ['État d’avancement 1', 'État d’avancement 2', 'État d’avancement 3'],
     labour: 'Travaux en régie, réparation de toiture',

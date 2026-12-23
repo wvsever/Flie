@@ -1,4 +1,4 @@
--- Migration 0102: what the company's agents propose for the dossier (ADR 0071, step 2). A proposal
+-- Migration 0103: what the company's agents propose for the dossier (ADR 0071, step 2). A proposal
 -- is not a record: nothing but the review page and the agent itself reads this table. Once decided,
 -- withdrawn or expired, only the id, agent, kind, outcome and times stay.
 CREATE TABLE agent_proposals (

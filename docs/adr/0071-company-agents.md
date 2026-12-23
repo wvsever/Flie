@@ -126,7 +126,7 @@ Each permission is given separately; none is on by default.
 
 Built: the agent's record and key, the separate routes, the limits and **Settings → Agents**. An agent can read and nothing else; the page says so. Where the build adds detail to the decision:
 
-- **Migration 0101** adds `agents`. An agent needs at least one permission, and the server refuses to make one unless the administrator confirmed what is shared. An agent whose key ended still counts towards the five until it is revoked.
+- **Migration 0102** adds `agents`. An agent needs at least one permission, and the server refuses to make one unless the administrator confirmed what is shared. An agent whose key ended still counts towards the five until it is revoked.
 - **Two agent routes**, both reads: `GET /agent/self` (what this key may do, until when) and `GET /agent/papers` (the subjects and their current papers, field by field, with the company's date).
 - **Permissions do not change.** To give an agent other permissions, revoke it and make another.
 - **The third rate limit** has its own binding, `AGENT_RATE_LIMIT`. An installation without it counts in memory. A refusal is logged and does not appear in the administrators' alert, which lists members.
@@ -138,7 +138,7 @@ Built: the agent's record and key, the separate routes, the limits and **Setting
 
 Built: proposals, **To review** under **More**, and the Overview's line. An agent can now propose a paper and withdraw it; it still changes nothing in the dossier. Where the build adds detail to the decision:
 
-- **Migration 0102** adds `agent_proposals` and `audit_events.actor_agent_id`.
+- **Migration 0103** adds `agent_proposals` and `audit_events.actor_agent_id`.
 - **Three agent routes:** `GET` and `POST /agent/proposals`, and `POST /agent/proposals/:id/withdraw`. A test holds the whole list of agent routes, so a new one is a deliberate change.
 - **An unreadable first day** may be left out, although a document needs one: the page says the agent could not read it, and the administrator must fill it in before recording.
 - **Any field that is not part of a proposal is refused,** `checkedOn`, `checkedBy` and `note` included. So are invisible and direction-changing characters, which could make a reference read as something else.

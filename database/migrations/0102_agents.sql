@@ -1,4 +1,4 @@
--- Migration 0101: the company's own agents (ADR 0071, step 1). An agent is not a member: it has no
+-- Migration 0102: the company's own agents (ADR 0071, step 1). An agent is not a member: it has no
 -- role and no session. Its key is shown once and only the SHA-256 hash is kept. Each permission is
 -- given on its own; an agent has at least one. Proposals come in a later migration.
 CREATE TABLE agents (

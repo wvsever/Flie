@@ -562,12 +562,64 @@ def classify_failure(jobs, annotations):
     return "infrastructure", "; ".join(causes)
 
 
-def run_failure(run):
+def run_details(run):
     jobs = api("GET", f"/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")["jobs"]
     annotations = {j["id"]: api("GET", f"/check-runs/{j['id']}/annotations?per_page=50")
                    for j in jobs if j.get("conclusion") in FAILED and j["name"] != CHECK}
-    return classify_failure(jobs, annotations)
+    return jobs, annotations
 
+
+def run_failure(run):
+    return classify_failure(*run_details(run))
+
+
+# A new security advisory turns the dependency audit red on every open PR at once, and the lockfile
+# update that repairs it reaches the others only through main. run-parallel.sh names each failed check.
+AUDIT_JOB = "Static and repository checks"
+AUDIT_STEP = "Audit, format, lint, type check, demo quota tests and repository checks"
+AUDIT_CHECK = "Audit dependencies"
+LOCKFILE = "package-lock.json"
+PARALLEL_FAILURE = re.compile(r"(.+) failed \(exit \d+\); expand its log group above")
+STEP_EXIT = re.compile(r"Process completed with exit code \d+\.")
+
+
+def audit_only_failure(jobs, annotations):
+    """True only when the dependency audit is the one thing that failed in the run. Any other failed job,
+    step or check, and any failure annotation we do not recognize, means the PR needs its own fix."""
+    failed = [j for j in jobs if j.get("conclusion") in FAILED and j["name"] != CHECK]
+    if len(failed) != 1 or failed[0]["name"] != AUDIT_JOB or failed[0]["conclusion"] != "failure":
+        return False
+    steps = [s["name"] for s in failed[0].get("steps") or [] if s.get("conclusion") in FAILED]
+    if steps != [AUDIT_STEP]:
+        return False
+    messages = [n.get("message") or "" for n in annotations.get(failed[0]["id"], [])
+                if n.get("annotation_level") == "failure"]
+    checks = {match[1] for match in map(PARALLEL_FAILURE.fullmatch, messages) if match}
+    return checks == {AUDIT_CHECK} and all(
+        PARALLEL_FAILURE.fullmatch(m) or STEP_EXIT.fullmatch(m) for m in messages)
+
+
+def lockfile_blob(ref):
+    try:
+        return api("GET", f"/contents/{LOCKFILE}?ref={urllib.parse.quote(ref, safe='')}").get("sha")
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+
+
+def audit_repaired_on_main(run, comparison, base):
+    """Whether synchronizing may repair a red PR: only its audit failed, and main's lockfile has changed since
+    the PR last merged main. Synchronizing moves that merge base, so each lockfile change on main allows at
+    most one retry per PR, without stored state."""
+    merge_base = (comparison.get("merge_base_commit") or {}).get("sha")
+    if not merge_base:
+        return False
+    jobs, annotations = run_details(run)
+    if not audit_only_failure(jobs, annotations):
+        return False
+    before, after = lockfile_blob(merge_base), lockfile_blob(base)
+    return bool(before and after and before != after)
 
 
 # Formatting recovery is opt-in via queue:ready, uses trusted main's formatter/configuration,
@@ -1527,9 +1579,12 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
         if "queue:blocked" in labels(pr) and stale_ci == "failed":
             failed_run = latest_run(running, head, branch)
             kind, why = run_failure(failed_run)
-            if kind == "validation":
-                # Advancing main does not repair a known-red source. Repeated updates create
-                # new red CI runs and reserve the queue ahead of healthy work.
+            if kind == "validation" and audit_repaired_on_main(failed_run, comparison, base):
+                notice(f"#{number}: only the dependency audit failed and main's lockfile has changed since; "
+                       "synchronizing for fresh CI")
+            elif kind == "validation":
+                # Advancing main does not repair any other known-red source. Repeated updates
+                # create new red CI runs and reserve the queue ahead of healthy work.
                 mark(pr, "queue:blocked", f"Exact-head CI still fails ({why}); push a fix, re-run CI "
                      "successfully or explicitly remove queue:blocked to retry synchronization", enabled)
                 return "skip"

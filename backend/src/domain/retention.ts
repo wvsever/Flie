@@ -231,6 +231,8 @@ export const AUDIT_RECORD_TYPES = [
   'workstation-sheet',
   // Quotations (B1, ADR 0067): never deleted in the first slice, so their events stay; once a
   // later slice deletes them, the events go with them after the audit period.
+  // One list of tax codes since migration 0101; the older name stays for the events before it.
+  'tax-code',
   'quotation-tax-code',
   'quotation',
   'quotation-revision',

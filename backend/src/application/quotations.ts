@@ -13,7 +13,6 @@ import {
   QUOTATIONS_PER_PROJECT,
   quotationTotals,
   readLines,
-  readTaxCode,
   readTitle,
   REVISIONS_PER_QUOTATION,
   toLine,
@@ -23,10 +22,10 @@ import {
   type QuotationTotals,
   type RevisionState,
   type Problem,
-  type TaxCode,
 } from '../domain/quotations';
 import { hasPermission } from '../domain/roles';
 import type { Project } from '../domain/sites';
+import type { TaxCode } from '../domain/tax-codes';
 import type { Actor, Clock } from './identity-ports';
 import { fail, ok, type Result } from './result';
 
@@ -43,17 +42,6 @@ export interface StoredRevision extends QuotationRevision {
 }
 
 export interface QuotationStore {
-  listTaxCodes(): Promise<TaxCode[]>;
-  getTaxCode(id: string): Promise<TaxCode | null>;
-  /** 'duplicate' when the id exists. */
-  createTaxCode(actorId: string, code: TaxCode, now: string): Promise<'created' | 'duplicate'>;
-  /** False when the stored version no longer matches. */
-  updateTaxCode(
-    actorId: string,
-    code: TaxCode,
-    expectedVersion: number,
-    now: string,
-  ): Promise<boolean>;
   listQuotations(): Promise<Quotation[]>;
   getQuotation(id: string): Promise<Quotation | null>;
   countForProject(projectId: string): Promise<number>;
@@ -96,6 +84,7 @@ export interface QuotationStore {
 
 export interface QuotationDeps {
   readonly quotations: QuotationStore;
+  readonly taxCodes: { list(): Promise<TaxCode[]> };
   readonly sites: { getProject(id: string): Promise<Project | null> };
   readonly clock: Clock;
   /** Ids for lines copied into an amendment. */
@@ -131,73 +120,6 @@ function office(actor: Actor | null): Result<Actor> {
 
 const isProblem = (value: unknown): value is Problem =>
   typeof value === 'object' && value !== null && 'field' in value && 'reason' in value;
-
-// --- Tax codes --------------------------------------------------------------------------------
-
-export async function listTaxCodes(
-  deps: QuotationDeps,
-  actor: Actor | null,
-): Promise<Result<{ readonly taxCodes: TaxCode[] }>> {
-  const allowed = office(actor);
-  if (!allowed.ok) return allowed;
-  return ok({ taxCodes: await deps.quotations.listTaxCodes() });
-}
-
-/** Records the company's own tax code; the same request again returns it. */
-export async function addTaxCode(
-  deps: QuotationDeps,
-  actor: Actor | null,
-  raw: unknown,
-): Promise<Result<{ readonly taxCode: TaxCode; readonly replayed: boolean }>> {
-  const allowed = office(actor);
-  if (!allowed.ok) return allowed;
-  const body = asBody(raw);
-  const id = body['id'];
-  if (typeof id !== 'string' || !UUID.test(id))
-    return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
-  const read = readTaxCode(body);
-  if (isProblem(read)) return fail({ kind: 'invalid', ...read });
-  const existing = await deps.quotations.getTaxCode(id);
-  if (existing !== null)
-    return existing.label === read.label && existing.rateBasisPoints === read.rateBasisPoints
-      ? ok({ taxCode: existing, replayed: true })
-      : fail({ kind: 'conflict', reason: 'mutation-reused' });
-  const taxCode: TaxCode = { id, ...read, archived: false, version: 1 };
-  if (
-    (await deps.quotations.createTaxCode(allowed.value.userId, taxCode, deps.clock.now())) ===
-    'duplicate'
-  )
-    return fail({ kind: 'conflict', reason: 'mutation-reused' });
-  return ok({ taxCode, replayed: false });
-}
-
-/** Archives or restores a code. Its label and rate never change: another rate is another code. */
-export async function updateTaxCode(
-  deps: QuotationDeps,
-  actor: Actor | null,
-  id: string,
-  raw: unknown,
-): Promise<Result<TaxCode>> {
-  const allowed = office(actor);
-  if (!allowed.ok) return allowed;
-  const current = UUID.test(id) ? await deps.quotations.getTaxCode(id) : null;
-  if (current === null) return fail({ kind: 'not-found' });
-  const body = asBody(raw);
-  const version = versionOf(body);
-  if (version === null) return fail({ kind: 'invalid', field: 'version', reason: 'required' });
-  for (const field of ['label', 'rateBasisPoints'] as const)
-    if (body[field] !== undefined && body[field] !== current[field])
-      return fail({ kind: 'invalid', field, reason: 'not-allowed' });
-  const archived = body['archived'];
-  if (typeof archived !== 'boolean')
-    return fail({ kind: 'invalid', field: 'archived', reason: 'required' });
-  const taxCode: TaxCode = { ...current, archived, version: current.version + 1 };
-  if (
-    !(await deps.quotations.updateTaxCode(allowed.value.userId, taxCode, version, deps.clock.now()))
-  )
-    return fail({ kind: 'conflict', reason: 'stale-version' });
-  return ok(taxCode);
-}
 
 // --- Quotations -------------------------------------------------------------------------------
 
@@ -404,7 +326,7 @@ export async function saveDraft(
   const inputs = readLines(body['lines']);
   if (isProblem(inputs)) return fail({ kind: 'invalid', ...inputs });
 
-  const codes = new Map((await deps.quotations.listTaxCodes()).map((code) => [code.id, code]));
+  const codes = new Map((await deps.taxCodes.list()).map((code) => [code.id, code]));
   const owners = await deps.quotations.lineOwners(inputs.map((line) => line.id));
   const previous = new Map((await deps.quotations.listLines(id)).map((line) => [line.id, line]));
   const lines: QuotationLine[] = [];
@@ -414,8 +336,8 @@ export async function saveDraft(
       return fail({ kind: 'conflict', reason: 'mutation-reused' });
     const code = codes.get(input.taxCodeId);
     const kept = previous.get(input.id);
-    // A line already on the draft may keep an archived code; a new or changed one may not.
-    if (code === undefined || (code.archived && kept?.taxCodeId !== code.id))
+    // A line already on the draft may keep a code switched off since; a new or changed one may not.
+    if (code === undefined || (!code.active && kept?.taxCodeId !== code.id))
       return fail({ kind: 'invalid', field: `lines[${index}].taxCodeId`, reason: 'unknown' });
     lines.push(toLine(input, id, index + 1, kept?.sourceLineId ?? null, code));
   }
