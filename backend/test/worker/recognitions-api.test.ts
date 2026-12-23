@@ -118,6 +118,44 @@ describe('company recognitions', () => {
     });
     const read = async (project: string) =>
       call(`/api/v1/projects/${project}/recognitions`, { cookie: admin });
+    await party({ role: 'subcontractor', parentId: roofer, name: 'Painting (synthetic)' });
+    const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+    await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
+      .bind(PROJECT, SITE)
+      .run();
+    expect(
+      (
+        await call(`/api/v1/projects/${PROJECT}/public-contract`, {
+          method: 'PUT',
+          cookie: admin,
+          body: {
+            version: 0,
+            authority: 'Town (synthetic)',
+            reference: null,
+            guaranteeBasisPoints: 500,
+            warrantyMonths: 12,
+            processingDays: 30,
+            estimatedValueCents: null,
+            orderedOn: null,
+            completedOn: null,
+            provisionalOn: null,
+            finalOn: null,
+            category: 'D8',
+          },
+        })
+      ).status,
+    ).toBe(200);
+    // The site's supervisor gets names, levels and whether one is recorded; no number or reference.
+    const site = await json<{ subcontractors: unknown }>(
+      await call(`/api/v1/worksites/${SITE}/public-contract`, {
+        cookie: await signIn(DEMO.supervisor),
+      }),
+    );
+    expect(site).toMatchObject({ contract: { category: 'D8' } });
+    expect(site.subcontractors).toEqual([
+      { name: 'Roofing (synthetic)', level: 1, recognition: 'recorded' },
+      { name: 'Painting (synthetic)', level: 2, recognition: 'not-recorded' },
+    ]);
     expect(await json(await read(PROJECT))).toEqual({
       recognitions: [
         {

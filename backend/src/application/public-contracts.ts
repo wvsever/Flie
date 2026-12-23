@@ -15,9 +15,12 @@ import {
   type PublicClaim,
   type PublicContract,
 } from '../domain/public-contracts';
+import { subcontractorLevels } from '../domain/recognitions';
 import { hasPermission } from '../domain/roles';
+import type { ChainStore } from './chain';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
+import type { RecognitionStore } from './recognitions';
 import type { SiteStore } from './site-ports';
 
 export interface PublicContractStore {
@@ -45,6 +48,8 @@ export interface PublicContractStore {
 
 export interface PublicContractDeps {
   readonly contracts: PublicContractStore;
+  readonly chain: Pick<ChainStore, 'list'>;
+  readonly recognitions: Pick<RecognitionStore, 'ofChain'>;
   readonly store: Pick<SiteStore, 'getProject' | 'getWorksite' | 'worksiteIdsForUser'>;
   readonly clock: { now(): string };
   readonly companyTimeZone: () => Promise<string>;
@@ -92,13 +97,31 @@ export async function getPublicContract(
   return ok({ contract, claims: contract === null ? [] : await deps.contracts.claims(projectId) });
 }
 
-/** What a site's supervisor may read: the days, never an amount, the reference or the guarantee. */
+/** A subcontractor on the project, and whether its dossier holds a recognition today (BC31). */
+export interface SiteSubcontractor {
+  readonly name: string;
+  /** 1 for a direct subcontractor of the main contractor; null when that is not recorded. */
+  readonly level: number | null;
+  readonly recognition: 'recorded' | 'ended' | 'not-recorded';
+}
+
+/**
+ * What a site's supervisor may read: the days and the subcontractors' names, never an amount, a
+ * company number, a reference or the guarantee.
+ */
 export interface SitePublicContract {
   readonly contract: Pick<
     PublicContract,
-    'authority' | 'processingDays' | 'warrantyMonths' | 'completedOn' | 'provisionalOn' | 'finalOn'
+    | 'authority'
+    | 'category'
+    | 'processingDays'
+    | 'warrantyMonths'
+    | 'completedOn'
+    | 'provisionalOn'
+    | 'finalOn'
   > | null;
   readonly claims: readonly Omit<PublicClaim, 'id' | 'projectId' | 'amountCents' | 'version'>[];
+  readonly subcontractors: readonly SiteSubcontractor[];
 }
 
 /** For administrators and the site's supervisors today; another site is "not found". */
@@ -113,17 +136,32 @@ export async function getSitePublicContract(
     return fail({ kind: 'forbidden' });
   const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
   if (site === null) return fail({ kind: 'not-found' });
+  const today = localDateIn(new Date(deps.clock.now()), await deps.companyTimeZone());
   if (!admin) {
-    const today = localDateIn(new Date(deps.clock.now()), await deps.companyTimeZone());
     const supervised = await deps.store.worksiteIdsForUser(actor.userId, today, 'supervisor');
     if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
   }
   const contract = site.projectId === null ? null : await deps.contracts.contract(site.projectId);
-  if (contract === null) return ok({ contract: null, claims: [] });
-  const { authority, processingDays, warrantyMonths, completedOn, provisionalOn, finalOn } =
-    contract;
+  if (contract === null) return ok({ contract: null, claims: [], subcontractors: [] });
+  const {
+    authority,
+    category,
+    processingDays,
+    warrantyMonths,
+    completedOn,
+    provisionalOn,
+    finalOn,
+  } = contract;
   return ok({
-    contract: { authority, processingDays, warrantyMonths, completedOn, provisionalOn, finalOn },
+    contract: {
+      authority,
+      category,
+      processingDays,
+      warrantyMonths,
+      completedOn,
+      provisionalOn,
+      finalOn,
+    },
     claims: (await deps.contracts.claims(contract.projectId)).map(
       ({ label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn }) => ({
         label,
@@ -134,6 +172,27 @@ export async function getSitePublicContract(
         paidOn,
       }),
     ),
+    subcontractors: await siteSubcontractors(deps, contract.projectId, today),
+  });
+}
+
+async function siteSubcontractors(
+  deps: PublicContractDeps,
+  projectId: string,
+  today: string,
+): Promise<SiteSubcontractor[]> {
+  const [parties, recorded] = await Promise.all([
+    deps.chain.list(projectId),
+    deps.recognitions.ofChain(projectId),
+  ]);
+  return subcontractorLevels(parties).map(({ id, name, level }) => {
+    const own = recorded.filter((one) => one.partyId === id);
+    const holds = own.some((one) => one.validUntil === null || one.validUntil >= today);
+    return {
+      name,
+      level,
+      recognition: holds ? 'recorded' : own.length > 0 ? 'ended' : 'not-recorded',
+    };
   });
 }
 

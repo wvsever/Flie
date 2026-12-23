@@ -9,6 +9,7 @@ const PATH = '/api/v1/worksites/s1/public-contract';
 const FOUND: SitePublicContract = {
   contract: {
     authority: 'Town (synthetic)',
+    category: 'D13',
     processingDays: 30,
     warrantyMonths: 12,
     completedOn: '2026-08-20',
@@ -24,6 +25,11 @@ const FOUND: SitePublicContract = {
       suspendedDays: 0,
       paidOn: '2026-04-04',
     },
+  ],
+  subcontractors: [
+    { name: 'Roofing (synthetic)', level: 1, recognition: 'recorded' },
+    { name: 'Painting (synthetic)', level: 3, recognition: 'not-recorded' },
+    { name: 'Unknown (synthetic)', level: null, recognition: 'ended' },
   ],
 };
 
@@ -56,6 +62,13 @@ describe('SitePublicContractCard (BC25)', () => {
     expect(text()).toContain('Claim 1 Late');
     expect(text()).toContain('Payment due by 3 Apr 2026.');
     expect(text()).toContain('Late by (days): 1.');
+    const parties = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll('[data-subcontractor]'),
+    ].map((item) => item.textContent.replace(/\s+/g, ' ').trim());
+    expect(parties[0]).toBe('Roofing (synthetic) · level 1 · recognition recorded');
+    // A subcategory allows two levels.
+    expect(parties[1]).toMatch(/level 3 · recognition not recorded .*2 levels/);
+    expect(parties[2]).toContain('level not recorded · recorded recognition ended');
   });
 
   it('shows nothing for another contract, and asks nothing without a project', async () => {
@@ -63,7 +76,7 @@ describe('SitePublicContractCard (BC25)', () => {
     http.expectNone(PATH);
     fixture.componentRef.setInput('projectId', 'p1');
     fixture.detectChanges();
-    http.expectOne(PATH).flush({ contract: null, claims: [] });
+    http.expectOne(PATH).flush({ contract: null, claims: [], subcontractors: [] });
     await settle(fixture);
     expect(text()).toBe('');
   });

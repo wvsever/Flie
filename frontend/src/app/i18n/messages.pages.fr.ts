@@ -1565,6 +1565,7 @@ export const pagesFr: PageMessages = {
   'recognitions.ended': 'Terminée le {date}',
   'recognitions.renewBy':
     'Demandez la prolongation au plus tard le {date}, trois mois avant la fin.',
+  'recognitions.open': 'Ouvrir les agréations',
   'recognitions.remove': 'Supprimer',
   'recognitions.removeOne': 'Supprimer {name}',
   'recognitions.removed': '{name} supprimée.',
@@ -1591,6 +1592,13 @@ export const pagesFr: PageMessages = {
     'Loi du 20 mars 1991, art. 3 ; arrêté royal du 26 septembre 1991, art. 2 à 5 ; arrêté royal du 14 janvier 2013, art. 12/1, 12/3 et 78/1. La limite des niveaux vaut pour les marchés dans un secteur sensible à la fraude passés par un pouvoir adjudicateur. Les fournisseurs sans installation, les organismes de contrôle et les agences d’intérim n’y comptent pas comme sous-traitants. Aucun spécialiste ne l’a vérifié.',
   'publicChain.tooDeep':
     'Plus de {max} niveaux. Un niveau de plus est possible avec l’accord écrit préalable de l’autorité, ou après des circonstances imprévisibles signalées par écrit dans les trente jours.',
+  'publicChain.siteTitle': 'Sous-traitants de ce marché',
+  'publicChain.siteHint':
+    'D’après la chaîne d’entreprises du projet et leurs dossiers. Prévenez le bureau si une autre entreprise travaille ici.',
+  'publicChain.siteLevelUnknown': 'niveau non enregistré',
+  'publicChain.site.recorded': 'agréation enregistrée',
+  'publicChain.site.ended': 'agréation enregistrée expirée',
+  'publicChain.site.not-recorded': 'agréation non enregistrée',
   'publicChain.levelOf': 'niveau {level}',
   'publicChain.levelUnknown': 'niveau inconnu : enregistrez qui a engagé cette entreprise',
   'publicChain.notRecorded': 'agréation non enregistrée',

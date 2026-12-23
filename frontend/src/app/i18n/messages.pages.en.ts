@@ -1522,6 +1522,7 @@ export const pagesEn = {
   'recognitions.validUntil': 'Valid until {date}',
   'recognitions.ended': 'Ended on {date}',
   'recognitions.renewBy': 'Ask for the extension by {date}, three months before it ends.',
+  'recognitions.open': 'Open contractor recognitions',
   'recognitions.remove': 'Remove',
   'recognitions.removeOne': 'Remove {name}',
   'recognitions.removed': '{name} removed.',
@@ -1547,6 +1548,13 @@ export const pagesEn = {
     'Act of 20 March 1991, art. 3; royal decree of 26 September 1991, arts. 2 to 5; royal decree of 14 January 2013, arts. 12/1, 12/3 and 78/1. The limit on levels is for contracts in a fraud-sensitive sector placed by a contracting authority. Suppliers without installation, inspection bodies and temporary work agencies do not count as subcontractors there. No specialist has checked this.',
   'publicChain.tooDeep':
     'Deeper than {max} levels. One more level is possible with the authority’s prior written consent, or after unforeseeable circumstances reported to it in writing within thirty days.',
+  'publicChain.siteTitle': 'Subcontractors on this contract',
+  'publicChain.siteHint':
+    'From the project’s chain of companies and their dossiers. Tell the office if another company is working here.',
+  'publicChain.siteLevelUnknown': 'level not recorded',
+  'publicChain.site.recorded': 'recognition recorded',
+  'publicChain.site.ended': 'recorded recognition ended',
+  'publicChain.site.not-recorded': 'recognition not recorded',
   'publicChain.levelOf': 'level {level}',
   'publicChain.levelUnknown': 'level not known: record who hired this company',
   'publicChain.notRecorded': 'recognition not recorded',

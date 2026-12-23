@@ -29,3 +29,14 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 - **Reading the official list.** The ticket excludes it, and no interface to it is recorded.
 - **Storing contacts and representatives.** They are personal data that no other part of Flie needs.
 - **Parsing the class from the dossier's free text.** A wrong reading would look like a checked fact.
+
+## Amendment, 23 December 2026: the supervisor's view and the Overview's reminder
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Both parts are named in the ticket the owner accepted on 6 December 2026, which says a supervisor sees no amounts and a worker sees nothing. No migration.
+
+- **For a site's supervisors.** The site page's **Public works contract** card lists the project's subcontractors: name, level, and whether a recognition is recorded, ended or not recorded in their dossier today. A company below the levels allowed for the contract's category shows the same note as for the office. The card asks the supervisor to tell the office when another company is working there.
+- **What stays with administrators:** company numbers, amounts, the document's category, class and reference, who hired whom, and the class the contract needs, because it follows from the value.
+- **Personal data.** A subcontractor can be a sole trader, so its name can be personal data. Until now only administrators saw the chain. The supervisor sees it for a site they supervise today, on a public works contract only; another site is not found and a worker is refused.
+- **On the Overview,** administrators see a provisional recognition whose extension must be asked soon, from a month before the last day to ask (art. 14, § 6), and one that has ended. Nothing is e-mailed.
+
+Still not built: the cap on works run at the same time, temporary partnerships, equivalence without a recognition, and a reminder by e-mail.

@@ -2274,6 +2274,8 @@ const WAGE_CATEGORY_HANDLERS = {
 function publicContractDeps(c: Context): publicContracts.PublicContractDeps {
   return {
     contracts: new D1PublicContractStore(c.env.DB),
+    chain: new D1ChainStore(c.env.DB),
+    recognitions: new D1RecognitionStore(c.env.DB),
     store: c.sites.store,
     clock: c.sites.clock,
     companyTimeZone: c.sites.companyTimeZone,

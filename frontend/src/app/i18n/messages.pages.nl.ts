@@ -1548,6 +1548,7 @@ export const pagesNl: PageMessages = {
   'recognitions.validUntil': 'Geldig tot {date}',
   'recognitions.ended': 'Geëindigd op {date}',
   'recognitions.renewBy': 'Vraag de verlenging uiterlijk op {date}, drie maanden vóór het einde.',
+  'recognitions.open': 'Erkenningen openen',
   'recognitions.remove': 'Verwijderen',
   'recognitions.removeOne': '{name} verwijderen',
   'recognitions.removed': '{name} verwijderd.',
@@ -1573,6 +1574,13 @@ export const pagesNl: PageMessages = {
     'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Geen specialist heeft dit nagekeken.',
   'publicChain.tooDeep':
     'Dieper dan {max} niveaus. Eén extra niveau kan met voorafgaand schriftelijk akkoord van de overheid, of na onvoorzienbare omstandigheden die binnen dertig dagen schriftelijk gemeld zijn.',
+  'publicChain.siteTitle': 'Onderaannemers op deze opdracht',
+  'publicChain.siteHint':
+    'Uit de keten van bedrijven van het project en hun dossiers. Laat het kantoor weten als hier een ander bedrijf werkt.',
+  'publicChain.siteLevelUnknown': 'niveau niet geregistreerd',
+  'publicChain.site.recorded': 'erkenning geregistreerd',
+  'publicChain.site.ended': 'geregistreerde erkenning afgelopen',
+  'publicChain.site.not-recorded': 'erkenning niet geregistreerd',
   'publicChain.levelOf': 'niveau {level}',
   'publicChain.levelUnknown': 'niveau niet gekend: leg vast wie dit bedrijf inschakelde',
   'publicChain.notRecorded': 'erkenning niet vastgelegd',

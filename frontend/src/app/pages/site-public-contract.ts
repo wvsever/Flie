@@ -13,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import type { PublicContract } from './public-contract-rules';
+import { maxLevels } from './recognition-rules';
 import {
   acceptanceLines,
   claimLines,
@@ -20,15 +21,24 @@ import {
   type ClaimDays,
 } from './public-contract-text';
 
-/** What the server gives a site page: days, never an amount or the contract reference. */
+export interface SiteSubcontractor {
+  readonly name: string;
+  readonly level: number | null;
+  readonly recognition: 'recorded' | 'ended' | 'not-recorded';
+}
+
+/** What the server gives a site page: days and names, never an amount or the contract reference. */
 export interface SitePublicContract {
-  readonly contract: (AcceptanceDays & Pick<PublicContract, 'authority' | 'processingDays'>) | null;
+  readonly contract:
+    (AcceptanceDays & Pick<PublicContract, 'authority' | 'category' | 'processingDays'>) | null;
   readonly claims: readonly ClaimDays[];
+  readonly subcontractors: readonly SiteSubcontractor[];
 }
 
 /**
  * The days of a public works contract on the page of a site of that project (BC25, ADR 0082), for
- * its supervisors and administrators. Nothing shows for another contract, or when the days cannot
+ * its supervisors and administrators, and its subcontractors with their level and whether a
+ * recognition is recorded (BC31, ADR 0083). Nothing shows for another contract, or when the days cannot
  * be read: the office has them under the project.
  */
 @Component({
@@ -64,6 +74,20 @@ export interface SitePublicContract {
           <p>{{ i18n.t('publicContract.noClaims') }}</p>
         }
         <p class="muted small">{{ i18n.t('publicContract.source') }}</p>
+        @if (subcontractors().length > 0) {
+          <h3>{{ i18n.t('publicChain.siteTitle') }}</h3>
+          <ul>
+            @for (one of subcontractors(); track $index) {
+              <li data-subcontractor>
+                <strong>{{ one.name }}</strong> · {{ one.level }} · {{ one.recognition }}
+                @if (one.max; as max) {
+                  <br />{{ i18n.t('publicChain.tooDeep', { max }) }}
+                }
+              </li>
+            }
+          </ul>
+          <p class="muted small">{{ i18n.t('publicChain.siteHint') }}</p>
+        }
       </section>
     }
   `,
@@ -100,6 +124,23 @@ export class SitePublicContractCard {
     return found.claims.map((claim) => ({
       label: claim.label,
       ...claimLines(claim, processingDays, today, this.i18n),
+    }));
+  });
+
+  protected readonly subcontractors = computed(() => {
+    const found = this.found();
+    if (found === null || found.contract === null) return [];
+    const { category } = found.contract;
+    const max = category === null ? null : maxLevels(category);
+    return found.subcontractors.map(({ name, level, recognition }) => ({
+      name,
+      level:
+        level === null
+          ? this.i18n.t('publicChain.siteLevelUnknown')
+          : this.i18n.t('publicChain.levelOf', { level }),
+      recognition: this.i18n.t(`publicChain.site.${recognition}`),
+      // The highest level allowed, only where this company sits below it.
+      max: max !== null && level !== null && level > max ? max : null,
     }));
   });
 
