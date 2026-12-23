@@ -13,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { formatCompanyNumber } from './chain';
 import type { CheckOutcome, RetainmentMode } from './withholding-check-rules';
+import { debtsShown, type Regime } from './withholding-proposal-rules';
 
 export interface RetainmentPart {
   readonly situation: 'obligation' | 'no-obligation' | 'not-in-domain';
@@ -75,7 +76,8 @@ export function checkOf(
 /**
  * Asks RSZ's BillRetainment service about the company on the check form (BC34, ADR 0081), when an
  * administrator presses the button. It records nothing: the answer fills in the form. The page
- * shows it only where the installation configured the service.
+ * shows it only where the installation configured the service. On a proposed withholding it ticks
+ * the debts the answer stands for instead (`forPayment`).
  */
 @Component({
   selector: 'flie-withholding-consult',
@@ -93,7 +95,9 @@ export function checkOf(
   template: `
     <section aria-labelledby="consult-heading">
       <h3 id="consult-heading">{{ i18n.t('withholdingConsult.title') }}</h3>
-      <p id="consult-hint" class="small muted">{{ i18n.t('withholdingConsult.hint') }}</p>
+      <p id="consult-hint" class="small muted">
+        {{ i18n.t(forPayment() ? 'withholdingConsult.paymentHint' : 'withholdingConsult.hint') }}
+      </p>
       @if (mode() === 'mock') {
         <p class="small">
           <span class="badge">{{ i18n.t('withholdingConsult.mock') }}</span>
@@ -141,7 +145,25 @@ export function checkOf(
           </ul>
         </div>
       }
-      @if (shown() !== null && mode() !== 'simulation') {
+      @if (shown() !== null && forPayment()) {
+        @if (debts(); as debts) {
+          @if (debts.rsz || debts.tax || debts.rsvz) {
+            @if (mode() !== 'simulation') {
+              <button type="button" class="btn btn-secondary" (click)="useDebts.emit(debts)">
+                {{ i18n.t('withholdingConsult.useDebts') }}
+              </button>
+            }
+          } @else {
+            <p class="small notice" data-debts="none">
+              {{ i18n.t('withholdingConsult.noDebts') }}
+            </p>
+          }
+        } @else {
+          <p class="small notice" data-debts="unknown">
+            {{ i18n.t('withholdingConsult.unknownDebts') }}
+          </p>
+        }
+      } @else if (shown() !== null && mode() !== 'simulation') {
         <button type="button" class="btn btn-secondary" (click)="fillIn()">
           {{ i18n.t('withholdingConsult.use') }}
         </button>
@@ -158,6 +180,9 @@ export class WithholdingConsult {
   readonly companyNumber = input.required<string | null>();
   readonly mode = input.required<RetainmentMode>();
   readonly use = output<ConsultedCheck>();
+  /** On a proposed withholding, where the answer ticks debts and fills in no check. */
+  readonly forPayment = input(false);
+  readonly useDebts = output<Readonly<Record<Regime, boolean>>>();
 
   protected readonly busy = signal(false);
   private readonly failed = signal<{ number: string; text: string } | null>(null);
@@ -166,6 +191,10 @@ export class WithholdingConsult {
   protected readonly shown = computed(() => {
     const reading = this.reading();
     return reading?.companyNumber === this.companyNumber() ? reading : null;
+  });
+  protected readonly debts = computed(() => {
+    const reading = this.shown();
+    return reading === null ? null : debtsShown(reading.status);
   });
   protected readonly error = computed(() => {
     const failed = this.failed();

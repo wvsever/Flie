@@ -4496,6 +4496,13 @@ export const pagesNl: PageMessages = {
   'withholdingConsult.title': 'De dienst van de RSZ bevragen',
   'withholdingConsult.hint':
     'Stuurt alleen dit ondernemingsnummer naar de RSZ. Vraag alleen een bedrijf op waarmee je een contract hebt of overweegt.',
+  'withholdingConsult.paymentHint':
+    'Stuurt alleen dit ondernemingsnummer naar de RSZ en toont voor welke schulden je vandaag moet inhouden. Vraag dit alleen voor een bedrijf waarmee je een contract hebt of overweegt.',
+  'withholdingConsult.useDebts': 'Deze schulden aanvinken',
+  'withholdingConsult.noDebts':
+    'De dienst toont nu geen inhoudingsplicht, anders dan je geregistreerde controle. Registreer een nieuwe controle voor je betaalt.',
+  'withholdingConsult.unknownDebts':
+    'RSZ beschrijft deze combinatie van percentages niet. Kijk op de officiële dienst en vink de schulden zelf aan.',
   'withholdingConsult.ask': 'Bevraag de dienst',
   'withholdingConsult.busy': 'Bezig met vragen…',
   'withholdingConsult.numberFirst': 'Vul eerst een geldig ondernemingsnummer in.',

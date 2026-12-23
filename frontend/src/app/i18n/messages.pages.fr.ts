@@ -4534,6 +4534,13 @@ export const pagesFr: PageMessages = {
   'withholdingConsult.title': 'Interroger le service de l’ONSS',
   'withholdingConsult.hint':
     'N’envoie que ce numéro d’entreprise à l’ONSS. Interrogez uniquement une entreprise avec laquelle vous avez ou envisagez un contrat.',
+  'withholdingConsult.paymentHint':
+    'Envoie uniquement ce numéro d’entreprise à l’ONSS et indique pour quelles dettes retenir aujourd’hui. N’interrogez que sur une entreprise avec laquelle vous avez ou envisagez un contrat.',
+  'withholdingConsult.useDebts': 'Cocher ces dettes',
+  'withholdingConsult.noDebts':
+    'Le service n’indique plus d’obligation, contrairement à votre contrôle enregistré. Enregistrez un nouveau contrôle avant de payer.',
+  'withholdingConsult.unknownDebts':
+    'L’ONSS ne décrit pas cette combinaison de pourcentages. Consultez le service officiel et cochez vous-même les dettes.',
   'withholdingConsult.ask': 'Interroger le service',
   'withholdingConsult.busy': 'Demande en cours…',
   'withholdingConsult.numberFirst': 'Indiquez d’abord un numéro d’entreprise valable.',

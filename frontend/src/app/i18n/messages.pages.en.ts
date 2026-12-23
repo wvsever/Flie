@@ -4417,6 +4417,13 @@ export const pagesEn = {
   'withholdingConsult.title': 'Ask RSZ’s service',
   'withholdingConsult.hint':
     'Sends only this company number to RSZ. Ask only about a company you have or are considering a contract with.',
+  'withholdingConsult.paymentHint':
+    'Sends only this company number to RSZ and shows which debts to withhold for today. Ask only about a company you have a contract with or are considering one with.',
+  'withholdingConsult.useDebts': 'Tick these debts',
+  'withholdingConsult.noDebts':
+    'The service shows no obligation now, unlike your recorded check. Record a new check before you pay.',
+  'withholdingConsult.unknownDebts':
+    'These percentages are not a combination RSZ describes. Look at the official service and tick the debts yourself.',
   'withholdingConsult.ask': 'Ask the service',
   'withholdingConsult.busy': 'Asking…',
   'withholdingConsult.numberFirst': 'Fill in a valid company number first.',

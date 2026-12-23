@@ -31,3 +31,23 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 
 - **Recording the check directly.** One press fewer, but the check form's project, which justifies the consultation, would be skipped.
 - **Asking for every company each night.** The law looks at the payment day, and each consultation must have its reason.
+
+## Amendment, 23 December 2026: the service's debts in the proposed withholding
+
+Accepted by the agent under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). It uses the same route and settings, stores nothing and blocks nothing.
+
+- **Where.** On **Before a payment**, the proposed withholding ([ADR 0073](0073-proposed-withholding.md)) gets the same **Ask the service** button where the installation configured it. It appears only for a payment today: an obligation shown is valid at the moment it is asked and says nothing about another day.
+- **What it fills in.** **Tick these debts** ticks RSZ, tax or RSVZ, and the office can still change them. RSZ's 27 test scenarios for Belgian companies combine the debts one way: a social part of 35 is RSZ, 15 is RSVZ and 50 is both, and 50 never comes with a tax obligation because RSVZ then drops out. The amounts still come from the rates of ADR 0073.
+- **Any other combination ticks nothing.** The page then sends the office to the official service.
+- **No obligation any more.** The recorded check said otherwise, so the page asks for a new check.
+- **Simulation** shows its answer and ticks nothing, as on the check form.
+
+**The structured payment reference (`paymentPreparations`) stays unbuilt.** RSZ's own documents leave open what Flie would have to send, and Flie does not guess it:
+
+- whether an invoice's `amount` is with or without VAT; the contract says only "the total amount of the invoice", while the law's percentages apply without VAT;
+- what to send for a part payment, or for an amount limited by a certificate: the service takes whole invoices and applies the full percentage;
+- the client's telephone field, `telephone` in the contract and `phoneNumber` in the test scenarios;
+- the invoice's `date`, described as the day "the contract was issued";
+- what a preparation leaves behind at RSZ when the payment does not follow.
+
+RSZ or a company's own simulation run can answer these. Until then the office takes the reference from the official service, as it does now.

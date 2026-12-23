@@ -1,9 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { PaymentDrafts } from '../shared/payment-draft';
 import { InvoicePrefills } from '../shared/payment-prefill';
+import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { WithholdingProposal } from './withholding-proposal';
 
@@ -52,6 +53,43 @@ describe('WithholdingProposal (BC34, ADR 0073)', () => {
     expect(text('[data-line="rsz"]')).toContain('35% without VAT. Act of 27 June 1969, art. 30bis');
     // Below 7,143 euro no certificate is asked.
     expect(root.querySelector('#certificate-debt-rsz')).toBeNull();
+  });
+
+  it('ticks the debts RSZ’s service shows, only for a payment today', async () => {
+    fixture.componentRef.setInput('service', 'mock');
+    fixture.componentRef.setInput('paymentDay', shiftDays(localToday('Europe/Brussels'), -1));
+    await settle(fixture);
+    expect(root.querySelector('flie-withholding-consult')).toBeNull();
+    fixture.componentRef.setInput('paymentDay', localToday('Europe/Brussels'));
+    await settle(fixture);
+    const press = async (label: string): Promise<void> => {
+      [...root.querySelectorAll('button')]
+        .find((button) => button.textContent.trim() === label)
+        ?.click();
+      await settle(fixture);
+    };
+    await press('Ask the service');
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/v1/withholding-consultations')
+      .flush({
+        mode: 'mock',
+        companyNumber: '0417497106',
+        consultedAt: new Date().toISOString(),
+        outcome: 'read',
+        status: {
+          reference: null,
+          social: { situation: 'obligation', percentage: 50, validUntil: null },
+          tax: { situation: 'no-obligation', percentage: 0, validUntil: null },
+        },
+      });
+    await settle(fixture);
+    const ticked = (): boolean[] =>
+      [...root.querySelectorAll<HTMLInputElement>('input[type=checkbox]')].map(
+        (box) => box.checked,
+      );
+    expect(ticked()).toEqual([false, false, false]);
+    await press('Tick these debts');
+    expect(ticked()).toEqual([true, false, true]);
   });
 
   it('starts with the amounts of the supplier’s document the office came from', async () => {

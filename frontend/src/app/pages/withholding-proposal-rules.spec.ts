@@ -1,4 +1,9 @@
-import { proposalCsv, proposeWithholding, type ProposalInput } from './withholding-proposal-rules';
+import {
+  debtsShown,
+  proposalCsv,
+  proposeWithholding,
+  type ProposalInput,
+} from './withholding-proposal-rules';
 
 const input = (over: Partial<ProposalInput> = {}): ProposalInput => ({
   kind: 'invoice',
@@ -123,5 +128,35 @@ describe('the file for the bank or accountant', () => {
     expect(contractor).toContain('"contractor","7600.00","7100.00",""');
     // A name that looks like a formula stays text in a spreadsheet.
     expect(csv).toContain(`"'=Roofing Example"`);
+  });
+});
+
+describe('debtsShown (BC34, ADR 0081 amendment)', () => {
+  const part = (percentage: number) =>
+    ({
+      situation: percentage === 0 ? 'no-obligation' : 'obligation',
+      percentage,
+      validUntil: null,
+    }) as const;
+
+  it.each([
+    [35, 15, ['rsz', 'tax']],
+    [50, 0, ['rsz', 'rsvz']],
+    [35, 0, ['rsz']],
+    [15, 15, ['tax', 'rsvz']],
+    [15, 0, ['rsvz']],
+    [0, 15, ['tax']],
+    [0, 0, []],
+  ])('reads social %i and tax %i', (social, tax, expected) => {
+    const shown = debtsShown({ social: part(social), tax: part(tax) });
+    expect(
+      Object.entries(shown ?? {})
+        .filter(([, owed]) => owed)
+        .map(([regime]) => regime),
+    ).toEqual(expected);
+  });
+
+  it('gives no debts for a combination RSZ does not describe', () => {
+    expect(debtsShown({ social: part(50), tax: part(15) })).toBeNull();
   });
 });
