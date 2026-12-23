@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-5795d06a-4760-40a3-adea-f52733162507",
+  "sessionId": "claude-20261223-tk18",
+  "operation": "defects.report",
+  "parameters": {
+    "action": "FIND",
+    "component": "submit.result",
+    "defectKey": "split-successors-cannot-be-staged",
+    "title": "submit.result cannot stage the successor records of a SPLIT improvement",
+    "expected": "An IMPROVEMENT item with disposition SPLIT and successorIds can submit the new successor records with the corrected parent.",
+    "actual": "submit.result answers INVALID_PARAMETER: propositions must hold exactly the records whose outputSha256 differs from inputSha256.",
+    "reproduction": "Claim a package as IMPROVER, submit an IMPROVEMENT result with one SPLIT item listing successorIds, and send the parent and the new successor records in propositions.",
+    "impact": "A split cannot be published through the Factory and needs a hand-made pull request.",
+    "evidenceRequestIds": [
+      "fr-70427b09-bde4-4c04-bdbe-159406e06cce"
+    ]
+  },
+  "baseCommit": "ddc5ebb8ab06c3de9ea8acf2abb4c74cf9baebdb",
+  "createdAt": "2026-12-23T09:48:50Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
