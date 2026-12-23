@@ -1,0 +1,731 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-227bfa3bd5a5556c01664f87",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w24-g3-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1663e54c25c2c0aefdc28900fc9b2cb21c9f59d0",
+  "startedAt": "2026-12-17T01:56:57Z",
+  "completedAt": "2026-12-17T02:00:43Z",
+  "assigned": [
+    "lk-2a5adb2f-2b4c-423d-8229-064de6323271",
+    "lk-d3ea5ee2-cb43-4542-a744-443ace78867b",
+    "lk-5bd187c3-d457-493c-9284-b54608f4481e",
+    "lk-5dd835c7-3e5f-4fd6-a91f-efce9d8f9d7a",
+    "lk-9090318c-e648-4634-a430-6ebf86735c4c",
+    "lk-c4234dd9-f4ea-4016-b0cd-da46ead3c490",
+    "lk-63258010-eeaf-4ad4-961d-89f952893fcc",
+    "lk-ce384bfd-a23c-411b-abf6-99608121e878",
+    "lk-fdf047de-d842-4f20-89cb-af114da55468",
+    "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2a5adb2f-2b4c-423d-8229-064de6323271",
+      "inputSha256": "ae77763474aed1e96209d2b35968691f484b2e46571c5c15bdf061d0ecffb5ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Annex 2, art. 15, second paragraph (fallback recipient) does not repeat the five-working-day term and speaks of 'het verslag' rather than a copy; the title reads as if the five days expressly apply to the fallback recipient too. The reading is plausible from context but is not stated in the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the condition or a limitation that art. 15, second paragraph, does not itself restate the five-working-day term; applying it to the fallback recipient is a contextual reading.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-900dda3a57ed527dcefafaae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9392d4a23e7e58817496b5f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f50be2d78b8b14419833967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab6d8e36f3a552734cc7f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit (numac 2025005435) and any amendment after the Codex archive date"
+      ],
+      "attestation": {
+        "propositionSha256": "ae77763474aed1e96209d2b35968691f484b2e46571c5c15bdf061d0ecffb5ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose site or waste is sampled by Flemish environmental supervisors is the person against whom the result can be invoked and receives the report.",
+        "blind": true
+      },
+      "notes": "Annex 2, arts. 14-15 read in the only archived annex 2 version (from 1 April 2026); scope via decree art. 9, § 1. Report duty and five-working-day copy correctly stated; twin art. 19 is a separate record. No duplicate ACTIVE record found (predecessor lk-534f0f60 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-d3ea5ee2-cb43-4542-a744-443ace78867b",
+      "inputSha256": "e0dcb45fa3f02b0286296392a8ad77034d2dddb4abd1898148de1d4dababe9cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Annex 2, art. 12, § 1, second to fourth paragraphs allow samples for air-pollution controls, fertiliser controls and from dead animals to consist of only one part for analysis, so no counter-analysis part may exist; the record cites art. 12, § 1, first paragraph as a condition but does not mention these single-part cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation that under annex 2, art. 12, § 1, second to fourth paragraphs, samples for air-pollution, fertiliser and dead-animal controls may consist of one part only, in which case no counter-analysis part exists.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab6d8e36f3a552734cc7f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a0bc733404cb3bcdb975903",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0742d1f64debd12f65494ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be79421e793b3cc04e4d659a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cffda78b85437176cf7d1e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit (numac 2025005435) and any amendment after the Codex archive date"
+      ],
+      "attestation": {
+        "propositionSha256": "e0dcb45fa3f02b0286296392a8ad77034d2dddb4abd1898148de1d4dababe9cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A sampled construction company (operator or person against whom the result can be invoked) bears the cost if it has a counter-analysis carried out.",
+        "blind": true
+      },
+      "notes": "Annex 2, art. 17, third paragraph verified; cost borne by the person against whom the result can be invoked or the operator, carried out by a recognised laboratory. Only one archived annex 2 version. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-5bd187c3-d457-493c-9284-b54608f4481e",
+      "inputSha256": "6d6f52f5f5236ffe395e703ab758d178e2631a2c83fcd588314146d29d0242b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-391f553c98ca2eb8f841d157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c761ede7bd4616f2e73087bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ce53f04c9226d4540ca20d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5dd835c7-3e5f-4fd6-a91f-efce9d8f9d7a": "d77c8b17741dc4cfa23bdb00ef2def75e77cf46bd47a8909548f51d1df8599b7"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit (numac 2025005435) and any amendment after the Codex archive date"
+      ],
+      "attestation": {
+        "propositionSha256": "6d6f52f5f5236ffe395e703ab758d178e2631a2c83fcd588314146d29d0242b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that receives a Flemish administrative restoration decision and appeals to the minister is affected by the suspensive effect.",
+        "blind": true
+      },
+      "notes": "Art. 14, § 1, second paragraph verified verbatim; Kaderdecreet art. 98 (Codex) leaves the suspensive character to the Government, consistent with the record. Kaderdecreet art. 52, second paragraph (version from 8 September 2026) unchanged on bestuursdwang outside a restoration order. The second implementation decree of 2026 does not amend the Omgevingshandhavingsbesluit. Dependency on lk-5dd835c7 bound."
+    },
+    {
+      "propositionId": "lk-5dd835c7-3e5f-4fd6-a91f-efce9d8f9d7a",
+      "inputSha256": "d77c8b17741dc4cfa23bdb00ef2def75e77cf46bd47a8909548f51d1df8599b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-391f553c98ca2eb8f841d157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c761ede7bd4616f2e73087bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ce53f04c9226d4540ca20d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit (numac 2025005435) and any amendment after the Codex archive date"
+      ],
+      "attestation": {
+        "propositionSha256": "d77c8b17741dc4cfa23bdb00ef2def75e77cf46bd47a8909548f51d1df8599b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company on which a Flemish administrative restoration decision imposing a public restoration or restricting measure is imposed can lodge this appeal.",
+        "blind": true
+      },
+      "notes": "Art. 14, § 1, first and third to seventh paragraphs verified: twenty-day time bar, filing channels, four admissibility conditions, measures-register exemption for 4°, inventory, seven-day regularisation. Kaderdecreet art. 98 and art. 102/2 (Codex from 25 January 2026) checked; the record correctly keeps the Handhavingscollege appeal outside scope. Only one archived version of art. 14."
+    },
+    {
+      "propositionId": "lk-9090318c-e648-4634-a430-6ebf86735c4c",
+      "inputSha256": "5f0974db3cab5586005fe7e24ddf00adfc68565e2901309fc27dc772ccd3f6d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "The timing and quantities fields carry the art. 14, § 4 forty-five-day advice term ('Fourteen days; forty-five days'). That is a separate, independently amendable duty of the department (advice to the minister) with a different trigger (notification of admissibility) and consequence; it is not part of the § 2 admissibility notice that the title and action describe, and a consumer reading the structured timing would attach two deadlines to one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove the § 4 advice term from timing and quantities (quantities: 'Fourteen days.'); keep it only as a cross-reference in limitations or record it in its own successor.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The source limitation says the cited articles of the decree have one version each, but the definition cited as e4 (art. 2, 2°) is archived only in a version from 23 July 2026, while the record applies from 1 April 2026; the version of art. 2 between 1 April and 22 July 2026 is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that art. 2 is archived only in its version from 23 July 2026 and that the earlier wording was not read.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c761ede7bd4616f2e73087bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11ce53f04c9226d4540ca20d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d98b1883b38203f0524dcd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd7dad47800ba41b337a4bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-819b763c1ff82934c55f0c70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14e01bf6b56e7d02f3cf6193",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5dd835c7-3e5f-4fd6-a91f-efce9d8f9d7a": "d77c8b17741dc4cfa23bdb00ef2def75e77cf46bd47a8909548f51d1df8599b7"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit (numac 2025005435) and any amendment after the Codex archive date"
+      ],
+      "attestation": {
+        "propositionSha256": "5f0974db3cab5586005fe7e24ddf00adfc68565e2901309fc27dc772ccd3f6d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that appeals a Flemish restoration decision receives this admissibility notice.",
+        "blind": true
+      },
+      "notes": "Art. 14, § 2 verified (fourteen days, secured dispatch, inadmissible appeal ends the procedure). Dependency on lk-5dd835c7 bound."
+    },
+    {
+      "propositionId": "lk-c4234dd9-f4ea-4016-b0cd-da46ead3c490",
+      "inputSha256": "42d5e2ce34a3e6511694174c1c8faddef846a428818bc7570d7df9552c975108",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "explanation": "Besides the ministerial decision term with its extension, suspension and lapse (art. 14, § 5, first and third to sixth paragraphs), the record also carries the art. 14, § 6 duty to notify the appellant and the restoration authority of the decision within ten days (a separate paragraph, different actor and trigger, own deadline) and the minister's permissive power to decide on penalty payments already forfeited (§ 5, second paragraph). These are independently amendable rules with their own consequences, against the one-rule requirement this successor was created to meet.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Keep this record for the ninety-day time bar, the one-off sixty-day extension, the suspension during the Restoration Council advice and the lapse of the restoration decision; move the § 6 ten-day notification and the § 5, second paragraph power over forfeited penalty payments to separate successors or limitations, and drop 'ten days' from quantities.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-819b763c1ff82934c55f0c70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14e01bf6b56e7d02f3cf6193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5086fa5552281050bb9fa48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d6bac7e968f55fcce40a0da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5dd835c7-3e5f-4fd6-a91f-efce9d8f9d7a": "d77c8b17741dc4cfa23bdb00ef2def75e77cf46bd47a8909548f51d1df8599b7"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit (numac 2025005435) and any amendment after the Codex archive date"
+      ],
+      "attestation": {
+        "propositionSha256": "42d5e2ce34a3e6511694174c1c8faddef846a428818bc7570d7df9552c975108",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that appeals a Flemish restoration decision depends on the minister's decision term and lapse rule.",
+        "blind": true
+      },
+      "notes": "Art. 14, §§ 5-6 text verified verbatim; the record's content is correct, the finding is atomicity only. Dependency on lk-5dd835c7 bound."
+    },
+    {
+      "propositionId": "lk-63258010-eeaf-4ad4-961d-89f952893fcc",
+      "inputSha256": "8eb7c1122f92754b54858b492adf3bc086c641a1099fd4a05945cb132d119939",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The forwarding of a misdirected request by a non-competent body and the optional transfer to the regional urban-planning inspector (art. 13, § 1, second and third paragraphs) are duties or powers of authorities, not exceptions to the requester's filing rule; listing them as exceptions misstates their logic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move the forwarding and regional-transfer rules from exceptions to limitations as context on where a request ends up.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d27a25587bbb863199c3194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59263dca5ee0826c736c3dd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06041d2aba9ef0dad218e3df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e5f7857b0b1c5a93b8674a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecc46eabb83423188ee081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b4639623f3c5c5728cfb6ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6793b8698d91cad06208b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-391f553c98ca2eb8f841d157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit (numac 2025005435) and any amendment after the Codex archive date",
+        "Constitutional Court judgment 23/2025 of 13 February 2025 (annulment of Kaderdecreet art. 96, last paragraph)"
+      ],
+      "attestation": {
+        "propositionSha256": "8eb7c1122f92754b54858b492adf3bc086c641a1099fd4a05945cb132d119939",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the subject of an enforcement request filed by a neighbour, and could itself file one as a directly harmed third party.",
+        "blind": true
+      },
+      "notes": "Art. 13, §§ 1-2 and § 3, second paragraph, and Kaderdecreet art. 96 (Codex version from 27 June 2024, the latest archived) verified; the annulled last paragraph is correctly not asserted. No ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-ce384bfd-a23c-411b-abf6-99608121e878",
+      "inputSha256": "e0002b1c6582b0ca2883d0ced30a8d4f05156dbe59d66126c1649d6d5644c3df",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action joins two rules: the handling authority's duty to notify its decision within sixty days (Omgevingshandhavingsbesluit art. 13, § 3, first paragraph) and the restoration authority's duty to start a judicial or administrative restoration or security procedure once a request is granted (Kaderdecreet art. 96, last paragraph). They sit in different instruments, are independently amendable, have different triggers (notification of the request vs. granting) and the second has no deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Limit this record to the sixty-day decision notice (title, action, timing); record the Kaderdecreet art. 96 consequence of granting a request in a separate successor, cross-referenced in limitations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b4639623f3c5c5728cfb6ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce6793b8698d91cad06208b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-391f553c98ca2eb8f841d157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e5f7857b0b1c5a93b8674a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecc46eabb83423188ee081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d27a25587bbb863199c3194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59263dca5ee0826c736c3dd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06041d2aba9ef0dad218e3df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-63258010-eeaf-4ad4-961d-89f952893fcc": "8eb7c1122f92754b54858b492adf3bc086c641a1099fd4a05945cb132d119939"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Omgevingshandhavingsbesluit (numac 2025005435) and any amendment after the Codex archive date",
+        "Constitutional Court judgment 23/2025 of 13 February 2025 (annulment of Kaderdecreet art. 96, last paragraph)"
+      ],
+      "attestation": {
+        "propositionSha256": "e0002b1c6582b0ca2883d0ced30a8d4f05156dbe59d66126c1649d6d5644c3df",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A granted enforcement request leads to a restoration or security procedure that may be directed at a construction company.",
+        "blind": true
+      },
+      "notes": "Both quoted texts verified; the content is correct, the finding is atomicity only. Dependency on lk-63258010 bound."
+    },
+    {
+      "propositionId": "lk-fdf047de-d842-4f20-89cb-af114da55468",
+      "inputSha256": "a361e988fc4d735fcc1a3905937173663f69de942cf424d86e9c6291baf1ee10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not state the period of the renovation-loan scheme: under art. 7.9.2/0/14 (version from 1 January 2026) the loan can be applied for until 31 July 2032, and from 1 August 2032 only reduced loans for listed groups.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the verbouwlening can be applied for until 31 July 2032 (art. 7.9.2/0/14), with reduced loans for listed borrowers from 1 August 2032.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9618b334e0927385f9876041",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e12647bdc7177f90a6d9ee10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865aea62023f1ea43f94911e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b34d1d207b88f4708d820f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9e1025af070038fe3c98c2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b72802621e5c71832fbe30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit amendments introducing art. 7.9.2/0/16 (Codex consolidated version only)"
+      ],
+      "attestation": {
+        "propositionSha256": "a361e988fc4d735fcc1a3905937173663f69de942cf424d86e9c6291baf1ee10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out renovation works financed by a client's renovation loan is paid out of the loan only on invoices dated from the loan application (or on co-owners' calls for funds).",
+        "blind": true
+      },
+      "notes": "Art. 7.9.2/0/16, second and third paragraphs and art. 7.9.2/0/8 (only archived versions, from 1 January 2026) verified; the decree of 29 May 2026 does not mention art. 7.9.2 provisions or the verbouwlening (text search). First paragraph is in lk-0fa615ac, not a duplicate."
+    },
+    {
+      "propositionId": "lk-ff94d783-341c-4a56-aed6-c931f6aac2b0",
+      "inputSha256": "16e7021c67a3e00d0c6ecae3cfd036f9d19016290ce067cdddcb5906393af643",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-43f93f62f22d6f1caff09480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50e8d67d7e72e0df5501297c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-644e6de45eb2fe5f5dbd8c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161b068f659f8e363058334a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Energiebesluit amendments introducing art. 6.7.2 (Codex consolidated version only)"
+      ],
+      "attestation": {
+        "propositionSha256": "16e7021c67a3e00d0c6ecae3cfd036f9d19016290ce067cdddcb5906393af643",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning or using buildings behind an offtake point above 1 GWh a year can receive a VEKA data request.",
+        "blind": true
+      },
+      "notes": "Art. 6.7.2 (version 1508299 from 5 July 2024), art. 6.7.1 electronic delivery (from 8 January 2026) and art. 6.7.6 derogation verified; only archived versions; the decree of 29 May 2026 does not mention chapter VII articles. Twin art. 6.7.7 is a separate record; no ACTIVE duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run once by the orchestrator at 1663e54c25c2c0aefdc28900fc9b2cb21c9f59d0 for the wave final review"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at 1663e54c25c2c0aefdc28900fc9b2cb21c9f59d0 for the wave final review"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

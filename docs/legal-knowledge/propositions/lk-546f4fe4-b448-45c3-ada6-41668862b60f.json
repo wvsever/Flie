@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-546f4fe4-b448-45c3-ada6-41668862b60f",
   "kind": "obligation",
   "title": "GIPOD decree of 4 April 2014, art. 9, §§ 1 and 1/1 (version from 23 July 2026): the initiator or its designee enters in GIPOD every work that causes hindrance (a lane or part of a lane taken with alternating priority or temporary traffic lights, one-way traffic changed, a street closed or a detour), lasts more than one day and needs a signalisation permit, and every work on physical infrastructure under the Gigabit Infrastructure Act larger than 50 m², subject to a government list of exceptions",
@@ -117,6 +117,7 @@
     "Archived Codex Vlaanderen open-data version of the GIPOD decree of 4 April 2014 (SHA-256 fd37a1c0…); the quoted article version is dated as shown in the archive. Later amendments after the archive date were not checked.",
     "The four-week deadline of implementing decree art. 3/4 (p-cb7df2ba…) was read but is not part of this batch's assigned passages.",
     "Flie does not connect to GIPOD; a site record could remind the office of these GIPOD and permit deadlines as the company's own planning aid, never as confirmation that the entry or permit exists.",
+    "LR5 improvement 2026-12-17: split into lk-98be2054-bad8-4872-bf02-761bb1aa7c0f (art. 9, § 1: works with listed hindrance, more than one day and a signalisation permit, entered at the latest four weeks before the start under implementing art. 3/4, with its no-fine clause) and lk-012551bf-c5ec-4065-ac2d-aa1fde844012 (art. 9, § 1/1 from 23 July 2026: works on physical infrastructure under Regulation (EU) 2024/1309 larger than 50 m², with the government exception list and no archived entry period). The two triggers are alternatives, and the exception list applies only to § 1/1. This record's text is kept as history; do not use it.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -127,5 +128,13 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 9, § 1 and § 1/1 as if their triggers were cumulative (initial reviews run-lr5-opus-w24-5645-a and -b, package lp-5645b55d932b55c21ea47d2f, both SPLIT). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-98be2054-bad8-4872-bf02-761bb1aa7c0f",
+      "lk-012551bf-c5ec-4065-ac2d-aa1fde844012"
+    ]
+  }
 }

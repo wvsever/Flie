@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e149fae0-dfb5-4fb0-a36a-11114437801f",
   "kind": "deadline",
   "title": "KLIP decree art. 11 § 1 (version from 1 January 2016): each registered cable and pipe manager (KLB) to whom a plan request is made available must, free of charge and at the latest on the fifth working day after it was made available, report through KLIP either that it manages no cables or pipes in the request zone on the planned start date, or all IMKL-conform information to locate them; the agency makes the plans available to the requester at the latest on the seventh working day after the request was submitted, or within the terms of applicable sector regulations",
@@ -102,7 +102,8 @@
     "The duty in § 1 is the network operators' and the agency's, not the construction company's; it is relevant to a construction company as the expected time until the plans arrive. A plan requester's own duty not to start before receipt is in art. 11 § 2 (separate proposition).",
     "The text says 'agentschapAGIV' (an artefact of the consolidation) while art. 2 § 1, 14° (version from 23 July 2026) names the Vlaams Datanutsbedrijf as 'het agentschap'; which body operates KLIP today was not checked.",
     "An expected delivery date shown by Flie would be an estimate based on working days; it must never be presented as confirmation that plans were received or are complete.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-17: split into lk-7bbf7aa1-94bf-4dd8-8a55-e9686a08767f (KLB answer duty, with the art. 20 power of the Flemish Government to exempt KLBs from art. 11) and lk-74feb38c-1190-4c11-a881-b5d3556dd911 (agency forwarding, conformity check and delivery). This record is kept unchanged as history; it does not mention the art. 20 exemption power or the art. 10 acknowledgement."
   ],
   "secondOpinions": [
     {
@@ -112,5 +113,13 @@
       "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two duties with different actors and deadlines: the KLB's answer within five working days (art. 11 § 1, first and second subparagraphs) and the agency's delivery to the plan requester by the seventh working day (fourth subparagraph); two blind Opus initial reviews (run-lr5-opus-w24-1ca0-a and -b, package lp-1ca0a11c5ad12b1e39344055) (ATOMICITY, MAJOR). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-7bbf7aa1-94bf-4dd8-8a55-e9686a08767f",
+      "lk-74feb38c-1190-4c11-a881-b5d3556dd911"
+    ]
+  }
 }

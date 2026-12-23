@@ -1460,7 +1460,7 @@ paths:
                             projectLabel: { type: string }
                             creditsInvoiceNumber: { type: [string, 'null'] }
                             lineCount: { type: integer }
-                  taxCodes: { type: array, items: { $ref: '#/components/schemas/InvoiceTaxCode' } }
+                  taxCodes: { type: array, items: { $ref: '#/components/schemas/TaxCode' } }
                   settings:
                     oneOf:
                       - $ref: '#/components/schemas/InvoiceSettings'
@@ -1633,7 +1633,10 @@ paths:
         Against the draft's version (409 stale-version). The server works out quantity, unit and net from the
         record billed: labour from an approved week (409 week-not-approved; the minutes may be split over lines up
         to the approved minutes, 409 over-cap), material from a booking not reversed (409 reversed), fixed from an
-        accepted work order (409 order-not-accepted) or typed, progress as basisPoints or amountCents of the
+        accepted work order (409 order-not-accepted), from a line of an accepted quotation of the invoice's project
+        (quotationLineId, quotationRevision and quantityThousandths; unit and unit price come from the quotation, 409
+        quotation-not-accepted, 409 stale-quotation when that version is no longer the accepted one, 404 for another
+        project's line, no upper limit on the quantity) or typed, progress as basisPoints or amountCents of the
         project's contract value (409 no-contract-value, over-cap), other as typed (a negative price allowed). A
         booking or order is billed on one line not credited (409 already-billed). A credit note takes only credit
         lines, each copying one line of the credited invoice negated, once (409 already-credited). The id is
@@ -1659,6 +1662,8 @@ paths:
                 minutes: { type: integer, minimum: 1 }
                 bookingId: { type: string, format: uuid }
                 workOrderId: { type: [string, 'null'], format: uuid }
+                quotationLineId: { type: string, format: uuid }
+                quotationRevision: { type: integer, minimum: 1 }
                 basisPoints: { type: integer, minimum: 1, maximum: 10000 }
                 amountCents: { type: integer, minimum: 1 }
                 creditsLineId: { type: string, format: uuid }
@@ -1713,6 +1718,11 @@ paths:
         Administrators only. Approved weeks of workers with time at the project's sites and the minutes already
         billed, material bookings with their reversal and the invoice that bills them, accepted work orders with
         the version the customer signed, the contract value and the progress claimed on lines not credited.
+        quotationLines holds the lines of each quotation's current accepted version (id, quotationId,
+        quotationTitle, quotationRevision, key, description, quantityThousandths, unit, unitPriceCents, taxCodeId),
+        with billedThousandths, what lines not credited bill of it in the same unit over all its accepted versions,
+        drafts included, and billedInOtherUnit when an earlier version was billed in another unit. The company's
+        own cost is never part of it.
       responses:
         '200':
           description: OK
@@ -1720,80 +1730,6 @@ paths:
             application/json:
               schema: { type: object, additionalProperties: true }
         '404': { $ref: '#/components/responses/Problem' }
-  /invoice-tax-codes:
-    post:
-      operationId: addInvoiceTaxCode
-      summary: Adds one of the company's own tax codes (B3, ADR 0068).
-      description: >-
-        Administrators only. A label, a rate in hundredths of a percent and an optional statement to print; Flie
-        ships no rate and no statement. The same request again answers 200.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [id, label, rateBasisPoints]
-              properties:
-                id: { type: string, format: uuid }
-                label: { type: string, minLength: 1, maxLength: 40 }
-                rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
-                invoiceNote: { type: [string, 'null'], maxLength: 300 }
-      responses:
-        '200':
-          description: A replay.
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [taxCode, replayed]
-                properties:
-                  taxCode: { $ref: '#/components/schemas/InvoiceTaxCode' }
-                  replayed: { type: boolean }
-        '201':
-          description: Added.
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [taxCode, replayed]
-                properties:
-                  taxCode: { $ref: '#/components/schemas/InvoiceTaxCode' }
-                  replayed: { type: boolean }
-        '404': { $ref: '#/components/responses/Problem' }
-        '409': { $ref: '#/components/responses/Problem' }
-        '422': { $ref: '#/components/responses/Problem' }
-  /invoice-tax-codes/{id}:
-    parameters:
-      - $ref: '#/components/parameters/Id'
-    patch:
-      operationId: changeInvoiceTaxCode
-      summary: Changes or switches off a tax code (B3, ADR 0068).
-      description: >-
-        Against the version read (409 stale-version). Lines already added keep the label and rate they were added
-        with.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [version]
-              properties:
-                version: { type: integer, minimum: 1 }
-                label: { type: string, minLength: 1, maxLength: 40 }
-                rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
-                invoiceNote: { type: [string, 'null'], maxLength: 300 }
-                active: { type: boolean }
-      responses:
-        '200':
-          description: As stored.
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/InvoiceTaxCode' }
-        '404': { $ref: '#/components/responses/Problem' }
-        '409': { $ref: '#/components/responses/Problem' }
-        '422': { $ref: '#/components/responses/Problem' }
   /invoice-settings:
     put:
       operationId: saveInvoiceSettings
@@ -6822,10 +6758,10 @@ paths:
   /tax-codes:
     get:
       operationId: listTaxCodes
-      summary: The company's own tax codes for quotation lines (B1, ADR 0067; administrators).
+      summary: The company's own tax codes, for quotation and invoice lines (B1 and B3, ADRs 0067 and 0068; administrators).
       description: >-
-        Labels with the rate an administrator typed, in hundredths of a percent. Flie ships no rate. Supervisors and
-        workers get 403.
+        Labels with the rate an administrator typed, in hundredths of a percent, and the statement to print on
+        invoices, if any. Flie ships no rate and no statement. Supervisors and workers get 403.
       responses:
         '200':
           description: The codes, active ones first.
@@ -6842,7 +6778,7 @@ paths:
       operationId: addTaxCode
       summary: Record a tax code (administrators).
       description: >-
-        The browser chooses the id; the same id with the same label and rate answers 200 with the stored code, and an
+        The browser chooses the id; the same id with the same label, rate and statement answers 200 with the stored code, and an
         id reused for another code is 409 mutation-reused. The label and rate never change afterwards.
       requestBody:
         required: true
@@ -6855,6 +6791,7 @@ paths:
                 id: { type: string, format: uuid }
                 label: { type: string, minLength: 1, maxLength: 40 }
                 rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
+                invoiceNote: { type: [string, 'null'], maxLength: 300 }
       responses:
         '200':
           description: A replay.
@@ -6874,20 +6811,23 @@ paths:
       - $ref: '#/components/parameters/Id'
     patch:
       operationId: updateTaxCode
-      summary: Archive or restore a tax code against its version (administrators).
+      summary: Archive or restore a tax code, or change its printed statement, against its version (administrators).
       description: >-
-        Only `archived` changes; a different label or rate is 422 not-allowed (another rate is another code). An
-        archived code stays on the lines that already name it but cannot be chosen for a new or changed line.
+        `active` and `invoiceNote` change; a different label or rate is 422 not-allowed (another rate is another
+        code). A code with active false stays on the lines that already name it but cannot be chosen for a new or
+        changed line. Lines already added keep the statement they were added with. 409 stale-version or no-change;
+        the same request again answers 200.
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [version, archived]
+              required: [version]
               properties:
                 version: { type: integer }
-                archived: { type: boolean }
+                active: { type: boolean }
+                invoiceNote: { type: [string, 'null'], maxLength: 300 }
       responses:
         '200':
           description: The code as stored.
@@ -8027,7 +7967,9 @@ components:
       description: >-
         One line (B3, ADR 0068). Quantity in thousandths, prices in cents, net recomputed by the server. sourceKind
         and sourceKey name what the line bills (approved-week, material-booking, work-order, progress), so it is
-        billed once; a later kind (an accepted quotation line, B1) is added without changing this shape.
+        billed once. A quotation-line source is counted, not limited: sourceId is the accepted line, sourceKey the
+        first line it was copied from over the versions, sourceQuantity the thousandths billed and sourceRevision
+        the accepted version.
       required:
         [
           id,
@@ -8085,16 +8027,6 @@ components:
             previousProgressCents: { type: integer }
         credited: { type: [object, 'null'] }
         creditNotes: { type: array, items: { type: object } }
-    InvoiceTaxCode:
-      type: object
-      required: [id, label, rateBasisPoints, invoiceNote, active, version]
-      properties:
-        id: { type: string, format: uuid }
-        label: { type: string }
-        rateBasisPoints: { type: integer }
-        invoiceNote: { type: [string, 'null'] }
-        active: { type: boolean }
-        version: { type: integer }
     InvoiceSettings:
       type: object
       required: [sellerName, sellerAddress, sellerVatNumber, sellerBankAccount, version]
@@ -10964,13 +10896,15 @@ components:
       description: The official's prior permission, or the user's notice (Act of 24 July 1987, art. 32, § 1).
     TaxCode:
       type: object
-      required: [id, label, rateBasisPoints, archived, version]
+      required: [id, label, rateBasisPoints, invoiceNote, active, version]
       properties:
         id: { type: string, format: uuid }
         label: { type: string, description: The company's own label. }
         rateBasisPoints:
           { type: integer, minimum: 0, maximum: 10000, description: Hundredths of a percent. }
-        archived: { type: boolean }
+        invoiceNote:
+          { type: [string, 'null'], description: The company's own statement printed on invoices. }
+        active: { type: boolean }
         version: { type: integer }
     TaxCodeAnswer:
       type: object
@@ -11087,21 +11021,20 @@ components:
             netCents: { type: integer }
     QuotationTotals:
       type: object
-      description: Rounded lines added up; tax rounded half up once per tax code; gross = net + tax. Euro cents.
-      required: [netCents, taxCents, grossCents, costCents, marginCents, byTaxCode]
+      description: Rounded lines added up; tax rounded half up once per rate; gross = net + tax. Euro cents.
+      required: [netCents, taxCents, grossCents, costCents, marginCents, byRate]
       properties:
         netCents: { type: integer }
         taxCents: { type: integer }
         grossCents: { type: integer }
         costCents: { type: [integer, 'null'] }
         marginCents: { type: [integer, 'null'] }
-        byTaxCode:
+        byRate:
           type: array
           items:
             type: object
-            required: [taxCodeId, label, rateBasisPoints, baseCents, taxCents]
+            required: [label, rateBasisPoints, baseCents, taxCents]
             properties:
-              taxCodeId: { type: string, format: uuid }
               label: { type: string }
               rateBasisPoints: { type: integer }
               baseCents: { type: integer }

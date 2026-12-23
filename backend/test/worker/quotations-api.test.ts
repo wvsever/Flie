@@ -368,7 +368,7 @@ describe('quotations', () => {
     const change = await call(`/api/v1/tax-codes/${rate}`, {
       method: 'PATCH',
       cookie: admin,
-      body: { version: code?.version, rateBasisPoints: 600, archived: false },
+      body: { version: code?.version, rateBasisPoints: 600, active: true },
     });
     expect(change.status).toBe(422);
     const { revisionId } = await start();
@@ -376,7 +376,7 @@ describe('quotations', () => {
     const archive = await call(`/api/v1/tax-codes/${rate}`, {
       method: 'PATCH',
       cookie: admin,
-      body: { version: code?.version, archived: true },
+      body: { version: code?.version, active: false },
     });
     expect(archive.status).toBe(200);
     const kept = await json<Revision>(await save(revisionId, 2, (await linesOf(revisionId)) ?? []));
@@ -437,11 +437,11 @@ describe('quotations', () => {
   it('audits each change without amounts, rates or line text', async () => {
     await accepted([lineBody()]);
     const audit = await env.DB.prepare(
-      "SELECT action, metadata FROM audit_events WHERE resource_type LIKE 'quotation%' ORDER BY occurred_at, action",
+      "SELECT action, metadata FROM audit_events WHERE resource_type LIKE 'quotation%' OR resource_type = 'tax-code' ORDER BY occurred_at, action",
     ).all<{ action: string; metadata: string }>();
     expect(audit.results.map((row) => row.action).sort()).toEqual(
       [
-        'quotation-tax-code.added',
+        'tax-code.added',
         'quotation.added',
         'quotation-revision.saved',
         'quotation-revision.sent',
