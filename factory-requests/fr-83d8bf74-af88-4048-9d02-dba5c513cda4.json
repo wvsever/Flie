@@ -1,0 +1,1927 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-83d8bf74-af88-4048-9d02-dba5c513cda4",
+  "sessionId": "claude-20261223-b39-im4",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1045,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-13f1db9dd1994bd5db328436",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-b39-im4"
+      },
+      "baseCommit": "66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+      "startedAt": "2026-12-23T18:29:41Z",
+      "completedAt": "2026-12-23T18:46:16Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-ai-act-regulation-2024-1689",
+          "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+        },
+        {
+          "sourceId": "eu-construction-products-regulation-2024-3110",
+          "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+        },
+        {
+          "sourceId": "eu-driving-times-regulation-561-2006",
+          "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+        },
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        },
+        {
+          "sourceId": "tachograph-royal-decree-2016",
+          "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+        }
+      ],
+      "assigned": [
+        "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5",
+        "lk-683dfdbf-dc3f-4d3e-ace4-7f880b0ad4a9",
+        "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+        "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105",
+        "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107",
+        "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5",
+          "inputSha256": "fb6ce181e8873c3500350b21334a3e2d815869550d41497d681d6a54c4c4a7ef",
+          "outputSha256": "e6d8e51f29e22439b74b47a54987973a0722a461ebd531054f9156f132f5d38a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/1",
+              "explanation": "This is a deadline record, but it leaves out two shorter final deadlines and only tells the reader to check paragraphs 3 and 4. The text is in the same cited passage: at most two days after awareness for a widespread infringement or a serious incident under Article 3, point 49(b) (serious and irreversible disruption of critical infrastructure), and at most ten days after awareness where a person has died. Read alone, 'in any case no later than 15 days' is wrong for both. Evidence e3 does not mention paragraphs 3 and 4.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add both deadlines, each with its trigger and quotation from Article 73(3) and (4), and mark the 15 days as the general rule subject to them.",
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolutionNote": "Confirmed in Article 73(3) and (4). Both shorter limits are now exceptions with their trigger and exact text, and the 15 days are marked as the general rule. The existing records for the two limits are named in the limitations.",
+              "resolutionEvidence": [
+                "e2",
+                "e9",
+                "e10"
+              ]
+            },
+            {
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "Article 73(9) and (10) limit reporting to incidents under Article 3, point 49(c), for certain Annex III providers already subject to equivalent Union reporting duties and for medical devices. Article 73(5) allows an initial incomplete report. None is recorded.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add these with quotations from Article 73(5), (9) and (10).",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f2",
+              "resolutionNote": "Confirmed. Article 73(9) and (10) are now exceptions and the initial incomplete report of Article 73(5) is a timing entry, each with the exact text.",
+              "resolutionEvidence": [
+                "e11",
+                "e12",
+                "e16"
+              ]
+            },
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing",
+              "explanation": "The record gives no application date. Article 73 is in Chapter IX, which Article 113 does not list among the exceptions, so on its wording the general date of 2 August 2026 applies. The high-risk classification on which it depends (Article 6, Chapter III, Section 1) applies only from 2 December 2027 (Annex III) or 2 August 2028 (Annex I). See also Article 111(2) for systems already on the market.",
+              "resolution": "BOUNDED",
+              "proposedCorrection": "Record these dates and their interaction as an explicit open point; do not give a single date as certain.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f3",
+              "resolutionNote": "Confirmed. The dates of Article 113 and the rule of Article 111(2) are recorded with the exact text. How Article 73 operates before the classification rules apply stays an explicit UNKNOWN, and no single start date is given.",
+              "resolutionEvidence": [
+                "e17",
+                "e18",
+                "e19",
+                "e20",
+                "e15"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-656e652d721d92eb40fd8512",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bdeef1367d5a51839c3aade9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05c4f8219beb25e4e766c489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b082dc361adc270efaf212cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d8a0aac205b4891fba2c60e7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6cc145a980745bb25482c9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-222f08e18c23360bf25d3be9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-015b2cae79a8fbfe893a95e1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2026/1744 (amending act) and the authentic texts and corrigenda of Regulation (EU) 2024/1689: not in the archive.",
+            "Commission guidance under Article 73(7) of the AI Act: not in the archive."
+          ]
+        },
+        {
+          "propositionId": "lk-683dfdbf-dc3f-4d3e-ace4-7f880b0ad4a9",
+          "inputSha256": "e291acbf848161641abafce84c6c2a2c424ccd50b2c216eb337b6e40ab710d08",
+          "outputSha256": "7de61e10866b73f09ad6dbabbe62e133252c160af7a3a13016363e68fd00a06a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The record says without qualification that a Member State must not prohibit or impede a product that complies with the Regulation, and lists four exceptions, but omits Article 67(1) of the same Regulation. Where a market surveillance authority finds that a product that complies with the Regulation nevertheless poses a risk to health or safety, the environment or other public interests, it requires the economic operator to remove the risk, or to withdraw or recall the product within a reasonable period. The Commission then decides whether the national measure is justified (Article 67(4)). For that situation the record gives the wrong answer, and neither the exceptions nor the limitations mention it.",
+              "missingSource": "Article 67 of Regulation (EU) 2024/3110, archived in eu-construction-products-regulation-2024-3110, passage p-0459cc69c0b242e80f0783ef",
+              "proposedCorrection": "Add an exception for Article 67 with an exact quotation from passage p-0459cc69c0b242e80f0783ef: measures against a compliant product that nevertheless poses a risk, subject to the Commission decision.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed. Article 67(1) and (4) are now an exception with the exact text, and the title mentions it.",
+              "resolutionEvidence": [
+                "e9",
+                "e10"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The limitation on which products are covered now mentions only implementing acts under Articles 5(8) and 6(1). Under Article 3(42) delegated acts under Articles 7(1), 9(3) and 10(2) are also harmonised technical specifications, and one under Article 10(2) is archived: Delegated Regulation (EU) 2026/1310 on assessment and verification systems for product families and categories, published 28 August 2026 and in force on the twentieth day after publication. Whether it brings products into the harmonised zone by itself is open. UNKNOWN stays the right conclusion, but its stated basis is incomplete.",
+              "proposedCorrection": "Mention Article 3(42) and the archived Delegated Regulation (EU) 2026/1310 and keep the coverage UNKNOWN.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Confirmed in Article 3(42) and in Delegated Regulation (EU) 2026/1310. The limitation now gives the full basis; whether that act alone brings products into the harmonised zone, and so the product coverage, stays UNKNOWN.",
+              "resolutionEvidence": [
+                "p-6408277dac016b3d4a0500f1",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5a4a80a74904e25d677d44aa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8d457abf9cd25801e50e3abf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3c934baebb6e2d7c21bf3c36",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d092721a41fab0b38bc03787",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0459cc69c0b242e80f0783ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6408277dac016b3d4a0500f1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-37b0cf6fc8ce2140bab2dd5e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-59573bd5aebcb460e2d2de49",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-473e6802876bd2bc83f6a2d1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-90c1aea329b1761ed45b6077",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b96b6d4bf3c5bfbfb7704b1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6a8fb544df9d4fd7c8434d74",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ea63798d45c80330ed78c082",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d08623357de6fa8117dea7c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7b3fc3cae4c82e504ea3d40a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110: not in the archive.",
+            "Acts under Articles 5(8), 6(1), 7(1) and 9(3) of Regulation (EU) 2024/3110: none found in the archive."
+          ]
+        },
+        {
+          "propositionId": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+          "inputSha256": "83d6c73cb4072150931aa7391168377a41ea5b9494ff26c06e8458c2d67490cb",
+          "outputSha256": "452399bc362fd8cfc3750391f5be9f4bb27ae223e9da32b99b1e187403f658d3",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Article 12, first paragraph (p-09a4cf69ec9516bcb5d89211), is a direct derogation from Article 7: \"mag de bestuurder afwijken van de artikelen 6 tot en met 9, voorzover zulks nodig is om de veiligheid van personen, van het voertuig of van zijn lading te waarborgen\", to reach a suitable stopping place, provided road safety is not put at risk, with the nature and reason noted by hand at the latest on arrival. The record lists its exceptions in detail and lists what it did not check (Articles 2 and 3, AETR, Article 40), but mentions Article 12 nowhere. A lawful drive past 4.5 hours to a stopping place therefore reads as a breach.",
+              "proposedCorrection": "Quote Article 12, first paragraph, and add it as an exception with its three conditions: no danger to road safety, only as far as needed for the safety of persons, vehicle or load to reach a suitable stopping place, and the handwritten note at the latest on arrival. Name Article 14 (exceptions by Member States in exceptional circumstances) in the limitation.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Confirmed in Article 12, first paragraph. It is now an exception with its conditions and the handwritten note, with the exact text. Article 14 is named in the limitations.",
+              "resolutionEvidence": [
+                "e11"
+              ]
+            },
+            {
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "explanation": "The driving period ends with a \"break\", but the record does not say what counts as one. Article 4(d) (p-5037a783b310e8cc0e78f73a) defines it as a period in which the driver may not drive or do other work and which is used only to rest. Without it, a stop used for loading could be taken for a break.",
+              "proposedCorrection": "Add the Article 4(d) definition with its quotation.",
+              "evidenceIds": [
+                "e5"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "The definition of a break in Article 4(d) is now a condition with the exact text.",
+              "resolutionEvidence": [
+                "e10"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6bbf35cc84010e87882d6657",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6d594c922620a5b29238f4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-75afb259de943532efa038d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5037a783b310e8cc0e78f73a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-09a4cf69ec9516bcb5d89211",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71b967d8dfaff042ea5d87b4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bc58449cd239f4a6ffd73dcd",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "AETR agreement, and amendments to Regulation (EC) No 561/2006 after the archived consolidation of 31 December 2024: not read.",
+            "Belgian or Commission decisions granting exceptions under Article 14 of Regulation (EC) No 561/2006: not checked."
+          ]
+        },
+        {
+          "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105",
+          "inputSha256": "d54927b7994c99796e859c4c15b59178be397986ecb9e6c736339f71b39c0db9",
+          "outputSha256": "50c2593cc2915061fe352de89f81a33fa0d7831e123c5bfdb13ef2824331bfb4",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "For a definition record the action does not give the definition, and what it says misstates its breadth. It speaks of \"the listed polymer ... categories\", which reads as a closed list. The text covers four named polymers (first indent) and also \"alle andere polymeren\", including foams and rubber (second indent). The silicone rubber and natural latex coating exclusions stand only in that second indent, but the action attaches them to all categories, including surface coatings and adhesives. Anti-slip coatings, finishes, decals and printed designs are not mentioned. A user could wrongly leave an unlisted polymer out of the assessment.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "State the definition: any one of these homogeneous materials: (i) PVC, the polymer written as PVDC, PVA, polyurethanes; (ii) any other polymer, including polymer foams and rubber material, except silicone rubber and natural latex coatings; (iii) surface coatings, anti-slip coatings, finishes, decals, printed designs; (iv) adhesives, sealants, paints and inks. The linked record lk-32c087e1-4fa2-43e8-912d-ad5c696170e1 already states it this way.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "Confirmed. The action now states the definition with its four groups, \"all other polymers\" is explicit, and the two exclusions are tied to that group only.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "explanation": "The defined term and its reach are not quoted. \"Voor de toepassing van de punten 1, 2, 3 en 4, onder a), wordt verstaan onder: a) „weekgemaakt materiaal”:\" stands at the end of the preceding passage p-f1ae219f6e8f5d7819f9ff20, which the record does not cite. The claim itself is correct.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add that quotation from p-f1ae219f6e8f5d7819f9ff20 and cite it for the action.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Confirmed at the end of the preceding passage. The defined term and its reach are now quoted and cited for the actor, the action and the DEFINES link.",
+              "resolutionEvidence": [
+                "e6"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "The archived Dutch text does read \"polyvinylideenfluoride (PVDC)\", as stated. The comparison with Dutch recital 11 and the English point 5(a) of Regulation (EU) 2018/2005 could not be checked: that regulation is not in the archive. Keeping the polymer identity unresolved is right.",
+              "resolution": "BOUNDED",
+              "missingSource": "Regulation (EU) 2018/2005, Dutch and English Official Journal texts",
+              "proposedCorrection": "Keep the limitation; archive Regulation (EU) 2018/2005 (NL and EN) to verify it.",
+              "evidenceIds": [
+                "e2"
+              ],
+              "resolutionNote": "Confirmed. The polymer identity stays unresolved, and the limitation now says that the comparison with Regulation (EU) 2018/2005 could not be verified because that regulation is not archived.",
+              "resolutionEvidence": [
+                "e2"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The quotation starts at \"een van de volgende homogene materialen\" and leaves out the defined term \"weekgemaakt materiaal\" and the introductory words \"Voor de toepassing van de punten 1, 2, 3 en 4, onder a)\". Both stand at the end of the preceding passage p-f1ae219f6e8f5d7819f9ff20, which confirms the title and the point references but is not cited.",
+              "proposedCorrection": "Add a quotation from p-f1ae219f6e8f5d7819f9ff20 with the introductory words and the term \"weekgemaakt materiaal\".",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same point as the other review: the introductory words and the defined term are now quoted.",
+              "resolutionEvidence": [
+                "e6"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "evidenceIds": [
+                "e2"
+              ],
+              "missingSource": "Regulation (EU) 2018/2005 as published, NL and EN",
+              "explanation": "The archived text does read \"polyvinylideenfluoride (PVDC)\". The comparison with the Dutch recital 11 and the English text could not be checked, because Regulation (EU) 2018/2005 itself is not in the archive. The record keeps the point open, which is right.",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Same point as the other review: kept open as a limitation, with Regulation (EU) 2018/2005 named as a missing source.",
+              "resolutionEvidence": [
+                "e2"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3283a1a37ed602e833085afa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f1ae219f6e8f5d7819f9ff20",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Regulation (EU) 2018/2005 (Dutch and English Official Journal texts): not in the archive.",
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ]
+        },
+        {
+          "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107",
+          "inputSha256": "a7884eef1780edc0d5a89fc054ca9c5dcd4ee285d763271d0fb3a143d6027218",
+          "outputSha256": "dfcdfd9440e0cf87470edadaa43fdd14ad64e10698ba301218719cd31c9feb5a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The prohibition on placing covered articles on the market is stated without any exception, and no limitation discloses one. Article 67(1), the provision that gives Annex XVII its force, says the restriction does not apply to the manufacture, placing on the market and use of a substance in scientific research and development (\"Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling\", p-4b433aad6f1dd344db8bc976). As written, the record overstates the ban.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the Article 67(1) exemption as an exception with that exact quotation, or name it in the limitations and link the existing record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840 that the entry 51 record already cites for it.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Confirmed in Article 67(1), second sentence. The exemption is now an exception with the exact text, together with the definition in Article 3(23).",
+              "resolutionEvidence": [
+                "e6",
+                "e7"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The condition relies on the listed compounds, but the only quotation says \"deze stoffen\" or gives just the limit; neither the identity nor the number of the compounds is quoted. The five entries (a)-(e) are phenylmercury acetate (CAS 62-38-4), propionate (103-27-5), 2-ethylhexanoate (13302-00-6), octanoate (13864-38-5) and neodecanoate (26545-49-3). Without them the condition cannot be applied from the record.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Quote column 1 (a)-(c) from p-c64b487f6aa3e2dfa6dba707 and (d)-(e) from p-46c46a51c2c5640cdde3e617 and name the five compounds in the condition.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Confirmed. The five compounds are named in the condition with their EC and CAS numbers, quoted from both passages.",
+              "resolutionEvidence": [
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/applicability/limits",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The record says it matters \"only if a contractor actually supplies a covered article or component\". Article 3(12) defines placing on the market as supplying or making available to a third party, for payment or free of charge, and adds that import is deemed to be placing on the market. Article 3(33) counts the importer as supplier of an article. A contractor who imports a covered article into the Union for its own work is therefore also caught, so the stated limit is too narrow.",
+              "proposedCorrection": "Change the limit to: relevant if a contractor supplies or makes available a covered article or component to a third party, also free of charge, or imports one into the Union. Quote Article 3(12) and 3(33).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed in Article 3(12) and (33). The actor and the applicability limit now cover supply free of charge and import into the Union, with both definitions quoted.",
+              "resolutionEvidence": [
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Annex XVII restrictions operate through Article 67(1), which says that they do not apply to the manufacture, placing on the market or use of a substance in scientific research and development (\"Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling\"). The record states the supply ban without this exemption and no limitation mentions it.",
+              "proposedCorrection": "Add the Article 67(1) scientific research and development exemption as an exception with a quotation from p-4b433aad6f1dd344db8bc976; refer to Article 3(23) for its meaning (controlled conditions, under 1 tonne per year).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed in Article 67(1), second sentence. The exemption is now an exception with the exact text, together with the definition in Article 3(23).",
+              "resolutionEvidence": [
+                "e6",
+                "e7"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The compounds are not named or quoted. The cited quotation only refers back to the listed substances; the names are in p-c64b487f6aa3e2dfa6dba707 (a to c) and p-46c46a51c2c5640cdde3e617 (d and e).",
+              "proposedCorrection": "Quote the five names with their EC and CAS numbers: phenylmercury acetate, propionate, 2-ethylhexanoate, octanoate and neodecanoate.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed. The five compounds are named in the condition with their EC and CAS numbers, quoted from both passages.",
+              "resolutionEvidence": [
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-46c46a51c2c5640cdde3e617",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a30529ddeccbbec885d2272",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2e4a24c202e00d56f870bdd5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c64b487f6aa3e2dfa6dba707",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f06b49443e3e56821b12955",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a07f77b8a62028b95d18ec41",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ]
+        },
+        {
+          "propositionId": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111",
+          "inputSha256": "872b94d37461e68987aac0f2463c202f6d005e8c2b9206d7db1014a25410f579",
+          "outputSha256": "009f1101c808108773e1f7b343cc35f3f8eb568f85717e85547d1cb63027cd0f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The prohibition on use of covered mixtures is stated without any exception, and no limitation discloses one. Article 67(1), the provision that gives Annex XVII its force, says the restriction does not apply to the manufacture, placing on the market and use of a substance in scientific research and development (\"Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling\", p-4b433aad6f1dd344db8bc976). As written, the record overstates the ban.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add the Article 67(1) exemption as an exception with that exact quotation, or name it in the limitations and link the existing record lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840 that the entry 51 record already cites for it.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Confirmed in Article 67(1), second sentence. The exemption is now an exception with the exact text, together with the definition in Article 3(23).",
+              "resolutionEvidence": [
+                "e6",
+                "e7"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "The condition relies on the listed compounds, but the only quotation says \"deze stoffen\" or gives just the limit; neither the identity nor the number of the compounds is quoted. The five entries (a)-(e) are phenylmercury acetate (CAS 62-38-4), propionate (103-27-5), 2-ethylhexanoate (13302-00-6), octanoate (13864-38-5) and neodecanoate (26545-49-3). Without them the condition cannot be applied from the record.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Quote column 1 (a)-(c) from p-c64b487f6aa3e2dfa6dba707 and (d)-(e) from p-46c46a51c2c5640cdde3e617 and name the five compounds in the condition.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Confirmed. The five compounds are named in the condition with their EC and CAS numbers, quoted from both passages.",
+              "resolutionEvidence": [
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "Point 1 is written without a personal limit and Article 67(1) prohibits use as such. \"Professional user\" is a narrowing by the author that the quotation does not support and the limitations do not explain.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Use \"Anyone using a mixture that contains a substance listed in entry 62\", and keep the professional user in the applicability block.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "rootCause": "OTHER",
+              "resolutionNote": "Confirmed: neither point 1 nor Article 67(1) limits the prohibition to professionals. The actor is now anyone who uses such a mixture; the professional user stays in the applicability block as the case relevant to construction.",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Annex XVII restrictions operate through Article 67(1), which says that they do not apply to the manufacture, placing on the market or use of a substance in scientific research and development (\"Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling\"). The record states the use ban without this exemption and no limitation mentions it.",
+              "proposedCorrection": "Add the Article 67(1) scientific research and development exemption as an exception with a quotation from p-4b433aad6f1dd344db8bc976; refer to Article 3(23) for its meaning (controlled conditions, under 1 tonne per year).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed in Article 67(1), second sentence. The exemption is now an exception with the exact text, together with the definition in Article 3(23).",
+              "resolutionEvidence": [
+                "e6",
+                "e7"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The compounds are not named or quoted. The cited quotation only refers back to the listed substances; the names are in p-c64b487f6aa3e2dfa6dba707 (a to c) and p-46c46a51c2c5640cdde3e617 (d and e).",
+              "proposedCorrection": "Quote the five names with their EC and CAS numbers: phenylmercury acetate, propionate, 2-ethylhexanoate, octanoate and neodecanoate.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Confirmed. The five compounds are named in the condition with their EC and CAS numbers, quoted from both passages.",
+              "resolutionEvidence": [
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-46c46a51c2c5640cdde3e617",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b433aad6f1dd344db8bc976",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f06b49443e3e56821b12955",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c64b487f6aa3e2dfa6dba707",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a07f77b8a62028b95d18ec41",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the archived Dutch consolidation of 22 June 2026 was read."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-afdbcb1e-82f3-4644-8d70-da8a41a51f2c",
+          "result": "PASS",
+          "kind": "EVIDENCE"
+        },
+        {
+          "command": "validate.proposition fr-afdbcb1e-82f3-4644-8d70-da8a41a51f2c",
+          "result": "PASS",
+          "kind": "GRAPH"
+        },
+        {
+          "command": "validate.history fr-97eb0d41-7398-4b00-93b5-0dfbfd9516b2",
+          "result": "PASS",
+          "kind": "OTHER"
+        }
+      ]
+    },
+    "propositions": {
+      "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-3cda3b61-f1c4-474f-8cea-5184bca443e5",
+        "kind": "deadline",
+        "title": "AI Act Article 73(1) and (2): providers of high-risk AI systems placed on the Union market report serious incidents to the market surveillance authority immediately once a causal link is established or reasonably likely, and at the latest 15 days after awareness; shorter limits of two and ten days apply in the cases of Article 73(3) and (4)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-656e652d721d92eb40fd8512",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Aanbieders van in de Unie in de handel gebrachte AI-systemen met een hoog risico melden ernstige incidenten bij de markttoezichtautoriteiten van de lidstaten waarin dat incident heeft plaatsgevonden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-656e652d721d92eb40fd8512",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in lid 1 bedoelde melding wordt gedaan onmiddellijk nadat de aanbieder een oorzakelijk verband tussen het AI-systeem en het ernstige incident of de redelijke waarschijnlijkheid van een dergelijk verband heeft vastgesteld en in ieder geval uiterlijk 15 dagen nadat de aanbieder of, in voorkomend geval, de gebruiksverantwoordelijke zich bewust wordt van het ernstige incident."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-656e652d721d92eb40fd8512",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij de in de eerste alinea bedoelde meldingstermijn wordt rekening gehouden met de ernst van het ernstige incident."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-bdeef1367d5a51839c3aade9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„ernstig incident”: een incident of gebrekkig functioneren van een AI-systeem dat direct of indirect leidt tot:"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-bdeef1367d5a51839c3aade9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het overlijden van een persoon of ernstige schade voor de gezondheid van een persoon;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-bdeef1367d5a51839c3aade9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een ernstige en onomkeerbare verstoring van het beheer of de exploitatie van kritieke infrastructuur;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-bdeef1367d5a51839c3aade9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een schending van de uit het recht van de Unie voortvloeiende verplichtingen ter bescherming van de grondrechten;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-bdeef1367d5a51839c3aade9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ernstige schade aan eigendommen of het milieu;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-656e652d721d92eb40fd8512",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Niettegenstaande lid 2 van dit artikel wordt bij een wijdverbreide inbreuk of een ernstig incident, zoals gedefinieerd in artikel 3, punt 49), b), de in lid 1 van dit artikel bedoelde melding onmiddellijk gedaan, doch uiterlijk twee dagen nadat de aanbieder of, in voorkomend geval, de gebruiksverantwoordelijke zich bewust wordt van dat incident."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-656e652d721d92eb40fd8512",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Niettegenstaande lid 2 wordt bij overlijden van een persoon de melding gedaan onmiddellijk nadat de aanbieder of de gebruiksverantwoordelijke een oorzakelijk verband heeft vastgesteld, of zodra hij of zij dit vermoedt, tussen het AI-systeem met een hoog risico en het ernstige incident, doch uiterlijk tien dagen na de datum waarop de aanbieder of, in voorkomend geval, de gebruiksverantwoordelijke zich bewust wordt van het ernstige incident."
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-05c4f8219beb25e4e766c489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor in bijlage III vermelde AI-systemen met een hoog risico die in de handel zijn gebracht of in gebruik zijn gesteld door aanbieders die onderworpen zijn aan rechtsinstrumenten van de Unie met meldingsverplichtingen die gelijkwaardig zijn aan die van deze verordening, is de melding van ernstige incidenten beperkt tot de in artikel 3, punt 49), c), bedoelde incidenten."
+          },
+          {
+            "id": "e12",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-05c4f8219beb25e4e766c489",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor AI-systemen met een hoog risico die veiligheidscomponenten van apparaten zijn of zelf apparaten zijn die onder de Verordeningen (EU) 2017/745 en (EU) 2017/746 vallen, wordt de melding van ernstige incidenten beperkt tot de in artikel 3, punt 49), c), van de onderhavige verordening bedoelde incidenten, en wordt het incident gemeld bij de nationale bevoegde autoriteit die daartoe is aangewezen door de lidstaten waar dat incident zich heeft voorgedaan."
+          },
+          {
+            "id": "e13",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-b082dc361adc270efaf212cf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 73 melden aanbieders van AI-systemen met een hoog risico die op grond van lid 1 van dit artikel onder de bevoegdheid van het AI-bureau vallen, elk ernstig incident aan het AI-bureau. Artikel 73, leden 2 tot en met 9, is van overeenkomstige toepassing."
+          },
+          {
+            "id": "e14",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Op AI-systemen die overeenkomstig artikel 6, lid 1, als AI-systemen met een hoog risico worden aangemerkt die verband houden met producten die vallen onder de in bijlage I, afdeling B, opgenomen harmonisatiewetgeving van de Unie, zijn uitsluitend artikel 6, lid 1, artikel 60 bis, en de artikelen 102 tot en met 112 van toepassing."
+          },
+          {
+            "id": "e15",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-7e5599173ccdfa0a72c39cdf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onverminderd de toepassing van artikel 5 als bedoeld in artikel 113, derde alinea, punt a), is deze verordening alleen van toepassing op operatoren van AI-systemen met een hoog risico, met uitzondering van de in lid 1 van dit artikel bedoelde systemen, die vóór de in artikel 113 vermelde toepassingsdatum voor hoofdstuk III in de handel zijn gebracht of in gebruik zijn gesteld, indien die systemen vanaf die datum aanzienlijke wijzigingen in hun ontwerp ondergaan. In ieder geval ondernemen de aanbieders en gebruiksverantwoordelijken van AI-systemen met een hoog risico die bedoeld zijn om door overheidsinstanties te worden gebruikt, de nodige stappen om uiterlijk op 2 augustus 2030 aan de eisen en verplichtingen van deze verordening te voldoen."
+          },
+          {
+            "id": "e16",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-656e652d721d92eb40fd8512",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien dit nodig is om tijdige melding te waarborgen, kan de aanbieder of, in voorkomend geval, de gebruiksverantwoordelijke een eerste, onvolledige, melding doen die wordt gevolgd door een volledige melding."
+          },
+          {
+            "id": "e17",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-6abc0547ec41fe9c00919b55",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van 2 augustus 2026."
+          },
+          {
+            "id": "e18",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-6abc0547ec41fe9c00919b55",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "hoofdstuk III, de afdelingen 1, 2 en 3, met uitzondering van artikel 6, lid 5, van toepassing met ingang van:"
+          },
+          {
+            "id": "e19",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-6abc0547ec41fe9c00919b55",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III als AI-systemen met een hoog risico zijn aangemerkt, en"
+          },
+          {
+            "id": "e20",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-6abc0547ec41fe9c00919b55",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2 augustus 2028 voor wat betreft AI-systemen die op grond van artikel 6, lid 1, en bijlage I als AI-systemen met een hoog risico zijn aangemerkt;."
+          }
+        ],
+        "actor": {
+          "text": "Provider of a high-risk AI system placed on the Union market.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Must report serious incidents to the market surveillance authorities of the Member States where the incident occurred.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Serious incident (Article 3(49)): an incident or malfunctioning of an AI system that directly or indirectly leads to (a) the death of a person or serious harm to a person's health; (b) a serious and irreversible disruption of the management or operation of critical infrastructure; (c) a breach of Union-law obligations intended to protect fundamental rights; or (d) serious harm to property or the environment.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Shorter limit, two days (Article 73(3)): a widespread infringement, or a serious incident under Article 3(49)(b) (critical infrastructure), is reported immediately and at the latest two days after the provider or, where applicable, the deployer becomes aware of it.",
+            "evidenceIds": [
+              "e9",
+              "e6"
+            ]
+          },
+          {
+            "text": "Shorter limit, ten days (Article 73(4)): if a person has died, the report is made immediately after the provider or the deployer has established, or as soon as it suspects, a causal link between the high-risk AI system and the serious incident, and at the latest ten days after the date on which the provider or, where applicable, the deployer becomes aware of the serious incident.",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "Annex III systems whose provider is subject to Union legal instruments with equivalent reporting duties: reporting of serious incidents is limited to incidents under Article 3(49)(c) (Article 73(9)).",
+            "evidenceIds": [
+              "e11",
+              "e7"
+            ]
+          },
+          {
+            "text": "Systems that are safety components of devices, or are themselves devices, under Regulations (EU) 2017/745 and (EU) 2017/746: reporting is limited to incidents under Article 3(49)(c) and goes to the national competent authority designated for that purpose by the Member State where the incident occurred (Article 73(10)).",
+            "evidenceIds": [
+              "e12",
+              "e7"
+            ]
+          },
+          {
+            "text": "Provider of a high-risk system for which the AI Office is competent under Article 75(1): it reports every serious incident to the AI Office instead; Article 73(2) to (9) applies accordingly (Article 75(1 bis)).",
+            "evidenceIds": [
+              "e13"
+            ]
+          },
+          {
+            "text": "High-risk systems under Article 6(1) related to products under Annex I, section B: Article 73 is not among the provisions that apply to them (Article 2(2)).",
+            "evidenceIds": [
+              "e14"
+            ]
+          },
+          {
+            "text": "High-risk systems placed on the market or put into service before the Chapter III application date given in Article 113: the Regulation applies to their operators only if the design of the system is significantly changed from that date; the systems of Article 111(1) are excepted from this rule, and separate steps by 2 August 2030 are required for systems intended for use by public authorities (Article 111(2)).",
+            "evidenceIds": [
+              "e15"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "General rule (Article 73(2)): immediately after the provider has established a causal link between the AI system and the serious incident, or the reasonable likelihood of such a link, and in any event at the latest 15 days after the provider or, where applicable, the deployer becomes aware of the serious incident. The two-day and ten-day limits of Article 73(3) and (4) apply instead in their cases.",
+            "evidenceIds": [
+              "e2",
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "The period for reporting takes account of the severity of the serious incident.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Where necessary to ensure timely reporting, the provider or, where applicable, the deployer may first make an incomplete report, followed by a complete report (Article 73(5)).",
+            "evidenceIds": [
+              "e16"
+            ]
+          },
+          {
+            "text": "The Regulation applies in general from 2 August 2026, and Article 73 is not among the exceptions listed in Article 113. The high-risk classification rules of Article 6 apply only from 2 December 2027 (Annex III systems) or 2 August 2028 (Annex I systems).",
+            "evidenceIds": [
+              "e17",
+              "e18",
+              "e19",
+              "e20"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "UNKNOWN: how Article 73 operates before the classification rules of Article 6 apply to a system. Article 113 does not say so expressly; no single start date for this duty is given here.",
+          "The two shorter limits have their own records: lk-617d7841-2697-495a-ba4d-e642b3b1e8e0 (Article 73(3), two days) and lk-eec69d00-0933-4633-a142-a1ddb95bf4ae (Article 73(4), ten days). Article 73(6) (investigation after the report) and the deployer duties are not restated. The Commission guidance announced in Article 73(7) was not found in the archive. The text counts in days and does not say here how the period is calculated.",
+          "Read in the archived Dutch consolidated text of 27 July 2026, which is not the authentic text. Missing sources: the Official Journal texts of Regulation (EU) 2024/1689, its corrigenda and the amending Regulation (EU) 2026/1744. No classification of Flie as a high-risk AI system is inferred.",
+          "Research proposition, not validated; no executable rule. Empty claim lists are not proof that no additional conditions or exceptions exist.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im4): the two-day and ten-day limits, the definition of serious incident, the exceptions in Articles 2(2), 73(9), 73(10), 75(1 bis) and 111(2), the initial incomplete report and the application dates were added. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-683dfdbf-dc3f-4d3e-ace4-7f880b0ad4a9": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-683dfdbf-dc3f-4d3e-ace4-7f880b0ad4a9",
+        "kind": "prohibition",
+        "title": "CPR Article 11(2): Member States must not prohibit or impede the marketing of compliant products in the harmonised zone or set additional product requirements; national rules on the use of products, and market surveillance measures against compliant products that pose a risk (Article 67), remain possible",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-5a4a80a74904e25d677d44aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2. De lidstaten nemen de geharmoniseerde zone in acht in hun nationale wettelijke en bestuursrechtelijke maatregelen en verbieden noch belemmeren het op de markt aanbieden van de onder die zone vallende producten wanneer die producten in overeenstemming zijn met deze verordening. De lidstaten stellen geen andere essentiële kenmerken en bijbehorende beoordelingsmethoden of productvereisten vast dan degene die zijn opgenomen in de geharmoniseerde technische specificaties."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-5a4a80a74904e25d677d44aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De geharmoniseerde zone doet geen afbreuk aan het recht van de lidstaten om nationale voorschriften vast te stellen voor het gebruik van producten waarvoor geharmoniseerde technische specificaties gelden. Beoordelingsmethoden en systemen voor de beoordeling en verificatie die zijn opgenomen in dergelijke nationale vereisten moeten in overeenstemming zijn met de toepasselijke geharmoniseerde technische specificaties."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-5a4a80a74904e25d677d44aa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De geharmoniseerde zone omvat alle producten waarvoor geharmoniseerde technische specificaties gelden."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-8d457abf9cd25801e50e3abf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5. Wanneer een lidstaat het om dwingende redenen van gezondheid en veiligheid van personen of om dwingende redenen van bescherming van het milieu en om onmiddellijke regelgevingsbehoeften aan te pakken noodzakelijk acht om maatregelen te nemen die van toepassing zijn op producten binnen de geharmoniseerde zone met betrekking tot kenmerken die niet in geharmoniseerde technische specificaties zijn vastgesteld, stelt hij de Commissie daarvan in kennis, waarbij hij de noodzaak van de genomen maatregelen motiveert en hij de regelgevingsbehoefte die hij beoogt aan te pakken toelicht."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-8d457abf9cd25801e50e3abf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "6. De Commissie stelt een uitvoeringshandeling vast om voor de nationale maatregel waarvan uit hoofde van lid 5 kennis is gegeven toestemming te verlenen wanneer:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-3c934baebb6e2d7c21bf3c36",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7. Deze verordening doet geen afbreuk aan de mogelijkheid voor de lidstaten om verplichte statiegeldregelingen in te voeren of fabrikanten te verplichten om te aanvaarden dat zij rechtstreeks of via hun importeurs en distributeurs hun nieuwe, overtollige of onverkochte niet als maatwerk vervaardigde producten terugnemen die zich in een toestand bevinden die gelijkwaardig is aan die waarin zij in de handel zijn gebracht, mits de maatregel marktdeelnemers in andere lidstaten niet direct of indirect discrimineert."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-3c934baebb6e2d7c21bf3c36",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "8. Deze verordening doet geen afbreuk aan de mogelijkheid voor de lidstaten om de vernietiging van overtollige of onverkochte producten te verbieden of de vernietiging van die producten afhankelijk stellen van de voorwaarde dat zij vooraf op een nationaal tussenhandelplatform voor niet-commercieel gebruik van producten beschikbaar worden gesteld."
+          },
+          {
+            "id": "e8",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-d092721a41fab0b38bc03787",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Zij is van toepassing met ingang van 8 januari 2026, met uitzondering van de artikelen 1 tot en met artikel 4, artikel 5, leden 1 tot en met 7, artikel 7, lid 1, artikel 9, artikel 10, artikel 12, lid 1, eerste alinea, artikel 16, lid 3, artikel 37, lid 4, artikel 63, artikel 89 en artikel 90, en bijlagen I, II, III, IV, VII, IX en X daarbij, die van toepassing zijn met ingang van 7 januari 2025, en artikel 92, dat van toepassing is met ingang van 8 januari 2027."
+          },
+          {
+            "id": "e9",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-0459cc69c0b242e80f0783ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1. Indien een markttoezichtautoriteit na uitvoering van een evaluatie op grond van artikel 65, lid 1, vaststelt dat een product dat aan deze verordening voldoet toch een risico voor de gezondheid of veiligheid van personen of, indien van toepassing, voor het milieu of voor andere aspecten van de bescherming van het algemeen belang vormt, verlangt die markttoezichtautoriteit van de betrokken marktdeelnemer dat die alle passende maatregelen neemt om ervoor te zorgen dat de producten dat risico niet meer vormen wanneer die in de handel worden gebracht, of dat die de producten binnen een door de markttoezichtautoriteit vast te stellen redelijke termijn, die evenredig is met de aard van het risico, uit de handel neemt of terugroept."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-construction-products-regulation-2024-3110",
+            "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+            "passageId": "p-0459cc69c0b242e80f0783ef",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4. De Commissie raadpleegt onverwijld de lidstaten en de betrokken marktdeelnemers en beoordeelt de nationale maatregelen die zijn genomen. Aan de hand van de resultaten van die evaluatie stelt de Commissie een uitvoeringshandeling vast waarin zij haar besluit uiteenzet ten aanzien van de vraag of de nationale maatregel al dan niet gerechtvaardigd is, en gelast zij zo nodig passende maatregelen."
+          }
+        ],
+        "actor": {
+          "text": "Member State.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Must respect the harmonised zone in its national laws and administrative measures; must not prohibit or impede making products in that zone available on the market when they comply with the Regulation; and must not set essential characteristics with their assessment methods, or product requirements, other than those in the harmonised technical specifications.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The product falls within the harmonised zone, which comprises all products covered by harmonised technical specifications (Article 11(1)).",
+            "evidenceIds": [
+              "e3",
+              "e1"
+            ]
+          },
+          {
+            "text": "For the ban on prohibiting or impeding market access: the product complies with the Regulation.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "National rules on the use of products covered by harmonised technical specifications remain possible. Assessment methods and assessment and verification systems in those rules must comply with the applicable harmonised technical specifications.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "National measure on characteristics not laid down in harmonised technical specifications: a Member State that considers it necessary for overriding reasons of health and safety of persons or of environmental protection, and to address immediate regulatory needs, notifies the Commission with reasons (Article 11(5)); the Commission authorises the measure by implementing act when the conditions of Article 11(6) are met.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Mandatory deposit schemes, and obliging manufacturers to take back new, surplus or unsold products that are not custom-made and are in a state equivalent to that in which they were placed on the market, remain possible if the measure does not directly or indirectly discriminate against operators in other Member States (Article 11(7)).",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "A ban on destroying surplus or unsold products, or making destruction conditional on first offering them on a national brokering platform for non-commercial use, remains possible (Article 11(8)).",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "Compliant product that nevertheless poses a risk (Article 67(1)): where a market surveillance authority, after an evaluation under Article 65(1), finds that a product that complies with the Regulation still poses a risk to the health or safety of persons or, where applicable, to the environment or other aspects of the protection of the public interest, it requires the economic operator concerned to take all appropriate measures so that the products no longer pose that risk when placed on the market, or to withdraw or recall them within a reasonable period, set by the authority and proportionate to the nature of the risk. The Commission then assesses the national measures and decides by implementing act whether they are justified (Article 67(4)).",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Applies from 8 January 2026: Article 11 is not among the provisions to which Article 96 gives another application date.",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Read in the archived Dutch text of Regulation (EU) 2024/3110 as published in the Official Journal; package rq-b9cbda1ceed651839f59458d4f602379. Corrigenda and amending acts are not archived, so later changes are not excluded. The English wording is a translation.",
+          "The addressee is the Member State, not an economic operator, so the Article 20(1) scope and the Article 95(9) product-family start for economic operators are not conditions of this rule. What matters is whether a harmonised technical specification covers the product.",
+          "UNKNOWN: which products are covered now. Under Article 3(42), harmonised technical specifications are the harmonised performance standards made mandatory under Article 5(8), implementing acts under Article 6(1), and delegated acts under Articles 7(1), 9(3) and 10(2). No act under Article 5(8), 6(1), 7(1) or 9(3) was found in the archive. One delegated act under Article 10(2) is archived: Delegated Regulation (EU) 2026/1310 (eu-32026r1310-nl-original), published on 28 August 2026 and in force on the twentieth day after publication; it lays down the assessment and verification systems for product families and categories. Whether that act alone brings a product into the harmonised zone is unresolved. Products covered only by harmonised standards under Regulation (EU) No 305/2011 are outside this record.",
+          "The further rules for Member States in the third subparagraph of Article 11(2) and in Article 11(3) and (4), and the full conditions of Article 11(6), are not covered here.",
+          "No executable rule. Empty arrays do not establish absence of conditions or exceptions.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b28-im2): the title and action were limited to the prohibition, the national use rules were moved to the exceptions, and the exceptions in Article 11(5) to (8) and the Article 96 date were added with evidence. Not yet independently reviewed.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im4): the exception of Article 67 was added to the title and the exceptions, and the basis for the unknown product coverage now names Article 3(42) and Delegated Regulation (EU) 2026/1310. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+        "kind": "obligation",
+        "title": "After 4.5 hours of driving a driver takes a break of at least 45 minutes, or 15 and then 30 minutes within that driving period (Regulation (EC) No 561/2006, Article 7)",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-6bbf35cc84010e87882d6657",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Na een rijperiode van vier en een half uur neemt de bestuurder een aaneengesloten onderbreking van ten minste vijfenveertig minuten, tenzij hij een rusttijd neemt."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-6bbf35cc84010e87882d6657",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze onderbreking kan worden vervangen door een onderbreking van ten minste 15 minuten gevolgd door een onderbreking van ten minste 30 minuten die elk zodanig tijdens de periode worden ingelast, dat aan de bepalingen van de eerste alinea wordt voldaan."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-6bbf35cc84010e87882d6657",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor een bestuurder in het ongeregeld personenvervoer kan de in de eerste alinea bedoelde onderbreking ook worden vervangen door twee onderbrekingen van ten minste 15 minuten elk, verdeeld over de in de eerste alinea bedoelde rijperiode, op een wijze die voldoet aan de bepalingen van de eerste alinea."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-6bbf35cc84010e87882d6657",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een bestuurder die deel uitmaakt van een meervoudige bemanning kan een onderbreking van 45 minuten nemen in een voertuig dat door een andere bestuurder wordt bestuurd, mits de bestuurder die de onderbreking neemt, de bestuurder die het voertuig bestuurt, niet behulpzaam is."
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-d6d594c922620a5b29238f4c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„rijperiode”: de bij elkaar opgetelde rijtijd vanaf het ogenblik dat een bestuurder begint te rijden na een rusttijd of een onderbreking, totdat hij een rusttijd neemt of een onderbreking neemt. Een rijperiode kan al dan niet onderbroken worden;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De artikelen 5 tot 9 van Verordening 561/2006"
+          },
+          {
+            "id": "e7",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zijn niet van toepassing op het vervoer dat wordt verricht met :"
+          },
+          {
+            "id": "e8",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "f) voertuigen die worden gebruikt in verband met de rioleringsdienst, diensten ter bescherming tegen overstromingen, diensten met betrekking tot de water-, gas- of elektriciteitsvoorziening, het onderhoud van en het toezicht op wegen, de huis-aan-huisophaling en verwijdering van huishoudelijk afval, diensten van telegrafie en telefonie, radio- en televisie-uitzendingen, evenals voor de opsporing van zend- of ontvangstapparatuur voor radio en televisie;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "tachograph-royal-decree-2016",
+            "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+            "passageId": "p-75afb259de943532efa038d0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze vrijstelling geldt tot 31 augustus 2026."
+          },
+          {
+            "id": "e10",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-5037a783b310e8cc0e78f73a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„onderbreking”: elke periode waarin de bestuurder niet mag rijden en ook geen andere werkzaamheden mag verrichten en die uitsluitend dient om te rusten;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "eu-driving-times-regulation-561-2006",
+            "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+            "passageId": "p-09a4cf69ec9516bcb5d89211",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Mits de verkeersveiligheid niet in gevaar komt en teneinde een geschikte stopplaats te kunnen bereiken, mag de bestuurder afwijken van de artikelen 6 tot en met 9, voorzover zulks nodig is om de veiligheid van personen, van het voertuig of van zijn lading te waarborgen. De bestuurder moet uiterlijk bij aankomst op een geschikte stopplaats aard en reden van een dergelijke afwijking met de hand aantekenen op het registratieblad of op een afdruk van zijn controleapparaat of in het dienstrooster."
+          }
+        ],
+        "actor": {
+          "text": "Driver covered by the Regulation.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "After a driving period of four and a half hours the driver must take an uninterrupted break of at least 45 minutes, unless taking a rest period.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A driving period is the accumulated driving time from the moment the driver starts driving after a rest or a break until the next rest or break; it can be continuous or interrupted. It is not elapsed time (Article 4(q)).",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "A break is a period in which the driver may not drive or do any other work and which is used only to rest (Article 4(d)). A stop used for other work, such as loading, is therefore not a break.",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Split break: the 45 minutes may be replaced by a break of at least 15 minutes followed by one of at least 30 minutes, both placed within the driving period so that the first paragraph is complied with, that is, without exceeding four and a half hours of driving.",
+            "evidenceIds": [
+              "e2",
+              "e1"
+            ]
+          },
+          {
+            "text": "Occasional passenger transport: the break may also be replaced by two breaks of at least 15 minutes each, spread over the driving period in a way that complies with the first paragraph.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Multi-manning: a driver may take a 45-minute break in a vehicle driven by another driver, provided the driver taking the break does not assist the one driving.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "In Belgium, Articles 5 to 9 of the Regulation do not apply to the transport listed in Article 40 of the Royal Decree of 17 October 2016, points (a) to (o), each with its own limits; the exemption of point (o) (certain electric vans in a pilot project) ran only until 31 August 2026. Point (f), for example, covers vehicles used in connection with sewerage, flood protection, water, gas or electricity services and the maintenance and inspection of roads.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Reaching a suitable stopping place (Article 12, first paragraph): the driver may depart from Articles 6 to 9, and so from this break rule, if road safety is not jeopardised, and only as far as necessary to ensure the safety of persons, of the vehicle or of its load. The driver must note the nature and reason of the departure by hand on the record sheet, on a printout from the recording equipment or in the duty roster, at the latest on arrival at the suitable stopping place.",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The 45-minute break follows at the latest after 4.5 hours of accumulated driving; the parts of a split break fall within that period.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "4.5 hours of driving; 45 minutes; or at least 15 minutes and then at least 30 minutes.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Not checked here: exceptions that Member States may allow under Article 14 (transport carried out in exceptional circumstances, with Commission authorisation; urgent cases for at most 30 days), and whether any such exception exists for Belgium; whether the vehicle and journey fall within Articles 2 and 3 of the Regulation, the AETR, and the full text of each point of Article 40 of the Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016). Driving time is distinct from working time.",
+          "The further paragraphs of Article 12 (reaching the employer's operational centre or the driver's home for a weekly rest) allow departures from Articles 6(1), 6(2) and 8(2), not from Article 7. The duty to note a departure is also recorded in lk-c39f11a7-e25a-4b13-8c40-8df9b31c0009.",
+          "Source: archived Dutch consolidation of Regulation (EC) No 561/2006 of 31 December 2024 and the archived Dutch Justel text of the Royal Decree; later amendments are not archived and stay unknown. Research proposition, not an executable compliance rule.",
+          "LR5 improvement 2026-12-23: split break tied to the driving period, driving period defined, the occasional-passenger and multi-manning rules and the Belgian Article 40 list added with quotations. Review reset because the digest changed.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im4): the departure allowed by Article 12, the definition of a break in Article 4(d) and the open point on Article 14 were added. Not yet independently reviewed."
+        ],
+        "review": null
+      },
+      "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105",
+        "kind": "definition",
+        "title": "REACH Annex XVII entry 51(5)(a): \"plasticised material\" means any of the listed homogeneous materials, including all other polymers except silicone rubber and natural latex coatings",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-3283a1a37ed602e833085afa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een van de volgende homogene materialen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-3283a1a37ed602e833085afa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "polyvinylchloride (pvc), polyvinylideenfluoride (PVDC), polyvinylacetaat (PVA), polyurethanen;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-3283a1a37ed602e833085afa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "alle andere polymeren (met inbegrip van onder meer polymeerschuim en rubber materialen) met uitzondering van siliconenrubber en natuurlijke latexcoatings;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-3283a1a37ed602e833085afa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "oppervlaktecoatings, antislipcoatings, afwerkingen, decalcomanieën, bedrukkingen;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-3283a1a37ed602e833085afa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kleefstoffen, afdichtingsmiddelen, verf en inkt;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f1ae219f6e8f5d7819f9ff20",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5. Voor de toepassing van de punten 1, 2, 3 en 4, onder a), wordt verstaan onder:\na)„weekgemaakt materiaal”:"
+          }
+        ],
+        "actor": {
+          "text": "Anyone applying points 1, 2, 3 and 4(a) of entry 51.",
+          "evidenceIds": [
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "For points 1, 2, 3 and 4(a) of entry 51, \"plasticised material\" means any of these homogeneous materials: (i) polyvinyl chloride (PVC), the polymer that the archived Dutch text writes as \"polyvinylideenfluoride (PVDC)\", polyvinyl acetate (PVA) and polyurethanes; (ii) all other polymers, including among others polymer foams and rubber materials, except silicone rubber and natural latex coatings; (iii) surface coatings, anti-slip coatings, finishes, decals and printed designs; (iv) adhesives, sealants, paints and inks.",
+          "evidenceIds": [
+            "e6",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "Silicone rubber and natural latex coatings are excluded from group (ii), \"all other polymers\". The text does not attach this exclusion to the other groups.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Entry 51 point 5(a). The 0.1% restriction and scope are governed by the linked existing proposition, not the definition alone.",
+          "Unresolved wording: the archived Dutch text reads \"polyvinylideenfluoride (PVDC)\", a name and an abbreviation that do not match. An earlier version of this record reported that Dutch recital 11 and the English point 5(a) of Regulation (EU) 2018/2005 name polyvinylidene chloride (PVDC). That could not be verified: Regulation (EU) 2018/2005 (NL and EN) is a missing source. The archived quotation is kept as it stands; do not infer the identity of this polymer from it.",
+          "Archived wording only; verify current legal text, actual product composition and activity. Not an executable rule; independent review pending.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im4): the action now states the definition with its four groups, the exclusions are tied to the second group, and the defined term is quoted. Not yet independently reviewed."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "applicability": {
+          "status": "PARTIAL",
+          "jurisdiction": "EU",
+          "sectors": [
+            "Construction and renovation"
+          ],
+          "activities": [
+            "Supplying covered articles to clients"
+          ],
+          "actors": [
+            "Supplier of articles"
+          ],
+          "limits": "Relevant to assessment of the existing entry 51 restriction; not a standalone prohibition. Product composition and all derogations must be checked."
+        },
+        "relationships": [
+          {
+            "type": "DEFINES",
+            "target": "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "note": "Defines the plasticised-material denominator and material scope in the existing entry 51 restriction."
+          }
+        ]
+      },
+      "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107",
+        "kind": "prohibition",
+        "title": "REACH Annex XVII entry 62(2): articles or parts containing listed phenylmercury compounds may not be placed on the market after 10 October 2017 if the mercury concentration in the article or any part is 0.01% or more by weight",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-46c46a51c2c5640cdde3e617",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voorwerpen of onderdelen ervan die een of meer van deze stoffen bevatten, mogen niet in de handel worden gebracht na 10 oktober 2017 indien de kwikconcentratie in de voorwerpen of enig onderdeel ervan gelijk is aan of hoger is dan 0,01 gewichtsprocent."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4a30529ddeccbbec885d2272",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„in de handel brengen”: het aan een derde leveren of beschikbaar stellen, ongeacht of dit tegen betaling dan wel om niet geschiedt. Invoer wordt beschouwd als in de handel brengen;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-2e4a24c202e00d56f870bdd5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„leverancier van een voorwerp”: een producent of importeur van een voorwerp, een distributeur of andere actor in de toeleveringsketen die een voorwerp op de markt brengt;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-c64b487f6aa3e2dfa6dba707",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "62.\na) Fenylkwikacetaat\nEG-nr. 200-532-5\nCAS-nr. 62-38-4\nb) Fenylkwikpropionaat\nEG-nr. 203-094-3\nCAS-nr. 103-27-5\nc) Fenylkwik-2-ethylhexanoaat\nEG-nr. 236-326-7\nCAS-nr. 13302-00-6"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-46c46a51c2c5640cdde3e617",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "d) Fenylkwikoctanoaat\nEG-nr. -\nCAS-nr. 13864-38-5\ne) Fenylkwikneodecanoaat\nEG-nr. 247-783-7\nCAS-nr. 26545-49-3"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4b433aad6f1dd344db8bc976",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6f06b49443e3e56821b12955",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„wetenschappelijk onderzoek en wetenschappelijke ontwikkeling”: elke wetenschappelijke proefneming, analyse of chemisch onderzoek uitgevoerd onder gecontroleerde omstandigheden in een hoeveelheid van minder dan 1 ton per jaar;"
+          }
+        ],
+        "actor": {
+          "text": "Anyone who places such an article or part on the market. Placing on the market means supplying or making available to a third party, for payment or free of charge, and import counts as placing on the market (Article 3(12)). The supplier of an article includes its producer, importer or distributor and any other actor in the supply chain who places it on the market (Article 3(33)).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "May not place on the market articles, or parts of them, that contain one or more of the listed compounds if the mercury concentration in the article or in any part of it is equal to or greater than 0.01% by weight.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The article or part contains one or more of the five compounds listed in entry 62: phenylmercury acetate (EC 200-532-5, CAS 62-38-4), phenylmercury propionate (EC 203-094-3, CAS 103-27-5), phenylmercury 2-ethylhexanoate (EC 236-326-7, CAS 13302-00-6), phenylmercury octanoate (no EC number given, CAS 13864-38-5) and phenylmercury neodecanoate (EC 247-783-7, CAS 26545-49-3).",
+            "evidenceIds": [
+              "e1",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Scientific research and development: the restrictions of Annex XVII do not apply to the manufacture, placing on the market or use of a substance in scientific research and development (Article 67(1)), that is, scientific experimentation, analysis or chemical research under controlled conditions in a quantity of less than 1 tonne per year (Article 3(23)).",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "After 10 October 2017.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "At least 0.01% mercury by weight in the article or any component.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Entry 62 point 2. Separate from the restriction in point 1 on the substances and mixtures; the use of mixtures is in lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111.",
+          "The general REACH scope exclusions (Article 2) and the other sentences of Article 67 are in lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840. The archived entry 62 names no exemption for product and process orientated research and development.",
+          "Read only in the archived Dutch consolidation of 22 June 2026. Missing sources: the authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts.",
+          "Archived wording only; verify current legal text, actual product composition and activity. Not an executable rule; independent review pending.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im4): the five compounds, the meaning of placing on the market (including import and free supply) and the research exemption of Article 67(1) were added. Not yet independently reviewed."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "applicability": {
+          "status": "PARTIAL",
+          "jurisdiction": "EU",
+          "sectors": [
+            "Construction and renovation"
+          ],
+          "activities": [
+            "Supplying, making available or importing articles containing listed phenylmercury compounds"
+          ],
+          "actors": [
+            "Supplier or importer of covered articles"
+          ],
+          "limits": "Relevant if a contractor supplies or makes available a covered article or part to a third party, also free of charge, or imports one into the Union, also for its own work. No inference that a particular construction product contains a listed compound."
+        }
+      },
+      "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227111",
+        "kind": "prohibition",
+        "title": "REACH Annex XVII entry 62(1): mixtures containing listed phenylmercury compounds may not be used after 10 October 2017 if the mercury concentration in the mixture is 0.01% or more by weight",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-46c46a51c2c5640cdde3e617",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Mag niet worden vervaardigd, in de handel worden gebracht of worden gebruikt als stof of in mengsels na 10 oktober 2017 indien de kwikconcentratie in de mengsels gelijk is aan of hoger is dan 0,01 gewichtsprocent."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4b433aad6f1dd344db8bc976",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een stof als zodanig of in een ►M3 mengsel ◄ of voorwerp waarvoor in bijlage XVII een beperking is opgenomen, mag niet worden vervaardigd, in de handel worden gebracht of worden gebruikt tenzij aan de voorwaarden van die beperking wordt voldaan."
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6f06b49443e3e56821b12955",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„gebruik”: elke vorm van verwerking, formulering, verbruik, opslag, bewaring, behandeling, overbrenging in recipiënten, overbrenging van de ene recipiënt naar de andere, vermenging, vervaardiging van een voorwerp of elke andere gebruikmaking;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-c64b487f6aa3e2dfa6dba707",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "62.\na) Fenylkwikacetaat\nEG-nr. 200-532-5\nCAS-nr. 62-38-4\nb) Fenylkwikpropionaat\nEG-nr. 203-094-3\nCAS-nr. 103-27-5\nc) Fenylkwik-2-ethylhexanoaat\nEG-nr. 236-326-7\nCAS-nr. 13302-00-6"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-46c46a51c2c5640cdde3e617",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "d) Fenylkwikoctanoaat\nEG-nr. -\nCAS-nr. 13864-38-5\ne) Fenylkwikneodecanoaat\nEG-nr. 247-783-7\nCAS-nr. 26545-49-3"
+          },
+          {
+            "id": "e6",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-4b433aad6f1dd344db8bc976",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit geldt niet voor de vervaardiging, het in de handel brengen en het gebruik van een stof bij wetenschappelijk onderzoek en wetenschappelijke ontwikkeling."
+          },
+          {
+            "id": "e7",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-6f06b49443e3e56821b12955",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "„wetenschappelijk onderzoek en wetenschappelijke ontwikkeling”: elke wetenschappelijke proefneming, analyse of chemisch onderzoek uitgevoerd onder gecontroleerde omstandigheden in een hoeveelheid van minder dan 1 ton per jaar;"
+          }
+        ],
+        "actor": {
+          "text": "Anyone who uses a mixture that contains a substance listed in entry 62. The text sets no limit to professional users.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "May not use the listed compounds in mixtures if the mercury concentration in the mixture is equal to or greater than 0.01% by weight. Use means any processing, formulation, consumption, storage, keeping, treatment, filling into containers, transfer between containers, mixing, production of an article or any other utilisation (Article 3(24)).",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The mixture contains one or more of the five compounds listed in entry 62: phenylmercury acetate (EC 200-532-5, CAS 62-38-4), phenylmercury propionate (EC 203-094-3, CAS 103-27-5), phenylmercury 2-ethylhexanoate (EC 236-326-7, CAS 13302-00-6), phenylmercury octanoate (no EC number given, CAS 13864-38-5) and phenylmercury neodecanoate (EC 247-783-7, CAS 26545-49-3).",
+            "evidenceIds": [
+              "e1",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "The mercury concentration in the mixture is equal to or greater than 0.01% by weight.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Scientific research and development: the restrictions of Annex XVII do not apply to the manufacture, placing on the market or use of a substance in scientific research and development (Article 67(1)), that is, scientific experimentation, analysis or chemical research under controlled conditions in a quantity of less than 1 tonne per year (Article 3(23)).",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "After 10 October 2017.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "At least 0.01% mercury by weight in the mixture.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Entry 62 point 1. This proposition addresses mixture use only; manufacture, supply and substance-as-such cases are not independently evaluated. The restriction on articles (point 2) is in lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227107.",
+          "The general REACH scope exclusions (Article 2) and the other sentences of Article 67 are in lk-8c75521e-6cd8-4ae0-9d0d-cd1016f51840. The archived entry 62 names no exemption for product and process orientated research and development.",
+          "Read only in the archived Dutch consolidation of 22 June 2026. Missing sources: the authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts.",
+          "Archived wording only; verify current legal text, actual product composition and activity. Not an executable rule; independent review pending.",
+          "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im4): the five compounds, the user without a limit to professionals, the definition of use and the research exemption of Article 67(1) were added. Not yet independently reviewed."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "applicability": {
+          "status": "PARTIAL",
+          "jurisdiction": "EU",
+          "sectors": [
+            "Construction and renovation"
+          ],
+          "activities": [
+            "Professional use of a covered mixture"
+          ],
+          "actors": [
+            "Professional user"
+          ],
+          "limits": "Conditional on actual mixture composition. No claim that a particular coating, adhesive or other construction product contains a listed compound."
+        }
+      }
+    }
+  },
+  "baseCommit": "66d99d7c8e5ac9277415bebe8be21f564031ab0b",
+  "createdAt": "2026-12-23T18:46:25Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
