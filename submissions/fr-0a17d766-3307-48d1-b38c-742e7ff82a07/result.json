@@ -1,0 +1,591 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-912565e40c114095205b99bd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-rv2"
+  },
+  "baseCommit": "4bb247056439eb4027882cbb19ec8263be83c099",
+  "startedAt": "2026-12-23T11:02:01Z",
+  "completedAt": "2026-12-23T11:02:44Z",
+  "assigned": [
+    "lk-3b81e7c2-a6c2-48f1-9bd3-d1e7a3b20000",
+    "lk-4f28e9a1-73d2-48b6-9fa1-fc7ab2e10004",
+    "lk-6f3a12c9-0c9d-4ad2-91b5-ade8b4e10008",
+    "lk-7da13eb6-a39d-4c72-9b56-8e21d4f9a00c",
+    "lk-9f21e4c7-a6c2-48f1-9bd3-d1e7a3b20002",
+    "lk-b6d3c8a1-a6c2-48f1-9bd3-d1e7a3b20005",
+    "lk-bde4318c-e25a-4b13-8c40-8df9b31c0008",
+    "lk-c8a9d1f6-a6c2-48f1-9bd3-d1e7a3b20001",
+    "lk-d1b3a5f8-73d2-48b6-9fa1-fc7ab2e10005",
+    "lk-e71f4a92-a6c2-48f1-9bd3-d1e7a3b20004"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3b81e7c2-a6c2-48f1-9bd3-d1e7a3b20000",
+      "inputSha256": "24290a0b76e5024d6378d6f75ab541267856980f5e0bc068866c94511cd79c0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: a contractor moving its own materials with a 7 tonne truck is on own account, so Article 3(h) does not apply. The own-account conclusion follows directly from the definition in Article 4(r).",
+      "attestation": {
+        "propositionSha256": "24290a0b76e5024d6378d6f75ab541267856980f5e0bc068866c94511cd79c0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4f28e9a1-73d2-48b6-9fa1-fc7ab2e10004",
+      "inputSha256": "2c6217514f7a9863d1743d06429f9319986b3dff25330f36d7d25cb82f37d22d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The quotation is only the list item (q). It does not say that the category is eligible for a national derogation, who may grant it or from which articles. That comes from the opening words of Article 13(1), which are not quoted; the record itself tells the reader to verify them. The record therefore also omits that the derogation can concern only Articles 5 to 9 and may carry special conditions.",
+          "proposedCorrection": "Add the opening words of Article 13(1) (p-bc58449cd239f4a6ffd73dcd) as evidence, as lk-d1b3a5f8-73d2-48b6-9fa1-fc7ab2e10005 does, and state 'may grant derogations from Articles 5 to 9, which may be made subject to special conditions'. Remove the note to verify the introductory text.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The note 'verify actual Belgian adoption' can be answered from the archive. Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0), in the archived version with amendments up to the Royal Decree of 7 March 2025, lists the Belgian exemptions from Articles 5 to 9 and contains no letter for transport of construction machinery. On that text Belgium has not used this option.",
+          "proposedCorrection": "Cite and link Art. 40, state that the archived Belgian list does not contain this category, and keep later amendments as unknown.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read.",
+        "Any amendment of the Belgian Royal Decree of 17 October 2016 after the archived version (last marker: Royal Decree of 7 March 2025): not archived, so not read."
+      ],
+      "notes": "Negative scenario: a transport of construction machinery over 120 km, or by a full-time driver, is outside the category."
+    },
+    {
+      "propositionId": "lk-6f3a12c9-0c9d-4ad2-91b5-ade8b4e10008",
+      "inputSha256": "90d9292c09ae27f9a4e7653cef531322c602223fdf313beefb54bcd72af3ac94",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two rules with different actors and consequences: the prohibition on taking the rest in a vehicle, and the employer's duty to pay the accommodation costs. The joint actor 'Driver and employer' does not show who owes what.",
+          "proposedCorrection": "Split: (1) normal weekly rests and compensatory weekly rests above 45 hours may not be taken in a vehicle; (2) the employer covers the costs of accommodation outside the vehicle.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "resolution": "OPEN",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The sentence between the two quotations is missing: these rests are taken in suitable, gender-friendly accommodation with adequate sleeping and sanitary facilities.",
+          "proposedCorrection": "Quote it in the first successor.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Article 9(1) allows a normal weekly rest on a ferry or train under conditions (planned journey of at least 8 hours and access to a sleeper cabin). It is not mentioned.",
+          "proposedCorrection": "Reference Article 9(1) in the first successor.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e617ee7b741313f1d1130d7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-031606a623d029d7b553eb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ]
+    },
+    {
+      "propositionId": "lk-7da13eb6-a39d-4c72-9b56-8e21d4f9a00c",
+      "inputSha256": "7d08a0bbb3e7567f500f66d391b88964c6dc1c9b6b832ad3ee6c5fa0526c39d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "'Transport undertaking' (Article 4(p)) includes a company carrying goods on own account, so a construction company can be one. The Dutch 'ter beschikking gesteld' means placed at the disposal of, for example an agency worker.",
+          "proposedCorrection": "Prefer 'placed at the disposal of' to 'available to' and mention the own-account case.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dc1967ce4e34520ac468825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe02e3bd2085c3b741d9608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a8c82940e533d332731ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: a driver working for a single transport undertaking has no duty under Article 20(3).",
+      "attestation": {
+        "propositionSha256": "7d08a0bbb3e7567f500f66d391b88964c6dc1c9b6b832ad3ee6c5fa0526c39d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9f21e4c7-a6c2-48f1-9bd3-d1e7a3b20002",
+      "inputSha256": "83a0976346ff3d42ff86ab458e08c5a6518db492f78dae7b0274e6a727db679e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: movement wholly on a closed site that is not open to public use is not road transport under Article 4(a).",
+      "attestation": {
+        "propositionSha256": "83a0976346ff3d42ff86ab458e08c5a6518db492f78dae7b0274e6a727db679e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b6d3c8a1-a6c2-48f1-9bd3-d1e7a3b20005",
+      "inputSha256": "07333767beda0db021c2e5ebde1876ba1f6ee64e8d9dfefd0073cc307e20850b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition asks to verify national adoption. The archive holds the Belgian adoption: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0).",
+          "proposedCorrection": "Link that article as the Belgian use of this power.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read.",
+        "Any amendment of the Belgian Royal Decree of 17 October 2016 after the archived version (last marker: Royal Decree of 7 March 2025): not archived, so not read."
+      ],
+      "notes": "Negative scenario: a category outside the Article 13(1) list cannot be exempted under this provision.",
+      "attestation": {
+        "propositionSha256": "07333767beda0db021c2e5ebde1876ba1f6ee64e8d9dfefd0073cc307e20850b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bde4318c-e25a-4b13-8c40-8df9b31c0008",
+      "inputSha256": "7155aee6e339db5d41381b3dc881ff6b0aaa534179b0d860a1560aca704c5418",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "What counts as a reduced daily rest is set by Article 4(g) and Article 8(2), second paragraph (at least 9 but less than 11 hours). The definition record lk-e71f4a92-a6c2-48f1-9bd3-d1e7a3b20004 is not linked.",
+          "proposedCorrection": "Consider linking the definition record.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: three reduced daily rests between two weekly rests are still allowed; the fourth is not.",
+      "attestation": {
+        "propositionSha256": "7155aee6e339db5d41381b3dc881ff6b0aaa534179b0d860a1560aca704c5418",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c8a9d1f6-a6c2-48f1-9bd3-d1e7a3b20001",
+      "inputSha256": "275b8ede065e196c7451c49358525b10abf187edf09f6af1de04dcded9100280",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "The exclusion only matters for transport brought into scope by Article 2(1)(a bis), that is international transport or cabotage from 1 July 2026; purely national goods transport up to 3.5 tonnes is not in scope at all.",
+          "proposedCorrection": "Link lk-1d823eb7-a39d-4c72-9b56-8e21d4f9a007.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: a courier subcontractor carrying a builder's goods for payment in a 3.2 tonne van is for hire or reward and is not covered.",
+      "attestation": {
+        "propositionSha256": "275b8ede065e196c7451c49358525b10abf187edf09f6af1de04dcded9100280",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d1b3a5f8-73d2-48b6-9fa1-fc7ab2e10005",
+      "inputSha256": "6372c97e30c0041165f083fa665f231552a16043af27b30406fdcf14b68d2bd2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "OPEN",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The note 'verify actual Belgian adoption' can be answered from the archive. Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0), in the archived version with amendments up to the Royal Decree of 7 March 2025, lists the Belgian exemptions from Articles 5 to 9 and contains no letter for ready-mixed concrete delivery. On that text Belgium has not used this option.",
+          "proposedCorrection": "Cite and link Art. 40, state that the archived Belgian list does not contain this category, and keep later amendments as unknown.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read.",
+        "Any amendment of the Belgian Royal Decree of 17 October 2016 after the archived version (last marker: Royal Decree of 7 March 2025): not archived, so not read."
+      ],
+      "notes": "Negative scenario: a ready-mix truck in a Member State that did not adopt letter (r) stays subject to Articles 5 to 9.",
+      "attestation": {
+        "propositionSha256": "6372c97e30c0041165f083fa665f231552a16043af27b30406fdcf14b68d2bd2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e71f4a92-a6c2-48f1-9bd3-d1e7a3b20004",
+      "inputSha256": "b80302f6d5ae0d14d81abcd2052d8d11584402ed4127f62371efb16d6d721fd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of Regulation 561/2006 after the archived consolidation of 31 December 2024: not archived, so not read."
+      ],
+      "notes": "Negative scenario: a split of 9 hours first and 3 hours second is not a normal daily rest; a rest of 8.5 hours is neither normal nor reduced.",
+      "attestation": {
+        "propositionSha256": "b80302f6d5ae0d14d81abcd2052d8d11584402ed4127f62371efb16d6d721fd4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4bb247056439eb4027882cbb19ec8263be83c099",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.8
+    }
+  ],
+  "notes": "Read only through the blind bundle and the original archived texts. Only the Dutch consolidated text of 31 December 2024 of Regulation 561/2006 is archived; EUR-Lex states that consolidated texts are not authentic."
+}
