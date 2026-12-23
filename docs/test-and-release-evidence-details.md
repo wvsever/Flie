@@ -2508,3 +2508,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Rules and screen:** `frontend/src/app/pages/agreement-sources.spec.ts`: BC30's example (notice of 1 September 2026, binds from 16 September), the start as the earliest day, the one-year limit of a decree to the day, the 90 days before an end, and an unknown decree or successor said as such.
 - **Browser:** `tests/e2e/agreement-sources.spec.ts`, 6 tests on mobile and desktop Chromium passed, with Axe, a 320-pixel phone in French, and supervisors and workers refused.
 - **Not covered:** a specialist's or a native speaker's review; agreements a company adds and exported periods a later decree covers, which are not built.
+
+## EV-7a8a8845-fc88-4412-8bed-65cafbf5d03a
+
+**A site's days, crew and contractors counted from the plan (BC37)**
+
+**Owner** — Engineering
+
+**Results, 23 December 2026** — Local only, synthetic data, no migration. Hosted CI for the pull request is the authoritative result.
+
+- **Rules:** `frontend/src/app/pages/site-coordination-plan-rules.spec.ts`: days, overlap, man-days, another site's shifts, the ranges read and the contractors counted.
+- **Screen:** `frontend/src/app/pages/site-coordination.spec.ts`: the figures go into the form, a typed first day stays and nothing is saved.
+- **Browser:** `tests/e2e/site-coordination.spec.ts`: counted and filled in on desktop and mobile, with Axe.
+- **Not covered:** a specialist's or a native speaker's review.
