@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T07:22:34Z",
+  "executorCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+  "requestCommit": "379204a69e20cd7b856a48ec1eff69d1313d5022",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5372105607,
+   "processPeakRssBytes": 461774848,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5372105838,
+   "waitedChildCpuNanoseconds": 3033000,
+   "waitedChildPeakRssBytes": 461774848
+  },
+  "runAttempt": "1",
+  "runId": "51535071864",
+  "startedAt": "2026-12-24T07:22:28Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 669,
+   "path": "responses/fr-b3692dff-a9cc-48d1-98f9-84443927adba/package.json",
+   "sha256": "01efd1da9c035a55c879495930c104d3ef1195728562d790396338cb04369b40"
+  },
+  {
+   "bytes": 15465,
+   "path": "responses/fr-b3692dff-a9cc-48d1-98f9-84443927adba/reconciliation-review.json",
+   "sha256": "9804b7487a8f6e4a212292c8167958ac89c83b694f7eb2a7fd80d48efc81306c"
+  }
+ ],
+ "operation": "reconciliation.define",
+ "requestId": "fr-b3692dff-a9cc-48d1-98f9-84443927adba",
+ "requestSha256": "dcb8af775ab35ecac88315bb61f90b20187c2b798cdbf0d63117726c89d87510",
+ "result": {
+  "manifestSha256": "a187fc38a781e4990a22b6fb18738a902e3130022b70644f22806491cc140424",
+  "package": {
+   "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+   "members": [
+    {
+     "digest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+     "id": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e"
+    }
+   ],
+   "packageId": "lp-57732c5ed26c9693b13cef33",
+   "protocolVersion": "1.1.0",
+   "reconciliationTargetDigests": {
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e": "c685a548474b7a70c46403b57e0a8a6307cbf7fffe358fedbc604058b5825efd"
+   },
+   "scope": "reconciliation:5a6db30ce2c66d4339b4a7e764a4e290e6866795383e409db642f6d95bf6dfac",
+   "selectors": [
+    {
+     "phase": "INITIAL_REVIEW",
+     "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e"
+    }
+   ],
+   "size": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "opus-20261223-rc279c",
+ "status": "OK"
+}
