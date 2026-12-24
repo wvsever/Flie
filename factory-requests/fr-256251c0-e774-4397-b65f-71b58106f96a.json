@@ -1,0 +1,1052 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-256251c0-e774-4397-b65f-71b58106f96a",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2354,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-beaa3423c157ee47f2ce29a0",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+      "startedAt": "2026-12-24T22:13:23Z",
+      "completedAt": "2026-12-24T22:24:48Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        }
+      ],
+      "assigned": [
+        "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+        "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+        "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
+        "lk-c2aa8b65-c10e-4897-920d-812c06035795"
+      ],
+      "blocked": [],
+      "items": [
+        {
+          "propositionId": "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+          "inputSha256": "fd41b6cdf55b06a59fbf58541a046ebc572f14b70c6f6e384f9655003c9481c9",
+          "outputSha256": "86d64731192058b2ea64c575ddbb5da8bbc509aec6e70da29cb379433feecde0",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 4.1.11/5 \u00a73 contains two separate rules with different actors and consequences: the network user must file the claim with the distribution network operator within 30 days after the prolonged interruption on pain of inadmissibility, and the operator must pay a well-founded claim within 60 days after filing. The record merges both into one action and one actor.",
+              "proposedCorrection": "Split into (1) network user: claim within 30 days after the interruption, late claim inadmissible; (2) distribution network operator: pay within 60 days after the claim if well founded. Keep \u00a71 (unplanned technical interruption of at least four hours) as condition and \u00a72 (emergency or force majeure as defined in the technical regulations) as exception in each.",
+              "rootCause": "COMPOUND",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; rev-b (PASS) did not raise atomicity, and the binding text supports rev-a: art. 4.1.11/5 \u00a7 3 (version 1540832) puts the filing duty on 'De netgebruiker ... op straffe van onontvankelijkheid binnen dertig dagen' and the payment duty on 'de distributienetbeheerder' 'Binnen zestig dagen die volgen op de indiening van de aanvraag ... als de aanvraag gegrond is'. Split into lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87 (network user, 30 days, late claim inadmissible) and lk-980fbcef-94d1-415d-b74d-63853d1810e8 (operator, 60 days, if well founded); each carries the \u00a7 1 condition, the \u00a7 2 exclusion and the \u00a7 4 second-paragraph implementing power, and a SPLIT_FROM edge. The original is SPLIT with successorIds and keeps its text.",
+              "resolutionEvidence": [
+                "p-e76a59148df89d5c3826137c",
+                "p-e87e8275531ddfa07544884c",
+                "p-bcac16dd30d64c7b461160b9",
+                "p-aa72138201df27a64d741adc"
+              ]
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-a f2] The qualifying interruption is defined in \u00a71 of the same article (unplanned, technical cause, at least four hours) and \u00a72 excludes emergencies and force majeure; the record defers both to separate verification although they are in the archived text.",
+              "proposedCorrection": "State the \u00a71 condition and the \u00a72 exclusion with quotes from p-e87e8275531ddfa07544884c and p-bcac16dd30d64c7b461160b9.",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Both successors quote \u00a7 1 ('niet-geplande stroomonderbreking met technische oorzaak van minstens vier uur', network user connected to the distribution network) as condition and \u00a7 2 (no compensation for 'een noodsituatie of overmacht, zoals omschreven in de technische reglementen') as exception; the technical regulations were not read, so their definitions stay UNKNOWN.",
+              "resolutionEvidence": [
+                "p-e87e8275531ddfa07544884c",
+                "p-bcac16dd30d64c7b461160b9"
+              ]
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-b f1] The trigger and exclusion are in the same archived article but are left to 'separate verification': \u00a71 requires an unplanned outage with a technical cause of at least four hours for a user connected to the distribution network; \u00a72 excludes emergencies and force majeure as defined in the technical regulations; \u00a74 second paragraph lets the Government set conditions and procedure for the claim.",
+              "proposedCorrection": "State the \u00a71 trigger, the \u00a72 exclusion and the \u00a74 implementing power in conditions/limitations; 'late claim inadmissible' is a consequence, not an exception.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "\u00a7 1 trigger and \u00a7 2 exclusion quoted in both successors; the \u00a7 4 second-paragraph power of the Flemish Government to set the conditions and procedure for filing is a condition with UNKNOWN content (implementing rules not checked); 'late claim inadmissible' is now the consequence in the network user's action, not an exception.",
+              "resolutionEvidence": [
+                "p-e87e8275531ddfa07544884c",
+                "p-bcac16dd30d64c7b461160b9",
+                "p-aa72138201df27a64d741adc"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e76a59148df89d5c3826137c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e87e8275531ddfa07544884c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bcac16dd30d64c7b461160b9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa72138201df27a64d741adc",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Technical regulations defining emergency and force majeure, and the Flemish Government's implementing rules on the conditions and procedure of the claim (art. 4.1.11/5 \u00a7 4, second paragraph): not read."
+          ],
+          "notes": "Split into lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87 and lk-980fbcef-94d1-415d-b74d-63853d1810e8; no typed edge in the corpus points to this record.",
+          "successorIds": [
+            "lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87",
+            "lk-980fbcef-94d1-415d-b74d-63853d1810e8"
+          ]
+        },
+        {
+          "propositionId": "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+          "inputSha256": "38f499176c574f85d2179b685603ef1ef8ee6044c2cb7779b4bc6cd871865f8e",
+          "outputSha256": "06ca8bd621567e128a9cce4763cb36ef853363e28c6bebb8c750f005c109eadf",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 13.4.6 \u00a72 applies only where the EPB requirements of art. 11.1.1 \u00a71/1 (stricter municipal requirements) are also unmet and the municipality can sanction under art. 13.6.1 \u00a71. In the archived consolidated text art. 13.6.1 (version 1312313, from 30 March 2017) reads only \"...\" (repealed) and the current art. 11.1.1 (version 1312295, from 30 March 2017) has no \u00a71/1. The record presents the derogation and the added municipal sanction as an operative rule without stating that both referenced provisions are absent from the text in force, so the condition cannot currently be met on the archived text.",
+              "proposedCorrection": "Add the dependency: art. 13.6.1 is repealed and art. 11.1.1 contains no \u00a71/1 in the archived version in force since 30 March 2017; state that \u00a72 has no identifiable current field of application on the archived text (keep as dormant/UNKNOWN, cite p-cb757de971148096687e75a3 and p-b711e41ae1517a940d4c4f17), and do not present a municipal EPB sanction as current law.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified: in the archived Codex JSON art. 11.1.1 (version 1312295, from 2017-03-30, no end) has only \u00a7\u00a7 1 and 2 and no \u00a7 1/1, and art. 13.6.1 (version 1312313, from 2017-03-30, no end) reads only '...'; no other version of either article is archived. Added evidence e2 (art. 13.6.1) and e3 (art. 11.1.1 \u00a7 1), a condition stating that the municipal requirements and sanction that \u00a7 2 presupposes have no identifiable current basis and that its field of application is UNKNOWN, and an action text that forbids presenting the mechanism as current law. Review set to null.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "p-cb757de971148096687e75a3",
+                "p-b711e41ae1517a940d4c4f17",
+                "p-ae682ffec70ff4ff862bf4ff"
+              ]
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "[Opus claude-w25-rev-b f1] The record presents the regional/municipal sanction coordination of art. 13.4.6 \u00a72 as operative, but both provisions it depends on have no operative text in the archived versions in force: art. 11.1.1 (version 1312295, from 30 March 2017) contains no \u00a71/1 on stricter municipal EPB requirements, and art. 13.6.1 (version 1312313, from 30 March 2017) consists only of '...'. Whether municipalities can still set or sanction stricter EPB requirements is therefore unknown from the archive, and \u00a72 may be without object; the record does not say so.",
+              "proposedCorrection": "Add a limitation: in the archived Codex versions in force art. 11.1.1 has no \u00a71/1 and art. 13.6.1 shows no text, so the condition of \u00a72 (unmet municipal requirements and a municipal sanction under art. 13.6.1 \u00a71) cannot be verified and the operative effect of \u00a72 is UNKNOWN; do not present the combined municipal/VEKA sanction as current law until the repeal history of arts. 11.1.1 \u00a71/1 and 13.6.1 is archived.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same correction as rev-a f1; the limitation also records that the amending act is not archived and that art. 11.1.14 \u00a7 2 (version 1443348) still refers to 'artikel 11.1.1, \u00a7 1/1', so the status of stricter municipal EPB requirements stays UNKNOWN.",
+              "resolutionEvidence": [
+                "e2",
+                "e3",
+                "p-cb757de971148096687e75a3",
+                "p-b711e41ae1517a940d4c4f17",
+                "p-214b4d1298619976687b3c3d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3a5dd6497585204cfd8687e7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb757de971148096687e75a3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b711e41ae1517a940d4c4f17",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ae682ffec70ff4ff862bf4ff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-214b4d1298619976687b3c3d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-29b0d3c668ddc8c562597b08",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb6a1a2525d03ee23247fc14",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Pre-2017 versions of Energy Decree arts. 11.1.1 and 13.6.1 and the amending act behind versions 1312295 and 1312313: not archived."
+          ],
+          "notes": "Administrative fine; Criminal Code art. 78 not relevant."
+        },
+        {
+          "propositionId": "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
+          "inputSha256": "92559ba9503fa886fa64ddd41eeb262fa9dd2dd5c4b013e55cb7795d318741df",
+          "outputSha256": "a3aa4b373a06639f801afa89e4f06ec3e73eac82fc4d1e461ab23289ba2c9f0a",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 11.1.9 \u00a72 second paragraph, in the cited passage, extends the first paragraph to every contract to which the Housing Construction Act (Woningbouwwet) applies or is made applicable by contract. The record limits the actor to a promoter-builder (defined in art. 1.1.3, 103\u00b0 as someone who regularly builds or renovates for sale) and only says to verify Housing Construction Act applicability, so a contractor under a Woningbouwwet contract who is not a promoter-builder would wrongly read itself as outside the rule.",
+              "proposedCorrection": "Quote the second paragraph of \u00a72 and state that the same rule applies to every contract governed by, or contractually subjected to, the Housing Construction Act.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted (rev-b raised the same point as MINOR; the text supports MAJOR because the actor was limited): art. 11.1.9 \u00a7 2 second paragraph reads 'Het eerste lid is ook van toepassing op elke overeenkomst waarbij de Woningbouwwet van toepassing is of contractueel van toepassing is gemaakt.' Quoted as e5; actor and action now state the extension. The article does not name which party of such a contract takes the promoter-builder's place and the Woningbouwwet was not analysed, so that allocation is stated as UNKNOWN. Also quoted \u00a7 2 third paragraph (e6, Government rules on the interim report). Review set to null.",
+              "resolutionEvidence": [
+                "e5",
+                "e6",
+                "p-3d8f30a5d798ef5271921ad0"
+              ]
+            },
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 11.1.9 \u00a72 second paragraph states expressly that the first paragraph also applies to every contract governed by, or contractually made subject to, the Woningbouwwet; the record treats this as something to verify rather than stating it.",
+              "proposedCorrection": "Add to scope: also applies to every contract to which the Woningbouwwet applies or is contractually made applicable (art. 11.1.9 \u00a72, second paragraph).",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Same correction as rev-a f1: the Woningbouwwet extension of \u00a7 2 second paragraph is quoted (e5) and stated in actor and action instead of left to verification.",
+              "resolutionEvidence": [
+                "e5",
+                "p-3d8f30a5d798ef5271921ad0"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3d8f30a5d798ef5271921ad0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee9fc4812325e08dc7241f7a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Woningbouwwet (archived as breyne-act-1971): not analysed for which party takes the promoter-builder's place; Flemish implementing rules on the interim report: not checked."
+          ],
+          "notes": "Art. 11.1.9 version 1462758 (from 2023-04-01, no end)."
+        },
+        {
+          "propositionId": "lk-c2aa8b65-c10e-4897-920d-812c06035795",
+          "inputSha256": "644c50fa9416913223657f19ea4d7528574640a57a7ecda03a20ec06e830ef31",
+          "outputSha256": "219641931acf317d9ea0c1228b3ecae824734ec30d9199769c70e435e73f6b3d",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor/text",
+              "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.4.18 refers to the legal person on whom the art. 11.2.1 notification duty rests. Art. 11.2.1 \u00a74 specifically empowers government to impose annual energy-consumption and customer identification reports on listed electricity/gas/heat/cooling/hydrogen network and storage operators. The generic actor reference omits the decisive distinction from building owners and EPC experts.",
+              "proposedCorrection": "Identify \u00a74, its exhaustive statutory operator categories and relevant energy flows; link exact source evidence and the implementing duty. Do not assume every EPC holder or enterprise is the reporting legal person.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in art. 11.2.1 (version 1540860): the only 'meldingsplicht' in the article is \u00a7 4, which the Flemish Government 'kan ... aan de volgende rechtspersonen ... opleggen' (the nine listed network and storage operators) for annual energy consumption per EAN code, including identification of the customers. Quoted as e4 and e5; the actor now names those operators and states that construction companies, EPC holders and building owners are not addressees.",
+              "resolutionEvidence": [
+                "e4",
+                "e5",
+                "p-d1c469c6587af2b12a81e5a4"
+              ]
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] The enabling provision is not itself proof that every listed entity has an operative notification duty. The EUR 100/day mandatory coercive fine follows expiry of a specific VEKA notice, derogating from art. 13.4.11 \u00a71 3\u00b0; art. 13.4.8 procedure applies.",
+              "proposedCorrection": "Retain the notice and persistent default triggers, cross-reference the actual implementing reporting obligation, and keep construction relevance conditional/contextual.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "id": "f2",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Conditions now list that the \u00a7 4 duty exists only once the Government has imposed it, VEKA's finding and notice with a set period, and continued default after expiry (art. 13.4.18); timing and the EUR 100/day amount are explicit. The implementing decision imposing the duty was not identified: a search of the archived Energiebesluit (flemish-energy-decree-2010) for EAN-code reporting and references to art. 11.2.1 \u00a7 4 found none, so whether and on whom it has been imposed is kept as UNKNOWN in the condition and a limitation.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e4",
+                "p-8d7f090abb031386d317df53",
+                "p-d1c469c6587af2b12a81e5a4"
+              ]
+            },
+            {
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f1] The only notification duty in art. 11.2.1 (version 1540860) is the \u00a74 duty that the Government may impose on network operators and similar operators (distribution, local transport, closed distribution, heat/cold, gas and hydrogen network operators) to report annual consumption per EAN code; the record leaves the liable entity open instead of naming them, and does not say that the duty exists only once the Government has imposed it.",
+              "proposedCorrection": "Name the art. 11.2.1 \u00a74 legal persons as the actor, add that the duty depends on a Government decision, and note that construction companies are not addressees.",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Actor names the art. 11.2.1 \u00a7 4 legal persons, the condition says the duty depends on a Government decision, and the actor says construction companies are not addressees.",
+              "resolutionEvidence": [
+                "e4",
+                "p-d1c469c6587af2b12a81e5a4"
+              ]
+            },
+            {
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor",
+              "explanation": "[Opus claude-w25-rev-b f1] The notification duty in art. 11.2.1 is that of \u00a74: the Government can impose annual consumption reporting on distribution, transmission, closed-distribution, heat/cold and hydrogen network operators. The record leaves the liable entity open although the referenced article identifies it.",
+              "proposedCorrection": "Actor: the network operators listed in art. 11.2.1 \u00a74 on whom the Government has imposed the reporting duty.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Actor is now the network operators listed in art. 11.2.1 \u00a7 4 on whom the Government has imposed the reporting duty.",
+              "resolutionEvidence": [
+                "e4",
+                "p-d1c469c6587af2b12a81e5a4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8d7f090abb031386d317df53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d1c469c6587af2b12a81e5a4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-447b7af81a86b2a8b60d5abe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3de825b086e947dd67c7336a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ae189a9619895107a530e8d3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Implementing decision imposing the art. 11.2.1 \u00a7 4 notification duty: not identified in the archived Energiebesluit (searched only for EAN-code reporting and references to art. 11.2.1 \u00a7 4)."
+          ],
+          "notes": "Art. 13.4.18 version 1540887 and art. 11.2.1 version 1540860 (both from 2026-03-21, no end). Administrative coercive fine; Criminal Code art. 78 not relevant."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9795 propositions, worktree at main 53460f639680 with the 4 corrections and 2 new successor records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9795 records, 4035 edges, 0 errors, 0 dependency cycles, 48 warnings (none on the changed or new records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-26f559cf-49f5-49fe-ab28-d68e5856602b and validate.history fr-59660950-3788-49e5-831d-9390ccdf29fb",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 6 records at main f8fae55dc4b5, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-beaa3423c157ee47f2ce29a0, fence 2354 (scope improvement:lp-feccf9c63ed91fe97fce590b), routed by improvement.plan fr-83c72834-c62e-4236-a743-bf72e20df9ec. Findings handled: the published INITIAL_REVIEW results claude-w25-rev-a, claude-w25-rev-b and chatgpt-p1-011-20261214-review; all MAJOR and MINOR findings resolved except GPT f2 on lk-c2aa8b65 (BOUNDED: implementing decision not identified, kept UNKNOWN); none dismissed. lk-b4a25a39 split into lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87 and lk-980fbcef-94d1-415d-b74d-63853d1810e8 (review null, no secondOpinions). No typed edge in the corpus points to lk-b4a25a39. Twin not edited (outside the package): lk-20462924-fad4-43c3-b28b-78b69c1de3de (art. 13.4.5 \u00a7 5) describes the art. 11.1.9 \u00a7 2 declarant without the Woningbouwwet extension of \u00a7 2, second paragraph, and says a contractor is the declarant only if it holds one of the listed roles. No twin found for the defects on arts. 4.1.11/5, 13.4.6 \u00a7 2 or 13.4.18."
+    },
+    "propositions": {
+      "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+        "kind": "deadline",
+        "title": "Claim and payment deadlines for prolonged outage compensation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e76a59148df89d5c3826137c",
+            "versionId": "1540832",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 3. De netgebruiker dient de aanvraag voor de vergoeding in bij de distributienetbeheerder, op straffe van onontvankelijkheid binnen dertig dagen die volgen op de langdurige onderbreking. Binnen zestig dagen die volgen op de indiening van de aanvraag, wordt de vergoeding door de distributienetbeheerder betaald als de aanvraag gegrond is."
+          }
+        ],
+        "actor": {
+          "text": "Network user and distribution network operator",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Submit compensation claim to the distribution network operator within statutory period; operator pays within stated period if claim is well founded.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Qualifying prolonged interruption under article 4.1.11/5; qualification and exemptions require separate verification.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Late claim is inadmissible.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Claim within 30 days following prolonged interruption; payment within 60 days following claim submission if well founded.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Article 4.1.11/5 \u00a73. Only this assigned passage is cited; verify paragraphs 1\u20132, applicable amount, indexation and technical-regulation exceptions.",
+          "LR5 improvement 2026-12-24: split into lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87 (art. 4.1.11/5 \u00a7 3, first sentence: network user's claim within 30 days, on pain of inadmissibility) and lk-980fbcef-94d1-415d-b74d-63853d1810e8 (\u00a7 3, second sentence: operator pays a well-founded claim within 60 days) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) found that this record joined two rules with different actors. This record keeps its text and history and should not be used on its own.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two rules of art. 4.1.11/5 \u00a7 3 with different actors (network user's 30-day claim, operator's 60-day payment); two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b), rev-a SPLIT finding f1. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87",
+            "lk-980fbcef-94d1-415d-b74d-63853d1810e8"
+          ]
+        }
+      },
+      "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+        "kind": "financial",
+        "title": "Combined regional and municipal EPB sanctions (art. 13.4.6 \u00a7 2), whose referenced municipal provisions have no current text in the archive",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3a5dd6497585204cfd8687e7",
+            "versionId": "1490038",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "\u00a7 2. In afwijking van \u00a7 1 zal het VEKA indien uit de EPB-aangifte blijkt dat zowel aan de EPB-eisen, vermeld in artikel 11.1.1, \u00a7 1, als de EPB-eisen, vermeld in \u00a7 1/1, niet is voldaan, de sancties, vermeld in \u00a7 1, eerste lid, 1\u00b0, wat betreft het K-peil, en \u00a7 1, eerste lid, 2\u00b0 en 15\u00b0, enkel opleggen wanneer de gemeente niet binnen \u00e9\u00e9n jaar na het indienen van de EPB-aangifte is overgegaan tot het sanctioneren van de aangifteplichtige op grond van artikel 13.6.1, \u00a7 1. Deze sanctie wordt door het VEKA vermeerderd met de sanctie, vermeld in artikel 13.6.1, \u00a7 1, eerste lid. De maximale boete bedraagt 25 euro per m3 nieuw gecre\u00eberd beschermd volume."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-cb757de971148096687e75a3",
+            "versionId": "1312313",
+            "versionStart": "2017-03-30",
+            "versionEnd": "",
+            "quote": "..."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b711e41ae1517a940d4c4f17",
+            "versionId": "1312295",
+            "versionStart": "2017-03-30",
+            "versionEnd": "",
+            "quote": "\u00a7 1. De Vlaamse Regering bepaalt de EPB-eisen waaraan gebouwen moeten voldoen waarvoor een aanvraag tot het verkrijgen van een de omgevingsvergunning voor stedenbouwkundige handelingen, als vermeld in artikel 4.2.1, 1\u00b0, 6\u00b0 en 7\u00b0, van de Vlaamse Codex Ruimtelijke Ordening van 15 mei 2009, wordt ingediend."
+          }
+        ],
+        "actor": {
+          "text": "VEKA and municipality",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Art. 13.4.6 \u00a7 2 provides that, where the EPB declaration shows that both the EPB requirements of art. 11.1.1 \u00a7 1 and the requirements of \u00a7 1/1 are not met, VEKA imposes the specified sanctions only if the municipality has not sanctioned the declarant under art. 13.6.1 \u00a7 1 within one year, and adds the sanction of art. 13.6.1 \u00a7 1, first paragraph. On the archived text in force this mechanism cannot be applied: see the condition below. Do not present a municipal EPB sanction or this derogation as current law.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Both sets of EPB requirements not met according to EPB declaration; specified sanctions under article 13.4.6 \u00a72.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "In the archived Codex text in force, art. 11.1.1 (version 1312295, from 30 March 2017) contains only \u00a7\u00a7 1 and 2 and no \u00a7 1/1, and art. 13.6.1 (version 1312313, from 30 March 2017) reads only \"...\". The stricter municipal requirements and the municipal sanction that \u00a7 2 presupposes therefore have no identifiable current basis on the archived text, and whether \u00a7 2 still has any field of application is UNKNOWN.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "One year after EPB declaration for municipal sanction condition.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Maximum fine EUR 25 per cubic metre of newly created protected volume.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 13.4.6 \u00a72. Verify all referenced sanction categories and calculation; not a universal EPB fine cap.",
+          "The amending act that removed art. 11.1.1 \u00a7 1/1 and the text of art. 13.6.1 is not archived, and no earlier version of either article is archived; art. 11.1.14 \u00a7 2 still refers to art. 11.1.1 \u00a7 1/1. The status of stricter municipal EPB requirements and sanctions stays UNKNOWN until that history is archived.",
+          "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) (finding f1, MAJOR CURRENCY in both) found the record presented \u00a7 2 as operative although the provisions it depends on have no current text; added the dependency on arts. 11.1.1 and 13.6.1 with evidence and marked the operative effect UNKNOWN.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null
+      },
+      "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-bf47cf8c-d3d9-4bab-9b25-89d17fc1c729",
+        "kind": "obligation",
+        "title": "Promoter-builder (and Housing Construction Act contract) EPB declaration responsibility and transfer",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3d8f30a5d798ef5271921ad0",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "In afwijking van paragraaf 1 is bij een overeenkomst tussen een promotor-bouwheer en een natuurlijke persoon of een rechtspersoon, en die tot doel heeft een gebouw te verkopen, te bouwen of te verbouwen, de promotor-bouwheer altijd de aangifteplichtige, tenzij aan de volgende drie voorwaarden is voldaan:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3d8f30a5d798ef5271921ad0",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 in de authentieke akte wordt vermeld dat de aangifteplicht wordt overgedragen en aan wie;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3d8f30a5d798ef5271921ad0",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "2\u00b0 bij de authentieke akte wordt een tussentijds verslag overgedragen dat opgemaakt is door de verslaggever die door de promotor-bouwheer is aangesteld, en dat is ondertekend door de verslaggever, de promotor-bouwheer en de nieuwe aangifteplichtige."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3d8f30a5d798ef5271921ad0",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "3\u00b0 de promotor-bouwheer stelt na de be\u00ebindiging van de werken de nodige gegevens van de door hem of in zijn opdracht uitgevoerde werken, ter beschikking van de aangifteplichtige met het oog op het opstellen van de definitieve EPB-aangifte."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3d8f30a5d798ef5271921ad0",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "Het eerste lid is ook van toepassing op elke overeenkomst waarbij de Woningbouwwet van toepassing is of contractueel van toepassing is gemaakt."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-3d8f30a5d798ef5271921ad0",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan nadere regels bepalen met betrekking tot de vaststelling van de vorm en de inhoud van het tussentijdse verslag, vermeld in het eerste lid, 2\u00b0."
+          }
+        ],
+        "actor": {
+          "text": "Promoter-builder in a contract with a natural or legal person to sell, build or renovate a building; under art. 11.1.9 \u00a7 2, second paragraph, the same rule also applies to every contract to which the Woningbouwwet (Housing Construction Act) applies or has been made applicable by contract.",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Remains EPB declarant unless all three transfer conditions are satisfied; this also applies to every contract governed by, or contractually made subject to, the Woningbouwwet.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "All three conditions: authentic deed identifies transfer and transferee; interim report drawn up by appointed reporter is transferred with the deed and signed by reporter, promoter-builder and new declarant; after completion promoter-builder provides data for the final EPB declaration.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e6"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Article 11.1.9 \u00a72; interim report must also enumerate completed/required EPB measures and responsible parties. The Flemish Government may set further rules on the form and content of the interim report (\u00a7 2, third paragraph); those implementing rules were not checked.",
+          "Art. 11.1.9 \u00a7 2, second paragraph, does not name which party of a Woningbouwwet contract takes the promoter-builder's place; the Woningbouwwet itself was not analysed for this record, so that allocation is UNKNOWN. A contractor under such a contract must not read itself as outside the rule merely because it is not a promoter-builder.",
+          "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) (rev-a f1 MAJOR SCOPE, rev-b f1 MINOR) found the record limited the actor to promoter-builders and left the Woningbouwwet extension to verification; quoted \u00a7 2, second paragraph, and stated the extension.",
+          "Archived source wording only. Verify authentic publication, later amendments, effective dates, related provisions and actual applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null
+      },
+      "lk-c2aa8b65-c10e-4897-920d-812c06035795": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c2aa8b65-c10e-4897-920d-812c06035795",
+        "kind": "financial",
+        "title": "VEKA notice and EUR 100/day coercive fine for a network operator that does not make the art. 11.2.1 \u00a7 4 notifications (Flemish Energy Decree art. 13.4.18)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8d7f090abb031386d317df53",
+            "versionId": "1540887",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Als het VEKA vaststelt dat de meldingen, vermeld in artikel 11.2.1, niet zijn uitgevoerd, maant het VEKA de rechtspersoon die die meldingsplicht heeft, aan om binnen een vastgestelde termijn die meldingsplicht na te leven."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8d7f090abb031386d317df53",
+            "versionId": "1540887",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Als de rechtspersoon die die meldingsplicht heeft, in gebreke blijft en de termijn die het VEKA heeft vastgesteld, vermeld in het eerste lid, verstreken is, legt het VEKA, in afwijking van artikel 13.4.11, \u00a71, 3\u00b0, de rechtspersoon die die meldingsplicht heeft, een administratieve geldboete op in de vorm van een dwangsom. Die dwangsom bedraagt 100 euro per dag dat de vastgestelde termijn, vermeld in het eerste lid, wordt overschreden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-8d7f090abb031386d317df53",
+            "versionId": "1540887",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De procedure, vermeld in artikel 13.4.8, is van overeenkomstige toepassing."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-d1c469c6587af2b12a81e5a4",
+            "versionId": "1540860",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a74. De Vlaamse Regering kan, in het kader van de handhaving van de kwaliteit van het energieprestatiecertificaat voor niet-residenti\u00eble gebouwen, aan de volgende rechtspersonen een meldingsplicht opleggen voor het jaarlijkse energieverbruik met betrekking tot de EAN-codes van de gebouwen van ondernemingen, niet-commerci\u00eble instellingen en publiekrechtelijke rechtspersonen:"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-d1c469c6587af2b12a81e5a4",
+            "versionId": "1540860",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Die meldingsplicht omvat de identificatie van de bijbehorende afnemers, met het oog op de handhaving van de krachtens artikel 10.1.2 opgelegde verplichtingen voor de opmaak van het energieprestatiecertificaat voor niet-residenti\u00eble gebouwen."
+          }
+        ],
+        "actor": {
+          "text": "Legal person that has the notification duty of art. 11.2.1: in the archived text the only notification duty (meldingsplicht) in art. 11.2.1 is the one of \u00a7 4, which the Flemish Government may impose on the legal persons listed there (distribution network operators, local electricity transport and transmission network operators, closed distribution network operators, the network operators referred to in the federal Electricity and Gas Acts, heat or cold network operators, the gas transport network operator, and hydrogen pipeline, network and small storage operators). Construction companies, EPC holders and building owners are not addressees.",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Article 13.4.18 requires VEKA notice to comply within a set period; continued default after that period results in EUR 100/day coercive payment, derogating from the specified article 13.4.11 provision. Article 13.4.8 procedure applies by analogy.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The art. 11.2.1 \u00a7 4 notification duty (annual energy consumption per EAN code of buildings of enterprises, non-commercial institutions and public-law legal persons, including identification of the customers) exists only once the Flemish Government has imposed it on the legal person concerned; whether and on whom it has been imposed was not established (UNKNOWN).",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "VEKA finds that the notifications were not made and gives notice to comply within a period it sets.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The legal person stays in default and the period set by VEKA has expired.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "The coercive fine runs per day by which the period set by VEKA is exceeded.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "EUR 100 per day of exceeding the period set by VEKA.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "P1-011 package rq-fa5b756d52c7318f0a36359912d42929. Archived Codex versions beginning 21 March 2026; verify authentic current text and commencement.",
+          "The implementing decision imposing the art. 11.2.1 \u00a7 4 duty was not identified: a search of the archived Energiebesluit (flemish-energy-decree-2010) for EAN-code reporting and for references to art. 11.2.1 \u00a7 4 found none. Do not infer this applies to every EPC holder or enterprise.",
+          "LR5 improvement 2026-12-24: GPT-6.2 review chatgpt-p1-011-20261214-review (f1 ACTOR, f2 CONDITIONS, both MAJOR) and two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) (f1 MINOR in both) found the liable entity and the conditional nature of the underlying duty missing; named the art. 11.2.1 \u00a7 4 operators with quotes, stated that the duty depends on a Government decision, and listed the notice, default and amount.",
+          "Independent review required. No executable rule; empty collections do not imply absence."
+        ],
+        "review": null
+      },
+      "lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87",
+        "kind": "deadline",
+        "title": "Network user files the prolonged-outage compensation claim with the distribution network operator within 30 days, on pain of inadmissibility (Flemish Energy Decree art. 4.1.11/5 \u00a7 3, first sentence)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e76a59148df89d5c3826137c",
+            "versionId": "1540832",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 3. De netgebruiker dient de aanvraag voor de vergoeding in bij de distributienetbeheerder, op straffe van onontvankelijkheid binnen dertig dagen die volgen op de langdurige onderbreking."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87e8275531ddfa07544884c",
+            "versionId": "1540832",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 1. De netbeheerder is de netgebruiker, aangesloten op het distributienet, een vergoeding verschuldigd in geval van een niet-geplande stroomonderbreking met technische oorzaak van minstens vier uur."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-bcac16dd30d64c7b461160b9",
+            "versionId": "1540832",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 2. De vergoedingsplicht, vermeld in paragraaf 1, geldt niet in geval van een onderbreking als gevolg van een noodsituatie of overmacht, zoals omschreven in de technische reglementen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-aa72138201df27a64d741adc",
+            "versionId": "1540832",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering bepaalt, na advies van de Vlaamse Nutsregulator, de voorwaarden en de procedure tot indiening van de aanvraag van de vergoeding."
+          }
+        ],
+        "actor": {
+          "text": "Network user (netgebruiker) connected to the distribution network that claims compensation for a prolonged interruption.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Submit the compensation claim to the distribution network operator within thirty days following the prolonged interruption; a claim filed later is inadmissible.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The claim concerns the compensation of art. 4.1.11/5 \u00a7 1: it is owed to a network user connected to the distribution network for an unplanned power interruption with a technical cause of at least four hours.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "The claim follows the conditions and procedure for filing that the Flemish Government sets after advice of the Vlaamse Nutsregulator (art. 4.1.11/5 \u00a7 4, second paragraph); those implementing rules were not checked, so they are UNKNOWN.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 4.1.11/5 \u00a7 2: no compensation is owed for an interruption caused by an emergency or force majeure as defined in the technical regulations. The technical regulations were not read, so what counts as an emergency or force majeure there is UNKNOWN.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Within 30 days following the prolonged interruption.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The compensation amounts of \u00a7 1, second and third paragraphs, are not part of this record.",
+          "LR5 improvement 2026-12-24: created as the claimant-side successor of lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1 after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) found that record joined the network user's 30-day filing deadline and the operator's 60-day payment duty; \u00a7 1 condition and \u00a7 2 exclusion now quoted from the same article.",
+          "Archived Codex wording only (version 1540832 from 21 March 2026, no end date). Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 4.1.11/5 \u00a7 3, first sentence (network user's claim within 30 days, on pain of inadmissibility)."
+          }
+        ]
+      },
+      "lk-980fbcef-94d1-415d-b74d-63853d1810e8": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-980fbcef-94d1-415d-b74d-63853d1810e8",
+        "kind": "deadline",
+        "title": "Distribution network operator pays a well-founded prolonged-outage compensation claim within 60 days after it was filed (Flemish Energy Decree art. 4.1.11/5 \u00a7 3, second sentence)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e76a59148df89d5c3826137c",
+            "versionId": "1540832",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Binnen zestig dagen die volgen op de indiening van de aanvraag, wordt de vergoeding door de distributienetbeheerder betaald als de aanvraag gegrond is."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-e87e8275531ddfa07544884c",
+            "versionId": "1540832",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 1. De netbeheerder is de netgebruiker, aangesloten op het distributienet, een vergoeding verschuldigd in geval van een niet-geplande stroomonderbreking met technische oorzaak van minstens vier uur."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-bcac16dd30d64c7b461160b9",
+            "versionId": "1540832",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "\u00a7 2. De vergoedingsplicht, vermeld in paragraaf 1, geldt niet in geval van een onderbreking als gevolg van een noodsituatie of overmacht, zoals omschreven in de technische reglementen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-aa72138201df27a64d741adc",
+            "versionId": "1540832",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering bepaalt, na advies van de Vlaamse Nutsregulator, de voorwaarden en de procedure tot indiening van de aanvraag van de vergoeding."
+          }
+        ],
+        "actor": {
+          "text": "Distribution network operator (distributienetbeheerder) that received the claim.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Pay the compensation within sixty days following the filing of the claim if the claim is well founded.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The claim concerns the compensation of art. 4.1.11/5 \u00a7 1: it is owed to a network user connected to the distribution network for an unplanned power interruption with a technical cause of at least four hours.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "The claim follows the conditions and procedure for filing that the Flemish Government sets after advice of the Vlaamse Nutsregulator (art. 4.1.11/5 \u00a7 4, second paragraph); those implementing rules were not checked, so they are UNKNOWN.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The claim is well founded.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 4.1.11/5 \u00a7 2: no compensation is owed for an interruption caused by an emergency or force majeure as defined in the technical regulations. The technical regulations were not read, so what counts as an emergency or force majeure there is UNKNOWN.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Within 60 days following the filing of the claim.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "The compensation amounts of \u00a7 1 and the operator's subrogation under \u00a7 4, first paragraph, are not part of this record.",
+          "A construction company is the beneficiary of this duty, not its addressee, when it is a network user connected to the distribution network.",
+          "LR5 improvement 2026-12-24: created as the operator-side successor of lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1 after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) found that record joined the network user's 30-day filing deadline and the operator's 60-day payment duty.",
+          "Archived Codex wording only (version 1540832 from 21 March 2026, no end date). Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 4.1.11/5 \u00a7 3, second sentence (operator pays a well-founded claim within 60 days)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+  "createdAt": "2026-12-24T22:24:55Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
