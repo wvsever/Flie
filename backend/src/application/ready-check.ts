@@ -27,6 +27,7 @@
  * for the countdown of notices before a start (amendment of 24 December 2026).
  * Of the hazardous products recorded for the planned sites (BC49, ADR 0114) only the name and whether
  * they contain diisocyanates, where the answer is yes or unknown.
+ * Of the facilities card (BC80, ADR 0149) only who gives first aid and from which day.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import {
@@ -60,6 +61,7 @@ import {
 import { fail, ok, type Result } from './result';
 import type { SiteCoordinationStore } from './site-coordination';
 import type { ConditionStart, SiteConditionStore } from './site-condition';
+import type { SiteFacilitiesStore, SiteFirstAid } from './site-facilities';
 import type { SitePermitStore } from './site-permits';
 import { today } from './sites';
 import type { TimesheetDeps } from './timesheets';
@@ -80,6 +82,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly chain: ChainStore;
   readonly products: HazardousProductStore;
   readonly condition: Pick<SiteConditionStore, 'startFacts'>;
+  readonly facilities: Pick<SiteFacilitiesStore, 'firstAid'>;
 }
 
 /**
@@ -251,6 +254,8 @@ export interface ReadyCheckAnswer {
   readonly groundWorks: readonly ReadyGroundWorks[];
   /** Products in use at the planned sites that contain diisocyanates, or may (BC49, ADR 0114). */
   readonly products: readonly ReadyProduct[];
+  /** Who gives first aid at the planned sites, where the office recorded it (BC80, ADR 0149). */
+  readonly firstAid: readonly SiteFirstAid[];
   /** Whether the company wants the note on plans not recorded as received (ADR 0069). */
   readonly groundPlansNote: boolean;
   /** Orders on Belgian sites to ask about, only while the choice asbestosCheck is on. */
@@ -455,6 +460,7 @@ export async function readyCheckInputs(
     firstSiteDays,
     coordination,
     products,
+    firstAid,
   ] = await Promise.all([
     deps.store.listWorkers(),
     deps.store.listEngagements(),
@@ -468,6 +474,7 @@ export async function readyCheckInputs(
     workerIds.size === 0 ? Promise.resolve([]) : deps.safety.firstSiteDays([...workerIds]),
     deps.coordination.listForSites(siteIds),
     readyProducts(deps.products, siteIds),
+    siteIds.length === 0 ? Promise.resolve([]) : deps.facilities.firstAid(siteIds),
   ]);
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
@@ -626,6 +633,7 @@ export async function readyCheckInputs(
       plansReceived: order.groundPlansReceived,
     })),
     products,
+    firstAid,
     groundPlansNote: choices.groundPlansNote,
     ...(choices.asbestosCheck
       ? {

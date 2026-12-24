@@ -25,6 +25,11 @@ export interface OfficeReminders {
   readonly supplierInvoicesDue: number;
   /** The last days to enter a claim, for open files without one entered; none while that is off. */
   readonly claimDays: readonly LocalDate[];
+  /**
+   * Pumping jobs of last year a return may be due for before 15 March and nobody checked yet (BC88,
+   * ADR 0152); 0 from that day on, and while that is off.
+   */
+  readonly pumpingReturns: number;
 }
 
 export interface OfficeReminderStore {
@@ -58,5 +63,6 @@ export async function readOfficeReminders(
     ...found,
     lateInvoices: choices.customerPayments ? found.lateInvoices : 0,
     claimDays: choices.bankruptcyFiles ? found.claimDays : [],
+    pumpingReturns: choices.pumpingLog && day.slice(5) < '03-15' ? found.pumpingReturns : 0,
   });
 }

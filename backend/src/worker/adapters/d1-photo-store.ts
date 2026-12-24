@@ -70,6 +70,8 @@ const PHOTO_TABLES = [
   'after_sales_photos',
   // Damage and theft files (BC73, ADR 0139).
   'damage_photos',
+  // Pollution on a site and rounds of the signs (BC84, BC87, ADRs 0150 and 0151).
+  'site_log_photos',
 ] as const;
 /** Tables whose images and documents count in the same budget, but are no photos of work. */
 const FILE_TABLES = [

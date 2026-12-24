@@ -102,6 +102,11 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'privacy-log': 'SELECT 1 FROM privacy_log r WHERE r.id = a.resource_id',
   'maintained-appliance': 'SELECT 1 FROM maintained_appliances r WHERE r.id = a.resource_id',
   'condition-round': 'SELECT 1 FROM condition_rounds r WHERE r.id = a.resource_id',
+  'pollution-event': 'SELECT 1 FROM pollution_events r WHERE r.id = a.resource_id',
+  'pollution-notice': 'SELECT 1 FROM pollution_notices r WHERE r.id = a.resource_id',
+  'sign-record': 'SELECT 1 FROM sign_records r WHERE r.id = a.resource_id',
+  'pumping-job': 'SELECT 1 FROM pumping_jobs r WHERE r.id = a.resource_id',
+  'pumping-reading': 'SELECT 1 FROM pumping_readings r WHERE r.id = a.resource_id',
   'access-notice': 'SELECT 1 FROM site_access_notices r WHERE r.id = a.resource_id',
   'sick-pay-claim': 'SELECT 1 FROM sick_pay_claims r WHERE r.id = a.resource_id',
   'leave-allowance': 'SELECT 1 FROM leave_allowances r WHERE r.id = a.resource_id',
@@ -209,7 +214,8 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM travel_days t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM supplement_hours t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM team_work_members t WHERE t.worker_id = w.id))`;
-const SITE_REFERENCED = `(
+// In two groups: one row of ORs nests deeper than the 100 levels D1 allows in an expression.
+const SITE_REFERENCED = `((
   EXISTS (SELECT 1 FROM assignments t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worksite_id = s.id)
@@ -241,9 +247,13 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
   OR EXISTS (SELECT 1 FROM snag_links t WHERE t.worksite_id = s.id)
+  ) OR (
   -- Photos of the street and neighbours, and access notices (BC54), go after their own years.
-  OR EXISTS (SELECT 1 FROM condition_rounds t WHERE t.worksite_id = s.id)
+  EXISTS (SELECT 1 FROM condition_rounds t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM site_access_notices t WHERE t.worksite_id = s.id)
+  -- Pollution (BC84) and signs (BC87) of an archived site go earlier the same night, with their photos.
+  OR EXISTS (SELECT 1 FROM pollution_events t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM sign_records t WHERE t.worksite_id = s.id)
   -- Ground findings (BC27) go with their work order, which keeps the site already.
   OR EXISTS (SELECT 1 FROM ground_findings t WHERE t.worksite_id = s.id)
   -- Expense receipts (BC14) keep their site until the photo retention period removes them.
@@ -265,7 +275,7 @@ const SITE_REFERENCED = `(
     WHERE r.number >= (SELECT max(number) - 1 FROM schedule_revisions) AND instr(r.shifts, s.id) > 0)
   OR EXISTS (SELECT 1 FROM schedule_revision_parts p
     WHERE p.revision_number >= (SELECT max(number) - 1 FROM schedule_revisions)
-      AND instr(p.shifts, s.id) > 0))`;
+      AND instr(p.shifts, s.id) > 0)))`;
 /** Days of team work before a date that have no member left. */
 const EMPTY_TEAM_DAYS = `SELECT d.id FROM team_work_days d WHERE d.work_date < ?1
   AND NOT EXISTS (SELECT 1 FROM team_work_members m WHERE m.team_work_id = d.id)`;

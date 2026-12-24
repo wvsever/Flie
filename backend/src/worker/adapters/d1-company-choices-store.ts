@@ -136,6 +136,9 @@ const ROW_FLAGS = [
   'leaveBalance',
   'trainingRecords',
   'apprentices',
+  'pollutionLog',
+  'signRounds',
+  'pumpingLog',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
   'privacyLogYears',
@@ -146,6 +149,7 @@ const ROW_NUMBERS = [
   'vehicleLetterYears',
   'afterSalesYears',
   'sickPayListYears',
+  'signRoundYears',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 /** Texts and answers from a list; the server checks each before it is stored. */
 const ROW_TEXTS = [
@@ -180,6 +184,9 @@ const ROW_CARDS = [
   'leaveBalance',
   'trainingRecords',
   'apprentices',
+  'pollutionLog',
+  'signRounds',
+  'pumpingLog',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>

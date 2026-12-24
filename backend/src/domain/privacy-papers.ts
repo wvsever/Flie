@@ -123,6 +123,10 @@ export const PRIVACY_CHOICES = {
   leaveBalance: true,
   trainingRecords: true,
   apprentices: true,
+  pollutionLog: false,
+  signRounds: true,
+  signRoundYears: true,
+  pumpingLog: false,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 
 export type SettingValue = boolean | number | string | null;

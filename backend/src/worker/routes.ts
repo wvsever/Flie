@@ -235,6 +235,37 @@ export type RouteId =
   | 'vehicleLetters.add'
   | 'vehicleLetter.update'
   | 'vehicleLetter.remove'
+  | 'worksite.facilities.get'
+  | 'worksite.facilities.save'
+  | 'worksite.facilities.remove'
+  | 'worksite.pollution.get'
+  | 'worksite.pollution.add'
+  | 'pollutionEvent.update'
+  | 'pollutionEvent.remove'
+  | 'pollutionEvent.addNotice'
+  | 'pollutionNotice.remove'
+  | 'pollutionPhoto.get'
+  | 'pollutionPhoto.put'
+  | 'pollutionPhoto.remove'
+  | 'worksite.signs.get'
+  | 'worksite.signs.remove'
+  | 'worksite.signs.addContact'
+  | 'worksite.signs.addRound'
+  | 'worksite.signs.addCall'
+  | 'signContact.update'
+  | 'signRound.update'
+  | 'signCall.update'
+  | 'signRecord.remove'
+  | 'signPhoto.get'
+  | 'signPhoto.put'
+  | 'signPhoto.remove'
+  | 'worksite.pumping.get'
+  | 'worksite.pumping.add'
+  | 'pumpingJob.update'
+  | 'pumpingJob.remove'
+  | 'pumpingJob.addReading'
+  | 'pumpingReading.remove'
+  | 'pumpingYear.get'
   | 'worksite.condition.get'
   | 'worksite.condition.addRound'
   | 'conditionRound.update'
@@ -936,6 +967,56 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'wasteRemoval.photo.get', PUT: 'wasteRemoval.photo.put' },
   },
   // The street and the neighbours before and after the work, a company choice (BC54, ADR 0127).
+  // What stands on a site for the crew (BC80, ADR 0149).
+  {
+    path: '/worksites/:id/facilities',
+    methods: {
+      GET: 'worksite.facilities.get',
+      PUT: 'worksite.facilities.save',
+      DELETE: 'worksite.facilities.remove',
+    },
+  },
+  // The logs of a site: pollution (BC84), signs (BC87) and pumping (BC88), ADRs 0150 to 0152.
+  { path: '/worksites/:id/pollution', methods: { GET: 'worksite.pollution.get' } },
+  { path: '/worksites/:id/pollution-events', methods: { POST: 'worksite.pollution.add' } },
+  {
+    path: '/pollution-events/:id',
+    methods: { PUT: 'pollutionEvent.update', DELETE: 'pollutionEvent.remove' },
+  },
+  { path: '/pollution-events/:id/notices', methods: { POST: 'pollutionEvent.addNotice' } },
+  { path: '/pollution-notices/:id', methods: { DELETE: 'pollutionNotice.remove' } },
+  {
+    path: '/pollution-events/:id/photos/:photoId',
+    methods: {
+      GET: 'pollutionPhoto.get',
+      PUT: 'pollutionPhoto.put',
+      DELETE: 'pollutionPhoto.remove',
+    },
+  },
+  {
+    path: '/worksites/:id/signs',
+    methods: { GET: 'worksite.signs.get', DELETE: 'worksite.signs.remove' },
+  },
+  { path: '/worksites/:id/sign-contacts', methods: { POST: 'worksite.signs.addContact' } },
+  { path: '/worksites/:id/sign-rounds', methods: { POST: 'worksite.signs.addRound' } },
+  { path: '/worksites/:id/sign-calls', methods: { POST: 'worksite.signs.addCall' } },
+  { path: '/sign-contacts/:id', methods: { PUT: 'signContact.update' } },
+  { path: '/sign-rounds/:id', methods: { PUT: 'signRound.update' } },
+  { path: '/sign-calls/:id', methods: { PUT: 'signCall.update' } },
+  { path: '/sign-records/:id', methods: { DELETE: 'signRecord.remove' } },
+  {
+    path: '/sign-records/:id/photos/:photoId',
+    methods: { GET: 'signPhoto.get', PUT: 'signPhoto.put', DELETE: 'signPhoto.remove' },
+  },
+  { path: '/worksites/:id/pumping', methods: { GET: 'worksite.pumping.get' } },
+  { path: '/worksites/:id/pumping-jobs', methods: { POST: 'worksite.pumping.add' } },
+  {
+    path: '/pumping-jobs/:id',
+    methods: { PUT: 'pumpingJob.update', DELETE: 'pumpingJob.remove' },
+  },
+  { path: '/pumping-jobs/:id/readings', methods: { POST: 'pumpingJob.addReading' } },
+  { path: '/pumping-readings/:id', methods: { DELETE: 'pumpingReading.remove' } },
+  { path: '/pumping-years', methods: { GET: 'pumpingYear.get' } },
   { path: '/worksites/:id/condition', methods: { GET: 'worksite.condition.get' } },
   {
     path: '/worksites/:id/condition-rounds',
