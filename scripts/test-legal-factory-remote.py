@@ -1657,6 +1657,18 @@ class PublicationCheckpointTest(unittest.TestCase):
         for row in staged["rows"]:  # one outdated review must not quarantine the rest of its batch
             row["preparations"][0].update(status="STALE", errors=["PUBLICATION_EVIDENCE_BINDING_INVALID"])
         self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "SPLIT_RETRY")
+        # Oldest first: enough new reviews for a full batch do not keep an older retry waiting, and the reverse.
+        for shift, trigger in ((0, "SPLIT_RETRY"), (-1000, "TARGET_REACHED")):
+            fresh = [{"state": "NO_PREPARE_REQUEST_OBSERVED", "submissionRequestId": ids[i],
+                      "acceptedAt": remote.stamp(now - datetime.timedelta(seconds=50 - shift)),
+                      "reviewFileCount": 1, "reviewPropositionIds": [pid(n) for n in range(i*10, (i+1)*10)]}
+                     for i in range(20, 31)]
+            mixed = health.review_publication_plan(dict(staged, rows=staged["rows"] + fresh), now)
+            self.assertEqual(mixed["trigger"], trigger)
+            self.assertEqual(bool(set(mixed["submissionRequestIds"]) & set(ids[:4])), trigger == "SPLIT_RETRY")
+            # Every waiting review is named, so the workflow asks for the next run.
+            self.assertEqual({rid for key in ("submissionRequestIds", "deferredSubmissions", "overlappingSubmissions")
+                              for rid in mixed[key]}, set(ids[:4]) | set(ids[20:31]))
         for row in staged["rows"]:
             row["preparations"][0]["submissionCount"] = 1
         self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")

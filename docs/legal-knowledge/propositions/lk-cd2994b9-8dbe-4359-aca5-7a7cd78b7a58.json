@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cd2994b9-8dbe-4359-aca5-7a7cd78b7a58",
   "kind": "obligation",
   "title": "GDPR art. 77: every data subject may lodge a complaint with a supervisory authority, in particular in the member state of habitual residence, place of work or alleged infringement; the authority must inform the complainant of progress and outcome",
@@ -38,6 +38,16 @@
     },
     {
       "id": "e4",
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van 25 mei 2018."
+    },
+    {
+      "id": "e5",
       "sourceId": "gdpr-2016-679",
       "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
       "passageId": "p-36f235da62bfe09e1ad6619e",
@@ -84,14 +94,18 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "df0b0a34c48e33c00480c5243f73d1ec452049776cb5e17370ae04dd857a4e77",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 77 to 80 and 99 of the archived Dutch text of the GDPR. It applies to a company that runs Flie as controller of its workers' personal data; the Belgian procedure and competent court are left open in the limitations. Art. 77 gives the right to complain and the authority's duty to report progress and outcome."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-05-25",
+      "evidenceIds": ["e5"],
+      "note": "Date from which the Regulation applies (Art. 99(2)). It entered into force earlier, on the twentieth day after its publication."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
