@@ -21,6 +21,7 @@ import type { PublicContract } from './public-contract-rules';
 import {
   classAdvice,
   maxLevels,
+  simultaneousWorks,
   subcontractors,
   type CompanyRecognition,
   type PartyRecognition,
@@ -82,6 +83,18 @@ import {
           {{ classLine() }}
           <a routerLink="/settings/recognitions">{{ i18n.t('publicChain.own') }}</a>
         </p>
+        @if (together(); as together) {
+          <p data-together>
+            {{ i18n.t('publicChain.together', together.values) }}
+            @if (together.withoutValue > 0) {
+              {{ i18n.t('publicChain.together.withoutValue', { count: together.withoutValue }) }}
+            }
+            @if (together.over) {
+              <strong>{{ i18n.t('publicChain.together.over') }}</strong>
+            }
+            <span class="muted">{{ i18n.t('publicChain.together.note') }}</span>
+          </p>
+        }
         @if (lines().length > 0) {
           <ul>
             @for (line of lines(); track line.party.id) {
@@ -159,6 +172,7 @@ export class ProjectRecognition {
   private readonly own = signal<readonly CompanyRecognition[]>([]);
   private readonly parties = signal<readonly ChainParty[]>([]);
   private readonly recorded = signal<readonly PartyRecognition[]>([]);
+  private readonly projects = signal<readonly Project[]>([]);
   protected readonly lines = computed(() => subcontractors(this.parties()));
 
   constructor() {
@@ -168,13 +182,37 @@ export class ProjectRecognition {
     });
   }
 
-  protected readonly classLine = computed((): string => {
-    const advice = classAdvice(
+  private readonly advice = computed(() =>
+    classAdvice(
       this.contract(),
       this.project().contractValueExclVatCents,
       this.own(),
       this.today(),
-    );
+    ),
+  );
+
+  /** Null without a class to compare with. */
+  protected readonly together = computed(() => {
+    const advice = this.advice();
+    if (advice.kind !== 'covered' && advice.kind !== 'not-covered') return null;
+    const { held } = advice;
+    const works = held === null ? null : simultaneousWorks(held, this.projects());
+    if (held === null || works === null) return null;
+    const locale = this.i18n.locale();
+    return {
+      over: works.over,
+      withoutValue: works.withoutValue,
+      values: {
+        held,
+        max: formatEuro(works.maxCents, locale),
+        total: formatEuro(works.totalCents, locale),
+        count: works.counted,
+      },
+    };
+  });
+
+  protected readonly classLine = computed((): string => {
+    const advice = this.advice();
     const category = this.contract().category ?? '';
     const locale = this.i18n.locale();
     switch (advice.kind) {
@@ -245,15 +283,17 @@ export class ProjectRecognition {
 
   private async load(projectId: string): Promise<void> {
     try {
-      const [own, chain, recorded] = await Promise.all([
+      const [own, chain, recorded, all] = await Promise.all([
         this.api.get<{ recognitions: CompanyRecognition[] }>('/company-recognitions'),
         this.api.get<{ parties: ChainParty[] }>(`/projects/${projectId}/chain`),
         this.api.get<{ recognitions: PartyRecognition[] }>(`/projects/${projectId}/recognitions`),
+        this.api.get<{ projects: Project[] }>('/projects'),
       ]);
       this.today.set(localToday(this.company.timeZone()));
       this.own.set(own.recognitions);
       this.parties.set(chain.parties);
       this.recorded.set(recorded.recognitions);
+      this.projects.set(all.projects);
       this.loaded.set(true);
     } catch (error: unknown) {
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));

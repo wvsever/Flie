@@ -82,7 +82,9 @@ test('an administrator loads a calendar file, plans on a rest day with a reason,
     await admin.getByRole('button', { name: `${year} →` }).click();
   for (const name of [restName, closureName]) {
     await admin
-      .getByRole('button', { name: new RegExp(`^Remove ${name.replace(/[()]/g, '\\$&')}`) })
+      .getByRole('button', {
+        name: new RegExp(`^Remove ${name.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')}`),
+      })
       .click();
     await expect(admin.getByRole('status')).toContainText(`${name} removed.`);
   }

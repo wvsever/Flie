@@ -47,6 +47,7 @@ import {
 import { sitePhoto, type PhotoScene } from './demo-photos.ts';
 import { freshLocalDatabase } from './local-d1.ts';
 import { checkPort } from './ports.ts';
+import { addDays, isoWeekday, isWorkday } from './demo-calendar.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const backend = join(root, 'backend');
@@ -137,50 +138,17 @@ function instant(date: string, minutes: number): string {
   return new Date(guess - offsetMs(first)).toISOString();
 }
 
-function addDays(date: string, days: number): string {
-  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
-  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-}
-
-/** 1 for Monday to 7 for Sunday. */
-function isoWeekday(date: string): number {
-  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
-  return ((new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7) + 1;
-}
-
 const mondayOf = (date: string): string => addDays(date, 1 - isoWeekday(date));
 const hhmm = (minutes: number): string =>
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 
-/** Belgian public holidays: fixed dates and the Easter-based ones. */
-function holidays(year: number): Set<string> {
-  // Anonymous Gregorian algorithm for Easter Sunday.
-  const a = year % 19;
-  const b = Math.floor(year / 100);
-  const c = year % 100;
-  const d = Math.floor(b / 4);
-  const e = b % 4;
-  const f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4);
-  const k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  const easter = `${String(year)}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-  return new Set([
-    ...['01-01', '05-01', '07-21', '08-15', '11-01', '11-11', '12-25'].map(
-      (md) => `${String(year)}-${md}`,
-    ),
-    addDays(easter, 1),
-    addDays(easter, 39),
-    addDays(easter, 50),
-  ]);
+// Every date below counts from one Brussels day, and the server refuses a trip more than seven days
+// old. A build that starts just before midnight would end on the next day, so it waits for that day.
+const MIDNIGHT_MARGIN_MINUTES = 3;
+while (localParts(Date.now()).minutes >= 24 * 60 - MIDNIGHT_MARGIN_MINUTES) {
+  console.log('Waiting for midnight in Brussels, so that the whole build falls on one day.');
+  await new Promise((resolve) => setTimeout(resolve, 60_000 - (Date.now() % 60_000)));
 }
-const isWorkday = (date: string): boolean =>
-  isoWeekday(date) <= 5 && !holidays(Number(date.slice(0, 4))).has(date);
 
 const now = Date.now();
 const today = localParts(now).date;
@@ -2316,6 +2284,26 @@ async function purchases(): Promise<number> {
       { orderLine: 2, quantityThousandths: 2_000 },
     ],
   });
+  // The supplier invoiced all ten boards: unapproved until the office says why (BC13).
+  const invoice = randomUUID();
+  await api('admin', 'POST', '/supplier-invoices', {
+    id: invoice,
+    kind: 'invoice',
+    companyNumber: '0102030439',
+    supplierName: words.boardSupplier,
+    number: 'SYNTH-BOUW-0117',
+    issuedOn: delivered,
+    netCents: 10 * 1_145 + 2 * 890,
+    vatCents: 2_778,
+  });
+  await api('admin', 'PUT', `/supplier-invoices/${invoice}/order`, {
+    orderId: boardOrder,
+    version: 0,
+    lines: [
+      { orderLine: 1, quantityThousandths: 10_000 },
+      { orderLine: 2, quantityThousandths: 2_000 },
+    ],
+  });
   const pipe = line(words.pipe, 12, 'metre');
   await order(
     await ask('bruges', addDays(today, 2), [pipe]),
@@ -2783,8 +2771,20 @@ async function companyChoices(): Promise<{
     weatherListActivity: 'yes',
     // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
     limosaSeen: true,
+    // The weather page also takes who was told not to come or could not start (BC6).
+    weatherAbsences: true,
     regionalWalloonSoil: true,
     regionalBrusselsSoil: true,
+    regionalFlemishSoil: true,
+    regionalFlemishCrusher: true,
+    regionalGasProof: true,
+    federalAsbestos: true,
+    federalElectricalCheck: true,
+    regionalBrusselsWaste: true,
+    regionalFlemishWaste: true,
+    regionalWalloonWaste: true,
+    regionalFinds: true,
+    regionalEnergyPapers: true,
     version: 0,
   });
 }
@@ -3696,6 +3696,7 @@ async function siteCoordination(): Promise<string[]> {
         surface: 'under-500',
         annexV: false,
         riskActivities: ['burial-sinking-falling'],
+        riskActivityDays: { 'burial-sinking-falling': 4 },
         workingDays: 8,
         peakWorkers: 4,
         contractors: 2,
@@ -4853,6 +4854,7 @@ async function main(): Promise<void> {
     const purchaseList = await api<{
       requests: { state: string }[];
       orders: { deliveries: { lines: { quantityThousandths: number }[] }[] }[];
+      invoices: { state: string }[];
     }>('admin', 'GET', `/purchases?from=${addDays(today, -30)}&to=${today}`);
     const houseVisits = (
       await api<{
@@ -5218,8 +5220,8 @@ async function main(): Promise<void> {
         paid.payments === 3 && paid.corrected === 1,
       ],
       [
-        'three documents received from suppliers, one linked to a project',
-        received.recorded === 3 && received.linked === 1,
+        'four documents received from suppliers, one linked to a project',
+        received.recorded === 4 && received.linked === 1,
       ],
       [
         'a company choice away from its default: evidence asked on every withholding check',
@@ -5267,8 +5269,9 @@ async function main(): Promise<void> {
           receiptStates.some((r) => r.state === 'submitted' && r.rejections.length === 1),
       ],
       [
-        'purchases: ten boards ordered and eight delivered, pipes expected, and a request to order',
+        'purchases: ten boards ordered and invoiced, eight delivered, pipes expected, and a request to order',
         purchased === 3 &&
+          purchaseList.invoices.filter((invoice) => invoice.state === 'open').length === 1 &&
           purchaseList.requests.filter((r) => r.state === 'open').length === 1 &&
           purchaseList.orders.length === 2 &&
           purchaseList.orders.some((o) => o.deliveries[0]?.lines[0]?.quantityThousandths === 8_000),

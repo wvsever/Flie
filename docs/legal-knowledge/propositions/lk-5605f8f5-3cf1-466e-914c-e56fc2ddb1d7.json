@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7",
   "kind": "deadline",
   "title": "RSVZ refunds a withholding surplus within two months of a regular request, but the term cannot start during a judicial, criminal or inspection procedure",
@@ -25,6 +25,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze termijn kan evenwel niet aanvangen wanneer er een gerechtelijk onderzoek, een strafprocedure of een inspectieonderzoek lopende is."
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-2dd29c1cbcebe8f1d9358d0a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 1 juli 2024"
     }
   ],
   "actor": {
@@ -62,14 +72,18 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-declarations-of-works-2007-2019-and-rsvz-withholding"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "d8d92ac51ea37e9c673877c7b5df43afe07eeadd4aea56c3a2dfcf5b31c0009c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read art. 53bis/4 as inserted by the royal decree of 17 July 2024; the quotes support the two-month refund term and its suspension during investigations or procedures. It matters to a company whose own invoices were subject to the RSVZ withholding."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-07-01",
+      "evidenceIds": ["e3"],
+      "note": "Start date that Justel shows for the text itself; it shows no later amendment for the quoted parts of Art. 2."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidation; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-23"
   }
 }

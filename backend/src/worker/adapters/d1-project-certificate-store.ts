@@ -1,4 +1,7 @@
-import type { ProjectCertificateStore } from '../../application/project-certificates';
+import type {
+  CertificateRegion,
+  ProjectCertificateStore,
+} from '../../application/project-certificates';
 import type { CertificateKind, ProjectCertificate } from '../../domain/project-certificates';
 
 interface Row {
@@ -41,6 +44,28 @@ export class D1ProjectCertificateStore implements ProjectCertificateStore {
       .bind(projectId)
       .all<Row>();
     return rows.results.map(toCertificate);
+  }
+
+  async siteRegions(projectId: string): Promise<CertificateRegion[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT DISTINCT region FROM worksites
+         WHERE project_id = ? AND state = 'active' AND region IS NOT NULL ORDER BY region`,
+      )
+      .bind(projectId)
+      .all<{ region: CertificateRegion }>();
+    return rows.results.map((row) => row.region);
+  }
+
+  async inBelgium(projectId: string): Promise<boolean> {
+    const row = await this.db
+      .prepare(
+        `SELECT 1 AS found FROM worksites
+         WHERE project_id = ? AND state = 'active' AND country = 'BE' LIMIT 1`,
+      )
+      .bind(projectId)
+      .first<{ found: number }>();
+    return row !== null;
   }
 
   async get(id: string): Promise<ProjectCertificate | null> {

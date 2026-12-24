@@ -1,5 +1,15 @@
 import { devices, expect, test, type Page } from '@playwright/test';
+import { addDays, isoWeekday, isWorkday } from '../../scripts/demo-calendar.ts';
 import { FIRST_SCREEN_TIMEOUT_MS } from './support';
+
+/** Brussels date `offset` days from today. */
+const brusselsDate = (offset: number): string =>
+  addDays(
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date()),
+    offset,
+  );
+/** Whether the demo plans that day: a weekday that is no Belgian public holiday. */
+const workday = (offset: number): boolean => isWorkday(brusselsDate(offset));
 
 /**
  * Every person and promise the demo guide (docs/demo-guide.md) names, checked in the Dutch
@@ -194,6 +204,13 @@ test('Kevin Vermeulen sees the prices and a request to order (BC13)', async ({ p
   await page.goto('/purchases');
   await expect(page.getByText('Isolatieplaat 10 cm (demo)').first()).toBeVisible();
   await expect(page.getByText(/11,45/)).toBeVisible();
+  await page
+    .getByRole('region', { name: 'Nog niet goedgekeurde facturen' })
+    .getByRole('link', { name: 'SYNTH-BOUW-0117' })
+    .click();
+  await expect(page.getByRole('region', { name: 'Vergelijking' })).toContainText(
+    /in totaal 10 .* gefactureerd, 8 .* geleverd/,
+  );
 });
 
 test('Dries Aerts finds the drain pipe to receive at Rijwoning Brugge (BC13)', async ({ page }) => {
@@ -501,13 +518,7 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
     'zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat',
   );
   // The plan has working days only; check the next one of today and tomorrow.
-  const weekday = (offset: number): number =>
-    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(
-      new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: 'Europe/Brussels' }).format(
-        new Date(Date.now() + offset * 86_400_000),
-      ),
-    ) + 1;
-  const day = weekday(1) <= 5 ? 1 : weekday(0) <= 5 ? 0 : null;
+  const day = workday(1) ? 1 : workday(0) ? 0 : null;
   test.skip(day === null, 'Neither today nor tomorrow is a working day.');
   if (day === 0) await section.getByRole('button', { name: 'Vandaag' }).click();
   // Appartementen Mechelen has no declaration of works: a gap, with the site page to record it.
@@ -523,7 +534,7 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   await expect(replacement).toHaveCount(1);
   await expect(replacement).toContainText('van Wout De Smet op Werf Breda');
   // From Tuesday to Thursday the posted roofer, with no Limosa recorded, is a question.
-  const checked = weekday(day ?? 0);
+  const checked = isoWeekday(brusselsDate(day ?? 0));
   if (checked >= 2 && checked <= 4) {
     const roofer = section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' });
     await expect(roofer).toContainText('Niet beslist');
@@ -559,13 +570,7 @@ test('Kevin Vermeulen reads which planned workers belong to another company (BC2
 test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)', async ({
   page,
 }) => {
-  const weekday = (offset: number): number =>
-    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(
-      new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: 'Europe/Brussels' }).format(
-        new Date(Date.now() + offset * 86_400_000),
-      ),
-    ) + 1;
-  const day = weekday(1) <= 5 ? 1 : weekday(0) <= 5 ? 0 : null;
+  const day = workday(1) ? 1 : workday(0) ? 0 : null;
   test.skip(day === null, 'Neither today nor tomorrow is a working day.');
   await signInAs(page, 'Tom Wouters');
   const count = page.getByRole('status').filter({ hasText: 'Nog niet klaar om te starten:' });
@@ -747,4 +752,21 @@ test('Kevin Vermeulen finds the company choices under Settings, one changed from
   const counting = page.getByRole('region', { name: /één enkel onderaannemer/ });
   await expect(counting.getByRole('radio', { name: /op elk niveau/ })).toBeChecked();
   await expect(counting).toContainText('Nog niet gewijzigd');
+});
+
+test('Kevin Vermeulen reads which gas papers the flats’ region asks', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/sites');
+  const flats = page
+    .locator('section[aria-labelledby="projects-heading"]')
+    .getByRole('listitem')
+    .filter({ hasText: 'Nieuwbouw appartementen' })
+    .first();
+  await flats.getByText('Attesten en waarborgen').click();
+  await expect(flats.locator('[data-electrical]')).toContainText('erkend organisme');
+  await expect(flats.locator('[data-energy]')).toContainText('startverklaring');
+  const gas = flats.locator('[data-gas]');
+  await expect(gas).toContainText('Vlaanderen');
+  await expect(gas).toContainText('art. 72');
+  await expect(gas).not.toContainText('Wallonië');
 });

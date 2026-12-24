@@ -40,6 +40,7 @@ import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
 import type { PhotoDeps } from './photos';
 import type { StoredObject } from './ports';
+import type { OrderInvoice, PurchaseInvoiceStore } from './purchase-invoices';
 import type { RetentionStore } from './retention-ports';
 import { fail, ok, type Result } from './result';
 import { today } from './sites';
@@ -253,6 +254,7 @@ export interface PurchaseStore {
 
 export interface PurchaseDeps extends PhotoDeps {
   readonly purchases: PurchaseStore;
+  readonly purchaseInvoices: Pick<PurchaseInvoiceStore, 'ofOrders'>;
   readonly retention: Pick<RetentionStore, 'getPolicy'>;
 }
 
@@ -324,7 +326,11 @@ function requestView(row: PurchaseRequestRow, actor: Actor): PurchaseRequestView
  * An order as this reader may see it. Prices only for an administrator; names, notes and reasons
  * only for the office (`office`), with a worker's own deliveries complete.
  */
-function orderView(row: PurchaseOrderRow, actor: Actor, office: boolean): PurchaseOrderView {
+export function purchaseOrderView(
+  row: PurchaseOrderRow,
+  actor: Actor,
+  office: boolean,
+): PurchaseOrderView {
   const prices = hasPermission(actor.role, 'sites:manage');
   return {
     id: row.id,
@@ -396,6 +402,8 @@ export interface PurchaseList {
   readonly complete: boolean;
   readonly requests: readonly PurchaseRequestView[];
   readonly orders: readonly PurchaseOrderView[];
+  /** The invoices matched to these orders; for an administrator only, empty for others. */
+  readonly invoices: readonly OrderInvoice[];
 }
 
 /**
@@ -424,7 +432,7 @@ export async function listPurchases(
     sites = [site.id];
   }
   if (sites !== 'all' && sites.length === 0)
-    return ok({ from, to, complete: true, requests: [], orders: [] });
+    return ok({ from, to, complete: true, requests: [], orders: [], invoices: [] });
   const timeZone = await deps.companyTimeZone();
   const start = startOfLocalDay(from, timeZone);
   const end = startOfLocalDay(addDays(to, 1), timeZone);
@@ -432,12 +440,16 @@ export async function listPurchases(
     deps.purchases.listRequests(sites, start, end, PURCHASES_PER_LIST + 1),
     deps.purchases.listOrders(sites, start, end, { from, to }, PURCHASES_PER_LIST + 1),
   ]);
+  const listed = orders.slice(0, PURCHASES_PER_LIST);
   return ok({
     from,
     to,
     complete: requests.length <= PURCHASES_PER_LIST && orders.length <= PURCHASES_PER_LIST,
     requests: requests.slice(0, PURCHASES_PER_LIST).map((row) => requestView(row, actor)),
-    orders: orders.slice(0, PURCHASES_PER_LIST).map((row) => orderView(row, actor, true)),
+    orders: listed.map((row) => purchaseOrderView(row, actor, true)),
+    invoices: isAdmin(actor)
+      ? await deps.purchaseInvoices.ofOrders(listed.map((row) => row.id))
+      : [],
   });
 }
 
@@ -455,7 +467,7 @@ export async function expectedOrders(
     office === 'all' ? 'all' : await deps.store.worksiteIdsForUser(actor.userId, await today(deps));
   if (sites !== 'all' && sites.length === 0) return ok([]);
   const rows = await deps.purchases.listExpected(sites, PURCHASES_PER_LIST);
-  return ok(rows.map((row) => orderView(row, actor, inScope(office, row.worksiteId))));
+  return ok(rows.map((row) => purchaseOrderView(row, actor, inScope(office, row.worksiteId))));
 }
 
 /** The site if it is active; the work order must be on it. */
@@ -591,7 +603,7 @@ export async function createPurchaseOrder(
     const existing = await deps.purchases.getOrder(id);
     if (existing === null) return null;
     return existing.orderedBy === actor.userId && existing.requestSha256 === requestSha256
-      ? ok({ order: orderView(existing, actor, true), replayed: true })
+      ? ok({ order: purchaseOrderView(existing, actor, true), replayed: true })
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
   };
   const replayed = await replay();
@@ -626,7 +638,7 @@ export async function createPurchaseOrder(
   const stored = await deps.purchases.getOrder(id);
   return stored === null
     ? fail({ kind: 'not-found' })
-    : ok({ order: orderView(stored, actor, true), replayed: false });
+    : ok({ order: purchaseOrderView(stored, actor, true), replayed: false });
 }
 
 /**
@@ -651,7 +663,7 @@ export async function changePurchaseOrder(
   const to = ({ close: 'closed', reopen: 'ordered', cancel: 'cancelled' } as const)[action];
   const reason = action === 'reopen' ? null : read.value.reason;
   if (row.state === to && row.reason === reason && row.version === version + 1)
-    return ok({ order: orderView(row, actor, true), replayed: true });
+    return ok({ order: purchaseOrderView(row, actor, true), replayed: true });
   if (row.version !== version) return fail({ kind: 'conflict', reason: 'version-mismatch' });
   if (action === 'reopen' ? row.state !== 'closed' : row.state !== 'ordered')
     return fail({ kind: 'conflict', reason: 'already-decided' });
@@ -662,7 +674,7 @@ export async function changePurchaseOrder(
   const stored = await deps.purchases.getOrder(id);
   return stored === null
     ? fail({ kind: 'not-found' })
-    : ok({ order: orderView(stored, actor, true), replayed: false });
+    : ok({ order: purchaseOrderView(stored, actor, true), replayed: false });
 }
 
 export interface DeliveryImage {
@@ -720,7 +732,7 @@ export async function recordDelivery(
     const order = await deps.purchases.getOrder(orderId);
     if (order === null) return fail({ kind: 'not-found' });
     const office = inScope(await officeScope(deps, actor), order.worksiteId);
-    return ok({ order: orderView(order, actor, office), replayed });
+    return ok({ order: purchaseOrderView(order, actor, office), replayed });
   };
   const replay = async (): Promise<Result<{
     order: PurchaseOrderView;
@@ -821,7 +833,7 @@ export async function withdrawDelivery(
   const order = await deps.purchases.getOrder(delivery.orderId);
   return order === null
     ? fail({ kind: 'not-found' })
-    : ok({ order: orderView(order, actor, office), replayed });
+    : ok({ order: purchaseOrderView(order, actor, office), replayed });
 }
 
 /** The photo of a delivery note: whoever recorded it, the site's supervisor or an administrator. */

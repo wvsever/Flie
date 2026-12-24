@@ -24,6 +24,11 @@ export const LISTED = [
   'demolition',
 ] as const;
 type ListedKind = (typeof LISTED)[number];
+/** The regions whose papers the card explains, in the order the screen lists them. */
+const REGIONS = ['flanders', 'wallonia', 'brussels'] as const;
+type Region = (typeof REGIONS)[number];
+/** What the card on the electrical check says, in reading order. */
+const ELECTRICAL_PARTS = ['before', 'change', 'papers', 'faults', 'site', 'again'] as const;
 export type CertificateKind = ListedKind | 'warranty' | 'other';
 
 export interface ProjectCertificate {
@@ -141,6 +146,41 @@ interface Line {
             </li>
           }
         </ul>
+        @if (electrical()) {
+          <div class="small" data-electrical>
+            <strong>{{ i18n.t('certificates.electrical.title') }}</strong>
+            <ul>
+              @for (part of electricalParts; track part) {
+                <li>{{ i18n.t(electricalKey(part)) }}</li>
+              }
+            </ul>
+            <p class="muted">{{ i18n.t('certificates.electrical.note') }}</p>
+          </div>
+        }
+        @if (gas(); as regions) {
+          <div class="small" data-gas>
+            <strong>{{ i18n.t('certificates.gas.title') }}</strong>
+            @for (region of regions; track region) {
+              <p>
+                {{ i18n.t(gasKey(region)) }}
+                <span class="muted">{{ i18n.t(gasSource(region)) }}</span>
+              </p>
+            }
+            <p class="muted">{{ i18n.t('certificates.gas.note') }}</p>
+          </div>
+        }
+        @if (energy(); as regions) {
+          <div class="small" data-energy>
+            <strong>{{ i18n.t('certificates.energy.title') }}</strong>
+            @for (region of regions; track region) {
+              <p>
+                {{ i18n.t(energyKey(region)) }}
+                <span class="muted">{{ i18n.t(energySource(region)) }}</span>
+              </p>
+            }
+            <p class="muted">{{ i18n.t('certificates.energy.note') }}</p>
+          </div>
+        }
         @if (editing(); as kind) {
           <form (submit)="$event.preventDefault(); save(kind)">
             <strong class="small">{{ i18n.t(kindKey(kind)) }}</strong>
@@ -213,6 +253,34 @@ export class ProjectCertificates {
   readonly project = input.required<Project>();
   /** Null until read. */
   protected readonly stored = signal<readonly ProjectCertificate[] | null>(null);
+  private readonly gasRegions = signal<readonly Region[]>([]);
+  private readonly energyRegions = signal<readonly Region[]>([]);
+  /** The same for energy performance, unless the project has no such declaration. */
+  protected readonly energy = computed(() => {
+    const none = (this.stored() ?? []).some(
+      (line) => line.kind === 'energy-performance' && line.state === 'not-applicable',
+    );
+    const shown = REGIONS.filter((region) => this.energyRegions().includes(region));
+    return shown.length === 0 || none ? null : shown;
+  });
+  private readonly electricalCheck = signal(false);
+  protected readonly electricalParts = ELECTRICAL_PARTS;
+  /** Shown when the server says so, unless the project has no electrical inspection. */
+  protected readonly electrical = computed(
+    () =>
+      this.electricalCheck() &&
+      !(this.stored() ?? []).some(
+        (line) => line.kind === 'electrical-inspection' && line.state === 'not-applicable',
+      ),
+  );
+  /** The regions to explain, or null: the company left them off, or the project has no gas. */
+  protected readonly gas = computed(() => {
+    const none = (this.stored() ?? []).filter(
+      (line) => line.kind.startsWith('gas-') && line.state === 'not-applicable',
+    );
+    const shown = REGIONS.filter((region) => this.gasRegions().includes(region));
+    return shown.length === 0 || none.length === 2 ? null : shown;
+  });
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
   protected readonly busy = signal(false);
   protected readonly editing = signal<CertificateKind | null>(null);
@@ -253,6 +321,26 @@ export class ProjectCertificates {
 
   protected kindKey(kind: CertificateKind): MessageKey {
     return `certificates.kind.${kind}`;
+  }
+
+  protected electricalKey(part: (typeof ELECTRICAL_PARTS)[number]): MessageKey {
+    return `certificates.electrical.${part}`;
+  }
+
+  protected energyKey(region: Region): MessageKey {
+    return `certificates.energy.${region}`;
+  }
+
+  protected energySource(region: Region): MessageKey {
+    return `certificates.energy.${region}.source`;
+  }
+
+  protected gasKey(region: Region): MessageKey {
+    return `certificates.gas.${region}`;
+  }
+
+  protected gasSource(region: Region): MessageKey {
+    return `certificates.gas.${region}.source`;
   }
 
   protected name(line: Pick<Line, 'kind' | 'stored'>): string {
@@ -363,10 +451,16 @@ export class ProjectCertificates {
 
   private async load(): Promise<void> {
     try {
-      const { certificates } = await this.api.get<{ certificates: ProjectCertificate[] }>(
-        `/projects/${this.project().id}/certificates`,
-      );
-      this.stored.set(certificates);
+      const answer = await this.api.get<{
+        certificates: ProjectCertificate[];
+        gasRegions?: readonly Region[];
+        energyRegions?: readonly Region[];
+        electricalCheck?: boolean;
+      }>(`/projects/${this.project().id}/certificates`);
+      this.gasRegions.set(answer.gasRegions ?? []);
+      this.energyRegions.set(answer.energyRegions ?? []);
+      this.electricalCheck.set(answer.electricalCheck === true);
+      this.stored.set(answer.certificates);
     } catch (error: unknown) {
       this.loaded = false;
       this.fail(error);

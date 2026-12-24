@@ -73,7 +73,15 @@ describe('SiteDiary (BC7)', () => {
       '/api/v1/purchases?from=2026-06-01&to=2026-06-01&worksiteId=s1',
     );
     if (orders === null) purchases.flush({ status: 404 }, { status: 404, statusText: 'Not Found' });
-    else purchases.flush({ from: DAY.date, to: DAY.date, complete: true, requests: [], orders });
+    else
+      purchases.flush({
+        from: DAY.date,
+        to: DAY.date,
+        complete: true,
+        requests: [],
+        orders,
+        invoices: [],
+      });
     await settle(fixture);
     root = fixture.nativeElement as HTMLElement;
   }

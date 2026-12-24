@@ -13,8 +13,10 @@ import { I18n } from '../i18n/i18n.service';
 import { hoursAndMinutes, monthPeriod } from '../shared/payroll';
 import { localToday } from '../shared/today';
 import {
+  absenceDays,
   lostDays,
   STOP_WEATHER,
+  type AbsenceDay,
   type LostDay,
   type StopWeather,
   type WeatherStop,
@@ -24,6 +26,8 @@ interface WorkerMonth {
   readonly workerId: string;
   readonly workerName: string;
   readonly days: readonly LostDay[];
+  /** Whole days not worked, told not to come or unable to start; they add no hours. */
+  readonly absences: readonly AbsenceDay[];
   readonly minutes: number;
   /** Minutes per weather; a day with two kinds counts under the first stop's. */
   readonly byWeather: readonly { readonly weather: StopWeather; readonly minutes: number }[];
@@ -32,7 +36,8 @@ interface WorkerMonth {
 /**
  * The hours lost to weather stops in a month, per worker (BC6, ADR 0091), for administrators and
  * whoever fills in the month's papers. Worked out in the browser from the recorded stops. These
- * are days that started and were then stopped; nothing here is sent to the RVA or the fund.
+ * are days that started and were then stopped; whole days not worked are listed apart, while the
+ * company records them. Nothing here is sent to the RVA or the fund.
  */
 @Component({
   selector: 'flie-weather-month',
@@ -61,17 +66,26 @@ interface WorkerMonth {
         @for (worker of workers(); track worker.workerId) {
           <section class="card" [attr.aria-labelledby]="'weather-' + worker.workerId">
             <h2 [id]="'weather-' + worker.workerId">{{ worker.workerName }}</h2>
-            <p>
-              <strong>{{ i18n.t('weatherMonth.total', { hours: hours(worker.minutes) }) }}</strong>
-              @for (part of worker.byWeather; track part.weather) {
-                · {{ i18n.t(weatherKey(part.weather)) }} {{ hours(part.minutes) }}
-              }
-            </p>
+            @if (worker.days.length > 0) {
+              <p>
+                <strong>{{
+                  i18n.t('weatherMonth.total', { hours: hours(worker.minutes) })
+                }}</strong>
+                @for (part of worker.byWeather; track part.weather) {
+                  · {{ i18n.t(weatherKey(part.weather)) }} {{ hours(part.minutes) }}
+                }
+              </p>
+            }
             <ul>
               @for (day of worker.days; track day.date) {
                 <li>
                   {{ i18n.formatLocalDate(day.date) }}, {{ day.siteLabels.join(', ') }}:
                   {{ dayText(day) }}
+                </li>
+              }
+              @for (day of worker.absences; track $index) {
+                <li>
+                  {{ i18n.formatLocalDate(day.date) }}, {{ day.siteLabel }}: {{ absenceText(day) }}
                 </li>
               }
             </ul>
@@ -98,18 +112,27 @@ export class WeatherMonth implements OnInit {
     const byWorker = new Map<string, LostDay[]>();
     for (const day of days)
       byWorker.set(day.workerId, [...(byWorker.get(day.workerId) ?? []), day]);
-    return [...byWorker.entries()].map(([workerId, list]) => ({
-      workerId,
-      workerName: list[0]?.workerName ?? '',
-      days: list,
-      minutes: list.reduce((sum, day) => sum + day.lost.lostMinutes, 0),
-      byWeather: STOP_WEATHER.flatMap((weather) => {
-        const minutes = list
-          .filter((day) => day.weather[0] === weather)
-          .reduce((sum, day) => sum + day.lost.lostMinutes, 0);
-        return minutes > 0 ? [{ weather, minutes }] : [];
-      }),
-    }));
+    const absences = absenceDays(this.stops() ?? []);
+    const names = new Map([...days, ...absences].map((day) => [day.workerId, day.workerName]));
+    const people = [...names].sort(
+      ([a, nameA], [b, nameB]) => nameA.localeCompare(nameB) || a.localeCompare(b),
+    );
+    return people.map(([workerId, workerName]) => {
+      const list = byWorker.get(workerId) ?? [];
+      return {
+        workerId,
+        workerName,
+        days: list,
+        absences: absences.filter((day) => day.workerId === workerId),
+        minutes: list.reduce((sum, day) => sum + day.lost.lostMinutes, 0),
+        byWeather: STOP_WEATHER.flatMap((weather) => {
+          const minutes = list
+            .filter((day) => day.weather[0] === weather)
+            .reduce((sum, day) => sum + day.lost.lostMinutes, 0);
+          return minutes > 0 ? [{ weather, minutes }] : [];
+        }),
+      };
+    });
   });
 
   ngOnInit(): void {
@@ -142,6 +165,18 @@ export class WeatherMonth implements OnInit {
 
   protected weatherKey(weather: StopWeather): `diary.weather.${StopWeather}` {
     return `diary.weather.${weather}`;
+  }
+
+  protected absenceText({ kind, weather, planned, worked }: AbsenceDay): string {
+    const times = planned.map((range) => `${range.startsAt}–${range.endsAt}`).join(', ');
+    return [
+      this.i18n.t(this.weatherKey(weather)),
+      this.i18n.t(`weatherStop.day.${kind}`),
+      times === ''
+        ? this.i18n.t('weatherStop.notPlanned')
+        : this.i18n.t('weatherStop.planned', { times }),
+      ...(worked ? [this.i18n.t('weatherStop.absentWorked')] : []),
+    ].join(', ');
   }
 
   protected dayText({ weather, lost }: LostDay): string {

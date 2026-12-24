@@ -23,7 +23,7 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     fixture = TestBed.createComponent(SiteRegionalRules);
     reported = [];
     fixture.componentInstance.shownRules.subscribe((rules) => (reported = rules));
-    fixture.componentRef.setInput('site', { id: 's1', region, state });
+    fixture.componentRef.setInput('site', { id: 's1', region, country: 'BE', state });
     fixture.detectChanges();
   }
 
@@ -60,6 +60,12 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
       ['in total at most 400 m³', 'within eight working days', 'at most 20 m³', '(art. 28)'],
     ],
     [
+      'flanders',
+      'flemish-soil',
+      'Excavated soil (Flanders)',
+      ['within five working days', 'below 3.5 tonnes', 'Less than 250 m³', '(art. 174/1)'],
+    ],
+    [
       'brussels',
       'brussels-soil',
       'Excavated soil (Brussels)',
@@ -73,6 +79,118 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     for (const part of [...parts, 'Not validated by a specialist'])
       expect(root().textContent).toContain(part);
     expect(root().querySelector('input, button, form, select')).toBeNull();
+  });
+
+  it('shows the Flemish crusher rules: when a notification is enough, and the working hours', async () => {
+    render('flanders');
+    http.expectOne(URL).flush({ rules: ['flemish-crusher'] });
+    await settle(fixture);
+    expect(headings()).toEqual(['Rubble crusher on site (Flanders)']);
+    for (const part of [
+      'at least half of the material',
+      'at most 1,000 m from the road works',
+      'between 19:00 and 7:00',
+      'sixty working days',
+      '(art. 5.2.2.4bis.6)',
+      'within thirty days',
+      'Not validated by a specialist',
+    ])
+      expect(root().textContent).toContain(part);
+    expect(root().querySelector('input, button, form, select')).toBeNull();
+  });
+
+  it('shows the Brussels waste rules: carrying it yourself, and what the office keeps', async () => {
+    render('brussels');
+    http.expectOne(URL).flush({ rules: ['brussels-waste'] });
+    await settle(fixture);
+    expect(headings()).toEqual(['Construction waste (Brussels)']);
+    for (const part of [
+      'Always keep hazardous waste apart',
+      'up to 500 kg',
+      'signed before you drive',
+      'at least five years',
+      '(art. 1.6, § 4)',
+      'Not validated by a specialist',
+    ])
+      expect(root().textContent).toContain(part);
+    expect(root().querySelector('input, button, form, select')).toBeNull();
+  });
+
+  for (const [region, rule, title, parts] of [
+    [
+      'flanders',
+      'flemish-waste',
+      'Construction waste (Flanders)',
+      ['From 1 January 2027 also glass wool', '40 m² at most', '(art. 4.3.2, § 5)', 'every month'],
+    ],
+    [
+      'wallonia',
+      'walloon-waste',
+      'Construction waste (Wallonia)',
+      ['Never mix hazardous waste', 'within two working days', '250 kg a month', '(art. 35)'],
+    ],
+  ] as const) {
+    it(`shows the waste rules of ${region}`, async () => {
+      render(region);
+      http.expectOne(URL).flush({ rules: [rule] });
+      await settle(fixture);
+      expect(headings()).toEqual([title]);
+      for (const part of [...parts, 'Not validated by a specialist'])
+        expect(root().textContent).toContain(part);
+      expect(root().textContent).not.toContain('Brudalex');
+      expect(root().querySelector('input, button, form, select')).toBeNull();
+    });
+  }
+
+  for (const [region, title, parts] of [
+    [
+      'flanders',
+      'Archaeological finds (Flanders)',
+      ['within three days', 'until the tenth day', '(art. 5.1.4)', 'from the 31st day'],
+    ],
+    [
+      'brussels',
+      'Archaeological finds (Brussels)',
+      ['to the owner of the site and to the Region', 'twenty-one working days', '(art. 246, § 3)'],
+    ],
+    [
+      'wallonia',
+      'Archaeological finds (Wallonia)',
+      ['within three working days to the municipality', 'fifteenth day', 'at most sixty days'],
+    ],
+  ] as const) {
+    it(`shows what ${region} asks after an archaeological find`, async () => {
+      render(region);
+      http.expectOne(URL).flush({ rules: ['finds'] });
+      await settle(fixture);
+      expect(headings()).toEqual([title]);
+      for (const part of [...parts, 'Stop at that spot', 'Not validated by a specialist'])
+        expect(root().textContent).toContain(part);
+      expect(root().querySelector('input, button, form, select')).toBeNull();
+    });
+  }
+
+  it('shows the asbestos rules without a region, and nothing on a site abroad', async () => {
+    render(null);
+    http.expectOne(URL).flush({ rules: ['asbestos'] });
+    await settle(fixture);
+    expect(headings()).toEqual(['Asbestos before and during works']);
+    for (const part of [
+      'You may not start without them',
+      'Tell the customer at once',
+      'at least 15 calendar days before',
+      '(art. VI.3-10, § 2)',
+      'Not validated by a specialist',
+    ])
+      expect(root().textContent).toContain(part);
+    fixture.componentRef.setInput('site', {
+      id: 's1',
+      region: null,
+      country: 'NL',
+      state: 'active',
+    });
+    await settle(fixture);
+    expect(headings()).toEqual([]);
   });
 
   it('shows no rule of another region when the answer cannot be read', async () => {
@@ -97,7 +215,6 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
   });
 
   it.each<[SiteRegion | null, Worksite['state']]>([
-    [null, 'active'],
     ['flanders', 'archived'],
     ['wallonia', 'archived'],
   ])('asks and shows nothing for region %s, %s', (region, state) => {

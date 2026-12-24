@@ -54,6 +54,11 @@
 | [EV-3ae2d9cf-b566-4194-9f7a-dce8819ba616](evidence/ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616.md#ev-3ae2d9cf-b566-4194-9f7a-dce8819ba616) | Asking RSZ's withholding service about one company (BC34) |
 | [EV-146c5ffe-f84f-45ee-821e-f639e8f95d57](evidence/ev-146c5ffe-f84f-45ee-821e-f639e8f95d57.md#ev-146c5ffe-f84f-45ee-821e-f639e8f95d57) | Public works contracts, claims and periods (BC25) |
 | [EV-b4d54f32-9104-4c63-807d-d9e6101b3d75](evidence/ev-b4d54f32-9104-4c63-807d-d9e6101b3d75.md#ev-b4d54f32-9104-4c63-807d-d9e6101b3d75) | A public claim's detailed statement and the contract reference on the e-invoice (BC25) |
+| [EV-83c8b062-26fe-4d18-a746-d7673f54d42e](evidence/ev-83c8b062-26fe-4d18-a746-d7673f54d42e.md#ev-83c8b062-26fe-4d18-a746-d7673f54d42e) | The withholding service's debts in the proposed withholding (BC34) |
+| [EV-5e2ec53e-d679-41a4-aacd-fffaa6c37aef](evidence/ev-5e2ec53e-d679-41a4-aacd-fffaa6c37aef.md#ev-5e2ec53e-d679-41a4-aacd-fffaa6c37aef) | Subcontractors for a public site's supervisor, and the recognition reminder (BC31) |
+| [EV-fc700b53-3696-43d4-981c-07ad6a985d21](evidence/ev-fc700b53-3696-43d4-981c-07ad6a985d21.md#ev-fc700b53-3696-43d4-981c-07ad6a985d21) | Excavated soil in Flanders as a regional rule (BC39) |
+| [EV-724e4721-7b7f-4765-b0b8-b6c94108ea5b](evidence/ev-724e4721-7b7f-4765-b0b8-b6c94108ea5b.md#ev-724e4721-7b7f-4765-b0b8-b6c94108ea5b) | The sector's supplements and allowances (BC35) |
+| [EV-c5ba79d1-48e1-4e29-a37a-b42c17d182f0](evidence/ev-c5ba79d1-48e1-4e29-a37a-b42c17d182f0.md#ev-c5ba79d1-48e1-4e29-a37a-b42c17d182f0) | A rubble crusher on a Flemish site as a regional rule (BC39) |
 | [EV-4d9b8a71-15a6-419d-831d-3748b9b9e79c](evidence/ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c.md#ev-4d9b8a71-15a6-419d-831d-3748b9b9e79c) | Contractor recognition and the chain (BC31) |
 | [EV-2fdf8acb-2480-4115-b7bf-80aa08ce066c](evidence/ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c.md#ev-2fdf8acb-2480-4115-b7bf-80aa08ce066c) | References to prevention documents (BC37) |
 | [EV-8bf37272-f7d0-43d0-ae76-0081edb9f958](evidence/ev-8bf37272-f7d0-43d0-ae76-0081edb9f958.md#ev-8bf37272-f7d0-43d0-ae76-0081edb9f958) | Cold and heat tick list in the site diary (BC37) |
@@ -70,8 +75,18 @@
 | [EV-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140](evidence/ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140.md#ev-0ffa0e23-20ab-49b5-9c0b-7a2be0c0d140) | Weather stops and the hours lost (BC6) |
 | [EV-cafc07b1-e0f5-4dea-ac37-82df686bfcca](evidence/ev-cafc07b1-e0f5-4dea-ac37-82df686bfcca.md#ev-cafc07b1-e0f5-4dea-ac37-82df686bfcca) | Weekend-work letters and notes from the plan (BC22) |
 | [EV-a25e5867-0742-4cb4-8672-6d2813033d4c](evidence/ev-a25e5867-0742-4cb4-8672-6d2813033d4c.md#ev-a25e5867-0742-4cb4-8672-6d2813033d4c) | Purchase requests, orders and deliveries (BC13) |
+| [EV-93213e34-99ca-4b43-86f7-9a3d72e6c015](evidence/ev-93213e34-99ca-4b43-86f7-9a3d72e6c015.md#ev-93213e34-99ca-4b43-86f7-9a3d72e6c015) | A received invoice against its order (BC13) |
 | [EV-12622b48-a8cd-4b67-a1cd-3fb171fb511c](evidence/ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c.md#ev-12622b48-a8cd-4b67-a1cd-3fb171fb511c) | Flemish statement and documents per direct contract (BC36 with BC4) |
 | [EV-78c1a700-cb82-4e6a-92ca-92f779da7a26](evidence/ev-78c1a700-cb82-4e6a-92ca-92f779da7a26.md#ev-78c1a700-cb82-4e6a-92ca-92f779da7a26) | The day a Limosa receipt was seen, as a company choice (BC36 with BC4) |
 | [EV-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c](evidence/ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c.md#ev-0e1829c9-ed06-4c37-9da2-db4e6ae04f1c) | GIPOD on Flemish permits and the lines on signs for the crew (BC16) |
 | [EV-9dd805c8-1548-4c9c-b71d-fc2876b0d50b](evidence/ev-9dd805c8-1548-4c9c-b71d-fc2876b0d50b.md#ev-9dd805c8-1548-4c9c-b71d-fc2876b0d50b) | Renovation premium sheet per invoice (BC17) |
 | [EV-a17b6e7d-2985-4845-9c0a-542724ecb96b](evidence/ev-a17b6e7d-2985-4845-9c0a-542724ecb96b.md#ev-a17b6e7d-2985-4845-9c0a-542724ecb96b) | Excavated soil in Wallonia and Brussels as regional rules (BC39) |
+| [EV-1fc94f86-a987-4e8d-9c75-71a367fba11f](evidence/ev-1fc94f86-a987-4e8d-9c75-71a367fba11f.md#ev-1fc94f86-a987-4e8d-9c75-71a367fba11f) | BillRetainment qualification run (BC34) |
+| [EV-f03c1a95-7d47-4f8a-ba81-ae53d7dc0f13](evidence/ev-f03c1a95-7d47-4f8a-ba81-ae53d7dc0f13.md#ev-f03c1a95-7d47-4f8a-ba81-ae53d7dc0f13) | Papers for a new gas installation per region (BC40) |
+| [EV-096f1a4d-2f6d-476f-8569-a941406261da](evidence/ev-096f1a4d-2f6d-476f-8569-a941406261da.md#ev-096f1a4d-2f6d-476f-8569-a941406261da) | Asbestos before and during works on a site (BC39) |
+| [EV-530a3197-7ec5-4b81-a6a6-290221e34646](evidence/ev-530a3197-7ec5-4b81-a6a6-290221e34646.md#ev-530a3197-7ec5-4b81-a6a6-290221e34646) | The check of an electrical installation beside a project's certificates (BC40) |
+| [EV-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8](evidence/ev-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8.md#ev-7a00ed99-1fd8-4e90-bb46-baf8b347d9b8) | Construction waste on a Brussels site (BC39) |
+| [EV-374d7e20-e683-48bd-9a6e-3f11ba597596](evidence/ev-374d7e20-e683-48bd-9a6e-3f11ba597596.md#ev-374d7e20-e683-48bd-9a6e-3f11ba597596) | Papers for the energy performance declaration per region (BC40) |
+| [EV-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3](evidence/ev-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3.md#ev-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3) | The Flemish chain check on the ready-to-start check, as a company choice (BC36 with BC4) |
+| [EV-7b0e3ea6-e481-4c9f-94b3-a621d3912d14](evidence/ev-7b0e3ea6-e481-4c9f-94b3-a621d3912d14.md#ev-7b0e3ea6-e481-4c9f-94b3-a621d3912d14) | What to do with an archaeological find, per region (BC39) |
+| [EV-212749c0-9037-439a-8f24-69bb96d7a2d7](evidence/ev-212749c0-9037-439a-8f24-69bb96d7a2d7.md#ev-212749c0-9037-439a-8f24-69bb96d7a2d7) | Construction waste in Flanders and Wallonia as advice on a site (BC39) |

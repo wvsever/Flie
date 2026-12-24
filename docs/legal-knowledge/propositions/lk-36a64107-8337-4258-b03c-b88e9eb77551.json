@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-36a64107-8337-4258-b03c-b88e9eb77551",
   "kind": "obligation",
   "title": "Royal decree 11 February 2014 art. 7, 1° to 3°: identifiers in each presence registration",
@@ -419,6 +419,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "CIAO_32 Termijn voor ontvangst van de registratie"
+    },
+    {
+      "id": "e42",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "sourceSha256": "e80c0ef0262570f626686be1bd681734a2102d9bd47d7404c6ed3c59e127b29b",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Treden in werking op 1 januari 2027"
+    },
+    {
+      "id": "e43",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-47597634d45b168bbc6e784a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afdeling treedt in werking op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027"
+    },
+    {
+      "id": "e44",
+      "sourceId": "royal-decree-2014-02-11",
+      "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c",
+      "passageId": "p-e58022b4c58a122767dd15ac",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 1 april 2014"
+    },
+    {
+      "id": "e45",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-0a8f45901d2b6dd94223209b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<Ingevoegd bij W 2013-12-08/07, art. 8, 026; Inwerkingtreding : 01-04-2014>"
     }
   ],
   "actor": {
@@ -481,14 +521,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "461a71a31fb5e0581011879993f19e963ac2c7e65bd38a5ed59d3322d3e750fa",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 7 of the royal decree of 11 February 2014, arts. 3 and 8 of the amending decree of 16 September 2026, Programme Act art. 124 and Welfare Act art. 31ter, § 2 were read, with the RSZ pages, the leaflet and REST user guide 1.4 (marked as guidance) and the National Labour Council advice (not law); the identifiers and dates match the texts. It applies to the presence registration of a company's workers; the 1 January and 1 April 2027 start dates are conflict 1 of Q-e694eb3e, covered by owner decision D-e2e3ebc9."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e42", "e43", "e44", "e45"],
+      "note": "Start date that the text itself sets, or that Justel shows for it; the archived copy shows no later amendment for the quoted parts of Art. 3, Art. 8, Art. 124, Art. 129, Art. 7, Art. 31ter."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

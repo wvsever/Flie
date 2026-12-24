@@ -149,5 +149,22 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-b3c14420-5ab2-4d70-8cc5-0739087160c8"></a>[A register of equipment inspections, as a company choice](decisions/d-b3c14420-5ab2-4d70-8cc5-0739087160c8.md)
 - <a id="d-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91"></a>[A log of accidents and first aid, as a company choice](decisions/d-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91.md)
 - <a id="d-5afba837-6dcf-4cd2-a7db-bdd99e1ce606"></a>[BC13, first slice: purchase requests, orders and deliveries](decisions/d-5afba837-6dcf-4cd2-a7db-bdd99e1ce606.md)
+- <a id="d-a416634b-4e6f-4e5b-ac24-41f7df620258"></a>[BC13, second slice: a received invoice against its order](decisions/d-a416634b-4e6f-4e5b-ac24-41f7df620258.md)
 - <a id="d-4ee3c467-462d-4681-9ef7-06ae1665eaee"></a>[BC36 with BC4: the Flemish statement and documents, per direct contract](decisions/d-4ee3c467-462d-4681-9ef7-06ae1665eaee.md)
 - <a id="d-e7df486c-0a62-4385-8f93-bda674c0c838"></a>[BC17: a renovation premium sheet per invoice](decisions/d-e7df486c-0a62-4385-8f93-bda674c0c838.md)
+- <a id="d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915"></a>[BC36 with BC4: the owner accepts the Flemish chain check as a company setting](decisions/d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915.md)
+- <a id="d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18"></a>[Whole days not worked because of the weather become a company setting](decisions/d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18.md)
+
+## D-81b38daf-017a-4081-88eb-6cad2d4b34a9
+
+**One independent review is enough when only a sourced start date is added**
+
+**Status** — Accepted by the project owner on 23 December 2026 ("Yes, add start dates to propositions. It makes them easier to read and process."), in answer to the question whether one independent review is enough when only a sourced start date is added to an approved record.
+
+**Decision and reason** — A legal record whose text already met the full review gate keeps that result when a revision only adds a sourced start date and one separate Opus session passes the dated revision. The Factory rebuilds the earlier text and compares its digest. Default search hides records without a recorded start date, which covered 1,117 of the 1,139 approved P0 records.
+
+**Conditions** — End dates, repeals, intervals, transitional rules and any change to the text still need the full review. The reviewer may not have written or reviewed the earlier text or written the date. REJECTED records and runtime compliance rules are unaffected. Known risk: a wrong start date is seen by one reviewer instead of two.
+
+**Alternatives considered** — Two full reviews for every dated record; leaving the dates out.
+
+**Owning detail** — [ADR 0058](adr/0058-legal-review-factory.md#amendment--one-review-when-only-a-start-date-is-added-23-december-2026).

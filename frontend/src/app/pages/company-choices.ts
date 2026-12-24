@@ -38,7 +38,9 @@ export type ChoiceCard =
   | 'equipmentRegister'
   | 'accidentLog'
   | 'weatherList'
-  | 'limosaSeen';
+  | 'limosaSeen'
+  | 'chainCheck'
+  | 'weatherAbsences';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -132,8 +134,22 @@ export interface CompanyChoices {
   readonly weatherListActivity?: WeatherListActivity | null;
   /** Whether the day a Limosa receipt was seen is recorded; off by default. */
   readonly limosaSeen?: boolean;
+  /** Whether whole days not worked because of the weather are recorded (BC6); off by default. */
+  readonly weatherAbsences?: boolean;
   readonly regionalWalloonSoil?: boolean;
   readonly regionalBrusselsSoil?: boolean;
+  readonly regionalFlemishSoil?: boolean;
+  readonly regionalFlemishCrusher?: boolean;
+  readonly regionalGasProof?: boolean;
+  readonly federalAsbestos?: boolean;
+  readonly federalElectricalCheck?: boolean;
+  readonly regionalBrusselsWaste?: boolean;
+  readonly regionalFlemishWaste?: boolean;
+  readonly regionalWalloonWaste?: boolean;
+  readonly regionalFinds?: boolean;
+  readonly regionalEnergyPapers?: boolean;
+  /** Whether the ready-to-start check names the Flemish chain check; off by default. */
+  readonly chainCheck?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -187,6 +203,14 @@ const WEATHER_LIST: readonly Option<WeatherListActivity | null>[] = [
 const LIMOSA_SEEN: readonly Option<boolean>[] = [
   { value: false, label: 'choices.limosaSeen.off', isDefault: true },
   { value: true, label: 'choices.limosaSeen.on', isDefault: false },
+];
+const CHAIN_CHECK: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.chainCheck.off', isDefault: true },
+  { value: true, label: 'choices.chainCheck.on', isDefault: false },
+];
+const WEATHER_ABSENCES: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.weatherAbsences.off', isDefault: true },
+  { value: true, label: 'choices.weatherAbsences.on', isDefault: false },
 ];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
@@ -601,6 +625,96 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
                 />
                 <span>{{ i18n.t('choices.regional.brusselsSoil') }}</span>
               </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalFlemishSoil"
+                  [checked]="draftFlemishSoil()"
+                  (change)="draftFlemishSoil.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.flemishSoil') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalFlemishCrusher"
+                  [checked]="draftFlemishCrusher()"
+                  (change)="draftFlemishCrusher.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.flemishCrusher') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalBrusselsWaste"
+                  [checked]="draftBrusselsWaste()"
+                  (change)="draftBrusselsWaste.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.brusselsWaste') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalFlemishWaste"
+                  [checked]="draftFlemishWaste()"
+                  (change)="draftFlemishWaste.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.flemishWaste') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalWalloonWaste"
+                  [checked]="draftWalloonWaste()"
+                  (change)="draftWalloonWaste.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.walloonWaste') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalFinds"
+                  [checked]="draftFinds()"
+                  (change)="draftFinds.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.finds') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalGasProof"
+                  [checked]="draftGasProof()"
+                  (change)="draftGasProof.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.gasProof') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalEnergyPapers"
+                  [checked]="draftEnergyPapers()"
+                  (change)="draftEnergyPapers.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.energyPapers') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="federalAsbestos"
+                  [checked]="draftAsbestos()"
+                  (change)="draftAsbestos.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.asbestos') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="federalElectricalCheck"
+                  [checked]="draftElectrical()"
+                  (change)="draftElectrical.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.electrical') }}</span>
+              </label>
             </fieldset>
             <p class="muted small">{{ i18n.t('choices.regional.note') }}</p>
             <p class="muted small" data-changed>{{ changed('regionalRules') }}</p>
@@ -835,6 +949,68 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('limosaSeen') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-chain-check">
+            <h2 id="choice-chain-check">{{ i18n.t('choices.chainCheck.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.chainCheck.question') }}</legend>
+              @for (option of chainCheck; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="chainCheck"
+                    [value]="option.value"
+                    [checked]="draftChainCheck() === option.value"
+                    (change)="draftChainCheck.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.chainCheck.shown') }}</dt>
+              <dd>{{ i18n.t('choices.chainCheck.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.chainCheck.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('chainCheck') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-weather-absences">
+            <h2 id="choice-weather-absences">{{ i18n.t('choices.weatherAbsences.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.weatherAbsences.question') }}</legend>
+              @for (option of weatherAbsences; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="weatherAbsences"
+                    [value]="option.value"
+                    [checked]="draftWeatherAbsences() === option.value"
+                    (change)="draftWeatherAbsences.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+              <dd>{{ i18n.t('choices.weatherAbsences.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.weatherAbsences.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('weatherAbsences') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -906,6 +1082,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly plansNote = PLANS_NOTE;
   protected readonly weatherList = WEATHER_LIST;
   protected readonly limosaSeen = LIMOSA_SEEN;
+  protected readonly chainCheck = CHAIN_CHECK;
+  protected readonly weatherAbsences = WEATHER_ABSENCES;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -922,6 +1100,16 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftDewatering = signal(false);
   protected readonly draftWalloonSoil = signal(false);
   protected readonly draftBrusselsSoil = signal(false);
+  protected readonly draftFlemishSoil = signal(false);
+  protected readonly draftFlemishCrusher = signal(false);
+  protected readonly draftGasProof = signal(false);
+  protected readonly draftAsbestos = signal(false);
+  protected readonly draftElectrical = signal(false);
+  protected readonly draftBrusselsWaste = signal(false);
+  protected readonly draftFlemishWaste = signal(false);
+  protected readonly draftWalloonWaste = signal(false);
+  protected readonly draftFinds = signal(false);
+  protected readonly draftEnergyPapers = signal(false);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
   protected readonly draftNoticeAdvice = signal<ChoiceAdvice | null>(null);
   protected readonly draftPlansNote = signal(true);
@@ -930,6 +1118,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftAccidentYears = signal(10);
   protected readonly draftWeatherList = signal<WeatherListActivity | null>(null);
   protected readonly draftLimosaSeen = signal(false);
+  protected readonly draftChainCheck = signal(false);
+  protected readonly draftWeatherAbsences = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -1057,6 +1247,16 @@ export class CompanyChoicesPage implements OnInit {
     this.draftDewatering.set(choices.regionalDewatering === true);
     this.draftWalloonSoil.set(choices.regionalWalloonSoil === true);
     this.draftBrusselsSoil.set(choices.regionalBrusselsSoil === true);
+    this.draftFlemishSoil.set(choices.regionalFlemishSoil === true);
+    this.draftFlemishCrusher.set(choices.regionalFlemishCrusher === true);
+    this.draftGasProof.set(choices.regionalGasProof === true);
+    this.draftAsbestos.set(choices.federalAsbestos === true);
+    this.draftElectrical.set(choices.federalElectricalCheck === true);
+    this.draftBrusselsWaste.set(choices.regionalBrusselsWaste === true);
+    this.draftFlemishWaste.set(choices.regionalFlemishWaste === true);
+    this.draftWalloonWaste.set(choices.regionalWalloonWaste === true);
+    this.draftFinds.set(choices.regionalFinds === true);
+    this.draftEnergyPapers.set(choices.regionalEnergyPapers === true);
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
     this.draftNoticeAdvice.set(choices.economicNoticeAdvice ?? null);
     this.draftPlansNote.set(choices.groundPlansNote ?? true);
@@ -1065,6 +1265,8 @@ export class CompanyChoicesPage implements OnInit {
     this.draftAccidentYears.set(choices.accidentYears ?? 10);
     this.draftWeatherList.set(choices.weatherListActivity ?? null);
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
+    this.draftChainCheck.set(choices.chainCheck ?? false);
+    this.draftWeatherAbsences.set(choices.weatherAbsences ?? false);
   }
 
   private text(error: unknown): string {
@@ -1107,8 +1309,20 @@ export class CompanyChoicesPage implements OnInit {
           accidentYears: this.draftAccidentYears(),
           weatherListActivity: this.draftWeatherList(),
           limosaSeen: this.draftLimosaSeen(),
+          weatherAbsences: this.draftWeatherAbsences(),
           regionalWalloonSoil: this.draftWalloonSoil(),
           regionalBrusselsSoil: this.draftBrusselsSoil(),
+          regionalFlemishSoil: this.draftFlemishSoil(),
+          regionalFlemishCrusher: this.draftFlemishCrusher(),
+          regionalGasProof: this.draftGasProof(),
+          federalAsbestos: this.draftAsbestos(),
+          federalElectricalCheck: this.draftElectrical(),
+          regionalBrusselsWaste: this.draftBrusselsWaste(),
+          regionalFlemishWaste: this.draftFlemishWaste(),
+          regionalWalloonWaste: this.draftWalloonWaste(),
+          regionalFinds: this.draftFinds(),
+          regionalEnergyPapers: this.draftEnergyPapers(),
+          chainCheck: this.draftChainCheck(),
           version: current.version,
         }),
       );

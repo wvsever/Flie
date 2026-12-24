@@ -7,6 +7,13 @@ import type { OutboxAction } from '../offline/outbox';
 
 export const STOP_WEATHER = ['rain', 'wind', 'frost', 'snow', 'heat'] as const;
 export type StopWeather = (typeof STOP_WEATHER)[number];
+/**
+ * What the weather did: the work had started and was stopped, or a whole day was not worked. The
+ * last two are recorded only while the company's choice is on (ADR 0091 amendment).
+ */
+export const STOP_KINDS = ['stopped', 'told-not-to-come', 'could-not-start'] as const;
+export type StopKind = (typeof STOP_KINDS)[number];
+export type AbsenceKind = Exclude<StopKind, 'stopped'>;
 export type StopAction = 'resume' | 'keep-available' | 'withdraw';
 /** The company's answer: is its normal activity on the 1981 decree's list? Null: not known. */
 export type WeatherListActivity = 'yes' | 'no';
@@ -41,6 +48,8 @@ export interface WeatherStop {
   readonly worksiteId: string;
   readonly siteLabel: string;
   readonly date: string;
+  /** Absent from an older server, and from a copy kept by an older page: `stopped`. */
+  readonly kind?: StopKind;
   readonly weather: StopWeather;
   readonly stoppedAt: string;
   readonly resumedAt: string | null;
@@ -59,6 +68,8 @@ export interface SiteStops {
   readonly crew: readonly StopCrewMember[];
   readonly stops: readonly WeatherStop[];
   readonly canWrite: boolean;
+  /** Whether the company also records whole days not worked; absent from an older server. */
+  readonly absences?: boolean;
 }
 
 /** A stop as this phone shows it: `waiting` while a change of it has not reached the server. */
@@ -208,6 +219,43 @@ export function leftBeforeResume(
   );
 }
 
+/** The kind of a whole day not worked, or null for a stop after the work had started. */
+export const absenceKind = (stop: Pick<WeatherStop, 'kind'>): AbsenceKind | null =>
+  stop.kind === undefined || stop.kind === 'stopped' ? null : stop.kind;
+
+/** One worker's whole day not worked because of the weather, as recorded; no hours are counted. */
+export interface AbsenceDay {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly date: string;
+  readonly siteLabel: string;
+  readonly kind: AbsenceKind;
+  readonly weather: StopWeather;
+  readonly planned: readonly TimeRange[];
+  /** Time was recorded that day, at this site or another: something to check, never refused. */
+  readonly worked: boolean;
+}
+
+/** Every worker's whole days not worked, by day. */
+export function absenceDays(stops: readonly WeatherStop[]): AbsenceDay[] {
+  return stops
+    .flatMap((stop): AbsenceDay[] => {
+      const kind = absenceKind(stop);
+      if (kind === null || stop.withdrawn) return [];
+      return stop.workers.map(({ workerId, workerName, planned, recorded }) => ({
+        workerId,
+        workerName,
+        date: stop.date,
+        siteLabel: stop.siteLabel,
+        kind,
+        weather: stop.weather,
+        planned,
+        worked: recorded.length > 0,
+      }));
+    })
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
 /** One worker's lost minutes on one day, with the weather of the stops that covered them. */
 export interface LostDay {
   readonly workerId: string;
@@ -227,7 +275,7 @@ export function lostDays(
 ): LostDay[] {
   const byDay = new Map<string, { stop: WeatherStop; worker: StopWorker }[]>();
   for (const stop of stops) {
-    if (stop.withdrawn) continue;
+    if (stop.withdrawn || absenceKind(stop) !== null) continue;
     for (const worker of stop.workers) {
       if (worker.otherStaff) continue;
       const key = `${stop.date}|${worker.workerId}`;
@@ -298,6 +346,7 @@ export function withQueuedStops(
         worksiteId: site,
         siteLabel: day.siteLabel,
         date: day.date,
+        kind: (body['kind'] as StopKind | undefined) ?? 'stopped',
         weather: body['weather'] as StopWeather,
         stoppedAt: String(body['stoppedAt']),
         resumedAt: null,

@@ -14,12 +14,73 @@ beforeEach(async () => {
   admin = await signIn(DEMO.admin);
 });
 
-const set = (column: 'region' | 'state', value: string | null) =>
+const set = (column: 'region' | 'state' | 'country', value: string | null) =>
   env.DB.prepare(`UPDATE worksites SET ${column} = ? WHERE id = ?`).bind(value, HARBOUR).run();
 const rules = async () =>
   (await json<{ rules: string[] }>(await call(path(HARBOUR), { cookie: admin }))).rules;
 
 describe('regional rules on a site', () => {
+  it('shows the federal asbestos rules in every region, on active sites in Belgium only', async () => {
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, regionalDust: false, federalAsbestos: true },
+    });
+    expect(saved.status).toBe(200);
+    for (const region of [null, 'flanders', 'brussels', 'wallonia']) {
+      await set('region', region);
+      expect(await rules()).toEqual(['asbestos']);
+    }
+    await set('region', null);
+    await set('country', 'NL');
+    expect(await rules()).toEqual([]);
+    await set('country', 'BE');
+    await set('state', 'archived');
+    expect(await rules()).toEqual([]);
+  });
+
+  it('shows the rule on archaeological finds once a region is recorded', async () => {
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, regionalDust: false, regionalFinds: true },
+    });
+    expect(saved.status).toBe(200);
+    for (const region of ['flanders', 'brussels', 'wallonia']) {
+      await set('region', region);
+      expect(await rules()).toEqual(['finds']);
+    }
+    await set('region', null);
+    expect(await rules()).toEqual([]);
+  });
+
+  it('shows each region’s own waste rules, and none without a region', async () => {
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        ...current,
+        regionalDust: false,
+        regionalBrusselsWaste: true,
+        regionalFlemishWaste: true,
+        regionalWalloonWaste: true,
+      },
+    });
+    expect(saved.status).toBe(200);
+    for (const [region, shown] of [
+      ['brussels', ['brussels-waste']],
+      ['flanders', ['flemish-waste']],
+      ['wallonia', ['walloon-waste']],
+      [null, []],
+    ] as const) {
+      await set('region', region);
+      expect(await rules()).toEqual(shown);
+    }
+  });
+
   it('follows the region and the company’s choices, each rule on its own', async () => {
     await set('region', null);
     expect(await rules()).toEqual([]);
@@ -31,6 +92,8 @@ describe('regional rules on a site', () => {
       regionalDewatering: boolean,
       regionalWalloonSoil = false,
       regionalBrusselsSoil = false,
+      regionalFlemishSoil = false,
+      regionalFlemishCrusher = false,
     ) => {
       const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
       const saved = await call('/api/v1/company-choices', {
@@ -42,6 +105,8 @@ describe('regional rules on a site', () => {
           regionalDewatering,
           regionalWalloonSoil,
           regionalBrusselsSoil,
+          regionalFlemishSoil,
+          regionalFlemishCrusher,
         },
       });
       expect(saved.status).toBe(200);
@@ -61,6 +126,10 @@ describe('regional rules on a site', () => {
     await set('region', 'brussels');
     expect(await rules()).toEqual(['brussels-soil']);
     await set('region', 'flanders');
+    await choose(true, false, true, true, true);
+    expect(await rules()).toEqual(['dust', 'flemish-soil']);
+    await choose(false, false, true, true, false, true);
+    expect(await rules()).toEqual(['flemish-crusher']);
     await set('state', 'archived');
     expect(await rules()).toEqual([]);
   });

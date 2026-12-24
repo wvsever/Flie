@@ -677,3 +677,34 @@ describe('privacy and retention', () => {
       ).toBe(0);
   });
 });
+
+describe('a large plan', () => {
+  it('shows a clash with a shift that comes after 2,000 others', async () => {
+    const last = addDays(today(), 30);
+    // Sam asks for time off too, so the list reads the shifts of both, up to the last day.
+    await created(sam, holiday({ days: [{ date: inDays(1) }] }));
+    const request = await created(robin, holiday({ days: [{ date: last }] }));
+    const { workerId } = await env.DB.prepare(
+      "SELECT worker_id AS workerId FROM absence_requests WHERE worker_id <> ? AND state = 'pending'",
+    )
+      .bind(ROBIN)
+      .first<{ workerId: string }>()
+      .then((row) => row ?? { workerId: '' });
+    await env.DB.prepare(
+      `WITH RECURSIVE n (i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i + 1 < 2100)
+       INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, note, created_by, created_at)
+       SELECT printf('00000000-0000-4000-8000-%012d', i), ?1, ?2, date(?3, '+' || (i % 20) || ' days'),
+              '07:00', '15:00', '', ?4, '2026-01-01T00:00:00.000Z' FROM n`,
+    )
+      .bind(workerId, HARBOUR, inDays(1), DEMO.admin)
+      .run();
+    expect((await planShift(last)).status).toBe(201);
+
+    const open = await json<{ requests: Request[] }>(
+      await call('/api/v1/absence-requests', { cookie: admin }),
+    );
+    expect(open.requests.find((r) => r.id === request.id)?.conflicts).toMatchObject([
+      { kind: 'planned' },
+    ]);
+  });
+});

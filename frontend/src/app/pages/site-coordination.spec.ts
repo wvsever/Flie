@@ -38,7 +38,11 @@ const ROOF: SiteCoordination = {
   version: 1,
 };
 
-async function render(facts: SiteCoordination, canManage: boolean) {
+async function render(
+  facts: SiteCoordination,
+  canManage: boolean,
+  projectId: string | null = null,
+) {
   TestBed.configureTestingModule({
     imports: [SiteCoordinationCard],
     providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -47,6 +51,7 @@ async function render(facts: SiteCoordination, canManage: boolean) {
   const fixture = TestBed.createComponent(SiteCoordinationCard);
   fixture.componentRef.setInput('siteId', 's1');
   fixture.componentRef.setInput('canManage', canManage);
+  fixture.componentRef.setInput('projectId', projectId);
   fixture.detectChanges();
   await settle(fixture);
   http.expectOne('/api/v1/worksites/s1/coordination').flush(facts);
@@ -119,6 +124,73 @@ describe('SiteCoordinationCard', () => {
     await settle(fixture);
     expect(root.textContent).toContain('Saved.');
     expect(advice(root, 'coordinator')).toContain('two or more contractors');
+  });
+
+  // ADR 0046 amendment of 23 December 2026: planned days per risk activity.
+  it('records the days of a ticked activity and says where the readings of art. 45 differ', async () => {
+    const { root, http, fixture } = await render(ROOF, true);
+    const days = root.querySelector<HTMLInputElement>('#coord-days-burial-sinking-falling');
+    if (days === null) throw new Error('missing days');
+    expect(root.querySelector('#coord-days-diving')).toBeNull();
+    days.value = '4';
+    days.dispatchEvent(new Event('input'));
+    await settle(fixture);
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/worksites/s1/coordination' });
+    expect(request.request.body).toMatchObject({
+      riskActivityDays: { 'burial-sinking-falling': 4 },
+    });
+    request.flush({ ...ROOF, riskActivityDays: { 'burial-sinking-falling': 4 }, version: 2 });
+    await settle(fixture);
+    expect(advice(root, 'notice')).toContain('appears to be needed');
+    expect(advice(root, 'readings')).toContain('take 4 working days together');
+  });
+
+  it('shows a supervisor the days beside the activity, and names them when they decide', async () => {
+    const { root } = await render(
+      { ...ROOF, workingDays: null, riskActivityDays: { 'burial-sinking-falling': 7 } },
+      false,
+    );
+    expect(root.querySelector('.facts')?.textContent).toContain('(7 working days)');
+    expect(advice(root, 'notice')).toContain('take 7 working days together');
+    expect(advice(root, 'readings')).toBe('');
+  });
+
+  // Arts. 4nonies and 14: another contractor called in on a site recorded with one.
+  it('points an administrator to a second contractor in the chain, until the number is corrected', async () => {
+    const { root, http, fixture } = await render({ ...ROOF, contractors: 1 }, true, 'p1');
+    const party = (id: string, role: string, name: string) => ({
+      id,
+      role,
+      name,
+      companyNumber: null,
+    });
+    http.expectOne('/api/v1/projects/p1/chain').flush({
+      parties: [
+        party('1', 'client', 'Client (demo)'),
+        party('2', 'main-contractor', 'Own company (demo)'),
+        party('3', 'subcontractor', 'Plasterer (demo)'),
+      ],
+    });
+    await settle(fixture);
+    expect(advice(root, 'chain')).toContain('names 2 contractors, but only one is recorded');
+    expect(advice(root, 'chain')).toContain('arts. 4nonies and 14');
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    http
+      .expectOne({ method: 'PUT', url: '/api/v1/worksites/s1/coordination' })
+      .flush({ ...ROOF, contractors: 2, version: 2 });
+    await settle(fixture);
+    expect(advice(root, 'chain')).toBe('');
+    expect(advice(root, 'coordinator')).toContain('two or more contractors');
+  });
+
+  it('reads no chain for a supervisor or once a coordinator is appointed', async () => {
+    const one = { ...ROOF, contractors: 1 };
+    const supervisor = await render(one, false, 'p1');
+    supervisor.http.expectNone('/api/v1/projects/p1/chain');
+    TestBed.resetTestingModule();
+    const appointed = await render({ ...one, coordinatorAppointedOn: '2027-01-12' }, true, 'p1');
+    appointed.http.expectNone('/api/v1/projects/p1/chain');
   });
 
   // ADR 0046 amendment of 6 December 2026: the coordinator as a person already in Flie.
@@ -224,6 +296,8 @@ describe('SiteCoordinationCard', () => {
     fixture.componentInstance['set']('startsOn', '2027-01-18');
     fixture.componentInstance['set']('manDays', '40');
     await settle(fixture);
+    // The note on a second contractor reads the chain on its own.
+    http.expectOne('/api/v1/projects/p1/chain').flush({ parties: [] });
     const press = async (text: string): Promise<void> => {
       const button = [...root.querySelectorAll('button')].find((b) => b.textContent.includes(text));
       if (button === undefined) throw new Error(`no button ${text}`);

@@ -1736,4 +1736,46 @@ export interface PurchaseList {
   readonly complete: boolean;
   readonly requests: readonly PurchaseRequest[];
   readonly orders: readonly PurchaseOrder[];
+  /** Received invoices matched to these orders; empty for a supervisor. */
+  readonly invoices: readonly OrderInvoice[];
+}
+
+export interface OrderInvoice {
+  readonly invoiceId: string;
+  readonly orderId: string;
+  readonly kind: 'invoice' | 'credit-note';
+  readonly number: string;
+  readonly issuedOn: string;
+  readonly netCents: number;
+  readonly state: 'open' | 'approved';
+  readonly reason: string | null;
+  readonly approvedByName: string | null;
+  readonly approvedAt: string | null;
+  readonly version: number;
+  readonly lines: readonly { readonly orderLine: number; readonly quantityThousandths: number }[];
+}
+
+/** A received invoice against its purchase order (BC13); the server compares them. */
+export interface InvoiceMatch {
+  readonly invoice: {
+    readonly id: string;
+    readonly kind: 'invoice' | 'credit-note';
+    readonly companyNumber: string;
+    readonly supplierName: string;
+    readonly number: string;
+    readonly issuedOn: string;
+    readonly netCents: number;
+  };
+  readonly match: OrderInvoice | null;
+  readonly order: PurchaseOrder | null;
+  readonly others: readonly OrderInvoice[];
+  readonly comparison: {
+    readonly lines: readonly {
+      readonly orderLine: number;
+      readonly invoicedThousandths: number;
+      readonly receivedThousandths: number;
+    }[];
+    readonly expectedCents: number | null;
+    readonly amountDiffers: boolean;
+  } | null;
 }

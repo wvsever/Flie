@@ -305,6 +305,9 @@ export class SiteDetail implements OnInit {
       { id: 'site-safety-heading', label: 'siteSafety.title' },
       { id: 'safety-records-heading', label: 'safetyRecords.title' },
       { id: 'site-coordination-heading', label: 'coordination.title' },
+      ...(this.regionalRules().includes('asbestos')
+        ? [{ id: 'site-asbestos-heading', label: 'siteAsbestos.jump' as const }]
+        : []),
       ...(this.regionalRules().includes('dust')
         ? [{ id: 'site-dust-heading', label: 'siteDust.title' as const }]
         : []),
@@ -313,6 +316,15 @@ export class SiteDetail implements OnInit {
         : []),
       ...(this.regionalRules().some((rule) => rule.endsWith('-soil'))
         ? [{ id: 'site-soil-heading', label: 'siteSoil.jump' as const }]
+        : []),
+      ...(this.regionalRules().includes('flemish-crusher')
+        ? [{ id: 'site-crusher-heading', label: 'siteCrusher.jump' as const }]
+        : []),
+      ...(this.regionalRules().some((rule) => rule.endsWith('-waste'))
+        ? [{ id: 'site-waste-heading', label: 'siteWaste.jump' as const }]
+        : []),
+      ...(this.regionalRules().includes('finds')
+        ? [{ id: 'site-finds-heading', label: 'siteFinds.jump' as const }]
         : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },

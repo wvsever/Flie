@@ -1,6 +1,6 @@
 import type { LocalDate } from '../domain/dates';
 import type { TimeRange } from '../domain/planning';
-import type { StopAction, StopState, StopWeather } from '../domain/weather-stops';
+import type { StopAction, StopKind, StopState, StopWeather } from '../domain/weather-stops';
 
 /** A worker of a stop, with their planned times at the site as the plan stood at receipt. */
 export interface StopWorker {
@@ -17,6 +17,7 @@ export interface WeatherStop extends StopState {
   readonly id: string;
   readonly worksiteId: string;
   readonly siteLabel: string;
+  readonly kind: StopKind;
   readonly weather: StopWeather;
   readonly version: number;
   readonly recordedBy: string;
@@ -29,6 +30,7 @@ export interface NewWeatherStop {
   readonly id: string;
   readonly worksiteId: string;
   readonly date: LocalDate;
+  readonly kind: StopKind;
   readonly weather: StopWeather;
   readonly stoppedAt: string;
   readonly keptAvailable: boolean;

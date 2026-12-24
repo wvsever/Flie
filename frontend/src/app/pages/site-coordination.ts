@@ -12,6 +12,7 @@ import type { Member, Worker } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { PriorNotice } from './prior-notice';
+import { CoordinationChainNote } from './site-coordination-chain-note';
 import { SiteCoordinationPlan, type CountedFacts } from './site-coordination-plan';
 import {
   coordinatorAdvice,
@@ -31,6 +32,8 @@ interface Draft {
   /** '' not recorded, 'no' none of the activities, 'yes' the ones ticked. */
   risk: 'yes' | 'no' | '';
   activities: RiskActivity[];
+  /** Per activity, its planned working days as typed; '' is not recorded. */
+  activityDays: Partial<Record<RiskActivity, string>>;
   workingDays: string;
   peakWorkers: string;
   manDays: string;
@@ -59,6 +62,12 @@ function draftOf(facts: SiteCoordination): Draft {
     annexV: facts.annexV === null ? '' : facts.annexV ? 'yes' : 'no',
     risk: facts.riskActivities === null ? '' : facts.riskActivities.length > 0 ? 'yes' : 'no',
     activities: [...(facts.riskActivities ?? [])],
+    activityDays: Object.fromEntries(
+      Object.entries(facts.riskActivityDays ?? {}).map(([activity, days]) => [
+        activity,
+        String(days),
+      ]),
+    ),
     workingDays: count(facts.workingDays),
     peakWorkers: count(facts.peakWorkers),
     manDays: count(facts.manDays),
@@ -87,7 +96,7 @@ function draftOf(facts: SiteCoordination): Draft {
  */
 @Component({
   selector: 'flie-site-coordination',
-  imports: [PriorNotice, SiteCoordinationPlan],
+  imports: [CoordinationChainNote, PriorNotice, SiteCoordinationPlan],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -102,6 +111,9 @@ function draftOf(facts: SiteCoordination): Draft {
       gap: 0.5rem;
       align-items: center;
       min-height: 44px;
+    }
+    .activity-days {
+      padding-left: 1.75rem;
     }
     .facts {
       display: grid;
@@ -126,6 +138,11 @@ function draftOf(facts: SiteCoordination): Draft {
         @if (notice().late) {
           <p class="small">{{ i18n.t('coordination.notice.late') }}</p>
         }
+        @if (notice().state === 'likely' && notice().readingsDiffer) {
+          <p class="small" data-advice="readings">
+            {{ i18n.t('coordination.notice.readings', { days: notice().activityDays ?? 0 }) }}
+          </p>
+        }
         @if (notice().state === 'likely') {
           <p class="small muted">{{ i18n.t('coordination.notice.urgent') }}</p>
         }
@@ -137,6 +154,9 @@ function draftOf(facts: SiteCoordination): Draft {
         }
         @if (coordinator().state === 'not-indicated') {
           <p class="small muted">{{ i18n.t('coordination.coordinator.oneMore') }}</p>
+        }
+        @if (chainProject(); as project) {
+          <flie-coordination-chain-note [projectId]="project" [recorded]="facts.contractors" />
         }
         @if (facts.coordinatorName; as name) {
           <p data-advice="contact">{{ i18n.t('coordination.person.contact', { name }) }}</p>
@@ -251,6 +271,24 @@ function draftOf(facts: SiteCoordination): Draft {
                     />
                     {{ i18n.t(activityKey(activity)) }}
                   </label>
+                  @if (draft().activities.includes(activity)) {
+                    <div class="field activity-days">
+                      <label class="field-label" [for]="'coord-days-' + activity">{{
+                        i18n.t('coordination.risk.days', {
+                          activity: i18n.t(activityKey(activity)),
+                        })
+                      }}</label>
+                      <input
+                        [id]="'coord-days-' + activity"
+                        type="number"
+                        inputmode="numeric"
+                        min="1"
+                        max="3650"
+                        [value]="draft().activityDays[activity] ?? ''"
+                        (input)="setDays(activity, $any($event.target).value)"
+                      />
+                    </div>
+                  }
                 }
               </fieldset>
             }
@@ -424,6 +462,16 @@ export class SiteCoordinationCard {
   protected readonly coordinator = computed(() =>
     coordinatorAdvice(this.facts() ?? emptyFacts('')),
   );
+  /** The project whose chain may name a contractor the recorded number leaves out. */
+  protected readonly chainProject = computed(() => {
+    const facts = this.facts();
+    const open =
+      this.canManage() &&
+      facts !== null &&
+      facts.coordinatorAppointedOn === null &&
+      (facts.contractors ?? 1) < 2;
+    return open ? this.projectId() : null;
+  });
   protected readonly changed = computed(() => {
     const facts = this.facts();
     return facts !== null && JSON.stringify(this.body()) !== JSON.stringify(bodyOf(draftOf(facts)));
@@ -447,10 +495,16 @@ export class SiteCoordinationCard {
         );
       case 'likely':
         return this.i18n.t(
-          advice.grounds.includes('risk')
-            ? 'coordination.notice.likelyRisk'
-            : 'coordination.notice.likelySize',
-          { sendBy: date(advice.sendBy), postBy: date(advice.postBy) },
+          !advice.grounds.includes('risk')
+            ? 'coordination.notice.likelySize'
+            : (facts?.workingDays ?? 0) > 5
+              ? 'coordination.notice.likelyRisk'
+              : 'coordination.notice.likelyRiskDays',
+          {
+            sendBy: date(advice.sendBy),
+            postBy: date(advice.postBy),
+            days: advice.activityDays ?? 0,
+          },
         );
       case 'not-indicated':
         return this.i18n.t('coordination.notice.notIndicated');
@@ -513,7 +567,15 @@ export class SiteCoordinationCard {
         ? unknown
         : facts.riskActivities.length === 0
           ? this.i18n.t('coordination.risk.none')
-          : facts.riskActivities.map((a) => this.i18n.t(this.activityKey(a))).join('; ');
+          : facts.riskActivities
+              .map((activity) => {
+                const name = this.i18n.t(this.activityKey(activity));
+                const days = facts.riskActivityDays?.[activity];
+                return days === undefined
+                  ? name
+                  : `${name} (${this.i18n.t('coordination.annex.days', { count: days })})`;
+              })
+              .join('; ');
     const line = (fact: CoordinationFact, value: string): { label: string; value: string } => ({
       label: this.i18n.t(this.factKey(fact)),
       value,
@@ -583,7 +645,7 @@ export class SiteCoordinationCard {
     return `coordination.risk.${activity}` as MessageKey;
   }
 
-  protected set(field: Exclude<keyof Draft, 'activities'>, value: string): void {
+  protected set(field: Exclude<keyof Draft, 'activities' | 'activityDays'>, value: string): void {
     this.draft.update((draft) => ({ ...draft, [field]: value }));
   }
 
@@ -600,6 +662,13 @@ export class SiteCoordinationCard {
       contractors: text(counted.contractors, draft.contractors),
     }));
     this.message.set({ text: this.i18n.t('coordination.count.taken'), error: false });
+  }
+
+  protected setDays(activity: RiskActivity, value: string): void {
+    this.draft.update((draft) => ({
+      ...draft,
+      activityDays: { ...draft.activityDays, [activity]: value },
+    }));
   }
 
   protected toggle(activity: RiskActivity, on: boolean): void {
@@ -653,6 +722,7 @@ function emptyFacts(worksiteId: string): SiteCoordination {
     surface: null,
     annexV: null,
     riskActivities: null,
+    riskActivityDays: null,
     workingDays: null,
     peakWorkers: null,
     manDays: null,
@@ -666,6 +736,16 @@ function emptyFacts(worksiteId: string): SiteCoordination {
     coordinatorName: null,
     version: 0,
   };
+}
+
+/** The typed days of the ticked activities, in the decree's order; null when none is typed. */
+function daysOf(draft: Draft): Record<string, number> | null {
+  if (draft.risk !== 'yes') return null;
+  const typed = draft.activities.flatMap((activity) => {
+    const value = (draft.activityDays[activity] ?? '').trim();
+    return value === '' || !Number.isFinite(Number(value)) ? [] : [[activity, Number(value)]];
+  });
+  return typed.length === 0 ? null : (Object.fromEntries(typed) as Record<string, number>);
 }
 
 /** The request body for a draft: '' is null, a count is a whole number or null. */
@@ -688,6 +768,7 @@ function bodyOf(draft: Draft): Record<string, unknown> {
           : draft.activities.length === 0
             ? null
             : draft.activities,
+    riskActivityDays: daysOf(draft),
     workingDays: count(draft.workingDays),
     peakWorkers: count(draft.peakWorkers),
     manDays: count(draft.manDays),

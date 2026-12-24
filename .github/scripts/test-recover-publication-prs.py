@@ -4,6 +4,7 @@ import hashlib
 import json
 import base64
 import pathlib
+import sys
 import unittest
 from unittest import mock
 
@@ -115,6 +116,43 @@ class RecoveryTest(unittest.TestCase):
             [dict(row, status="completed", created_at="2026-12-20T16:58:00Z")], now))
         self.assertTrue(wake.dispatch_allowed([dict(row, display_title="Legal factory requests (publication)")], now))
         self.assertTrue(wake.dispatch_allowed([dict(row, head_branch="other")], now))
+        # A run may ask for its own follow-up, but not while another bulk run is active.
+        own = dict(row, id=7, status="in_progress")
+        self.assertTrue(wake.dispatch_allowed([own], now, "7"))
+        self.assertFalse(wake.dispatch_allowed([own, dict(row, id=8)], now, "7"))
+
+    def test_bulk_plan_asks_for_a_follow_up_only_while_reviews_remain(self):
+        import tempfile
+        scripts = pathlib.Path(__file__).resolve().parents[2] / "scripts"
+        spec = importlib.util.spec_from_file_location("factory_cli", scripts / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        with mock.patch.object(sys, "path", [str(scripts), *sys.path]):
+            spec.loader.exec_module(cli)
+        for plan, expected in (({"deferredSubmissions": ["a"], "overlappingSubmissions": []}, "bulk_more=1\n"),
+                               ({"deferredSubmissions": [], "overlappingSubmissions": ["b"]}, "bulk_more=1\n"),
+                               ({"deferredSubmissions": [], "overlappingSubmissions": []}, "")):
+            with tempfile.TemporaryDirectory() as folder:
+                output = pathlib.Path(folder) / "out"
+                output.touch()
+                with mock.patch.dict("os.environ", {"GITHUB_OUTPUT": str(output)}):
+                    cli.request_bulk_continuation(plan)
+                self.assertEqual(output.read_text(), expected)
+
+    def test_recovery_window_always_holds_the_newest_requests(self):
+        rows = [(f"r{n:02}", "h") for n in range(45)]
+        newest = [f"r{n:02}" for n in (7, 31, 2)]
+        seen = set()
+        for run in range(45):
+            window = recover.recovery_window(rows, run * recover.MAX_CANDIDATES, newest)
+            self.assertEqual([rid for rid, _ in window[:3]], newest)
+            self.assertEqual((len(window), len(set(window))), (recover.MAX_CANDIDATES,) * 2)
+            seen.update(rid for rid, _ in window)
+        self.assertEqual(len(seen), 45)
+        self.assertEqual(recover.recovery_window(rows[:2], 5, ["unknown"]), [rows[1], rows[0]])
+        self.assertEqual(recover.recovery_window([], 5, newest), [])
+        commits = [{"commit": {"message": "Bulk publication request r07\n\nbody"}}, {"commit": {"message": "other"}}]
+        with mock.patch.object(recover, "api", return_value=commits):
+            self.assertEqual(recover.newest_bulk_requests("o/r", "a" * 40), ["r07"])
 
     def test_exact_content_classification(self):
         base = {"a": OLD, "b": None}

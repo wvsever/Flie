@@ -125,6 +125,52 @@ describe('SiteWeatherStop (BC6)', () => {
     expect(root.textContent).toContain('5:00 planned hours lost · 1:00 recorded during the stop');
   });
 
+  it('offers a whole day not worked only while the company records it', async () => {
+    await render(data([]));
+    expect(root.querySelector('#stop-kind')).toBeNull();
+  });
+
+  it('records who could not start as a whole day, without a time or hours', async () => {
+    await render({ ...data([]), absences: true });
+    const kind = must(root.querySelector<HTMLSelectElement>('#stop-kind'), 'kind');
+    kind.value = 'could-not-start';
+    kind.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(root.querySelector('#stop-time')).toBeNull();
+    button('Record the day').click();
+    await settle(fixture);
+    const request = http.expectOne({ method: 'POST', url: URL });
+    expect(request.request.body).toMatchObject({
+      date: DAY,
+      kind: 'could-not-start',
+      keptAvailable: false,
+      workerIds: ['w1'],
+    });
+    const absence: WeatherStop = {
+      ...RECORDED,
+      kind: 'could-not-start',
+      keptAvailable: false,
+      stoppedAt: '2026-05-31T22:00:00.000Z',
+    };
+    request.flush(absence);
+    await settle(fixture);
+    answer({ ...data([absence]), absences: true });
+    await settle(fixture);
+    const card = must(root.querySelector('[aria-labelledby="stop-0"]'), 'card');
+    expect(card.textContent).toContain('arrived, could not start');
+    expect(card.textContent).toContain('time was recorded that day, check');
+    expect(card.textContent).not.toContain('lost');
+    expect(card.querySelector('#resume-0')).toBeNull();
+    button('Recorded by mistake').click();
+    await settle(fixture);
+    const change = http.expectOne({ method: 'POST' });
+    expect(change.request.body).toMatchObject({ action: 'withdraw', version: 1 });
+    change.flush({ ...absence, withdrawn: true, version: 2 });
+    await settle(fixture);
+    answer({ ...data([{ ...absence, withdrawn: true, version: 2 }]), absences: true });
+    await settle(fixture);
+  });
+
   it('keeps a stop on the phone without a signal, also with no crew list', async () => {
     await render('offline');
     expect(root.textContent).toContain('No connection.');
