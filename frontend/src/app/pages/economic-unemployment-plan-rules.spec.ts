@@ -92,8 +92,8 @@ describe('service-year count', () => {
     expect(serviceYearOf('2026-10-01')).toEqual({ from: '2026-10-01', to: '2027-09-30' });
   });
 
-  it('bands the days against 24, 36, 45 and 60', () => {
-    expect([24, 25, 35, 36, 44, 45, 60, 61].map(serviceYearBand)).toEqual([
+  it('bands five-day-week days against 24, 36, 45 and 60 in a six-day week', () => {
+    expect([20, 21, 29, 30, 37, 38, 50, 51].map(serviceYearBand)).toEqual([
       'within',
       'above-24',
       'above-24',

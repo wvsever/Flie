@@ -1,0 +1,92 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api } from '../api/api';
+import type { SiteRegion } from '../api/models';
+import { I18n } from '../i18n/i18n.service';
+import { Session } from '../session/session.service';
+
+interface Choices {
+  readonly pollutionLog?: boolean;
+  readonly signRounds?: boolean;
+  readonly pumpingLog?: boolean;
+}
+
+/**
+ * On the site page: the ways to what stands there for the crew (BC80), and to the logs the company
+ * switched on: pollution (BC84), signs on a site with a street permit (BC87) and pumping where the
+ * Flemish rules may apply (BC88). Belgian sites only.
+ */
+@Component({
+  selector: 'flie-site-log-links',
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  `,
+  template: `
+    @if (links().length > 0) {
+      <section class="card" aria-labelledby="site-logs-heading">
+        <h2 id="site-logs-heading">{{ i18n.t('siteLog.onSite') }}</h2>
+        <div class="links">
+          @for (link of links(); track link.path) {
+            <a class="btn btn-secondary" [routerLink]="['/sites', siteId(), link.path]">{{
+              i18n.t(link.label)
+            }}</a>
+          }
+        </div>
+      </section>
+    }
+  `,
+})
+export class SiteLogLinks implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly session = inject(Session);
+  readonly siteId = input.required<string>();
+  readonly country = input.required<string>();
+  readonly region = input.required<SiteRegion | null>();
+  private readonly choices = signal<Choices>({});
+  private readonly permitted = signal(false);
+
+  protected readonly links = computed(() => {
+    if (this.country() !== 'BE') return [];
+    const { pollutionLog, signRounds, pumpingLog } = this.choices();
+    const flemish = this.region() === null || this.region() === 'flanders';
+    return [
+      { path: 'facilities', label: 'facilities.title', on: this.session.isAdmin() },
+      { path: 'pollution', label: 'pollution.title', on: pollutionLog === true },
+      { path: 'signs', label: 'signs.title', on: signRounds === true && this.permitted() },
+      { path: 'pumping', label: 'pumping.title', on: pumpingLog === true && flemish },
+    ].filter(({ on }) => on) as readonly {
+      readonly path: string;
+      readonly label: 'facilities.title' | 'pollution.title' | 'signs.title' | 'pumping.title';
+    }[];
+  });
+
+  ngOnInit(): void {
+    // The rest of the site page does not wait for this card, and shows without it on a failure.
+    void this.load().catch(() => undefined);
+  }
+
+  private async load(): Promise<void> {
+    const choices = await this.api.get<Choices>('/company-choices');
+    this.choices.set(choices);
+    if (choices.signRounds !== true) return;
+    const { permits } = await this.api.get<{ permits: readonly unknown[] }>(
+      `/site-permits?worksiteId=${this.siteId()}`,
+    );
+    this.permitted.set(permits.length > 0);
+  }
+}

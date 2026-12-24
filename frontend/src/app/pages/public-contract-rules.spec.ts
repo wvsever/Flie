@@ -2,8 +2,10 @@ import {
   acceptancePeriods,
   addMonths,
   claimPeriods,
+  decreeApplies,
   eInvoice,
   guaranteeOf,
+  releaseBy,
   type PublicClaim,
 } from './public-contract-rules';
 
@@ -33,7 +35,8 @@ describe('claimPeriods', () => {
     });
     expect(claimPeriods(claim({ recordOn: null }), 60, '2026-03-21')).toMatchObject({
       invoiceDue: null,
-      payBy: '2026-05-01',
+      // The sixtieth day is 1 May, a public holiday, and a Friday.
+      payBy: '2026-05-04',
     });
   });
 
@@ -45,10 +48,28 @@ describe('claimPeriods', () => {
       lateDays: 0,
     });
     expect(claimPeriods(late, 30, '2026-04-04').lateDays).toBe(1);
+    // 6 April 2026 is Easter Monday.
     expect(claimPeriods({ ...late, suspendedDays: 3 }, 30, '2026-04-04')).toMatchObject({
-      payBy: '2026-04-06',
+      payBy: '2026-04-07',
       lateDays: 0,
     });
+  });
+
+  it('is late only after the next working day when a period ends in a weekend (art. 4)', () => {
+    // Received on Thursday 1 October 2026: thirty days end on Saturday 31 October.
+    const weekend = claim({ receivedOn: '2026-10-01', recordOn: null });
+    expect(claimPeriods(weekend, 30, '2026-11-02')).toMatchObject({
+      payBy: '2026-11-02',
+      lateDays: 0,
+    });
+    expect(claimPeriods(weekend, 30, '2026-11-03').lateDays).toBe(1);
+    // A record of Monday 5 October: the fifth day is a Saturday, and stays the day shown.
+    const record = claim({ receivedOn: '2026-10-01', recordOn: '2026-10-05' });
+    expect(claimPeriods(record, 30, '2026-10-12')).toMatchObject({
+      invoiceDue: '2026-10-10',
+      invoiceLateDays: 0,
+    });
+    expect(claimPeriods(record, 30, '2026-10-13').invoiceLateDays).toBe(1);
   });
 
   it('keeps moving while the invoice is missing, and stops at the payment', () => {
@@ -63,7 +84,22 @@ describe('claimPeriods', () => {
   });
 });
 
+describe('decreeApplies', () => {
+  it('needs an estimate of €30,000 (art. 5)', () => {
+    expect(decreeApplies(2_999_999)).toBe('no');
+    expect(decreeApplies(3_000_000)).toBe('yes');
+    expect(decreeApplies(null)).toBe('unknown');
+  });
+});
+
 describe('guarantee and acceptance', () => {
+  it('has the guarantee released fifteen days after the latest acceptance (art. 33)', () => {
+    expect(releaseBy({ provisionalOn: null, finalOn: null })).toBeNull();
+    expect(releaseBy({ provisionalOn: '2026-09-01', finalOn: null })).toBe('2026-09-16');
+    // The fifteenth day, 18 September 2027, is a Saturday.
+    expect(releaseBy({ provisionalOn: '2026-09-01', finalOn: '2027-09-03' })).toBe('2027-09-20');
+  });
+
   it('returns the guarantee by halves, rounded to the next ten euro', () => {
     const terms = { guaranteeBasisPoints: 500, warrantyMonths: 12 };
     expect(guaranteeOf(terms, 25_000_000)).toEqual({

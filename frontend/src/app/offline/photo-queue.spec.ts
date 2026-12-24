@@ -59,6 +59,16 @@ describe('PhotoQueue', () => {
     ]);
   });
 
+  it('sends a photo of a site’s log to the record it belongs to', async () => {
+    const { queue } = setUp();
+    const owner = '/pollution-events/e1';
+    const item = await queue.add('', photo(), undefined, undefined, undefined, owner);
+    if (item === 'full') throw new Error('full');
+    answers = [{ status: 201, body: {} }];
+    expect(await queue.upload(item.id)).toBe(true);
+    expect(sent.map(({ url }) => url)).toEqual([`/api/v1${owner}/photos/${item.id}`]);
+  });
+
   it('waits after a network failure and marks a refusal for the worker', async () => {
     const { queue } = setUp();
     const first = await queue.add('o1', photo());

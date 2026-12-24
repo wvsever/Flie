@@ -335,11 +335,14 @@ export class ProjectAcceptance implements OnInit {
   }
 
   private tenYears(page: AcceptancePage): string[] {
-    const advice = liability({
-      contractOn: page.acceptance?.contractOn ?? null,
-      singleAcceptance: page.acceptance?.singleAcceptance ?? null,
-      ...acceptanceDays(page),
-    });
+    const advice = liability(
+      {
+        contractOn: page.acceptance?.contractOn ?? null,
+        singleAcceptance: page.acceptance?.singleAcceptance ?? null,
+        ...acceptanceDays(page),
+      },
+      page.publicContract !== null,
+    );
     const words = (period: TenYears): string =>
       this.i18n.t(period.claimUntil === null ? 'acceptance.ten.old' : 'acceptance.ten.new', {
         from: this.i18n.t(`acceptance.ten.from.${period.from}`),
@@ -355,6 +358,19 @@ export class ProjectAcceptance implements OnInit {
       case 'new':
         return [
           advice.period === null ? this.i18n.t('acceptance.ten.notYet') : words(advice.period),
+        ];
+      case 'public':
+        return [
+          this.i18n.t('acceptance.ten.public', {
+            start: this.day(advice.period.start),
+            until: this.day(advice.period.until),
+          }),
+          ...(advice.newLaw
+            ? [
+                advice.other === null ? this.i18n.t('acceptance.ten.notYet') : words(advice.other),
+                this.i18n.t('acceptance.ten.publicNew'),
+              ]
+            : []),
         ];
       case 'old':
         return advice.periods.map(words);

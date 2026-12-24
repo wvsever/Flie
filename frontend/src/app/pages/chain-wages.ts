@@ -162,6 +162,7 @@ export interface WageStatementChange {
           }
         </ul>
         <p>{{ i18n.t('chainWages.limit') }}</p>
+        <p>{{ i18n.t('chainWages.illegal') }}</p>
         <p class="muted">{{ i18n.t('chainWages.source') }}</p>
       </details>
     }

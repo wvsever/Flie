@@ -36,9 +36,11 @@ import {
 import type { ContractRecord } from './contract-check-rules';
 import { ContractChecksCard } from './contract-checks';
 import { ContractCopy } from './contract-copy';
+import { EarlyStartCard } from './early-start';
 import { parseQuantity } from './materials';
 import { QuotationAsbestos } from './quotation-asbestos';
 import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
+import { RenovationLoanCard } from './renovation-loan';
 import { TenderCard } from './tender';
 
 /** A line as typed: text fields stay text until saved. */
@@ -74,10 +76,12 @@ type Parsed = TotalsLine & {
   imports: [
     RouterLink,
     ContractChecksCard,
+    EarlyStartCard,
     QuotationAsbestos,
     ContractCopy,
     SafetyPlanForm,
     SafetyPlanPapers,
+    RenovationLoanCard,
     TenderCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -497,6 +501,14 @@ type Parsed = TotalsLine & {
           [priceCents]="totals().grossCents"
           (recorded)="contract.set($event)"
         />
+        @if (contract(); as contract) {
+          <flie-early-start
+            [record]="contract"
+            [priceCents]="totals().grossCents"
+            [subject]="subject()"
+          />
+        }
+        <flie-renovation-loan [quotationId]="id()" [state]="shown.id + shown.state" />
         <flie-tender [quotationId]="id()" [subject]="subject()" [lines]="shown.lines" />
         @if (shown.state !== 'draft') {
           <article class="card quote-copy" [attr.aria-label]="i18n.t('quotes.copyTitle')">

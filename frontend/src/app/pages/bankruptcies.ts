@@ -160,6 +160,9 @@ const TONES: Readonly<Record<ClaimState, string>> = {
                     @if (lateLine(file); as line) {
                       <span class="small">{{ line }}</span>
                     }
+                    @if (file.closedOn === null && hasOwnGoods(file.lines)) {
+                      <span class="small" data-own-goods>{{ i18n.t('bankruptcy.ownGoods') }}</span>
+                    }
                   </div>
                   <div class="row-actions">
                     <button
@@ -348,6 +351,9 @@ const TONES: Readonly<Record<ClaimState, string>> = {
                   </button>
                 </fieldset>
               }
+              @if (hasOwnGoods(draft().lines)) {
+                <p class="notice small" role="note">{{ i18n.t('bankruptcy.ownGoods') }}</p>
+              }
               <div class="row-actions">
                 @if (owed().length > 0) {
                   <button type="button" class="btn btn-secondary" (click)="addInvoices()">
@@ -377,6 +383,7 @@ const TONES: Readonly<Record<ClaimState, string>> = {
               </div>
             </form>
           </section>
+          <p class="muted small">{{ i18n.t('bankruptcy.vat') }}</p>
           <p class="muted small">{{ i18n.t('bankruptcy.source') }}</p>
         }
       }
@@ -395,6 +402,8 @@ export class Bankruptcies implements OnInit {
   /** Null until the server answered. */
   protected readonly listed = signal<Listed | null>(null);
   private readonly invoices = signal<readonly OwedInvoice[]>([]);
+  /** The company's own number as its invoices state it; null while none is known. */
+  private readonly ownNumber = signal<string | null>(null);
   /** Whether the invoices show what is open, or their full amount. */
   protected readonly withPayments = signal(false);
   protected readonly busy = signal(false);
@@ -438,6 +447,10 @@ export class Bankruptcies implements OnInit {
       const paid = await this.api.get<CustomerPayments>('/customer-payments');
       this.withPayments.set(paid.enabled);
       if (paid.enabled) {
+        this.ownNumber.set(
+          paid.invoices.find(({ sellerVatNumber }) => sellerVatNumber !== null)?.sellerVatNumber ??
+            null,
+        );
         this.invoices.set(
           paid.invoices.map((invoice) => ({
             id: invoice.id,
@@ -448,7 +461,8 @@ export class Bankruptcies implements OnInit {
         );
         return;
       }
-      const { invoices } = await this.api.get<InvoiceOverview>('/invoices');
+      const { invoices, settings } = await this.api.get<InvoiceOverview>('/invoices');
+      this.ownNumber.set(settings?.sellerVatNumber ?? null);
       this.invoices.set(
         invoices
           .filter(({ kind, state }) => kind === 'invoice' && state === 'issued')
@@ -464,6 +478,10 @@ export class Bankruptcies implements OnInit {
     }
   }
 
+  /** Material on site can still be the company's own, which a claim does not get back. */
+  protected hasOwnGoods(lines: readonly { readonly kind: LineKind }[]): boolean {
+    return lines.some(({ kind }) => kind === 'material');
+  }
   protected partyKey(kind: PartyKind): MessageKey {
     return `bankruptcy.party.${kind}`;
   }
@@ -592,8 +610,11 @@ export class Bankruptcies implements OnInit {
       i18n.t('bankruptcy.doc.title', { name: file.partyName }),
       lines(
         `${i18n.t('bankruptcy.doc.creditor')}: ${this.company.name()}`,
+        `${i18n.t('bankruptcy.doc.ownNumber')}: ${
+          this.ownNumber() ?? i18n.t('bankruptcy.doc.toComplete')
+        }`,
         text(
-          'bankruptcy.companyNumber',
+          'bankruptcy.doc.partyNumber',
           file.companyNumber === null ? null : formatCompanyNumber(file.companyNumber),
         ),
         day('bankruptcy.judgmentOn', file.judgmentOn),
@@ -615,6 +636,7 @@ export class Bankruptcies implements OnInit {
       ),
       this.total(file),
       i18n.t('bankruptcy.doc.attach'),
+      i18n.t('bankruptcy.doc.state'),
     ].filter((paragraph) => paragraph !== '');
   }
 
