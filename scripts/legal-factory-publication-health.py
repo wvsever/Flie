@@ -949,7 +949,9 @@ def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
         trigger = "SUBMISSION_LIMIT"
     elif picked and age >= max_age_seconds:
         trigger = "AGE_LIMIT"
-    elif retries:
+    # Oldest first across both groups: a steady flow of new reviews must not keep retries waiting. Retries stay
+    # bounded, because every refusal at least halves the batch and a refused single review is quarantined.
+    if retries and (trigger == "WAIT" or min(c[0] for group in retries.values() for c in group) < picked[0][0]):
         limit, parent = min(retries, key=lambda k: (min(c[0] for c in retries[k]), k))
         picked, members, files, overlaps, deferred = select(retries[(limit, parent)], limit)
         age = int((now - picked[0][0]).total_seconds()) if picked else None
@@ -959,7 +961,10 @@ def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
     plan.update(submissionRequestIds=[rid for _, rid in picked],
                 propositionCount=len(members), fileCount=files,
                 oldestAgeSeconds=age, trigger=trigger, overlappingSubmissions=overlaps)
-    plan["deferredSubmissions"].extend(deferred)
+    # Name what the other group still holds too: a follow-up run starts only while something is deferred.
+    settled = set(plan["submissionRequestIds"]) | set(overlaps) | set(deferred)
+    waiting = [c for group in [candidates, *retries.values()] for c in group if c[1] not in settled]
+    plan["deferredSubmissions"].extend(deferred + [c[1] for c in sorted(waiting, key=lambda c: (c[0], c[1]))])
     return plan
 
 
