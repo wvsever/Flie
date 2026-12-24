@@ -1,0 +1,288 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T08:58:20Z",
+  "executorCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+  "requestCommit": "ffa5848fcbb0e012e02ad114507d7a4ec162edea",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5686449328,
+   "processPeakRssBytes": 775172096,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5686449509,
+   "waitedChildCpuNanoseconds": 1307146000,
+   "waitedChildPeakRssBytes": 775172096
+  },
+  "runAttempt": "1",
+  "runId": "51550418154",
+  "startedAt": "2026-12-24T08:58:13Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-0b3942f9-e6ac-40fa-9e16-7bbca7b98397",
+ "requestSha256": "6ac0dc4d43183de98cce3f3ca574bcd6105307108b2b069ef6671ec04b7fa56e",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "c3718e67011cccfed240430f4b21e2203091ec0726a49f45e42bbcc042aef34d",
+   "digestVersion": "2",
+   "executorCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+   "mainCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+   "propositionDigests": {
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b": "d3f74139ebabce64727f62692043efbfc5a7cba52ea2066d17ca30f054088d27",
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e": "4af6519f02295fd5fb8bd9ffa66f09104c7efbb95770e5cfc0c5441b5c82e74b",
+    "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae": "0eb35ac49020d6c58cfecb4f80526006270559911e85f6c0ba511eab88b01394"
+   },
+   "sourcesDigest": "cceb51acecdd71a2e093248e13965db06d67e98b662bbd0f537e0deea34f96aa",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "15a91edfa2b70b9db4f6e6ff474c679ce55c3fa4581bd2470fe5274abcf47ec0",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1198fc00a4ea17d40bb3b530a0e8ac8f1b5d7a724a7f2dd8519daa1ed98337f8"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "ac687f34dcffb63a8a62b8260a0f30cc9b27620783a2def3e97fd1cf4e57f1b6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ac687f34dcff; this record has 4af6519f0229",
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4af6519f02295fd5fb8bd9ffa66f09104c7efbb95770e5cfc0c5441b5c82e74b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2d116f1cb6561a70e0193a9f",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1cb965b4c927929995ec5798",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "valid": true
+   },
+   {
+    "currentDigest": "6c50adcd99f96daace2f46e982582ca68f01f6867df077dca9d820b646f08073",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6c50adcd99f9; this record has d3f74139ebab",
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d3f74139ebabce64727f62692043efbfc5a7cba52ea2066d17ca30f054088d27",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-932230bae82cddc3a1f7442d",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-932230bae82cddc3a1f7442d",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2d116f1cb6561a70e0193a9f",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1cb965b4c927929995ec5798",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "valid": true
+   },
+   {
+    "currentDigest": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest da943c87fd00; this record has 0eb35ac49020",
+      "propositionId": "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0eb35ac49020d6c58cfecb4f80526006270559911e85f6c0ba511eab88b01394",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a31bbc9bbc5890e622724305",
+      "sourceId": "temporary-work-act-1987",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f83570e48e24519b97fc0c0e",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-28e737ed3e0a86e01120dae5",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-28e737ed3e0a86e01120dae5",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f83570e48e24519b97fc0c0e",
+      "sourceId": "social-penal-code-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f5954f81477001ba9dd045d4",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-502fe3da9537254ce449a857",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-381bc7d030a8c47e3746ed9c",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0f47bc3fc09a20bb78d27ca8",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-3f42e6502d22a659f9a8bdda",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b0b869de6fdacfd6e283e798",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b0b869de6fdacfd6e283e798",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-19d98034bd3bfb7678527945",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-39a3c8128c903413f00bfe78",
+      "sourceId": "temporary-work-act-1987",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
