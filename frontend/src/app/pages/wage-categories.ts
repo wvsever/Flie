@@ -16,6 +16,7 @@ import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
 import {
   WAGE_CATEGORIES,
+  starterTerms,
   wageCategoryOn,
   type DatedWageCategory,
   type WageCategory,
@@ -30,6 +31,8 @@ interface WorkerRow {
   readonly name: string;
   readonly values: readonly WorkerWageCategory[];
   readonly current: WorkerWageCategory | null;
+  /** The dates that count if this worker is starting out, in words. */
+  readonly starter: string | null;
 }
 
 /**
@@ -134,6 +137,9 @@ interface WorkerRow {
                 <span class="row-meta" data-current>{{
                   row.current === null ? i18n.t('wageCategories.noneToday') : describe(row.current)
                 }}</span>
+                @if (row.starter; as starter) {
+                  <span class="small" data-starter>{{ starter }}</span>
+                }
                 <ul class="rows">
                   @for (value of row.values; track value.id) {
                     <li class="row">
@@ -170,6 +176,7 @@ interface WorkerRow {
           i18n.t('wageCategories.minimumLink')
         }}</a>
       </p>
+      <p class="muted small">{{ i18n.t('wageCategories.starter.note') }}</p>
       <p class="muted small">{{ i18n.t('wageCategories.source') }}</p>
     </div>
   `,
@@ -207,6 +214,7 @@ export class WageCategories implements OnInit {
   protected readonly rows = computed((): WorkerRow[] => {
     const today = localToday(this.company.timeZone());
     const names = new Map(this.workers().map((worker) => [worker.id, worker.displayName]));
+    const active = new Set(this.active().map((worker) => worker.id));
     return [...new Set(this.values().map((value) => value.workerId))]
       .map((id) => {
         const values = this.values()
@@ -217,6 +225,7 @@ export class WageCategories implements OnInit {
           name: names.get(id) ?? this.i18n.t('wageCategories.unknownWorker'),
           values,
           current: wageCategoryOn(values, today),
+          starter: active.has(id) ? this.starter(values, today) : null,
         };
       })
       .sort((a, b) => a.name.localeCompare(b.name));
@@ -239,6 +248,25 @@ export class WageCategories implements OnInit {
     return category === 'foreman'
       ? this.i18n.t('wageCategories.foreman')
       : this.i18n.t('wageCategories.named', { category: category.replace('-', ' ') });
+  }
+
+  private starter(values: readonly WorkerWageCategory[], today: string): string | null {
+    const terms = starterTerms(values, today);
+    if (terms === null) return null;
+    const from = this.i18n.formatLocalDate(terms.from);
+    if (terms.kind === 'assess')
+      return this.i18n.t('wageCategories.starter.assess', {
+        from,
+        by: this.i18n.formatLocalDate(terms.by),
+      });
+    const secondA = this.i18n.formatLocalDate(terms.secondA);
+    return terms.second === null
+      ? this.i18n.t('wageCategories.starter.secondA', { from, secondA })
+      : this.i18n.t('wageCategories.starter.trained', {
+          from,
+          second: this.i18n.formatLocalDate(terms.second),
+          secondA,
+        });
   }
 
   protected describe(value: DatedWageCategory): string {

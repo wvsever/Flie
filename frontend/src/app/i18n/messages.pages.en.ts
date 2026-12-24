@@ -5571,6 +5571,14 @@ export const pagesEn = {
   'wageCategories.minimum':
     'Flie does not show the minimum hourly wage: it changes every quarter, and Flie has no agreement that states the current amounts. Look it up at the federal employment service:',
   'wageCategories.minimumLink': 'minimumlonen.be',
+  'wageCategories.starter.assess':
+    'If this worker is starting out: assess them by {by} at the latest, 9 months after {from} (art. 4).',
+  'wageCategories.starter.trained':
+    'If this worker is starting out with a construction diploma or after individual training: at least category II from {second}, and II A by {secondA} at the latest (art. 5, counted from {from}).',
+  'wageCategories.starter.secondA':
+    'If this worker started out with a construction diploma or after individual training: II A by {secondA} at the latest (art. 5, counted from {from}).',
+  'wageCategories.starter.note':
+    'The dates for a worker who is starting out count from the first category recorded here. Flie does not know who is starting out or when they were hired: with an earlier hiring date, the dates come sooner. For work with asbestos, art. 6 sets its own assessments, which Flie does not show.',
   'wageCategories.source':
     'Source: collective agreement of 12 June 2014 on worker categories (123570/CO/124), as changed in 2019, 2020 and 2022. The descriptions are shortened and have not been validated by a specialist.',
   'wageCategories.hint.I':

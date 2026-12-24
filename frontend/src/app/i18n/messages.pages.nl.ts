@@ -5674,6 +5674,14 @@ export const pagesNl: PageMessages = {
   'wageCategories.minimum':
     'Flie toont het minimumuurloon niet: het verandert elk kwartaal, en Flie heeft geen cao met de huidige bedragen. Zoek het op bij de FOD Werkgelegenheid:',
   'wageCategories.minimumLink': 'minimumlonen.be',
+  'wageCategories.starter.assess':
+    'Als deze arbeider een starter is: beoordeel uiterlijk op {by}, 9 maanden na {from} (art. 4).',
+  'wageCategories.starter.trained':
+    'Als deze arbeider begint met een bouwdiploma of na een individuele beroepsopleiding: minstens categorie II vanaf {second}, en II A uiterlijk op {secondA} (art. 5, geteld vanaf {from}).',
+  'wageCategories.starter.secondA':
+    'Als deze arbeider begon met een bouwdiploma of na een individuele beroepsopleiding: II A uiterlijk op {secondA} (art. 5, geteld vanaf {from}).',
+  'wageCategories.starter.note':
+    'De data voor een starter tellen vanaf de eerste categorie die hier is geregistreerd. Flie weet niet wie een starter is of wanneer iemand is aangeworven: bij een vroegere aanwerving vallen de data vroeger. Voor werk met asbest regelt art. 6 eigen evaluaties, die Flie niet toont.',
   'wageCategories.source':
     'Bron: cao van 12 juni 2014 over de arbeiderscategorieën (123570/CO/124), gewijzigd in 2019, 2020 en 2022. De omschrijvingen zijn ingekort en niet door een specialist gevalideerd.',
   'wageCategories.hint.I':

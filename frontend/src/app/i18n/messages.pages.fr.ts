@@ -5720,6 +5720,14 @@ export const pagesFr: PageMessages = {
   'wageCategories.minimum':
     'Flie n’affiche pas le salaire horaire minimum : il change chaque trimestre, et Flie n’a pas de convention qui donne les montants actuels. Consultez le SPF Emploi :',
   'wageCategories.minimumLink': 'minimumlonen.be',
+  'wageCategories.starter.assess':
+    'Si cette personne débute dans le métier : évaluez-la le {by} au plus tard, 9 mois après le {from} (art. 4).',
+  'wageCategories.starter.trained':
+    'Si cette personne débute avec un diplôme construction ou après une formation individuelle : au moins la catégorie II à partir du {second}, et II A le {secondA} au plus tard (art. 5, compté à partir du {from}).',
+  'wageCategories.starter.secondA':
+    'Si cette personne a débuté avec un diplôme construction ou après une formation individuelle : II A le {secondA} au plus tard (art. 5, compté à partir du {from}).',
+  'wageCategories.starter.note':
+    'Les dates pour une personne qui débute se comptent à partir de la première catégorie enregistrée ici. Flie ne sait pas qui débute ni quand la personne a été engagée : si l’engagement est antérieur, les dates tombent plus tôt. Pour le travail avec de l’amiante, l’art. 6 prévoit ses propres évaluations, que Flie n’affiche pas.',
   'wageCategories.source':
     'Source : convention collective du 12 juin 2014 sur les catégories d’ouvriers (123570/CO/124), modifiée en 2019, 2020 et 2022. Les descriptions sont abrégées et n’ont pas été validées par un spécialiste.',
   'wageCategories.hint.I':

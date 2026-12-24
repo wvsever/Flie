@@ -36,7 +36,7 @@ Checked on 24 December 2026 against the code at `f645009c` by text search. I ran
 | 14 | **Posting past 12 or 18 months** (BC36) | Date per posting and a question to the posting employer; adds up a replacement when the office links it | Not reached. Rule is saved | S |
 | 15 | **Acceptance dates on every project** (BC9) | Provisional and final day, printed minutes with the snag list, warranty end | Only Breyne contracts and public works have them. No legal effect stated | S |
 | 16 | **Overtime counters** (BC22) | Voluntary hours against 360; PC 124 recovery year from 1 April | Flie says it does not count them. It cannot know which extra hours were voluntary, so the office ticks them. The clock-in never asks | M |
-| 17 | **Wage-category reminder dates** (BC29, BC35) | "Evaluation due after 9 months", "II A within 24 months" | Text is shown on the page, but no dates are worked out | S |
+| 17 | **Wage-category reminder dates** (BC29, BC35) | "Evaluation due after 9 months", "II A within 24 months" | Built on 24 December 2026: the page shows the dates | S |
 | 18 | **Claims from recorded quantities** (BC25) | Propose claim lines from work orders and booked material | Not reached. Hours alone give no quantity, so the office confirms each line | M |
 | 19 | **Premium sheet from the quotation line** (BC17) | Fills brand, type, m² and Rd once; adds the certificate number | Not reached; now typed per sheet | S/M |
 | 20 | **Regional rules left over** (BC39, BC16, BC27) | Discharge of pumped water, Brussels road-works notices, Ghent help text, signal-person checklist | One rule at a time by the owner's method. Each needs its text read first | S each |
@@ -112,7 +112,7 @@ No saved text answers: the new Walloon premium regime (BC17), the deposited trav
 - **BC42:** the 6 December "nothing built" paragraph contradicts the later built slices.
 - **BC27:** the fifth reading calls the gas lines "not built"; they are built (`groundWorks.gas.*`).
 - **BC4:** the "not built" notes on the Flemish statement are out of date (migrations 0142, 0146, 0148).
-- **BC29:** the wage category is called "not built"; it is built (migration 0129).
+- **BC29:** the wage category is called "not built"; it is built (migration 0129). *Corrected on 24 December 2026.*
 - **Obligation list (BC32):** add the wage liability of arts. 35/1 to 35/6/5; no row exists.
 
 ## Order I recommend
