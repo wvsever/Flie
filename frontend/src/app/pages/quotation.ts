@@ -15,6 +15,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { holdFocus } from '../shared/focus';
+import { quantityWithUnit } from '../shared/quantity-text';
 import {
   amountText,
   formatRate,
@@ -39,6 +40,7 @@ import { ContractCopy } from './contract-copy';
 import { EarlyStartCard } from './early-start';
 import { parseQuantity } from './materials';
 import { QuotationAsbestos } from './quotation-asbestos';
+import { QuotationExtraCard } from './quotation-extra';
 import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
 import { RenovationLoanCard } from './renovation-loan';
 import { TenderCard } from './tender';
@@ -83,6 +85,7 @@ type Parsed = TotalsLine & {
     SafetyPlanPapers,
     RenovationLoanCard,
     TenderCard,
+    QuotationExtraCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
@@ -493,6 +496,12 @@ type Parsed = TotalsLine & {
           <p class="muted small">{{ i18n.t('quotes.roundingRule') }}</p>
           <p class="muted small">{{ i18n.t('quotes.costsPrivate') }}</p>
         </section>
+        <flie-quotation-extra
+          [quotationId]="id()"
+          [shown]="shown"
+          [grossCents]="totals().grossCents"
+          (answered)="load()"
+        />
         @if (project(); as project) {
           <flie-quotation-asbestos [projectId]="project.id" />
         }
@@ -706,8 +715,7 @@ export class QuotationPage implements OnInit {
   }
 
   protected quantity(thousandths: number, unit: QuotationUnit): string {
-    const number = new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 3 });
-    return `${number.format(thousandths / 1000)} ${this.unitLabel(unit)}`;
+    return quantityWithUnit(this.i18n, thousandths, unit);
   }
 
   /** Active codes, and the line's own code when it was switched off after it was chosen. */
@@ -850,7 +858,7 @@ export class QuotationPage implements OnInit {
     this.dirty.set(false);
   }
 
-  private async load(): Promise<void> {
+  protected async load(): Promise<void> {
     try {
       const [detail, codes, projects] = await Promise.all([
         this.api.get<QuotationDetail>(`/quotations/${this.id()}`),

@@ -303,6 +303,9 @@ const text = (form: FormData, name: string): string => {
                         @for (line of quotedLines(); track line.id) {
                           <option [value]="line.id" [selected]="line.id === quoted()?.id">
                             {{ line.description }} · {{ line.quotationTitle }}
+                            @if (line.extra) {
+                              · {{ i18n.t('invoices.extra') }}
+                            }
                           </option>
                         }
                       </select>
@@ -312,6 +315,11 @@ const text = (form: FormData, name: string): string => {
                     </div>
                     @if (quoted(); as line) {
                       <p class="small" data-quoted-status>{{ quotedStatus(line) }}</p>
+                      @if (line.extra; as extra) {
+                        <p class="small" [class.notice]="extra.approvedOn === null" data-extra>
+                          {{ extraText(line.quotationRevision, extra.approvedOn) }}
+                        </p>
+                      }
                       @if (line.billedInOtherUnit) {
                         <p class="small">{{ i18n.t('invoices.quotedOtherUnit') }}</p>
                       }
@@ -434,6 +442,21 @@ const text = (form: FormData, name: string): string => {
                   <button type="submit" class="btn btn-primary" [disabled]="busy()">
                     {{ i18n.t('invoices.add') }}
                   </button>
+                  @if (kind() === 'quotation' && unbilledOfQuotation().length > 1) {
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [disabled]="busy()"
+                      (click)="addWholeQuotation()"
+                    >
+                      {{
+                        i18n.t('invoices.addWhole', {
+                          count: unbilledOfQuotation().length,
+                          title: quoted()?.quotationTitle ?? '',
+                        })
+                      }}
+                    </button>
+                  }
                 </p>
               </form>
             </section>
@@ -661,6 +684,47 @@ export class InvoicePage implements OnInit {
       version: line.quotationRevision,
       billed: this.amountOf(line.billedThousandths, line.unit),
       left: this.amountOf(unbilledThousandths(line), line.unit),
+    });
+  }
+
+  /** Whether the customer approved the extra work the chosen line belongs to (ADR 0163). */
+  protected extraText(version: number, approvedOn: string | null): string {
+    return approvedOn === null
+      ? this.i18n.t('invoices.extraMissing', { version })
+      : this.i18n.t('invoices.extraApproved', {
+          version,
+          day: this.i18n.formatLocalDate(approvedOn),
+        });
+  }
+
+  /** The chosen line's quotation: every line with a quantity left to bill. */
+  protected readonly unbilledOfQuotation = computed(() =>
+    this.quotedLines().filter(
+      (line) =>
+        line.quotationId === this.quoted()?.quotationId &&
+        !line.billedInOtherUnit &&
+        unbilledThousandths(line) > 0,
+    ),
+  );
+
+  /** Bills what is left of the whole quotation, line by line; stops at the first refusal. */
+  protected async addWholeQuotation(): Promise<void> {
+    const detail = this.detail();
+    if (detail === null) return;
+    const lines = this.unbilledOfQuotation();
+    await this.run(async () => {
+      // Each line added makes the next version of the draft.
+      for (const [index, line] of lines.entries())
+        await this.api.send('POST', `/invoices/${detail.invoice.id}/lines`, {
+          id: crypto.randomUUID(),
+          version: detail.invoice.version + index,
+          kind: 'fixed',
+          quotationLineId: line.id,
+          quotationRevision: line.quotationRevision,
+          quantityThousandths: unbilledThousandths(line),
+          taxCodeId: line.taxCodeId,
+        });
+      this.quotedQuantity.set('');
     });
   }
 

@@ -159,6 +159,8 @@ export interface BillableQuotationLine {
   readonly billedThousandths: number;
   /** Whether an earlier version's line in another unit was billed too, which is not added up. */
   readonly billedInOtherUnit: boolean;
+  /** Extra work (ADR 0163), with the day the customer approved this version, if they did. */
+  readonly extra: { readonly approvedOn: string | null } | null;
 }
 
 export interface BillableSources {

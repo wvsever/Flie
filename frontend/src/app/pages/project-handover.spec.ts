@@ -48,6 +48,8 @@ describe('ProjectHandover (BC40)', () => {
     await settle(fixture);
     http.expectOne('/api/v1/work-orders/o1/photos').flush({ photos: [{}, {}] });
     await settle(fixture);
+    http.expectOne('/api/v1/projects/p1/handover-shares').flush({ shares: [], receipts: [] });
+    await settle(fixture);
   };
 
   it('shows each part, what is not recorded and what Flie does not hold', async () => {

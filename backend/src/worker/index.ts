@@ -137,6 +137,8 @@ import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
+import { D1HandoverShareStore } from './adapters/d1-handover-share-store';
+import { D1QuotationExtraStore } from './adapters/d1-quotation-extra-store';
 import { D1RenovationLoanStore } from './adapters/d1-renovation-loan-store';
 import { D1CustomerPrivacyStore } from './adapters/d1-customer-privacy-store';
 import type { PlanningDeps } from '../application/planning';
@@ -247,6 +249,8 @@ import { D1DamagePhotoStore } from './adapters/d1-damage-photo-store';
 import { D1OfficeMailLog } from './adapters/d1-office-mail-log';
 import { D1OfficeRegisterStore } from './adapters/d1-office-register-store';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
+import * as handoverShares from '../application/handover-shares';
+import * as quotationExtras from '../application/quotation-extras';
 import * as renovationLoans from '../application/renovation-loans';
 import * as projectStops from '../application/project-stops';
 import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
@@ -915,6 +919,16 @@ function siteRead<T>(
   wrap: (value: T) => unknown,
 ): Handler {
   return async (context) => respond(context, await run(context), wrap);
+}
+
+/** A route of the customer's own: a customer session, or 401. */
+function customerRead<T>(
+  run: (context: Context, customer: CustomerActor) => Promise<Result<T>>,
+): Handler {
+  return async (context) =>
+    context.customer === null
+      ? failureResponse({ kind: 'unauthenticated' }, context.requestId)
+      : respond(context, await run(context, context.customer), (value) => value);
 }
 
 const SITE_HANDLERS = {
@@ -1980,6 +1994,21 @@ function tenderDeps(c: Context): tenders.TenderDeps {
   };
 }
 
+/** Extra work a customer approves (BC10, BC18, ADR 0163), for the office and the customer. */
+const extraDeps = (c: Context): quotationExtras.CustomerExtraDeps => ({
+  ...c.sites,
+  extras: new D1QuotationExtraStore(c.env.DB),
+  quotations: new D1QuotationStore(c.env.DB),
+  customerAccess: customerAccess(c.env.DB),
+});
+
+/** The handover file shared with a project's customers (BC40, BC18, ADR 0164). */
+const handoverDeps = (c: Context): handoverShares.CustomerHandoverDeps => ({
+  ...c.sites,
+  handovers: new D1HandoverShareStore(c.env.DB),
+  customerAccess: customerAccess(c.env.DB),
+});
+
 /** A customer's renovation loan, stored encrypted (BC83, ADR 0148); administrators only. */
 const loanDeps = async (c: Context): Promise<renovationLoans.RenovationLoanDeps> => ({
   ...c.sites,
@@ -2035,6 +2064,43 @@ const QUOTATION_HANDLERS = {
   'quotation.tender.remove': siteRead(
     (c) => tenders.removeTender(tenderDeps(c), c.actor, id(c)),
     (value) => value,
+  ),
+  'quotation.extra.get': siteRead(
+    (c) => quotationExtras.getExtra(extraDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotation.extra.save': siteMutation((c, b) =>
+    quotationExtras.saveExtra(extraDeps(c), c.actor, id(c), b),
+  ),
+  'quotation.extra.remove': siteRead(
+    (c) => quotationExtras.removeExtra(extraDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotationRevision.approveOnPaper': siteMutation((c, b) =>
+    quotationExtras.approveOnPaper(extraDeps(c), c.actor, id(c), b),
+  ),
+  'project.handoverShares.list': siteRead(
+    (c) => handoverShares.listHandoverShares(handoverDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.handoverShares.create': (c) =>
+    withJson(
+      c,
+      async (body) => {
+        const result = await handoverShares.shareHandover(handoverDeps(c), c.actor, id(c), body);
+        return respond(
+          c,
+          result,
+          (value) => value.share,
+          result.ok && result.value.replayed ? 200 : 201,
+        );
+      },
+      // The lines themselves, and the JSON around them.
+      handoverShares.SHARE_MAX_BYTES + 100_000,
+    ),
+  'handoverShare.withdraw': siteRead(
+    (c) => handoverShares.withdrawHandover(handoverDeps(c), c.actor, id(c)),
+    (value) => value.share,
   ),
   'quotation.renovationLoan.get': siteRead(
     async (c) => renovationLoans.getRenovationLoan(await loanDeps(c), c.actor, id(c)),
@@ -5315,6 +5381,21 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       result.value.object.body,
     );
   },
+  'customer.project.extras': customerRead((c, customer) =>
+    quotationExtras.listCustomerExtras(extraDeps(c), customer, id(c)),
+  ),
+  'customer.extra.answer': (c) =>
+    withJson(c, (body) =>
+      customerRead((context, customer) =>
+        quotationExtras.answerExtra(extraDeps(context), customer, id(context), body),
+      )(c),
+    ),
+  'customer.project.handover': customerRead((c, customer) =>
+    handoverShares.getCustomerHandover(handoverDeps(c), customer, id(c)),
+  ),
+  'customer.handover.receive': customerRead((c, customer) =>
+    handoverShares.receiveHandover(handoverDeps(c), customer, id(c)),
+  ),
   'customer.visit.flag': (c) => {
     const customer = c.customer;
     if (customer === null)

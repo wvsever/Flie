@@ -63,6 +63,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   agent: 'SELECT 1 FROM agents r WHERE r.id = a.resource_id',
   'agent-proposal': 'SELECT 1 FROM agent_proposals r WHERE r.id = a.resource_id',
   'project-link': 'SELECT 1 FROM project_links r WHERE r.id = a.resource_id',
+  'handover-share': 'SELECT 1 FROM handover_shares r WHERE r.id = a.resource_id',
   customer: 'SELECT 1 FROM customers r WHERE r.id = a.resource_id',
   'customer-invitation': 'SELECT 1 FROM customer_invitations r WHERE r.id = a.resource_id',
   'customer-access': 'SELECT 1 FROM customer_project_access r WHERE r.id = a.resource_id',
@@ -664,6 +665,15 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      SELECT id FROM customer_invitations WHERE customer_id IN (${OLD_CUSTOMERS}))`,
   },
   { sql: `DELETE FROM customer_invitations WHERE customer_id IN (${OLD_CUSTOMERS})` },
+  // An extra they approved (BC10, ADR 0163) stays with the quotation, without a link to them; that
+  // they received a handover file (BC40, ADR 0164) goes.
+  {
+    sql: `UPDATE quotation_extras SET customer_id = NULL WHERE customer_id IN (${OLD_CUSTOMERS})`,
+  },
+  {
+    sql: `UPDATE quotation_answers SET customer_id = NULL WHERE customer_id IN (${OLD_CUSTOMERS})`,
+  },
+  { sql: `DELETE FROM handover_receipts WHERE customer_id IN (${OLD_CUSTOMERS})` },
   // Access rows of those customers, and any access that ended before the cutoff day or is to a
   // project archived before the cutoff, so it no longer keeps that project.
   {
@@ -681,6 +691,9 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_flags t WHERE t.customer_id = customers.id)
        AND NOT EXISTS (SELECT 1 FROM customer_sessions t WHERE t.customer_id = customers.id)
        AND NOT EXISTS (SELECT 1 FROM customer_invitations t WHERE t.customer_id = customers.id)
+       AND NOT EXISTS (SELECT 1 FROM quotation_extras t WHERE t.customer_id = customers.id)
+       AND NOT EXISTS (SELECT 1 FROM quotation_answers t WHERE t.customer_id = customers.id)
+       AND NOT EXISTS (SELECT 1 FROM handover_receipts t WHERE t.customer_id = customers.id)
        AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.customer_id = customers.id)`,
   },
   // Photos shared with an archived project's customers (BC18) stop being shared once the project
@@ -744,6 +757,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     'project_acceptances WHERE (project_id IN',
     // How a job stopped (BC93, ADR 0147).
     'project_stops WHERE (project_id IN',
+    // The handover file as it was shared (BC40, ADR 0164), with who received it.
+    'handover_shares WHERE (project_id IN',
   ].map((from) => ({
     sql: `DELETE FROM ${from} (
      SELECT p.id FROM projects p
@@ -808,6 +823,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM public_contracts t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_acceptances t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_stops t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM handover_shares t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM held_amounts t WHERE t.project_id = p.id)
        -- A withholding check names it as the purpose of the consultation (ADR 0041 update of
        -- 5 December 2026), so the project and its chain stay until the check's own years have

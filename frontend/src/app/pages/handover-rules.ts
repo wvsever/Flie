@@ -5,7 +5,7 @@
  */
 import type { Worksite, WorkOrder } from '../api/models';
 import type { Snag } from '../shared/snags';
-import { quantityText } from '../shared/quotations';
+import { quantityText } from '../shared/quantity-text';
 import { csvField } from '../shared/trip-csv';
 import type { ProjectCertificate } from './project-certificates';
 

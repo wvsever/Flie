@@ -11456,4 +11456,83 @@ export const pagesFr: PageMessages = {
     'La notification, les pompes, la destination de l’eau et les relevés. Aucune taxe n’est calculée.',
   'choices.pumpingLog.law':
     'VLAREM II demande en Flandre des relevés les cinq premiers jours ouvrables, puis chaque semaine. Les autres Régions n’ont pas été lues.',
+  'extras.title': 'Travaux supplémentaires à approuver par le client',
+  'extras.intro':
+    'Marquez ce devis comme travaux supplémentaires pour demander au client d’approuver le prix et garder cette approbation avec son jour et sa version.',
+  'extras.mark': 'Ce sont des travaux supplémentaires',
+  'extras.unmark': 'Ce ne sont pas des travaux supplémentaires',
+  'extras.customer': 'Client qui voit le prix et peut approuver',
+  'extras.customerHint':
+    'Uniquement les clients qui ont accès à ce projet. Une version envoyée apparaît dans leur espace, sans vos coûts. Choisissez la personne qui a signé le contrat.',
+  'extras.nobody': 'Personne : approbation sur papier',
+  'extras.noAccess': 'Un client sans accès à ce projet aujourd’hui',
+  'extras.saved': 'Enregistré.',
+  'extras.notShown':
+    'Envoyé, mais aucun client ne le voit dans Flie. Notez l’approbation sur papier ci-dessous.',
+  'extras.waiting': 'En attente de la réponse de {name}.',
+  'extras.missing':
+    'La version {version} est acceptée, mais aucune approbation du client n’est notée.',
+  'extras.approved':
+    '{name} a approuvé la version {version} pour {amount} taxes comprises, dans l’espace client le {day}.',
+  'extras.refused': '{name} a refusé la version {version} dans l’espace client le {day}.',
+  'extras.approvedOnPaper':
+    'La version {version} a été approuvée sur papier le {day}, pour {amount} taxes comprises. Papier : {reference}.',
+  'extras.noReference': 'emplacement non noté',
+  'extras.formerCustomer': 'Un ancien client',
+  'extras.paper': 'Approbation de la version {version} sur papier',
+  'extras.day': 'Jour où le client a signé',
+  'extras.reference': 'Où le papier signé est conservé',
+  'extras.record': 'Noter l’approbation',
+  'extras.correct': 'Corriger l’approbation',
+  'extras.recorded': 'L’approbation est notée et la version est acceptée.',
+  'extras.law':
+    'Pour un bâtiment à prix fixe selon un plan convenu, la loi demande l’approbation écrite du propriétaire pour les travaux supplémentaires et leur prix (ancien Code civil, art. 1793, pour les contrats d’avant le 1er septembre 2027). Flie ne dit pas si une approbation dans l’espace client vaut écrit : demandez un papier signé si c’est important.',
+  'extras.error.changed': 'Ceci a changé depuis l’affichage. Relisez ci-dessous.',
+  'extras.error.answered': 'Le client a déjà répondu à cette version.',
+  'customerExtras.title': 'Travaux supplémentaires',
+  'customerExtras.name': '{title}, version {version}',
+  'customerExtras.hint':
+    '{company} demande votre approbation avant de faire ces travaux. Des questions ? Contactez d’abord le bureau.',
+  'customerExtras.approve': 'Approuver…',
+  'customerExtras.refuse': 'Refuser…',
+  'customerExtras.askApprove':
+    'Vous approuvez ces travaux supplémentaires, version {version}, pour {amount} taxes comprises. Vous ne pourrez plus modifier votre réponse ici.',
+  'customerExtras.askRefuse':
+    'Vous refusez ces travaux supplémentaires, version {version}. Vous ne pourrez plus modifier votre réponse ici.',
+  'customerExtras.confirmApprove': 'Oui, j’approuve',
+  'customerExtras.confirmRefuse': 'Oui, je refuse',
+  'customerExtras.sent': 'Votre réponse est enregistrée.',
+  'customerExtras.approved': 'Vous avez approuvé ceci le {day}.',
+  'customerExtras.refused': 'Vous avez refusé ceci le {day}.',
+  'handoverShare.title': 'Partager avec le client',
+  'handoverShare.intro':
+    'Chaque client ayant accès à ce projet lit les parties cochées, telles qu’elles figurent maintenant sur cette page. Une modification ultérieure ne lui parvient que si vous partagez une nouvelle version.',
+  'handoverShare.parts': 'Parties à partager',
+  'handoverShare.names':
+    'Vérifiez d’abord les titres et les textes : quelqu’un peut y avoir tapé le nom d’une personne.',
+  'handoverShare.share': 'Partager cette version',
+  'handoverShare.shared':
+    'Partagé. Prévenez le client que c’est prêt : Flie n’envoie pas de message.',
+  'handoverShare.versions': 'Versions partagées',
+  'handoverShare.version': 'Version {version}, partagée le {day}. Lignes: {count}',
+  'handoverShare.notReceived': 'Aucun client n’a encore confirmé la réception.',
+  'handoverShare.received': '{name} l’a reçu le {day}',
+  'handoverShare.withdrawn': 'Retirée le {day}. Les clients ne la voient plus.',
+  'handoverShare.withdraw': 'Retirer',
+  'handoverShare.withdrawOne': 'Retirer la version {version}',
+  'handoverShare.error.size': 'C’est trop pour un seul fichier. Décochez une partie et réessayez.',
+  'customerHandover.title': 'Dossier de réception, version {version} du {day}',
+  'customerHandover.intro':
+    'Ce que {company} a noté pour la réception de ce projet. Une partie marquée « Non enregistré » est encore ouverte ou conservée ailleurs.',
+  'customerHandover.changes': 'Modifié depuis la version {version} : {count}',
+  'customerHandover.receive': 'J’ai reçu ce dossier',
+  'customerHandover.received': 'Vous avez confirmé le {day} avoir reçu cette version.',
+  'customerHandover.receiveHint':
+    'Cela dit seulement que vous avez reçu le dossier. Vous n’acceptez pas les travaux par là.',
+  'invoices.extra': 'travaux supplémentaires',
+  'invoices.extraApproved':
+    'Travaux supplémentaires : le client a approuvé la version {version} le {day}.',
+  'invoices.extraMissing':
+    'Travaux supplémentaires : aucune approbation du client n’est notée pour la version {version}. Vous pouvez quand même facturer.',
+  'invoices.addWhole': 'Ajouter les {count} lignes non facturées de « {title} »',
 };

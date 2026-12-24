@@ -38,7 +38,7 @@ interface RevisionRow {
   safety_plan_approach: string | null;
 }
 
-interface LineRow {
+export interface LineRow {
   id: string;
   revision_id: string;
   position: number;
@@ -92,7 +92,7 @@ const toRevision = (r: RevisionRow): StoredRevision => ({
         },
 });
 
-const toLine = (r: LineRow): QuotationLine => ({
+export const toLine = (r: LineRow): QuotationLine => ({
   id: r.id,
   revisionId: r.revision_id,
   position: r.position,

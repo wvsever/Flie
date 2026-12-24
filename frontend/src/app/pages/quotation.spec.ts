@@ -86,6 +86,9 @@ describe('QuotationPage (B1)', () => {
     // The renovation loan (BC83) is read again whenever the shown version changes; off here.
     for (const request of http.match(`/api/v1/quotations/${QUOTATION}/renovation-loan`))
       request.flush({ enabled: false, recorded: false });
+    // Extra work for the customer to approve (ADR 0163): not marked here.
+    for (const request of http.match(`/api/v1/quotations/${QUOTATION}/extra`))
+      request.flush({ extra: null, customers: [], answers: [] });
     http.verify();
     fixture.destroy();
   });
