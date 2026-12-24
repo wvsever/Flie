@@ -1,0 +1,2503 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-bd3b8a62-6d42-495a-8e00-9b1fc8947170",
+  "sessionId": "claude-20261224-jan1-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2032,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-06dd73b72fce6576ea46b3c4",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-jan1-imp"
+      },
+      "baseCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+      "startedAt": "2026-12-24T15:30:17Z",
+      "completedAt": "2026-12-24T15:30:17Z",
+      "assigned": [
+        "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+        "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+        "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+          "inputSha256": "da5306ebf51cc89a20bb3a5a67acfb1bf55374bc602cd3db088e9b0e08aa190e",
+          "outputSha256": "da5306ebf51cc89a20bb3a5a67acfb1bf55374bc602cd3db088e9b0e08aa190e",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "explanation": "The record was open-ended, but art. 6.5.13, § 4 has another wording from 7 January 2027.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Split with end date 2027-01-07 (exclusive) for the old wording and the transitional rule of art. 6.5.10, § 1, second paragraph for audits already valid.",
+              "resolutionEvidence": [
+                "p-670e3e732736b3fe627c7028",
+                "p-3d9c82d546a37dd893aeaccc",
+                "p-81ab097bf553d5be44f1bf44",
+                "p-420367dbc8bcbb7c3f64894a",
+                "p-441c0fd3863ae796b30da78c",
+                "p-9ab3b2de04e5417980aedb39",
+                "p-10c3a67d38ea247634eb50de",
+                "p-6a4d0b9de1c24113b66f7730",
+                "p-55662e5c07b8ced7c9276bc6",
+                "p-9eb12183d46ff94660fe3fa1",
+                "p-80f4cabd134e962101b239c6",
+                "p-39a68946667c89a465f75347",
+                "p-371550308495cd908a5367de",
+                "p-8bd09c27c46339523ce79aa2",
+                "p-23afaa088fd8675ea5fae36a"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "Between 10 and 50 TJ the duty covers measures with a payback period under 3 years; the 13% test stays for 50 to 100 TJ.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Both thresholds in the new successor.",
+              "resolutionEvidence": [
+                "p-670e3e732736b3fe627c7028",
+                "p-3d9c82d546a37dd893aeaccc",
+                "p-81ab097bf553d5be44f1bf44",
+                "p-420367dbc8bcbb7c3f64894a",
+                "p-441c0fd3863ae796b30da78c",
+                "p-9ab3b2de04e5417980aedb39",
+                "p-10c3a67d38ea247634eb50de",
+                "p-6a4d0b9de1c24113b66f7730",
+                "p-55662e5c07b8ced7c9276bc6",
+                "p-9eb12183d46ff94660fe3fa1",
+                "p-80f4cabd134e962101b239c6",
+                "p-39a68946667c89a465f75347",
+                "p-371550308495cd908a5367de",
+                "p-8bd09c27c46339523ce79aa2",
+                "p-23afaa088fd8675ea5fae36a"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "Scope and audit deadline change (art. 6.5.9; audit by 1 July 2027 under art. 6.5.10, § 1).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Stated in the new successor; the old deadlines are worded as past in the old one.",
+              "resolutionEvidence": [
+                "p-670e3e732736b3fe627c7028",
+                "p-3d9c82d546a37dd893aeaccc",
+                "p-81ab097bf553d5be44f1bf44",
+                "p-420367dbc8bcbb7c3f64894a",
+                "p-441c0fd3863ae796b30da78c",
+                "p-9ab3b2de04e5417980aedb39",
+                "p-10c3a67d38ea247634eb50de",
+                "p-6a4d0b9de1c24113b66f7730",
+                "p-55662e5c07b8ced7c9276bc6",
+                "p-9eb12183d46ff94660fe3fa1",
+                "p-80f4cabd134e962101b239c6",
+                "p-39a68946667c89a465f75347",
+                "p-371550308495cd908a5367de",
+                "p-8bd09c27c46339523ce79aa2",
+                "p-23afaa088fd8675ea5fae36a"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions/0",
+              "explanation": "New ground for VEKA extension or exemption (grid connection limits, if reported in time) and new option to replace a measure.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added to the new successor with quotes.",
+              "resolutionEvidence": [
+                "p-670e3e732736b3fe627c7028",
+                "p-3d9c82d546a37dd893aeaccc",
+                "p-81ab097bf553d5be44f1bf44",
+                "p-420367dbc8bcbb7c3f64894a",
+                "p-441c0fd3863ae796b30da78c",
+                "p-9ab3b2de04e5417980aedb39",
+                "p-10c3a67d38ea247634eb50de",
+                "p-6a4d0b9de1c24113b66f7730",
+                "p-55662e5c07b8ced7c9276bc6",
+                "p-9eb12183d46ff94660fe3fa1",
+                "p-80f4cabd134e962101b239c6",
+                "p-39a68946667c89a465f75347",
+                "p-371550308495cd908a5367de",
+                "p-8bd09c27c46339523ce79aa2",
+                "p-23afaa088fd8675ea5fae36a"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-670e3e732736b3fe627c7028",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d9c82d546a37dd893aeaccc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-81ab097bf553d5be44f1bf44",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-420367dbc8bcbb7c3f64894a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-441c0fd3863ae796b30da78c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ab3b2de04e5417980aedb39",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-10c3a67d38ea247634eb50de",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6a4d0b9de1c24113b66f7730",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-55662e5c07b8ced7c9276bc6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9eb12183d46ff94660fe3fa1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80f4cabd134e962101b239c6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-39a68946667c89a465f75347",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-371550308495cd908a5367de",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8bd09c27c46339523ce79aa2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23afaa088fd8675ea5fae36a",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "successorIds": [
+            "lk-02e631a9-5d47-4049-abf4-1cdbc1a0e446",
+            "lk-237bc424-0d8a-4a5d-9580-4abe9d64cd69"
+          ]
+        },
+        {
+          "propositionId": "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+          "inputSha256": "93fcec2dbad72f513480bd14ba2f6356f4b41e5e2faba96cc1548b04734fc3be",
+          "outputSha256": "4a72fe2e0922b4b7be51195ad3dbaefe79e042756770840a6c7b162c16da4882",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "Thermal energy (items 2° to 4°) is reported in MWh instead of TJ from 7 January 2027.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "One record with both units and dates, and quotes of both versions; nothing else in the article changes, so no split.",
+              "resolutionEvidence": [
+                "p-3c831183ca5d7ef40b54a881",
+                "p-8280df3dacff23f376c292fc"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "The report due before 31 March 2027 falls under the new wording.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Stated as a reading from the start date, because no transitional rule stands in the article.",
+              "resolutionEvidence": [
+                "p-3c831183ca5d7ef40b54a881",
+                "p-8280df3dacff23f376c292fc"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3c831183ca5d7ef40b54a881",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8280df3dacff23f376c292fc",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "changeKind": "SUBSTANTIVE"
+        },
+        {
+          "propositionId": "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+          "inputSha256": "606d6c3c65c8a71c74ed2f8b0b3fd2a71e1b9b88099b795ca7376ebdd335318e",
+          "outputSha256": "606d6c3c65c8a71c74ed2f8b0b3fd2a71e1b9b88099b795ca7376ebdd335318e",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "explanation": "The record was open-ended, but art. 6.5.13, § 2 has another wording from 7 January 2027.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Split. The old wording ends 2027-01-07 (exclusive), the new one starts then; both quoted.",
+              "resolutionEvidence": [
+                "p-3d9c82d546a37dd893aeaccc",
+                "p-18701b17f127ce744777f638",
+                "p-81ab097bf553d5be44f1bf44",
+                "p-420367dbc8bcbb7c3f64894a",
+                "p-441c0fd3863ae796b30da78c",
+                "p-9eb12183d46ff94660fe3fa1",
+                "p-10c3a67d38ea247634eb50de",
+                "p-6a4d0b9de1c24113b66f7730",
+                "p-55662e5c07b8ced7c9276bc6",
+                "p-f6c35b0d7b62db0749e54094",
+                "p-80f4cabd134e962101b239c6",
+                "p-39a68946667c89a465f75347",
+                "p-371550308495cd908a5367de",
+                "p-febc78740738b66a3c4ceea0",
+                "p-23afaa088fd8675ea5fae36a"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The scope changes: 0.05 to 0.1 PJ and all large enterprises below 0.1 PJ becomes an average of 10 to 100 TJ over three years (art. 6.5.9).",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Each successor has its own scope and quote. Audits already valid keep the old content rules for their validity (art. 6.5.10, § 1, second paragraph), stated in both.",
+              "resolutionEvidence": [
+                "p-3d9c82d546a37dd893aeaccc",
+                "p-18701b17f127ce744777f638",
+                "p-81ab097bf553d5be44f1bf44",
+                "p-420367dbc8bcbb7c3f64894a",
+                "p-441c0fd3863ae796b30da78c",
+                "p-9eb12183d46ff94660fe3fa1",
+                "p-10c3a67d38ea247634eb50de",
+                "p-6a4d0b9de1c24113b66f7730",
+                "p-55662e5c07b8ced7c9276bc6",
+                "p-f6c35b0d7b62db0749e54094",
+                "p-80f4cabd134e962101b239c6",
+                "p-39a68946667c89a465f75347",
+                "p-371550308495cd908a5367de",
+                "p-febc78740738b66a3c4ceea0",
+                "p-23afaa088fd8675ea5fae36a"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "The 13% list holds only for 50 to 100 TJ from 7 January 2027; between 10 and 50 TJ the test is a payback period under 3 years.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Both thresholds in the new successor.",
+              "resolutionEvidence": [
+                "p-3d9c82d546a37dd893aeaccc",
+                "p-18701b17f127ce744777f638",
+                "p-81ab097bf553d5be44f1bf44",
+                "p-420367dbc8bcbb7c3f64894a",
+                "p-441c0fd3863ae796b30da78c",
+                "p-9eb12183d46ff94660fe3fa1",
+                "p-10c3a67d38ea247634eb50de",
+                "p-6a4d0b9de1c24113b66f7730",
+                "p-55662e5c07b8ced7c9276bc6",
+                "p-f6c35b0d7b62db0749e54094",
+                "p-80f4cabd134e962101b239c6",
+                "p-39a68946667c89a465f75347",
+                "p-371550308495cd908a5367de",
+                "p-febc78740738b66a3c4ceea0",
+                "p-23afaa088fd8675ea5fae36a"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The certificate exclusion is narrower (industrial parts must be audited), and exemptions for a certified environmental management system and an energy performance contract are added.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Stated in the new successor with quotes of art. 6.5.10, §§ 2 to 4.",
+              "resolutionEvidence": [
+                "p-3d9c82d546a37dd893aeaccc",
+                "p-18701b17f127ce744777f638",
+                "p-81ab097bf553d5be44f1bf44",
+                "p-420367dbc8bcbb7c3f64894a",
+                "p-441c0fd3863ae796b30da78c",
+                "p-9eb12183d46ff94660fe3fa1",
+                "p-10c3a67d38ea247634eb50de",
+                "p-6a4d0b9de1c24113b66f7730",
+                "p-55662e5c07b8ced7c9276bc6",
+                "p-f6c35b0d7b62db0749e54094",
+                "p-80f4cabd134e962101b239c6",
+                "p-39a68946667c89a465f75347",
+                "p-371550308495cd908a5367de",
+                "p-febc78740738b66a3c4ceea0",
+                "p-23afaa088fd8675ea5fae36a"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3d9c82d546a37dd893aeaccc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-18701b17f127ce744777f638",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-81ab097bf553d5be44f1bf44",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-420367dbc8bcbb7c3f64894a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-441c0fd3863ae796b30da78c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9eb12183d46ff94660fe3fa1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-10c3a67d38ea247634eb50de",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6a4d0b9de1c24113b66f7730",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-55662e5c07b8ced7c9276bc6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f6c35b0d7b62db0749e54094",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80f4cabd134e962101b239c6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-39a68946667c89a465f75347",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-371550308495cd908a5367de",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-febc78740738b66a3c4ceea0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23afaa088fd8675ea5fae36a",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "successorIds": [
+            "lk-e2d8a020-aadf-4ac5-b965-9d4eb858170a",
+            "lk-b24c0035-883d-4b5e-9e99-179b2a6dbc23"
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-5173736b-2dd7-4945-83e4-f225714a186b and validate.history fr-3abfbe56-3765-4b53-bc51-2b3fe3429e73",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+    },
+    "propositions": {
+      "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+        "kind": "obligation",
+        "title": "Enterprise energy audit (Energiebesluit art. 6.5.13, § 4): the operator carries out, within three years after submitting the audit, all audit measures with an internal rate of return of at least 13% after taxes, unless VEKA extends the period or grants an exemption",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-670e3e732736b3fe627c7028",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "§ 4. De exploitant voert binnen drie jaar, na de indiening van de energieaudit onderneming, alle maatregelen uit de energieaudit onderneming met een interne rentevoet van minstens 13% uit."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-670e3e732736b3fe627c7028",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "Op gemotiveerd verzoek van de exploitant bij het VEKA kan het VEKA de termijn verlengen of kan het VEKA vrijstelling verlenen voor de uitvoering van die maatregelen. In het verzoek toont de exploitant met gegronde economische of financiële redenen aan dat de voormelde termijn niet kan gehaald worden of dat de interne rentevoet lager geworden is dan de interne rentevoet, vermeld in het eerste lid."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "7° een lijst van alle maatregelen die conform de gegevens, vermeld in punt 6°, een interne rentevoet van minstens 13% na belastingen hebben;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-81ab097bf553d5be44f1bf44",
+            "versionId": "1482883",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op alle vestigingen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen met een totaal finaal energiegebruik tussen 0,05 en 0,1 PJ per jaar en alle vestigingen van een onderneming waarbij de vestiging in het Vlaamse Gewest ligt en voldoet aan de criteria van een grote onderneming met een totaal finaal energiegebruik kleiner dan 0,1 PJ per jaar."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De exploitant beschikt uiterlijk op 1 april 2023 over een geldige energieaudit onderneming, indien de exploitant een onderneming is."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Vestigingen van ondernemingen die pas na 1 april 2023 voldoen aan de criteria, vermeld in artikel 6.5.9, voldoen binnen zes maanden aan de bepalingen van deze afdeling."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Als de exploitant een niet-commerciële instelling of een publiekrechtelijke rechtspersoon is, beschikt de exploitant uiterlijk op 1 januari 2024 over een geldige energieaudit onderneming. Vestigingen van niet-commerciële instellingen en publiekrechtelijke rechtspersonen die pas na 1 januari 2024 voldoen aan de criteria, vermeld in artikel 6.5.9, voldoen binnen zes maanden aan de bepalingen van deze afdeling."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, moeten niet opgenomen worden in de energieaudit, vermeld in het eerste en tweede lid. Het energieprestatiecertificaat van die niet-residentiële gebouwen dient mee opgeladen te worden in de webapplicatie, vermeld in artikel 6.5.14, samen met de energieaudit van de betrokken vestiging."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Als de betrokken vestiging alleen bestaat uit een of meer gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, wordt die vestiging vrijgesteld van de verplichting om een energieaudit op te stellen, op voorwaarde dat elk van de betrokken energieprestatiecertificaten niet-residentiële gebouwen opgeladen wordt in de webapplicatie vermeld in artikel 6.5.14."
+          }
+        ],
+        "actor": {
+          "text": "Operator (exploitant) of an establishment within art. 6.5.9 that has submitted an enterprise energy audit",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Carries out all measures from the enterprise energy audit that have an internal rate of return of at least 13% after taxes, that is, the measures listed in the audit under art. 6.5.13, § 2, 7°",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The establishment falls within Energiebesluit title VI, chapter V, section II (art. 6.5.9, version from 7 September 2023): establishments of undertakings, non-commercial institutions or public-law legal persons with a total final energy use between 0.05 and 0.1 PJ per year, and establishments in the Flemish Region of an undertaking that meets the criteria of a large enterprise with a total final energy use below 0.1 PJ per year.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The operator has submitted an enterprise energy audit, which art. 6.5.10 requires it to hold: undertakings by 1 April 2023, non-commercial institutions and public-law legal persons by 1 January 2024; establishments that meet the art. 6.5.9 criteria only after those dates comply with the section within six months.",
+            "evidenceIds": [
+              "e1",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "On a reasoned request by the operator, VEKA may extend the period or grant an exemption from carrying out the measures. In the request the operator shows, on sound economic or financial grounds, that the period cannot be met or that the internal rate of return has fallen below the rate in the first paragraph (13%). VEKA decides at its discretion; filing a request does not by itself extend the period or exempt the operator.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Building units that hold a valid energy performance certificate for non-residential buildings under title IX, chapter II, section II need not be included in the audit; that certificate is uploaded in the art. 6.5.14 web application together with the audit. An establishment consisting only of such building units is exempt from drawing up an audit, provided each of those certificates is uploaded in that web application (art. 6.5.10, third paragraph, version from 8 January 2026). Measures for building units left out of the audit are therefore not covered by this duty.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Within three years after the submission of the enterprise energy audit.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Internal rate of return of at least 13% after taxes (13% itself included), as calculated per measure in the audit (art. 6.5.13, § 2, 6°, g) and 7°).",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived article 6.5.13., publisher version 1454241; start metadata 2022-12-12T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "Consequence, context only: under art. 6.6.5 (version 1482919, from 1 December 2023, p-6539b831d3af27f900976320), if VEKA finds that an undertaking that is not a member of an energy policy agreement and that relies on an energy audit for the cost limitation of title VI, chapter VI does not carry out the mandatory measures on the timing of art. 6.5.13, § 4, the limitation granted may be recovered and the undertaking is excluded from that chapter until the measures are carried out. Other sanctions were not researched.",
+          "The criteria of a large enterprise referred to in art. 6.5.9 are not defined in that article and were not verified. Relevance to a construction company: only where it operates an establishment within those thresholds.",
+          "LR5 improvement 2026-12-16: after two blind Opus initial reviews (run-lr5-opus-w22-ae41-a and -b, package lp-ae41e0ca4d9bca07ea85c058) and the GPT-6.2 review chatgpt-p1012-20261213-1922, the record now states the art. 6.5.9 scope and the art. 6.5.10 audit deadlines and non-residential EPC exclusion, the after-tax basis of the 13% rate (art. 6.5.13, § 2, 6°, g) and 7°) and the burden of proof and discretionary nature of the VEKA extension or exemption. Quotations re-checked against the archived version 1454241 of art. 6.5.13 (no end date, no future version).",
+          "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-01-08",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 6.5.10, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        },
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Art. 6.5.13, § 4 has a different wording from 7 January 2027 (Codex version date): establishments between 10 and 50 TJ must carry out measures with a payback period under three years, and there are new grounds for extension and replacement, while audits already submitted keep the old obligations for their validity period. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-02e631a9-5d47-4049-abf4-1cdbc1a0e446",
+            "lk-237bc424-0d8a-4a5d-9580-4abe9d64cd69"
+          ]
+        }
+      },
+      "lk-02e631a9-5d47-4049-abf4-1cdbc1a0e446": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-02e631a9-5d47-4049-abf4-1cdbc1a0e446",
+        "kind": "obligation",
+        "title": "Enterprise energy audit submitted before 7 January 2027 (Energiebesluit art. 6.5.13, § 4, wording from 12 December 2022 to 6 January 2027): the operator carries out, within three years after submitting the audit, all audit measures with an internal rate of return of at least 13% after taxes, unless VEKA extends the period or grants an exemption",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-670e3e732736b3fe627c7028",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "§ 4. De exploitant voert binnen drie jaar, na de indiening van de energieaudit onderneming, alle maatregelen uit de energieaudit onderneming met een interne rentevoet van minstens 13% uit."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-670e3e732736b3fe627c7028",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "Op gemotiveerd verzoek van de exploitant bij het VEKA kan het VEKA de termijn verlengen of kan het VEKA vrijstelling verlenen voor de uitvoering van die maatregelen. In het verzoek toont de exploitant met gegronde economische of financiële redenen aan dat de voormelde termijn niet kan gehaald worden of dat de interne rentevoet lager geworden is dan de interne rentevoet, vermeld in het eerste lid."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "7° een lijst van alle maatregelen die conform de gegevens, vermeld in punt 6°, een interne rentevoet van minstens 13% na belastingen hebben;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-81ab097bf553d5be44f1bf44",
+            "versionId": "1482883",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op alle vestigingen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen met een totaal finaal energiegebruik tussen 0,05 en 0,1 PJ per jaar en alle vestigingen van een onderneming waarbij de vestiging in het Vlaamse Gewest ligt en voldoet aan de criteria van een grote onderneming met een totaal finaal energiegebruik kleiner dan 0,1 PJ per jaar."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De exploitant beschikt uiterlijk op 1 april 2023 over een geldige energieaudit onderneming, indien de exploitant een onderneming is."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Vestigingen van ondernemingen die pas na 1 april 2023 voldoen aan de criteria, vermeld in artikel 6.5.9, voldoen binnen zes maanden aan de bepalingen van deze afdeling."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Als de exploitant een niet-commerciële instelling of een publiekrechtelijke rechtspersoon is, beschikt de exploitant uiterlijk op 1 januari 2024 over een geldige energieaudit onderneming. Vestigingen van niet-commerciële instellingen en publiekrechtelijke rechtspersonen die pas na 1 januari 2024 voldoen aan de criteria, vermeld in artikel 6.5.9, voldoen binnen zes maanden aan de bepalingen van deze afdeling."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, moeten niet opgenomen worden in de energieaudit, vermeld in het eerste en tweede lid. Het energieprestatiecertificaat van die niet-residentiële gebouwen dient mee opgeladen te worden in de webapplicatie, vermeld in artikel 6.5.14, samen met de energieaudit van de betrokken vestiging."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Als de betrokken vestiging alleen bestaat uit een of meer gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, wordt die vestiging vrijgesteld van de verplichting om een energieaudit op te stellen, op voorwaarde dat elk van de betrokken energieprestatiecertificaten niet-residentiële gebouwen opgeladen wordt in de webapplicatie vermeld in artikel 6.5.14."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-441c0fd3863ae796b30da78c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6.5.13. ( 07/01/2027 - ... )"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9ab3b2de04e5417980aedb39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§4. De exploitant van een vestiging met een gemiddeld jaarlijks finaal energiegebruik van tussen de 50 TJ en 100 TJ berekend op basis van de afgelopen drie jaar voert binnen drie jaar na de indiening van de energieaudit onderneming, alle maatregelen uit de energieaudit onderneming, als vermeld in paragraaf 2, 7°, a), met een interne rentevoet van minstens 13% uit."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor vestigingen die al beschikken over een geldige energieaudit onderneming of, indien van toepassing, als ze al beschikken over een geldige energiebalans onderneming, geldt die energieaudit onderneming of, indien van toepassing, die energiebalans onderneming als een energieaudit onderneming als vermeld in het eerste lid voor de resterende duur van de geldigheid van de betrokken energieaudit onderneming of, indien van toepassing, energiebalans onderneming."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De energieaudit onderneming of energiebalans onderneming in kwestie blijven voor de geldigheidsduur onderworpen aan de inhoudelijke voorwaarden en verplichtingen die van toepassing waren op het moment dat de betrokken energieaudit onderneming of energiebalans onderneming werd ingediend in de webapplicatie."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-6a4d0b9de1c24113b66f7730",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op alle vestigingen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen met een gemiddeld jaarlijks finaal energiegebruik tussen 10 TJ en 100 TJ per jaar berekend op basis van de afgelopen drie jaar."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-55662e5c07b8ced7c9276bc6",
+            "versionId": "1454242",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "§ 1. De energieaudit onderneming heeft een geldigheidsduur van vier jaar vanaf de datum waarop de energieaudit onderneming werd ingediend in de webapplicatie."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-6a4d0b9de1c24113b66f7730",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6.5.9. ( 07/01/2027 - ... )"
+          }
+        ],
+        "actor": {
+          "text": "Operator (exploitant) of an establishment within art. 6.5.9 that has submitted an enterprise energy audit",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Carries out all measures from the enterprise energy audit that have an internal rate of return of at least 13% after taxes, that is, the measures listed in the audit under art. 6.5.13, § 2, 7°",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The establishment falls within Energiebesluit title VI, chapter V, section II (art. 6.5.9, version from 7 September 2023 to 6 January 2027): establishments of undertakings, non-commercial institutions or public-law legal persons with a total final energy use between 0.05 and 0.1 PJ per year, and establishments in the Flemish Region of an undertaking that meets the criteria of a large enterprise with a total final energy use below 0.1 PJ per year.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The operator has submitted an enterprise energy audit, which art. 6.5.10 (version from 8 January 2026 to 6 January 2027) required it to hold: undertakings by 1 April 2023, non-commercial institutions and public-law legal persons by 1 January 2024; establishments that met the art. 6.5.9 criteria only after those dates had to comply with the section within six months.",
+            "evidenceIds": [
+              "e1",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "On a reasoned request by the operator, VEKA may extend the period or grant an exemption from carrying out the measures. In the request the operator shows, on sound economic or financial grounds, that the period cannot be met or that the internal rate of return has fallen below the rate in the first paragraph (13%). VEKA decides at its discretion; filing a request does not by itself extend the period or exempt the operator.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Building units that hold a valid energy performance certificate for non-residential buildings under title IX, chapter II, section II need not be included in the audit; that certificate is uploaded in the art. 6.5.14 web application together with the audit. An establishment consisting only of such building units is exempt from drawing up an audit, provided each of those certificates is uploaded in that web application (art. 6.5.10, third paragraph, version from 8 January 2026 to 6 January 2027). Measures for building units left out of the audit are therefore not covered by this duty.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Within three years after the submission of the enterprise energy audit.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Audits that are valid when the new wording starts on 7 January 2027 keep counting as an enterprise energy audit for the rest of their validity (four years from submission in the web application). For that period they stay subject to the obligations that applied when they were submitted, so this three-year duty continues for them after 6 January 2027 (art. 6.5.10, § 1, second paragraph, version from 7 January 2027).",
+            "evidenceIds": [
+              "e12",
+              "e13",
+              "e15"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Internal rate of return of at least 13% after taxes (13% itself included), as calculated per measure in the audit (art. 6.5.13, § 2, 6°, g) and 7°).",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "Consequence, context only: under art. 6.6.5 (version 1482919, from 1 December 2023, p-6539b831d3af27f900976320), if VEKA finds that an undertaking that is not a member of an energy policy agreement and that relies on an energy audit for the cost limitation of title VI, chapter VI does not carry out the mandatory measures on the timing of art. 6.5.13, § 4, the limitation granted may be recovered and the undertaking is excluded from that chapter until the measures are carried out. Other sanctions were not researched.",
+          "The criteria of a large enterprise referred to in art. 6.5.9 are not defined in that article and were not verified. Relevance to a construction company: only where it operates an establishment within those thresholds.",
+          "The implementation duty for audits submitted from 7 January 2027 is in lk-237bc424-0d8a-4a5d-9580-4abe9d64cd69. Whether an operator with an older audit can also use the new grounds for extension and replacement is not stated in the text and is unknown.",
+          "The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read.",
+          "LR7 improvement 2026-12-24: split from lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817. This record holds the wording that ends on 6 January 2027, with its end date and the transitional rule for audits already submitted; the earlier note that no end date or later amendment was known is replaced.",
+          "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2022-12-12",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 6.5.13, which holds the rule. The scope sentence of art. 6.5.9 is quoted in the version from 7 September 2023 and art. 6.5.10 in the version from 8 January 2026; their earlier wordings are not archived. An earlier version of art. 6.5.13 may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2027-01-07",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e14",
+              "e16"
+            ],
+            "note": "Exclusive end: first day of the next Codex version, with another wording. The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read. Audits submitted before that day keep these rules; see the transitional rule."
+          },
+          "transitional": [
+            {
+              "text": "Audits that are valid when the new wording starts on 7 January 2027 keep counting as an enterprise energy audit for the rest of their validity (four years from submission in the web application). For that period they stay subject to the obligations that applied when they were submitted, so this three-year duty continues for them after 6 January 2027 (art. 6.5.10, § 1, second paragraph, version from 7 January 2027).",
+              "evidenceIds": [
+                "e12",
+                "e13",
+                "e15"
+              ]
+            }
+          ],
+          "verifiedOn": "2026-12-24"
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Holds the wording up to and including 6 January 2027, which stays relevant for audits submitted under it."
+          }
+        ]
+      },
+      "lk-237bc424-0d8a-4a5d-9580-4abe9d64cd69": {
+        "schemaVersion": "1.2.0",
+        "kind": "obligation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "id": "lk-237bc424-0d8a-4a5d-9580-4abe9d64cd69",
+        "title": "Enterprise energy audit from 7 January 2027 (Energiebesluit art. 6.5.13, § 4): within three years after submitting the audit the operator carries out all audit measures with an internal rate of return of at least 13% after taxes (establishments of 50 to 100 TJ a year) or a payback period under 3 years (10 to 50 TJ), unless VEKA extends the period, grants an exemption or lets a measure be replaced",
+        "review": null,
+        "quantities": [
+          {
+            "text": "Establishment between 50 and 100 TJ a year: internal rate of return of at least 13% after taxes (13% itself included).",
+            "evidenceIds": [
+              "e1",
+              "e5"
+            ]
+          },
+          {
+            "text": "Establishment between 10 and 50 TJ a year: payback period of less than 3 years (exactly 3 years is not included).",
+            "evidenceIds": [
+              "e2",
+              "e5"
+            ]
+          },
+          {
+            "text": "Energy use is the average annual final energy use over the past three years.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e6"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9ab3b2de04e5417980aedb39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§4. De exploitant van een vestiging met een gemiddeld jaarlijks finaal energiegebruik van tussen de 50 TJ en 100 TJ berekend op basis van de afgelopen drie jaar voert binnen drie jaar na de indiening van de energieaudit onderneming, alle maatregelen uit de energieaudit onderneming, als vermeld in paragraaf 2, 7°, a), met een interne rentevoet van minstens 13% uit."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9ab3b2de04e5417980aedb39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De exploitant van een vestiging met een gemiddeld jaarlijks finaal energiegebruik van tussen de 10 TJ en 50 TJ berekend op basis van de afgelopen drie jaar voert binnen drie jaar na de indiening van de energieaudit onderneming, alle maatregelen uit de energieaudit onderneming, als vermeld in paragraaf 2, 7°, b), met een terugverdientijd van kleiner dan 3 jaar uit."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9ab3b2de04e5417980aedb39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Op gemotiveerd verzoek van de exploitant bij het VEKA kan het VEKA de termijn verlengen of kan het VEKA vrijstelling verlenen voor de uitvoering van die maatregelen. In het verzoek toont de exploitant met gegronde economische of financiële redenen aan dat de voormelde termijn niet gehaald kan worden of dat de interne rentevoet lager geworden is dan de interne rentevoet, vermeld in het eerste lid, of dat de terugverdientijd groter is geworden dan de terugverdientijd vermeld in het tweede lid of dat een maatregel uit de energieaudit onderneming niet kan worden uitgevoerd wegens beperkingen inzake netaansluiting en afname op voorwaarde dat de exploitant die maatregel tijdig aan de betrokken netbeheerder heeft aangemeld conform de procedure, vermeld in paragraaf 6."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9ab3b2de04e5417980aedb39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een maatregel uit de in de webapplicatie ingediende energieaudit onderneming met een interne rentevoet van minstens 13% en een terugverdientijd groter dan drie jaar kan door middel van het gemotiveerd verzoek vermeld in het derde lid worden vervangen door de volgende maatregelen:\n1° Een maatregel met een interne rentevoet van minder dan 13% met een equivalente energiebesparing;\n2° Een uitkoppeling van restwarmte buiten de grenzen van de vestiging met equivalente energie-inhoud;\n3° Een vervangende maatregel die goedgekeurd is in het kader van een energiebeleidsovereenkomst op voorwaarde dat deze vervangende maatregel minstens een gelijke of groter dan equivalente energiebesparing of CO2-besparing oplevert."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7° een lijst van alle maatregelen die conform de gegevens, vermeld in punt 6°:\na) in het geval het een vestiging met een gemiddeld jaarlijks finaal energiegebruik tussen de 50 TJ en 100 TJ berekend op basis van de afgelopen drie jaar betreft, een interne rentevoet van minstens 13% na belastingen hebben;\nb) in het geval het een vestiging met een gemiddeld jaarlijks finaal energiegebruik tussen de 10 TJ en 50 TJ berekend op basis van de afgelopen drie jaar betreft, een terugverdientijd van kleiner dan 3 jaar hebben;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-6a4d0b9de1c24113b66f7730",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op alle vestigingen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen met een gemiddeld jaarlijks finaal energiegebruik tussen 10 TJ en 100 TJ per jaar berekend op basis van de afgelopen drie jaar."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§1. De exploitant beschikt uiterlijk op 1 juli 2027 over een geldige energieaudit onderneming."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Vestigingen die pas na 1 juli 2027 een gemiddeld jaarlijks totaal finaal energiegebruik van tussen de 10 TJ en 100 TJ berekend op basis van de afgelopen drie jaar hebben, en hierdoor voldoen aan de criteria, vermeld in artikel 6.5.9, voldoen binnen de eerste zes maanden van het kalenderjaar volgend op het kalenderjaar waarin de drempel van een gemiddeld jaarlijks totaal finaal energiegebruik van 10 TJ berekend op basis van de afgelopen drie jaar werd overschreden, aan de bepalingen van deze afdeling."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor vestigingen die al beschikken over een geldige energieaudit onderneming of, indien van toepassing, als ze al beschikken over een geldige energiebalans onderneming, geldt die energieaudit onderneming of, indien van toepassing, die energiebalans onderneming als een energieaudit onderneming als vermeld in het eerste lid voor de resterende duur van de geldigheid van de betrokken energieaudit onderneming of, indien van toepassing, energiebalans onderneming."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De energieaudit onderneming of energiebalans onderneming in kwestie blijven voor de geldigheidsduur onderworpen aan de inhoudelijke voorwaarden en verplichtingen die van toepassing waren op het moment dat de betrokken energieaudit onderneming of energiebalans onderneming werd ingediend in de webapplicatie."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-80f4cabd134e962101b239c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§2. Voor gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, moet, voor zover het bestaat, alleen het industriële deel dat niet meegerekend is in de bruikbare vloeroppervlakte van de gebouweenheid waarvoor het energieprestatiecertificaat werd opgesteld, opgenomen worden in de energieaudit, vermeld in paragraaf 1."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-80f4cabd134e962101b239c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het energieprestatiecertificaat van die niet-residentiële gebouwen wordt mee opgeladen in de webapplicatie, vermeld in artikel 6.5.14, samen met de energieaudit van de vestiging in kwestie. Als de vestiging in kwestie alleen bestaat uit een of meer gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, en die geen industriële delen bevat die niet meegerekend zijn in de bruikbare vloeroppervlakte van de gebouweenheid waarvoor het energieprestatiecertificaat werd opgesteld, wordt die vestiging vrijgesteld van de verplichting om een energieaudit op te stellen."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-39a68946667c89a465f75347",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§3. Vestigingen zijn vrijgesteld van de verplichting, vermeld in paragraaf 1, als ze een milieubeheersysteem toepassen, als vermeld in afdeling 4.1.9 van titel II van het VLAREM, dat werd gecertificeerd door een onafhankelijk orgaan, in overeenstemming met de Europese of internationale normen. De vrijstelling geldt alleen voor milieubeheersystemen die een energieaudit onderneming, vermeld in deze afdeling omvatten."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-39a68946667c89a465f75347",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een certificering van een vestiging volgens NBN EN ISO 14001 is een milieubeheersysteem in de zin van het eerste lid, voor zover die een energieplan, als vermeld in afdeling I van dit hoofdstuk of een energieaudit onderneming, als vermeld in afdeling II van dit hoofdstuk, omvat."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-39a68946667c89a465f75347",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een milieubeheersysteem dat is geregistreerd overeenkomstig Verordening (EG) nr. 1211/2009 (EMAS) wordt gelijkgesteld met een milieubeheersysteem als vermeld in het eerste lid."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-371550308495cd908a5367de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§4. Een vestiging is vrijgesteld van de verplichting, vermeld in paragraaf 1 als de exploitant voor die vestiging een energieprestatiecontract uitvoert dat ten minste de volgende elementen bevat:"
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-371550308495cd908a5367de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor de toepassing van deze afdeling voldoet een energieprestatiecontract bij vestigingen met een gemiddeld jaarlijks totaal finaal energiegebruik tussen de 50 TJ en 100 TJ pas aan de voorwaarden vermeld in het eerste lid als het minstens een energieaudit onderneming als vermeld in paragraaf 1 omvat."
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-441c0fd3863ae796b30da78c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6.5.13. ( 07/01/2027 - ... )"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-6a4d0b9de1c24113b66f7730",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6.5.9. ( 07/01/2027 - ... )"
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-8bd09c27c46339523ce79aa2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§6. De exploitant meldt uiterlijk 3 maanden na het indienen van de energieaudit onderneming in de webapplicatie, aan de betrokken distributienetbeheerder, transmissienetbeheerder of beheerder van het plaatselijke vervoersnet voor elektriciteit via een door de netbeheerder of zijn werkmaatschappij ter beschikking gestelde webapplicatie, de verwachte en gecumuleerde impact op de netaansluiting als gevolg van significante wijzigingen van het piekvermogen door maatregelen uit paragraaf 2, 7°."
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-23afaa088fd8675ea5fae36a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 1. De energieaudit onderneming heeft een geldigheidsduur van vier jaar vanaf de datum waarop de energieaudit onderneming werd ingediend in de webapplicatie."
+          }
+        ],
+        "actor": {
+          "text": "Operator (exploitant) of an establishment within art. 6.5.9 that has submitted an enterprise energy audit",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Carries out all measures from the enterprise energy audit that reach the threshold for the size of the establishment: between 50 and 100 TJ a year, the measures with an internal rate of return of at least 13% after taxes; between 10 and 50 TJ a year, the measures with a payback period of less than 3 years (the measures listed in the audit under art. 6.5.13, § 2, 7°)",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The establishment belongs to an undertaking, a non-commercial institution or a public-law legal person and has an average annual final energy use between 10 and 100 TJ, calculated over the past three years (art. 6.5.9, version from 7 January 2027). The size of the undertaking no longer matters.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "The operator has submitted an enterprise energy audit, which art. 6.5.10, § 1 requires it to hold by 1 July 2027. An establishment that comes within 10 to 100 TJ only after that date complies within the first six months of the calendar year after the year in which the 10 TJ threshold was exceeded.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "The audit is not one that was already valid when this wording started: a valid enterprise energy audit, or a valid enterprise energy balance, counts as the audit for the rest of its validity (an audit is valid for four years from submission) and stays subject to the obligations that applied when it was submitted (art. 6.5.10, § 1, second paragraph).",
+            "evidenceIds": [
+              "e9",
+              "e10",
+              "e21"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "On a reasoned request by the operator, VEKA may extend the period or grant an exemption. The operator shows, on sound economic or financial grounds, that the period cannot be met, that the internal rate of return has fallen below 13% or that the payback period has become longer than the limit; or that a measure cannot be carried out because of limits on grid connection and offtake, provided the operator reported that measure to the grid operator in time under § 6. VEKA 'may' decide so; filing a request does not by itself extend the period or exempt the operator.",
+            "evidenceIds": [
+              "e3",
+              "e20"
+            ]
+          },
+          {
+            "text": "Through the same reasoned request, a measure with an internal rate of return of at least 13% and a payback period of more than three years may be replaced by: a measure below 13% with an equivalent energy saving; delivery of residual heat outside the establishment with an equivalent energy content; or a replacement measure approved under an energy policy agreement with at least an equivalent energy or CO2 saving.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Building units with a valid energy performance certificate for non-residential buildings (title IX, chapter II, section II): only the industrial part, if any, that is not counted in the usable floor area of the certified unit goes into the audit. The certificate is uploaded in the web application together with the audit. An establishment made up only of such units, without such industrial parts, is exempt from drawing up an audit (art. 6.5.10, § 2). Measures for parts left out of the audit are therefore not covered by this duty.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          },
+          {
+            "text": "Exempt from the audit: an establishment with an environmental management system within VLAREM II, section 4.1.9, certified by an independent body under European or international standards, but only if that system includes an enterprise energy audit under this section. An ISO 14001 certificate counts if it includes an energy plan or an enterprise energy audit; an EMAS registration is treated as such a system (art. 6.5.10, § 3).",
+            "evidenceIds": [
+              "e13",
+              "e14",
+              "e15"
+            ]
+          },
+          {
+            "text": "Exempt from the audit: an establishment for which the operator carries out an energy performance contract with at least the 13 elements of art. 6.5.10, § 4. Between 50 and 100 TJ a year the contract must also include an enterprise energy audit.",
+            "evidenceIds": [
+              "e16",
+              "e17"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Within three years after the submission of the enterprise energy audit.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette.",
+          "The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read.",
+          "The text says 'between' 10 and 50 TJ and 'between' 50 and 100 TJ; it does not say which group an establishment with exactly 50 TJ belongs to. Establishments of at least 100 TJ fall under the energy plan rules of title VI, chapter V, section I (art. 6.5.1), which are not described here.",
+          "Relevance to a construction company: only where it operates an establishment within those thresholds.",
+          "Consequence, context only: under art. 6.6.5 (version from 1 December 2023, also shown in the text valid on 7 January 2027, p-f4716c555a7ede5076303a0f), if VEKA finds that an undertaking that is not a member of an energy policy agreement and that relies on an energy audit for the cost limitation of title VI, chapter VI does not carry out the mandatory measures on the timing of art. 6.5.13, § 4, the limitation granted may be recovered and the undertaking is excluded from that chapter until the measures are carried out. Other sanctions were not researched.",
+          "§ 6 (report to the electricity grid operator and, where needed, application for a grid connection within three months after submitting the audit) and § 5 (step plan and degree of implementation in the annual report) are separate duties, not stated as claims here.",
+          "The implementation duty for audits submitted before 7 January 2027 is in lk-02e631a9-5d47-4049-abf4-1cdbc1a0e446. The duties linked to an energy balance that counts as an audit are not described.",
+          "LR7 improvement 2026-12-24: split from lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817. New record for the wording from 7 January 2027.",
+          "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Holds the wording from 7 January 2027."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2027-01-07",
+            "evidenceIds": [
+              "e18",
+              "e19",
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the Codex Vlaanderen version. The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version from 7 January 2027 shows no end date."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+        "kind": "deadline",
+        "title": "Heat or cooling network operator reports to VEKA per network, annually before 31 March, the data of Energiebesluit art. 10.1.1/1 on the previous calendar year, with thermal energy in MWh from 7 January 2027 and in TJ before (first report due by 1 July 2019)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c831183ca5d7ef40b54a881",
+            "versionId": "1414534",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "De warmte- of koudenetbeheerder meldt voor het eerst tegen uiterlijk 1 juli 2019 en vervolgens jaarlijks voor 31 maart per apart warmte- of koudenet de volgende gegevens over het voorgaande kalenderjaar aan het VEKA:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c831183ca5d7ef40b54a881",
+            "versionId": "1414534",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "1° het netto geïnstalleerd thermisch vermogen, in MW, voor het warmte- of koudenet in totaliteit en opgesplitst volgens de technologie of opwekkingseenheid die de thermische energie aan het warmte- of koudenet levert;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c831183ca5d7ef40b54a881",
+            "versionId": "1414534",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "2° de netto productie van thermische energie, in TJ, geleverd aan het warmte- of koudenet in totaliteit en opgesplitst enerzijds volgens de vloeistof in warm water, stoom en koudetransportmedium en anderzijds volgens de technologie of opwekkingseenheid die de thermische energie aan het warmte- of koudenet levert;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c831183ca5d7ef40b54a881",
+            "versionId": "1414534",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "3° voor efficiënte warmte- of koudenetten de netto thermische energie geleverd aan de afnemers van thermische energie, in TJ, in totaliteit en opgesplitst enerzijds in warm water, stoom en koudetransportmedium en anderzijds volgens de sector waaraan wordt geleverd;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c831183ca5d7ef40b54a881",
+            "versionId": "1414534",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "4° voor niet-efficiënte warmte- of koudenetten de netto thermische energie geleverd aan de afnemers van thermische energie, in TJ, in totaliteit en opgesplitst enerzijds in warm water, stoom en koudetransportmedium en anderzijds volgens de sector waaraan wordt geleverd;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c831183ca5d7ef40b54a881",
+            "versionId": "1414534",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "5° de lengte van het warmte- of koudenet, in kilometer;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3c831183ca5d7ef40b54a881",
+            "versionId": "1414534",
+            "versionStart": "2021-01-01",
+            "versionEnd": "",
+            "quote": "6° het aantal huishoudelijke en niet-huishoudelijke afnemers van thermische energie van het warmte of koudenet, zowel het totaal aantal als opgesplitst per warmte- of koudeleverancier."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-8280df3dacff23f376c292fc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 10.1.1/1. ( 07/01/2027 - ... )"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-8280df3dacff23f376c292fc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De warmte- of koudenetbeheerder meldt voor het eerst tegen uiterlijk 1 juli 2019 en vervolgens jaarlijks voor 31 maart per apart warmte- of koudenet de volgende gegevens over het voorgaande kalenderjaar aan het VEKA:"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-8280df3dacff23f376c292fc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° de netto productie van thermische energie, in MWh, geleverd aan het warmte- of koudenet in totaliteit en opgesplitst enerzijds volgens de vloeistof in warm water, stoom en koudetransportmedium en anderzijds volgens de technologie of opwekkingseenheid die de thermische energie aan het warmte- of koudenet levert;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-8280df3dacff23f376c292fc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3° voor efficiënte warmte- of koudenetten de netto thermische energie geleverd aan de afnemers van thermische energie, in MWh, in totaliteit en opgesplitst enerzijds in warm water, stoom en koudetransportmedium en anderzijds volgens de sector waaraan wordt geleverd;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-8280df3dacff23f376c292fc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4° voor niet-efficiënte warmte- of koudenetten de netto thermische energie geleverd aan de afnemers van thermische energie, in MWh, in totaliteit en opgesplitst enerzijds in warm water, stoom en koudetransportmedium en anderzijds volgens de sector waaraan wordt geleverd;"
+          }
+        ],
+        "actor": {
+          "text": "Heat or cooling network operator",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Reports to VEKA, separately for each heat or cooling network, the following data on the previous calendar year: 1° net installed thermal capacity in MW, in total and by technology or generating unit; 2° net thermal energy produced and supplied to the network, in total and split by medium (hot water, steam, cooling medium) and by technology or generating unit; 3° for efficient networks, and 4° for non-efficient networks, net thermal energy delivered to customers, in total and split by medium and by customer sector; 5° network length in km; 6° number of household and non-household customers, in total and per heat or cooling supplier. Items 2°, 3° and 4° are reported in MWh from 7 January 2027 and in TJ before that date.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Annually before 31 March (31 March itself is too late), on the previous calendar year. The first report was due by 1 July 2019; that date is historical.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The unit for thermal energy changes from TJ to MWh in the version from 7 January 2027. Read from that date, the report due before 31 March 2027 on calendar year 2026 is already in MWh; the article itself has no transitional rule for that report.",
+            "evidenceIds": [
+              "e3",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Units: MW for installed thermal capacity, km for network length, number of customers. Thermal energy produced and delivered: TJ up to and including 6 January 2027, MWh from 7 January 2027.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "limitations": [
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "The minister may further specify and add to the list of data (art. 10.1.1/1, second paragraph); no ministerial decree doing so was researched. The definitions of heat or cooling network operator and of efficient networks are in other provisions and were not checked here. Relevance to a construction company: only if it operates a heat or cooling network.",
+          "Quoted in the version from 1 January 2021 and in the version from 7 January 2027. Apart from the unit of items 2° to 4° the two wordings are the same.",
+          "The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read.",
+          "LR7 improvement 2026-12-24: added the version from 7 January 2027, which asks for thermal energy in MWh instead of TJ, with its evidence; the earlier note that no later version was known is removed."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2021-01-01",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 10.1.1/1 that holds the rule, with thermal energy in TJ. The wording in MWh starts on 7 January 2027. An earlier version may have applied before 1 January 2021."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version from 7 January 2027 shows no end date."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+        "kind": "obligation",
+        "title": "Enterprise energy audit (Energiebesluit art. 6.5.13, § 2): minimum content of the audit, items 1° to 8°",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "§ 2. De energieaudit onderneming bevat minstens al de volgende elementen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "1° een technische beschrijving van de vestiging;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "2° het gemeten jaarlijkse energiegebruik;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "3° de naam en het adres van de energiedeskundige(n) die betrokken is of zijn bij het opstellen van de energieaudit onderneming;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "4° de resultaten van een analyse van de verdeling van het gemeten jaarlijks energiegebruik over de verschillende energiegebruikers binnen de vestiging en de identificatie van mogelijke maatregelen om het energiegebruik te verminderen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "5° een oplijsting van de maatregelen, vermeld in punt 4° ;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "6° de volgende elementen voor elk van de maatregelen, vermeld in punt 4° en 5° :\na) een technische beschrijving;\nb) de investeringskosten;\nc) de jaarlijkse exploitatiekosten;\nd) de verwachte energiebesparing;\ne) de jaarlijkse financiële opbrengst door de energiebesparing;\nf) de terugverdientijd;\ng) de interne rentevoet na belastingen;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "7° een lijst van alle maatregelen die conform de gegevens, vermeld in punt 6°, een interne rentevoet van minstens 13% na belastingen hebben;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "8° een chronologisch stappenplan met timing tot implementatie van alle maatregelen, vermeld in punt 7°, volgens de tijdslimieten, vermeld in paragraaf 4."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-18701b17f127ce744777f638",
+            "versionId": "1454239",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "De energieaudit onderneming wordt uitgevoerd door aanvaarde energiedeskundigen, op initiatief en verantwoordelijkheid van de exploitant."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-81ab097bf553d5be44f1bf44",
+            "versionId": "1482883",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op alle vestigingen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen met een totaal finaal energiegebruik tussen 0,05 en 0,1 PJ per jaar en alle vestigingen van een onderneming waarbij de vestiging in het Vlaamse Gewest ligt en voldoet aan de criteria van een grote onderneming met een totaal finaal energiegebruik kleiner dan 0,1 PJ per jaar."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, moeten niet opgenomen worden in de energieaudit, vermeld in het eerste en tweede lid. Het energieprestatiecertificaat van die niet-residentiële gebouwen dient mee opgeladen te worden in de webapplicatie, vermeld in artikel 6.5.14, samen met de energieaudit van de betrokken vestiging."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Als de betrokken vestiging alleen bestaat uit een of meer gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, wordt die vestiging vrijgesteld van de verplichting om een energieaudit op te stellen, op voorwaarde dat elk van de betrokken energieprestatiecertificaten niet-residentiële gebouwen opgeladen wordt in de webapplicatie vermeld in artikel 6.5.14."
+          }
+        ],
+        "actor": {
+          "text": "Operator (exploitant) of an establishment within art. 6.5.9, on whose initiative and responsibility accepted energy experts carry out the enterprise energy audit (art. 6.5.11)",
+          "evidenceIds": [
+            "e1",
+            "e10",
+            "e11"
+          ]
+        },
+        "action": {
+          "text": "Ensures that the enterprise energy audit contains at least all of the following: 1° a technical description of the establishment; 2° the measured annual energy use; 3° the name and address of the energy expert or experts involved in drawing up the audit; 4° the results of an analysis of how the measured annual energy use is distributed over the energy users in the establishment, and the identification of possible measures to reduce energy use; 5° a list of those measures; 6° for each measure: a technical description, the investment costs, the annual operating costs, the expected energy saving, the annual financial return from the saving, the payback period and the internal rate of return after taxes; 7° a list of all measures with an internal rate of return of at least 13% after taxes; 8° a chronological step plan with timing for implementing all measures under 7° within the time limits of § 4.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The establishment falls within Energiebesluit title VI, chapter V, section II (art. 6.5.9, version from 7 September 2023): establishments of undertakings, non-commercial institutions or public-law legal persons with a total final energy use between 0.05 and 0.1 PJ per year, and establishments in the Flemish Region of an undertaking that meets the criteria of a large enterprise with a total final energy use below 0.1 PJ per year.",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Building units that hold a valid energy performance certificate for non-residential buildings under title IX, chapter II, section II need not be included in the audit; that certificate is uploaded in the art. 6.5.14 web application together with the audit. An establishment consisting only of such building units is exempt from drawing up an audit, provided each of those certificates is uploaded in that web application (art. 6.5.10, third paragraph, version from 8 January 2026).",
+            "evidenceIds": [
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Threshold for the list in item 7°: internal rate of return of at least 13% after taxes (13% itself included).",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived article 6.5.13., publisher version 1454241; start metadata 2022-12-12T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "Art. 6.5.13, § 1 also sets four quality conditions for the audit (current, measured and traceable operational data; a detailed energy-use profile of buildings, processes or installations including transport; building on life-cycle cost analysis where possible; proportional and sufficiently representative), and § 3 says VEKA provides a template. These are not stated as claims in this record. The three-year implementation duty of § 4 is in lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817.",
+          "LR5 improvement 2026-12-16: after two blind Opus initial reviews (run-lr5-opus-w22-ae41-a and -b, package lp-ae41e0ca4d9bca07ea85c058) and the GPT-6.2 review chatgpt-p1012-20261214-1952 found the record covered only items 1° to 4° of the cumulative list, the action now states all eight items of art. 6.5.13, § 2 (the former limitation calling the list partial is removed), the actor names the operator and the accepted energy experts (art. 6.5.11), and the art. 6.5.9 scope and art. 6.5.10 non-residential EPC exclusion are added. Quotations re-checked against version 1454241 (no end date, no future version).",
+          "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-01-08",
+            "evidenceIds": [
+              "e12",
+              "e13"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 6.5.10, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        },
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Art. 6.5.13, § 2 has a different wording from 7 January 2027 (Codex version date): other scope (10 to 100 TJ), a second criterion for the list of measures and other exemptions, while audits already submitted keep the old content rules for their validity period. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-e2d8a020-aadf-4ac5-b965-9d4eb858170a",
+            "lk-b24c0035-883d-4b5e-9e99-179b2a6dbc23"
+          ]
+        }
+      },
+      "lk-e2d8a020-aadf-4ac5-b965-9d4eb858170a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e2d8a020-aadf-4ac5-b965-9d4eb858170a",
+        "kind": "obligation",
+        "title": "Enterprise energy audit submitted before 7 January 2027 (Energiebesluit art. 6.5.13, § 2, wording from 12 December 2022 to 6 January 2027): minimum content of the audit, items 1° to 8°",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "§ 2. De energieaudit onderneming bevat minstens al de volgende elementen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "1° een technische beschrijving van de vestiging;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "2° het gemeten jaarlijkse energiegebruik;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "3° de naam en het adres van de energiedeskundige(n) die betrokken is of zijn bij het opstellen van de energieaudit onderneming;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "4° de resultaten van een analyse van de verdeling van het gemeten jaarlijks energiegebruik over de verschillende energiegebruikers binnen de vestiging en de identificatie van mogelijke maatregelen om het energiegebruik te verminderen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "5° een oplijsting van de maatregelen, vermeld in punt 4° ;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "6° de volgende elementen voor elk van de maatregelen, vermeld in punt 4° en 5° :\na) een technische beschrijving;\nb) de investeringskosten;\nc) de jaarlijkse exploitatiekosten;\nd) de verwachte energiebesparing;\ne) de jaarlijkse financiële opbrengst door de energiebesparing;\nf) de terugverdientijd;\ng) de interne rentevoet na belastingen;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "7° een lijst van alle maatregelen die conform de gegevens, vermeld in punt 6°, een interne rentevoet van minstens 13% na belastingen hebben;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3d9c82d546a37dd893aeaccc",
+            "versionId": "1454241",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "8° een chronologisch stappenplan met timing tot implementatie van alle maatregelen, vermeld in punt 7°, volgens de tijdslimieten, vermeld in paragraaf 4."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-18701b17f127ce744777f638",
+            "versionId": "1454239",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "De energieaudit onderneming wordt uitgevoerd door aanvaarde energiedeskundigen, op initiatief en verantwoordelijkheid van de exploitant."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-81ab097bf553d5be44f1bf44",
+            "versionId": "1482883",
+            "versionStart": "2023-09-07",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op alle vestigingen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen met een totaal finaal energiegebruik tussen 0,05 en 0,1 PJ per jaar en alle vestigingen van een onderneming waarbij de vestiging in het Vlaamse Gewest ligt en voldoet aan de criteria van een grote onderneming met een totaal finaal energiegebruik kleiner dan 0,1 PJ per jaar."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, moeten niet opgenomen worden in de energieaudit, vermeld in het eerste en tweede lid. Het energieprestatiecertificaat van die niet-residentiële gebouwen dient mee opgeladen te worden in de webapplicatie, vermeld in artikel 6.5.14, samen met de energieaudit van de betrokken vestiging."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-420367dbc8bcbb7c3f64894a",
+            "versionId": "1536381",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Als de betrokken vestiging alleen bestaat uit een of meer gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, wordt die vestiging vrijgesteld van de verplichting om een energieaudit op te stellen, op voorwaarde dat elk van de betrokken energieprestatiecertificaten niet-residentiële gebouwen opgeladen wordt in de webapplicatie vermeld in artikel 6.5.14."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-441c0fd3863ae796b30da78c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6.5.13. ( 07/01/2027 - ... )"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7° een lijst van alle maatregelen die conform de gegevens, vermeld in punt 6°:\na) in het geval het een vestiging met een gemiddeld jaarlijks finaal energiegebruik tussen de 50 TJ en 100 TJ berekend op basis van de afgelopen drie jaar betreft, een interne rentevoet van minstens 13% na belastingen hebben;\nb) in het geval het een vestiging met een gemiddeld jaarlijks finaal energiegebruik tussen de 10 TJ en 50 TJ berekend op basis van de afgelopen drie jaar betreft, een terugverdientijd van kleiner dan 3 jaar hebben;"
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor vestigingen die al beschikken over een geldige energieaudit onderneming of, indien van toepassing, als ze al beschikken over een geldige energiebalans onderneming, geldt die energieaudit onderneming of, indien van toepassing, die energiebalans onderneming als een energieaudit onderneming als vermeld in het eerste lid voor de resterende duur van de geldigheid van de betrokken energieaudit onderneming of, indien van toepassing, energiebalans onderneming."
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De energieaudit onderneming of energiebalans onderneming in kwestie blijven voor de geldigheidsduur onderworpen aan de inhoudelijke voorwaarden en verplichtingen die van toepassing waren op het moment dat de betrokken energieaudit onderneming of energiebalans onderneming werd ingediend in de webapplicatie."
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-6a4d0b9de1c24113b66f7730",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op alle vestigingen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen met een gemiddeld jaarlijks finaal energiegebruik tussen 10 TJ en 100 TJ per jaar berekend op basis van de afgelopen drie jaar."
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-55662e5c07b8ced7c9276bc6",
+            "versionId": "1454242",
+            "versionStart": "2022-12-12",
+            "versionEnd": "",
+            "quote": "§ 1. De energieaudit onderneming heeft een geldigheidsduur van vier jaar vanaf de datum waarop de energieaudit onderneming werd ingediend in de webapplicatie."
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-6a4d0b9de1c24113b66f7730",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6.5.9. ( 07/01/2027 - ... )"
+          }
+        ],
+        "actor": {
+          "text": "Operator (exploitant) of an establishment within art. 6.5.9, on whose initiative and responsibility accepted energy experts carry out the enterprise energy audit (art. 6.5.11)",
+          "evidenceIds": [
+            "e1",
+            "e10",
+            "e11"
+          ]
+        },
+        "action": {
+          "text": "Ensures that the enterprise energy audit contains at least all of the following: 1° a technical description of the establishment; 2° the measured annual energy use; 3° the name and address of the energy expert or experts involved in drawing up the audit; 4° the results of an analysis of how the measured annual energy use is distributed over the energy users in the establishment, and the identification of possible measures to reduce energy use; 5° a list of those measures; 6° for each measure: a technical description, the investment costs, the annual operating costs, the expected energy saving, the annual financial return from the saving, the payback period and the internal rate of return after taxes; 7° a list of all measures with an internal rate of return of at least 13% after taxes; 8° a chronological step plan with timing for implementing all measures under 7° within the time limits of § 4.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The establishment falls within Energiebesluit title VI, chapter V, section II (art. 6.5.9, version from 7 September 2023 to 6 January 2027): establishments of undertakings, non-commercial institutions or public-law legal persons with a total final energy use between 0.05 and 0.1 PJ per year, and establishments in the Flemish Region of an undertaking that meets the criteria of a large enterprise with a total final energy use below 0.1 PJ per year.",
+            "evidenceIds": [
+              "e11"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Building units that hold a valid energy performance certificate for non-residential buildings under title IX, chapter II, section II need not be included in the audit; that certificate is uploaded in the art. 6.5.14 web application together with the audit. An establishment consisting only of such building units is exempt from drawing up an audit, provided each of those certificates is uploaded in that web application (art. 6.5.10, third paragraph, version from 8 January 2026 to 6 January 2027).",
+            "evidenceIds": [
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Audits that are valid when the new wording starts on 7 January 2027 keep counting as an enterprise energy audit for the rest of their validity (four years from submission in the web application). For that period they stay subject to the content conditions that applied when they were submitted (art. 6.5.10, § 1, second paragraph, version from 7 January 2027).",
+            "evidenceIds": [
+              "e16",
+              "e17",
+              "e19"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Threshold for the list in item 7°: internal rate of return of at least 13% after taxes (13% itself included).",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "limitations": [
+          "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+          "Art. 6.5.13, § 1 also sets four quality conditions for the audit (current, measured and traceable operational data; a detailed energy-use profile of buildings, processes or installations including transport; building on life-cycle cost analysis where possible; proportional and sufficiently representative), and § 3 says VEKA provides a template. These are not stated as claims in this record. The three-year implementation duty of § 4 in the same wording is in lk-02e631a9-5d47-4049-abf4-1cdbc1a0e446.",
+          "The content rule for audits submitted from 7 January 2027 is in lk-b24c0035-883d-4b5e-9e99-179b2a6dbc23.",
+          "The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read.",
+          "LR7 improvement 2026-12-24: split from lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6. This record holds the wording that ends on 6 January 2027, with its end date and the transitional rule for audits already submitted; the earlier note that no end date or later amendment was known is replaced.",
+          "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2022-12-12",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 6.5.13, which holds the rule. The scope sentence of art. 6.5.9 is quoted in the version from 7 September 2023 and art. 6.5.10 in the version from 8 January 2026; their earlier wordings are not archived. An earlier version of art. 6.5.13 may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2027-01-07",
+            "evidenceIds": [
+              "e14",
+              "e15",
+              "e18",
+              "e20"
+            ],
+            "note": "Exclusive end: first day of the next Codex version, with another wording. The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read. Audits submitted before that day keep these rules; see the transitional rule."
+          },
+          "transitional": [
+            {
+              "text": "Audits that are valid when the new wording starts on 7 January 2027 keep counting as an enterprise energy audit for the rest of their validity (four years from submission in the web application). For that period they stay subject to the content conditions that applied when they were submitted (art. 6.5.10, § 1, second paragraph, version from 7 January 2027).",
+              "evidenceIds": [
+                "e16",
+                "e17",
+                "e19"
+              ]
+            }
+          ],
+          "verifiedOn": "2026-12-24"
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+            "evidenceIds": [
+              "e1",
+              "e8"
+            ],
+            "note": "Holds the wording up to and including 6 January 2027, which stays relevant for audits submitted under it."
+          }
+        ]
+      },
+      "lk-b24c0035-883d-4b5e-9e99-179b2a6dbc23": {
+        "schemaVersion": "1.2.0",
+        "kind": "obligation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "id": "lk-b24c0035-883d-4b5e-9e99-179b2a6dbc23",
+        "title": "Enterprise energy audit from 7 January 2027 (Energiebesluit art. 6.5.13, § 2): minimum content for establishments using 10 to 100 TJ a year, with a list of measures of at least 13% internal rate of return (50 to 100 TJ) or a payback period under 3 years (10 to 50 TJ)",
+        "review": null,
+        "quantities": [
+          {
+            "text": "Scope: average annual final energy use between 10 and 100 TJ over the past three years.",
+            "evidenceIds": [
+              "e11"
+            ]
+          },
+          {
+            "text": "List in item 7° for an establishment between 50 and 100 TJ: measures with an internal rate of return of at least 13% after taxes (13% itself included).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "List in item 7° for an establishment between 10 and 50 TJ: measures with a payback period of less than 3 years (exactly 3 years is not included).",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 2. De energieaudit onderneming bevat minstens al de volgende elementen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1° een technische beschrijving van de vestiging;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° het gemeten jaarlijkse energiegebruik;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3° de naam en het adres van de energiedeskundige(n) die betrokken is of zijn bij het opstellen van de energieaudit onderneming;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4° de resultaten van een analyse van de verdeling van het gemeten jaarlijks energiegebruik over de verschillende energiegebruikers binnen de vestiging en de identificatie van mogelijke maatregelen om het energiegebruik te verminderen met inbegrip van tot energiebesparingen leidende hernieuwbare energiemaatregelen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5° een oplijsting van de maatregelen, vermeld in punt 4° ;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "6° de volgende elementen voor elk van de maatregelen, vermeld in punt 4° en 5° :\na) een technische beschrijving;\nb) de investeringskosten;\nc) de jaarlijkse exploitatiekosten;\nd) de verwachte energiebesparing;\ne) de jaarlijkse financiële opbrengst door de energiebesparing;\nf) de terugverdientijd;\ng) de interne rentevoet na belastingen;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7° een lijst van alle maatregelen die conform de gegevens, vermeld in punt 6°:\na) in het geval het een vestiging met een gemiddeld jaarlijks finaal energiegebruik tussen de 50 TJ en 100 TJ berekend op basis van de afgelopen drie jaar betreft, een interne rentevoet van minstens 13% na belastingen hebben;\nb) in het geval het een vestiging met een gemiddeld jaarlijks finaal energiegebruik tussen de 10 TJ en 50 TJ berekend op basis van de afgelopen drie jaar betreft, een terugverdientijd van kleiner dan 3 jaar hebben;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-9eb12183d46ff94660fe3fa1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "8° een chronologisch stappenplan met timing tot implementatie van alle maatregelen, vermeld in punt 7°, volgens de tijdslimieten, vermeld in paragraaf 4."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-f6c35b0d7b62db0749e54094",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De energieaudit onderneming wordt uitgevoerd door energiedeskundigen, op initiatief en verantwoordelijkheid van de exploitant."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-6a4d0b9de1c24113b66f7730",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze afdeling is van toepassing op alle vestigingen van ondernemingen, niet-commerciële instellingen of publiekrechtelijke rechtspersonen met een gemiddeld jaarlijks finaal energiegebruik tussen 10 TJ en 100 TJ per jaar berekend op basis van de afgelopen drie jaar."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§1. De exploitant beschikt uiterlijk op 1 juli 2027 over een geldige energieaudit onderneming."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Vestigingen die pas na 1 juli 2027 een gemiddeld jaarlijks totaal finaal energiegebruik van tussen de 10 TJ en 100 TJ berekend op basis van de afgelopen drie jaar hebben, en hierdoor voldoen aan de criteria, vermeld in artikel 6.5.9, voldoen binnen de eerste zes maanden van het kalenderjaar volgend op het kalenderjaar waarin de drempel van een gemiddeld jaarlijks totaal finaal energiegebruik van 10 TJ berekend op basis van de afgelopen drie jaar werd overschreden, aan de bepalingen van deze afdeling."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor vestigingen die al beschikken over een geldige energieaudit onderneming of, indien van toepassing, als ze al beschikken over een geldige energiebalans onderneming, geldt die energieaudit onderneming of, indien van toepassing, die energiebalans onderneming als een energieaudit onderneming als vermeld in het eerste lid voor de resterende duur van de geldigheid van de betrokken energieaudit onderneming of, indien van toepassing, energiebalans onderneming."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-10c3a67d38ea247634eb50de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De energieaudit onderneming of energiebalans onderneming in kwestie blijven voor de geldigheidsduur onderworpen aan de inhoudelijke voorwaarden en verplichtingen die van toepassing waren op het moment dat de betrokken energieaudit onderneming of energiebalans onderneming werd ingediend in de webapplicatie."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-80f4cabd134e962101b239c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§2. Voor gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, moet, voor zover het bestaat, alleen het industriële deel dat niet meegerekend is in de bruikbare vloeroppervlakte van de gebouweenheid waarvoor het energieprestatiecertificaat werd opgesteld, opgenomen worden in de energieaudit, vermeld in paragraaf 1."
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-80f4cabd134e962101b239c6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het energieprestatiecertificaat van die niet-residentiële gebouwen wordt mee opgeladen in de webapplicatie, vermeld in artikel 6.5.14, samen met de energieaudit van de vestiging in kwestie. Als de vestiging in kwestie alleen bestaat uit een of meer gebouweenheden die, conform de verplichting vermeld in titel IX, hoofdstuk II, afdeling II, beschikken over een geldig energieprestatiecertificaat niet-residentiële gebouwen, en die geen industriële delen bevat die niet meegerekend zijn in de bruikbare vloeroppervlakte van de gebouweenheid waarvoor het energieprestatiecertificaat werd opgesteld, wordt die vestiging vrijgesteld van de verplichting om een energieaudit op te stellen."
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-39a68946667c89a465f75347",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§3. Vestigingen zijn vrijgesteld van de verplichting, vermeld in paragraaf 1, als ze een milieubeheersysteem toepassen, als vermeld in afdeling 4.1.9 van titel II van het VLAREM, dat werd gecertificeerd door een onafhankelijk orgaan, in overeenstemming met de Europese of internationale normen. De vrijstelling geldt alleen voor milieubeheersystemen die een energieaudit onderneming, vermeld in deze afdeling omvatten."
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-39a68946667c89a465f75347",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een certificering van een vestiging volgens NBN EN ISO 14001 is een milieubeheersysteem in de zin van het eerste lid, voor zover die een energieplan, als vermeld in afdeling I van dit hoofdstuk of een energieaudit onderneming, als vermeld in afdeling II van dit hoofdstuk, omvat."
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-39a68946667c89a465f75347",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Een milieubeheersysteem dat is geregistreerd overeenkomstig Verordening (EG) nr. 1211/2009 (EMAS) wordt gelijkgesteld met een milieubeheersysteem als vermeld in het eerste lid."
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-371550308495cd908a5367de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§4. Een vestiging is vrijgesteld van de verplichting, vermeld in paragraaf 1 als de exploitant voor die vestiging een energieprestatiecontract uitvoert dat ten minste de volgende elementen bevat:"
+          },
+          {
+            "id": "e22",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-371550308495cd908a5367de",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor de toepassing van deze afdeling voldoet een energieprestatiecontract bij vestigingen met een gemiddeld jaarlijks totaal finaal energiegebruik tussen de 50 TJ en 100 TJ pas aan de voorwaarden vermeld in het eerste lid als het minstens een energieaudit onderneming als vermeld in paragraaf 1 omvat."
+          },
+          {
+            "id": "e23",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-441c0fd3863ae796b30da78c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6.5.13. ( 07/01/2027 - ... )"
+          },
+          {
+            "id": "e24",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-6a4d0b9de1c24113b66f7730",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6.5.9. ( 07/01/2027 - ... )"
+          },
+          {
+            "id": "e25",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-febc78740738b66a3c4ceea0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 2. De energiedeskundigen, die deel mogen uitmaken van het bedrijfspersoneel van de vestiging waarvoor ze een energieaudit onderneming opstellen, bezitten een grondige technische en bedrijfseconomische kennis van de te onderzoeken vestiging."
+          },
+          {
+            "id": "e26",
+            "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+            "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7",
+            "passageId": "p-23afaa088fd8675ea5fae36a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 1. De energieaudit onderneming heeft een geldigheidsduur van vier jaar vanaf de datum waarop de energieaudit onderneming werd ingediend in de webapplicatie."
+          }
+        ],
+        "actor": {
+          "text": "Operator (exploitant) of an establishment within art. 6.5.9, on whose initiative and responsibility energy experts carry out the enterprise energy audit (art. 6.5.11)",
+          "evidenceIds": [
+            "e1",
+            "e10",
+            "e11"
+          ]
+        },
+        "action": {
+          "text": "Ensures that the enterprise energy audit contains at least all of the following: 1° a technical description of the establishment; 2° the measured annual energy use; 3° the name and address of the energy expert or experts involved in drawing up the audit; 4° the results of an analysis of how the measured annual energy use is distributed over the energy users in the establishment, and the identification of possible measures to reduce energy use, including renewable-energy measures that lead to energy savings; 5° a list of those measures; 6° for each measure: a technical description, the investment costs, the annual operating costs, the expected energy saving, the annual financial return from the saving, the payback period and the internal rate of return after taxes; 7° a list of all measures that reach the threshold for the size of the establishment (see the quantities); 8° a chronological step plan with timing for implementing all measures under 7° within the time limits of § 4.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The establishment belongs to an undertaking, a non-commercial institution or a public-law legal person and has an average annual final energy use between 10 and 100 TJ, calculated over the past three years (art. 6.5.9, version from 7 January 2027). The size of the undertaking no longer matters.",
+            "evidenceIds": [
+              "e11"
+            ]
+          },
+          {
+            "text": "The audit is not one that was already valid when this wording started: a valid enterprise energy audit, or a valid enterprise energy balance, counts as the audit for the rest of its validity (an audit is valid for four years from submission) and stays subject to the content conditions that applied when it was submitted (art. 6.5.10, § 1, second paragraph).",
+            "evidenceIds": [
+              "e14",
+              "e15",
+              "e26"
+            ]
+          },
+          {
+            "text": "The energy experts may be staff of the establishment; they have thorough technical and business-economic knowledge of the establishment examined (art. 6.5.12, § 2). Acceptance of the experts by VEKA is no longer required by art. 6.5.11.",
+            "evidenceIds": [
+              "e10",
+              "e25"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Building units with a valid energy performance certificate for non-residential buildings (title IX, chapter II, section II): only the industrial part, if any, that is not counted in the usable floor area of the certified unit goes into the audit. The certificate is uploaded in the web application together with the audit. An establishment made up only of such units, without such industrial parts, is exempt from drawing up an audit (art. 6.5.10, § 2).",
+            "evidenceIds": [
+              "e16",
+              "e17"
+            ]
+          },
+          {
+            "text": "Exempt from the audit: an establishment with an environmental management system within VLAREM II, section 4.1.9, certified by an independent body under European or international standards, but only if that system includes an enterprise energy audit under this section. An ISO 14001 certificate counts if it includes an energy plan or an enterprise energy audit; an EMAS registration is treated as such a system (art. 6.5.10, § 3).",
+            "evidenceIds": [
+              "e18",
+              "e19",
+              "e20"
+            ]
+          },
+          {
+            "text": "Exempt from the audit: an establishment for which the operator carries out an energy performance contract with at least the 13 elements of art. 6.5.10, § 4. Between 50 and 100 TJ a year the contract must also include an enterprise energy audit.",
+            "evidenceIds": [
+              "e21",
+              "e22"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The operator holds a valid audit by 1 July 2027. An establishment that comes within 10 to 100 TJ only after that date complies within the first six months of the calendar year after the year in which the 10 TJ threshold was exceeded (art. 6.5.10, § 1).",
+            "evidenceIds": [
+              "e12",
+              "e13"
+            ]
+          }
+        ],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette.",
+          "The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read.",
+          "The text says 'between' 10 and 50 TJ and 'between' 50 and 100 TJ; it does not say which group an establishment with exactly 50 TJ belongs to. Establishments of at least 100 TJ fall under the energy plan rules of title VI, chapter V, section I (art. 6.5.1), which are not described here.",
+          "Relevance to a construction company: only where it operates an establishment within those thresholds.",
+          "Art. 6.5.13, § 1 also sets six quality conditions for the audit (from 7 January 2027 also mapping efficiency measures and the potential for cost-effective renewable energy), § 3 says VEKA provides a template, § 5 requires undertakings to publish the step plan and its degree of implementation in the annual report, and § 6 requires a report to the electricity grid operator within three months. These are not stated as claims in this record. The three-year implementation duty of § 4 is in lk-237bc424-0d8a-4a5d-9580-4abe9d64cd69.",
+          "The content rule for audits submitted before 7 January 2027 is in lk-e2d8a020-aadf-4ac5-b965-9d4eb858170a. The rules for an energy balance that counts as an audit are not described.",
+          "LR7 improvement 2026-12-24: split from lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6. New record for the wording from 7 January 2027.",
+          "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+            "evidenceIds": [
+              "e1",
+              "e8"
+            ],
+            "note": "Holds the wording from 7 January 2027."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2027-01-07",
+            "evidenceIds": [
+              "e23",
+              "e24",
+              "e8"
+            ],
+            "note": "Start of the Codex Vlaanderen version. The date 7 January 2027 is the version date shown in the Codex Vlaanderen. The amending Flemish Government decree is not archived, so its own start clause and transitional provisions were not read."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version from 7 January 2027 shows no end date."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      }
+    }
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "createdAt": "2026-12-24T15:30:19Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
