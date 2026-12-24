@@ -5161,6 +5161,13 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
 ]);
 const DATE_COLUMNS = new Set([
+  // Appliances in service and energy evidence (BC57, BC62).
+  'ended_on',
+  'reported_on',
+  'asked_on',
+  'given_on',
+  // Requests and incidents about personal data (BC63).
+  'people_told_on',
   'ordered_on',
   'completed_on',
   'provisional_on',
@@ -5179,8 +5186,6 @@ const DATE_COLUMNS = new Set([
   'trip_date',
   // Daily travel (BC35).
   'travel_date',
-  // The size class for the sick-pay refund (BC50).
-  'sick_pay_size_on',
   // Collective agreements the company adds (BC30).
   'concluded_on',
   'notice_on',
@@ -5421,6 +5426,10 @@ async function writeSnapshot(file: string): Promise<string> {
         const slash = `instr(${c}, '/')`;
         return `CASE WHEN ${slash} = 0 THEN ${c} ELSE substr(${c}, 1, ${slash}) || date(substr(${c}, ${slash} + 1), '{{DAYS}} days') END`;
       }
+      if (table === 'company_choice_values' && column === 'value') {
+        // One column for every choice (ADR 0045): only a value that is a day moves.
+        return `CASE WHEN ${c} GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' THEN date(${c}, '{{DAYS}} days') ELSE ${c} END`;
+      }
       if (DATE_COLUMNS.has(column)) return `date(${c}, '{{DAYS}} days')`;
       if (column.endsWith('_at') && !CLOCK_TIMES.has(`${table}.${column}`)) return timestamp(c);
       return c;
@@ -5432,6 +5441,10 @@ async function writeSnapshot(file: string): Promise<string> {
         if (typeof value !== 'string') return;
         const json = JSON_DATES[`${table}.${column}`];
         if (CLOCK_TIMES.has(`${table}.${column}`)) return;
+        if (table === 'company_choice_values' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+          dates.add(value);
+          return;
+        }
         if (column.endsWith('_at')) {
           if (!ISO_TIMESTAMP.test(value)) {
             throw new Error(`${table}.${column} holds "${value}", not a timestamp: classify it.`);

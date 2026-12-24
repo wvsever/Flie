@@ -68,7 +68,7 @@ describe('ObligationInventoryPage (BC32, ADR 0072)', () => {
     expect(root.querySelector('[role="note"]')?.textContent).toContain(
       'not a statement of compliance',
     );
-    expect(root.textContent).toContain('Version 14, 24 December 2026');
+    expect(root.textContent).toContain('Version 15, 24 December 2026');
   });
 
   it('shows a rule’s facts, its end and its ticket', async () => {

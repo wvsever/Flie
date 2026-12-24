@@ -204,11 +204,11 @@ describe('CompanyChoicesPage', () => {
       'regionalEnergyPapers',
       'federalAsbestos',
       'federalElectricalCheck',
+      'neighbourInteriors',
       'paySpecialWork',
       'payShiftHours',
       'payOwnTools',
       'privacyLog',
-      'neighbourInteriors',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
