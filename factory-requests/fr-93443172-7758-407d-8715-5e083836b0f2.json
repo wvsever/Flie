@@ -1,0 +1,952 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-93443172-7758-407d-8715-5e083836b0f2",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1892,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-846477d85bdffa108b50166f",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+      "startedAt": "2026-12-24T11:44:27Z",
+      "completedAt": "2026-12-24T11:53:38Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "ghent-infrastructure-works-regulation-2021",
+          "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+        }
+      ],
+      "assigned": [
+        "lk-2d02afc8-895e-446f-8017-448de87876d9",
+        "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+        "lk-e55e4392-f3e3-4ac0-9da4-046a446e476c"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9484 propositions, no errors"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9484 records, 3625 edges, 0 errors, 0 cycles"
+        },
+        {
+          "command": "validate.proposition fr-10e869e0-e2d1-424e-a43f-46fafc7bf307; validate.history fr-06d9993e-31b6-409c-a210-cf36c2ef06fa",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "allValid true for 5 records; no ERROR diagnostics"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scr-imp-846477/result",
+          "result": "PASS",
+          "kind": "SCHEMA"
+        }
+      ],
+      "notes": "Improvement of the IMPROVE subset of lp-11e38e08391e7b6ed14137f7 after two blind Opus final reviews (claude-w25-rev-a and -b), checked against the archived NINF PDF (arts. 26, 26.3, 26.4, 50.5, 66 \u00a7\u00a7 2-3, 67, 69). Successor records: lk-56462e53-31b0-4239-975c-26c9e2bcf5c9 -> lk-31272d3b-c267-41b2-b078-47b74f5951c3, lk-07e40a53-ac1f-4c37-a832-e23654e0a140. Possible twins not edited: lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d and lk-de8ffefa-90f8-4c80-a518-632270a82272 state the same restrictive reading of the art. 26 'not part of a wider project' clause.",
+      "items": [
+        {
+          "propositionId": "lk-2d02afc8-895e-446f-8017-448de87876d9",
+          "inputSha256": "12fe976e8b8555211d0b78124b1d4ab4862b5041fe00f33d1c0e1a953b435930",
+          "outputSha256": "d8817028bb3abe4e2e330c15817a63fefc4bbf65cac0199fa77a8bae8b87dfd7",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus a f1] The art. 26 supplementary provision reads 'Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of project, gelden aangepaste regels.' The 'die' clause is set off by a comma, so it can also be read as describing such works rather than restricting them; the record states it only as a restrictive scope condition. The practical result is similar, because works within a wider project fall under the general art. 26/26.2 rules, which also require a site board.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add to the condition or a limitation that the qualifier is read as restrictive and that the comma allows a descriptive reading.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in the Ghent supplementary provision of art. 26 (p-ebf7f2dbc7f56f0ed74e3fbf): 'Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of project, gelden aangepaste regels.' The clause is set off by a comma, so the text does not settle a restrictive or descriptive reading. The scope condition now says the record reads it as restrictive and that a descriptive reading is possible.",
+              "resolutionEvidence": [
+                "p-ebf7f2dbc7f56f0ed74e3fbf"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus a f2] Art. 26.3 does not name who places the board, as the record says, but art. 26.4 lets the City summon the client (opdrachtgever) to place the information boards along the site and pass on costs, which shows the client is answerable. Arts. 24 and 26 also let the City refuse or stop works if the information duty is not met.",
+              "proposedCorrection": "Mention in a limitation that art. 26.4 addresses the client for placing the boards and gives the City power to postpone or stop works and act at the client's cost.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Art. 26.4 (p-4976ed2df784129f371f56a6) reads 'De Stad Gent kan tevens de opdrachtgever aanmanen om de infoborden langs de werf te plaatsen'; the actor now cites this (new e7) as pointing to the client as answerable for the board. The City's powers to postpone or stop works and recover costs in art. 26.4 are tied to a missing start notice or residents' information, and the art. 26 power to refuse or stop works covers the information duty in general; they are enforcement of the information duties as a whole and are not added to this board record.",
+              "resolutionEvidence": [
+                "p-4976ed2df784129f371f56a6",
+                "p-ebf7f2dbc7f56f0ed74e3fbf"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus b f1] Art. 26.3 does not name who places the board, but art. 26.4 (same article) lets the City summon the client (opdrachtgever) to place the information boards along the site, which shows the client is the addressee. The record's statement that the text does not name the actor is literally true for art. 26.3 but omits this indication.",
+              "evidenceIds": [
+                "e4"
+              ],
+              "proposedCorrection": "Add that art. 26.4 (p-4976ed2df784129f371f56a6) lets the City summon the client to place the information boards, so the client is responsible for the board, without asserting more.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "As for Opus a f2: the actor now states that art. 26.4 lets the City summon the client to place the information boards (e7, p-4976ed2df784129f371f56a6), without asserting more.",
+              "resolutionEvidence": [
+                "p-4976ed2df784129f371f56a6"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[Opus b f2] The annual-authorisation exception cites only art. 26.3; art. 66 \u00a73 (chapter III) adds that the information duties of art. 26.3 apply under an annual authorisation unless the college sets other conditions when granting it.",
+              "evidenceIds": [
+                "e6"
+              ],
+              "proposedCorrection": "Mention art. 66 \u00a73 (p-091a92886ab9536122b2c69e) next to the art. 26.3 sentence.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Art. 66, \u00a7 3 (p-091a92886ab9536122b2c69e): 'De informatieplicht van artikelen 26.2 en 26.3 zijn van toepassing, tenzij het college van burgemeester en schepenen bij de toekenning van de jaartoelating andere voorwaarden vaststelt.' Quoted as new e8 and cited in the annual-authorisation exception next to art. 26.3, with a cross-reference to lk-43f2f1b0-24a0-4b20-983a-9f331671229f; chapter III commencement stays unknown (art. 69).",
+              "resolutionEvidence": [
+                "p-091a92886ab9536122b2c69e",
+                "p-1bd6e7be8caecfab79431f39",
+                "p-71377f919189b37521664418"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1bd6e7be8caecfab79431f39",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4976ed2df784129f371f56a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71377f919189b37521664418",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-091a92886ab9536122b2c69e",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+            "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID."
+          ],
+          "notes": "LR5 improvement 2026-12-24: actor cites art. 26.4, exception cites art. 66, \u00a7 3, scope condition notes the restrictive/descriptive reading. Rule unchanged."
+        },
+        {
+          "propositionId": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+          "inputSha256": "66ad0a361f81a82cc93a55f061ab9607c7a11bcbe1bbcbce776488f11576e7ee",
+          "outputSha256": "7e02362ee6dddcf53fab097f08cf89963acc660f6f093ea6d5b9b69458f3d5cc",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus a f1] Art. 67 contains two separately amendable rules with different triggers: (1) the college may amend an annual authorisation by reasoned decision when it is not or not sufficiently tailored to certain works or signalling (no breach, no notice procedure); (2) repeated breaches of chapter III or other provisions may lead to amendment, suspension or revocation by reasoned decision, with suspension or revocation only after a registered notice of default with e-mail copy and the holder's defence within 30 calendar days. The record joins both, and lists the poor-fit amendment power as a 'condition' of the holder's defence, although that defence exists only before a suspension or revocation for breaches.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Keep this record for the breach-based measures and the suspension/revocation procedure with the holder's defence (art. 67, paras. 2-4) and move the poor-fit amendment power (art. 67, para. 1) to its own reference record (or to a limitation only), with a SPLIT edge; consider kind 'procedure' or 'entitlement' for the defence, since the holder 'may' file it.",
+              "rootCause": "COMPOUND",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in art. 67 (p-58061a16b7c2c842845af468): the first paragraph lets the college amend an annual authorisation by reasoned decision when it is 'niet of onvoldoende op maat' for certain works or signalling, with no breach; the second and third paragraphs allow amendment, suspension or revocation for repeated breaches; the fourth paragraph requires the notice of default and the holder's defence only for 'de schorsing of opheffing'. Split into lk-31272d3b-c267-41b2-b078-47b74f5951c3 (first paragraph, kind reference) and lk-07e40a53-ac1f-4c37-a832-e23654e0a140 (second to fourth paragraphs, kind deadline for the holder's 30-day defence); original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+              "resolutionEvidence": [
+                "p-58061a16b7c2c842845af468"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/kind",
+              "explanation": "[Opus b f1] Kind is 'obligation', but the action is the holder's option to file a defence within 30 calendar days and the rest are powers of the college; no duty is imposed on the holder. The amendment for poor fit (first paragraph of art. 67) has a different trigger from the breach sanctions and could stand alone.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Consider kind 'deadline' or 'reference' for the defence term, and optionally a separate record for the poor-fit amendment power.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Handled by the split: the breach and defence successor lk-07e40a53-ac1f-4c37-a832-e23654e0a140 has kind deadline (the holder 'may' file a defence within 30 calendar days; the other parts are powers of the college) and the poor-fit amendment power is its own reference record lk-31272d3b-c267-41b2-b078-47b74f5951c3.",
+              "resolutionEvidence": [
+                "p-58061a16b7c2c842845af468"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-58061a16b7c2c842845af468",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71377f919189b37521664418",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50ecfa17794aec7337e7f871",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived."
+          ],
+          "successorIds": [
+            "lk-31272d3b-c267-41b2-b078-47b74f5951c3",
+            "lk-07e40a53-ac1f-4c37-a832-e23654e0a140"
+          ],
+          "notes": "LR5 improvement 2026-12-24: split into lk-31272d3b-c267-41b2-b078-47b74f5951c3 and lk-07e40a53-ac1f-4c37-a832-e23654e0a140; original kept as SPLIT. No typed edges to this record exist in the corpus."
+        },
+        {
+          "propositionId": "lk-e55e4392-f3e3-4ac0-9da4-046a446e476c",
+          "inputSha256": "81e2f3ce794c467cc5e476e4bcb624b230b770086127a162e4fbbbb53064940d",
+          "outputSha256": "d165e8b81d70aeb93f8fc8f2d60c1526ef59cbe418c1b909c906f9ab869edd3b",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus a f1] The 'not part of a wider project or development' qualifier comes from a comma-set 'die' clause in the art. 26 supplementary provision, which can also be read as descriptive; the record presents only the restrictive reading. For urgent works within a wider project, no other archived Ghent provision gives a different reporting rule.",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Note in a limitation that the qualifier is read as restrictive and that a descriptive reading is possible.",
+              "rootCause": "OTHER",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Verified in the Ghent supplementary provision of art. 26 (p-ebf7f2dbc7f56f0ed74e3fbf): 'Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of project, gelden aangepaste regels.' The clause is set off by a comma, so the text does not settle a restrictive or descriptive reading. The scope condition now says the record reads it as restrictive and that a descriptive reading is possible.",
+              "resolutionEvidence": [
+                "p-ebf7f2dbc7f56f0ed74e3fbf"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[Opus a f2] The record says it is not stated whether the annual-authorisation sentence reaches the report to the IPR and the police. Art. 66, \u00a7 2 registers urgent works under an annual authorisation 'onverminderd de naleving van de deels afwijkende bepaling bij artikelen 26.2 en 26.3', and art. 66, \u00a7 3 keeps the information duties of 26.2 and 26.3 unless the college sets other conditions, which points to the report still applying.",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Cite art. 66, \u00a7\u00a7 2-3 (lk-667bf021, lk-43f2f1b0) in the exception and add the art. 50.5 definition of urgent work (any work, whatever its size, that must be carried out at once for safety, continuity of the utility function or service, or to prevent further damage).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Art. 66, \u00a7 2 (p-a40fdfe94250776da4819ed5): 'De registratie van dringende werken via GIPOD of het portaal van de Stad Gent gebeurt ten laatste de dag na de werken, onverminderd de naleving van de deels afwijkende bepaling bij artikelen 26.2 en 26.3.' and art. 66, \u00a7 3 (p-091a92886ab9536122b2c69e) keep the information duties of arts. 26.2 and 26.3 unless the college sets other conditions. Both quoted (e6, e7) and cited in the exception, which now says these point to the report still applying under an authorisation unless the college sets other conditions, with cross-references to lk-43f2f1b0-24a0-4b20-983a-9f331671229f and lk-667bf021-c292-4914-8aaa-ac74f96982d0. The art. 50.5 definition of urgent work (p-ce03bf0d03afec3152332bd0) is added as a condition (e8).",
+              "resolutionEvidence": [
+                "p-a40fdfe94250776da4819ed5",
+                "p-091a92886ab9536122b2c69e",
+                "p-ce03bf0d03afec3152332bd0"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[Opus b f1] The exception says it is not stated whether the annual-authorisation sentence of art. 26.3 reaches the urgent-works report. Chapter III itself bears on this: art. 66 \u00a73 keeps the information duties of arts. 26.2 and 26.3 applicable unless the college sets other conditions in the authorisation, and art. 66 \u00a72 sets registration of urgent works under an authorisation at the latest the day after the works 'without prejudice to' the partly derogating provisions of arts. 26.2 and 26.3. The record's caution is not wrong, but the binding cross-references are not cited.",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Add to the exception that art. 66 \u00a7\u00a72-3 (chapter III, commencement unknown) keep arts. 26.2 and 26.3 applicable under an annual authorisation unless the college sets other conditions, citing p-a40fdfe94250776da4819ed5 and p-091a92886ab9536122b2c69e.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "As for Opus a f2: art. 66, \u00a7\u00a7 2-3 quoted and cited in the exception; chapter III commencement stays unknown (art. 69, p-71377f919189b37521664418).",
+              "resolutionEvidence": [
+                "p-a40fdfe94250776da4819ed5",
+                "p-091a92886ab9536122b2c69e",
+                "p-71377f919189b37521664418"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1bd6e7be8caecfab79431f39",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71377f919189b37521664418",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a40fdfe94250776da4819ed5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-091a92886ab9536122b2c69e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce03bf0d03afec3152332bd0",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+            "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID."
+          ],
+          "notes": "LR5 improvement 2026-12-24: exception cites art. 66, \u00a7\u00a7 2-3, art. 50.5 definition added, scope condition notes the restrictive/descriptive reading. Rule unchanged."
+        }
+      ]
+    },
+    "propositions": {
+      "lk-2d02afc8-895e-446f-8017-448de87876d9": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-2d02afc8-895e-446f-8017-448de87876d9",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 26.3 (category 3 and urgent works, Ghent partly derogating provision): at every category 3 work and urgent work that is not part of a wider project or development, a board at the site states the client's name, a phone number of the client, the start date and the expected end date or execution term, from the start until the (provisional) repair of the work",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of\nproject, gelden aangepaste regels."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-1bd6e7be8caecfab79431f39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Andere of bijkomende voorwaarden inzake informatie en communicatie kunnen via de vereiste vergunning(en)\nopgelegd worden of van toepassing zijn op basis van afspraken tussen de Stad Gent en de opdrachtgever van\nde werken."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-1bd6e7be8caecfab79431f39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Bij elk werk van categorie 3 en dringend werk vermeldt een bord aan de werf de naam van de\nopdrachtgever, een telefoonnummer van de opdrachtgever, de startdatum, de vermoedelijke"
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "einddatum / de uitvoeringstermijn, en dit van bij de start tot en met (voorlopig) herstel van het werk."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-1bd6e7be8caecfab79431f39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor werken van categorie 3 en dringende werken die uitvoerbaar zijn met een jaartoelating, zoals voorzien in\nHoofdstuk III van dit reglement, wordt de informatieplicht nader geregeld door de jaartoelating."
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-4976ed2df784129f371f56a6",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Stad Gent kan tevens de opdrachtgever aanmanen om de infoborden langs de werf te plaatsen of"
+          },
+          {
+            "id": "e8",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-091a92886ab9536122b2c69e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De informatieplicht van artikelen 26.2 en 26.3 zijn van toepassing, tenzij het college van\nburgemeester en schepenen bij de toekenning van de jaartoelating andere voorwaarden vaststelt."
+          }
+        ],
+        "actor": {
+          "text": "Art. 26.3 does not name who places the board (it says a board at the site states the details); the details are those of the client of the category 3 or urgent work in Ghent, and art. 26.4 lets the City summon the client (opdrachtgever) to place the information boards along the site, which points to the client as answerable for the board.",
+          "evidenceIds": [
+            "e4",
+            "e7"
+          ]
+        },
+        "action": {
+          "text": "Keep a site board with the client's name, a client phone number, the start date and the expected end date or execution term.",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The adapted rules of art. 26.3 apply to urgent works and category 3 works that are not part of a wider project or development (Ghent supplementary provision of art. 26); works that are part of one are not covered by this record (see the general art. 26 rules in lk-af5874ec-2555-4a6b-9dcd-179269958290). This record reads the 'die geen onderdeel uitmaken van een ruimere aanleg of project' clause as restrictive; because the clause is set off by a comma, a descriptive reading (all urgent and category 3 works) is also possible, and the text does not settle which is meant.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Other or additional information and communication conditions may be imposed through the required permit(s) or follow from agreements between the City and the client of the works.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For category 3 and urgent works executable under an annual authorisation (chapter III), the information duty is further regulated by that authorisation (art. 26.3); art. 66, \u00a7 3 adds that the information duties of arts. 26.2 and 26.3 apply under an annual authorisation unless the college sets other conditions when granting it (see lk-43f2f1b0-24a0-4b20-983a-9f331671229f). Chapter III enters into force on a date the college sets (art. 69), which is unknown.",
+            "evidenceIds": [
+              "e6",
+              "e8",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "From the start until and including the (provisional) repair of the work.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "For Flie: a work order photo of the site board could document compliance, if the company switches such a step on; nothing is added to the worker's screen by default.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-5e377930-6684-40f9-baff-e1dc453e9cbb, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined four separately amendable rules of art. 26.3 with different triggers and addressees; this record states one of them, and adds the scope qualifier of the Ghent supplementary provision of art. 26 (works not part of a wider project or development). The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: following two blind Opus final reviews (claude-w25-rev-a and -b), the actor now cites art. 26.4 (the City may summon the client to place the information boards), the annual-authorisation exception cites art. 66, \u00a7 3, and the scope condition notes that the 'not part of a wider project' clause is read as restrictive although a descriptive reading is possible. The rule itself is unchanged.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5e377930-6684-40f9-baff-e1dc453e9cbb",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 67 (chapter III): the college may amend an annual authorisation by reasoned decision when it does not fit certain works or signalling, and may amend, suspend or revoke it for repeated breaches of chapter III or other provisions of the regulation; suspension or revocation only after a notice of default by registered letter with e-mail copy and consideration of the holder's defence, which must reach the IPR in writing or electronically at the latest 30 calendar days after the (postal) date of the notice, the holder bearing the burden of proving timely filing",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-58061a16b7c2c842845af468",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het college van burgemeester en schepenen kan een jaartoelating op basis van een\ngemotiveerd besluit wijzigen wanneer deze jaartoelating niet of onvoldoende op maat is voor\nbepaalde werken en/of signalisatie.\nOnverminderd de toepassing van andere maatregelen of sancties binnen de bevoegdheden\nvan de Stad Gent, kunnen herhaalde inbreuken op onderhavig hoofdstuk aanleiding geven\ntot een wijziging, schorsing of opheffing van de jaartoelating op basis van een gemotiveerd\nbesluit van het college van burgemeester en schepenen.\nDe wijziging, schorsing of opheffing van de jaartoelating kan op basis van een gemotiveerd\nbesluit van het college van burgemeester en schepenen ook toegepast worden in geval van\nherhaalde inbreuken op andere bepalingen van dit reglement."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-58061a16b7c2c842845af468",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het college van burgemeester van schepenen kan enkel beslissen over de schorsing of\nopheffing van een jaartoelating na ingebrekestelling van de houder van de jaartoelating en\nkennisname van diens verweer, voor zover dit tijdig is ingediend. De ingebrekestelling gebeurt\nper aangetekend schrijven met e-mail kopie. Het verweer moet uiterlijk 30 kalenderdagen na\n(post)datum van de ingebrekestelling via schriftelijke of elektronische weg overgemaakt\nworden aan de bevoegde dienst (IPR). De bewijslast voor de tijdige indiening van het verweer\nna ingebrekestelling ligt bij de houder van de jaartoelating."
+          }
+        ],
+        "actor": {
+          "text": "The college of mayor and aldermen, which may amend, suspend or revoke an annual authorisation, and the holder of the authorisation, which may file a defence before a suspension or revocation.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "May file a defence, in writing or electronically, with the competent IPR service after a notice of default, and bears the burden of proving that it was filed in time.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The college may amend the authorisation by reasoned decision when it is not or insufficiently tailored to certain works or signalling, and may amend, suspend or revoke it for repeated breaches of chapter III or of other provisions of the regulation.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Suspension or revocation only after a notice of default sent by registered letter with an e-mail copy, and after taking note of the holder's defence if filed in time.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Defence at the latest 30 calendar days after the (postal) date of the notice of default.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+          "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it, and dates the office types stay the company's own records.",
+          "LR5 improvement 2026-12-24: following a blind Opus initial review (claude-w25-rev-a), the actor now names the college as well as the holder; the holder's defence is the record's actionable part, and the amendment for poor fit (first paragraph of art. 67) needs no breach and has no notice procedure in the text.",
+          "LR5 improvement 2026-12-24: split into lk-31272d3b-c267-41b2-b078-47b74f5951c3 (art. 67, first paragraph: amendment for poor fit) and lk-07e40a53-ac1f-4c37-a832-e23654e0a140 (art. 67, second to fourth paragraphs: measures for repeated breaches and the suspension or revocation procedure with the holder's defence), because the record joined two separately amendable rules with different triggers and listed the poor-fit amendment as a condition of a defence that exists only before suspension or revocation. This record keeps its text and history."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-123-review.md"
+          }
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two separately amendable rules of art. 67 (the college's amendment of an annual authorisation that does not fit certain works or signalling, and the measures for repeated breaches with the suspension or revocation procedure and the holder's defence); a blind Opus final review (claude-w25-rev-a, package lp-11e38e08391e7b6ed14137f7) found they must be separate records. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-31272d3b-c267-41b2-b078-47b74f5951c3",
+            "lk-07e40a53-ac1f-4c37-a832-e23654e0a140"
+          ]
+        }
+      },
+      "lk-e55e4392-f3e3-4ac0-9da4-046a446e476c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-e55e4392-f3e3-4ac0-9da4-046a446e476c",
+        "kind": "obligation",
+        "title": "Ghent NINF regulation, art. 26.3 (category 3 and urgent works, Ghent partly derogating provision): urgent works that are not part of a wider project or development are reported immediately, before execution starts, by phone and e-mail to the contact person of the roads department's public-space occupation section (IPR); for urgent works with serious traffic hindrance the police are also informed immediately",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of\nproject, gelden aangepaste regels."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-1bd6e7be8caecfab79431f39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Andere of bijkomende voorwaarden inzake informatie en communicatie kunnen via de vereiste vergunning(en)\nopgelegd worden of van toepassing zijn op basis van afspraken tussen de Stad Gent en de opdrachtgever van\nde werken."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          },
+          {
+            "id": "e4",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-1bd6e7be8caecfab79431f39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dringende werken moeten onmiddellijk, v\u00f3\u00f3r de start van de uitvoering, telefonisch en per e-mail gemeld\nworden aan de contactpersoon bij de dienst Wegen, Bruggen en Waterlopen, afdeling Innames Publieke Ruimte\n(IPR). Bij dringende werken met ernstige verkeershinder moet ook de politie onmiddellijk op de hoogte worden\ngebracht."
+          },
+          {
+            "id": "e5",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-1bd6e7be8caecfab79431f39",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor werken van categorie 3 en dringende werken die uitvoerbaar zijn met een jaartoelating, zoals voorzien in\nHoofdstuk III van dit reglement, wordt de informatieplicht nader geregeld door de jaartoelating."
+          },
+          {
+            "id": "e6",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-a40fdfe94250776da4819ed5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De registratie van dringende werken via\nGIPOD of het portaal van de Stad Gent gebeurt ten laatste de dag na de werken, onverminderd de\nnaleving van de deels afwijkende bepaling bij artikelen 26.2 en 26.3."
+          },
+          {
+            "id": "e7",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-091a92886ab9536122b2c69e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De informatieplicht van artikelen 26.2 en 26.3 zijn van toepassing, tenzij het college van\nburgemeester en schepenen bij de toekenning van de jaartoelating andere voorwaarden vaststelt."
+          },
+          {
+            "id": "e8",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-ce03bf0d03afec3152332bd0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "50.5. Dringend werk\nElk werk, onafhankelijk van de grootte, dat onmiddellijk moet uitgevoerd worden voor de veiligheid\nof voor de continu\u00efteit van de nutsfunctie of dienstverlening of om verdere schade te voorkomen."
+          }
+        ],
+        "actor": {
+          "text": "The text does not name who reports (passive wording); the rule concerns urgent works on Ghent public domain that are not part of a wider project or development.",
+          "evidenceIds": [
+            "e4",
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Report the urgent works by phone and by e-mail to the IPR contact person immediately, before execution starts, and inform the police immediately where the urgent works cause serious traffic hindrance.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The adapted rules of art. 26.3 apply to urgent works and category 3 works that are not part of a wider project or development (Ghent supplementary provision of art. 26); works that are part of one are not covered by this record (see the general art. 26 rules in lk-af5874ec-2555-4a6b-9dcd-179269958290). This record reads the 'die geen onderdeel uitmaken van een ruimere aanleg of project' clause as restrictive; because the clause is set off by a comma, a descriptive reading (all urgent and category 3 works) is also possible, and the text does not settle which is meant.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Urgent work is any work, whatever its size, that must be carried out at once for safety, for the continuity of the utility function or service, or to prevent further damage (art. 50.5).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "Other or additional information and communication conditions may be imposed through the required permit(s) or follow from agreements between the City and the client of the works.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For category 3 and urgent works executable under an annual authorisation (chapter III), art. 26.3 says the information duty is further regulated by that authorisation. Art. 66, \u00a7 3 adds that the information duties of arts. 26.2 and 26.3 apply under an annual authorisation unless the college sets other conditions when granting it, and art. 66, \u00a7 2 has urgent works under an authorisation registered at the latest the day after the works, without prejudice to compliance with arts. 26.2 and 26.3 (see lk-43f2f1b0-24a0-4b20-983a-9f331671229f and lk-667bf021-c292-4914-8aaa-ac74f96982d0); these provisions point to the report still applying under an authorisation unless the college sets other conditions. Chapter III enters into force on a date the college sets (art. 69), which is unknown.",
+            "evidenceIds": [
+              "e5",
+              "e7",
+              "e6",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Immediately, before execution starts.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: Ghent regulation on infrastructure and utility works (NINF-reglement), approved by the city council on 25 January 2021, archived PDF of 56 pages. Art. 69 puts it into force on 1 April 2021 except chapter III (annual authorisation), whose date the college of mayor and aldermen sets; that date and any later amendment were not checked, and force on 9 December 2026 was not verified.",
+          "The regulation reproduces the VVSG Code for infrastructure and utility works along municipal roads (2016) and adds Ghent interpretative notes and supplementary or derogating provisions; Ghent says these additions bind in Ghent. It governs utility and infrastructure works on Ghent public domain by utility companies and other clients (opdrachtgevers) and their contractors; whether a given contractor's job (for example a private building site using the street) falls under it, rather than the separate Ghent rules on occupying the public road, was not verified.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-5e377930-6684-40f9-baff-e1dc453e9cbb, which two blind Opus initial reviews (claude-w25-rev-a and -b) found joined four separately amendable rules of art. 26.3 with different triggers and addressees; this record states one of them, and adds the scope qualifier of the Ghent supplementary provision of art. 26 (works not part of a wider project or development). The original keeps its text and history.",
+          "LR5 improvement 2026-12-24: following two blind Opus final reviews (claude-w25-rev-a and -b), the annual-authorisation exception now cites art. 66, \u00a7\u00a7 2-3, the art. 50.5 definition of urgent work is added, and the scope condition notes that the 'not part of a wider project' clause is read as restrictive although a descriptive reading is possible. The rule itself is unchanged.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5e377930-6684-40f9-baff-e1dc453e9cbb",
+            "evidenceIds": [
+              "e4"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-31272d3b-c267-41b2-b078-47b74f5951c3": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-31272d3b-c267-41b2-b078-47b74f5951c3",
+        "kind": "reference",
+        "title": "Ghent NINF regulation, art. 67, first paragraph (chapter III): the college of mayor and aldermen may amend an annual authorisation by reasoned decision when it is not or insufficiently tailored to certain works or signalling",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-58061a16b7c2c842845af468",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het college van burgemeester en schepenen kan een jaartoelating op basis van een\ngemotiveerd besluit wijzigen wanneer deze jaartoelating niet of onvoldoende op maat is voor\nbepaalde werken en/of signalisatie."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-58061a16b7c2c842845af468",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het college van burgemeester van schepenen kan enkel beslissen over de schorsing of\nopheffing van een jaartoelating na ingebrekestelling van de houder van de jaartoelating en"
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The college of mayor and aldermen of the City of Ghent.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May amend an annual authorisation by reasoned decision.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The annual authorisation is not or insufficiently tailored to certain works and/or signalling; the text does not require a breach by the holder for this amendment.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The notice of default and the holder's defence of art. 67 are required only before a suspension or revocation (see lk-07e40a53-ac1f-4c37-a832-e23654e0a140); the text sets no such procedure for this amendment.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Chapter III enters into force on a date the college sets (art. 69), which is unknown.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown. Later amendments of the regulation were not checked.",
+          "Research only, not legal advice. Chapter III concerns annual authorisations for network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-56462e53-31b0-4239-975c-26c9e2bcf5c9, which a blind Opus final review (claude-w25-rev-a, package lp-11e38e08391e7b6ed14137f7) found joined two separately amendable rules of art. 67 with different triggers (amendment for poor fit, and measures for repeated breaches with the suspension and revocation procedure); this record states one of them. The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text (art. 67, first paragraph)."
+          }
+        ]
+      },
+      "lk-07e40a53-ac1f-4c37-a832-e23654e0a140": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-07e40a53-ac1f-4c37-a832-e23654e0a140",
+        "kind": "deadline",
+        "title": "Ghent NINF regulation, art. 67, second to fourth paragraphs (chapter III): repeated breaches of chapter III or of other provisions of the regulation may lead to amendment, suspension or revocation of an annual authorisation by reasoned decision of the college; suspension or revocation only after a notice of default by registered letter with e-mail copy and consideration of the holder's defence if filed in time, which must reach the IPR in writing or electronically at the latest 30 calendar days after the (postal) date of the notice, the holder bearing the burden of proving timely filing",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-58061a16b7c2c842845af468",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Onverminderd de toepassing van andere maatregelen of sancties binnen de bevoegdheden\nvan de Stad Gent, kunnen herhaalde inbreuken op onderhavig hoofdstuk aanleiding geven\ntot een wijziging, schorsing of opheffing van de jaartoelating op basis van een gemotiveerd\nbesluit van het college van burgemeester en schepenen.\nDe wijziging, schorsing of opheffing van de jaartoelating kan op basis van een gemotiveerd\nbesluit van het college van burgemeester en schepenen ook toegepast worden in geval van\nherhaalde inbreuken op andere bepalingen van dit reglement."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-58061a16b7c2c842845af468",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Het college van burgemeester van schepenen kan enkel beslissen over de schorsing of\nopheffing van een jaartoelating na ingebrekestelling van de houder van de jaartoelating en\nkennisname van diens verweer, voor zover dit tijdig is ingediend. De ingebrekestelling gebeurt\nper aangetekend schrijven met e-mail kopie. Het verweer moet uiterlijk 30 kalenderdagen na\n(post)datum van de ingebrekestelling via schriftelijke of elektronische weg overgemaakt\nworden aan de bevoegde dienst (IPR). De bewijslast voor de tijdige indiening van het verweer\nna ingebrekestelling ligt bij de houder van de jaartoelating."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ghent-infrastructure-works-regulation-2021",
+            "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+            "passageId": "p-71377f919189b37521664418",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit reglement treedt in werking op 1 april 2021, met uitzondering van Hoofdstuk III (Jaartoelating"
+          }
+        ],
+        "actor": {
+          "text": "The college of mayor and aldermen, which may amend, suspend or revoke an annual authorisation for repeated breaches, and the holder of the authorisation, which may file a defence before a suspension or revocation.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "May file a defence, in writing or electronically, with the competent IPR service after a notice of default, and bears the burden of proving that it was filed in time.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Repeated breaches of chapter III, or of other provisions of the regulation, may lead to amendment, suspension or revocation of the authorisation by reasoned decision of the college, without prejudice to other measures or sanctions within the City's powers.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Suspension or revocation only after a notice of default sent by registered letter with an e-mail copy, and after taking note of the holder's defence if filed in time.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Chapter III enters into force on a date the college sets (art. 69), which is unknown.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Defence at the latest 30 calendar days after the (postal) date of the notice of default.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1\u202621d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown. Later amendments of the regulation were not checked.",
+          "Research only, not legal advice. Chapter III concerns annual authorisations for network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+          "The fourth paragraph of art. 67 names suspension and revocation only; the text does not say whether an amendment for repeated breaches also requires the notice of default and defence. The amendment for poor fit (first paragraph) is in lk-31272d3b-c267-41b2-b078-47b74f5951c3. The text writes 'burgemeester van schepenen' in the fourth paragraph, as quoted.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-56462e53-31b0-4239-975c-26c9e2bcf5c9, which a blind Opus final review (claude-w25-rev-a, package lp-11e38e08391e7b6ed14137f7) found joined two separately amendable rules of art. 67 with different triggers (amendment for poor fit, and measures for repeated breaches with the suspension and revocation procedure); this record states one of them. The original keeps its text and history.",
+          "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text (art. 67, second to fourth paragraphs)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "createdAt": "2026-12-24T11:53:49Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
