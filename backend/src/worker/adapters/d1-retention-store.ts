@@ -18,6 +18,7 @@ import type {
   DeletedLendingNotes,
   DeletedWithholdingChecks,
   DeletedAccidents,
+  ChoiceYears,
   DeletedInstalledDevices,
   DeletedCounterpartyPayments,
   DeletedSupplierInvoices,
@@ -1479,6 +1480,26 @@ export class D1RetentionStore implements RetentionStore {
     };
   }
 
+  async choiceYears(): Promise<ChoiceYears> {
+    const row = await this.db
+      .prepare(
+        `SELECT withholding_years, payment_years, accident_years, installer_notice_years
+           FROM company_choices WHERE id = 1`,
+      )
+      .first<{
+        withholding_years: number;
+        payment_years: number;
+        accident_years: number;
+        installer_notice_years: number;
+      }>();
+    return {
+      withholdingCheckYears: row?.withholding_years ?? DEFAULT_CHOICES.withholdingYears,
+      counterpartyPaymentYears: row?.payment_years ?? DEFAULT_CHOICES.paymentYears,
+      accidentYears: row?.accident_years ?? DEFAULT_CHOICES.accidentYears,
+      installedDeviceYears: row?.installer_notice_years ?? DEFAULT_CHOICES.installerNoticeYears,
+    };
+  }
+
   async withholdingCheckYears(): Promise<number> {
     const row = await this.db
       .prepare('SELECT withholding_years FROM company_choices WHERE id = 1')
@@ -1569,13 +1590,6 @@ export class D1RetentionStore implements RetentionStore {
     return { invoices: changes(invoices), auditEvents: changes(auditEvents) };
   }
 
-  async accidentYears(): Promise<number> {
-    const row = await this.db
-      .prepare('SELECT accident_years FROM company_choices WHERE id = 1')
-      .first<{ accident_years: number }>();
-    return row?.accident_years ?? DEFAULT_CHOICES.accidentYears;
-  }
-
   async deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents> {
     const old = `SELECT a.id FROM accident_log a WHERE a.happened_on < ?1
       ORDER BY a.happened_on, a.id LIMIT ?2`;
@@ -1588,13 +1602,6 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(beforeDay, limit),
     ]);
     return { accidents: changes(accidents), auditEvents: changes(auditEvents) };
-  }
-
-  async installedDeviceYears(): Promise<number> {
-    const row = await this.db
-      .prepare('SELECT installer_notice_years FROM company_choices WHERE id = 1')
-      .first<{ installer_notice_years: number }>();
-    return row?.installer_notice_years ?? DEFAULT_CHOICES.installerNoticeYears;
   }
 
   async deleteOldInstalledDevices(

@@ -28,7 +28,7 @@ describe('readDevice (BC56, ADR 0122)', () => {
     expect(read({ ean: '54144882006059112' }).ean).toHaveLength(17);
     expect(refused({ ean: '5414488200605911260' })).toBe('ean:digits');
     // Exactly what a number would lose.
-    expect(refused({ ean: 541448820060591126 })).toBe('ean:digits');
+    expect(refused({ ean: Number('541448820060591126') })).toBe('ean:digits');
   });
 
   it('never takes a national register number', () => {

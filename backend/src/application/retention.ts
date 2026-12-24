@@ -243,19 +243,12 @@ export async function sweepOldRecords(
     mileageYears: policy.mileageYears,
   };
   const noPeriods = Object.values(years).every((value) => value === null);
-  const [
-    timeZone,
-    withholdingCheckYears,
-    counterpartyPaymentYears,
-    accidentYears,
-    installedDeviceYears,
-  ] = await Promise.all([
+  const [timeZone, choiceYears] = await Promise.all([
     deps.companyTimeZone(),
-    deps.retention.withholdingCheckYears(),
-    deps.retention.counterpartyPaymentYears(),
-    deps.retention.accidentYears(),
-    deps.retention.installedDeviceYears(),
+    deps.retention.choiceYears(),
   ]);
+  const { withholdingCheckYears, counterpartyPaymentYears, accidentYears, installedDeviceYears } =
+    choiceYears;
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
 
@@ -405,10 +398,7 @@ export async function sweepOldRecords(
       installedDevices,
       years: {
         ...years,
-        withholdingCheckYears,
-        counterpartyPaymentYears,
-        accidentYears,
-        installedDeviceYears,
+        ...choiceYears,
       },
     };
     await deps.retention.recordRecordsSweep(record, now);
@@ -470,10 +460,7 @@ export async function sweepOldRecords(
     installedDevices,
     years: {
       ...years,
-      withholdingCheckYears,
-      counterpartyPaymentYears,
-      accidentYears,
-      installedDeviceYears,
+      ...choiceYears,
     },
   };
   await deps.retention.recordRecordsSweep(record, now);

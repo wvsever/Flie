@@ -29,7 +29,7 @@ const send = (method: string, path: string, body?: unknown, cookie = admin): Pro
   call(`/api/v1${path}`, { method, cookie, ...(body === undefined ? {} : { body }) });
 
 async function choose(values: Record<string, unknown>): Promise<void> {
-  const current = await json<Record<string, unknown>>(await send('GET', '/company-choices'));
+  const current = await json(await send('GET', '/company-choices'));
   const saved = await send('PUT', '/company-choices', { ...current, ...values });
   expect(saved.status, await saved.clone().text()).toBe(200);
 }

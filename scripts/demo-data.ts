@@ -4769,6 +4769,14 @@ const DATE_COLUMNS = new Set([
   'last_day',
   'notice_date',
   'rva_date',
+  // Work in a customer's business (BC61) and installed devices (BC56).
+  'risks_sent_on',
+  'information_received_on',
+  'crew_told_on',
+  'signed_on',
+  'installed_on',
+  'in_service_on',
+  'sent_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {

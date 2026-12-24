@@ -172,12 +172,15 @@ export interface RecordsSweepRecord {
   readonly accidentLog: DeletedAccidents;
   /** Installed devices past the years chosen on Company choices; always looked at. */
   readonly installedDevices: DeletedInstalledDevices;
-  readonly years: RecordYears & {
-    readonly withholdingCheckYears: number;
-    readonly counterpartyPaymentYears: number;
-    readonly accidentYears: number;
-    readonly installedDeviceYears: number;
-  };
+  readonly years: RecordYears & ChoiceYears;
+}
+
+/** The numbers of years on Company choices that the nightly run applies. */
+export interface ChoiceYears {
+  readonly withholdingCheckYears: number;
+  readonly counterpartyPaymentYears: number;
+  readonly accidentYears: number;
+  readonly installedDeviceYears: number;
 }
 
 /** One worker's oldest records before the first kept week, read together. */
@@ -307,6 +310,8 @@ export interface RetentionStore {
   deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips>;
   /** Deletes received and rejected submissions last changed before `beforeIso`, with their audit events. */
   deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions>;
+  /** Every number of years on the company's choices, in one read: the nightly run has 50 at most. */
+  choiceYears(): Promise<ChoiceYears>;
   /** How many years the company keeps withholding checks (Company choices, ADR 0045); 7 by default. */
   withholdingCheckYears(): Promise<number>;
   /**
@@ -317,12 +322,8 @@ export interface RetentionStore {
   deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
   /** How many years the company keeps payments to counterparties (Company choices); 7 by default. */
   counterpartyPaymentYears(): Promise<number>;
-  /** How many years the company keeps its accident log (Company choices); 10 by default. */
-  accidentYears(): Promise<number>;
   /** Deletes accidents before `beforeDay`, oldest first, also while the log is switched off. */
   deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents>;
-  /** How many years the company keeps installed devices (Company choices); 5 by default. */
-  installedDeviceYears(): Promise<number>;
   /** Deletes devices installed, or without a day recorded, before `beforeDay`, oldest first. */
   deleteOldInstalledDevices(beforeDay: LocalDate, limit: number): Promise<DeletedInstalledDevices>;
   /**
