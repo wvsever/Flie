@@ -1,0 +1,2040 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8039c08f4f1d5c422e5621f8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-b9b"
+  },
+  "baseCommit": "e4f69b63a14bf006486ea00c1441caf0509f4e4f",
+  "startedAt": "2026-12-24T09:15:11Z",
+  "completedAt": "2026-12-24T09:28:00Z",
+  "assigned": [
+    "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+    "lk-0dae53ba-b891-4acc-917a-91bb5adc9269",
+    "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+    "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62",
+    "lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a",
+    "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+    "lk-41d3e82c-e754-44c3-b43d-2d1fee09b066",
+    "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+    "lk-576853eb-7578-416a-82ce-6e3451c8f949",
+    "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+    "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
+    "lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f",
+    "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5",
+    "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+    "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+    "lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63",
+    "lk-a99add41-c04a-4106-b282-ef247833f08b",
+    "lk-d044b157-f963-4566-9f66-8510587dee8e",
+    "lk-d759add6-e4a3-47ae-84c4-dc734262c09b",
+    "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+    "lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+      "inputSha256": "fc3bd04c75cd50ab1e84abf89ac3a3556c8a2bc38f8250cc3d33588bd32b5dfb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition says some notices may go by 'an agreed electronic procedure'. Art. 30 § 2 (p-888f8acfb006f03cc2aff938) requires more than agreement: for a private undertaking as ceded debtor the electronic procedure can only take effect once the royal decree setting its detailed rules is in force. It also covers only the notices of art. 28, 2° and 3°, not the worker's opposition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "The assignment must be in a deed separate from the main obligation, on pain of nullity; notices go by registered post or bailiff. The notices of art. 28, 2° and 3° may also go by an electronic procedure, but only with the prior agreement of sender and recipient and, for a private undertaking as ceded debtor, only once the royal decree of art. 30 § 2 setting the rules of that procedure is in force.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e8",
+            "e9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-11ed90fade99ee01dc70fd89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27baa1cffeed00317cdfa227",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2def108539642b26ad3b4e76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-378b5a1e4e41743313023759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcb2e46fb15c55c31980f3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58e4bcff87d3125e364f9e8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed197da2adc8ccb9e20bcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70470f4fbc7fa899e3ac5861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dd0517f45301911b01584a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f71a00949df3e8773d7344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa3518853be798493d58d31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d05ad117aced2a9a4cbf50f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e754293551c4721f3e247df9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea6425a92b9d4a2cb480f259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4067b01e59c94cc7e9b746",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc55ceb9bf0a226d98a5a442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe15cea126f232f9e1b5f95e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "fc3bd04c75cd50ab1e84abf89ac3a3556c8a2bc38f8250cc3d33588bd32b5dfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer of a construction worker can be ceded debtor of an assigned wage under the Wage Protection Act; relevant as an employer duty outside Flie's payroll scope.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0dae53ba-b891-4acc-917a-91bb5adc9269",
+      "inputSha256": "44ca3788ea2cfece9bf1bd4074fa0d07af005089c554c8be10f3a9cf54802c86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The actor claim defines a principal as anyone who orders works for a price, but § 10 of the same article (p-84a7113fb4adee4aa17f1235) excludes the natural-person principal who has the works carried out exclusively for private purposes. The record does not state this. A company is not misled about its own duty, so this is minor.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: 'Art. 30quinquies, § 10: the article, and so this surcharge, does not apply to a principal who is a natural person having the works referred to in § 1 carried out exclusively for private purposes.' Evidence: 'Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon' (subcontracting-act-2024-05-15, p-84a7113fb4adee4aa17f1235).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd5947d41e9a1da4ce445b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ded16eb03950c166f3d38f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Web check on 24 December 2026: the RSZ page still shows the suspension notice of 23 October 2026, with no end date and no legal instrument named; two searches found no act or decree postponing chapter 12.",
+      "attestation": {
+        "propositionSha256": "44ca3788ea2cfece9bf1bd4074fa0d07af005089c554c8be10f3a9cf54802c86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: the text concerns removals (verhuissector), not construction works. It is relevant to a Belgian construction company only where that company commissions, performs or subcontracts removals; for such a company the actor definition of the text covers it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+      "inputSha256": "a561deea0ae9f340b3c3feed9337b7aab20b03131884cd6ac8b163a8a55a2201",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Web check on 24 December 2026: the RSZ page still shows the suspension notice of 23 October 2026, with no end date and no legal instrument named; two searches found no act or decree postponing chapter 12.",
+      "attestation": {
+        "propositionSha256": "a561deea0ae9f340b3c3feed9337b7aab20b03131884cd6ac8b163a8a55a2201",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: the text concerns removals (verhuissector), not construction works. It is relevant to a Belgian construction company only where that company commissions, performs or subcontracts removals; for such a company the actor definition of the text covers it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62",
+      "inputSha256": "15356d31559755e64339ca6dbcf44947d1cbb167963b2e61dea8e51b75ad2624",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The claim says replacement and temporary increase of work need the prior consent of the union delegation, without saying that agreement no. 108 has a separate procedure where there is no union delegation (art. 4 §§ 3 and 4, art. 5 § 2). It also leaves out art. 3 § 3 (contract ended otherwise: three months, extendable by at most three months in total). Both appear only in the limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the condition: 'Where the undertaking has no union delegation, the separate consent procedure of art. 4 §§ 3 and 4 (replacement) and art. 5 § 2 (increase in work) applies instead. Replacing a worker whose contract ended otherwise than by notice or for urgent reason is limited to three months, with extensions of at most three months in total (art. 3 § 3).'",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": [
+            "e18",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-054acb0e74e41511bdc10c13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15dfbb64c4fc9bdc94e334cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53600d6e6dfbd82210da08f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6dd55c3438e9e5ac0e2235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-697e132e7c3bb0be7991295f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb8afec6307f1b31b379a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b96ed8eecb11e197539b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94ecfe6e9944522d82898b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce80c73366a236fcae2029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18cd34f3949bfd235a7ad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4aeb31fe532be6672503d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bad5a13b0c4fa487853a39fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d781be73cd923d2bff0ec3e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e777438428110c081d684b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f436b8c4d08253bf2248289e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe61edf3c28bb0671d044d90",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "15356d31559755e64339ca6dbcf44947d1cbb167963b2e61dea8e51b75ad2624",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to an employer that hires a temporary worker directly, including a construction company; Flie only informs the onboarding checklist.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a",
+      "inputSha256": "1e6d6656a6806f37ab64c1a310be242179b2489e1fcf855f2c20170203dad399",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c54750abdbe317b99fc03bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29315a0fe98fff43446d9474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54f596b7fda72274795960da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-669bc7eac53eb13a42f1e380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6930b21064ceb01fa18d0ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c93b481944861e8ddfd25b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ddb6a41b98cf86ba71cdfda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-729ab7c24610479472b812b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7909b514d3e8858d6b7fedfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82f7bd926ac983d912eac507",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-943d61f6c2fe23976457d5ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984ae1230d80c9093816ac1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c413117258a104c27d2b409b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce7a91921537576f1d789f95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63e7a5d0687b55d01687ccd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e708ee3c0dc9ad5bb8633cef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f34896eaaf494faac37ad699",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb7f7468de9a91c314bde179",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Checked on the web on 24 December 2026: pages of Securex (8 December 2026) and Partena (updated 14 December 2026) report only committee approval of an extension to 2027; no adoption or publication found, so the end date of 31 December 2026 stands on the texts read.",
+      "attestation": {
+        "propositionSha256": "1e6d6656a6806f37ab64c1a310be242179b2489e1fcf855f2c20170203dad399",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General tax rule for undertakings with shift work; a construction company falls under it only if it has qualifying shift work and pays a shift premium.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af": "123ac94d2864ca32900e9a37aea3fd6c1a87830b22b070fe81f4aff76d3cfdd8"
+      }
+    },
+    {
+      "propositionId": "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+      "inputSha256": "3fa1d6b6fdbcd1602c2042840fc9b0bd3d9c87a752d9559f8f4ea064852f11c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1955a1c739da6f80118266e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c965ae89185548123f35deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50922e6c6af405d324353960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f180d02a8a4d740c76cd78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6db50a680cb8d09b84670a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82cab9b44277444b636d4dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "3fa1d6b6fdbcd1602c2042840fc9b0bd3d9c87a752d9559f8f4ea064852f11c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis concerns construction works as defined there; the actor is the contractor, the core Flie user.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5": "dd34f7cf5679b0ced071aacc76085fddedf22eafa6fe612b8d1d9ef80b7f66b8",
+        "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3": "2510ec1cd7d432854be0cfe350b17e68f110acc67c2a96920483264c131b424f",
+        "lk-d82a33bc-7b72-448f-a085-2f9567c19907": "43fe1c32267b7ebc57615b87de4f724c214dc092da391161c8c9f9a18298ce35"
+      }
+    },
+    {
+      "propositionId": "lk-41d3e82c-e754-44c3-b43d-2d1fee09b066",
+      "inputSha256": "b5d14e6d43dc668227b348b58a102ac2c27398a615d209ac7dd6e356932d7df1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-082d03eff04406c129fa0396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd272afcd481055e8b3e118",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-108b51f52b5063f881e7e644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3945f685b62929a9bd8a72cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcb2e46fb15c55c31980f3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74540d749d13c9d6b77479ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b530951cd02bd6b9601b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8028c64d5405b5cfab566411",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f71a00949df3e8773d7344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b104184fe21b7ce18a03fd18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd63b65f0760819b5cfcb918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfb0d78a200c88573eedf6fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e54550060ba14eee90adb94c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc55ceb9bf0a226d98a5a442",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Checked on 24 December 2026 on the Constitutional Court's website (information note on judgment no. 53/2020): the Act of 18 July 2018 is annulled and effects are maintained for activities up to 31 December 2020, as the record says.",
+      "attestation": {
+        "propositionSha256": "b5d14e6d43dc668227b348b58a102ac2c27398a615d209ac7dd6e356932d7df1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Wage Protection Act covers private employers and their workers, including construction.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+      "inputSha256": "d8a785d5a376be3d9525cc811dc6290195de1e378a44dbde2e6437eb96bfac50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Web check on 24 December 2026: the RSZ page still shows the suspension notice of 23 October 2026, with no end date and no legal instrument named; two searches found no act or decree postponing chapter 12. Art. 35/6/8 itself is in chapter 11 and in force since 1 July 2025.",
+      "attestation": {
+        "propositionSha256": "d8a785d5a376be3d9525cc811dc6290195de1e378a44dbde2e6437eb96bfac50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: the text concerns removals (verhuissector), not construction works. It is relevant to a Belgian construction company only where that company commissions, performs or subcontracts removals; for such a company the actor definition of the text covers it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-576853eb-7578-416a-82ce-6e3451c8f949",
+      "inputSha256": "726ae76d1694821786da561c02e001be0856ebcc4649669dc3894308e217a1a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "726ae76d1694821786da561c02e001be0856ebcc4649669dc3894308e217a1a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis cascade liability concerns chains of construction works as defined there.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+      "inputSha256": "113db774002e04ba487ef4665e22d43651d4b42060b2a37a4429c80bf0daf837",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3131339ad727fd1b9b81e856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3544c67f2f558086927ae262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fbbfac2e3d19a669c82167e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9259e574e50e6d29c546af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b870cd2065df1fdddc351c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcb6faac0c1685fa6c54b2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4c41570ac6046f041091d11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "113db774002e04ba487ef4665e22d43651d4b42060b2a37a4429c80bf0daf837",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers that use alternative schedules or temporary schedule changes, including construction companies.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
+      "inputSha256": "4439b212be1aee55a199b76cee8f99a155e776c862e73e2c87e489d667053529",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "§ 10 excludes only the principal who is a natural person acting for private purposes. The actors of this record are the contractor and the subcontractor. The bare 'Not applicable to a natural-person principal' does not say that the text does not itself release the contractor or subcontractor working for such a principal, and can be read as an exemption for them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Art. 30quinquies, § 10: the article does not apply to a principal who is a natural person having the works carried out exclusively for private purposes. On its wording this excludes that principal only; whether the § 9 sum of the contractor or subcontractor can be owed for such works is not expressly settled by the text and stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Web check on 24 December 2026: the RSZ page still shows the suspension notice of 23 October 2026, with no end date and no legal instrument named; two searches found no act or decree postponing chapter 12.",
+      "attestation": {
+        "propositionSha256": "4439b212be1aee55a199b76cee8f99a155e776c862e73e2c87e489d667053529",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: the text concerns removals (verhuissector), not construction works. It is relevant to a Belgian construction company only where that company commissions, performs or subcontracts removals; for such a company the actor definition of the text covers it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f",
+      "inputSha256": "99c05146e34a8c254203f3cb3d288ff8bbc92b0f61f272c747496bccd7b9b3a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "99c05146e34a8c254203f3cb3d288ff8bbc92b0f61f272c747496bccd7b9b3a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding under art. 30bis § 4 binds principals and contractors for construction works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5",
+      "inputSha256": "dd34f7cf5679b0ced071aacc76085fddedf22eafa6fe612b8d1d9ef80b7f66b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The claim is correct, but neither e1 nor e2 quotes the 5% rate or the exclusion of VAT that it states; both stand in the same sentence of the cited passage p-d256381376ae461ceb970f84.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend e2 to the wording of the same passage that carries the rate and base: 'een som verschuldigd gelijk aan 5 pct. van het totaal bedrag van de werken, exclusief de belasting over de toegevoegde waarde, die hij heeft toevertrouwd aan zijn onderaannemer of aan zijn onderaannemers.'",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1955a1c739da6f80118266e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c965ae89185548123f35deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50922e6c6af405d324353960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f180d02a8a4d740c76cd78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6db50a680cb8d09b84670a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82cab9b44277444b636d4dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "dd34f7cf5679b0ced071aacc76085fddedf22eafa6fe612b8d1d9ef80b7f66b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 8, second paragraph concerns subcontractors in construction works.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-d82a33bc-7b72-448f-a085-2f9567c19907": "43fe1c32267b7ebc57615b87de4f724c214dc092da391161c8c9f9a18298ce35",
+        "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04": "da11067c9cc5d4edb9b0e8f22d9bbec3f7d7a380877b93c32d684aa5735ff5a2"
+      }
+    },
+    {
+      "propositionId": "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+      "inputSha256": "29809db676738465072fd515ec902ac9ba2172e5ff1b99ada13b6d202319ec72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The formula uses the 'contribution paid in the period' without the limit in the definition of art. 56, 3° (p-586c458d4878a2334fd74dd4): only a contribution that is tax-exempt under art. 38, § 1, first paragraph, 9°, a, of the Income Tax Code counts, limited to what would be due for a second-class season ticket for the same period and distance. For first-class tickets the stated base is too high.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the quantity: 'The contribution counts only as far as it is exempt under art. 38, § 1, first paragraph, 9°, a, of the Income Tax Code and at most up to the contribution that would be due for a second-class season ticket for the same period and distance (art. 56, 3°).'",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a88afbe7a51d152f47a0e33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19c777947922027fe031bf38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2492181937206913f2ab9310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-586c458d4878a2334fd74dd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c7638e7d7931eecfa89dc02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98820bdd8b2f43f17f993f05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e40971f899372709f2ae74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e30bd877c4550155cdeee4b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "29809db676738465072fd515ec902ac9ba2172e5ff1b99ada13b6d202319ec72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Open to private employers under the Act of 5 December 1968, including construction companies that raise train season ticket contributions; payroll and tax calculation is outside Flie.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+      "inputSha256": "cd9bb4334b1e015e020cf7dec7e81689ca3640f534747c8755ab26b8a43dd27d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a941928d88c9945597e0278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be8ae4754fdba27d0e122e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Web check on 24 December 2026: the RSZ page still shows the suspension notice of 23 October 2026, with no end date and no legal instrument named; two searches found no act or decree postponing chapter 12.",
+      "attestation": {
+        "propositionSha256": "cd9bb4334b1e015e020cf7dec7e81689ca3640f534747c8755ab26b8a43dd27d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: the text concerns removals (verhuissector), not construction works. It is relevant to a Belgian construction company only where that company commissions, performs or subcontracts removals; for such a company the actor definition of the text covers it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63",
+      "inputSha256": "6cae5081104347a9836e542030546a60b549ff4538c9ac2cc37c4bac20828213",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218d4803b037c7e835eeeef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33834809459aa3876bca6877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3709920ea9fab16f4df46f88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395fbfc139c38c2a6c2e9791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b20d3fbbe2e189be1bd630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76e0edef65b72959877512c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cee2da824e3d15a3b196ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8383256fe7bcaaf3ae981428",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b17d2484ae1045d3b5bdad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b974c2a2c46cc29a7b78252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cbd76465c29c156a7cc8ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d842bef04e5e17bfe606056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac77a407bfbb15bc1b8b2e39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a69e132765653031ca59fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b939e401c34ba675154bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "6cae5081104347a9836e542030546a60b549ff4538c9ac2cc37c4bac20828213",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Unlawful wage deductions are punishable for every employer, including construction companies.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a99add41-c04a-4106-b282-ef247833f08b",
+      "inputSha256": "b208985e0ffd05e4b219fb9f5f9a1442989dc19ab18c262250731c22391288cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor is only the natural person whose presence is registered. Arts. 180-181 also bring employers, contractors and subcontractors into scope, and arts. 192 to 195 put duties on them: using and providing the system, and ensuring that data are correctly registered and that each person working for them registers start and end (art. 194). Art. 196 puts the personal duty on the natural person. The record neither states these duties nor points to them, so the company side is incomplete; the art. 182 content itself is correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: 'Every natural person working at a workplace where removals activities are carried out must register (art. 196). Each contractor and subcontractor must use and make available the registration system (art. 192) and ensure that the data concerning its undertaking and the start and end of activities of every person working for it are actually and correctly registered (art. 194) (scope in arts. 180-181).' Add evidence from p-22704dfbb1900e3462e8387d, p-46db3e17683b078b0f3ec43a and p-24776184f99dae71a37f70a0.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22704dfbb1900e3462e8387d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24776184f99dae71a37f70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3219cbcb43cc7387bae6d9e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd605190433c6de16bb1495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46db3e17683b078b0f3ec43a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8b92e6dce678896960f4348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14b4439d4fb1ef995074b12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c45b36694943ab18ef2cf119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c62810d2148c117c84e50dc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Web check on 24 December 2026: the RSZ page still shows the suspension notice of 23 October 2026, with no end date and no legal instrument named; two searches found no act or decree postponing chapter 12.",
+      "attestation": {
+        "propositionSha256": "b208985e0ffd05e4b219fb9f5f9a1442989dc19ab18c262250731c22391288cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: the text concerns removals (verhuissector), not construction works. It is relevant to a Belgian construction company only where that company commissions, performs or subcontracts removals; for such a company the actor definition of the text covers it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d044b157-f963-4566-9f66-8510587dee8e",
+      "inputSha256": "b6274939c7d518f12ba53ea3d2d23e0fc562a40538485164d553505c1ac916c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a941928d88c9945597e0278a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Web check on 24 December 2026: the RSZ page still shows the suspension notice of 23 October 2026, with no end date and no legal instrument named; two searches found no act or decree postponing chapter 12.",
+      "attestation": {
+        "propositionSha256": "b6274939c7d518f12ba53ea3d2d23e0fc562a40538485164d553505c1ac916c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: the text concerns removals (verhuissector), not construction works. It is relevant to a Belgian construction company only where that company commissions, performs or subcontracts removals; for such a company the actor definition of the text covers it.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d759add6-e4a3-47ae-84c4-dc734262c09b",
+      "inputSha256": "074d851bbb58a56d10685cac743571cb878c0cd3892704c9a23f9520f5a3bdba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "074d851bbb58a56d10685cac743571cb878c0cd3892704c9a23f9520f5a3bdba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "States the scope limit of art. 30bis for private natural-person principals, which occurs in construction works.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+      "inputSha256": "2c486cb08530a5578d90cd11c3253e1e589d391c3fc6c3791ef0636faf7bdaeb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-018485cf419ac2523ea4167c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55fc8a3e786fbe58d706d3a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72683a7678a26b353292b6ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ff1001e8a92d80c756ea288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2cfedfe4385b85aac5c462e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a20e703a42984a6a269f31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd5f5165c1b500f2e87a06f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5a66fa3c69a475fe8e2525",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e55712f5b967297c1dacfa0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Checked on 24 December 2026 on the Constitutional Court's website: judgment no. 11/2020 annuls the Act of 30 March 2018 and maintains its effects at the latest until 31 December 2020, as the record says.",
+      "attestation": {
+        "propositionSha256": "2c486cb08530a5578d90cd11c3253e1e589d391c3fc6c3791ef0636faf7bdaeb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The wage concept of the Act of 27 June 1969 applies to employers of construction workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5",
+      "inputSha256": "48e49b708ba66cd832ee94a8e7c497825e1c5221e43e6a3cc57d84859e1614f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-011b65d5711e77fdf19fa14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23188aa46b3355190fdeb038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9274340d5d4490480358f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f3cf7a65a691c3402f999da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-720647969289972a6c2edd04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a960a2b8d164dbc8397e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6abca1e49b4b060d49b716c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4655a331c9706d5497f381e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "",
+      "attestation": {
+        "propositionSha256": "48e49b708ba66cd832ee94a8e7c497825e1c5221e43e6a3cc57d84859e1614f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Refers to royal decree no. 213, which covers undertakings under the Joint Committee for construction.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "run by the remote factory executor at e4f69b63a14bf006486ea00c1441caf0509f4e4f",
+      "seconds": 15.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "run by the remote factory executor at e4f69b63a14bf006486ea00c1441caf0509f4e4f",
+      "seconds": 7.6
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "association-work-act-2020-12-24",
+      "sourceSha256": "a76d1a8b9e4042b58eb91b4f1f2e3da1c17fd089ab0ca08fab53e5b05fc617c1"
+    },
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-code-book-2-introduction-act-2024-02-29",
+      "sourceSha256": "996f8ffcbbbb2e6903995110156dfc1d0b365a990cb624fff8e3c175273814bc"
+    },
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-5-income-2025",
+      "sourceSha256": "1b8c8ba1f8313ebf1081d16297fc5201f462955e74ca3d7b56dcdce7a58db293"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-5-income-2026",
+      "sourceSha256": "f624083b76544ea44bf935d7e4ac6dfbd75a6f07adc0aa20de56f726791cbea5"
+    },
+    {
+      "sourceId": "income-tax-code-art-275-5-income-2027",
+      "sourceSha256": "ae8b0fa909ae54773ed894170ba56cdf3fcf03d2b8112c594a27290c6e6f0455"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "sourceSha256": "f1d234e09edd413a56ff82ef666af80a11e3398d43f231d12e0cf382880f9499"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813"
+    },
+    {
+      "sourceId": "rsz-catena-chain-declaration-faq",
+      "sourceSha256": "bb243c4d3100f85507e4c3b65460aac81ccc07b7f1d8ce895a81d837a7edfaba"
+    },
+    {
+      "sourceId": "rsz-ciao-employer-page",
+      "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283"
+    },
+    {
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600"
+    },
+    {
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16-gazette-nl",
+      "sourceSha256": "c8234a14b457fb85e5f96cbeb9a765a2b1ba386478533756c86d77ca326f6bfb"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+      "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b"
+    },
+    {
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "sourceSha256": "f2137715442320acaa071410bcb8f01643bcc4b9e0f86d43b0c8f44ecdf8c8a5"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "social-security-act-1969-fr",
+      "sourceSha256": "9e288f8505a6b8c31cc9399468791e4c9f52d1e45e30b1170d97e7f6a655883c"
+    },
+    {
+      "sourceId": "social-security-principles-act-1981",
+      "sourceSha256": "a0cf7eec36c0708902083f0affd3dd6501b255c9686c5d988ecbb522464f3ac4"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    },
+    {
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b"
+    }
+  ]
+}
