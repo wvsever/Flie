@@ -1,0 +1,1466 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-41576437e598285bfcd79e2b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-148"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:17:21Z",
+  "completedAt": "2026-12-24T22:25:37Z",
+  "assigned": [
+    "lk-52659ff9-cbbe-41f2-b40b-e1a578bf7671",
+    "lk-782921fa-5c10-438d-88d8-d56db802b165",
+    "lk-a9d074ce-bdc7-427d-af1f-aac58f01d2ff",
+    "lk-abdc3c2d-b5f6-4435-a46c-6ceb5490cf18",
+    "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+    "lk-c7aee0b2-97d1-49fe-92e6-287a802de3d3",
+    "lk-c94d42de-72bc-4b97-8133-5944be01247d",
+    "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+    "lk-cf434c02-6499-45eb-a250-046101bf72c4",
+    "lk-cf46470c-d157-4830-8f2e-79ad40111020",
+    "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+    "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa",
+    "lk-dec57884-3c9f-4f5f-bf25-5470d0cff9fd",
+    "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+    "lk-ec2d91ea-9d62-49fb-9a85-f10e8be8f944",
+    "lk-ef39a076-254d-4aa7-875f-ca1915f10af8",
+    "lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded",
+    "lk-f456eb77-f2b9-4ad8-b89c-4bac2252d513",
+    "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-52659ff9-cbbe-41f2-b40b-e1a578bf7671",
+      "inputSha256": "f0c157ad5a7f6829db4de6db2fdc441d1ec9c8a983f0b3c4145cf3ddd90b4263",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The Brussels Environment page on the RENOLUTION premiums (read 24 December 2026, stored copy of 23 December 2026) says the premiums are currently suspended (\"actuellement suspendues\"). It gives no end date and cites no decree, and a web search found no amending or repealing decree. OPEN_ENDED for the text of the decree is therefore fair, but the record only says that it is not verified whether the scheme still accepts applications.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that, according to Brussels Environment in December 2026, the premiums are suspended, and that the legal act behind the suspension was not found.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad905c393986f0d45cd5eb2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a792a34fd0ee9a642ae00192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb504f31844c5e543656951d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad3dd370d3d3247276fb08da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f85075ccbcc845fba606b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec2a97bdb748174022b82a5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fea856a8efd63c1e9953b6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e96aedb375b630bf67c4a753",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-402da4a6569cea385fe2eb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb7c61f4431108ccd5db21c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00aaf4f38c48068e39af0e5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ed3481b536857cf43c67f14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel or Gazette pages for the two RENOLUTION decrees (not consulted live)",
+        "The legal act behind the suspension of the premiums reported by Brussels Environment (not found)"
+      ],
+      "notes": "Art. 23 of the decree and Art. 5 of the ministerial decree both set 31 March 2022. None of the parts stated has a later start. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "f0c157ad5a7f6829db4de6db2fdc441d1ec9c8a983f0b3c4145cf3ddd90b4263",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The scheme concerns premiums for renovation works in the Brussels Region. The applicant is the client; the contractor is concerned through the invoice, its registration and the way works are described.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-782921fa-5c10-438d-88d8-d56db802b165",
+      "inputSha256": "4cb6a7515efe30a48070049075daaf32be99adf6c10720cd65542489c82d5aca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The Brussels Environment page on the RENOLUTION premiums (read 24 December 2026, stored copy of 23 December 2026) says the premiums are currently suspended (\"actuellement suspendues\"). It gives no end date and cites no decree, and a web search found no amending or repealing decree. OPEN_ENDED for the text of the decree is therefore fair, but the record only says that it is not verified whether the scheme still accepts applications.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that, according to Brussels Environment in December 2026, the premiums are suspended, and that the legal act behind the suspension was not found.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5c02a53b0956e89903ab160",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bda9d45306e4d12c85296386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08f32c555bfc83e0976bd752",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63fa0090aa5162e2e4606369",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aac350a3c15274b360242bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-925e933f84ac7e472e71422a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec2a97bdb748174022b82a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fea856a8efd63c1e9953b6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e96aedb375b630bf67c4a753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ed3481b536857cf43c67f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-693b56b87feb1f960679ed78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec6b8df7f930f294fb64c300",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad905c393986f0d45cd5eb2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a792a34fd0ee9a642ae00192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0384f160c3163b62e5988786",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1127551080d00b8cf8c0a8c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ba1921667d3838641408db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel or Gazette pages for the two RENOLUTION decrees (not consulted live)",
+        "The legal act behind the suspension of the premiums reported by Brussels Environment (not found)"
+      ],
+      "notes": "Annex I was replaced by the ministerial decree of 19 December 2022 with effect from 1 January 2023, so this is the start of the amounts stated. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "4cb6a7515efe30a48070049075daaf32be99adf6c10720cd65542489c82d5aca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The scheme concerns premiums for renovation works in the Brussels Region. The applicant is the client; the contractor is concerned through the invoice, its registration and the way works are described.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a9d074ce-bdc7-427d-af1f-aac58f01d2ff",
+      "inputSha256": "a4a0eae26e55a2b714684c309dbb30e638454ef39724c8473f707647e3bb9b13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The Brussels Environment page on the RENOLUTION premiums (read 24 December 2026, stored copy of 23 December 2026) says the premiums are currently suspended (\"actuellement suspendues\"). It gives no end date and cites no decree, and a web search found no amending or repealing decree. OPEN_ENDED for the text of the decree is therefore fair, but the record only says that it is not verified whether the scheme still accepts applications.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that, according to Brussels Environment in December 2026, the premiums are suspended, and that the legal act behind the suspension was not found.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f87f3b7bbd76c898f012216",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec6b8df7f930f294fb64c300",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad905c393986f0d45cd5eb2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b52eb2522bfce55221e04d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdf145c3b50c9513fd2d00ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b7c312e6ac4afeb086f5092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a792a34fd0ee9a642ae00192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37e29f8f508b711580483ee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb2f0c1d4723a3df8543c369",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e126bd7bc5c04ac737db4779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-402da4a6569cea385fe2eb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb7c61f4431108ccd5db21c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00aaf4f38c48068e39af0e5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel or Gazette pages for the two RENOLUTION decrees (not consulted live)",
+        "The legal act behind the suspension of the premiums reported by Brussels Environment (not found)"
+      ],
+      "notes": "Art. 23 of the decree and Art. 5 of the ministerial decree both set 31 March 2022. None of the parts stated has a later start. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "a4a0eae26e55a2b714684c309dbb30e638454ef39724c8473f707647e3bb9b13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The scheme concerns premiums for renovation works in the Brussels Region. The applicant is the client; the contractor is concerned through the invoice, its registration and the way works are described.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-abdc3c2d-b5f6-4435-a46c-6ceb5490cf18",
+      "inputSha256": "49fec1fc8c5b988b50ab161ea38c7c29e10abf5da93fcfbdd960c7d23f9f07f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a936698f6d455e41fb029113",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48bf474a6894a7ce20781156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa610eddad0f5acf8bb009b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ca363a305578c264d1395e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels government decree of 14 February 2019 (not archived; read only through the notes of the consolidated ordinance)"
+      ],
+      "notes": "Art. 13 of the Brussels decree of 14 February 2019, quoted in the consolidated notes, brings Arts. 84 to 86, 91, 2° and 95 of the ordinance into force on 25 March 2019. That earlier start applies to Arts. 84 and 85 and not the general start of 1 October 2019. The end date was not found in the archived text; OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "49fec1fc8c5b988b50ab161ea38c7c29e10abf5da93fcfbdd960c7d23f9f07f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The compensation is for undertakings hindered by a worksite. A construction company is concerned indirectly: its site can cause the hindrance and it can itself be a hindered undertaking.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+      "inputSha256": "6cfc2bf98c032d345c6b47e965a13132487463ccc55c653632bb175bf55d01da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e222a4989fd1fb2f7ea6eb3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1829bda9a5011e4a2698e38e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-800f1cb54dca683821dc13f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-061f7c0b10babe544393453f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "6cfc2bf98c032d345c6b47e965a13132487463ccc55c653632bb175bf55d01da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c7aee0b2-97d1-49fe-92e6-287a802de3d3",
+      "inputSha256": "d35369f9b40c1442ddbf0da7b64c01e4383f98d753c469a46f0201123bd106c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-968599d4067afd17a1bbc772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3503367ea3268a9dace117aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84502703e220f1c11792389c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "d35369f9b40c1442ddbf0da7b64c01e4383f98d753c469a46f0201123bd106c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recovery of sums due under the Brussels road-works rules. It concerns a construction company only when it owes such a sum, for example an administrative fine.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c94d42de-72bc-4b97-8133-5944be01247d",
+      "inputSha256": "84c22d47b632e3dd763237fcc27c765f6bfd0203d56b3e31e1ce327bcfd25b2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61304d5982032b95b02c3d93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c52cb02a0ad50d49ef815a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d00bf3583fe2d48b68c72c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "84c22d47b632e3dd763237fcc27c765f6bfd0203d56b3e31e1ce327bcfd25b2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+      "inputSha256": "e12a5afc33b2f3af9b6472e2b91ce0e335522d1c3b3def35c8821c133d402d50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad691df782519bd32e1d00b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54591f88ea5c27f95dc9aee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cec99e5b92639e48b193f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab607145f308f01766a85681",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff20c5ac6ad70f6daebdb5d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2685dba3ebb3079dbf1ff40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b39e28126627cbeb5b30fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2e208f2c7bdf76ec888fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040749da36fb7d940c0050d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f95eff0632513e6ed8b22875",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "e12a5afc33b2f3af9b6472e2b91ce0e335522d1c3b3def35c8821c133d402d50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-79b1bf21-9cd3-4b0c-aeef-7c8617f7f6b8": "7bf05d07d7de0b0f898a269ead0f3d19ce551b0bd07ee4ac0d69ee585d2bca6a",
+        "lk-88e51222-7368-47d5-a509-bd63ffcefe8b": "f62028de41479044f6757758308f315ce8788224dd89bdfd60e3e58ae0c495a3"
+      }
+    },
+    {
+      "propositionId": "lk-cf434c02-6499-45eb-a250-046101bf72c4",
+      "inputSha256": "60bbc5926deb7ab00a25f2b5929b0fc9c98c586f444f1fa094ecd7a818815fc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "60bbc5926deb7ab00a25f2b5929b0fc9c98c586f444f1fa094ecd7a818815fc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-cf46470c-d157-4830-8f2e-79ad40111020",
+      "inputSha256": "9313908fc0e968a83cf8d268749ad30c76ae9c22de95d543c36871d6b01165db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The Brussels Environment page on the RENOLUTION premiums (read 24 December 2026, stored copy of 23 December 2026) says the premiums are currently suspended (\"actuellement suspendues\"). It gives no end date and cites no decree, and a web search found no amending or repealing decree. OPEN_ENDED for the text of the decree is therefore fair, but the record only says that it is not verified whether the scheme still accepts applications.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the note that, according to Brussels Environment in December 2026, the premiums are suspended, and that the legal act behind the suspension was not found.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d015c0d07c0bb178c489deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b52eb2522bfce55221e04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdf145c3b50c9513fd2d00ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37e29f8f508b711580483ee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb2f0c1d4723a3df8543c369",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e126bd7bc5c04ac737db4779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e0cab48fc74cf96af6b276b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92710b72635f8a116b59e7b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-402da4a6569cea385fe2eb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb7c61f4431108ccd5db21c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00aaf4f38c48068e39af0e5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel or Gazette pages for the two RENOLUTION decrees (not consulted live)",
+        "The legal act behind the suspension of the premiums reported by Brussels Environment (not found)"
+      ],
+      "notes": "Art. 23 of the decree and Art. 5 of the ministerial decree both set 31 March 2022. None of the parts stated has a later start. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "9313908fc0e968a83cf8d268749ad30c76ae9c22de95d543c36871d6b01165db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The scheme concerns premiums for renovation works in the Brussels Region. The applicant is the client; the contractor is concerned through the invoice, its registration and the way works are described.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+      "inputSha256": "26e1ee4083f59b0f84499d82c7b7d5289b05ea32ed5e8dd9ad18d67b93b28b51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-515b8ca33a641d5dedb66233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66de411bd26843e83d2078b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440d51020dac4837e1b37828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90f4fab4d6b58adc941136ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2685dba3ebb3079dbf1ff40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b39e28126627cbeb5b30fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2e208f2c7bdf76ec888fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4b96d892df1e98172168d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e5872a7ce922a8a74a8ed76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01e1dec4a5fa7d85221b3d40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "26e1ee4083f59b0f84499d82c7b7d5289b05ea32ed5e8dd9ad18d67b93b28b51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3952a88c-5694-4e8d-ad71-0283ff75b183": "02840e86e0750403ff6780fdc7e706f355eb20528a7ab55f6b99be9234171189",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "9b500fc0e6af66df7def2c5f49509985dba8d3b2ac67510140e8023fa858dac4",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "3410848acc173bfcec9152476127c3c4687604d31b077d6af5713a5fe4c14b27"
+      }
+    },
+    {
+      "propositionId": "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa",
+      "inputSha256": "c77aa42c0a1f4304b12dc0d48b9cd0a564dad732098445eae4fb3c76d5a383d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-54591f88ea5c27f95dc9aee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cec99e5b92639e48b193f36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab607145f308f01766a85681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff20c5ac6ad70f6daebdb5d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e0b300bd5d64efde8a6603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040749da36fb7d940c0050d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "c77aa42c0a1f4304b12dc0d48b9cd0a564dad732098445eae4fb3c76d5a383d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-dec57884-3c9f-4f5f-bf25-5470d0cff9fd",
+      "inputSha256": "094d80a6e1b3f79edcc765ad6372347771b30eaa60712811302bfb6943fec237",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b37f4f11e61ebaedc4d10b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "094d80a6e1b3f79edcc765ad6372347771b30eaa60712811302bfb6943fec237",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+      "inputSha256": "1d29222d66c404e5dd2a3f6dbf7d29b377f895e5fe5417ebc2c0289ff4eb19e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b37f4f11e61ebaedc4d10b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "1d29222d66c404e5dd2a3f6dbf7d29b377f895e5fe5417ebc2c0289ff4eb19e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ec2d91ea-9d62-49fb-9a85-f10e8be8f944",
+      "inputSha256": "514e070061dbed37b71a71aba5684fbfae37816180da68f90586cab8b089e062",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61c678e37032ae026816a900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16f69443a65b86f904b37fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "514e070061dbed37b71a71aba5684fbfae37816180da68f90586cab8b089e062",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ef39a076-254d-4aa7-875f-ca1915f10af8",
+      "inputSha256": "3410848acc173bfcec9152476127c3c4687604d31b077d6af5713a5fe4c14b27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d4439d88143469adb516c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02719c6c4855e4d1575c017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcb8e05d8c7da1b42350b20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90f4fab4d6b58adc941136ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-515b8ca33a641d5dedb66233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66de411bd26843e83d2078b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48bf474a6894a7ce20781156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa610eddad0f5acf8bb009b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ca363a305578c264d1395e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "3410848acc173bfcec9152476127c3c4687604d31b077d6af5713a5fe4c14b27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-1d94110c-0f79-47c7-980f-bef50c984c5c": "227d6bb6e2eafef4d195a3940c29d52b4dc5352147c480f523e8f64a7f24da6e",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "9b500fc0e6af66df7def2c5f49509985dba8d3b2ac67510140e8023fa858dac4"
+      }
+    },
+    {
+      "propositionId": "lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded",
+      "inputSha256": "9e13f3fae40c40c1fefdee50f360f49bb637cb8e98fc6b884e026e5ae9ff88e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2685dba3ebb3079dbf1ff40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b39e28126627cbeb5b30fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2e208f2c7bdf76ec888fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c52cb02a0ad50d49ef815a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-515b8ca33a641d5dedb66233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66de411bd26843e83d2078b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440d51020dac4837e1b37828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48bf474a6894a7ce20781156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa610eddad0f5acf8bb009b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ca363a305578c264d1395e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "9e13f3fae40c40c1fefdee50f360f49bb637cb8e98fc6b884e026e5ae9ff88e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f456eb77-f2b9-4ad8-b89c-4bac2252d513",
+      "inputSha256": "d7fbf526cf6ec33a0284262b0b1bae63b109de1097e45080fe3d84c8a58be648",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48bf474a6894a7ce20781156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa610eddad0f5acf8bb009b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ca363a305578c264d1395e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The note correctly keeps the coordination titles apart: they are deferred and have no known start. The end date was not found in the archived text; OPEN_ENDED is fair.",
+      "attestation": {
+        "propositionSha256": "d7fbf526cf6ec33a0284262b0b1bae63b109de1097e45080fe3d84c8a58be648",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b",
+      "inputSha256": "429a49556d236d6bdf78739ec112c774b83eaab13de3d8ea8832496fdafbf78a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53e0b300bd5d64efde8a6603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040749da36fb7d940c0050d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48bf474a6894a7ce20781156",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa610eddad0f5acf8bb009b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ca363a305578c264d1395e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048, listed in the consolidated text (not archived)",
+        "Current Justel pages (not consulted live)"
+      ],
+      "notes": "Art. 49 of the Brussels decree of 4 April 2019 sets 1 October 2019 for the ordinance of 3 May 2018 (§ 1) and for the decree itself (§ 2). The provisions this record relies on are not among the provisions it defers. No amendment marker with a later date was found on them in the archived text. The end date was not found in the archived text; OPEN_ENDED is fair. Not blind: the record itself mentions earlier reviews in its limitations, or the bundle lists it as exposed. No separate review result was opened.",
+      "attestation": {
+        "propositionSha256": "429a49556d236d6bdf78739ec112c774b83eaab13de3d8ea8832496fdafbf78a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule belongs to the Brussels regime for worksites on the public road. It applies when a construction company carries out such a site in the Region, as applicant or as the contractor working under the permit or declaration.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-79b1bf21-9cd3-4b0c-aeef-7c8617f7f6b8": "7bf05d07d7de0b0f898a269ead0f3d19ce551b0bd07ee4ac0d69ee585d2bca6a",
+        "lk-88e51222-7368-47d5-a509-bd63ffcefe8b": "f62028de41479044f6757758308f315ce8788224dd89bdfd60e3e58ae0c495a3"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.5,
+      "detail": "run by the remote factory executor at 53460f639680da9e84d6d81d45dc589f2e31ae83"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.2,
+      "detail": "run by the remote factory executor at 53460f639680da9e84d6d81d45dc589f2e31ae83"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "sourceSha256": "d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9"
+    },
+    {
+      "sourceId": "brussels-renovation-premiums-decree-2022-recopy-2026-12",
+      "sourceSha256": "6134a3b08282de49130cb0e9e3c1b0c71591f3feb870646d7a3936cb4f9b08f3"
+    },
+    {
+      "sourceId": "brussels-renovation-premiums-ministerial-decree-2022-recopy-2026-12",
+      "sourceSha256": "0f69f80ba31be51ecbaeec8c793a2e4a9982e3d2d13bf1692e34135ee5d89ac0"
+    },
+    {
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+    }
+  ]
+}
