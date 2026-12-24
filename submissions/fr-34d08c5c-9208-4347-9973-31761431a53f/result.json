@@ -1,0 +1,704 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f2392a4d5ea57821922c4e29",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "2fcc36f99cd098ad9c684b3db2c2a3f8ad95fa50",
+  "startedAt": "2026-12-24T04:55:26Z",
+  "completedAt": "2026-12-24T05:08:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2016-07-15",
+      "sourceSha256": "b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8"
+    }
+  ],
+  "assigned": [
+    "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+    "lk-57e864a3-be7a-4044-aa87-54c59134ef8f",
+    "lk-a82406f5-aa48-4379-88ec-e36d3868d06c",
+    "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+    "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+    "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+    "lk-eeb5571d-c9fe-4113-a95e-64b13acde096"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+      "inputSha256": "d58056e7667b3b0b933ae1de12af3b777c742ff1aa3b01e4203c0556c918d584",
+      "outputSha256": "af32500d8d849abb057169485b6669ec3f3d7039154e02a19f78b8f8f73221b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three filling rules of art. 5.6.1.1.10, first subparagraph: 1° (measures against spills and pollution), 2° (screw coupling of the supply hose) and 3° (supervision of every filling by the operator or its appointee). They share the trigger (filling of fixed tanks and tank vehicles) and the operator, and none was amended separately by the decree of 6 September 2024, so the grouping is acceptable; Flie may still need them as separate checks.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Optionally split 1°, 2° and 3° if they are modelled as separate checks, or add a limitation explaining the grouping.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept 1°, 2° and 3° together, as the reviewer allowed, and added a limitation explaining why: they share the trigger 'Met betrekking tot het vullen van de vaste houders en tankwagens' and art. 4 of the decree of 6 September 2024 replaced only 4°, 6° and 8° and added two subparagraphs, leaving 1° to 3° unchanged; Flie may still model three checks. The list of art. 5.6.1.1.10 records now names the two successors of lk-57e864a3-be7a-4044-aa87-54c59134ef8f.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-c3caa1966e48806e0a86b8e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3caa1966e48806e0a86b8e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Limitation added on the grouping of 1° to 3°; record list updated for the split of lk-57e864a3. No change to the stated rule.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-57e864a3-be7a-4044-aa87-54c59134ef8f",
+      "inputSha256": "5c83f0a6484c105e6f8ad9f1a6508718422c7d5fbfc5f50ed9ba3324f35e3ce0",
+      "outputSha256": "5b328f53595b3945f06b668914e644c92ed8e378ad91764669a4ec14aeb22026",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states two independently amendable duties as one action: 4° (an overfill warning or protection system under annex 5.17.7 at fixed tanks, with its own alarm-whistle transition and the annex 5.17.7 point 2.6 transitions) and 5° (a means of level measurement at every tank). They have different objects (fixed tanks versus every tank) and different consequences; annex 5.17.7 point 1 itself says that an overfill system and a level measurement are two separate, independent systems ('twee aparte, van elkaar onafhankelijke systemen'); and the decree of 6 September 2024, art. 4, 1°, replaced 4° alone and left 5° unchanged, which shows they are amended separately. All exceptions and transitions of the record concern 4° only, so for 5° the record reads as if those transitions applied to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ],
+          "proposedCorrection": "Keep this record (or a successor) for art. 5.6.1.1.10, first subparagraph, 4° with its transitions and exceptions, and state 5° (every tank has a means of level measurement) in its own successor record with the scope of art. 5.6.1.1.1 and the § 2 transport exclusion; retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewers disagreed (rev-b PASS without findings). The text supports the split: 4° requires an overfill system 'bij de vaste houders' with its own whistle transition, 5° requires 'elke houder' to have a 'mogelijkheid tot peilmeting'; annex 5.17.7, point 1, says 'Een systeem tegen overvulling en een peilmeting zijn twee aparte, van elkaar onafhankelijke systemen'; and art. 4, 1°, of the decree of 6 September 2024 replaced 4° alone ('1° punt 4° wordt vervangen'), with 2° to 4° of that article replacing 6° and 8° and adding subparagraphs, so 5° was not amended. Split into lk-c61cd07c-62a8-46c8-8e48-04e1db30260f (4° with the point 2.6 transitions, the 2035 derogation and the § 2 transport exclusion) and lk-2a5f0c65-cc0d-4152-afd9-1f100693fab0 (5°, with the scope of art. 5.6.1.1.1 § 1, the § 2 transport exclusion and a timing entry saying that no overfill or whistle transition concerns it); each carries SPLIT_FROM, the original is SPLIT with both successorIds and keeps its text.",
+          "resolutionEvidence": [
+            "p-a4f55eb337eb0996be2c044a",
+            "p-4f8b3198ac9d0c083b26ed41",
+            "p-c3caa1966e48806e0a86b8e5",
+            "p-9f032c885f5f4c0eaf3a4c3f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f8b3198ac9d0c083b26ed41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3caa1966e48806e0a86b8e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the Flemish Government decree of 6 September 2024 (only the archived Codex text was read)",
+        "Annex 5.17.7 as it applied before 1 January 2025 (not archived)"
+      ],
+      "notes": "Split into two records; the original keeps its text and history. No other record has a typed edge to it (only lk-4fb45f9d lists it among its successorIds); unassigned lk-6a9d4a99 and lk-e460f98a name it in their limitation text.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-c61cd07c-62a8-46c8-8e48-04e1db30260f",
+        "lk-2a5f0c65-cc0d-4152-afd9-1f100693fab0"
+      ]
+    },
+    {
+      "propositionId": "lk-a82406f5-aa48-4379-88ec-e36d3868d06c",
+      "inputSha256": "1b1a7c72056c25162776e0660455da628c9248d60c0192e05e24b897dc31582e",
+      "outputSha256": "71d21440c3803d5af722c4ae91914084f63829f6c15de471a69cad6bdbe0e910",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 12.4 sits in chapter 12 'Telecommunicatie' of the decree. The record does not mention the chapter heading, which is context for reading 'communicatiekabels, leidingen en bijbehorende aanhorigheden' (whether 'leidingen' extends beyond telecommunication conduits). The actor statement (not limited to telecom operators) is correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation that art. 12.4 is in chapter 12 'Telecommunicatie' and that whether 'leidingen' covers non-telecom pipes is not settled by the text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition, quoting the Justel heading 'HOOFDSTUK 12. - Telecommunicatie', that art. 12.4 sits in chapter 12 and that the text does not settle whether 'leidingen' covers only telecommunication conduits; the record does not settle it. A limitation notes that the non-binding report to the Government on the 2016 decree speaks of 'elektronische communicatiekabels, leidingen en bijhorende aansluitdozen'.",
+          "resolutionEvidence": [
+            "e6",
+            "p-b3a030b9950e11441a623c65"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The timing says that the words removed by BVR 2018-09-28 art. 26 ('[2 ...]2') are not shown and stay unknown. The archived amending decree of 15 July 2016 (flemish-permit-free-acts-amendment-decree-2016-07-15, art. 31) inserted art. 12.4 reading 'Een stedenbouwkundige vergunning of omgevingsvergunning voor stedenbouwkundige handelingen is niet nodig ...', so comparing it with the current text shows that the removed words are 'stedenbouwkundige vergunning of'. The rule itself is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "State that from 22 November 2018 the words 'stedenbouwkundige vergunning of' were removed (comparison of the 2016 insertion, flemish-permit-free-acts-amendment-decree-2016-07-15 art. 31, with the current text), and drop 'stays unknown'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 31 of the decree of 15 July 2016 (archived Codex text, p-6d4506c96078286c80dbd935) inserted art. 12.4 reading 'Een stedenbouwkundige vergunning of omgevingsvergunning voor stedenbouwkundige handelingen is niet nodig ...', while the current Justel text reads 'Een [2 ...]2 omgevingsvergunning voor stedenbouwkundige handelingen'. The timing now states that the words removed from 22 November 2018 are 'stedenbouwkundige vergunning of', by that comparison, and no longer says the words stay unknown; the 2018 decree itself was not read and the record says so.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-6d4506c96078286c80dbd935"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-463649a910e40f0a14e5afb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fa19445bfbc2db0c1c94161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d4506c96078286c80dbd935",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcbac8f13483c5d8dbd5261",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government decree of 28 September 2018 (art. 26; not archived)"
+      ],
+      "notes": "Timing completed from the archived 2016 insertion; chapter context added as a condition. The exemption itself is unchanged.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+      "inputSha256": "59ec0863b55b104c019f1e38f0d8fe2ca5d7612a8876a184fd1cdc342cd69b5c",
+      "outputSha256": "b2f81a2a1bdfce594e26be70a5a4079a23f771d721af81f0a13ca860665f2b23",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Two section 5.17.4 provisions are not mentioned: art. 5.17.4.1.2 § 2 (short-term storage linked to transport, including loading and unloading, is not subject to the rules), which the sibling chapter 5.6 filling records state; and the replacement rules of art. 5.17.4.2.11 § 7 and 5.17.4.2.12 § 4 (a tank replacing an existing or newly classified tank meets all rules of the decree or chapter, apart from distances), which bring a replacement tank back under § 2. Both are unlikely to change the result for a contractor's buried tank, so they are not blocking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e10",
+            "e16"
+          ],
+          "proposedCorrection": "Add the art. 5.17.4.1.2 § 2 exclusion and a sentence that a replacement tank under art. 5.17.4.2.11 § 7 or 5.17.4.2.12 § 4 falls under the general § 2 duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 5.17.4.1.2 § 2 exclusion ('niet onderworpen aan de voorschriften van dit reglement', with the port and quay counter-rule) as an exception, and a condition that a replacement tank meets all rules of the decree apart from separation distances (art. 5.17.4.2.11 § 7) or all rules of the chapter apart from distance and prohibition rules and separation distances (art. 5.17.4.2.12 § 4), so the existing-tank and 1 June 2015 regimes do not carry over; quoted from the archived text.",
+          "resolutionEvidence": [
+            "e22",
+            "e23",
+            "e24",
+            "e25"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The record joins art. 5.17.4.2.4 § 2 (tanks buried directly) and art. 5.17.4.2.5 § 2 (tanks in a pit). The duty and exemption are worded identically and only the first names annex 5.17.3, as the record says; the grouping is acceptable but the two paragraphs can be amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5"
+          ],
+          "proposedCorrection": "Optionally note why the two parallel paragraphs are kept in one record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept the two parallel paragraphs together and added a limitation that their duty and exemption are worded identically and only art. 5.17.4.2.4 § 2 names annex 5.17.3.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce30c8210fef96fa74e0b67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88e819f3bbeb143290e03574",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49ea190a66ab053235f03ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cb2363e2a5488d89690daa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Transport exclusion and replacement-tank rules added; grouping explained.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+      "inputSha256": "b68aedbb4f6b3c40ae3e1364b88b14eaaa2997c36e3994fa310dc5bd387755ed",
+      "outputSha256": "9a9a224135daf4b467b89933144a5331d924518baaa82572901d81771bbaf53a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Point 3.3 of annex 5.17.7 says that hydrocarbon separators cannot be used for rainwater polluted with substances other than hydrocarbons, for readily water-soluble hydrocarbons or for hydrocarbons with a density close to water, where alternatives are provided. That limit on when a separator is the right system bears on this record's requirement but is stated only in lk-6d324318; the record does not point to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "Add a limitation naming point 3.3 and lk-6d324318-4de9-4259-832a-4f4ec44387b9.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Read point 3.3 of annex 5.17.7 ('Andere opvangsystemen') and added a limitation that it excludes separators for rainwater polluted with other substances, for readily water-soluble hydrocarbons or for hydrocarbons with a density close to water, with alternatives then provided, and that this limit is stated in lk-6d324318-4de9-4259-832a-4f4ec44387b9 (ACTIVE).",
+          "resolutionEvidence": [
+            "p-4be669dc62386a80440ae33e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58194de3c671807a6bd4c83c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2": "cbdaf67b2a5360edec5d3bc1f16a57fa5ef48e676425f152f362b117a0bcf308",
+        "lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a": "1735b23ad882abe114f8b5f18a51bb0ff23484ecb7161040629fc28cc62a6969",
+        "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9": "13fc7304d7d23df9fc75074c3b14a4d075fc026f37a5cfb733d327dae5b3f8d1"
+      },
+      "unreadSources": [],
+      "notes": "Cross-reference limitation only.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+      "inputSha256": "1a1c672b7f5032ee142eb7e5b666977c7e9b959b823cb9a5f047457d0f841190",
+      "outputSha256": "df9150ede681b1bba1b682952061388932c88d8b34bd7c1e5f87d7e2aa5d5143",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Not mentioned: art. 5.6.1.1.1 § 2 (short-term storage linked to transport is not subject to the decree), and the replacement rules of art. 5.6.1.2.11 § 6 and 5.6.1.2.12 § 4 (a tank replacing an existing or newly classified tank meets all rules, apart from separation or distance rules), which bring a replacement tank back under § 2. Not blocking for a buried depot tank.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e9",
+            "e15"
+          ],
+          "proposedCorrection": "Add the art. 5.6.1.1.1 § 2 exclusion and a sentence on replacement tanks under art. 5.6.1.2.11 § 6 and 5.6.1.2.12 § 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 5.6.1.1.1 § 2 exclusion of short-term storage linked to transport (with the port and quay counter-rule) as an exception, and a condition that a replacement tank meets all rules of the decree apart from separation distances (art. 5.6.1.2.11 § 6) or all rules of the section apart from distance and prohibition rules and separation distances (art. 5.6.1.2.12 § 4); quoted from the archived text.",
+          "resolutionEvidence": [
+            "e21",
+            "e22",
+            "e23",
+            "e24"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11da2751c659d1575dd4e89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3fd8573a377fb5130632281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38d0ed5c817b306df9cbf997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3ce47e643b0f82c0add35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf67269a1f3f87ae385c2d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f5d7c050d8ee6026d81f8c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Transport exclusion and replacement-tank rules added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+      "inputSha256": "fd3798ac84b17c6d1a7b23d9184170452887dad785ec6f87feafe8af60172a25",
+      "outputSha256": "0dbf5ebe676404319761aa936671e8d1c9f8c6126edae07278711b7ce9f2a9be",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The title still states § 3, a discretionary power of a different actor (the permitting authority may impose a remediation plan below 10 dB(A)). The action, actor and conditions are limited to the operator's § 2 duty and § 3 is labelled as a separate branch, so the logic is not distorted, but § 3 is an independently amendable rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Move § 3 to a limitation or a separate record and keep the title to §§ 1 and 2.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The title now names art. 4.5.4.1 §§ 1 and 2 and notes the separate § 3 power of the permitting authority as 'noted, not claimed'; the quantities entry keeps § 3 labelled as a separate branch, so the operator's duty is unchanged.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f2] Section 4.5.4 applies to existing class 1 or 2 installations, while section 4.5.3 governs new installations and changes; the record does not say what makes an installation 'existing' for chapter 4.5, so a reader cannot tell which section a company's yard falls under.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation that the meaning of 'existing installation' for section 4.5.4 (versus section 4.5.3 for new installations and changes) was not traced.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition quoting the section headings of 4.5.3 (new installations and changes of existing ones) and 4.5.4 (existing installations) and the art. 1.1.2 definition of 'bestaande ingedeelde inrichting' (version from 12 December 2026, 'tenzij anders ... vermeld'); whether that definition fixes what is existing for section 4.5.4, and how a changed part is treated, is left open.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ce6a96f227813279c4c5d42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d43225701d011130d74ead4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21738c00dcb7662a02e1193b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a9ca853e71ca12902216ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8378bec699a701a62f7a188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1792b638f9a25af1c84645e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a99c9ab1465af4273f538671",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Title narrowed to §§ 1 and 2; existing-installation context added without a conclusion.",
+      "changeKind": "NON_MATERIAL"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12,
+      "detail": "exit 0; 9237 propositions (worktree at main 2fcc36f99cd0 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5,
+      "detail": "9237 records, 3315 edges, 0 errors, 0 dependency cycles, 32 warnings, none naming a changed or new record"
+    },
+    {
+      "command": "validate.proposition fr-6bc03318-2966-480a-9b86-32b908f6883f and validate.history fr-feda1ad2-1c7e-48ee-ad5a-904f3c9b4f23",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 9 records at main 3426bc1d8c67 (expectedDigests matched); history requires an IMPROVEMENT chain from the seven starting digests; 2 new successor records"
+    }
+  ],
+  "notes": "lk-57e864a3 split into lk-c61cd07c-62a8-46c8-8e48-04e1db30260f (4°) and lk-2a5f0c65-cc0d-4152-afd9-1f100693fab0 (5°). No record has a typed edge to lk-57e864a3; unassigned lk-6a9d4a99-4c1b-4195-bad7-ad275d738a2c and lk-e460f98a-b51e-4912-bf86-d08ea661c13b name it in their limitation lists of art. 5.6.1.1.10 records and could be updated by a session holding them. Twin: the rubric 17 counterpart lk-6770bd2c-a40f-43f3-9631-4a31c8e288d1 (art. 5.17.4.1.16, first subparagraph 1°-5° and 7°-9°) joins the same kind of overfill and level-measurement duties and was not checked here."
+}
