@@ -1,0 +1,155 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T22:18:47Z",
+  "executorCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+  "requestCommit": "6d0a3ad85b36c01970345a69060f139e1dbd7230",
+  "resourceUsage": {
+   "processCpuNanoseconds": 461592311,
+   "processPeakRssBytes": 895422464,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 461592458,
+   "waitedChildCpuNanoseconds": 3088000,
+   "waitedChildPeakRssBytes": 895422464
+  },
+  "runAttempt": "1",
+  "runId": "51676882471",
+  "startedAt": "2026-12-24T22:18:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-2809faf1-74d4-47fc-9904-2072359d984f",
+ "requestSha256": "0aac0fa82a59d89757998caa7138ea906be12c2d4da0d549866f5a4c8689a9de",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "37258ffe1a38d90dac2de3faf95d18a183df1bb8f3cad375a28bb4f8be39e56e",
+   "digestVersion": "2",
+   "executorCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+   "mainCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+   "propositionDigests": {
+    "lk-7ce605bc-2747-4e2f-a5e0-8c8a32715621": "04b3a48a9fc275d9125e81bca10efe8591bc5f7b3d2a95c404b1f0c7baae92aa"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "737b72a191915eaa72b21ba7620c9977ab26e59746a26edad0d89f21eddc2f23",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 53460f639680; main is f8fae55dc4b5",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "2925fb81f569cc888d0bd344484d2f9cd212612d8e639fcec53fc14a0c22478d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2925fb81f569; this record has 04b3a48a9fc2",
+      "propositionId": "lk-7ce605bc-2747-4e2f-a5e0-8c8a32715621",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "04b3a48a9fc275d9125e81bca10efe8591bc5f7b3d2a95c404b1f0c7baae92aa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7de04c88b2205361fa99bde7",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7de04c88b2205361fa99bde7",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7de04c88b2205361fa99bde7",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7de04c88b2205361fa99bde7",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7de04c88b2205361fa99bde7",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7de04c88b2205361fa99bde7",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7de04c88b2205361fa99bde7",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fd302fd2e5a5eb64b350201d",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-31bbefd9eb6a515c60ccf207",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-577ab7366011133eb893b27a",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7ce605bc-2747-4e2f-a5e0-8c8a32715621",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
