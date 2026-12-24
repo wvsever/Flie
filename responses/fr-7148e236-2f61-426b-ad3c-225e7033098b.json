@@ -1,0 +1,554 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T21:06:26Z",
+  "executorCommit": "6d63c3eccc6d30149038df8392942eb2afeee7da",
+  "requestCommit": "b700cd39289d0163d362088031356a6aa7e67ff3",
+  "resourceUsage": {
+   "processCpuNanoseconds": 256282041,
+   "processPeakRssBytes": 1618968576,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 256281689,
+   "waitedChildCpuNanoseconds": 1940547000,
+   "waitedChildPeakRssBytes": 1618968576
+  },
+  "runAttempt": "1",
+  "runId": "51666396086",
+  "startedAt": "2026-12-24T21:06:23Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 21988,
+   "path": "responses/fr-7148e236-2f61-426b-ad3c-225e7033098b/plan.json",
+   "sha256": "1f4d68fcc3ba05738d8bf16a70624006fdcfc87b0171265895cb88a40cf386f5"
+  }
+ ],
+ "operation": "remediation.plan",
+ "requestId": "fr-7148e236-2f61-426b-ad3c-225e7033098b",
+ "requestSha256": "8ac66622b5a53e947a78bf4cbc03796ace0034657157c630ee22adf38142cdf9",
+ "result": {
+  "counts": {
+   "IMPROVE": 0,
+   "RECHECK": 10
+  },
+  "items": [
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "33c6be93f47473ca5adf3a1852fd73da0d29ee24d900fb5a3324fcdd4c10f6b9",
+    "findings": [],
+    "historyReconciliations": [],
+    "id": "lk-bdd58f43-6933-4f82-b34f-4157b575d534",
+    "openSourceGaps": [],
+    "pinnedDigest": "33c6be93f47473ca5adf3a1852fd73da0d29ee24d900fb5a3324fcdd4c10f6b9",
+    "planningOnlyAssessments": [],
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING",
+     "UNRESOLVED_REVIEW_DISPOSITION"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "f876cc56f44d3dce501857170d256b88cd94e08e7e160ebfc61dd7de676ca65e",
+    "findings": [],
+    "historyReconciliations": [
+     "hr-da4a14d7fe30c2d312c41756f17240a991530a736c1f1225a221a7b4eac7e498"
+    ],
+    "id": "lk-c2b9e1a7-a71c-4bd3-9e82-c8d2a7f10009",
+    "openSourceGaps": [
+     "Complete current amendment chain for Article 70 not exhaustively independently retrieved.",
+     "Corpus-wide semantic duplicate/overlap comparison.",
+     "Full current legal amendment/implementing-instrument chain and all cross-reference/context omissions have not been exhaustively resolved; corpus-wide duplicate comparison not completed."
+    ],
+    "pinnedDigest": "f876cc56f44d3dce501857170d256b88cd94e08e7e160ebfc61dd7de676ca65e",
+    "planningOnlyAssessments": [
+     "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+     "qa-8c28b6dbff7d5661d361cb47291cc0eb24c9f53c3ec9511381dfd7dcfab93678"
+    ],
+    "reasons": [
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f2",
+      "source": "Complete current amendment chain for Article 70 not exhaustively independently retrieved."
+     },
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Complete current amendment chain for Article 70 not exhaustively independently retrieved."
+     },
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Complete current amendment chain for Article 70 not exhaustively independently retrieved."
+     },
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Complete current amendment chain for Article 70 not exhaustively independently retrieved."
+     },
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Complete current amendment chain for Article 70 not exhaustively independently retrieved."
+     },
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Complete current amendment chain for Article 70 not exhaustively independently retrieved."
+     },
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Complete current amendment chain for Article 70 not exhaustively independently retrieved."
+     },
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic duplicate/overlap comparison."
+     },
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Full current legal amendment/implementing-instrument chain and all cross-reference/context omissions have not been exhaustively resolved; corpus-wide duplicate comparison not completed."
+     },
+     {
+      "assessmentId": "qa-284ed8c9f7f228f57bcb35b7c8cb4238cf56279a204caa156ef434586256eabe",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Full current legal amendment/implementing-instrument chain and all cross-reference/context omissions have not been exhaustively resolved; corpus-wide duplicate comparison not completed."
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "0b3bf8fb65c1784cb401b6da959da6d37f0d1e4a3b8afb29209e52df460e7a41",
+    "findings": [],
+    "historyReconciliations": [
+     "hr-58344cc1c425453aadf775a902463b17e33101572b57c0f0dd2edc2559e07136"
+    ],
+    "id": "lk-c71e8a4b-e8d2-4c71-9a3b-f1e7a9c20002",
+    "openSourceGaps": [
+     "Belgian notification procedure and exhaustive current amendment/implementing-act chain.",
+     "Corpus-wide semantic duplicate/overlap comparison.",
+     "Full current legal amendment/implementing-instrument chain and all cross-reference/context omissions have not been exhaustively resolved; corpus-wide duplicate comparison not completed."
+    ],
+    "pinnedDigest": "0b3bf8fb65c1784cb401b6da959da6d37f0d1e4a3b8afb29209e52df460e7a41",
+    "planningOnlyAssessments": [
+     "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+     "qa-406c96f36d74320ccd15209a9e194500c7294a785fa9b13fffe1de4c5f31b67b"
+    ],
+    "reasons": [
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f2",
+      "source": "Belgian notification procedure and exhaustive current amendment/implementing-act chain."
+     },
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Belgian notification procedure and exhaustive current amendment/implementing-act chain."
+     },
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Belgian notification procedure and exhaustive current amendment/implementing-act chain."
+     },
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Belgian notification procedure and exhaustive current amendment/implementing-act chain."
+     },
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Belgian notification procedure and exhaustive current amendment/implementing-act chain."
+     },
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Belgian notification procedure and exhaustive current amendment/implementing-act chain."
+     },
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Belgian notification procedure and exhaustive current amendment/implementing-act chain."
+     },
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic duplicate/overlap comparison."
+     },
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Full current legal amendment/implementing-instrument chain and all cross-reference/context omissions have not been exhaustively resolved; corpus-wide duplicate comparison not completed."
+     },
+     {
+      "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Full current legal amendment/implementing-instrument chain and all cross-reference/context omissions have not been exhaustively resolved; corpus-wide duplicate comparison not completed."
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "99491c4c2438d56992d1441ee681ccbccb3b30bf285a92decfa6c89caee85da3",
+    "findings": [],
+    "historyReconciliations": [],
+    "id": "lk-c820c7bc-dce2-48f5-8ee3-1d3ac255ed67",
+    "openSourceGaps": [],
+    "pinnedDigest": "99491c4c2438d56992d1441ee681ccbccb3b30bf285a92decfa6c89caee85da3",
+    "planningOnlyAssessments": [],
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING",
+     "UNRESOLVED_REVIEW_DISPOSITION"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "fc7ec3bd100d3308ecdde64deeecc61d1b297bf2e1af3b050c51956402b948ea",
+    "findings": [],
+    "historyReconciliations": [],
+    "id": "lk-c9d2e7a1-c7b1-48d3-9a2e-b7c1d9a30003",
+    "openSourceGaps": [],
+    "pinnedDigest": "fc7ec3bd100d3308ecdde64deeecc61d1b297bf2e1af3b050c51956402b948ea",
+    "planningOnlyAssessments": [],
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING",
+     "UNRESOLVED_REVIEW_DISPOSITION"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "dc2f0aacbae0db4dc1701f3d54c5d8fa07ae562c4932e13c7f0bad96bd4b6415",
+    "findings": [],
+    "historyReconciliations": [],
+    "id": "lk-d1b4e8c2-c7b1-48d3-9a2e-b7c1d9a30001",
+    "openSourceGaps": [],
+    "pinnedDigest": "dc2f0aacbae0db4dc1701f3d54c5d8fa07ae562c4932e13c7f0bad96bd4b6415",
+    "planningOnlyAssessments": [],
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING",
+     "UNRESOLVED_REVIEW_DISPOSITION"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "bc00baa21a70c9e3e95b2735462f76b9df8514f803af82e8dbd430945e4d15f3",
+    "findings": [],
+    "historyReconciliations": [
+     "hr-a976b8b5dda438d1b6d078402c7097755729dd417e3b50ac5b1753aeb73e5235"
+    ],
+    "id": "lk-d9a1f2c8-e8d2-4c71-9a3b-f1e7a9c20003",
+    "openSourceGaps": [
+     "Complete current implementing and national market-surveillance competence chain; actual selection and cooperation facts.",
+     "Corpus-wide semantic duplicate/overlap comparison.",
+     "Full current legal amendment/implementing-instrument chain and all cross-reference/context omissions have not been exhaustively resolved; corpus-wide duplicate comparison not completed."
+    ],
+    "pinnedDigest": "bc00baa21a70c9e3e95b2735462f76b9df8514f803af82e8dbd430945e4d15f3",
+    "planningOnlyAssessments": [
+     "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+     "qa-c44d0ea7cd9b8a35ef131ddce8f6fe29c5ec692a4e4c6404754a10393fd123c1"
+    ],
+    "reasons": [
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f2",
+      "source": "Complete current implementing and national market-surveillance competence chain; actual selection and cooperation facts."
+     },
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Complete current implementing and national market-surveillance competence chain; actual selection and cooperation facts."
+     },
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Complete current implementing and national market-surveillance competence chain; actual selection and cooperation facts."
+     },
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Complete current implementing and national market-surveillance competence chain; actual selection and cooperation facts."
+     },
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Complete current implementing and national market-surveillance competence chain; actual selection and cooperation facts."
+     },
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Complete current implementing and national market-surveillance competence chain; actual selection and cooperation facts."
+     },
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Complete current implementing and national market-surveillance competence chain; actual selection and cooperation facts."
+     },
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Corpus-wide semantic duplicate/overlap comparison."
+     },
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Full current legal amendment/implementing-instrument chain and all cross-reference/context omissions have not been exhaustively resolved; corpus-wide duplicate comparison not completed."
+     },
+     {
+      "assessmentId": "qa-8c77288db5e6ede9b90ba8345c4d03b897054eae35b6efcd141cac5056c17601",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Full current legal amendment/implementing-instrument chain and all cross-reference/context omissions have not been exhaustively resolved; corpus-wide duplicate comparison not completed."
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "e5d4ec9de0a69f949b2aadd6ada73acf1400a377a9d14ffdae1727b7ff6931bd",
+    "findings": [],
+    "historyReconciliations": [],
+    "id": "lk-e9d7b1c2-a71c-4bd3-9e82-c8d2a7f1000a",
+    "openSourceGaps": [],
+    "pinnedDigest": "e5d4ec9de0a69f949b2aadd6ada73acf1400a377a9d14ffdae1727b7ff6931bd",
+    "planningOnlyAssessments": [],
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING",
+     "UNRESOLVED_REVIEW_DISPOSITION"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "56b8cadaaedfca4a7f7feb8924b25dee5e32604d9a2f7e039b4a27fb2c4f2b00",
+    "findings": [],
+    "historyReconciliations": [],
+    "id": "lk-eae1d8c0-5ea3-4b68-80d4-51dbde697270",
+    "openSourceGaps": [],
+    "pinnedDigest": "56b8cadaaedfca4a7f7feb8924b25dee5e32604d9a2f7e039b4a27fb2c4f2b00",
+    "planningOnlyAssessments": [],
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING",
+     "UNRESOLVED_REVIEW_DISPOSITION"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "b437b990856961cc2dc13aecab540e930b9906f164ad60835eaeff8b164bcc2b",
+    "findings": [],
+    "historyReconciliations": [],
+    "id": "lk-ec1d2af8-7452-42e5-bf1f-c91f7b26435f",
+    "openSourceGaps": [],
+    "pinnedDigest": "b437b990856961cc2dc13aecab540e930b9906f164ad60835eaeff8b164bcc2b",
+    "planningOnlyAssessments": [],
+    "reasons": [
+     "CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED",
+     "NO_CURRENT_ASSESSMENT",
+     "NO_LINKED_MATERIAL_REMEDIATION_FINDING",
+     "UNRESOLVED_REVIEW_DISPOSITION"
+    ],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "RECHECK",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [],
+    "supersededBlockedReviews": []
+   }
+  ],
+  "packages": [],
+  "recheckPackages": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-hrplan",
+ "status": "OK"
+}
