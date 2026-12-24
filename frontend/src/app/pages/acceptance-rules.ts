@@ -60,12 +60,23 @@ export type Liability =
   | { readonly kind: 'contract-unknown' }
   /** The old articles, 1792 and 2270, do not say from which acceptance the ten years run. */
   | { readonly kind: 'old'; readonly periods: readonly TenYears[] }
+  /**
+   * A public works contract: the royal decree of 14 January 2013, art. 84, § 2, counts from the
+   * provisional acceptance. Under the new law `other` is what the Civil Code gives, which differs.
+   */
+  | {
+      readonly kind: 'public';
+      readonly period: TenYears;
+      readonly newLaw: boolean;
+      readonly other: TenYears | null;
+    }
   /** Art. 7.4.56 and 7.4.57: from the final acceptance, or the only one. */
   | { readonly kind: 'new'; readonly period: TenYears | null };
 
 /** The ten years for defects that threaten the stability of the building. */
 export function liability(
   fields: Pick<AcceptanceFields, 'contractOn' | 'singleAcceptance'> & Days,
+  publicWorks = false,
 ): Liability {
   const { contractOn, singleAcceptance, provisionalOn, finalOn } = fields;
   const first = provisionalOn ?? finalOn;
@@ -78,6 +89,13 @@ export function liability(
     return { from, start, until, claimUntil: old ? null : addMonths(until, 3) };
   };
   const last = singleAcceptance === true ? 'single' : 'final';
+  if (publicWorks && provisionalOn !== null)
+    return {
+      kind: 'public',
+      period: { ...period('provisional', provisionalOn), claimUntil: null },
+      newLaw: !old,
+      other: old || finalOn === null ? null : period(last, finalOn),
+    };
   if (!old) return { kind: 'new', period: finalOn === null ? null : period(last, finalOn) };
   return {
     kind: 'old',

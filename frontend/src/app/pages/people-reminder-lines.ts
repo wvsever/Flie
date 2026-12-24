@@ -30,16 +30,15 @@ export function peopleReminders(
       open: i18n.t('sickList.open'),
       link: '/plan/sick-pay-list',
     });
-  if (requests.length > 0) {
-    const first = firstRequestDate(requests);
+  const first = firstRequestDate(requests);
+  if (first !== null)
     lines.push({
-      text: i18n.t(first === null ? 'workerRequests.reminderNoDate' : 'workerRequests.reminder', {
+      text: i18n.t('workerRequests.reminder', {
         count: requests.length,
-        date: first === null ? '' : i18n.formatLocalDate(first),
+        date: i18n.formatLocalDate(first),
       }),
       open: i18n.t('workerRequests.open'),
       link: '/plan/worker-requests',
     });
-  }
   return lines;
 }

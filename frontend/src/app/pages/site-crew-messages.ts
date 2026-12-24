@@ -298,6 +298,7 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
               <p class="small notice notice-error">{{ i18n.t(problem) }}</p>
             }
             <p class="small muted">{{ i18n.t('crewMessages.translateHint') }}</p>
+            <p class="small muted">{{ i18n.t('crewMessages.dutch') }}</p>
             @if (translations().length < maxTranslations) {
               <div class="row-actions">
                 <button type="button" class="btn btn-secondary" (click)="addDraft()">

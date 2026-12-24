@@ -1,9 +1,12 @@
 /**
  * The periods that something on a public works contract starts, worked out in the browser (BC43,
  * ADR 0097) from the royal decree of 14 January 2013: arts. 38/14 to 38/16, 44, 80 and 83.
- * Calendar days (art. 4), counted from the day after; no day is moved for a weekend. Advice only:
- * nothing is refused because a period ended.
+ * Calendar days (art. 4), counted from the day after. The day shown is the unmoved, safe one; whether
+ * it has passed looks at the next working day when it falls on a Saturday, Sunday or public holiday
+ * (Regulation 1182/71, art. 3, through art. 167 of the Act of 17 June 2016), but never for the 48
+ * hours. Advice only: nothing is refused because a period ended.
  */
+import { workingDay } from '../shared/last-day';
 import { shiftDays } from '../shared/today';
 import { clockOf, instantOn } from '../shared/weather-stops';
 import { localMoment } from '../shared/working-time';
@@ -40,6 +43,8 @@ export const ANSWER_DAYS = 15;
 export const REMARK_DAYS = 15;
 /** Art. 38/16: days for the figures after the provisional acceptance or the warranty. */
 export const FIGURES_DAYS = 90;
+/** Art. 80, § 3: days after an order to ask for other unit prices. */
+export const PRICE_DAYS = 30;
 /** Art. 80, § 1: hours to confirm an oral order. */
 const CONFIRM_MS = 48 * 3_600_000;
 
@@ -77,6 +82,17 @@ export function sendBy(
   }
 }
 
+/** The day a period really ends on; not for hours, nor for a day the authority set itself. */
+export function endsOn(
+  event: Pick<PublicEvent, 'kind' | 'occurredOn' | 'occurredAt' | 'answerBy'>,
+  timeZone: string,
+): string {
+  const { day } = sendBy(event, timeZone);
+  const fixed =
+    event.kind === 'oral-order' || (event.kind === 'failure-record' && event.answerBy !== null);
+  return fixed ? day : workingDay(day, 1);
+}
+
 export type EventState = 'open' | 'passed' | 'sent' | 'sent-late';
 
 /** Whether the first letter is still to send. A day sent is compared by day, never by hour. */
@@ -86,9 +102,10 @@ export function eventState(
   now: number,
 ): EventState {
   const due = sendBy(event, timeZone);
-  if (event.sentOn !== null) return event.sentOn > due.day ? 'sent-late' : 'sent';
+  const last = endsOn(event, timeZone);
+  if (event.sentOn !== null) return event.sentOn > last ? 'sent-late' : 'sent';
   const at = localMoment(now, timeZone);
-  if (at.date !== due.day) return at.date > due.day ? 'passed' : 'open';
+  if (at.date !== last) return at.date > last ? 'passed' : 'open';
   if (due.time === null) return 'open';
   const [hours = 0, minutes = 0] = due.time.split(':').map(Number);
   return at.minute > hours * 60 + minutes ? 'passed' : 'open';

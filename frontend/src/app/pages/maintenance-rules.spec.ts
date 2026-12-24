@@ -3,6 +3,7 @@ import {
   leakAdvice,
   maintenanceTasks,
   missingOnCopy,
+  regionNote,
   reportBy,
   serviceAdvice,
   type Appliance,
@@ -82,6 +83,16 @@ describe('maintenance rules', () => {
       const visits = [visit('full-service', day), ...serviced.visits];
       expect(serviceAdvice(boiler({ visits }), 'flanders')).toMatchObject({ due: next });
     }
+  });
+
+  it('names what the region adds, without a date', () => {
+    expect(regionNote('boiler', 'brussels')).toBe('service.brussels');
+    expect(regionNote('boiler', 'flanders')).toBeNull();
+    expect(regionNote('boiler', null)).toBeNull();
+    expect(regionNote('heat-pump', 'flanders')).toBe('leak.flanders');
+    expect(regionNote('heat-pump', 'brussels')).toBe('leak.brussels');
+    expect(regionNote('heat-pump', 'wallonia')).toBe('leak.wallonia');
+    expect(regionNote('heat-pump', null)).toBeNull();
   });
 
   it('says what it does not know instead of guessing', () => {

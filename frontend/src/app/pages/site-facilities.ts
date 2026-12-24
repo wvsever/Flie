@@ -145,6 +145,7 @@ const draftOf = (card: FacilityCard | null): Draft => ({
                 </li>
               }
               <li>{{ i18n.t('facilities.moving') }}</li>
+              <li>{{ i18n.t('facilities.changing') }}</li>
             </ul>
           }
           <p class="muted small">{{ i18n.t('facilities.law') }}</p>
@@ -252,6 +253,10 @@ const draftOf = (card: FacilityCard | null): Draft => ({
                   {{ i18n.t('facilities.doc.cleaning', { name: dots }) }}
                 </li>
               }
+              <li>
+                {{ i18n.t('facilities.doc.changing') }}: {{ dots }}
+                {{ i18n.t('facilities.doc.cleaning', { name: dots }) }}
+              </li>
             </ul>
             <p>{{ i18n.t('facilities.doc.terms') }}</p>
             <p class="paper-sign">{{ i18n.t('facilities.doc.signMain') }}</p>

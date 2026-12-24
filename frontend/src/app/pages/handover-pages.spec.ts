@@ -114,7 +114,7 @@ describe('ProjectAcceptance (BC65)', () => {
     });
     expect(root.querySelector('#field-final')).toBeNull();
     const follows = root.querySelector('[aria-labelledby="acceptance-follows"]');
-    expect(follows?.textContent).toContain('ask your adviser');
+    expect(follows?.textContent).toContain('art. 84, § 2');
   });
 });
 

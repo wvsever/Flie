@@ -165,6 +165,7 @@ export class RenovationLoanCard {
     switch (note.id) {
       case 'before-application':
       case 'before-approval':
+      case 'before-signature':
         return this.i18n.t(`loan.note.${note.id}`, { events: list(note.events) });
       case 'quotation-old':
         return this.i18n.t(`loan.note.old-${note.months}`, {

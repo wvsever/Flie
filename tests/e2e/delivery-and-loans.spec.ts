@@ -87,7 +87,7 @@ test('an administrator marks a renovation loan, is warned, and removes it', asyn
   await page.goto(`/quotations/${quotation}`);
   const loan = page.getByRole('region', { name: 'Customer applies for a renovation loan' });
   await loan.getByLabel('Lender').selectOption({ label: 'Wallonia: SWCS (Rénopack, Rénoprêt)' });
-  await expect(loan).toContainText('no contract was made');
+  await expect(loan).toContainText('no deposit may be paid');
   await loan.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(loan.locator('[data-loan-note="before-application"]')).toContainText(
     'quotation accepted on',

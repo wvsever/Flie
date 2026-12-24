@@ -9,6 +9,7 @@ import {
   withdrawalEnd,
   type ContractRecord,
   type NoAmount,
+  type WithdrawalDoubt,
 } from './contract-check-rules';
 
 /** Left open on paper, to write by hand. */
@@ -34,7 +35,9 @@ const BLANK = '…………………………';
             <p>{{ seller().name }} · {{ subject() }}</p>
             <p>{{ i18n.t('early.sheet.withdrawn', { date: withdrawnOn() }) }}</p>
             <p data-refund>
-              {{ i18n.t('early.sheet.refund', { due: i18n.formatLocalDate(settled.refundBy) }) }}
+              {{
+                i18n.t(refundKey(settled.doubt), { due: i18n.formatLocalDate(settled.refundBy) })
+              }}
             </p>
             <p>{{ i18n.t('early.sheet.price', { price: euro(priceCents()) }) }}</p>
             <p data-amount>
@@ -116,6 +119,12 @@ export class EarlyStartCard {
 
   protected euro(cents: number): string {
     return formatEuro(cents, this.i18n.locale());
+  }
+
+  protected refundKey(
+    doubt: WithdrawalDoubt | null,
+  ): 'early.sheet.refund' | `early.sheet.doubt.${WithdrawalDoubt}` {
+    return doubt === null ? 'early.sheet.refund' : `early.sheet.doubt.${doubt}`;
   }
 
   protected withoutKey(why: NoAmount): `early.sheet.without.${NoAmount}` {

@@ -4,14 +4,16 @@
  *
  * - Time credit, national agreement no. 103 (legal-sources/nar-cao-103-time-credit-coordinated, an
  *   older coordinated copy): an employer with at most ten workers has to agree, and answers by the
- *   last day of the month after the month of the request (art. 11, § 5). Any employer can postpone
- *   in writing within a month (art. 14).
+ *   last day of the month after the month of the request (art. 11, § 5). The size is the one of
+ *   30 June of the year before the letter (art. 11, § 4). Any employer can postpone in writing
+ *   within a month (art. 14).
  * - More predictable work, Act of 7 October 2022, art. 23
  *   (legal-sources/work-transparency-directive-transposition-act-2022-10-07): a month from the
  *   receipt, or two with fewer than twenty workers.
  * - Reasons of a dismissal, national agreement no. 109, art. 5
  *   (legal-sources/nar-cao-109-dismissal-reasons): two months, counted from the third working day
- *   after posting. Shown only once the office says that an adviser confirmed that it applies.
+ *   after posting. Always shown, because the term runs either way; until the office says that an
+ *   adviser confirmed that the agreement applies, the page asks for that beside the day.
  *   Working days are counted here from Monday to Saturday, without public holidays.
  * Pure functions.
  */
@@ -67,7 +69,7 @@ export function thirdWorkingDay(postedOn: string): string {
   return day;
 }
 
-/** The dates to show, first to last; none while an adviser still has to confirm the rule. */
+/** The dates to show, first to last. */
 export function requestDates(request: DatedRequest): readonly RequestDate[] {
   const { kind, madeOn, size } = request;
   const dates: RequestDate[] = [];
@@ -86,15 +88,14 @@ export function requestDates(request: DatedRequest): readonly RequestDate[] {
         { kind: 'predictable-small', date: two },
       );
     else dates.push({ kind: 'predictable', date: size === '20-plus' ? one : two });
-  } else if (request.adviserConfirmed)
-    dates.push({ kind: 'dismissal', date: addMonths(thirdWorkingDay(madeOn), 2) });
+  } else dates.push({ kind: 'dismissal', date: addMonths(thirdWorkingDay(madeOn), 2) });
   return dates.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export const requestOpen = (request: Pick<WorkerRequest, 'answeredOn' | 'alreadyGiven'>): boolean =>
   request.answeredOn === null && !request.alreadyGiven;
 
-/** The first date of all, or null when no request has one. */
+/** The first date of all, or null without a request. */
 export function firstRequestDate(requests: readonly DatedRequest[]): string | null {
   return (
     requests

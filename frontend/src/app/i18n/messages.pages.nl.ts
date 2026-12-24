@@ -1148,7 +1148,7 @@ export const pagesNl: PageMessages = {
     'Een woning bouwen of leveren waarvoor de klant betaalt voor ze klaar is. Verbouwen of uitbreiden alleen als het contract ook de eigendom overdraagt en de werken minstens 80% van de verkoopprijs en meer dan € 18.600 kosten (koninklijk besluit van 21 oktober 1971, art. 1, § 5).',
   'contract.fact.offPremises': 'Ondertekend buiten uw verkoopruimte',
   'contract.hint.offPremises':
-    'Bijvoorbeeld bij de klant thuis, of daar besproken en meteen daarna getekend.',
+    'Bijvoorbeeld bij de klant thuis, of daar besproken en meteen daarna getekend. Aanvaard per e-mail, telefoon of online? Kies dan “Vraag het de adviseur”: ook dan kan de klant 14 dagen hebben (Wetboek van economisch recht, art. VI.47).',
   'contract.fact.newOrConverted': 'Nieuw gebouw of ingrijpende verbouwing',
   'contract.hint.newOrConverted':
     'Het Wetboek zegt niet wanneer een verbouwing ingrijpend is. Vraag het bij twijfel aan uw adviseur.',
@@ -1252,7 +1252,7 @@ export const pagesNl: PageMessages = {
   'contract.note.premises-ask':
     'Niet bekend waar het contract wordt getekend, dus ook niet of de klant kan herroepen. Vraag het bij twijfel aan uw adviseur.',
   'contract.note.premises-no':
-    'Getekend in uw verkoopruimte: het herroepingsrecht voor contracten die elders worden getekend speelt niet.',
+    'Getekend in uw verkoopruimte: het herroepingsrecht voor contracten die elders worden getekend speelt niet. Aanvaard per e-mail, telefoon of online? Dan kan de klant toch 14 dagen hebben (art. VI.47): vraag uw adviseur.',
   'contract.note.withdrawal-ask':
     'Niet bekend of dit een nieuw gebouw of een ingrijpende verbouwing is, dus ook niet of de klant kan herroepen. Vraag het uw adviseur voor de ondertekening.',
   'contract.note.withdrawal-none':
@@ -1600,7 +1600,7 @@ export const pagesNl: PageMessages = {
   'tender.source.reasons':
     'Wet van 17 juni 2013, art. 29/1, § 1, geteld vanaf de dag waarop de overheid haar brief verstuurde.',
   'tender.source.suspension':
-    'Wet van 17 juni 2013, art. 23, geteld vanaf de laatst verstuurde brief, zodra de motieven gegeven zijn.',
+    'Wet van 17 juni 2013, art. 23, geteld vanaf de laatst verstuurde brief, zodra de motieven gegeven zijn. Wacht niet tot deze dag: zonder wachttermijn mag de overheid het contract meteen sluiten, en daarna kan de rechter het in de regel niet meer schorsen (art. 30). Voor werken tot en met € 2.702.000 is in 2026 en 2027 geen wachttermijn verplicht.',
   'tender.other.workingDay': 'Die dag is geen werkdag; de laatste werkdag ervoor is {date}.',
   'tender.other.short': 'In sommige gevallen (art. 18) is de termijn tien dagen: {date}.',
   'tender.missing.procedure-unknown': 'niet bekend; kies de procedure.',
@@ -1621,7 +1621,7 @@ export const pagesNl: PageMessages = {
   'tender.before.recognition':
     'Erkenning: {own}. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
   'tender.before.recognitionClass':
-    'Erkenning: {own}. Een raming van deze grootte vraagt klasse {class}. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
+    'Erkenning: {own}. Het bedrag van uw offerte bepaalt de klasse, niet de raming; een offerte zo groot als de raming vraagt klasse {class}. U moet de erkenning hebben wanneer het contract gesloten wordt. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
   'tender.before.noRecognition': 'geen opgenomen voor die dag',
   'tender.before.debts': 'Onderaannemers die u noemt: bekijk hun laatste schuldcontrole.',
   'tender.before.debtsLink': 'Open de schuldcontroles',
@@ -1695,7 +1695,7 @@ export const pagesNl: PageMessages = {
   'siteCondition.why':
     'Foto’s van vóór het werk tonen later wat al gebarsten of versleten was. Naast particuliere buren vraagt geen gelezen tekst erom: het is uw eigen bewijs. Flie zegt nooit wie schade heeft veroorzaakt.',
   'siteCondition.road.flanders':
-    'Infrastructuurwerken in Gent: de opdrachtgever of het nutsbedrijf kan voor de start een plaatsbeschrijving laten opmaken, met gedateerde foto’s. Nodig de stad minstens één week vooraf uit. Zonder vaststelling die iedereen aanvaardt, wordt de plaats geacht in goede staat te zijn geweest (stadsreglement van 2021, art. 27). Andere steden zijn niet gelezen.',
+    'Infrastructuurwerken in Gent: de opdrachtgever of het nutsbedrijf kan voor de start een plaatsbeschrijving laten opmaken, met gedateerde foto’s. Nodig je de stad uit, doe dat dan minstens één week vooraf. Zonder vaststelling die iedereen aanvaardt, wordt de plaats geacht in goede staat te zijn geweest; voor werken van categorie 3 in dezelfde staat als de omgeving (stadsreglement van 2021, art. 27). Andere steden zijn niet gelezen.',
   'siteCondition.road.brussels':
     'Werken op de openbare weg in Brussel: wie het bericht van opstarting indient, zet eerst foto’s van bestaande schade in het systeem van de overheid. Zonder die foto’s wordt de plaats geacht in goede staat te zijn (ordonnantie van 3 mei 2018, art. 90). Foto’s in Flie volstaan niet: download ze hier en laad ze daar op.',
   'siteCondition.road.wallonia':
@@ -1900,11 +1900,13 @@ export const pagesNl: PageMessages = {
   'vehicleLetters.why.wallonia':
     'Noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen na ontvangst van de brief (Waals decreet van 4 april 2019, art. 38).',
   'vehicleLetters.why.flemish-zone':
-    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving; een bedrijf noemt de bestuurder (Vlaams decreet van 27 november 2015, art. 8/1 en 10).',
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving; een bedrijf noemt de bestuurder (Vlaams decreet van 27 november 2015, art. 8/1 en 10). Verstuur het verweer aangetekend of geef het af tegen ontvangstbewijs: een gewone brief volstaat niet (art. 10, § 3).',
   'vehicleLetters.why.brussels-zone':
-    'Dien een gemotiveerd schriftelijk bezwaar in binnen 30 dagen vanaf de zevende dag na de verzending (Brussels Wetboek van 2 mei 2013, art. 3.2.23). Flie telt de zevende dag zelf mee: dat is de veilige lezing.',
+    'Dien een gemotiveerd schriftelijk bezwaar in binnen 30 dagen vanaf de zevende dag na de verzending (Brussels Wetboek van 2 mei 2013, art. 3.2.23). Flie telt de zevende dag zelf mee: dat is de veilige lezing. Een bedrijf dat betwist, moet de bestuurder noemen, of de verantwoordelijke voor het voertuig als het die niet kent (art. 3.2.18, § 3). Een onbetaalde boete stijgt met 20 % plus interest, en de houder van de nummerplaat blijft dan mee aansprakelijk (art. 3.2.18 en 3.2.22).',
   'vehicleLetters.why.flemish-municipal':
-    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving (Wegverkeerswet, art. 29quater). Deze boete is voor een natuurlijke persoon: een bedrijf krijgt normaal eerst de vraag wie reed.',
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving (Wegverkeerswet, art. 29quater).',
+  'vehicleLetters.why.flemish-municipal-company':
+    'Een bedrijf krijgt de vraag wie reed: noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen vanaf de dag van verzending (Wegverkeerswet, art. 67ter). Antwoord voor de zekerheid een dag vroeger. De boete zelf gaat naar die persoon, die 30 dagen heeft na de kennisgeving (art. 29quater).',
   'vehicleLetters.why.municipal-parking':
     'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving. We lazen dit in een arrest en in de regels van één gemeente, niet in de wet van 24 juni 2013 zelf. Volg de brief als die iets anders zegt.',
   'vehicleLetters.why.parking-charge':
@@ -1919,7 +1921,9 @@ export const pagesNl: PageMessages = {
   'vehicleLetters.missing.notifiedOn':
     'Vul de dag van de kennisgeving in om de laatste dag te zien.',
   'vehicleLetters.lessor':
-    'De leasingmaatschappij krijgt de eerste brief. Neem voor een doorgestuurde brief de dag waarop het origineel verstuurd werd. Is er een gebruikelijke bestuurder geregistreerd voor het voertuig, dan antwoordt die persoon.',
+    'De leasingmaatschappij krijgt de eerste brief. Neem voor een doorgestuurde brief de dag waarop het origineel verstuurd werd.',
+  'vehicleLetters.usualDriver':
+    'Is er een gebruikelijke bestuurder geregistreerd voor het voertuig in de Kruispuntbank van de voertuigen, dan antwoordt die persoon (Wegverkeerswet, art. 67ter).',
   'vehicleLetters.zoneLink': 'Voertuiggegevens en dagpassen voor lage-emissiezones',
   'vehicleLetters.justonweb':
     'De bestuurder online noemen: ga naar justonweb.be/fines, meld u aan voor het bedrijf met eID of itsme, vul de referentie van de brief in en noem de bestuurder. Doe dat voor elke boete, ook een betaalde. De bestuurder krijgt dan een aparte brief.',
@@ -1991,6 +1995,8 @@ export const pagesNl: PageMessages = {
   'publicEvents.intro':
     'Noteer wat tijd of geld kost, of wat de overheid je verwijt. Flie toont tot wanneer je het moet melden en maakt een ontwerp van brief. Je kijkt die zelf na en verstuurt ze zelf. Noem geen personen.',
   'publicEvents.none': 'Niets genoteerd.',
+  'publicEvents.belowDecree':
+    'De geraamde waarde ligt onder € 30.000. Het koninklijk besluit van 14 januari 2013 geldt dan niet vanzelf: de termijnen hieronder gelden alleen als je opdrachtdocumenten dat zeggen.',
   'publicEvents.add': 'Gebeurtenis noteren',
   'publicEvents.kind': 'Wat er gebeurde',
   'publicEvents.kind.circumstance': 'Onvoorziene omstandigheid',
@@ -2014,14 +2020,22 @@ export const pagesNl: PageMessages = {
     'Meld het schriftelijk uiterlijk op {day}, met de invloed op termijn en kostprijs. Daarna vervalt je recht.',
   'publicEvents.by.authority':
     'Meld het schriftelijk uiterlijk op {day}, met de invloed op termijn en kostprijs. Daarna vervalt je recht.',
-  'publicEvents.by.oral-order': 'Bevestig het bevel schriftelijk, uiterlijk op {day}.',
+  'publicEvents.by.oral-order':
+    'Bevestig het bevel aan de leidend ambtenaar, aangetekend of met een elektronische zending die de dag bewijst, uiterlijk op {day}.',
   'publicEvents.by.failure-record':
     'Verstuur je verweer uiterlijk op {day}. Daarna geldt zwijgen als erkenning van de feiten.',
   'publicEvents.by.diary-entry':
     'Verstuur je opmerkingen uiterlijk op {day}. Daarna word je geacht akkoord te gaan met de vermelding.',
-  'publicEvents.byTime': 'Bevestig het bevel schriftelijk, uiterlijk op {day} om {time} (48 uur).',
+  'publicEvents.byTime':
+    'Bevestig het bevel aan de leidend ambtenaar, aangetekend of met een elektronische zending die de dag bewijst, uiterlijk op {day} om {time} (48 uur).',
   'publicEvents.noTime':
     'Het uur van het bevel is niet genoteerd; daarom telt Flie vanaf het begin van die dag.',
+  'publicEvents.newPrices':
+    'Wil je andere eenheidsprijzen omdat de hoeveelheden sterk wijzigen (art. 80, § 2)? Zeg het op dezelfde manier uiterlijk op {day}, 30 dagen na het bevel.',
+  'publicEvents.orderEffect':
+    'Meld de invloed op termijn en kostprijs zodra je die kent of hoort te kennen (art. 38/15).',
+  'publicEvents.runsOn':
+    'Die dag is geen werkdag. Volgens de telregels loopt de termijn door tot {day}, maar wacht daar niet op.',
   'publicEvents.sent': 'Verstuurd op {day}.',
   'publicEvents.sentLate': 'Verstuurd op {day}, na die termijn.',
   'publicEvents.passed': 'Termijn voorbij',
@@ -2042,7 +2056,7 @@ export const pagesNl: PageMessages = {
   'publicEvents.keepsMarking':
     'Verwijder eerst de schuldvorderingen, de gebeurtenissen en het voorschot.',
   'publicEvents.source':
-    'Koninklijk besluit van 14 januari 2013, art. 38/9 tot 38/16, 44, 80 en 83; geen specialist heeft dit nagekeken. Kalenderdagen: kijk een termijn na die op een weekend of feestdag eindigt. De opdrachtdocumenten kunnen de 30 en 90 dagen niet wijzigen als het besluit volledig op de opdracht van toepassing is. Kijk voor de andere termijnen je opdrachtdocumenten na. Voor kleine opdrachten geldt het besluit maar gedeeltelijk.',
+    'Koninklijk besluit van 14 januari 2013, art. 38/9 tot 38/16, 44, 80 en 83; geen specialist heeft dit nagekeken. Een termijn die op een zaterdag, zondag of feestdag eindigt, loopt door tot de volgende werkdag, behalve de 48 uur (art. 4 en de Europese verordening 1182/71). Laat dit voor een vervaltermijn nakijken. Voor je eigen termijnen toont Flie de vroegste dag: wacht niet langer. De opdrachtdocumenten kunnen de 30 en 90 dagen niet wijzigen als het besluit volledig op de opdracht van toepassing is. Kijk voor de andere termijnen je opdrachtdocumenten na. Onder een raming van € 30.000 geldt het besluit niet, tenzij je opdrachtdocumenten het toepasselijk maken (art. 5 en 6).',
   'wageNotices.title': 'Kennisgevingen over onbetaald loon',
   'wageNotices.intro':
     'Voor een schriftelijke kennisgeving van de sociale inspectie dat een bedrijf dat rechtstreeks of verder in de keten voor jou werkt, het loon van zijn werknemers op zwaarwichtige wijze niet betaalt. Bewaar de kennisgeving zelf elders: Flie bewaart er geen namen of lonen uit.',
@@ -2061,14 +2075,20 @@ export const pagesNl: PageMessages = {
   'wageNotices.receivedReference': 'Ontvangen op {day}, kenmerk {reference}.',
   'wageNotices.from': 'Volgens de kennisgeving begint de hoofdelijke aansprakelijkheid op {day}.',
   'wageNotices.starts':
-    'De hoofdelijke aansprakelijkheid begint na 14 werkdagen: op {earliest} als zaterdag meetelt, op {latest} als dat niet zo is. De gelezen wet zegt niet welke; hou je aan de eerste.',
+    'Werkt het verder in de keten voor jou, dan begint de hoofdelijke aansprakelijkheid na 14 werkdagen: op {earliest} als zaterdag meetelt, op {latest} als dat niet zo is. De gelezen wet zegt niet welke; hou je aan de eerste.',
   'wageNotices.longest':
     'Ze duurt hoogstens één jaar, dus uiterlijk tot {day}. De kennisgeving vermeldt de juiste periode.',
+  'wageNotices.directRule':
+    'Heeft jouw bedrijf dit bedrijf zelf ingeschakeld, dan geldt een andere regel. Zonder een door beide ondertekende verklaring over het verschuldigd loon kan je nu al aansprakelijk zijn voor het loon voor jouw werken. Met die verklaring kan je aansprakelijk zijn voor werk vanaf 14 werkdagen nadat je wist van het onbetaalde loon; de kennisgeving bewijst dat je het weet. Deze regel noemt geen grens van één jaar.',
   'wageNotices.until': 'Volgens de kennisgeving eindigt ze op {day}.',
   'wageNotices.adviserBefore':
     'Praat met je adviseur vóór {day}, en voor je iets betaalt, inhoudt of een contract stopzet.',
   'wageNotices.adviserNow':
     'Die dag is bereikt. Praat met je adviseur voor je iets betaalt, inhoudt of een contract stopzet.',
+  'wageNotices.adviserDirect':
+    'Praat nu met je adviseur, voor je iets betaalt, inhoudt of een contract stopzet.',
+  'wageNotices.demand':
+    'Vraagt een werknemer of de inspectie je met een aangetekende brief te betalen, reageer dan meteen: vanaf de vijfde werkdag na de verzending loopt er rente.',
   'wageNotices.toPost': 'Hang een kopie van de kennisgeving uit waar de werken gebeuren.',
   'wageNotices.posted': 'Kopie uitgehangen op {day}.',
   'wageNotices.projects': 'Projecten waar het genoteerd staat',
@@ -2090,19 +2110,29 @@ export const pagesNl: PageMessages = {
   'wageNotices.named':
     'Staat je eigen bedrijf in een kennisgeving? Hang dan een kopie uit op elke plaats waar je werknemers werken.',
   'wageNotices.source':
-    'Loonbeschermingswet van 12 april 1965, art. 35/1 tot 35/6; Sociaal Strafwetboek, art. 49/1. Geen specialist heeft dit nagekeken. Flie beslist niet of je bedrijf aansprakelijk is, betaalt niets en stopt geen contract.',
+    'Loonbeschermingswet van 12 april 1965, art. 35/1 tot 35/6/4; Sociaal Strafwetboek, art. 49/1 en 49/3. Geen specialist heeft dit nagekeken. Flie beslist niet of je bedrijf aansprakelijk is, betaalt niets en stopt geen contract.',
   'publicContract.source':
-    'Koninklijk besluit van 14 januari 2013, art. 25, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Kalenderdagen: ga na of een termijn die op een weekend of feestdag eindigt, doorloopt. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
+    'Koninklijk besluit van 14 januari 2013, art. 25 tot 33, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Een termijn die op een zaterdag, zondag of feestdag eindigt, loopt door tot de volgende werkdag (art. 4 en de Europese verordening 1182/71). Voor je eigen termijnen toont Flie de vroegste dag: wacht niet langer. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
   'publicContract.noGuarantee': 'Geen borgtocht vastgelegd.',
+  'publicContract.belowDecree':
+    'De geraamde waarde ligt onder € 30.000. Het koninklijk besluit van 14 januari 2013 geldt dan niet vanzelf, alleen wat je opdrachtdocumenten zeggen. Zonder afspraak betaalt de overheid binnen 30 dagen na ontvangst van de factuur; daarna zijn rente en € 40 verschuldigd (wet van 2 augustus 2002, art. 4 tot 6).',
+  'publicContract.estimateMissing':
+    'Vul de geraamde waarde in: onder € 30.000 geldt het koninklijk besluit van 14 januari 2013 niet vanzelf (art. 5).',
   'publicContract.guaranteeNoValue':
     'Borgtocht van {percentage}. Vul de contractwaarde in bij de omvang van het project om de bedragen te zien.',
   'publicContract.guaranteeOf': 'Borgtocht van {percentage} van de contractwaarde: {amount}.',
   'publicContract.guaranteeBelow':
     'Onder een gunningsbedrag van € 50.000 mag de overheid geen borgtocht eisen.',
+  'publicContract.guaranteePost':
+    'Stel de borgtocht binnen 30 dagen nadat de opdracht gesloten is, tenzij de opdrachtdocumenten meer tijd geven. De jaarlijkse sluiting van je bedrijf telt niet mee (art. 27). Doe je het niet, ook niet binnen 15 dagen na een ingebrekestelling, dan kan de overheid het bedrag inhouden met een straf van 2% van het opdrachtbedrag, of een strengere maatregel nemen (art. 29).',
   'publicContract.dueFirst':
     'Vrij te geven borgtocht na de voorlopige oplevering: {first}; na de definitieve oplevering: {second}. Min wat je de overheid eventueel verschuldigd bent.',
   'publicContract.dueAll':
     'Volledig vrij te geven borgtocht: {amount}, min wat je de overheid eventueel verschuldigd bent.',
+  'publicContract.releaseBy':
+    'De overheid geeft de borgtocht die na deze oplevering vrijkomt, vrij uiterlijk op {day}, ook als je niets vraagt. Daarna heb je recht op rente of op de kosten van de borgstelling (art. 33). Stortte je geld, vraag het dan toch terug: die aanvraag geldt als schuldvordering voor de rente.',
+  'publicContract.askAcceptance':
+    'Vroeger of later klaar dan de vastgestelde dag? Meld het aangetekend, of met een elektronische zending die de dag bewijst, aan de leidend ambtenaar en vraag meteen de voorlopige oplevering. De 15 dagen lopen dan vanaf de ontvangst (art. 92, § 2).',
   'publicContract.provisionalBy':
     'Proces-verbaal van voorlopige oplevering, of van weigering, uiterlijk op {day}, zodra de proefresultaten gekend zijn.',
   'publicContract.provisional': 'Voorlopige oplevering op {day}.',
@@ -2127,8 +2157,12 @@ export const pagesNl: PageMessages = {
   'publicContract.paid': 'Betaald op {day}.',
   'publicContract.lateBy':
     'Te laat (dagen): {count}. Als je je eigen verplichtingen nakwam, zijn intrest en € 40 verschuldigd zonder ingebrekestelling (art. 69, §§ 1 en 2).',
+  'publicContract.lateCount': 'Te laat (dagen): {count}.',
   'publicContract.processing.30': '30 dagen',
-  'publicContract.processing.60': '60 dagen, voor een overheid erkend voor gezondheidszorg',
+  'publicContract.processing.60':
+    '60 dagen, voor gezondheidszorg of als de opdrachtdocumenten dat met redenen bepalen',
+  'publicContract.careTerm':
+    'Een overheid erkend voor gezondheidszorg kan in de opdrachtdocumenten ook hoogstens 30 dagen nazicht en daarna 60 dagen betaling vragen (art. 9, § 3/1). Dat volgt Flie niet.',
   'publicContract.field.label': 'Nummer of naam van de schuldvordering',
   'publicContract.field.amount': 'Bedrag zonder btw (€)',
   'publicContract.field.receivedOn': 'Ontvangen door de overheid, met de gedetailleerde staat',
@@ -2183,7 +2217,7 @@ export const pagesNl: PageMessages = {
   'publicChain.print': 'Lijst van onderaannemers afdrukken',
   'publicChain.noSubcontractors': 'Geen onderaannemers in de keten van bedrijven van dit project.',
   'publicChain.source':
-    'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Geen specialist heeft dit nagekeken.',
+    'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Flie kijkt naar de erkenningen die vandaag gelden; wat telt, is de dag waarop de opdracht gesloten wordt. Voor een tijdelijke maatschap geldt een eigen regel (wet, art. 11). Geen specialist heeft dit nagekeken.',
   'publicChain.together':
     'Werken tegelijk: klasse {held} laat {max} zonder btw toe. De vastgelegde contractwaarden van uw actieve projecten zijn samen {total} ({count} geteld).',
   'publicChain.together.withoutValue': 'Actieve projecten zonder vastgelegde waarde: {count}.',
@@ -2220,7 +2254,7 @@ export const pagesNl: PageMessages = {
   'publicChain.class.older':
     'Flie kent alleen de klassebedragen vanaf 1 juni 2024. Kijk de klasse voor deze oudere opdracht zelf na.',
   'publicChain.class.below':
-    'Geen erkenning nodig in {category} tot een geraamde waarde van {amount}.',
+    'Geen erkenning nodig in {category} tot een geraamde waarde van {amount}. Enkele voorwaarden gelden toch bij het sluiten van de opdracht, zoals geen uitsluiting en geen onbetaalde sociale of fiscale schulden (wet van 20 maart 1991, art. 3).',
   'publicChain.class.covered':
     'Klasse {needed} of hoger nodig in {category} voor {amount}; vastgelegd: klasse {held}.',
   'publicChain.class.not-covered':
@@ -2296,10 +2330,10 @@ export const pagesNl: PageMessages = {
   'chain.statement.edit': 'Dagen wijzigen',
   'chain.statement.editFor': 'Dagen wijzigen voor {name}',
   'chain.statement.hint':
-    'Vlaanderen: een onderneming die een aannemer inschakelt, heeft zijn schriftelijke verklaring nodig dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt. Vallen de werken van die aannemer onder de aangifte van werken, dan vraagt de onderneming ook documenten op en meldt ze ontbrekende documenten aan de Vlaamse Sociale Inspectie (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van 7 december 2018, art. 79/1 tot 79/3). Leg alleen de dagen vast: Flie bewaart geen document, naam of nationaliteit, meldt niets en beslist niet wat van toepassing is. De Vlaamse overheid raadt aan de documenten vijf jaar te bewaren; de wet staat hoogstens tien jaar toe. Niet nagekeken door een specialist.',
+    'Vlaanderen: een onderneming die een aannemer inschakelt, heeft zijn schriftelijke verklaring nodig dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt of zal tewerkstellen, en zelf niet als zelfstandige werkt zonder verblijfsrecht. Vallen de werken van die aannemer onder de aangifte van werken, dan vraagt de onderneming ook documenten op en meldt ze ontbrekende documenten aan de Vlaamse Sociale Inspectie (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van 7 december 2018, art. 79/1 tot 79/3). Leg alleen de dagen vast: Flie bewaart geen document, naam of nationaliteit, meldt niets en beslist niet wat van toepassing is. De Vlaamse overheid raadt aan de documenten vijf jaar te bewaren; de wet staat hoogstens tien jaar toe. Niet nagekeken door een specialist.',
   'chainWages.title': 'Verklaring over het verschuldigd loon: {count} van {total} niet genoteerd',
   'chainWages.intro':
-    'Bij bouwwerken kan je bedrijf aangesproken worden voor het loon dat een bedrijf dat je inschakelde aan zijn werknemers verschuldigd is voor jouw werken. Een schriftelijke verklaring die jullie allebei ondertekenden, neemt dat weg. De verklaring zegt het andere bedrijf waar het verschuldigd loon gepubliceerd staat, en het andere bedrijf bevestigt dat het dat loon betaalt.',
+    'Bij bouwwerken kan je bedrijf aangesproken worden voor het loon dat een bedrijf dat je inschakelde aan zijn werknemers verschuldigd is voor jouw werken. Een schriftelijke verklaring die jullie allebei ondertekenden, neemt dat weg. De verklaring zegt het andere bedrijf waar het verschuldigd loon gepubliceerd staat, en het andere bedrijf bevestigt dat het dat loon betaalt. Schakelt het bedrijf dat je inschakelde zelf nog anderen in, vraag dan je adviseur welke regel voor jou geldt.',
   'chainWages.none': 'geen ondertekende verklaring genoteerd.',
   'chainWages.signed': 'ondertekend op {date}.',
   'chainWages.signedKept': 'ondertekend op {date}, bewaard als {reference}.',
@@ -2311,6 +2345,8 @@ export const pagesNl: PageMessages = {
   'chainWages.openFor': 'Verklaring om te ondertekenen met {name}',
   'chainWages.limit':
     'De verklaring dekt niet alles. Zodra je bedrijf weet dat het loon niet volledig betaald wordt, kan het aangesproken worden voor werk vanaf 14 werkdagen later. Flie beslist niet of jouw werken onder deze regel vallen, en weet niets van onbetaald loon.',
+  'chainWages.illegal':
+    'Overal in België kan een aannemer ook aangesproken worden voor loon dat zijn rechtstreekse onderaannemer verschuldigd is, tenzij die onderaannemer schriftelijk bevestigde dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt en zal tewerkstellen. Dat is een andere verklaring dan deze, en ze beschermt je niet meer zodra je weet dat ze niet klopt (zelfde wet, art. 35/9 tot 35/11). Vraag je adviseur hoe dit voor jouw keten geldt.',
   'chainWages.source':
     'Wet van 12 april 1965 betreffende de bescherming van het loon, art. 35/6/1 tot 35/6/3. Niet nagekeken door een specialist.',
   'chain.request.open': 'Brief om ze op te vragen',
@@ -2678,7 +2714,7 @@ export const pagesNl: PageMessages = {
   'settings.recordUnsetHint':
     'Behalve onkostenbonnen en de koppeling van een werfcoördinator aan een persoon wordt er niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
   'settings.recordHint':
-    'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren.',
+    'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren. Sociale documenten bewaar je vijf jaar (koninklijk besluit van 8 augustus 1980, art. 25), afwijkingen van deeltijdse roosters vijf jaar en tot vier maanden (wet van 22 december 1989, art. 167): zes jaar dekt beide. Vraag je sociaal secretariaat welke gegevens meetellen.',
   'settings.planYears': 'Vroegere planning bewaren',
   'settings.planHint':
     'Diensten en afwezigheden van langer geleden, en oudere gepubliceerde planningen. De twee nieuwste planningen blijven altijd bewaard.',
@@ -2688,7 +2724,7 @@ export const pagesNl: PageMessages = {
   'settings.endedRecordYears':
     'Beëindigde toewijzingen, gearchiveerde werven en vroegere werkers bewaren',
   'settings.endedRecordHint':
-    'Gerekend vanaf het einde van een tewerkstelling of toewijzing, het archiveren van een werf of project, of het deactiveren van een werker zonder aanmelding of een klant. Elk verdwijnt pas als geen bewaarde uren, planning of werkopdracht er nog naar verwijzen. Klantbezoeken verdwijnen met hun gearchiveerde werf.',
+    'Gerekend vanaf het einde van een tewerkstelling of toewijzing, het archiveren van een werf of project, of het deactiveren van een werker zonder aanmelding of een klant. Elk verdwijnt pas als geen bewaarde uren, planning of werkopdracht er nog naar verwijzen. Klantbezoeken verdwijnen met hun gearchiveerde werf. Zijn er werkers opgeleid voor gevaarlijke goederen op de weg, bewaar die opleidingsgeschiedenis dan minstens vijf jaar (koninklijk besluit van 28 juni 2009, art. 16).',
   'settings.auditYears': 'Auditgeschiedenis bewaren',
   'settings.auditHint':
     'Oudere aanmeldingen en geschiedenis over gegevens die niet meer bestaan. Geschiedenis over gegevens die nog bewaard worden, blijft.',
@@ -2877,7 +2913,7 @@ export const pagesNl: PageMessages = {
   'leaving.notFound': 'Dit is geen beëindigde tewerkstelling van je eigen bedrijf.',
   'leaving.dates': 'Documenten en data',
   'leaving.c4':
-    'Werkloosheidsbewijs (C4): uiterlijk op de laatste arbeidsdag, {date} als dat de laatste gewerkte dag is.',
+    'Werkloosheidsbewijs (C4): uiterlijk op de laatste arbeidsdag, {date} als dat de laatste gewerkte dag is. Vermeld er ook de inhaalrustdagen op die nog open staan voor werk op een rustdag van de sector (cao 172954, art. 4; vanaf 2027 cao 200903, art. 8).',
   'leaving.employment':
     'Getuigschrift van tewerkstelling: bij het einde van de overeenkomst, {date}.',
   'leaving.dimona': 'Dimona uit dienst: uiterlijk op {date}, de eerste werkdag na het einde.',
@@ -3263,6 +3299,12 @@ export const pagesNl: PageMessages = {
   'agency.noEmployers':
     'Er zijn nog geen andere werkgevers. Voeg het uitzendkantoor toe onder Medewerkers.',
   'agency.limits': 'Voor je uitzendkrachten vraagt',
+  'agency.limits.cases':
+    'In de bouw mag uitzendarbeid maar in drie gevallen: om een vaste arbeider te vervangen die arbeidsongeschikt is, bij een tijdelijke vermeerdering van werk en voor een vacature (cao PC 124 van 4 december 2014, art. 3).',
+  'agency.limits.union':
+    'Betrek eerst de vakbondsafvaardiging. Bij een vermeerdering van werk moet de meerderheid ervan toestemmen, voor een vacature wordt ze geïnformeerd en geraadpleegd, bij een vervanging geïnformeerd. Is er geen afvaardiging, dan meldt het uitzendbureau een vermeerdering van werk aan het sociaal fonds van de uitzendarbeid (cao, art. 4 tot 6).',
+  'agency.limits.agency':
+    'Werk alleen met een uitzendbureau dat voor de bouw erkend is, en alleen als voor je onderneming geen inhoudingsplicht geldt (cao, art. 7 en 8).',
   'agency.limits.unemployment':
     'Bij tijdelijke werkloosheid door gebrek aan werk of slecht weer mogen uitzendkrachten het werk niet doen dat je tijdelijk werkloze arbeiders normaal doen (wet van 24 juli 1987, art. 1, § 2, 1°; cao PC 124 van 4 december 2014, art. 12).',
   'agency.limits.dismissal':
@@ -3273,6 +3315,8 @@ export const pagesNl: PageMessages = {
     'Een contract voor één dag is niet toegestaan. Bij een tijdelijke vermeerdering van werk mag een uitzendkracht hoogstens 6 maanden blijven, en een onderneming met meer dan 10 arbeiders mag hoogstens 10% van de werkbare mandagen van vorig jaar gebruiken (cao, art. 10 en 11).',
   'agency.limits.user':
     'Zolang een uitzendkracht bij je werkt, staat je onderneming in voor de arbeidsregels op de werkplek, zoals arbeidsduur, feestdagen en arbeidsreglement (wet van 24 juli 1987, art. 19).',
+  'agency.limits.sanction':
+    'Worden deze regels niet gevolgd, dan kan de uitzendkracht gelden als vast in dienst bij je onderneming, en mag je onderneming 12 maanden geen uitzendarbeid gebruiken (cao, art. 15).',
   'agency.limits.source':
     'Herinneringen voor de bouw (PC 124), geen controles: Flie houdt niet bij waarom je een uitzendkracht vraagt. Of de cao na 2015 is gewijzigd, is niet nagegaan. Niet gevalideerd door een specialist.',
   'agency.notes':
@@ -3866,6 +3910,8 @@ export const pagesNl: PageMessages = {
     'Ontvangers die die dag voor een andere onderneming werken: {count} ({employers}). Geen overeenkomst in de ketting van het project van deze werf waarbij uw onderneming partij is, vermeldt dat ze de instructies bepaalt die u hun mag geven. Instructies aan werknemers van een andere werkgever mogen alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). Een beheerder kan de clausule vastleggen in de ketting van het project onder Werven. U kunt het bericht toch versturen; Flie beslist niets, en dit is niet door een specialist nagekeken.',
   'crewMessages.translateHint':
     'Typ of plak elke versie zelf, of laat ze nakijken door iemand die de taal spreekt. Heeft deze browser een ingebouwde vertaler, dan kan die op dit toestel een versie voorstellen; lees en verbeter ze voor je verstuurt. Een verstuurd bericht kan niet meer veranderen.',
+  'crewMessages.dutch':
+    'Heeft je bedrijf een exploitatiezetel in het Nederlandse taalgebied? Dan moeten schriftelijke instructies aan het personeel in het Nederlands zijn (Vlaams decreet van 19 juli 1973, art. 2, 4 en 5): voeg een Nederlandse versie toe naast die welke je ploeg leest. Vraag het je adviseur voor Brussel, Wallonië en gemeenten met een bijzondere taalregeling.',
   'crewMessages.duplicateLanguage': 'Elke taal kan maar één versie hebben.',
   'crewMessages.emptyTranslation': 'Vul elke versie in, of verwijder de lege.',
   'crewMessages.askConfirmation': 'Vraag iedereen te bevestigen dat ze het lazen',
@@ -3966,7 +4012,14 @@ export const pagesNl: PageMessages = {
   'installed.capacityWh': 'Bruikbare capaciteit (kWh)',
   'installed.powerW': 'Vermogen (kW)',
   'installed.customer': 'Klant',
-  'installed.customerHint': 'Een naam of een btw-nummer, en een e-mailadres of een telefoonnummer.',
+  'installed.customerHint':
+    'Voor een particulier: voor- en achternaam. Voor een bedrijf: een naam of een btw-nummer. Ook een e-mailadres of een telefoonnummer.',
+  'installed.boiler.flanders':
+    'Vlaanderen: geen stookolieketel in een nieuwbouw of ingrijpende energetische renovatie met een vergunning aangevraagd vanaf 1 januari 2022. In andere gebouwen alleen als er geen aardgasnet in de straat is of als het gebouw er niet op aangesloten kan worden (Energiedecreet, art. 11.1/1.3).',
+  'installed.boiler.brussels':
+    'Brussel: sinds 1 juni 2025 mag een nieuwe ketel op vloeibare brandstof alleen op hernieuwbare vloeibare brandstof werken, met een rendement en deeltjesuitstoot gelijkwaardig aan een gascondensatieketel. Nieuwbouw met een vergunning aangevraagd vanaf 1 januari 2025 verwarmt alleen met elektriciteit of hernieuwbare energie. Er zijn afwijkingen: vraag het aan Leefmilieu Brussel (Brussels wetboek van lucht, klimaat en energie, art. 2.2.28).',
+  'installed.boiler.wallonia':
+    'Wallonië: vanaf 1 januari 2031 mag er geen stookolieketel meer geplaatst worden in een bestaand gebouw (decreet over de energieprestatie van gebouwen, art. 71/1, ingevoegd door het decreet van 2 juli 2026). Vraag het gewest naar de regels voor nieuwbouw.',
   'installed.customerName': 'Naam of bedrijf',
   'installed.customerFirstName': 'Voornaam',
   'installed.customerEmail': 'E-mail',
@@ -4495,13 +4548,13 @@ export const pagesNl: PageMessages = {
     'Advies uit het koninklijk besluit van 25 januari 2001 betreffende de tijdelijke of mobiele bouwplaatsen, berekend uit de feiten die hier zijn ingevuld. Dagen zijn kalenderdagen. Flie dient niets in, beslist niets en blokkeert niets, en geen specialist heeft deze lezing nagekeken.',
   'coordination.notice.title': 'Voorafgaande kennisgeving aan de arbeidsinspectie',
   'coordination.notice.likelyRisk':
-    'Een voorafgaande kennisgeving lijkt nodig: een risicovolle werkzaamheid op een werf van meer dan vijf werkdagen (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+    'Een voorafgaande kennisgeving lijkt nodig: een risicovolle werkzaamheid op een werf van meer dan vijf werkdagen (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46). De bouwdirectie belast met de uitvoering, zoals de aannemer, verstuurt ze; zijn er meerdere, dan elke die als eerste begint (art. 45).',
   'coordination.notice.likelyRiskDays':
-    'Een voorafgaande kennisgeving lijkt nodig: de risicovolle werkzaamheden duren samen {days} werkdagen, meer dan vijf (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+    'Een voorafgaande kennisgeving lijkt nodig: de risicovolle werkzaamheden duren samen {days} werkdagen, meer dan vijf (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46). De bouwdirectie belast met de uitvoering, zoals de aannemer, verstuurt ze; zijn er meerdere, dan elke die als eerste begint (art. 45).',
   'coordination.notice.readings':
     'De genoteerde risicovolle werkzaamheden duren samen {days} werkdagen, niet meer dan vijf, maar de werf duurt langer. Art. 45, 1° kan over beide duren gaan. Vraag het na bij je preventieadviseur of de arbeidsinspectie.',
   'coordination.notice.likelySize':
-    'Een voorafgaande kennisgeving lijkt nodig: de vermoedelijke omvang van art. 26, § 2 (art. 45, 2°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+    'Een voorafgaande kennisgeving lijkt nodig: de vermoedelijke omvang van art. 26, § 2 (art. 45, 2°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46). De bouwdirectie belast met de uitvoering, zoals de aannemer, verstuurt ze; zijn er meerdere, dan elke die als eerste begint (art. 45).',
   'coordination.notice.notIndicated':
     'Volgens de ingevulde feiten voldoet de werf aan geen van beide gronden van art. 45 voor een voorafgaande kennisgeving.',
   'coordination.notice.unknown':
@@ -4677,8 +4730,10 @@ export const pagesNl: PageMessages = {
     'De pompen worden automatisch gestuurd, zodat het grondwater niet verder daalt dan elke bouwfase vraagt.',
   'siteWater.cascade':
     'In deze volgorde: minder oppompen of het water weer in de grond brengen, het nuttig gebruiken, lozen in oppervlaktewater of een regenwaterafvoer, en pas dan in de riolering.',
+  'siteWater.return':
+    'Wordt er langer dan 30 dagen water uit een bouwput gepompt en is het zuiver genoeg? Dan gaat minstens een deel terug in de grond als dat kan binnen 200 m leiding (500 m voor klasse 1 van meer dan zes maanden). Wordt het grondwater ook meer dan 6 m onder het maaiveld verlaagd: minstens 75%. De vergunning kan anders bepalen. Niet voor werken die vóór 1 juli 2025 zijn vergund of gemeld en uiterlijk op 31 december 2026 zijn gestart.',
   'siteWater.sewer':
-    'Meer dan 10 m³ per uur in de openbare riolering vraagt de uitdrukkelijke toelating van de exploitant van de zuiveringsinstallatie waarop die is aangesloten.',
+    'Niet lozen in de openbare riolering als er binnen 200 m oppervlaktewater of een regenwaterafvoer ligt. Meer dan 10 m³ per uur in de openbare riolering vraagt de uitdrukkelijke toelating van de exploitant van de zuiveringsinstallatie waarop die is aangesloten.',
   'siteWater.stop':
     'Verlaag het grondwater niet langer dan de fase vraagt. Ligt het project langer dan vier weken stil, pas de bemaling dan aan volgens een plan dat een deskundige goedkeurt.',
   'siteWater.sample':
@@ -4805,10 +4860,10 @@ export const pagesNl: PageMessages = {
     'Meld het meteen aan de klant. Leg het werk stil overal waar er nog meer kan zitten en in elke zone die besmet kan zijn.',
   'siteAsbestos.close': 'Duid die zones aan, baken ze af en houd onbevoegden buiten.',
   'siteAsbestos.resume':
-    'Herneem pas als het materiaal is geanalyseerd, de inventaris is bijgewerkt en uw werknemers beschermd zijn.',
+    'Herneem pas als het materiaal is geanalyseerd, de inventaris en het beheersprogramma zijn bijgewerkt, het werkplan waar nodig is aangepast en uw werknemers beschermd zijn.',
   'siteAsbestos.works': 'Als de werken zelf met asbest te maken hebben',
   'siteAsbestos.who':
-    'Alleen erkende ondernemingen mogen asbest slopen of verwijderen. Een onderneming op de lijst van de FOD Werkgelegenheid mag ook de “eenvoudige handelingen” van bijlage VI.3-2 uitvoeren.',
+    'Alleen erkende ondernemingen mogen asbest slopen of verwijderen. Een onderneming op de lijst van de FOD Werkgelegenheid mag ook de “eenvoudige handelingen” van bijlage VI.3-2 uitvoeren. Die lijst noemt de materialen of toepassingen waarvoor de onderneming is toegelaten: kijk na of de uwe erbij staat.',
   'siteAsbestos.notify':
     'Meld de werken voor de start aan de plaatselijke directie Toezicht op het Welzijn op het Werk (TWW) en aan uw arbeidsarts; bij sloop en verwijdering minstens 15 kalenderdagen vooraf. Bezorg de melding ook aan de werkgever bij wie u werkt. Voor dringende werken is een schriftelijk akkoord van de directie nodig.',
   'siteAsbestos.plan':
@@ -4879,15 +4934,15 @@ export const pagesNl: PageMessages = {
   'asbestos.notice.stopped':
     'Het werk moet stilliggen overal waar er nog meer kan zitten en in elke zone die besmet kan zijn. Die zones moeten aangeduid en afgebakend zijn, en onbevoegden moeten buiten blijven.',
   'asbestos.notice.ask':
-    'Laat ons weten wie het materiaal laat analyseren en wie de inventaris bijwerkt. Het werk daar kan pas herstarten als dat gebeurd is en de werknemers beschermd zijn.',
+    'Laat ons weten wie het materiaal laat analyseren en wie de inventaris en het beheersprogramma bijwerkt. Het werk daar kan pas herstarten als dat gebeurd is, het werkplan waar nodig is aangepast en de werknemers beschermd zijn.',
   'asbestos.notice.law': 'Codex over het welzijn op het werk, art. VI.3-10, § 2.',
   'asbestos.source':
     'Codex over het welzijn op het werk, art. VI.3-10, zoals van kracht sinds 22 december 2025. Of dit op dezelfde manier geldt voor een zelfstandige zonder personeel, is niet bekend. De gewesten hebben eigen regels, die hier niet in staan. Niet gevalideerd door een specialist. Flie verstuurt niets en legt geen werk stil.',
   'quoteAsbestos.title': 'Asbest op het dak of de gevel?',
   'quoteAsbestos.question':
-    'Vraag, voor u werk aan een dak of gevel in Vlaanderen aanbiedt, of de bekleding asbest bevat.',
+    'Vraag, voor u werk aan een dak of gevel in Vlaanderen aanbiedt, of de bekleding of een laag eronder asbest bevat.',
   'quoteAsbestos.fix':
-    'Iets bevestigen aan of over asbesthoudende bekleding is verboden, zoals zonnepanelen, een overzetdak of een reclamepaneel (Materialendecreet, art. 33/1).',
+    'Iets bevestigen aan of over asbesthoudende bekleding is verboden, zoals zonnepanelen, een overzetdak of een reclamepaneel. Dat geldt ook bij andere bekleding als daardoor asbest eronder beschadigd wordt, en voor het insluiten of bedekken van asbesthoudende dak- en gevelbekleding (Materialendecreet, art. 33/1).',
   'quoteAsbestos.clean':
     'Bekleding van asbestcement reinigen of ontmossen is verboden (art. 33/2).',
   'quoteAsbestos.source':
@@ -5050,6 +5105,10 @@ export const pagesNl: PageMessages = {
     'Gepland op {site}: {days} dagen, van {from} tot {to}; de keten van bedrijven die voor het project is ingevuld, bevat uw bedrijf niet.',
   'planLending.hint':
     'Eigen werknemers ter beschikking stellen van een ander bedrijf vraagt vooraf de toestemming van de door de Koning aangewezen ambtenaar of, in twee beperkte gevallen, een verwittiging door de gebruiker minstens 24 uur vooraf, en een geschrift dat vóór de terbeschikkingstelling is ondertekend (wet van 24 juli 1987, art. 32). Werkt uw bedrijf op dit project, voeg het dan toe aan de keten; wordt de werknemer ter beschikking gesteld, noteer dat dan. Flie beslist niets, meldt niets en blokkeert de planning nooit; dit is niet door een specialist nagekeken.',
+  'planLending.sector':
+    'In de bouw (PC 124) voegt de bindende sectorcao van 12 juni 2014 voorwaarden toe. Het kan alleen tussen bedrijven van PC 124 waarvoor geen inhoudingsplicht geldt, alleen bij een tijdelijke toename van werk of voor technische bijstand, en hoogstens drie maanden. De aanvraag loopt via de plaatselijke werkgeversorganisatie, met het model van de cao, dat ook de werknemer en de vakbondsafvaardiging van de gebruiker ondertekenen (is er geen: de lokale vakbonden). Beginnen kan pas na de toestemming van de arbeidsinspectie (art. 4 tot 6 en 10 tot 13). Vraag de inspectie of de verwittiging 24 uur vooraf in de bouw nog volstaat. De werknemer mag niet minder krijgen dan wie bij de gebruiker hetzelfde werk doet, en ook de gebruiker staat in voor het loon (wet, art. 32, § 4). Worden de regels niet gevolgd, dan kan de werknemer gelden als vast in dienst bij de gebruiker en staan beide bedrijven in voor het loon (wet, art. 31, § 3 en § 4).',
+  'planLending.long':
+    'Dit is langer dan drie maanden, het maximum van de bouwcao van 12 juni 2014 (art. 6). Vraag het uw adviseur voor u doorgaat.',
   'planLending.answered':
     'Beantwoord: een notitie over terbeschikkingstelling dekt elke geplande dag.',
   'planLending.partly':
@@ -5113,19 +5172,19 @@ export const pagesNl: PageMessages = {
   'ready.readySites': 'Werven klaar: {names}.',
   'startNotices.title': 'Meldingen voor een werf start',
   'startNotices.hint':
-    'Voor werven waarvan de eerste geplande dag binnen 60 dagen valt. De laatste dag is geteld in kalenderdagen terug vanaf die eerste dag in de planning, en schuift dus mee met de planning. Flie verstuurt niets en beslist niet of de melding voor uw werken geldt. Niet gevalideerd door een specialist.',
+    'Voor werven waarvan de eerste geplande dag binnen 60 dagen valt. De laatste dag is geteld in kalenderdagen terug vanaf die eerste dag in de planning, en schuift dus mee met de planning. Hier niet meegeteld: in Brussel meldt de houder van een uitvoeringsvergunning voor een bouwplaats op de weg de start, of dat de werken niet doorgaan, minstens vijf werkdagen vooraf (ordonnantie van 3 mei 2018, art. 56). Flie verstuurt niets en beslist niet of de melding voor uw werken geldt. Niet gevalideerd door een specialist.',
   'startNotices.due': 'Uiterlijk op {date}',
   'startNotices.late': 'Moest uiterlijk op {date}',
   'startNotices.doneOn': 'Gedaan op {date}',
   'startNotices.done': 'Vandaag gedaan',
   'startNotices.rule.gipod-entered':
-    'voer de werken in GIPOD in, voor “{permit}”. Start gepland op {start}. Vier weken vooraf, voor werken van meer dan een dag die een rijstrook innemen of een straat afsluiten, of die meer dan 3 m² of 10 meter weg openleggen (besluit van 9 december 2016, art. 3/1 en 3/4). Kleinere of dringende grondwerken hebben kortere termijnen, de grootste langere.',
+    'voer de werken in GIPOD in, voor “{permit}”. Start gepland op {start}. Vier weken vooraf, voor werken van meer dan een dag die een rijstrook innemen of een straat afsluiten, of die meer dan 3 m² of 10 meter weg openleggen (besluit van 9 december 2016, art. 3/1 en 3/4). De grootste werken: twee maanden vooraf, of zes als andere leidingen misschien verplaatst moeten worden. Kleinere grondwerken: de werkdag ervoor; dringende hebben eigen termijnen. Voor werken groter dan 50 m² ook een projectaanvraag 60 dagen vooraf, tenzij er zes maanden vooraf een coördinatievergadering was (GIPOD-decreet, art. 11/1).',
   'startNotices.rule.brussels-notice':
     'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen voor de opening van de werf (besluit van 8 september 2011, art. 4).',
   'startNotices.rule.brussels-letter':
     'verstuur de startbrief aangetekend, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen vooraf (BWRO, art. 194/2).',
   'startNotices.rule.wallonia-letter':
-    'de vergunninghouder meldt de start aan de gemeente en de gemachtigde ambtenaar, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Vijftien dagen vooraf (CoDT, art. D.IV.71).',
+    'de vergunninghouder meldt de start aan de gemeente en de gemachtigde ambtenaar, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Vijftien dagen vooraf (CoDT, art. D.IV.71). Voor een nieuw gebouw of een grotere grondoppervlakte keurt het gemeentecollege ook de op het terrein uitgezette inplanting goed, vóór de startdag (art. D.IV.72); in de Duitstalige Gemeenschap zet de gemeente ze zelf uit.',
   'startNotices.rule.wallonia-notice':
     'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Voor de opening van de werf (CoDT, art. D.IV.70).',
   'ready.noClaim':
@@ -5281,7 +5340,7 @@ export const pagesNl: PageMessages = {
     'Zoals de vergunning ze vermeldt. Flie leidt uit de categorie geen geldigheid af: typ de einddatum die op de vergunning staat.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
-    'In Wallonië moeten de vergunning en de eventuele bijlagen aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is (Waals decreet van 4 april 2019, art. 8, § 2). Flie controleert dit niet. Niet nagekeken door een specialist.',
+    'De vergunning en de eventuele bijlagen moeten aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is. In Vlaanderen moet het de originele zijn (koninklijk besluit van 2 juni 2010, art. 36); in Wallonië geldt het decreet van 4 april 2019 (art. 8, § 2). Vraag het voor Brussel aan de overheid die de vergunning gaf. Flie controleert dit niet. Niet nagekeken door een specialist.',
   'vehiclePapers.regionalPages': 'Officiële pagina’s van de gewesten over dit document:',
   'vehiclePapers.item': '{name}, tot {date}',
   'vehiclePapers.itemRef': '{name} {reference}, tot {date}',
@@ -5414,7 +5473,7 @@ export const pagesNl: PageMessages = {
   'ready.code.sheet-unknown':
     'uitzendkracht: geen werkpostfiche ingevuld, en of gezondheidstoezicht op de werkpost van toepassing is, is niet ingevuld. De gebruiker stelt een werkpostfiche op voor elke uitzendkracht op een werkpost of functie waarvoor gezondheidstoezicht verplicht is (codex art. X.2-3, § 2); welke werkposten dat zijn, volgt uit je risicoanalyse. Vraag het aan het uitzendbureau of je preventieadviseur en vul de fiche dan hieronder in; Flie beslist het niet.',
   'ready.code.sheet-due':
-    'uitzendkracht: gezondheidstoezicht geldt voor de werkpost en er is geen nummer van de werkpostfiche geregistreerd. De gebruiker stelt de fiche op voor het werk begint (Codex art. X.2-3, § 2); registreer het nummer hieronder. Planning en tijdregistratie gaan door zonder.',
+    'uitzendkracht: gezondheidstoezicht geldt voor de werkpost en er is geen nummer van de werkpostfiche geregistreerd. De gebruiker stelt de fiche op voor het werk begint (Codex art. X.2-3, § 2); registreer het nummer hieronder. Zonder fiche mag de uitzendkracht niet werken op die werkpost, en ook niet op een andere met andere risico’s (art. X.2-17 en X.2-18). De gebruiker kijkt ook na of de uitzendkracht medisch geschikt is verklaard voor de werkpost (art. X.2-10). Flie blokkeert de planning niet.',
   'ready.code.health-surveillance-unknown':
     'uitzendkracht: of gezondheidstoezicht van toepassing is, staat op onbekend. Vraag het aan het uitzendbureau of je preventieadviseur; Flie beslist het niet.',
   'welcome.title': 'Onthaal van nieuwe werknemers',
@@ -5463,11 +5522,15 @@ export const pagesNl: PageMessages = {
     'Iemand heeft dit intussen gewijzigd. Open de controle opnieuw en probeer nog eens.',
   'welcome.notAgency': 'Deze tewerkstelling is niet bij een uitzendbureau.',
   'ready.code.prior-notice-missing':
-    'volgens de gegevens van deze werf lijkt een voorafgaande kennisgeving aan de arbeidsinspectie nodig (koninklijk besluit van 25 januari 2001, art. 45), en er is er geen ingevuld. Controleer de gegevens op de werfpagina, verstuur de kennisgeving als ze van toepassing is en vul de dag in. Waren 15 dagen niet mogelijk, dan vraagt art. 47 een mededeling met dezelfde gegevens, uiterlijk op de eerste dag.',
+    'volgens de gegevens van deze werf lijkt een voorafgaande kennisgeving aan de arbeidsinspectie nodig (koninklijk besluit van 25 januari 2001, art. 45), en er is er geen ingevuld. Controleer de gegevens op de werfpagina, verstuur de kennisgeving als ze van toepassing is minstens 15 kalenderdagen voor de start (art. 46) en vul de dag in. Waren 15 dagen niet mogelijk, dan vraagt art. 47 een mededeling met dezelfde gegevens, uiterlijk op de eerste dag.',
   'ready.code.coordinator-missing':
     'voor deze werf zijn twee of meer aannemers ingevuld, dus lijkt een veiligheidscoördinator-verwezenlijking nodig voor de werken beginnen (art. 4undecies en 16), en er is geen aanstelling ingevuld. Vul de aanstelling in op de werfpagina.',
   'ready.abroad':
     'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus voor deze werven worden er geen getoond, en Flie controleert geen regel van het land waar het werk gebeurt.',
+  'ready.abroad.host':
+    'Dat land kan vragen dat je bedrijf de detachering meldt voor het werk begint, daar documenten klaarhoudt en een contactpersoon aanduidt (Richtlijn 2014/67/EU, art. 9). Vraag het aan de overheid van dat land. Een A1 regelt dit niet.',
+  'ready.abroad.document':
+    'Werkt iemand langer dan vier opeenvolgende weken in het buitenland? Geef die werknemer dan voor het vertrek een document met onder meer het land, de duur, de munt van het loon en de terugkeer (wet van 7 oktober 2022, art. 6). Voor een detachering binnen de EU zijn er meer gegevens nodig.',
   'ready.months.title': 'Maanden op werven in het buitenland',
   'ready.months.line':
     '{name} in {country}: maanden met een geplande of gewerkte dag daar sinds {from}: {count} (nog te komen: {ahead}).',
@@ -5483,7 +5546,7 @@ export const pagesNl: PageMessages = {
   'ready.replace.rule':
     'Gaat het om een vervanging, vraag het dan aan je sociaal secretariaat of adviseur voor het werk begint: volgens art. 12 van Verordening (EG) nr. 883/2004, zoals het geldt voor detacheringen die voor 2 november 2028 beginnen, blijft een werknemer die een andere gedetacheerde persoon vervangt niet onder de sociale zekerheid van het uitzendende land. De planning zegt niet wie wie vervangt; Flie vergelijkt alleen deze dagen en beslist niets. Niet nagekeken door een specialist.',
   'ready.a1.request':
-    'Een werkgever vraagt een A1-attest aan bij de RSZ via de eigen dienst van de RSZ, met een beveiligde aanmelding. Flie vraagt niets aan.',
+    'Een werkgever vraagt een A1-attest aan bij de RSZ via de eigen dienst van de RSZ, met een beveiligde aanmelding. Flie vraagt niets aan. Doe het zo mogelijk voor het werk begint (Verordening (EG) nr. 987/2009, art. 15). Kijk ook na of een genoteerd A1 dit land dekt: dat ziet Flie niet.',
   'ready.a1.link': 'RSZ: werken in het buitenland',
   // Expense receipts by photo (BC14, ADR 0037).
   'purchases.title': 'Aankopen',
@@ -6128,6 +6191,8 @@ export const pagesNl: PageMessages = {
   'equipment.inspectedOn': 'Gekeurd op',
   'equipment.nextOn': 'Volgende keuring uiterlijk op (optioneel)',
   'equipment.nextHint': 'De dag die het verslag noemt. Flie berekent er geen.',
+  'equipment.liftingHint':
+    'Hefwerktuigen: een volledig onderzoek door een erkend organisme minstens om de 12 maanden. Kabels, kettingen, haken en dergelijke minstens om de drie maanden, tenzij dat organisme een langere periode aanvaardt voor weinig gebruikte toestellen voor goederen (ARAB, art. 280 en 281).',
   'equipment.inspectedBy': 'Gekeurd door',
   'equipment.inspectedByHint': 'Het bedrijf of de dienst, niet de naam van een persoon.',
   'equipment.result': 'Wat het verslag zegt',
@@ -6186,7 +6251,7 @@ export const pagesNl: PageMessages = {
   'accidents.off':
     'Het bedrijf houdt dit logboek niet bij in Flie. Een beheerder kan het inschakelen.',
   'accidents.serious':
-    'Vraag na een ernstig ongeval meteen raad aan uw preventiedienst: sommige moeten onmiddellijk aan de arbeidsinspectie gemeld worden. Flie beoordeelt niet hoe ernstig een ongeval is.',
+    'Vraag na een ernstig ongeval meteen raad aan uw preventiedienst: sommige moeten onmiddellijk aan de arbeidsinspectie gemeld worden. Flie beoordeelt niet hoe ernstig een ongeval is. Een omstandig verslag over een ernstig ongeval moet binnen tien dagen na het ongeval bij de inspectie zijn (Welzijnswet, art. 94ter).',
   'accidents.add': 'Een ongeval of eerste hulp noteren',
   'accidents.change': 'Deze regel wijzigen',
   'accidents.worker': 'Werknemer',
@@ -6232,7 +6297,12 @@ export const pagesNl: PageMessages = {
   'accidents.handling.declare': 'Aangeven bij de verzekeraar',
   'accidents.handlingHint':
     'Een licht ongeval in het register van eerste hulp wordt niet aangegeven: geen loonverlies, geen arbeidsongeschiktheid, en alleen verzorging op de werkplaats zonder arts (koninklijk besluit van 12 maart 2003, art. 1 en 2).',
-  'accidents.worsened': 'Later vernomen dat aangifte nodig is, op (optioneel)',
+  'accidents.firstAidRegister':
+    'Noteer het ook in uw register van eerste hulp (Codex welzijn op het werk, art. I.5-6, § 3). Dit logboek is dat register niet.',
+  'accidents.worsened':
+    'Licht ongeval uit het register van eerste hulp dat erger werd: vernomen op (optioneel)',
+  'accidents.worsenedHint':
+    'Alleen voor een ongeval dat eerst als licht werd genoteerd. In alle andere gevallen lopen de acht dagen vanaf het ongeval, ook als u het later vernam (zelfde besluit, art. 2).',
   'accidents.declaredOn': 'Aangegeven op (optioneel)',
   'accidents.reference': 'Referentie van de verzekeraar (optioneel)',
   'accidents.save': 'Noteren',
@@ -6463,7 +6533,7 @@ export const pagesNl: PageMessages = {
   'withholdingProposal.note.before-start':
     'Deze inhouding was nog niet begonnen op de dag van de betaling.',
   'withholdingProposal.refusal.advance':
-    'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over voorschotten. Vraag het je boekhouder.',
+    'Geen bedrag voorgesteld. De wet vraagt een inhouding bij elke betaling van een deel van de prijs, en een voorschot lijkt daaronder te vallen. Vraag het je boekhouder voor je betaalt.',
   'withholdingProposal.refusal.credit-note':
     'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over creditnota’s. Vraag het je boekhouder.',
   'withholdingProposal.refusal.bad-amount': 'Vul de factuur en de betaling in, zoals 1250,50.',
@@ -7098,9 +7168,11 @@ export const pagesNl: PageMessages = {
     'Verwarming op arbeidsplaatsen in open lucht, van 1 november tot 31 maart (art. V.1-6)',
   'diary.measure.cold.heating-on': 'Verwarming aangezet (art. V.1-6)',
   'diary.measure.cold.clothing': 'Kledij die tegen de kou beschermt (art. V.1-4)',
-  'diary.measure.cold.warm-drinks': 'Warme dranken, gratis (art. V.1-4)',
+  'diary.measure.cold.warm-drinks':
+    'Warme dranken, gratis (art. V.1-4; cao van 10 maart 2016 van paritair comité 124, art. 32)',
   'diary.measure.cold.less-exposure': 'Kortere blootstelling of andere werkmethodes (art. V.1-4)',
-  'diary.measure.hot.cool-drinks': 'Verfrissende dranken, gratis (art. V.1-11)',
+  'diary.measure.hot.cool-drinks':
+    'Verfrissende dranken, gratis (art. V.1-11; cao van 10 maart 2016 van paritair comité 124, art. 32)',
   'diary.measure.hot.rest': 'Werk afgewisseld met rusttijden (art. V.1-11)',
   'diary.measure.hot.sun-shelter': 'Beschutting tegen de zon of aangepast werk (art. V.1-12)',
   'diary.measure.hot.sun-gear': 'Beschermingsmiddelen tegen rechtstreekse zon (art. V.1-12)',
@@ -7215,14 +7287,14 @@ export const pagesNl: PageMessages = {
   'weatherYear.none':
     'Er is geen hele dag niet gewerkt vastgelegd voor een arbeider uit de bouwsector.',
   'weatherYear.above':
-    'Meer dan 24 dagen: Constructiv kan van de werkgever de vergoedingen terugvorderen die het betaalde voor weerverletdagen boven de 24, tot en met dag 60.',
+    'Meer dan 24 dagen in de zesdagenweek (meer dan 20 vastgelegde dagen): Constructiv kan van de werkgever de vergoedingen terugvorderen voor weerverletdagen boven de 24, tot en met dag 60, en ook de wettelijke vergoeding van €2 per dag voor de eerste 24 dagen. Voor wie geen geldige legitimatiekaart heeft, gaat het om die €2 voor alle weerverlet- en economische dagen. Aanvaarde vorstperiodes tellen niet mee.',
   'weatherYear.notCovered':
     'De overeenkomst die Flie las, loopt van 1 oktober 2025 tot en met 30 september 2027. Deze dagen worden dus niet met de 24 dagen vergeleken.',
   'weatherYear.unsure':
     'De categorieën van de werknemers konden niet gelezen worden. Er kunnen dus werknemers buiten PC 124 bij zijn.',
   'weatherYear.failed': 'De dagen konden niet gelezen worden. Probeer opnieuw.',
   'weatherYear.limits':
-    'Enkel dagen vastgelegd in Flie: Flie weet niet welke dagen tijdelijke werkloosheid waren of aanvaard zijn. De 24 dagen worden geteld in een zesdagenweek; Flie rekent niet om. Overeenkomst 199120/CO/124 van 5 februari 2026, art. 12. Niet gevalideerd door een specialist.',
+    'Enkel dagen vastgelegd in Flie: Flie weet niet welke dagen tijdelijke werkloosheid waren of aanvaard zijn. De 24 dagen worden geteld in een zesdagenweek; Flie rekent om van vijf naar zes dagen. De overeenkomst zegt niet hoe je afrondt. Overeenkomst 199120/CO/124 van 5 februari 2026, art. 12, 14 en 15. Niet gevalideerd door een specialist.',
   'weatherNotice.title': 'Voor de maandelijkse mededeling aan de RVA',
   'weatherNotice.intro':
     'Als je bedrijf deze arbeiders tijdelijk werkloos stelt wegens slecht weer, krijgt de RVA per arbeider en per kalendermaand één elektronische mededeling, over de eerste dag. Flie stuurt niets en weet niet of je dat doet. Een dag waarop iemand al begonnen was, is nooit zo’n dag.',
@@ -7303,6 +7375,7 @@ export const pagesNl: PageMessages = {
   'invoices.sellerBank': 'Bankrekening voor betaling',
   'invoices.saveSeller': 'Gegevens bewaren',
   'invoices.taxOn': '{label} ({rate}) op {net}',
+  'invoices.taxShifted': '{statement}: {net}',
   'invoices.notSent':
     'Flie verstuurt geen facturen en zegt niet of een factuur aan de regels voor je klant voldoet. Vraag je boekhouder hoe ze bij de klant moet komen.',
   'invoices.invoice': 'Factuur',
@@ -7437,7 +7510,7 @@ export const pagesNl: PageMessages = {
   'premium.note.region-unknown':
     'Het gewest van deze werf is niet ingevuld, dus Flie toont geen premieregels. Vul het in op de pagina van de werf.',
   'premium.note.wallonia':
-    'Niet ondersteund: Flie heeft geen tekst van de Waalse regels die sinds 1 oktober 2026 gelden. Gebruik de formulieren van het gewest zelf.',
+    'Flie maakt geen premieblad voor Wallonië. Sinds 1 oktober 2026 geeft het gewest voor nieuwe dossiers leningen, geen premies. Bestelde de klant de werken vóór 14 februari 2025, met een gedateerde en getekende offerte of een ander bewijs van de bestelling? Dan is een oude premie misschien nog mogelijk: aanvragen tot en met 30 september 2027. In de regeling zonder audit moeten warmtepompen, verwarming op biomassa en zonneboilers uiterlijk op 31 december 2026 geplaatst en gefactureerd zijn. Vraag het aan het gewest.',
   'premium.note.no-lines': 'Er is nog geen factuurlijn voor een premie aangeduid.',
   'premium.note.applied-unknown':
     'De technische regels zijn op 1 maart 2026 gewijzigd. Zolang je niet invult wanneer de klant aanvraagt, gebruikt de fiche de regels vanaf die dag.',
@@ -7459,6 +7532,8 @@ export const pagesNl: PageMessages = {
     'De aannemer die het werk uitvoerde, vult het formulier van het gewest in en ondertekent het. Bij onderaanneming is dat de onderaannemer.',
   'premium.note.apply-by.flanders':
     'De factuur mag bij de aanvraag hoogstens twee jaar oud zijn: tot {date}.',
+  'premium.note.pump-apply-by':
+    'Voor warmtepompen en warmtepompboilers vragen investeerders en eigenaar-bewoners uit inkomenscategorie 1 of 2 de premie uiterlijk op 31 december 2027 aan, ook als de factuur nog geen twee jaar oud is. Vraag de klant tot welke groep die behoort.',
   'premium.note.apply-by.brussels':
     'Als dit de eindfactuur is, dient de klant de aanvraag binnen 12 maanden in: uiterlijk op {date}.',
   'premium.note.brussels-particulars': 'De factuur moet ook vermelden: {items}.',
@@ -7483,6 +7558,10 @@ export const pagesNl: PageMessages = {
     '{line}: het is niet bekend of de Vlaamse aanpassingspremie nog aanvragen aanvaardt. De fiche vermeldt alleen de werken.',
   'premium.note.pump-statement':
     '{line}: de regels vragen ook een verklaring dat de afgifte op hoogstens 55 °C gebeurt. Het formulier voor woningen heeft daar geen lijn voor, dus zet het op de factuur.',
+  'premium.note.pump-only-heating':
+    '{line}: voor een lucht-waterwarmtepomp vragen de regels ook een verklaring dat ze de enige centrale verwarming van het gebouw is.',
+  'premium.note.asbestos-cost':
+    '{line}: de regels vragen ook de kostprijs van de asbestverwijdering. Zet dat bedrag apart op de factuur.',
   'premium.note.together':
     '{line}: dit telt alleen samen met {kinds}, en op deze factuur is zo geen lijn aangeduid.',
   'premium.save': 'Fiche opslaan',
@@ -7559,7 +7638,7 @@ export const pagesNl: PageMessages = {
   'invoices.particular.earlier-documents-unknown':
     'Eerdere facturen voor hetzelfde werk, als die er zijn: Flie vindt alleen eerdere vorderingen op het contract',
   'invoices.particular.other-statements':
-    'Vermeldingen die andere btw-regels vragen, zoals bij het verlaagde tarief voor renovatie',
+    'Vermeldingen die andere btw-regels vragen, zoals bij btw verlegd op bouwwerk en bij 6% voor renovatie',
   'eInvoice.title': 'Gestructureerde e-factuur',
   'eInvoice.noVatNumber':
     'Op deze factuur staat geen btw-nummer van de klant, dus biedt Flie geen gestructureerd bestand aan. Het btw-nummer van een zakelijke klant vul je in bij de klantgegevens voordat je de factuur uitreikt.',
@@ -7605,7 +7684,19 @@ export const pagesNl: PageMessages = {
   'eInvoice.hint':
     'Het bestand volgt Peppol BIS Billing 3.0 zoals Flie het las. Je Peppol-aanbieder controleert het vóór verzending op alle regels; Flie doet dat niet. Het vermeldt België als land van beide adressen en gebruikt beide ondernemingsnummers als Peppol-adres. De standaard komt uit koninklijk besluit nr. 1 over de btw, art. 13ter; er zijn uitzonderingen, dus vraag het aan je boekhouder.',
   'invoices.advice.no-due-date':
-    'Er is geen betalingstermijn, dus er wordt geen vervaldag gedrukt.',
+    'Er is geen betalingstermijn, dus er wordt geen vervaldag gedrukt. Tussen ondernemingen geldt zonder afspraak 30 dagen na ontvangst van de factuur (wet van 2 augustus 2002, art. 4).',
+  'invoices.advice.long-term':
+    'Tussen ondernemingen kun je hoogstens 60 dagen afspreken, tenzij een koninklijk besluit voor je sector meer toelaat. Een langere termijn telt niet (wet van 2 augustus 2002, art. 4).',
+  'invoices.advice.issue-by':
+    'Reik de factuur uit ten laatste op de 15de dag van de maand na die waarin het werk klaar was of een voorschot betaald werd. Vorder je in schijven, dan telt de maand na elke periode (koninklijk besluit nr. 1, art. 4).',
+  'invoices.advice.register':
+    'Schrijf deze creditnota in het register van verbeterende stukken. Kun je dat register niet tonen, dan betaal je de teruggekregen btw terug (koninklijk besluit nr. 4, art. 4). Flie houdt het niet bij; vraag je boekhouder.',
+  'invoices.statement.reverse-charge':
+    'Werk in onroerende staat met btw verlegd: zet ook deze woorden op de factuur als de klant je niet meldde dat hij geen periodieke btw-aangifte doet (koninklijk besluit nr. 1, art. 20, § 3). Betwist hij ze niet schriftelijk binnen een maand, dan ben jij niet aansprakelijk als hij toch geen periodieke aangifte moet doen, behalve bij samenspanning.',
+  'invoices.statement.renovation':
+    'Renovatie van een woning aan 6%: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, tabel A, rubriek XXXI, § 1, 5°). Vermeld ook waarom het tarief geldt. Voor ander werk aan 6% gelden andere regels.',
+  'invoices.statement.copy':
+    'Kopieer de tekst naar de opmerking op de factuur. Vraag bij twijfel je boekhouder.',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',
   'invoices.lines': 'Lijnen',
   'invoices.noLines': 'Nog geen lijnen.',
@@ -7778,9 +7869,9 @@ export const pagesNl: PageMessages = {
     'Minstens zeven kalenderdagen vooraf, de dag van de kennisgeving en de eerste werkloosheidsdag niet inbegrepen (koninklijk besluit van 30 juli 2010, art. 2; infoblad E21).',
   'economic.rvaTitle': 'De voorafgaande mededeling aan de RVA',
   'economic.rvaPrior':
-    'Stuur ze op de dag van de kennisgeving zelf (Arbeidsovereenkomstenwet, art. 51, § 1; infoblad E21: binnen dezelfde termijn als de kennisgeving), dus uiterlijk op {date}. Flie stuurt niets.',
+    'Stuur ze op de dag van de kennisgeving zelf (Arbeidsovereenkomstenwet, art. 51, § 1; infoblad E21: binnen dezelfde termijn als de kennisgeving), dus uiterlijk op {date}. Vermeld de begin- en einddatum, de voorziene regeling, de economische redenen en ofwel de naam, voornamen en het INSZ van de arbeiders, ofwel de betrokken afdelingen. Verbind je er ook toe het werk niet uit te besteden (art. 30quinquies). Flie stuurt niets.',
   'economic.council':
-    'Deel dezelfde dag de economische redenen mee aan de ondernemingsraad of, zonder ondernemingsraad, aan de vakbondsafvaardiging (infoblad E21).',
+    'Deel dezelfde dag de economische redenen mee aan de ondernemingsraad of, zonder ondernemingsraad, aan de vakbondsafvaardiging (Arbeidsovereenkomstenwet, art. 51, § 2bis).',
   'economic.limitsTitle': 'Grenzen',
   'economic.fullDays': 'De periode loopt {days} kalenderdagen.',
   'economic.fullOver':
@@ -7811,7 +7902,7 @@ export const pagesNl: PageMessages = {
     'Feestdagen en sluitingen binnen de periode: infoblad E21 zegt dat andere schorsingen de periode niet verlengen en dat een collectieve sluiting uitdrukkelijk uit de mededeling kan worden gelaten; al het andere is onbekend.',
   'economic.monthlyTitle': 'De maandelijkse mededeling aan de RVA',
   'economic.monthlyIntro':
-    'Meld elke kalendermaand de eerste werkelijke dag zonder werk aan de RVA op die dag of de werkdag erna, of op zijn vroegst de vijfde werkdag ervoor (koninklijk besluit van 14 november 2011, art. 1ter, zoals gewijzigd in 2014). Op de eerste dag zelf versturen is op tijd, welke dagen ook tellen.',
+    'Meld elke kalendermaand de eerste werkelijke dag zonder werk aan de RVA op die dag of de werkdag erna, of op zijn vroegst de vijfde werkdag ervoor (koninklijk besluit van 14 november 2011, art. 1ter, zoals gewijzigd in 2014). Dat hoeft niet als je die maand voor dezelfde werknemer al weerverlet of een technische stoornis meldde (Arbeidsovereenkomstenwet, art. 51, § 3quater). Op de eerste dag zelf versturen is op tijd, welke dagen ook tellen.',
   'economic.monthlyLine': 'Eerste dag {first}; uiterlijk {next}; op zijn vroegst {earliest}.',
   'economic.noDays': 'Geen dag zonder werk in de periode.',
   'economic.monthlySource':
@@ -7900,7 +7991,7 @@ export const pagesNl: PageMessages = {
   'econDays.removeDay': '{date} verwijderen voor {name}',
   'econDays.countsTitle': 'Tellingen per arbeider',
   'econDays.countLabel':
-    'Dagen gepland in Flie; Constructiv telt alle werkgevers en aanvaarde vorstperiodes.',
+    'Dagen gepland in Flie, niet de dagen waarvoor Constructiv een vergoeding betaalde. Constructiv telt per werkgever, in een zesdagenweek; Flie rekent om van vijf naar zes dagen. De overeenkomst zegt niet hoe je afrondt.',
   'econDays.statutoryOnly':
     'Hier tellen alleen de wettelijke feestdagen als vrije dagen; de bedrijfskalender is voor beheerders.',
   'econDays.leftOut':
@@ -7910,11 +8001,13 @@ export const pagesNl: PageMessages = {
   'econDays.yearCount': '{days} economische dagen gepland in Flie in het dienstjaar {from} – {to}.',
   'econDays.band.within': 'Binnen de 24 dagen (overeenkomst 199120/CO/124).',
   'econDays.band.above-24':
-    'Boven 24 dagen: Constructiv vordert de vergoedingen terug van de werkgever (overeenkomst 199120/CO/124, art. 12 en 15).',
-  'econDays.band.from-36': 'Vanaf dag 36: plus €15 per dag (overeenkomst 199120/CO/124).',
+    'Boven 24 dagen in de zesdagenweek (meer dan 20 geplande dagen): Constructiv vordert de vergoedingen boven dag 24 terug van de werkgever, en ook de wettelijke vergoeding van €2 per dag voor de eerste 24 dagen. Voor wie geen geldige legitimatiekaart heeft, gaat het om die €2 voor alle weerverlet- en economische dagen, tot dag 60 (overeenkomst 199120/CO/124, art. 12, 14 en 15).',
+  'econDays.band.from-36':
+    'Vanaf dag 36 in de zesdagenweek (30 geplande dagen): plus €15 per dag (overeenkomst 199120/CO/124).',
   'econDays.band.from-45':
-    'Vanaf dag 45: plus €30 per dag, tot dag 60 (overeenkomst 199120/CO/124).',
-  'econDays.band.above-60': 'Boven 60 dagen: wat na dag 60 geldt, is hier niet uitgewerkt.',
+    'Vanaf dag 45 in de zesdagenweek (38 geplande dagen): plus €30 per dag, tot dag 60 (overeenkomst 199120/CO/124).',
+  'econDays.band.above-60':
+    'Boven 60 dagen in de zesdagenweek (meer dan 50 geplande dagen): wat na dag 60 geldt, is hier niet uitgewerkt.',
   'econDays.periodLine':
     '{first} – {last}: {count} dagen in {weeks} opeenvolgende weken, {days} kalenderdagen',
   'econDays.period.full':
@@ -8027,8 +8120,12 @@ export const pagesNl: PageMessages = {
   'safety.level.advanced': 'Gevorderde opleiding',
   'safety.fiveYears':
     'Deze opleiding wordt minstens om de vijf jaar herhaald, dus Flie vult de laatste dag van vijf jaar in. Pas die aan als het attest iets anders zegt. Welk niveau een taak vraagt, is voor uw preventieadviseur. Flie’s lezing van de regel, niet nagekeken door een specialist.',
+  'safety.firstAidYear':
+    'Hulpverleners volgen elk jaar een bijscholing, of om de twee jaar als uw risicoanalyse en uw preventiedienst dat toelaten (Codex welzijn op het werk, art. I.5-9). Vul de dag in waarop de volgende nodig is.',
+  'safety.basicSafetyWhere':
+    'Op werven waar een veiligheidscoördinator verplicht is, betekent basisveiligheid een VCA-diploma of een gelijkwaardige opleiding bij een door Constructiv erkend centrum. Elders kan minstens acht uur opleiding in het bedrijf volstaan (cao van 12 mei 2022 van paritair comité 124, art. 4 en 5; vrijstellingen in art. 6).',
   'ready.code.diisocyanate-training':
-    '{products} op {site} bevat diisocyanaten en er is geen geldige opleiding diisocyanaten geregistreerd. Alleen wie ermee werkt, heeft de opleiding nodig: kijk het na voor het werk of geef de taak aan iemand die opgeleid is. Flie’s lezing van de regel, niet nagekeken door een specialist.',
+    '{products} op {site} bevat diisocyanaten en er is geen geldige opleiding diisocyanaten geregistreerd. Wie ermee werkt of toezicht houdt op dat werk, heeft de opleiding nodig: kijk het na voor het werk of geef de taak aan iemand die opgeleid is. Flie’s lezing van de regel, niet nagekeken door een specialist.',
   'ready.code.diisocyanates-unknown':
     'niemand registreerde of {products} diisocyanaten bevat. Kijk op het etiket of het veiligheidsinformatieblad en registreer het antwoord.',
   'inspection.item.product-sheet': 'Veiligheidsinformatieblad',
@@ -8044,7 +8141,7 @@ export const pagesNl: PageMessages = {
   'products.diisocyanates.no': 'Nee',
   'products.diisocyanates.unknown': 'Nog niet bekend',
   'products.diisocyanatesHint':
-    'Vaak in PU-schuim, tweecomponentenlijm en coatings. Lees het op het etiket of in rubriek 3 van het blad; Flie leidt niets af uit de naam.',
+    'Vaak in PU-schuim, tweecomponentenlijm en coatings. Lees het op het etiket of in rubriek 3 van het blad; Flie leidt niets af uit de naam. De opleidingsregel geldt vanaf 0,1 gewichtsprocent (REACH, bijlage XVII, punt 74).',
   'products.url': 'Link naar het blad van de leverancier (optioneel)',
   'products.dated': 'Datum op het blad (optioneel)',
   'products.language': 'Taal van het blad',
@@ -8079,7 +8176,7 @@ export const pagesNl: PageMessages = {
   'products.note.unknown':
     'Kijk op het etiket of het diisocyanaten bevat en registreer het antwoord.',
   'products.note.training':
-    'Wie ermee werkt, heeft een opleiding diisocyanaten nodig, geregistreerd in het Dossier.',
+    'Wie ermee werkt of toezicht houdt op dat werk, heeft een opleiding diisocyanaten nodig, geregistreerd in het Dossier.',
   'products.unchecked':
     'Flie controleert geen blad en geeft geen veiligheidsadvies. Wat het over de opleiding zegt, is zijn eigen lezing van de regel, niet nagekeken door een specialist.',
   'products.refused.https':
@@ -8212,7 +8309,7 @@ export const pagesNl: PageMessages = {
   'waste.note.brussels-own':
     'Meer dan 500 kg met eigen vervoer in Brussel: bewaar het traceerbaarheidsdocument. Flie’s lezing van Brudalex, art. 1.5, niet nagekeken door een specialist.',
   'waste.note.flemish-2027':
-    'De Vlaamse lijst van te sorteren afval kan verschillen vanaf 1 januari 2027; Flie heeft alleen de tekst tot en met 2026.',
+    'Vanaf 1 januari 2027 moet u in Vlaanderen ook glaswol, rotswol en bitumineus dakbedekkings- of afdichtingsmateriaal apart sorteren (VLAREMA, art. 4.3.2, 30° tot 32°).',
   'waste.invoice': 'Factuur voor dit afval',
   'waste.invoices': 'Afvalfacturen van deze werf',
   'waste.invoicesHint':
@@ -8368,7 +8465,9 @@ export const pagesNl: PageMessages = {
   'maintenance.facts': 'Het toestel',
   'maintenance.next': 'Wat uit de regels volgt',
   'maintenance.service.no-rule':
-    'Flie heeft geen regel voor ketels op deze werf: alleen de Vlaamse staat in Flie, en die geldt als het gewest van de werf als Vlaanderen genoteerd is.',
+    'Flie heeft geen regel voor ketels op deze werf: het telt alleen dagen als het gewest van de werf als Vlaanderen genoteerd is. Ontbreekt het gewest, noteer het dan bij de werf.',
+  'maintenance.service.brussels':
+    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. Gelezen in de versie van november 2024; Flie telt voor Brussel geen dagen, en latere wijzigingen zijn niet nagekeken.',
   'maintenance.service.unknown':
     'De termijn hangt af van de brandstof en het vermogen, en een ervan is niet genoteerd.',
   'maintenance.service.no-interval':
@@ -8390,6 +8489,12 @@ export const pagesNl: PageMessages = {
     'Om de {months} maanden een lekcontrole. Er is geen controle of installatie genoteerd, dus is de volgende dag niet bekend.',
   'maintenance.leak.recheck':
     'Er is een lek hersteld: gecertificeerd personeel controleert opnieuw uiterlijk op {date}, en niet voor 24 draaiuren.',
+  'maintenance.leak.flanders':
+    'Vlaanderen vraagt meer (VLAREM II, art. 5.16.3.3 en 6.8.1.2) vanaf 5 ton CO₂-equivalent gefluoreerd gas, of 10 ton als het toestel het etiket hermetisch afgesloten draagt. Maatregelen om een lek te vinden en te dichten binnen 14 dagen; niet bijvullen vóór de herstelling en een lekcontrole; een nieuwe controle binnen een maand, maar niet op de dag van de herstelling. Lekverlies hoogstens 5% per kalenderjaar. Meer dan 10% twee jaar na elkaar: buiten bedrijf binnen 12 maanden, en binnen 14 dagen schriftelijk melden aan de afdeling milieuhandhaving. Het koeltechnisch bedrijf waarschuwt de eigenaar schriftelijk als het verlies te hoog is (VLAREL, art. 53/7). Airco boven 70 kW: om de vijf jaar een keuring. Deze Vlaamse teksten verwijzen nog naar de vroegere EU-verordening 517/2014.',
+  'maintenance.leak.brussels':
+    'Brussel heeft eigen controles voor installaties die een milieuvergunning of aangifte nodig hebben, ook met propaan, ammoniak of CO₂ als koelmiddel. Ze kunnen strenger zijn: de gids van Leefmilieu Brussel (februari 2025) noemt elke maand een visuele controle, elk jaar onderhoud en lekcontroles vanaf 3 kg. Die gids legt de regels uit; hij is niet de wet zelf. Kijk in de vergunning en vraag het aan Leefmilieu Brussel.',
+  'maintenance.leak.wallonia':
+    'Wallonië kan meer vragen dan deze EU-verordening. Flie heeft de Waalse regels voor koeling niet: vraag het aan de Waalse administratie.',
   'maintenance.leak.source':
     'Verordening (EU) 2024/573, art. 4 en 5. Registers worden minstens vijf jaar bewaard (art. 7).',
   'maintenance.plan': 'Een werkbon plannen',
@@ -8536,7 +8641,7 @@ export const pagesNl: PageMessages = {
   'sickPay.whyMonth':
     'Met zo’n attest is de termijn één maand vanaf de eerste dag. De veilige dag is de dag voor de maand om is.',
   'sickPay.oneDayNote':
-    'Sinds 1 januari 2026 heeft een werknemer twee keer per kalenderjaar geen attest nodig voor de eerste ziektedag (wet van 3 juli 1978, art. 31). De overeenkomst spreekt nog van drie meldingen per jaar, en of afwezigheden van één dag nog worden terugbetaald, zou in april 2024 worden bekeken. Vraag beide na bij uw dienst.',
+    'Sinds 1 januari 2026 heeft een werknemer twee keer per kalenderjaar geen attest nodig voor de eerste ziektedag (wet van 3 juli 1978, art. 31). Een bedrijf dat op 1 januari minder dan 50 werknemers had, kan daarvan afwijken in een cao of het arbeidsreglement. Wie ziek wordt tijdens zijn jaarlijkse vakantie, heeft altijd een attest nodig (art. 31/2). Wordt iemand binnen acht weken na de vorige ziekte weer ziek, dan is het gewaarborgd loon niet opnieuw verschuldigd, behalve voor wat van de 14 dagen overblijft of als een attest een andere ziekte of een ander ongeval bewijst (art. 52, § 2). De overeenkomst spreekt nog van drie meldingen per jaar, en of afwezigheden van één dag nog worden terugbetaald, zou in april 2024 worden bekeken. Vraag beide na bij uw dienst.',
   'sickPay.sizeBefore':
     'Uw grootteklasse is geregistreerd vanaf {date}, na deze eerste dag. De klasse op de eerste ziektedag telt.',
   'sickPay.safeOver':
@@ -8705,7 +8810,7 @@ export const pagesNl: PageMessages = {
   'partTime.printPeriod': 'Druk het overzicht van deze periode af',
   'partTime.form': 'Papieren document of tijdregistratie?',
   'partTime.formIntro':
-    'Elke afwijking van het rooster moet op een controledocument staan. Een tijdregistratie mag het document vervangen als dit alles klopt. Ga het na met uw adviseur.',
+    'Elke afwijking van het rooster moet op een controledocument staan. Een tijdregistratie mag het document vervangen als dit alles klopt. Sinds 1 januari 2024 kan ook een aanwezigheidsregistratie volgens art. 24 van de programmawet van 26 december 2022 het vervangen, maar alleen als de gegevens in de databank van de RSZ staan. Ga het na met uw adviseur.',
   'partTime.condition.times': 'Het noemt de werknemer en toont per dag begin, einde en pauzes.',
   'partTime.condition.moment': 'Elke registratie gebeurt op het moment zelf.',
   'partTime.condition.consult': 'De werknemer en de inspecteur kunnen het inkijken.',
@@ -8715,6 +8820,8 @@ export const pagesNl: PageMessages = {
     'Voor tijdregistraties is in Flie geen bewaartermijn ingesteld. Stel minstens zes jaar in om boven de wettelijke termijn te blijven.',
   'partTime.keepShort':
     'Flie verwijdert tijdregistraties na {years} jaar. Stel minstens zes jaar in om boven de wettelijke termijn te blijven.',
+  'partTime.keepPlans':
+    'Flie verwijdert oude planningen na {years} jaar en kan de afwijkingen ervan dan niet meer tonen. Stel ook voor planningen minstens zes jaar in, of druk het dossier op tijd af.',
   'partTime.keepLink': 'Open Instellingen',
   'partTime.printBlank': 'Druk een leeg controledocument af',
   'partTime.source':
@@ -8864,6 +8971,8 @@ export const pagesNl: PageMessages = {
   'customerPayments.group.disputed': 'Betwist door de klant',
   'customerPayments.group.overpaid': 'Te veel betaald',
   'customerPayments.group.settled': 'Betaald',
+  'customerPayments.noDayHint':
+    'Een onderneming betaalt binnen 30 dagen na ontvangst van de factuur als jullie niets afspraken, of na de levering of het werk als dat later kwam. Afspreken kan tot 60 dagen (wet van 2 augustus 2002, art. 4).',
   'customerPayments.total': 'Samen {amount}',
   'customerPayments.stillOpen': '{amount} open',
   'customerPayments.over': '{amount} te veel',
@@ -8908,6 +9017,9 @@ export const pagesNl: PageMessages = {
   'customerPayments.letter': 'Tekst van de herinnering',
   'customerPayments.letterHint':
     'Kijk de tekst na en verstuur hem zelf. De termijn rekent met een brief die vandaag gepost wordt. Noteer daarna hierboven dat je de herinnering verstuurde.',
+  'customerPayments.clause': 'Schadebeding in je voorwaarden: bedrag en rente (optioneel)',
+  'customerPayments.clauseHint':
+    'Hebben je voorwaarden een schadebeding, dan is de eerste herinnering aan een particulier pas volledig met het bedrag dat je eist als hij niet op tijd betaalt. Ze noemt ook het werk en de vervaldag: vul aan wat ontbreekt (art. XIX.2, § 3). Art. XIX.4 beperkt het bedrag; vraag bij twijfel je adviseur. Flie bewaart niet wat je hier typt.',
   'customerPayments.letterUnknown':
     'Kies eerst het soort klant. Tot dan volgt de tekst de regels voor een particulier.',
   'customerPayments.letterDisputed':
@@ -8916,7 +9028,7 @@ export const pagesNl: PageMessages = {
   'customerPayments.kept':
     'Betalingen en herinneringen verdwijnen {years} jaar na de factuur en de laatste notitie. De factuur zelf blijft.',
   'customerPayments.source':
-    'Wetboek van economisch recht, art. I.1, 9° en XIX.2. Niet nagekeken door een specialist.',
+    'Wetboek van economisch recht, art. I.1, 9° en XIX.2 tot XIX.4; wet van 2 augustus 2002, art. 4. Niet nagekeken door een specialist.',
   'customerPayments.failed': 'Dat lukte niet. Probeer opnieuw.',
   'customerPayments.error.switched-off': 'Betalingen van klanten staan uit bij Bedrijfskeuzes.',
   'customerPayments.error.stale-version':
@@ -8937,6 +9049,8 @@ export const pagesNl: PageMessages = {
   'customerPayments.doc.reference': 'Je referentie: {reference}',
   'customerPayments.doc.earlier': 'Eerdere herinnering: {days}.',
   'customerPayments.doc.term': 'Je hebt tot en met {day} om te betalen.',
+  'customerPayments.doc.clause':
+    'Betaal je niet binnen die termijn, dan vragen we volgens onze voorwaarden ook: {clause}. Voor het einde van die termijn vragen we geen kosten, rente of vergoeding.',
   'customerPayments.doc.now': 'We vragen je dit bedrag nu te betalen.',
   'customerPayments.doc.account': 'Rekening: {account}, met vermelding van {number}.',
   'customerPayments.doc.noCosts':
@@ -8995,6 +9109,8 @@ export const pagesNl: PageMessages = {
   'toPay.group.no-day': 'Zonder vervaldag',
   'toPay.group.credit': 'Creditnota’s om te verrekenen',
   'toPay.group.settled': 'Betaald',
+  'toPay.noDayHint':
+    'Geen afspraak over de betaling? Tussen ondernemingen betaal je dan binnen 30 dagen na ontvangst van de factuur, of na de levering of het werk als dat later kwam. Betaal je later, dan kan de leverancier rente en € 40 vragen, ook zonder aanmaning (wet van 2 augustus 2002, art. 4 tot 6).',
   'toPay.total': 'Samen {amount}',
   'toPay.stillOpen': '{amount} open',
   'toPay.gross': '{amount} met btw',
@@ -9060,6 +9176,8 @@ export const pagesNl: PageMessages = {
   'bankruptcy.kind.work': 'Werk zonder factuur',
   'bankruptcy.kind.material': 'Materiaal van ons op de werf',
   'bankruptcy.kind.other': 'Iets anders',
+  'bankruptcy.ownGoods':
+    'Is dit materiaal nog van jou? Met een aangifte krijg je het niet terug. Een rechtsvordering om het terug te vorderen moet ingesteld zijn voor de curator het eerste proces-verbaal van verificatie van de schuldvorderingen neerlegt, anders vervalt dat recht (art. XX.194). Die dag staat in het vonnis en kan kort na de aangifte vallen. Bel nu je advocaat.',
   'bankruptcy.description': 'Omschrijving',
   'bankruptcy.amount': 'Bedrag in euro',
   'bankruptcy.removeLine': 'Regel verwijderen',
@@ -9087,15 +9205,22 @@ export const pagesNl: PageMessages = {
   'bankruptcy.totalWithout': 'Samen {amount}, regels zonder bedrag: {count}',
   'bankruptcy.noAmount': 'nog geen bedrag',
   'bankruptcy.late':
-    'Een late aangifte deelt alleen nog in wat niet verdeeld is, op eigen kosten. Dat recht eindigt één jaar na het vonnis, rond {day}. Bel je advocaat.',
+    'Een late aangifte deelt alleen nog in wat niet verdeeld is, op eigen kosten. Dat recht eindigt zodra de schuldeisers opgeroepen worden voor de slotvergadering, en in de regel ten laatste één jaar na het vonnis, rond {day}. Bel je advocaat nu.',
   'bankruptcy.lateOver':
-    'Eén jaar na het vonnis eindigt het recht op een late aangifte. Dat was rond {day}. Bel je advocaat.',
+    'Eén jaar na het vonnis eindigt in de regel het recht op een late aangifte. Dat was rond {day}. Er zijn enkele uitzonderingen, bijvoorbeeld als een andere rechtbank over je vordering besliste. Bel je advocaat.',
   'bankruptcy.source':
-    'Wetboek van economisch recht, art. XX.155, § 1 en XX.165, § 1. Niet nagekeken door een specialist.',
+    'Wetboek van economisch recht, art. XX.155, § 1, XX.156, XX.165, tweede tot vierde lid, en XX.194. Niet nagekeken door een specialist.',
+  'bankruptcy.vat':
+    'Btw op een factuur die je klant niet meer betaalt, kun je soms terugvragen. Bij een faillissement ontstaat dat recht op de dag van het vonnis (koninklijk besluit nr. 4, art. 3). Vraag je boekhouder wat je daarvoor moet doen.',
   'bankruptcy.doc.title': 'Schuldvordering in het faillissement van {name}',
   'bankruptcy.doc.creditor': 'Schuldeiser',
+  'bankruptcy.doc.ownNumber': 'Ondernemingsnummer van de schuldeiser',
+  'bankruptcy.doc.partyNumber': 'Ondernemingsnummer van de gefailleerde',
+  'bankruptcy.doc.toComplete': '[aan te vullen]',
   'bankruptcy.doc.attach':
     'Voeg bij de aangifte: de facturen, de bestelling of offerte, en bewijs van het werk en de leveringen.',
+  'bankruptcy.doc.state':
+    'Vermeld in de aangifte ook je zetel of woonplaats, en elk voorrecht, elke hypotheek of zekerheid. Zonder die gegevens kan de curator de vordering verwerpen of als gewone vordering behandelen (art. XX.156). Staat een particulier persoonlijk borg, noem dan naam en adres in de aangifte of binnen drie maanden na het vonnis, anders is die bevrijd.',
   'bankruptcy.failed': 'Dat lukte niet. Kijk de velden na en probeer opnieuw.',
   'bankruptcy.error.switched-off': 'Dossiers bij een faillissement staan uit bij Bedrijfskeuzes.',
   'bankruptcy.error.stale-version':
@@ -9142,7 +9267,7 @@ export const pagesNl: PageMessages = {
   'acceptance.guaranteeHint': 'Neem die over uit het contract. Flie raadt ze niet.',
   'acceptance.follows': 'Wat daaruit volgt',
   'acceptance.law':
-    'Bronnen: oud Burgerlijk Wetboek, art. 1792 en 2270; Burgerlijk Wetboek, art. 7.4.56 en 7.4.57, voor contracten vanaf 1 september 2027; wet-Breyne, art. 9. Advies, niet nagekeken door een specialist.',
+    'Bronnen: oud Burgerlijk Wetboek, art. 1792 en 2270; Burgerlijk Wetboek, art. 7.4.56 en 7.4.57, voor contracten vanaf 1 september 2027; voor overheidsopdrachten het koninklijk besluit van 14 januari 2013, art. 84; wet-Breyne, art. 9. Advies, niet nagekeken door een specialist.',
   'acceptance.paper': 'Verslag van oplevering',
   'acceptance.paperHint':
     'Druk het af, vul het in op de werf en teken het met de klant. De open opleverpunten van het project staan erop.',
@@ -9161,6 +9286,10 @@ export const pagesNl: PageMessages = {
     'Tot {until}, geteld vanaf {from} op {start}. Het oud Burgerlijk Wetboek zegt niet vanaf welke oplevering: vraag het je adviseur.',
   'acceptance.ten.new':
     'Gebreken die blijken tot {until}, geteld vanaf {from} op {start}. Een vordering kan tot {claim}.',
+  'acceptance.ten.public':
+    'Tot {until}, geteld vanaf de voorlopige oplevering op {start}, als het koninklijk besluit van 14 januari 2013 geldt (art. 84, § 2) en je opdrachtdocumenten niets anders bepalen.',
+  'acceptance.ten.publicNew':
+    'Het nieuwe Burgerlijk Wetboek telt vanaf de definitieve oplevering, het koninklijk besluit vanaf de voorlopige. Vraag je adviseur welke dag telt.',
   'acceptance.ten.from.provisional': 'de voorlopige oplevering',
   'acceptance.ten.from.final': 'de definitieve oplevering',
   'acceptance.ten.from.single': 'de oplevering',
@@ -9311,7 +9440,7 @@ export const pagesNl: PageMessages = {
   'held.rule.contract': 'Zoals het contract zegt',
   'held.rule.breyne': 'Wet-Breyne: de helft bij elke oplevering',
   'held.ruleHint':
-    'De Breyne-regel is voor een erkende aannemer die een woning bouwt of verkoopt aan een particulier.',
+    'Voor een aannemer die voor deze werken aan de erkenningseisen voldoet en een woning bouwt of verkoopt aan een particulier (wet-Breyne, art. 12). Anders geldt een voltooiingswaarborg.',
   'held.condition': 'Voorwaarde in het contract',
   'held.conditionHint': 'Bijvoorbeeld: de helft bij de voorlopige oplevering.',
   'held.conditionIs': 'Voorwaarde: {text}',
@@ -9355,7 +9484,7 @@ export const pagesNl: PageMessages = {
   'held.doc.ask.final':
     'De definitieve oplevering vond plaats op {date}. We vragen je {amount} van de waarborg vrij te geven.',
   'held.doc.breyne':
-    'Volgens artikel 3 van het koninklijk besluit van 21 oktober 1971 doe je dat binnen vijftien dagen na deze aanvraag.',
+    'Volgens artikel 3 van het koninklijk besluit van 21 oktober 1971 geef je deze vrijgave door aan de Deposito- en Consignatiekas binnen vijftien dagen na deze aanvraag.',
   'held.doc.contract': 'Het contract zegt: {text}',
   'contracts.title': 'Onderhoudscontracten',
   'contracts.hint':
@@ -9370,7 +9499,8 @@ export const pagesNl: PageMessages = {
   'contracts.reference': 'Contractnummer',
   'contracts.customer': 'Klant',
   'contracts.kind': 'Soort klant',
-  'contracts.kindHint': 'De regels over stilzwijgende verlenging beschermen consumenten.',
+  'contracts.kindHint':
+    'De regels over herinnering en opzegging van art. VI.91 (Wetboek van economisch recht) beschermen consumenten. Tussen ondernemingen wordt een beding dat stilzwijgend verlengt zonder redelijke opzegtermijn vermoed onrechtmatig te zijn (art. VI.91/5, 2°). Vraag voor een vereniging van mede-eigenaars uw adviseur welke regels gelden.',
   'contracts.kind.consumer': 'Consument',
   'contracts.kind.business': 'Onderneming',
   'contracts.startsOn': 'Begint op',
@@ -9799,14 +9929,14 @@ export const pagesNl: PageMessages = {
   'officeRecords.error.too-late': 'Die achttiende verjaardag ligt te ver weg. Kijk het jaar na.',
   'sickList.title': 'Ziektebriefjes en terugbetaling per werknemer',
   'sickList.intro':
-    'Welk briefje nog naar de compensatiekas moet, en wat er al terugbetaald is. Alleen beheerders zien deze lijst, en elke keer dat iemand ze opent wordt vastgelegd.',
+    'Welk briefje nog naar de patronale vereveningsdienst moet, en wat er al terugbetaald is. Alleen beheerders zien deze lijst, en elke keer dat iemand ze opent wordt vastgelegd.',
   'sickList.open': 'Open de lijst',
   'sickList.only':
     'Dit zijn gezondheidsgegevens. Flie vraagt geen ziekte, duur, arts of bedrag. Zet die ook nergens anders in Flie.',
   'sickList.add': 'Een briefje toevoegen',
   'sickList.change': 'Een lijn wijzigen',
   'sickList.firstHint':
-    'Een verlenging is een nieuwe lijn, met de eerste dag van het nieuwe briefje.',
+    'Een verlenging is een nieuwe lijn, met de eerste dag van het nieuwe briefje. Wordt iemand binnen acht weken na de vorige ziekte weer ziek, dan is het gewaarborgd loon niet opnieuw verschuldigd, behalve voor wat van de 14 dagen overblijft of als een briefje een andere ziekte of een ander ongeval bewijst.',
   'sickList.kind': 'Soort briefje',
   'sickList.sentOn': 'Verstuurd op',
   'sickList.confirmedOn': 'Ontvangst bevestigd op',
@@ -9824,12 +9954,13 @@ export const pagesNl: PageMessages = {
   'sickList.next.safeOver':
     'De veilige dag ({safe}) is voorbij. Verstuur het meteen, ten laatste {latest}.',
   'sickList.next.latestOver':
-    'De laatste dag ({latest}) is voorbij. Vraag je compensatiekas of het nog kan.',
+    'De laatste dag ({latest}) is voorbij. Vraag je patronale vereveningsdienst of het nog kan.',
   'sickList.next.confirm': 'Verstuurd op {date}. Wacht op de bevestiging van ontvangst.',
   'sickList.next.refund': 'Ontvangst bevestigd op {date}. Wacht op de terugbetaling.',
-  'sickList.oneDay': 'Eén dag zonder briefje: {count} van {most} in {year}.',
+  'sickList.oneDay':
+    'Eén dag zonder briefje: {count} van {most} in {year}. Flie telt alleen wat hier zo is vastgelegd.',
   'sickList.oneDayMore':
-    'Eén dag zonder briefje: al {count} in {year}. De wet laat er {most} per jaar toe; vraag je compensatiekas wat dit betekent.',
+    'Eén dag zonder briefje: al {count} in {year}. De wet laat er {most} per jaar toe. Een bedrijf dat op 1 januari minder dan 50 werknemers had, kan daarvan afwijken in een cao of het arbeidsreglement. Vraag je patronale vereveningsdienst wat dit betekent.',
   'sickList.reminder': 'Ziektebriefjes nog te versturen: {count}. Het eerste is veilig tot {date}.',
   'sickList.source':
     'Cao PC 124 van 20 april 2023 (179607/CO/124), art. 6; wet van 3 juli 1978, art. 31. De cao zegt niet wat een werkdag is, daarom staan er twee dagen. Niet nagekeken door een specialist.',
@@ -9917,8 +10048,14 @@ export const pagesNl: PageMessages = {
     'Deze opleiding loopt na 31 december 2026. Vraag Constructiv of de terugbetaling dan nog bestaat.',
   'trainings.remark.winter-dates': 'Een winteropleiding valt tussen 1 december en 31 maart.',
   'trainings.remark.no-proof': 'Er staat niet waar het aanwezigheidsbewijs ligt.',
-  'trainings.remark.too-short': 'Minder dan 4 uur, en dan is er geen terugbetaling: {names}.',
-  'trainings.remark.over-most': 'Meer dan 140 uur tussen 1 september en 31 augustus: {names}.',
+  'trainings.remark.too-short':
+    'Minder dan 4 uur: {names}. Dan is er meestal geen terugbetaling. Uitzonderingen: een digitale opleiding vanaf 2 uur, en een opleiding van minstens 8 uur in delen van minstens 2 uur (cao, art. 20, 28 en 34).',
+  'trainings.remark.over-most':
+    'Meer dan 140 uur op weekdagen en in het bedrijf, tussen 1 september en 31 augustus: {names}.',
+  'trainings.remark.over-winter':
+    'Meer dan 160 uur winteropleiding in deze winter; Constructiv betaalt er hoogstens 160: {names}.',
+  'trainings.remark.over-evening':
+    'Meer dan 40 uur avondopleiding tussen 1 september en 31 augustus; Constructiv betaalt er hoogstens 40: {names}.',
   'trainings.printClaim': 'Druk de lijst voor de aanvraag af',
   'trainings.printClaimOne': 'Druk de lijst voor de aanvraag van {title} af',
   'trainings.claimTitle': 'Opleiding: lijst voor de terugbetaling',
@@ -9934,7 +10071,7 @@ export const pagesNl: PageMessages = {
     'Opleidingsdagen: {days}. Uren: {hours}, waarvan formeel {formal} en informeel {informal}.',
   'trainings.yearEmpty': 'Geen opleidingsuren in dit jaar.',
   'trainings.days':
-    'Flie telt 8 uur als een dag. Heeft je bedrijf minstens 20 werknemers, dan heeft een voltijdse werknemer recht op 5 dagen per jaar; met 10 tot 19 werknemers is dat 1 dag. Vraag je sociaal secretariaat wat voor jou geldt.',
+    'Flie telt 8 uur als een dag. Heeft je bedrijf minstens 20 werknemers, dan heeft een voltijdse arbeider van PC 124 recht op 3 opleidingsdagen in 2026, 3,5 in 2027, 4 in 2028, 4,5 in 2029 en 5 vanaf 2030 (cao van 26 juni 2023, art. 17). Wie deeltijds of maar een deel van het jaar werkt, heeft recht op minder. Met 10 tot 19 werknemers is het 1 dag. Vraag je sociaal secretariaat wat voor jou en voor je bedienden geldt.',
   'trainings.plan': 'Ontwerp van het jaarplan',
   'trainings.planIntro':
     'Vanaf 20 werknemers maakt een bedrijf elk jaar ten laatste op 31 maart een opleidingsplan, met advies van de ondernemingsraad of de vakbondsafvaardiging, of anders van de werknemers. Het ontwerp noemt aantallen, geen namen.',
@@ -9944,7 +10081,7 @@ export const pagesNl: PageMessages = {
   'trainings.planAdvice': 'Advies gevraagd aan, en op:',
   'trainings.planNote': 'Ontwerp gemaakt met Flie. Vul de lege plaatsen in en laat het nakijken.',
   'trainings.source':
-    'Cao PC 124 van 26 juni 2023, art. 20, 21, 36 en 38; de sites van Constructiv en FOD Werkgelegenheid, gelezen op 24 december 2026. Tot wanneer je de terugbetaling kan vragen, is niet gevonden. Niet nagekeken door een specialist.',
+    'Cao PC 124 van 26 juni 2023, art. 17, 20, 21, 28, 34, 36, 38, 41 en 43; de sites van Constructiv en FOD Werkgelegenheid, gelezen op 24 december 2026. Constructiv betaalt niet zolang je bedrijf er schulden heeft. Het tarief van €25 geldt alleen als de uren onder het minimum voor betaald educatief verlof blijven (art. 38). Voor een avond- of zaterdagopleiding moet de arbeider ook recht hebben op de premie: de hele opleiding met succes afronden, en ’s avonds minstens 4 uur per keer (cao 181720, art. 5 en 7). Leg het opleidingsplan eerst voor aan de vakbondsafvaardiging; zonder afvaardiging krijgt elke arbeider het ontwerp en 10 werkdagen voor opmerkingen (cao 181722). Tot wanneer je de terugbetaling kan vragen, is niet gevonden. Niet nagekeken door een specialist.',
   'apprentices.title': 'Leerlingen en jonge werknemers',
   'apprentices.intro':
     'Leg vast wie begeleidt, wanneer er school is en hoelang de overeenkomst loopt. De planning zegt het dan als er iets niet klopt.',
@@ -9972,13 +10109,13 @@ export const pagesNl: PageMessages = {
   'apprentices.endsSoon': 'De overeenkomst eindigt op {date}. Spreek af wat er daarna komt.',
   'apprentices.know': 'Goed om te weten',
   'apprentices.know.minor':
-    'Onder 18 jaar: hoogstens 8 uur per dag en 40 uur per week, geen werk op zondag of tussen 20 en 6 uur, 12 uur rust tussen twee dagen, en naast de zondag nog een rustdag. Na 4,5 uur werk is er een pauze. Er bestaan uitzonderingen.',
+    'Onder 18 jaar: hoogstens 8 uur per dag en 40 uur per week, geen werk op zondag, op een feestdag of tussen 20 en 6 uur, 12 uur rust tussen twee dagen, en naast de zondag ook de zaterdag of de maandag vrij. Na 4,5 uur werk is er een pauze. Er bestaan uitzonderingen. Bij alternerend leren tellen ook de uren op school of in het opleidingscentrum mee; Flie telt die niet op.',
   'apprentices.know.danger':
     'Gevaarlijk werk is voor jongeren in de regel verboden, met uitzonderingen onder voorwaarden. Vraag je preventieadviseur welk werk mag.',
   'apprentices.know.mentor':
     'In Vlaanderen vraagt de erkenning een begeleider van minstens 25 jaar (23 met bewijs van bekwaamheid) met vijf jaar ervaring, een blanco uittreksel uit het strafregister en een mentoropleiding. Flie bewaart die gegevens niet.',
   'apprentices.know.regions':
-    'De erkenningsregels van Wallonië en Brussel zijn niet gelezen. Vraag ze aan IFAPME of efp.',
+    'Franstalige alternerende opleiding (Wallonië en Brussel): volgens een officiële gids van 2017 moet het bedrijf het beroep echt uitoefenen, ingeschreven zijn in de Kruispuntbank van Ondernemingen, in orde zijn met zijn sociale en fiscale plichten, in het voorbije jaar geen erkenning verloren of geweigerd gekregen hebben, en een mentor aanduiden. Bij risicovol materiaal of werk buiten het bedrijf begeleidt een mentor hoogstens twee leerlingen tegelijk. Dit kan veranderd zijn: vraag het aan IFAPME of efp.',
   'apprentices.planNote': 'Dit is een hulp. Je kan de planning gewoon publiceren.',
   'apprentices.note.outside': '{name}: gepland buiten de overeenkomst op {dates}.',
   'apprentices.note.school-day': '{name}: gepland op een schooldag: {dates}.',
@@ -9988,6 +10125,9 @@ export const pagesNl: PageMessages = {
   'apprentices.note.day-hours': '{name}, minderjarig: meer dan 8 uur werk op {dates}.',
   'apprentices.note.week-hours': '{name}, minderjarig: meer dan 40 uur deze week, vanaf {dates}.',
   'apprentices.note.sunday': '{name}, minderjarig: gepland op zondag {dates}.',
+  'apprentices.note.holiday': '{name}, minderjarig: gepland op een feestdag: {dates}.',
+  'apprentices.note.saturday':
+    '{name}, minderjarig: gepland op zaterdag {dates}. Dan moet de maandag erna vrij zijn.',
   'apprentices.note.night': '{name}, minderjarig: gepland vóór 6 uur of na 20 uur op {dates}.',
   'apprentices.note.rest': '{name}, minderjarig: minder dan 12 uur rust vóór {dates}.',
   'apprentices.source':
@@ -10100,15 +10240,17 @@ export const pagesNl: PageMessages = {
     'Uit de uren die in Flie staan. Dit bewijst niet dat het tijdsysteem voldoet aan de flexi-jobwet.',
   'flexiJobs.know': 'Goed om te weten',
   'flexiJobs.sector':
-    'De bouwsector sprak af dat bouwwerk op een werf niet kan met een flexi-job, behalve voor gepensioneerden met een basisveiligheidsopleiding. Dat loopt tot 30 juni 2027. Flie vond geen besluit dat dit voor elk bedrijf bindend maakt.',
+    'De bouwsector sprak af dat bouwwerk op een werf niet kan met een flexi-job, behalve voor gepensioneerden met een basisveiligheidsopleiding. Dat loopt tot 30 juni 2027. De afspraak bindt de leden van de organisaties die ze ondertekenden. Sinds ongeveer 1 december 2026 bindt ze in principe ook de andere bedrijven van PC 124, tenzij een schriftelijk individueel contract ervan afwijkt. Flie vond geen besluit dat dit voor elk bedrijf bindend maakt: vraag het je adviseur als je ervan wil afwijken.',
   'flexiJobs.ended':
     'De sectorcao over flexi-jobs die Flie kent, liep tot 30 juni 2027. Vraag je adviseur wat nu geldt.',
   'flexiJobs.know.record':
-    'De wet vraagt een systeem dat van elke flexi-jobber het juiste begin en einde registreert. Zonder dat wordt voltijds werk vermoed. Vraag je sociaal secretariaat of de tijdregistratie van Flie volstaat.',
+    'De wet vraagt een elektronisch systeem dat van elke flexi-jobber het juiste begin en einde registreert; een lijst op papier volstaat niet. Wordt iemand zonder dat systeem aan het werk aangetroffen, dan wordt voor dat kwartaal voltijds werk vermoed, tenzij je het tegendeel bewijst. Vraag je sociaal secretariaat of de tijdregistratie van Flie volstaat.',
+  'flexiJobs.know.sector':
+    'De sectorcao vraagt ook dat je de vakbondsafvaardiging informeert als die er is, en geeft flexi-jobbers geen maaltijdcheques en geen zegels van de sector (art. 5 tot 7).',
   'flexiJobs.know.person':
     'Het contract, de Dimona-aangifte, het loon en de controle van de andere job doe je zelf.',
   'flexiJobs.source':
-    'Wet van 16 november 2015, art. 6, 12, 24 en 25; wet van 28 juni 2026, art. 5; cao PC 124 van 15 oktober 2026 (202768/CO/124). Niet nagekeken door een specialist.',
+    'Wet van 16 november 2015, art. 6, 12, 24 en 25; wet van 28 juni 2026, art. 5 en 9; wet van 5 december 1968, art. 19 en 26; cao PC 124 van 15 oktober 2026 (202768/CO/124). Niet nagekeken door een specialist.',
   'studentWork.title': 'Studentencontracten',
   'studentWork.intro':
     'Zie of het contract op tijd was, hoeveel aangegeven uren op zijn en wat een zaterdag vraagt.',
@@ -10141,11 +10283,11 @@ export const pagesNl: PageMessages = {
   'studentWork.know.year':
     'Dit telt alleen de uren bij jouw bedrijf. Het attest van de student zelf toont hoeveel van de 650 uren per jaar nog over zijn.',
   'studentWork.know.saturday':
-    'Op zaterdag vraagt de sector een brief aan de voorzitter van het paritair comité en een getekend risicogesprek vóór het eerste werk. Geen zaterdagwerk als er economische werkloosheid is in die week of de week erna.',
+    'Op zaterdag vraagt de sector een brief aan de voorzitter van het paritair comité, met een kopie voor de vakbondsafvaardiging als die er is, en een getekend risicogesprek vóór het allereerste werk van de student. De student volgt de basisveiligheidsopleiding binnen 5 werkdagen; ook het koninklijk besluit van 7 april 2023 over die opleiding geldt. Geen zaterdagwerk als er economische werkloosheid is in die week of de week erna.',
   'studentWork.know.person':
     'Het contract, de Dimona-aangifte, de brief en de controle van het attest doe je zelf. Vul nergens een geboortedatum of school in.',
   'studentWork.source':
-    'Wet van 3 juli 1978, art. 123; koninklijk besluit van 28 november 1969, art. 17bis; cao PC 124 van 11 september 2014, art. 4, 6 en 7. Niet nagekeken door een specialist.',
+    'Wet van 3 juli 1978, art. 123; koninklijk besluit van 28 november 1969, art. 17bis; cao PC 124 van 11 september 2014, art. 4, 6 en 7, en van 26 juni 2023, art. 6 en 7. Niet nagekeken door een specialist.',
   'studentWork.planNote': 'Dit is een hulp. Je kan de planning gewoon publiceren.',
   'studentWork.plan.contract-missing':
     '{name}: geen studentencontract vastgelegd, gepland op {dates}.',
@@ -10154,7 +10296,7 @@ export const pagesNl: PageMessages = {
   'studentWork.plan.saturday-letter':
     '{name}, zaterdag {dates}: geen brief aan de voorzitter van het paritair comité vastgelegd.',
   'studentWork.plan.saturday-risk-talk':
-    '{name}, zaterdag {dates}: geen getekend risicogesprek vastgelegd.',
+    '{name}, zaterdag {dates}: geen getekend risicogesprek van vóór het eerste werk vastgelegd.',
   'studentWork.plan.saturday-safety':
     '{name}, zaterdag {dates}: geen geldige basisveiligheidsopleiding gezien.',
   'studentWork.plan.saturday-unemployment':
@@ -10171,7 +10313,8 @@ export const pagesNl: PageMessages = {
   'workerRequests.receivedOn': 'Ontvangen op',
   'workerRequests.postedOn': 'Aangetekende brief gepost op',
   'workerRequests.size': 'Hoeveel werknemers heeft je bedrijf?',
-  'workerRequests.sizeHint': 'De dag hangt ervan af. Weet je het niet, dan staan beide dagen er.',
+  'workerRequests.sizeHint':
+    'De dag hangt ervan af. Tel voor tijdskrediet de werknemers op 30 juni van het jaar vóór de brief. Weet je het niet, dan staan beide dagen er.',
   'workerRequests.size.unknown': 'Niet bekend',
   'workerRequests.size.up-to-10': '10 of minder',
   'workerRequests.size.11-to-19': '11 tot 19',
@@ -10201,24 +10344,26 @@ export const pagesNl: PageMessages = {
   'workerRequests.rule.predictable-small':
     'Als je minder dan 20 werknemers hebt: twee maanden na ontvangst.',
   'workerRequests.rule.dismissal':
-    'Met een aangetekende brief: twee maanden vanaf de derde werkdag na het posten. Flie telt maandag tot en met zaterdag zonder feestdagen.',
+    'Met een aangetekende brief: twee maanden vanaf de derde werkdag na het posten. Flie telt maandag tot en met zaterdag zonder feestdagen. Wacht niet tot de laatste dag: de telling kan een dag verschillen.',
   'workerRequests.askAdviser':
-    'Vraag nu aan je adviseur of de antwoorddag van cao nr. 109 geldt. Vink het hier aan zodra dat bevestigd is; dan toont Flie de dag.',
+    'Deze dag telt als cao nr. 109 voor deze werknemer geldt. Vraag het nu aan je adviseur en vink het hier aan zodra dat bevestigd is.',
   'workerRequests.know': 'Goed om te weten',
   'workerRequests.know.motive':
     'Vul niet in waarom iemand iets vraagt of waarom iemand is ontslagen. Flie heeft daar geen plaats voor, ook niet voor een scan.',
   'workerRequests.know.credit':
     'Flie toont geen aantal maanden tijdskrediet: de sectorcao daarover eindigt op 31 december 2026 en er is geen latere gevonden.',
+  'workerRequests.know.share':
+    'Neemt meer dan 5% van de werknemers tegelijk tijdskrediet, of geldt een andere grens van de sector of je bedrijf? Dan geldt een volgorde van voorrang, en laat je de werknemers op het einde van de maand weten vanaf welke dag ze kunnen beginnen (cao nr. 103, art. 16 en 20). Voor sommige werknemers van 55 jaar of ouder met een sleutelfunctie kan het begin tot 12 maanden worden uitgesteld, met redenen (art. 15).',
   'workerRequests.know.dismissal':
-    'Niet op tijd antwoorden over een ontslag kan twee weken loon kosten.',
+    'Niet op tijd antwoorden over een ontslag kan twee weken loon kosten. Cao nr. 109 geldt niet voor iedereen: bijvoorbeeld niet voor de eerste zes maanden werk, uitzendarbeid of studentencontracten (art. 2).',
+  'workerRequests.know.agency':
+    'Ook een uitzendkracht kan je bedrijf om voorspelbaarder werk vragen: na zes maanden, en één keer per twaalf maanden (wet van 7 oktober 2022, art. 23).',
   'workerRequests.know.other':
     'Ouderschapsverlof, palliatief verlof en ander zorgverlof hebben eigen regels die Flie niet kent. Vraag het je sociaal secretariaat.',
   'workerRequests.source':
-    'Cao nr. 103, art. 11 en 14 (een oudere gecoördineerde tekst); wet van 7 oktober 2022, art. 23; cao nr. 109, art. 5 tot 7. Niet nagekeken door een specialist.',
+    'Cao nr. 103, art. 11, 14 tot 16 en 20 (een oudere gecoördineerde tekst); wet van 7 oktober 2022, art. 23; cao nr. 109, art. 2 en 5 tot 7. Niet nagekeken door een specialist.',
   'workerRequests.reminder':
     'Schriftelijke vragen van werknemers nog te beantwoorden: {count}. De eerste dag is {date}.',
-  'workerRequests.reminderNoDate':
-    'Schriftelijke vragen van werknemers nog te beantwoorden: {count}. Vraag je adviseur tegen welke dag.',
   'workerRequests.open': 'Open de vragen',
   'choices.flexiJobs.title': 'Flexi-jobbers',
   'choices.flexiJobs.question':
@@ -10247,29 +10392,34 @@ export const pagesNl: PageMessages = {
   'choices.workerRequests.law':
     'Tijdskrediet, voorspelbaarder werk en de redenen van een ontslag hebben elk een eigen antwoorddag (cao’s nr. 103 en 109; wet van 7 oktober 2022).',
   'choices.workerRequests.link': 'Open de schriftelijke vragen',
-  'contract.fact.urgentRepair': 'Dringende herstelling waarvoor de klant u liet komen',
+  'contract.fact.urgentRepair':
+    'Dringende herstelling of dringend onderhoud waarvoor de klant u liet komen',
   'contract.hint.urgentRepair':
-    'Voor zo’n herstelling is er geen herroepingsrecht (Wetboek van economisch recht, art. VI.73, 8°). Voor ander werk dat bij hetzelfde bezoek besteld wordt, blijft het bestaan. Flie beoordeelt niet wat dringend is.',
+    'Voor zulk werk is er geen herroepingsrecht (Wetboek van economisch recht, art. VI.73, 8°). Voor ander werk van hetzelfde bezoek, en voor andere goederen dan de nodige onderdelen, blijft het bestaan. Flie beoordeelt niet wat dringend is.',
   'contract.fact.withdrawalInfoOn': 'Herroepingsinformatie overhandigd op',
   'contract.fact.earlyStartAskedOn': 'Klant vroeg schriftelijk om vroeger te starten op',
   'contract.fact.withdrawnOn': 'Klant meldde de herroeping op',
   'contract.fact.donePercent': 'Deel van het werk dat die dag klaar was (%)',
   'contract.hint.donePercent':
-    'Uw eigen schatting, vergeleken met de hele overeenkomst. Bewaar wat het aantoont, zoals foto’s en uren.',
+    'Uw eigen schatting, vergeleken met de hele overeenkomst. Bewaar wat het aantoont, zoals foto’s en uren. Begon het werk vóór de vraag van de klant? Vraag uw adviseur of dat deel meetelt.',
   'contract.note.withdrawal-urgent':
-    'Geregistreerd als dringende herstelling waarvoor de klant u liet komen: geen herroepingsrecht voor die herstelling. Ander werk dat bij hetzelfde bezoek besteld is, houdt dat recht.',
+    'Geregistreerd als dringende herstelling of dringend onderhoud waarvoor de klant u liet komen: geen herroepingsrecht voor dat werk. Voor ander werk van hetzelfde bezoek, en voor andere goederen dan de nodige onderdelen, blijft dat recht.',
   'contract.note.withdrawal-urgent-ask':
-    'Vraag uw adviseur of dit een dringende herstelling is. Behandel het tot dan als werk waarvoor de klant kan herroepen.',
+    'Vraag uw adviseur of dit een dringende herstelling of dringend onderhoud is. Behandel het tot dan als werk waarvoor de klant kan herroepen.',
   'contract.note.info-missing':
     'Er is geen dag geregistreerd voor de herroepingsinformatie. Kreeg de klant ze niet, dan kan die herroepen tot {until}, of tot 14 dagen nadat u ze overhandigt.',
   'contract.note.early-ask':
     'Wilt u starten voor het einde van {date}, laat de klant dat dan eerst schriftelijk vragen. Zonder die vraag betaalt een klant die herroept niets voor het uitgevoerde werk.',
   'contract.note.early-asked':
     'De klant vroeg op {asked} om te starten voor de termijn afloopt. Bewaar het getekende blad bij de overeenkomst.',
+  'contract.note.early-asked-uninformed':
+    'De klant vroeg op {asked} om te starten voor de termijn afloopt, maar er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor het werk binnen de termijn.',
   'contract.note.withdrawn':
     'De klant heeft herroepen op {date}. Betaal wat u ontving terug tegen {due}. Het blad hieronder berekent het deel voor het uitgevoerde werk.',
+  'contract.note.withdrawn-done':
+    'De klant heeft herroepen op {date}, toen het werk volledig klaar was na de eigen vraag om vroeger te starten. Het herroepingsrecht kan dan geëindigd zijn (art. VI.73, 1°). Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
   'contract.note.withdrawn-late':
-    'De herroeping van {date} kwam na de laatste dag. Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
+    'U vernam de herroeping op {date}, na de laatste dag. Een klant die ze verstuurde voor de termijn afliep, is op tijd (art. VI.69, § 2). Vraag raad aan uw adviseur voor u weigert of terugbetaalt.',
   'early.title': 'Starten terwijl de klant kan herroepen',
   'early.hint':
     'Druk dit blad af en laat de klant het samen met de overeenkomst tekenen, voor het werk start. Noteer daarna de dag bij de controles hierboven.',
@@ -10277,10 +10427,14 @@ export const pagesNl: PageMessages = {
   'early.open': 'Offerte openen',
   'early.planLine':
     '{site}, {days}: de klant kan herroepen tot {until} en er is geen schriftelijke vraag om te starten geregistreerd.',
+  'early.planLine.information':
+    '{site}, {days}: de klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk, ook na de vraag om vroeger te starten.',
   'early.planNote':
     'U kunt deze dagen plannen en werken. Herroept de klant zonder schriftelijk om de vroege start te hebben gevraagd, dan betaalt die niets voor dat werk. Het blad om te tekenen staat bij de offerte.',
   'ready.code.early-start':
     'De klant kan herroepen tot {until} en heeft niet schriftelijk gevraagd om te starten. Druk de vraag af (Wetboek van economisch recht, art. VI.65, § 2). Niet nagekeken door een specialist.',
+  'ready.code.early-start-uninformed':
+    'De klant kan herroepen tot {until} of later, en er is geen dag geregistreerd voor de herroepingsinformatie. Zonder die informatie betaalt een klant die herroept niets voor dit werk (Wetboek van economisch recht, art. VI.71, § 4). Niet nagekeken door een specialist.',
   'early.source':
     'Wetboek van economisch recht, art. VI.65, § 2, en VI.68 tot VI.73. Voor deze vraag bestaat geen officieel model en geen specialist heeft de tekst nagekeken.',
   'early.paper.title': 'Vraag om te starten tijdens de herroepingstermijn',
@@ -10297,6 +10451,10 @@ export const pagesNl: PageMessages = {
   'early.sheet.withdrawn': 'De klant meldde de herroeping aan de onderneming op {date}.',
   'early.sheet.refund':
     'Betaal terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
+  'early.sheet.doubt.late':
+    'Het bedrijf vernam dit na de laatste dag. Vraag eerst uw adviseur of de herroeping nog geldt. Zo ja, betaal dan terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
+  'early.sheet.doubt.done':
+    'Het werk was volledig klaar na de vraag van de klant om vroeger te starten. Vraag eerst uw adviseur of de klant nog kan herroepen (art. VI.73, 1°). Zo ja, betaal dan terug wat de klant betaalde, uiterlijk op {due} en op dezelfde manier als de klant betaalde.',
   'early.sheet.price': 'Totale prijs in de offerte, btw inbegrepen: {price}.',
   'early.sheet.amount':
     'Uitgevoerd deel van het werk: {percent}%. Het evenredige bedrag is {amount}.',
@@ -10463,7 +10621,7 @@ export const pagesNl: PageMessages = {
   'stop.noClaim.reason':
     'Flie maakt hier geen blad. Na een herroeping, een ernstige tekortkoming of een akkoord gelden andere regels: zie de contractcontrole van de offerte, of vraag raad aan uw adviseur.',
   'stop.noClaim.public':
-    'Flie maakt geen blad voor een overheidsopdracht: daar gelden andere regels.',
+    'Flie maakt geen blad voor een overheidsopdracht: daar gelden andere regels. Neemt de overheid werk weg of legt ze het een tijd stil, kijk dan naar art. 80, § 5, en 38/12 van het koninklijk besluit van 14 januari 2013: je kunt recht hebben op een vergoeding.',
   'stop.noClaim.contract-day': 'Noteer de dag van het contract om het blad te zien.',
   'stop.noClaim.price':
     'Het oude artikel gaat over werk tegen vaste prijs. Noteer dat de prijs vast is om het blad te zien, of vraag raad aan uw adviseur.',
@@ -10512,11 +10670,11 @@ export const pagesNl: PageMessages = {
   'loan.approvedOn': 'Project goedgekeurd door de kredietgever op',
   'loan.signedOn': 'Lening ondertekend op',
   'loan.rule.swcs':
-    'Bij de aanvraag is het werk niet begonnen, is niets aan de aannemer betaald en is geen contract gesloten. Al het werk is klaar binnen twee jaar na de ondertekening van de lening. Bron: algemeen kredietreglement SWCS, besluit van 8 oktober 2026, art. III-5, III-9 en IV-5.',
+    'De SWCS zegt op haar site: vóór de ondertekening van de lening mag het werk niet beginnen en mag geen voorschot betaald worden (30 september 2026; richtlijn, geen wet). Haar kredietreglement vraagt ook dat er geen contract gesloten is, zonder te zeggen tot welke dag: vraag de SWCS wanneer het aannemingscontract getekend mag worden. Al het werk is klaar binnen twee jaar na de ondertekening van de lening. Documenten bij de aanvraag zijn minder dan zes maanden oud. Bron: kredietreglementen SWCS, besluit van 8 oktober 2026: algemeen reglement, art. III-5, III-9 en IV-5; bijzonder reglement, art. III-7.',
   'loan.rule.flw':
-    'De klant vraagt de lening aan vóór het contract, en het werk begint pas nadat het Fonds het technisch project heeft goedgekeurd. Bron: Fonds du Logement de Wallonie, bijzonder kredietreglement van 8 oktober 2026, art. 3 en 22.',
+    'De klant vraagt de lening aan vóór het contract, en het werk begint pas nadat het Fonds het technisch project heeft goedgekeurd. Al het werk is klaar binnen twee jaar na de ondertekening van de lening; het Fonds kan een jaar toevoegen. Bron: Fonds du Logement de Wallonie, bijzonder kredietreglement van 8 oktober 2026, art. 3 en 22.',
   'loan.rule.flanders':
-    'De lening steunt op offertes die bij de aanvraag hoogstens 6 maanden oud zijn, of 12 maanden voor een vereniging van mede-eigenaars. Ze wordt uitbetaald op facturen die dateren vanaf de aanvraag. Bron: Energiebesluit van 19 november 2010, art. 7.9.2/0/15 en 7.9.2/0/16. Een wijziging van 12 december 2025 is niet gelezen.',
+    'De lening steunt op offertes die bij de aanvraag hoogstens 6 maanden oud zijn, of 12 maanden voor een vereniging van mede-eigenaars. Ze wordt uitbetaald op facturen die dateren vanaf de aanvraag, en opgenomen uiterlijk 36 maanden na de ondertekening. Bron: Energiebesluit van 19 november 2010, art. 7.9.2/0/15 en 7.9.2/0/16. Een wijziging van 12 december 2025 is niet gelezen.',
   'loan.rule.other':
     'Flie kent de regels van deze kredietgever niet. Vraag de kredietgever wat al getekend, betaald of begonnen mag zijn voor de lening is toegekend.',
   'loan.event.accepted': 'offerte aanvaard op {day}',
@@ -10527,6 +10685,8 @@ export const pagesNl: PageMessages = {
     'Getekend, gefactureerd of gepland vóór de aanvraag van de lening: {events}. Vraag de kredietgever wat dit betekent voor de lening voor u verdergaat.',
   'loan.note.before-approval':
     'Gepland vóór de kredietgever het project goedkeurde: {events}. Vraag de kredietgever wanneer het werk mag beginnen.',
+  'loan.note.before-signature':
+    'Gefactureerd of gepland vóór de ondertekening van de lening, of er is geen ondertekening genoteerd: {events}. De SWCS wil vóór die dag geen voorschot en geen werk. Vraag het de SWCS voor u verdergaat.',
   'loan.note.apply-first':
     'Er is nog geen dag van aanvraag genoteerd. Vraag de klant of de aanvraag ingediend is voor u laat tekenen, factureert of het werk plant.',
   'loan.note.old-6':
@@ -10719,7 +10879,7 @@ export const pagesNl: PageMessages = {
   'holds.counted':
     'De laatste dag telt vanaf de dag dat je de brief kreeg: vijftien dagen, verschoven naar de volgende werkdag (Gerechtelijk Wetboek, art. 52, 53 en 1452). Voor een aangetekende brief telt misschien een andere eerste dag, dus wees er vroeg bij.',
   'holds.law':
-    'Een bedrijf dat toch betaalt, of te laat of fout verklaart, kan aansprakelijk zijn (Gerechtelijk Wetboek, art. 1451, 1456, 1540 en 1542). De inhoudingen voor RSZ en fiscus op werken blijven verschuldigd. Niet nagekeken door een jurist.',
+    'Een bedrijf dat toch betaalt, of te laat of fout verklaart, kan aansprakelijk zijn (Gerechtelijk Wetboek, art. 1451, 1456, 1540 en 1542). Na een uitvoerend beslag betaal je het geld pas door als de afzender aantoont dat de schuldenaar verwittigd is, ten vroegste twee dagen na de vijftien dagen die op die verwittiging volgen. Verzet de schuldenaar zich, wacht dan en vraag het je adviseur (art. 1543). De inhoudingen voor RSZ, RSVZ en fiscus op werken blijven verschuldigd. Niet nagekeken door een jurist.',
   'holds.badValue': 'Controleer het ondernemingsnummer en het bedrag.',
   'holds.confirmRemove':
     'Deze brief over {name} verwijderen? Dit kan niet ongedaan gemaakt worden.',
@@ -10743,7 +10903,7 @@ export const pagesNl: PageMessages = {
   'holds.doc.earlierLine': '{claimant}, ontvangen {day}, referentie {reference}',
   'holds.doc.noReference': 'geen',
   'holds.doc.check':
-    'Voeg toe wat Flie niet weet: werk dat nog niet gefactureerd is, ingehouden bedragen, voorwaarden en betwistingen. Vermeld de oorzaak van elke schuld.',
+    'Voeg toe wat Flie niet weet: werk dat nog niet gefactureerd is, ingehouden bedragen, voorwaarden en betwistingen. Vermeld de oorzaak van elke schuld. Voeg voor de afzender kopieën van de bewijsstukken toe (Gerechtelijk Wetboek, art. 1453).',
   'holds.doc.cut': 'De lijst is niet volledig: er zijn te veel facturen of betalingen om te tonen.',
   'holds.sheetFailed': 'De facturen of betalingen konden niet gelezen worden. Probeer opnieuw.',
   'holds.warning': 'Er loopt een beslag: betaal niet uit voor je dit nagekeken hebt.',
@@ -10847,6 +11007,8 @@ export const pagesNl: PageMessages = {
   'visitsBy.day.appeal': 'Beroep ten laatste {day} (raming)',
   'visitsBy.day.typed': 'Laatste dag volgens de brief: {day}',
   'visitsBy.day.unknown': 'Flie kent geen laatste dag voor deze brief: lees hem in de brief.',
+  'visitsBy.day.suspended':
+    'Stelde je beroep in bij de arbeidsrechtbank, dan schorst dat de betaling (wet van 2 juni 2010, art. 3). Was het een ander antwoord, betaal dan binnen de drie maanden.',
   'visitsBy.day.answered': 'Verweer of beroep verstuurd op {day}',
   'visitsBy.day.paid': 'Betaald op {day}',
   'visitsBy.stopLine.oral': 'Werk stilgelegd door een mondeling bevel op {day}: {part}',
@@ -10855,6 +11017,8 @@ export const pagesNl: PageMessages = {
   'visitsBy.stopLine.confirm': 'Een bevestiging op papier wordt verwacht tegen {day} (raming).',
   'visitsBy.stopLine.missing':
     'Niets genoteerd tegen {day}: vraag je adviseur. Herneem het werk niet op eigen houtje.',
+  'visitsBy.stopLine.ratify':
+    'Een bevel van een toezichthouder moet meestal ook binnen 14 dagen bekrachtigd worden (decreet van 14 juli 2023, art. 67, § 2), en de 45 dagen voor beroep kunnen dan lopen vanaf de brief daarover (art. 102/2). Vraag je adviseur of die er is. Herneem het werk niet op eigen houtje.',
   'visitsBy.stopLine.noDate':
     'Flie kent hier geen dag voor een bevestiging: vraag het aan de inspectie.',
   'visitsBy.stopLine.paper': 'Papier ontvangen op {day}.',
@@ -10931,12 +11095,13 @@ export const pagesNl: PageMessages = {
   'pollution.tell.flanders.found':
     'Vlaanderen: licht de opdrachtgever in en spreek af wie de gemeente of OVAM vraagt wat nodig is.',
   'pollution.tell.brussels.caused':
-    'Brussel: wie het veroorzaakte, meldt het zo snel mogelijk aan Leefmilieu Brussel.',
-  'pollution.tell.brussels.found': 'Brussel: licht de eigenaar of exploitant van de grond in.',
+    'Brussel: wie het veroorzaakte, meldt het zo snel mogelijk aan drie partijen: Leefmilieu Brussel, de exploitant, en de eigenaar of andere houder van een zakelijk recht op de grond, als die bekend is.',
+  'pollution.tell.brussels.found':
+    'Brussel: licht zo snel mogelijk zowel de eigenaar (of andere houder van een zakelijk recht) als de exploitant van de grond in. Kunt u niet achterhalen wie dat zijn, meld het dan aan Leefmilieu Brussel. Zodra zij het weten, moeten zij het zelf aan Leefmilieu Brussel melden.',
   'pollution.tell.wallonia.caused':
-    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Vraag wie de overheid belt.',
+    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Vraag wie de overheid belt. Ligt de verontreiniging boven de wettelijke waarden, dan licht de exploitant of bewaarder van de grond meteen de toezichthoudende ambtenaar en het gemeentecollege in (decreet van 1 maart 2018, art. 6). Vraag uw adviseur of u tijdens de werken de bewaarder bent.',
   'pollution.tell.wallonia.found':
-    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in.',
+    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Ligt de verontreiniging boven de wettelijke waarden, dan licht de exploitant of bewaarder van de grond meteen de toezichthoudende ambtenaar en het gemeentecollege in (decreet van 1 maart 2018, art. 6). Vraag uw adviseur of u tijdens de werken de bewaarder bent.',
   'pollution.reportBy':
     'Vlaanderen: meld meteen, wacht niet op deze dag. {date} is dag 30, de laatste dag voor de korte procedure.',
   'pollution.askAuthority':
@@ -10947,7 +11112,7 @@ export const pagesNl: PageMessages = {
   'pollution.paperTitle': 'Verontreiniging op de werf: de feiten',
   'pollution.none': 'Geen verontreiniging genoteerd op deze werf.',
   'pollution.law':
-    'Bronnen: Vlaams Bodemdecreet van 27 oktober 2006 (schadegevallen), Brusselse ordonnantie van 5 maart 2009, art. 4, Waals besluit van 5 juli 2018, art. 28. Flie beslist niet of iets gemeld moet worden. Geen specialist heeft deze lezing nagekeken.',
+    'Bronnen: Vlaams Bodemdecreet van 27 oktober 2006 (schadegevallen), Brusselse ordonnantie van 5 maart 2009, art. 4, Waals bodemdecreet van 1 maart 2018, art. 6, en besluit van 5 juli 2018, art. 28. Flie beslist niet of iets gemeld moet worden. Geen specialist heeft deze lezing nagekeken.',
   'signs.title': 'Signalisatie rond ons werk',
   'signs.hint':
     'Wie verantwoordelijk is voor de signalisatie, de controlerondes en de oproepen. Flie vraagt geen locatie en zegt nooit dat de signalisatie in orde is met de regels.',
@@ -11057,6 +11222,8 @@ export const pagesNl: PageMessages = {
   'pumping.consentOf': 'Toelating om te lozen van {date}, kenmerk {reference}.',
   'pumping.return':
     'Meer dan 10 m³ per uur in de openbare riolering: mogelijk moet er voor 15 maart van het volgende jaar een aangifte bij de Vlaamse Milieumaatschappij. Ga na wie die indient.',
+  'pumping.capacityUnknown':
+    'Het debiet van de pomp is niet genoteerd. Boven 10 m³ per uur in de openbare riolering moet de exploitant van de zuiveringsinstallatie toestemmen en kan een aangifte nodig zijn vóór 15 maart van het volgende jaar. Vul het debiet in.',
   'pumping.law':
     'Bronnen: VLAREM II, art. 5.53.6.1.2 en 5.53.6.1.3, en het decreet integraal waterbeleid, art. 4.2.1.1.6 en 4.2.4.1. Geen specialist heeft deze lezing nagekeken.',
   'pumping.error.number': 'Typ een getal in m³, zoals 12,5.',
@@ -11088,17 +11255,20 @@ export const pagesNl: PageMessages = {
   'facilities.othersMissing':
     'Mensen van andere bedrijven zijn nog niet geteld. Vul hun aantal hieronder in.',
   'facilities.small':
-    'Met 5 mensen of minder, of bij zeer korte werken, kan een andere regeling: vraag het eerst aan de arbeidsarts. Tot dan blijven de aantallen.',
+    'Heel uitzonderlijk kan een andere regeling bij zeer korte werken en kleine werven (5 arbeiders), als het werk kort duurt en de gewone regeling materieel onmogelijk is. Vraag het eerst aan de arbeidsarts (art. 30). Tot dan blijven de aantallen.',
   'facilities.urinals': 'Toiletten mogen urinoirs vervangen.',
   'facilities.washbasins': 'Eén wastafel per 4 toiletten of urinoirs (art. 27).',
-  'facilities.chemical': 'Chemische toiletten: één per 10 mensen (art. 31).',
+  'facilities.chemical':
+    'Chemische toiletten: alleen als aanvulling, bij wegenwerken en grote werven waar gewone toiletten niet dicht bij het werk kunnen, één per 10 mensen (art. 31).',
   'facilities.showersFor': 'Douches zijn geteld omdat je antwoordde dat het werk ze nodig maakt.',
   'facilities.showersUnknown':
     'Douches worden alleen gevraagd voor het werk dat art. 24 opsomt. Antwoord hieronder.',
   'facilities.moving':
-    'Op een verplaatsbare werf mag een kleine gecombineerde unit, maar toiletten en douches blijven verplicht (art. 30bis).',
+    'Uitzonderlijk mag op verplaatsbare of ver uitgespreide werven een kleine gecombineerde unit met kleedkamer en refter, na advies van de arbeidsarts. Toiletten en douches blijven verplicht, dichtbij of op een centrale plaats (art. 30bis).',
+  'facilities.changing':
+    'Ook kleedkamers zijn verplicht, apart voor mannen en vrouwen, met kasten (art. 2, 14 en 15). Flie houdt niet bij wie ervoor zorgt: schrijf het op de afspraak.',
   'facilities.law':
-    'Bronnen: cao van 10 maart 2016 van paritair comité 124 (art. 3, 17, 23, 24, 27, 30 en 31), gewijzigd op 9 november 2017, en het koninklijk besluit van 25 januari 2001. Geen specialist heeft deze lezing nagekeken.',
+    'Bronnen: cao van 10 maart 2016 van paritair comité 124 (art. 2, 3, 14, 15, 17, 23, 24, 27, 30 en 31), gewijzigd op 9 november 2017, en het koninklijk besluit van 25 januari 2001. Geen specialist heeft deze lezing nagekeken.',
   'facilities.who': 'Wie zorgt waarvoor',
   'facilities.copy': 'Overnemen van {site}',
   'facilities.others': 'Mensen van andere bedrijven die er tegelijk zijn',
@@ -11132,10 +11302,11 @@ export const pagesNl: PageMessages = {
   'facilities.doc.cleaning': '(schoongemaakt door: {name})',
   'facilities.doc.terms':
     'Beide partijen mogen de voorzieningen gebruiken, houden ze proper en in goede staat, en verwittigen elkaar als iets ontbreekt of stuk is. Zorgt de onderaannemer niet voor wat is afgesproken, dan doet de aannemer het op kosten van de onderaannemer.',
+  'facilities.doc.changing': 'Kleedkamers',
   'facilities.doc.signMain': 'Datum, naam en handtekening voor de aannemer:',
   'facilities.doc.signSub': 'Datum, naam en handtekening voor de onderaannemer:',
   'ready.code.first-aid-open':
-    '{site}: wie geeft hier eerste hulp? Niemand van de geplande mensen heeft een geldig attest eerste hulp. Doet een ander bedrijf het, noteer dat op de pagina over toiletten, refter en eerste hulp.',
+    '{site}: wie geeft hier eerste hulp? Niemand van de geplande mensen heeft een attest eerste hulp dat nog geldig is of, zonder einddatum, van het voorbije jaar is (bijscholing is in principe elk jaar nodig: Codex welzijn op het werk, art. I.5-9). Doet een ander bedrijf het, noteer dat op de pagina over toiletten, refter en eerste hulp.',
   'officeReminder.pumping':
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':

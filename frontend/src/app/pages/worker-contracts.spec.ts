@@ -352,7 +352,7 @@ describe('WorkerRequestsPage', () => {
     expect(text('[data-closed]')).toContain('Answered on');
   });
 
-  it('asks for an adviser before it shows the day for a dismissal', async () => {
+  it('shows the day for a dismissal and asks for an adviser', async () => {
     await open(WorkerRequestsPage, '/worker-requests', { enabled: true, records: [] });
     // Somebody who left can still write.
     fill('request-worker', MIA);
@@ -373,7 +373,7 @@ describe('WorkerRequestsPage', () => {
     });
     const letter = { ...(body as object), version: 1 };
     await answered('/worker-requests', { enabled: true, records: [letter] });
-    expect(rules()).toEqual([]);
+    expect(rules()).toEqual([expect.stringMatching(/^dismissal \d{4}-\d{2}-\d{2}$/)]);
     expect(text('[data-adviser]')).toContain('Ask your adviser now');
     press('Change Mia Example (demo)');
     root.querySelector<HTMLInputElement>('#request-given')?.click();
@@ -414,11 +414,11 @@ describe('PeopleReminders', () => {
     expect(root.querySelector('a')?.getAttribute('href')).toBe('/plan/worker-requests');
   });
 
-  it('asks for an adviser when no day can be shown', async () => {
+  it('names the day of a dismissal letter before an adviser confirmed it', async () => {
     await due([], [{ ...request, kind: 'dismissal-reasons' }]);
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(text('[data-reminder]')).toContain('Ask your adviser by which day.');
+      expect(text('[data-reminder]')).toContain('The first day is 13 May 2027');
     });
   });
 });

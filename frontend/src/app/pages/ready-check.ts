@@ -197,6 +197,10 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
             <p class="small">
               {{ i18n.t('ready.abroad', { names: (check.abroadSites ?? []).join(', ') }) }}
             </p>
+            <ul class="small notes">
+              <li>{{ i18n.t('ready.abroad.host') }}</li>
+              <li>{{ i18n.t('ready.abroad.document') }}</li>
+            </ul>
           }
           @if (check.abroadMonths?.length) {
             <p class="small">
@@ -430,7 +434,8 @@ export class ReadyCheckSection {
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
       case 'early-start':
-        return this.i18n.t('ready.code.early-start', {
+      case 'early-start-uninformed':
+        return this.i18n.t(`ready.code.${item.code}`, {
           until: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
       case 'coordinator-missing':

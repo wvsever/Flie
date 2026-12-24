@@ -175,7 +175,9 @@ const BLANK: Draft = {
           <ul class="small">
             <li>{{ i18n.t('workerRequests.know.motive') }}</li>
             <li>{{ i18n.t('workerRequests.know.credit') }}</li>
+            <li>{{ i18n.t('workerRequests.know.share') }}</li>
             <li>{{ i18n.t('workerRequests.know.dismissal') }}</li>
+            <li>{{ i18n.t('workerRequests.know.agency') }}</li>
             <li>{{ i18n.t('workerRequests.know.other') }}</li>
           </ul>
         </section>

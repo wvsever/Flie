@@ -3,12 +3,16 @@
  * Advice only: a note never says that a loan is safe or lost, only what to ask the lender. Pure
  * functions.
  *
- * Rules version 1, read on 24 December 2026 in the texts saved in `legal-sources/`:
+ * Rules version 2, read on 24 December 2026 in the texts saved in `legal-sources/`:
  *
  * - `walloon-swcs-general-credit-rules-2026-10-08`: arts. III-5 and IV-5 (no work, payment or
- *   contract before the application) and III-9, § 3 (done within two years);
+ *   contract yet; the text names no day) and III-9, § 3 (done within two years);
+ * - `swcs-renovation-regime-news-2026-09-30`: the lender's own page, not law: no work and no deposit
+ *   before the loan is signed;
+ * - `walloon-swcs-specific-credit-rules-2026-10-08`: art. III-7 (documents under six months old);
  * - `walloon-flw-specific-credit-rules-2026-10-08`: arts. 3 and 22;
- * - `flemish-energy-decree-2010`: arts. 7.9.2/0/15 (age of the quotation) and 7.9.2/0/16 (invoices).
+ * - `flemish-energy-decree-2010`: arts. 7.9.2/0/15 (age of the quotation) and 7.9.2/0/16 (invoices,
+ *   last payment).
  *
  * The amending Flemish decree of 12 December 2025 was not read. No specialist checked this.
  */
@@ -49,6 +53,8 @@ export type LoanNote =
   | { readonly id: 'before-application'; readonly events: readonly EventDay[] }
   /** Work is planned before the Walloon Housing Fund approved the project. */
   | { readonly id: 'before-approval'; readonly events: readonly EventDay[] }
+  /** SWCS: a deposit or work before the loan is signed, or while no signature is recorded. */
+  | { readonly id: 'before-signature'; readonly events: readonly EventDay[] }
   /** Nothing went wrong yet: ask the customer to apply first. */
   | { readonly id: 'apply-first' }
   /** The Flemish loan rests on quotations of at most six months (twelve for co-owners). */
@@ -62,7 +68,7 @@ const EVENTS: Readonly<Record<LoanLender, readonly LoanEvent[]>> = {
   flanders: ['invoiced'],
   other: ['accepted', 'signed', 'invoiced', 'planned'],
 };
-/** SWCS, art. III-9, § 3: from the loan's signature. */
+/** SWCS, art. III-9, § 3, and Housing Fund, art. 3: from the loan's signature. */
 const DONE_WITHIN_MONTHS = 24;
 
 /** The same day so many months later, or the month's last day when it has no such day. */
@@ -94,6 +100,13 @@ export function loanNotes(
   const early = before(EVENTS[lender], appliedOn);
   if (early.length > 0) notes.push({ id: 'before-application', events: early });
   else if (appliedOn === null) notes.push({ id: 'apply-first' });
+  if (lender === 'swcs') {
+    // What came before the application was named above.
+    const unsigned = before(['invoiced', 'planned'], loan.signedOn).filter(
+      ({ event }) => !early.some((named) => named.event === event),
+    );
+    if (unsigned.length > 0) notes.push({ id: 'before-signature', events: unsigned });
+  }
   if (lender === 'flw') {
     // What came before the application was named above.
     const unapproved = before(['planned'], approvedOn).filter(
@@ -111,7 +124,7 @@ export function loanNotes(
         months: monthsLater(sentOn, 12) < appliedOn ? 12 : 6,
       });
   }
-  if (lender === 'swcs' && loan.signedOn !== null)
+  if ((lender === 'swcs' || lender === 'flw') && loan.signedOn !== null)
     notes.push({ id: 'done-by', day: monthsLater(loan.signedOn, DONE_WITHIN_MONTHS) });
   return notes;
 }
