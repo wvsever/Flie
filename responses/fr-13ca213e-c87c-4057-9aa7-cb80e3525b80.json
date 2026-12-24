@@ -1,0 +1,210 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T15:47:20Z",
+  "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "requestCommit": "08ffa4d434b15cfe63ed05a38699757a0a169484",
+  "resourceUsage": {
+   "processCpuNanoseconds": 439806127,
+   "processPeakRssBytes": 857743360,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 439806098,
+   "waitedChildCpuNanoseconds": 3767000,
+   "waitedChildPeakRssBytes": 857743360
+  },
+  "runAttempt": "1",
+  "runId": "51617661267",
+  "startedAt": "2026-12-24T15:47:20Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-13ca213e-c87c-4057-9aa7-cb80e3525b80",
+ "requestSha256": "0bc8339b18db0a1d86332821f9d1799f32364883199afa7419840c647d921980",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "3fc3fb31a350fef64562339addc46ca5959ccbc2bb15f4590c32bf76199277b3",
+   "digestVersion": "2",
+   "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "mainCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "propositionDigests": {
+    "lk-1bbd114d-34d7-42f2-b5da-c5186abf2a1e": "9098be18c3be7084426020496b454335cc055175a613ca693c98f80a5a3f7bcf",
+    "lk-1fa09e80-8fa8-4619-801d-4812c6606b43": "552af8e95c3bf8d6ba643352e1b8c84e59641f38a66df8ede1ef7751aca60e86",
+    "lk-29f42de1-05ae-4e1f-86df-3cb7d61b2812": "d8e596ebc0de3010e40ee81442d03a3c977471006386d17ad2ab57167bc26050",
+    "lk-601ce02f-7a5f-4d15-965c-a604b69afb69": "8bb77fa4e3b3657f72c048f09174cfc1a751c3c1fd57f6c122e82984b7b9c691",
+    "lk-cd77f9d6-e34c-4804-a65d-743b6b35bbb3": "ce52ee9e28a0d5abeed65194a6a9b66620d5dcdd2baa37dad05659e47d853224",
+    "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5": "50a58a087b797369f4598c05ac8d756a1e8a174dbe5ba5280905cda672a74357"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "61adeb7c2b99b2d1103d5e6a8d461ad86d3d18c3b19c94a565d66eae5056472a",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1dde4e8ceb80dc679fac784a09dd3f955e880f9f52150e619bc45983dea028d5"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "464958564a46429682dbd88823469eb1b38518759d1b3074fdbad54a7f921d15",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 464958564a46; this record has 8bb77fa4e3b3",
+      "propositionId": "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8bb77fa4e3b3657f72c048f09174cfc1a751c3c1fd57f6c122e82984b7b9c691",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b34a6dc234f24bef79bc07a6",
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b34a6dc234f24bef79bc07a6",
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+    "valid": true
+   },
+   {
+    "currentDigest": "60aac7d49dda46a2816605ff659b5b5c96c35d20ff2eae880e137b8edcda2efb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 60aac7d49dda; this record has 50a58a087b79",
+      "propositionId": "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "50a58a087b797369f4598c05ac8d756a1e8a174dbe5ba5280905cda672a74357",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9098be18c3be7084426020496b454335cc055175a613ca693c98f80a5a3f7bcf",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b34a6dc234f24bef79bc07a6",
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1bbd114d-34d7-42f2-b5da-c5186abf2a1e",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ce52ee9e28a0d5abeed65194a6a9b66620d5dcdd2baa37dad05659e47d853224",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b34a6dc234f24bef79bc07a6",
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cd77f9d6-e34c-4804-a65d-743b6b35bbb3",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "d8e596ebc0de3010e40ee81442d03a3c977471006386d17ad2ab57167bc26050",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-29f42de1-05ae-4e1f-86df-3cb7d61b2812",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "552af8e95c3bf8d6ba643352e1b8c84e59641f38a66df8ede1ef7751aca60e86",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1fa09e80-8fa8-4619-801d-4812c6606b43",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 6,
+   "valid": 6
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
