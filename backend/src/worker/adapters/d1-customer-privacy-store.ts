@@ -71,6 +71,13 @@ const SECTIONS: readonly { readonly name: string; readonly sql: string }[] = [
           WHERE r.customer_id = ?1 ORDER BY r.received_at`,
   },
   {
+    // Letters e-mailed to the address they have now (ADR 0190).
+    name: 'letterMails',
+    sql: `SELECT m.id, m.kind, m.recipient, m.subject, m.body, m.state, m.created_at AS createdAt
+          FROM letter_mails m JOIN customers c ON lower(c.email) = m.recipient
+          WHERE c.id = ?1 AND c.erased_at IS NULL ORDER BY m.created_at`,
+  },
+  {
     name: 'rateLimitRefusals',
     sql: `SELECT minute FROM rate_limit_refusals
           WHERE kind = 'mutation' AND subject = 'customer:' || ?1 ORDER BY minute`,
@@ -178,6 +185,13 @@ export class D1CustomerPrivacyStore implements CustomerPrivacyStore {
     // changed meanwhile keeps everything.
     const erased = 'EXISTS (SELECT 1 FROM customers WHERE id = ?1 AND erased_at IS NOT NULL)';
     const results = await this.db.batch([
+      // Letters to their address first: the next statements forget which address it was.
+      this.db
+        .prepare(
+          `DELETE FROM letter_mails WHERE recipient = (SELECT lower(email) FROM customers
+             WHERE id = ?1 AND erased_at IS NULL AND state = 'deactivated')`,
+        )
+        .bind(customerId),
       // The label number comes from a counter that never goes back (migration 0019, 0040).
       this.db
         .prepare(

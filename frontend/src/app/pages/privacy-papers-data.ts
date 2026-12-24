@@ -79,6 +79,7 @@ export const KIND_IDS = [
   'attendance',
   'customers',
   'customer-payments',
+  'letter-mails',
   'invoices',
   'installed-devices',
   'counterparties',
@@ -820,6 +821,47 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       },
     ],
   },
+  'letter-mails': {
+    name: { nl: 'Brieven per e-mail', fr: 'Lettres par e-mail', en: 'Letters by e-mail' },
+    data: {
+      nl: 'E-mailadres, de brief zoals hij vertrok, de dag en of hij verstuurd is',
+      fr: 'Adresse e-mail, la lettre telle qu’elle est partie, le jour et si elle a été envoyée',
+      en: 'E-mail address, the letter as it went, the day and whether it was sent',
+    },
+    purpose: {
+      nl: 'Klanten, buren en aannemers schrijven, en kunnen tonen wat verstuurd is',
+      fr: 'Écrire aux clients, voisins et entrepreneurs, et pouvoir montrer ce qui a été envoyé',
+      en: 'Writing to customers, neighbours and contractors, and showing what was sent',
+    },
+    groups: ['customers', 'traders'],
+    when: ['choice.letterMails'],
+    periods: [
+      {
+        setting: 'choice.paymentYears',
+        unit: 'years',
+        from: {
+          nl: 'na de dag van een herinnering',
+          fr: 'après le jour d’un rappel',
+          en: 'after the day of a reminder',
+        },
+      },
+      {
+        setting: 'choice.neighbourPhotoYears',
+        unit: 'years',
+        from: {
+          nl: 'na het einde van het jaar van een uitnodiging aan de buren',
+          fr: 'après la fin de l’année d’une invitation aux voisins',
+          en: 'after the end of the year of an invitation to the neighbours',
+        },
+        when: 'choice.neighbourPhotos',
+      },
+    ],
+    fixed: {
+      nl: 'Andere brieven zolang de klacht of de offerte waarover ze gaan, bewaard wordt',
+      fr: 'Les autres lettres aussi longtemps que la plainte ou le devis dont elles parlent',
+      en: 'Other letters as long as the complaint or quotation they are about is kept',
+    },
+  },
   counterparties: {
     name: {
       nl: 'Aannemers en leveranciers',
@@ -1386,6 +1428,11 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Betalingen van klanten en herinneringen',
     fr: 'Paiements des clients et rappels',
     en: 'Payments by customers and reminders',
+  },
+  'choice.letterMails': {
+    nl: 'Brieven versturen per e-mail',
+    fr: 'Envoi de lettres par e-mail',
+    en: 'Sending letters by e-mail',
   },
   'choice.bankruptcyFiles': {
     nl: 'Dossiers bij een faillissement',

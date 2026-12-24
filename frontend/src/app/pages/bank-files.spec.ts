@@ -76,6 +76,11 @@ describe('interest and costs on a late invoice', () => {
       expect(page.text('[data-costs]')).toContain('€40.00');
       expect(page.text('flie-late-claim article')).toContain('Late payment of invoice 2026-0001');
     }
+    // The page only asks whether letters can be e-mailed (ADR 0190).
+    page.http.expectOne({
+      method: 'GET',
+      url: '/api/v1/letter-mails?kind=payment-reminder&subjectId=i1',
+    });
     page.http.verify();
   });
 

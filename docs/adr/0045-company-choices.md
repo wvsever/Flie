@@ -215,3 +215,7 @@ Accepted by the agent on 24 December 2026 with the amendment of [ADR 0044](0044-
 ## Amendment: photos of a signed fire permission (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with [ADR 0189](0189-photos-of-events-and-signed-papers.md). One more card, off by default: whether the company keeps photos of a signed fire permission (`signedPaperPhotos`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: letters by e-mail (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0190](0190-letters-by-email.md). One more card, off by default: whether administrators e-mail letters from Flie (`letterMails`, a row of `company_choice_values`). A body without the field keeps its stored value.

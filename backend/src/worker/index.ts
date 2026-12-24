@@ -326,6 +326,8 @@ import * as customerPayments from '../application/customer-payments';
 import * as invoiceSends from '../application/e-invoice-sends';
 import * as eInvoiceInbox from '../application/e-invoice-inbox';
 import { D1ReceiptStore } from './adapters/d1-receipt-store';
+import * as letterMails from '../application/letter-mails';
+import { D1LetterMailStore } from './adapters/d1-letter-mail-store';
 import { D1InvoiceSendStore } from './adapters/d1-invoice-send-store';
 import { eInvoiceProvider } from './e-invoice-provider';
 import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
@@ -3754,6 +3756,12 @@ const inboxDeps = (c: Context): eInvoiceInbox.InboxDeps => ({
   provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
 });
 
+const letterMailDeps = (c: Context): letterMails.LetterMailDeps => ({
+  ...c.sites,
+  letters: new D1LetterMailStore(c.env.DB),
+  mail: mailSender(c.env),
+});
+
 const interestRateDeps = (c: Context): interestRates.InterestRateDeps => ({
   interestRates: new D1InterestRateStore(c.env.DB),
   clock: c.sites.clock,
@@ -3897,6 +3905,36 @@ const OFFICE_MONEY_HANDLERS = {
   ),
   'invoiceSends.file': siteRead(
     (c) => invoiceSends.readSentFile(invoiceSendDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'letterMails.list': siteRead(
+    (c) =>
+      letterMails.listLetterMails(
+        letterMailDeps(c),
+        c.actor,
+        c.url.searchParams.get('kind'),
+        c.url.searchParams.get('subjectId'),
+      ),
+    (value) => value,
+  ),
+  'letterMails.send': (c) =>
+    withJson(
+      c,
+      async (body) => {
+        // The demo never e-mails anyone, whatever its configuration says.
+        if (demoRestricted(c.demo)) return demoDisabled(c);
+        const result = await letterMails.sendLetterMail(letterMailDeps(c), c.actor, body);
+        return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+      },
+      // The longest letter, with room for accents and the characters JSON escapes.
+      64_000,
+    ),
+  'letterMails.retry': (c) =>
+    demoRestricted(c.demo)
+      ? Promise.resolve(demoDisabled(c))
+      : siteMutation((m) => letterMails.retryLetterMail(letterMailDeps(m), m.actor, id(m)))(c),
+  'letterMails.remove': siteRead(
+    (c) => letterMails.removeLetterMail(letterMailDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'customerPayments.saveCollection': siteMutation((c, b) =>
