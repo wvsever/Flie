@@ -120,3 +120,4 @@
 | [EV-7c43f621-36a2-419e-a729-6508987d836f](evidence/ev-7c43f621-36a2-419e-a729-6508987d836f.md#ev-7c43f621-36a2-419e-a729-6508987d836f) | Complaints and repairs after handover (BC64) |
 | [EV-b3871fb5-c1ba-4a38-bcca-0026baf6c511](evidence/ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511.md#ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511) | Money held back and guarantees (BC68) |
 | [EV-171bd4c7-a348-4160-bde6-037e586b011d](evidence/ev-171bd4c7-a348-4160-bde6-037e586b011d.md#ev-171bd4c7-a348-4160-bde6-037e586b011d) | Maintenance contracts and their renewal (BC76) |
+| [EV-bd882264-a956-4a69-be4f-8a5f755a39c0](evidence/ev-bd882264-a956-4a69-be4f-8a5f755a39c0.md#ev-bd882264-a956-4a69-be4f-8a5f755a39c0) | Leave, trainings, apprentices and the sick-pay list (BC71, BC74, BC75, BC50) |

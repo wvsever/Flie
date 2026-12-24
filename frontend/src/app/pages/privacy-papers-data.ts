@@ -73,6 +73,7 @@ export const KIND_IDS = [
   'pay-records',
   'safety',
   'accidents',
+  'sick-pay',
   'dossier',
   'attendance',
   'customers',
@@ -143,6 +144,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'wat het bedrijf meegaf, zoals beschermingsmiddelen en sleutels, en wat terugkwam',
           fr: 'ce que l’entreprise a remis, comme des équipements de protection et des clés, et ce qui est revenu',
           en: 'what the company handed over, such as protective equipment and keys, and what came back',
+        },
+      },
+      {
+        when: 'choice.apprentices',
+        data: {
+          nl: 'leerlingen, studenten en jonge werknemers: begeleider, schooldagen, duur van de overeenkomst en de achttiende verjaardag zolang die nog moet komen',
+          fr: 'apprentis, étudiants et jeunes travailleurs : tuteur, jours d’école, durée du contrat et dix-huitième anniversaire tant qu’il est à venir',
+          en: 'apprentices, students and young workers: mentor, school days, length of the agreement and the eighteenth birthday while it is ahead',
         },
       },
     ],
@@ -222,6 +231,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'deeltijds contract, uren en afwijkingen van het rooster',
           fr: 'contrat à temps partiel, heures et dérogations à l’horaire',
           en: 'part-time contract, hours and deviations from the schedule',
+        },
+      },
+      {
+        when: 'choice.leaveBalance',
+        data: {
+          nl: 'het aantal verlofdagen van een jaar en een correctie',
+          fr: 'le nombre de jours de congé d’une année et une correction',
+          en: 'the number of holiday days of a year and a correction',
         },
       },
       {
@@ -507,8 +524,18 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Checking that someone is trained and welcomed for the work',
     },
     groups: WORKERS,
-    when: ['holds.safety'],
+    when: ['holds.safety', 'choice.trainingRecords', 'holds.trainings'],
     periods: [ENDED],
+    extra: [
+      {
+        when: 'choice.trainingRecords',
+        data: {
+          nl: 'gevolgde opleidingen met dag en uren',
+          fr: 'formations suivies avec le jour et les heures',
+          en: 'trainings followed, with the day and the hours',
+        },
+      },
+    ],
   },
   accidents: {
     name: {
@@ -536,6 +563,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'na het jaar van het ongeval',
           fr: 'après l’année de l’accident',
           en: 'after the year of the accident',
+        },
+      },
+    ],
+  },
+  'sick-pay': {
+    name: {
+      nl: 'Ziektebriefjes voor de terugbetaling (gezondheidsgegevens)',
+      fr: 'Certificats de maladie pour le remboursement (données de santé)',
+      en: 'Sick notes for the refund (health data)',
+    },
+    data: {
+      nl: 'Dat een werknemer ziek was vanaf een dag, wanneer het briefje is verstuurd en hoe de vraag om terugbetaling afliep; geen ziekte, duur, arts of bedrag gevraagd',
+      fr: 'Qu’un travailleur a été malade à partir d’un jour, quand le certificat a été envoyé et l’issue de la demande de remboursement ; ni maladie, ni durée, ni médecin, ni montant demandés',
+      en: 'That a worker was ill from a day, when the certificate was sent and how the refund request ended; no illness, length, doctor or amount is asked',
+    },
+    purpose: {
+      nl: 'Het gewaarborgd loon op tijd terugvragen bij de compensatiekas',
+      fr: 'Demander à temps le remboursement du salaire garanti à la caisse de compensation',
+      en: 'Asking the compensation office in time to refund the guaranteed wage',
+    },
+    groups: ['own'],
+    when: ['choice.sickPayList', 'holds.sickPay'],
+    periods: [
+      {
+        setting: 'choice.sickPayListYears',
+        unit: 'years',
+        from: {
+          nl: 'na het jaar van de eerste ziektedag',
+          fr: 'après l’année du premier jour de maladie',
+          en: 'after the year of the first sick day',
         },
       },
     ],
@@ -952,6 +1009,31 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Bewaartermijn van ongevallen',
     fr: 'Conservation des accidents',
     en: 'How long accidents are kept',
+  },
+  'choice.sickPayList': {
+    nl: 'Lijst van ziektebriefjes',
+    fr: 'Liste des certificats de maladie',
+    en: 'List of sick notes',
+  },
+  'choice.sickPayListYears': {
+    nl: 'Bewaartermijn van ziektebriefjes',
+    fr: 'Conservation des certificats de maladie',
+    en: 'How long sick notes are kept',
+  },
+  'choice.leaveBalance': {
+    nl: 'Verlofdagen per jaar',
+    fr: 'Jours de congé par année',
+    en: 'Holiday days per year',
+  },
+  'choice.trainingRecords': {
+    nl: 'Opleidingen',
+    fr: 'Formations',
+    en: 'Trainings',
+  },
+  'choice.apprentices': {
+    nl: 'Leerlingen en jonge werknemers',
+    fr: 'Apprentis et jeunes travailleurs',
+    en: 'Apprentices and young workers',
   },
   'choice.limosaSeen': {
     nl: 'Dag waarop het Limosa-bewijs is gezien',

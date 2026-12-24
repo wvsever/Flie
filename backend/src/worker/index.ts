@@ -238,6 +238,9 @@ import * as projectAcceptances from '../application/project-acceptances';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
+import type { Apprentice } from '../domain/apprentices';
+import type { SickPayClaim } from '../domain/sick-pay-claims';
+import type { Training } from '../domain/trainings';
 import * as energyEvidence from '../application/energy-evidence';
 import { D1EnergyEvidenceStore } from './adapters/d1-energy-evidence-store';
 import * as hazardousProducts from '../application/hazardous-products';
@@ -250,7 +253,15 @@ import * as installedDevices from '../application/installed-devices';
 import { D1AccidentStore } from './adapters/d1-accident-store';
 import * as siteCondition from '../application/site-condition';
 import { D1SiteConditionStore } from './adapters/d1-site-condition-store';
+import * as officeRecords from '../application/office-records';
 import * as vehicleLetters from '../application/vehicle-letters';
+import {
+  apprenticeStore,
+  D1TrainingStore,
+  leaveAllowanceStore,
+  ownEngagements,
+  sickPayClaimStore,
+} from './adapters/d1-office-record-store';
 import { D1VehicleLetterStore } from './adapters/d1-vehicle-letter-store';
 import * as inspectionDossier from '../application/inspection-dossier';
 import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
@@ -2273,6 +2284,121 @@ const INSTALLED_DEVICE_HANDLERS = {
   ),
   'installerNotices.markSent': siteMutation((c, b) =>
     installedDevices.markDevicesSent(deviceDeps(c), c.actor, b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Most attendance lines of one training are about 120 bytes each. */
+const MAX_TRAINING_BYTES = 80_000;
+
+const sickPayDeps = (c: Context): officeRecords.OfficeRecordDeps<SickPayClaim> => ({
+  ...c.sites,
+  records: sickPayClaimStore(c.env.DB),
+});
+const leaveDeps = (c: Context): officeRecords.LeaveYearDeps => ({
+  ...c.sites,
+  records: leaveAllowanceStore(c.env.DB),
+  engagements: ownEngagements(c.env.DB),
+});
+const trainingDeps = (c: Context): officeRecords.OfficeRecordDeps<Training> => ({
+  ...c.sites,
+  records: new D1TrainingStore(c.env.DB),
+});
+const apprenticeDeps = (c: Context): officeRecords.OfficeRecordDeps<Apprentice> => ({
+  ...c.sites,
+  records: apprenticeStore(c.env.DB),
+});
+
+/** Adds a record of a register: 201 the first time, 200 when the same request comes again. */
+const registerAdd =
+  <F extends object>(
+    register: officeRecords.Register<F>,
+    deps: (c: Context) => officeRecords.OfficeRecordDeps<F>,
+    maxBytes?: number,
+  ): Handler =>
+  (c) =>
+    withJson(
+      c,
+      async (body) => {
+        const result = await officeRecords.addOfficeRecord(register, deps(c), c.actor, body);
+        const status = result.ok && !result.value.replayed ? 201 : 200;
+        return respond(c, result, ({ record }) => record, status);
+      },
+      maxBytes,
+    );
+const registerUpdate =
+  <F extends object>(
+    register: officeRecords.Register<F>,
+    deps: (c: Context) => officeRecords.OfficeRecordDeps<F>,
+    maxBytes?: number,
+  ): Handler =>
+  (c) =>
+    withJson(
+      c,
+      async (body) =>
+        respond(
+          c,
+          await officeRecords.updateOfficeRecord(register, deps(c), c.actor, id(c), body),
+          (value) => value,
+        ),
+      maxBytes,
+    );
+
+/** The office's registers about workers, each a company choice (ADRs 0141 to 0144). */
+const OFFICE_RECORD_HANDLERS = {
+  'sickPayClaims.list': siteRead(
+    (c) =>
+      officeRecords.listOfficeRecords(officeRecords.SICK_PAY_REGISTER, sickPayDeps(c), c.actor),
+    (value) => value,
+  ),
+  'sickPayClaims.due': siteRead(
+    (c) => officeRecords.dueCertificates(sickPayDeps(c), c.actor),
+    (certificates) => ({ certificates }),
+  ),
+  'sickPayClaims.add': registerAdd(officeRecords.SICK_PAY_REGISTER, sickPayDeps),
+  'sickPayClaim.update': registerUpdate(officeRecords.SICK_PAY_REGISTER, sickPayDeps),
+  'sickPayClaim.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(sickPayDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'leaveYear.get': siteRead(
+    (c) => officeRecords.readLeaveYear(leaveDeps(c), c.actor, c.url.searchParams.get('year')),
+    (value) => value,
+  ),
+  'leaveAllowances.add': registerAdd(officeRecords.LEAVE_REGISTER, leaveDeps),
+  'leaveAllowance.update': registerUpdate(officeRecords.LEAVE_REGISTER, leaveDeps),
+  'leaveAllowance.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(leaveDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'trainings.list': siteRead(
+    (c) =>
+      officeRecords.listOfficeRecords(officeRecords.TRAINING_REGISTER, trainingDeps(c), c.actor),
+    (value) => value,
+  ),
+  'trainings.add': registerAdd(officeRecords.TRAINING_REGISTER, trainingDeps, MAX_TRAINING_BYTES),
+  'training.update': registerUpdate(
+    officeRecords.TRAINING_REGISTER,
+    trainingDeps,
+    MAX_TRAINING_BYTES,
+  ),
+  'training.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(trainingDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'apprentices.list': siteRead(
+    (c) =>
+      officeRecords.listOfficeRecords(
+        officeRecords.APPRENTICE_REGISTER,
+        apprenticeDeps(c),
+        c.actor,
+      ),
+    (value) => value,
+  ),
+  'apprentices.add': registerAdd(officeRecords.APPRENTICE_REGISTER, apprenticeDeps),
+  'apprentice.update': registerUpdate(officeRecords.APPRENTICE_REGISTER, apprenticeDeps),
+  'apprentice.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(apprenticeDeps(c), c.actor, id(c)),
+    (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -4812,6 +4938,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...VEHICLE_LETTER_HANDLERS,
   ...OFFICE_MONEY_HANDLERS,
   ...OFFICE_HANDLERS,
+  ...OFFICE_RECORD_HANDLERS,
   ...CONDITION_HANDLERS,
   ...HANDED_OVER_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,

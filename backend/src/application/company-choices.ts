@@ -132,6 +132,11 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   teamWork: view.teamWork,
   installerNotices: view.installerNotices,
   installerNoticeYears: view.installerNoticeYears,
+  sickPayList: view.sickPayList,
+  sickPayListYears: view.sickPayListYears,
+  leaveBalance: view.leaveBalance,
+  trainingRecords: view.trainingRecords,
+  apprentices: view.apprentices,
 });
 
 export async function getCompanyChoices(

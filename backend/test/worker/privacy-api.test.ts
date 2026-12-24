@@ -110,6 +110,28 @@ async function fixture(): Promise<void> {
       "INSERT INTO worker_items (id, worker_id, kind, name, quantity, given_on, created_at, updated_at) VALUES (?1, ?2, 'protective', 'Harness (demo)', 1, '2026-01-05', ?3, ?3)",
     ).bind(crypto.randomUUID(), ROBIN, at),
     env.DB.prepare(
+      "INSERT INTO sick_pay_claims (id, worker_id, first_day, kind, created_at, updated_at) VALUES (?, ?, '2026-05-04', 'certificate', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
+    env.DB.prepare(
+      'INSERT INTO leave_allowances (id, worker_id, year, half_days, created_at, updated_at) VALUES (?, ?, 2026, 40, ?, ?)',
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
+    env.DB.prepare(
+      "INSERT INTO trainings (id, title, kind, formal, starts_on, ends_on, created_at, updated_at) VALUES (?, 'Height (demo)', 'weekday', 1, '2026-05-06', '2026-05-06', ?, ?)",
+    ).bind(order, at, at),
+    ...[ROBIN, KIM].map((id) =>
+      env.DB.prepare(
+        "INSERT INTO training_attendance (training_id, worker_id, training_date, minutes) VALUES (?, ?, '2026-05-06', 240)",
+      ).bind(order, id),
+    ),
+    ...[
+      [ROBIN, KIM],
+      [KIM, ROBIN],
+    ].map(([person, mentor]) =>
+      env.DB.prepare(
+        "INSERT INTO apprentices (id, worker_id, mentor_worker_id, kind, starts_on, created_at, updated_at) VALUES (?, ?, ?, 'student', '2026-05-04', ?, ?)",
+      ).bind(crypto.randomUUID(), person, mentor, at, at),
+    ),
+    env.DB.prepare(
       "INSERT INTO privacy_log (id, kind, received_on, request_type, worker_id, note, created_at, updated_at) VALUES (?, 'request', '2026-01-05', 'access', ?, 'Asked by letter', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
     env.DB.prepare(
@@ -425,6 +447,11 @@ describe('personal data export', () => {
         'teamWorkConfirmed',
         'vehicleAssignments',
         'vehicleLetters',
+        'sickPayClaims',
+        'leaveAllowances',
+        'trainingAttendance',
+        'apprenticeships',
+        'mentorOf',
         'trips',
         'tripCorrections',
         'expenseReceipts',

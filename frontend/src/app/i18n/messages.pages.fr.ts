@@ -9712,4 +9712,275 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
+  'officeRecords.save': 'Enregistrer',
+  'officeRecords.cancel': 'Annuler',
+  'officeRecords.change': 'Modifier',
+  'officeRecords.changeOne': 'Modifier {what}',
+  'officeRecords.remove': 'Supprimer',
+  'officeRecords.removeOne': 'Supprimer {what}',
+  'officeRecords.sure': 'Oui, supprimer',
+  'officeRecords.removeSure': 'Oui, supprimer définitivement {what}',
+  'officeRecords.saved': 'Enregistré.',
+  'officeRecords.removed': 'Supprimé.',
+  'officeRecords.off':
+    'Votre entreprise ne tient pas ces données dans Flie pour le moment. Un administrateur peut l’activer.',
+  'officeRecords.error.choice-off': 'Un administrateur a désactivé cette liste entre-temps.',
+  'officeRecords.error.already-there':
+    'Une ligne existe déjà pour ce travailleur à cette date ou pour cette année. Modifiez cette ligne.',
+  'officeRecords.error.stale-version':
+    'Quelqu’un a modifié ces données entre-temps. La nouvelle version figure ci-dessous ; ouvrez-la à nouveau.',
+  'officeRecords.error.not-after-today': 'Une date ne peut pas être postérieure à aujourd’hui.',
+  'officeRecords.error.before-first-day': 'Une date précède le premier jour de maladie.',
+  'officeRecords.error.before-sent': 'Une date précède le jour de l’envoi.',
+  'officeRecords.error.before-asked': 'La réponse précède le jour de la demande.',
+  'officeRecords.error.before-start': 'Le dernier jour précède le premier.',
+  'officeRecords.error.outside-training': 'Un jour de présence tombe en dehors de la formation.',
+  'officeRecords.error.required':
+    'Il manque une date ou un nom. Complétez d’abord l’étape précédente.',
+  'officeRecords.error.past-period':
+    'Ce jour est antérieur à la période de conservation choisie par votre entreprise.',
+  'officeRecords.error.self': 'Une personne ne peut pas être son propre tuteur.',
+  'officeRecords.error.too-late':
+    'Ce dix-huitième anniversaire est trop éloigné. Vérifiez l’année.',
+  'sickList.title': 'Certificats de maladie et remboursement par travailleur',
+  'sickList.intro':
+    'Quels certificats doivent encore partir à la caisse de compensation, et ce qui est déjà remboursé. Seuls les administrateurs voient cette liste, et chaque consultation est enregistrée.',
+  'sickList.open': 'Ouvrir la liste',
+  'sickList.only':
+    'Ce sont des données de santé. Flie ne demande ni maladie, ni durée, ni médecin, ni montant. Ne les notez nulle part ailleurs dans Flie.',
+  'sickList.add': 'Ajouter un certificat',
+  'sickList.change': 'Modifier une ligne',
+  'sickList.firstHint':
+    'Une prolongation est une nouvelle ligne, avec le premier jour du nouveau certificat.',
+  'sickList.kind': 'Type de certificat',
+  'sickList.sentOn': 'Envoyé le',
+  'sickList.confirmedOn': 'Réception confirmée le',
+  'sickList.outcome': 'Quelle est l’issue ?',
+  'sickList.outcomeOn': 'Le',
+  'sickList.outcome.open': 'En cours',
+  'sickList.outcome.refunded': 'Remboursé',
+  'sickList.outcome.refused': 'Refusé',
+  'sickList.outcome.not-asked': 'Remboursement non demandé',
+  'sickList.list': 'La liste',
+  'sickList.empty': 'La liste est encore vide.',
+  'sickList.what': 'À partir du {date}. {kind}',
+  'sickList.done': '{outcome} le {date}.',
+  'sickList.next.send': 'À envoyer : sans risque jusqu’au {safe}, au plus tard le {latest}.',
+  'sickList.next.safeOver':
+    'Le jour sûr ({safe}) est passé. Envoyez-le tout de suite, au plus tard le {latest}.',
+  'sickList.next.latestOver':
+    'Le dernier jour ({latest}) est passé. Demandez à votre caisse de compensation si c’est encore possible.',
+  'sickList.next.confirm': 'Envoyé le {date}. En attente de la confirmation de réception.',
+  'sickList.next.refund': 'Réception confirmée le {date}. En attente du remboursement.',
+  'sickList.oneDay': 'Un jour sans certificat : {count} sur {most} en {year}.',
+  'sickList.oneDayMore':
+    'Un jour sans certificat : déjà {count} en {year}. La loi en permet {most} par an ; demandez à votre caisse de compensation ce que cela implique.',
+  'sickList.reminder':
+    'Certificats encore à envoyer : {count}. Le premier est sans risque jusqu’au {date}.',
+  'sickList.source':
+    'CCT CP 124 du 20 avril 2023 (179607/CO/124), art. 6 ; loi du 3 juillet 1978, art. 31. La CCT ne définit pas le jour ouvrable, d’où les deux dates. Non vérifié par un spécialiste.',
+  'leaveDays.title': 'Congés : pris et restants',
+  'leaveDays.intro':
+    'Vous indiquez les jours de congé de l’année par travailleur. Flie en déduit les congés approuvés et les congés du bâtiment.',
+  'leaveDays.yearEnd':
+    'Les congés de {year} se prennent au plus tard le 31 décembre. Si c’est impossible à cause d’une maladie ou d’un autre cas prévu par la loi, une partie peut être reportée : demandez à votre secrétariat social.',
+  'leaveDays.add': 'Jours de congé de {year}',
+  'leaveDays.days': 'Nombre de jours pour cette année',
+  'leaveDays.daysHint':
+    'Reprenez le nombre de votre secrétariat social ou de la caisse de vacances. Une demi-journée vaut 0,5. Flie ne le calcule pas.',
+  'leaveDays.correction': 'Correction en jours',
+  'leaveDays.correctionHint':
+    'Jours pris en dehors de Flie, par exemple 2. Si Flie compte trop, par exemple pour un temps partiel, utilisez un signe moins.',
+  'leaveDays.list': 'Aperçu de {year}',
+  'leaveDays.empty': 'Personne n’était engagé par votre entreprise cette année-là.',
+  'leaveDays.left': 'Jours restants : {days}',
+  'leaveDays.over': 'Jours pris en trop : {days}',
+  'leaveDays.none': 'Aucun nombre indiqué',
+  'leaveDays.taken': 'Congés approuvés {approved}, congés du bâtiment {closure}.',
+  'leaveDays.sum':
+    'Indiqués : {days}, moins congés approuvés {approved}, congés du bâtiment {closure} et correction {correction}.',
+  'leaveDays.leaves': 'Quitte l’entreprise le {date}. Votre secrétariat social règle les congés.',
+  'leaveDays.how':
+    'Les congés approuvés comptent aussi s’ils sont à venir. Les week-ends, jours fériés et jours de repos ne comptent pas, une partie de journée compte pour une demi-journée, et un jour n’est compté qu’une fois. Les absences que vous avez ajoutées vous-même au planning ne comptent pas.',
+  'leaveDays.source':
+    'Arrêté royal du 30 mars 1967, art. 64 et 66. Flie ne connaît ni statut, ni horaire, ni jours acquis. Non vérifié par un spécialiste.',
+  'trainings.title': 'Formations et remboursement',
+  'trainings.intro':
+    'Quelle formation, qui y a participé, et où en est la demande à Constructiv. Flie n’envoie rien.',
+  'trainings.extension':
+    'Les montants et conditions ont été lus le {date}. La CCT qui les fonde court jusqu’au 31 décembre 2026 et sa prolongation n’est pas confirmée. Vérifiez-les sur le site de Constructiv.',
+  'trainings.add': 'Ajouter une formation',
+  'trainings.change': 'Modifier une formation',
+  'trainings.name': 'Formation',
+  'trainings.provider': 'Qui donne la formation ?',
+  'trainings.kind': 'Type selon Constructiv',
+  'trainings.kindHint':
+    'Détermine le remboursement que Flie affiche. Choisissez « Sans remboursement » pour toute autre formation.',
+  'trainings.kind.in-company': 'En entreprise',
+  'trainings.kind.weekday': 'Dans un centre, en semaine',
+  'trainings.kind.winter': 'Formation d’hiver',
+  'trainings.kind.saturday': 'Le samedi',
+  'trainings.kind.evening': 'En soirée',
+  'trainings.kind.other': 'Sans remboursement',
+  'trainings.formal': 'Formelle ou informelle',
+  'trainings.formalHint':
+    'Formelle : par un formateur, en dehors du poste de travail. Informelle : apprise en travaillant.',
+  'trainings.formal.yes': 'Formelle',
+  'trainings.formal.no': 'Informelle',
+  'trainings.startsOn': 'Premier jour',
+  'trainings.endsOn': 'Dernier jour',
+  'trainings.planned': 'Nombre de participants prévu',
+  'trainings.plannedHint': 'Pour le plan annuel : un nombre, pas de noms.',
+  'trainings.refund': 'Remboursement par Constructiv',
+  'trainings.planSentOn': 'Plan de formation envoyé le',
+  'trainings.planApprovedOn': 'Plan de formation approuvé le',
+  'trainings.proof': 'Où se trouve la preuve de présence ?',
+  'trainings.proofHint':
+    'Seulement l’endroit ou la référence, par exemple « dossier formations 2026 ».',
+  'trainings.askedOn': 'Remboursement demandé le',
+  'trainings.outcome': 'Réponse de Constructiv',
+  'trainings.outcome.open': 'Pas encore de réponse',
+  'trainings.outcome.received': 'Remboursé',
+  'trainings.outcome.refused': 'Refusé',
+  'trainings.outcomeOn': 'Date de la réponse',
+  'trainings.attendance': 'Qui était présent ?',
+  'trainings.nobody': 'Personne n’est encore ajouté.',
+  'trainings.day': 'Jour',
+  'trainings.hours': 'Heures',
+  'trainings.attend': 'Ajouter un participant',
+  'trainings.attendNeeds':
+    'Choisissez un travailleur et un jour, et indiquez entre un quart d’heure et 12 heures.',
+  'trainings.list': 'Formations',
+  'trainings.empty': 'Aucune formation pour le moment.',
+  'trainings.when': 'Quand',
+  'trainings.state.none': 'Sans remboursement.',
+  'trainings.state.toAsk': 'Remboursement pas encore demandé.',
+  'trainings.state.asked': 'Remboursement demandé le {date}.',
+  'trainings.state.received': 'Remboursé le {date}.',
+  'trainings.state.refused': 'Refusé le {date}.',
+  'trainings.remark.plan-not-sent':
+    'Aucun plan de formation n’est envoyé. Sans plan, Constructiv ne rembourse pas.',
+  'trainings.remark.plan-not-approved': 'Le plan de formation n’est pas encore approuvé.',
+  'trainings.remark.after-agreement':
+    'Cette formation se poursuit après le 31 décembre 2026. Demandez à Constructiv si le remboursement existera encore.',
+  'trainings.remark.winter-dates':
+    'Une formation d’hiver a lieu entre le 1er décembre et le 31 mars.',
+  'trainings.remark.no-proof': 'L’endroit où se trouve la preuve de présence n’est pas indiqué.',
+  'trainings.remark.too-short': 'Moins de 4 heures, donc sans remboursement : {names}.',
+  'trainings.remark.over-most':
+    'Plus de 140 heures entre le 1er septembre et le 31 août : {names}.',
+  'trainings.printClaim': 'Imprimer la liste pour la demande',
+  'trainings.printClaimOne': 'Imprimer la liste pour la demande de {title}',
+  'trainings.claimTitle': 'Formation : liste pour le remboursement',
+  'trainings.claimPlan': 'Plan de formation approuvé le {date}.',
+  'trainings.claimNoPlan': 'Plan de formation : pas encore approuvé.',
+  'trainings.claimHours': 'Total : {hours} heures.',
+  'trainings.claimAmount': 'Total : {hours} heures. À {rate} par heure, cela donne {amount}.',
+  'trainings.claimProof': 'Preuve de présence : {proof}',
+  'trainings.claimNote':
+    'Établi avec Flie à partir des données de l’entreprise. Montant par heure lu le {date}, prolongation non confirmée. Constructiv décide.',
+  'trainings.year': 'Par travailleur en {year}',
+  'trainings.yearHours':
+    'Jours de formation : {days}. Heures : {hours}, dont formelles {formal} et informelles {informal}.',
+  'trainings.yearEmpty': 'Aucune heure de formation cette année.',
+  'trainings.days':
+    'Flie compte 8 heures pour un jour. Si votre entreprise compte au moins 20 travailleurs, un travailleur à temps plein a droit à 5 jours par an ; de 10 à 19 travailleurs, c’est 1 jour. Demandez à votre secrétariat social ce qui s’applique.',
+  'trainings.plan': 'Projet de plan annuel',
+  'trainings.planIntro':
+    'À partir de 20 travailleurs, l’entreprise établit chaque année un plan de formation au plus tard le 31 mars, après avis du conseil d’entreprise ou de la délégation syndicale, ou à défaut des travailleurs. Le projet indique des nombres, pas de noms.',
+  'trainings.printPlan': 'Imprimer le projet pour {year}',
+  'trainings.planTitle': 'Plan de formation {year} (projet)',
+  'trainings.planGroups':
+    'Attention aux groupes à risque, comme les travailleurs de 50 ans et plus :',
+  'trainings.planAdvice': 'Avis demandé à, et le :',
+  'trainings.planNote': 'Projet établi avec Flie. Complétez les blancs et faites-le vérifier.',
+  'trainings.source':
+    'CCT CP 124 du 26 juin 2023, art. 20, 21, 36 et 38 ; sites de Constructiv et du SPF Emploi, lus le 24 décembre 2026. Le délai pour demander le remboursement n’a pas été trouvé. Non vérifié par un spécialiste.',
+  'apprentices.title': 'Apprentis et jeunes travailleurs',
+  'apprentices.intro':
+    'Notez qui accompagne, quand il y a école et la durée du contrat. Le planning signale alors ce qui ne va pas.',
+  'apprentices.add': 'Ajouter une personne',
+  'apprentices.change': 'Modifier les données',
+  'apprentices.kind': 'Type',
+  'apprentices.kind.alternating': 'Apprenti (école et travail)',
+  'apprentices.kind.student': 'Étudiant',
+  'apprentices.kind.young-worker': 'Jeune travailleur',
+  'apprentices.mentor': 'Tuteur au travail',
+  'apprentices.mentorNone': 'Aucun tuteur indiqué',
+  'apprentices.mentorIs': 'Tuteur : {name}',
+  'apprentices.startsOn': 'Premier jour du contrat',
+  'apprentices.endsOn': 'Dernier jour du contrat',
+  'apprentices.schoolDays': 'Jours d’école',
+  'apprentices.schoolOn': 'École le {days}',
+  'apprentices.adultOn': 'Dix-huitième anniversaire, seulement s’il est à venir',
+  'apprentices.adultHint':
+    'Le planning affiche ainsi les règles pour les mineurs. Flie efface la date dès qu’elle est passée.',
+  'apprentices.list': 'Personnes enregistrées',
+  'apprentices.empty': 'Personne n’est encore enregistré.',
+  'apprentices.from': '{kind}, à partir du {from}',
+  'apprentices.period': '{kind}, du {from} au {to}',
+  'apprentices.minorUntil': 'Mineur jusqu’au {date}',
+  'apprentices.endsSoon': 'Le contrat se termine le {date}. Convenez de la suite.',
+  'apprentices.know': 'Bon à savoir',
+  'apprentices.know.minor':
+    'Avant 18 ans : au plus 8 heures par jour et 40 heures par semaine, pas de travail le dimanche ni entre 20 h et 6 h, 12 heures de repos entre deux jours, et un jour de repos en plus du dimanche. Une pause suit 4 h 30 de travail. Des exceptions existent.',
+  'apprentices.know.danger':
+    'Les travaux dangereux sont en principe interdits aux jeunes, sauf exceptions sous conditions. Demandez à votre conseiller en prévention quels travaux sont permis.',
+  'apprentices.know.mentor':
+    'En Flandre, l’agrément demande un tuteur d’au moins 25 ans (23 avec une preuve d’aptitude) avec cinq ans d’expérience, un extrait de casier judiciaire vierge et une formation de tuteur. Flie ne conserve pas ces données.',
+  'apprentices.know.regions':
+    'Les règles d’agrément de la Wallonie et de Bruxelles n’ont pas été lues. Demandez-les à l’IFAPME ou à l’efp.',
+  'apprentices.planNote': 'Ceci est une aide. Vous pouvez publier le planning quand même.',
+  'apprentices.note.outside': '{name} : planning en dehors du contrat le {dates}.',
+  'apprentices.note.school-day': '{name} : planning un jour d’école : {dates}.',
+  'apprentices.note.no-mentor': '{name} : aucun tuteur indiqué, planning le {dates}.',
+  'apprentices.note.mentor-absent':
+    '{name} : le tuteur n’est pas prévu sur le même chantier le {dates}.',
+  'apprentices.note.day-hours': '{name}, mineur : plus de 8 heures de travail le {dates}.',
+  'apprentices.note.week-hours':
+    '{name}, mineur : plus de 40 heures cette semaine, à partir du {dates}.',
+  'apprentices.note.sunday': '{name}, mineur : planning le dimanche {dates}.',
+  'apprentices.note.night': '{name}, mineur : planning avant 6 h ou après 20 h le {dates}.',
+  'apprentices.note.rest': '{name}, mineur : moins de 12 heures de repos avant le {dates}.',
+  'apprentices.source':
+    'Loi sur le travail du 16 mars 1971, art. 31 à 34ter ; code du bien-être au travail, livre X, titre 3 ; fiches de l’autorité flamande, 2025 et 2026. Non vérifié par un spécialiste.',
+  'choices.people.off': 'Non',
+  'choices.sickPayList.title': 'Certificats de maladie par travailleur',
+  'choices.sickPayList.question':
+    'Voulez-vous suivre par travailleur quel certificat est envoyé et ce qui est remboursé ?',
+  'choices.sickPayList.on': 'Oui, avec des données de santé',
+  'choices.sickPayList.years': 'Combien d’années conserver ?',
+  'choices.sickPayList.yearsHint':
+    'De 1 à 10 ans après l’année du premier jour de maladie. Ensuite, Flie supprime la ligne, même si la liste est désactivée.',
+  'choices.sickPayList.what':
+    'Le premier jour de maladie, le type de certificat, les dates d’envoi et de confirmation, et l’issue. Ni maladie, ni durée, ni médecin, ni montant. Seuls les administrateurs y ont accès et chaque lecture est enregistrée.',
+  'choices.sickPayList.law':
+    'Le fait qu’une personne a été malade est une donnée de santé (RGPD, art. 9). Fixez d’abord avec votre conseiller la base légale, l’accès et la durée de conservation.',
+  'choices.sickPayList.link': 'Ouvrir les certificats de maladie',
+  'choices.leaveBalance.title': 'Jours de congé par travailleur',
+  'choices.leaveBalance.question': 'Voulez-vous voir dans Flie qui a encore des jours de congé ?',
+  'choices.leaveBalance.on': 'Oui, nous indiquons les jours par année',
+  'choices.leaveBalance.what':
+    'Le nombre de jours d’une année et une correction, par travailleur. Le solde lui-même n’est pas conservé.',
+  'choices.leaveBalance.law':
+    'Les congés se prennent dans l’année (arrêté royal du 30 mars 1967, art. 64). Votre secrétariat social ou la caisse de vacances connaît le nombre de jours.',
+  'choices.leaveBalance.link': 'Ouvrir l’aperçu des congés',
+  'choices.trainingRecords.title': 'Formations',
+  'choices.trainingRecords.question':
+    'Voulez-vous suivre dans Flie les formations et le remboursement par Constructiv ?',
+  'choices.trainingRecords.on': 'Oui, avec les heures par travailleur',
+  'choices.trainingRecords.what':
+    'La formation, qui était présent quel jour et combien d’heures, le plan, l’endroit de la preuve, et les dates de la demande et de la réponse.',
+  'choices.trainingRecords.law':
+    'Constructiv rembourse une partie des formations aux entreprises de la CP 124 qui ont un plan de formation approuvé (CCT du 26 juin 2023). Cette CCT court jusqu’au 31 décembre 2026.',
+  'choices.trainingRecords.link': 'Ouvrir les formations',
+  'choices.apprentices.title': 'Apprentis et jeunes travailleurs',
+  'choices.apprentices.question':
+    'Voulez-vous enregistrer les tuteurs et les jours d’école et voir des remarques à côté du planning ?',
+  'choices.apprentices.on': 'Oui, aussi pour les mineurs',
+  'choices.apprentices.what':
+    'Le tuteur, les jours d’école, la durée du contrat et, si vous le souhaitez, le dix-huitième anniversaire tant qu’il est à venir. Ni école, ni résultats, ni parents, ni indemnité.',
+  'choices.apprentices.law':
+    'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Flie avertit seulement et ne bloque rien.',
+  'choices.apprentices.link': 'Ouvrir les apprentis et jeunes travailleurs',
 };

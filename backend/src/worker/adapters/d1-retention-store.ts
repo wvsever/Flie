@@ -18,6 +18,7 @@ import type {
   DeletedLendingNotes,
   DeletedWithholdingChecks,
   DeletedAccidents,
+  DeletedSickPayClaims,
   DeletedPrivacyLog,
   DeletedInstalledDevices,
   DeletedCounterpartyPayments,
@@ -102,6 +103,10 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'maintained-appliance': 'SELECT 1 FROM maintained_appliances r WHERE r.id = a.resource_id',
   'condition-round': 'SELECT 1 FROM condition_rounds r WHERE r.id = a.resource_id',
   'access-notice': 'SELECT 1 FROM site_access_notices r WHERE r.id = a.resource_id',
+  'sick-pay-claim': 'SELECT 1 FROM sick_pay_claims r WHERE r.id = a.resource_id',
+  'leave-allowance': 'SELECT 1 FROM leave_allowances r WHERE r.id = a.resource_id',
+  training: 'SELECT 1 FROM trainings r WHERE r.id = a.resource_id',
+  apprentice: 'SELECT 1 FROM apprentices r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
@@ -180,6 +185,9 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.worker_id = w.id)
   -- Things handed to them (BC72) go first, once returned or once they left before the cutoff.
   OR EXISTS (SELECT 1 FROM worker_items t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM sick_pay_claims t WHERE t.worker_id = w.id)
+  -- A training goes whole, with everybody who followed it (BC74).
+  OR EXISTS (SELECT 1 FROM training_attendance t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = w.id)
@@ -283,6 +291,9 @@ interface EndedDelete {
   readonly sql: string;
 }
 
+const OLD_TRAININGS = `SELECT t.id FROM trainings t WHERE t.ends_on < ?1 AND ?2 IS NOT NULL
+  ORDER BY t.ends_on, t.id LIMIT ?3`;
+
 const ENDED_DELETES: readonly EndedDelete[] = [
   // Plans kept against a low-emission warning (BC21, ADR 0035) dated before the cutoff day, so
   // they no longer keep their vehicle or site.
@@ -328,6 +339,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        SELECT 1 FROM engagements e WHERE e.worker_id = i.worker_id
          AND (e.ends_on IS NULL OR e.ends_on >= ?1)))
      ORDER BY i.given_on, i.id LIMIT ?3 * 5)`,
+  },
+  // Trainings (BC74, ADR 0143) and apprenticeships (BC75, ADR 0144) that ended before the cutoff.
+  { sql: `DELETE FROM training_attendance WHERE training_id IN (${OLD_TRAININGS})` },
+  { sql: `DELETE FROM trainings WHERE id IN (${OLD_TRAININGS})` },
+  {
+    sql: `DELETE FROM apprentices WHERE id IN (
+     SELECT p.id FROM apprentices p WHERE p.ends_on < ?1 AND ?2 IS NOT NULL
+     ORDER BY p.ends_on, p.id LIMIT ?3)`,
   },
   // A former worker: no login, deactivated before the cutoff, and nothing left that refers to
   // them. Their name goes with the row; no snapshot or audit detail holds it (ADR 0013).
@@ -377,6 +396,27 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
   },
+  // Their yearly holiday days (BC71, ADR 0142), and their apprenticeship without a last day or as
+  // somebody's mentor (BC75, ADR 0144).
+  {
+    sql: `DELETE FROM leave_allowances WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM apprentices WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
+  {
+    sql: `UPDATE apprentices SET mentor_worker_id = NULL, version = version + 1
+     WHERE mentor_worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
   // Their lending notes (BC26, ADR 0047 amendment) lose the link and keep the company facts,
   // which go under their own period (deleteOldLendingNotes).
   {
@@ -400,6 +440,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM own_tools t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM leave_allowances t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM apprentices t WHERE w.id IN (t.worker_id, t.mentor_worker_id))
        AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -425,6 +467,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM own_tools t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM leave_allowances t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM apprentices t WHERE w.id IN (t.worker_id, t.mentor_worker_id))
        AND EXISTS (SELECT 1 FROM welcome_records t WHERE t.accompanied_by_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -441,6 +485,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM own_tools t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM leave_allowances t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM apprentices t WHERE w.id IN (t.worker_id, t.mentor_worker_id))
        AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -1258,6 +1304,9 @@ export class D1RetentionStore implements RetentionStore {
     const letters = (date: string, max: string): string =>
       `SELECT letter_id FROM weekend_work_notices GROUP BY letter_id
        HAVING max(work_date) < ${date} ORDER BY max(work_date), letter_id LIMIT ${max}`;
+    const allowances = (date: string, max: string): string =>
+      `SELECT id FROM leave_allowances WHERE year < CAST(substr(${date}, 1, 4) AS INTEGER)
+       ORDER BY year, id LIMIT ${max}`;
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -1370,6 +1419,16 @@ export class D1RetentionStore implements RetentionStore {
         .bind(beforeDate, limit),
       this.db
         .prepare(`DELETE FROM weekend_work_notices WHERE letter_id IN (${letters('?1', '?2')})`)
+        .bind(beforeDate, limit),
+      // The typed holiday days of a year (BC71, ADR 0142), once the whole year is before the cutoff.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'leave-allowance'
+             AND resource_id IN (${allowances('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM leave_allowances WHERE id IN (${allowances('?1', '?2')})`)
         .bind(beforeDate, limit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
@@ -1836,18 +1895,39 @@ export class D1RetentionStore implements RetentionStore {
     };
   }
 
-  async deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents> {
+  async deleteOldHealthRecords(
+    accidentsBefore: LocalDate,
+    sickPayBefore: LocalDate,
+    today: LocalDate,
+    limit: number,
+  ): Promise<{ accidentLog: DeletedAccidents; sickPayClaims: DeletedSickPayClaims }> {
     const old = `SELECT a.id FROM accident_log a WHERE a.happened_on < ?1
       ORDER BY a.happened_on, a.id LIMIT ?2`;
-    const [auditEvents, accidents] = await this.db.batch([
+    const oldClaims = `SELECT c.id FROM sick_pay_claims c WHERE c.first_day < ?1
+      ORDER BY c.first_day, c.id LIMIT ?2`;
+    const [auditEvents, accidents, claimEvents, claims] = await this.db.batch([
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'accident' AND resource_id IN (${old})`,
         )
-        .bind(beforeDay, limit),
-      this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(beforeDay, limit),
+        .bind(accidentsBefore, limit),
+      this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(accidentsBefore, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events
+           WHERE resource_type = 'sick-pay-claim' AND resource_id IN (${oldClaims})`,
+        )
+        .bind(sickPayBefore, limit),
+      this.db
+        .prepare(`DELETE FROM sick_pay_claims WHERE id IN (${oldClaims})`)
+        .bind(sickPayBefore, limit),
+      // An eighteenth birthday that has passed says only when someone was born (ADR 0144).
+      this.db.prepare('UPDATE apprentices SET adult_on = NULL WHERE adult_on <= ?').bind(today),
     ]);
-    return { accidents: changes(accidents), auditEvents: changes(auditEvents) };
+    return {
+      accidentLog: { accidents: changes(accidents), auditEvents: changes(auditEvents) },
+      sickPayClaims: { claims: changes(claims), auditEvents: changes(claimEvents) },
+    };
   }
 
   async deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog> {

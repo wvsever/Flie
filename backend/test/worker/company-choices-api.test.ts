@@ -86,6 +86,11 @@ const DEFAULTS = {
   partTimeAgreement: null,
   partTimeAppNotice: null,
   teamWork: false,
+  sickPayList: false,
+  sickPayListYears: 2,
+  leaveBalance: false,
+  trainingRecords: false,
+  apprentices: false,
 };
 
 let admin = '';
@@ -143,6 +148,10 @@ describe('company choices (ADR 0045)', () => {
         sickPay: null,
         partTime: null,
         teamWork: null,
+        sickPayList: null,
+        leaveBalance: null,
+        trainingRecords: null,
+        apprentices: null,
         wasteRegister: null,
       },
       version: 0,
@@ -350,6 +359,11 @@ describe('company choices (ADR 0045)', () => {
         partTimeAgreement: null,
         partTimeAppNotice: null,
         teamWork: 0,
+        sickPayList: 0,
+        sickPayListYears: 2,
+        leaveBalance: 0,
+        trainingRecords: 0,
+        apprentices: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -430,6 +444,11 @@ describe('company choices (ADR 0045)', () => {
         partTimeAgreement: null,
         partTimeAppNotice: null,
         teamWork: 0,
+        sickPayList: 0,
+        sickPayListYears: 2,
+        leaveBalance: 0,
+        trainingRecords: 0,
+        apprentices: 0,
       },
     ]);
   });

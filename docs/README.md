@@ -115,6 +115,10 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Boilers and cooling in service decision | [docs/adr/0116-maintenance-register.md](adr/0116-maintenance-register.md) |
 | Energy performance evidence decision | [docs/adr/0117-energy-evidence.md](adr/0117-energy-evidence.md) |
 | Sick-pay refund dates decision | [docs/adr/0123-sick-pay-refund-dates.md](adr/0123-sick-pay-refund-dates.md) |
+| Sick-pay list per worker decision | [docs/adr/0141-sick-pay-list.md](adr/0141-sick-pay-list.md) |
+| Leave taken and left decision | [docs/adr/0142-leave-balances.md](adr/0142-leave-balances.md) |
+| Trainings and refunds decision | [docs/adr/0143-trainings.md](adr/0143-trainings.md) |
+| Apprentices and young workers decision | [docs/adr/0144-apprentices.md](adr/0144-apprentices.md) |
 | Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
 | Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
 | Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |

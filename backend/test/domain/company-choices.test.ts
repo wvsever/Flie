@@ -94,6 +94,11 @@ describe('company choices', () => {
       partTimeAgreement: null,
       partTimeAppNotice: null,
       teamWork: false,
+      sickPayList: false,
+      sickPayListYears: 2,
+      leaveBalance: false,
+      trainingRecords: false,
+      apprentices: false,
     });
   });
 

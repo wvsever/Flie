@@ -19,6 +19,6 @@ Status: the owner accepted the ticket on 24 December 2026; everything else here 
 
 The office still gets and sends the certificate and checks the refund. Flie says neither that a refund is due nor that a certificate arrived.
 
-A list per worker of certificates sent and refunds received would help more, but it is health data and reverses ADR 0024. It waits for the owner (item 200 in [the readings](../owner-decisions/readings.md)).
+A list per worker of certificates sent and refunds received would help more, but it is health data and reverses ADR 0024. The owner chose it on 24 December 2026 as a setting that starts off: [ADR 0141](0141-sick-pay-list.md).
 
 **For a specialist:** which reading of "working day" the compensation offices apply, and whether the twice-a-year limit applies to this agreement, which still says three times.

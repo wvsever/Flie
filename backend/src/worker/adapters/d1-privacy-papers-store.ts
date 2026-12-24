@@ -32,6 +32,8 @@ const HOLDS: Readonly<Record<string, readonly string[]>> = {
   messages: ['crew_messages'],
   agents: ['agents'],
   privacyLog: ['privacy_log'],
+  sickPay: ['sick_pay_claims'],
+  trainings: ['training_attendance'],
 };
 
 interface Row {

@@ -25,6 +25,7 @@ import { TenderReminder } from './tender-reminder';
 import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
 import { OfficeReminder } from './office-reminder';
+import { SickPayReminder } from './sick-pay-reminder';
 import { VehicleLetterReminder } from './vehicle-letter-reminder';
 import { OfficeDue } from './office-due';
 import { VehiclePaperReminder } from './vehicle-paper-reminder';
@@ -44,6 +45,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     HandoverReminder,
     RouterLink,
     SitePermitReminder,
+    SickPayReminder,
     VehicleLetterReminder,
     OfficeReminder,
     OfficeDue,
@@ -188,6 +190,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
         <flie-vehicle-letter-reminder />
         <flie-office-reminder />
         <flie-office-due />
+        <flie-sick-pay-reminder />
         <flie-recognition-reminder />
         <flie-installer-notices-reminder />
         <flie-tender-reminder />

@@ -254,6 +254,11 @@ export const AUDIT_RECORD_TYPES = [
   'after-sales-file',
   'held-amount',
   'maintenance-contract',
+  // The office's registers about workers (ADRs 0141 to 0144).
+  'sick-pay-claim',
+  'leave-allowance',
+  'training',
+  'apprentice',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',

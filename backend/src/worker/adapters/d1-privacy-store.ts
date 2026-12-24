@@ -620,6 +620,49 @@ const SECTIONS: readonly {
           WHERE l.worker_id = ?1 ORDER BY l.facts_on, l.facts_at`,
   },
   {
+    // Certificates sent and refunds received for them (ADR 0141), also while the list is off.
+    name: 'sickPayClaims',
+    by: 'worker',
+    sql: `SELECT id, first_day AS firstDay, kind, sent_on AS sentOn, confirmed_on AS confirmedOn,
+            outcome, outcome_on AS outcomeOn, created_at AS recordedAt
+          FROM sick_pay_claims WHERE worker_id = ?1 ORDER BY first_day`,
+  },
+  {
+    // Their holiday days of a year as the office typed them (BC71, ADR 0142).
+    name: 'leaveAllowances',
+    by: 'worker',
+    sql: `SELECT id, year, half_days / 2.0 AS days, correction_half_days / 2.0 AS correctionDays,
+            created_at AS recordedAt
+          FROM leave_allowances WHERE worker_id = ?1 ORDER BY year`,
+  },
+  {
+    // The trainings they followed (BC74, ADR 0143), without who else was there.
+    name: 'trainingAttendance',
+    by: 'worker',
+    sql: `SELECT t.id, t.title, t.provider, t.kind,
+            json(CASE t.formal WHEN 1 THEN 'true' ELSE 'false' END) AS formal,
+            a.training_date AS date, a.minutes
+          FROM training_attendance a JOIN trainings t ON t.id = a.training_id
+          WHERE a.worker_id = ?1 ORDER BY a.training_date, t.id`,
+  },
+  {
+    // Their apprenticeship or young worker's record (BC75, ADR 0144), with their mentor's name.
+    name: 'apprenticeships',
+    by: 'worker',
+    sql: `SELECT p.id, p.kind, p.starts_on AS startsOn, p.ends_on AS endsOn,
+            p.school_days AS schoolDays, p.adult_on AS adultOn, m.display_name AS mentor,
+            p.created_at AS recordedAt
+          FROM apprentices p LEFT JOIN workers m ON m.id = p.mentor_worker_id
+          WHERE p.worker_id = ?1 ORDER BY p.starts_on`,
+  },
+  {
+    // How often they are recorded as a mentor (BC75), without whose.
+    name: 'mentorOf',
+    by: 'worker',
+    sql: `SELECT kind, starts_on AS startsOn, ends_on AS endsOn
+          FROM apprentices WHERE mentor_worker_id = ?1 ORDER BY starts_on`,
+  },
+  {
     // Whether the company marked them a PC 124 blue-collar worker, and when they entered the
     // sector (ADR 0039, amendment of 5 December 2026).
     name: 'safetyProfile',
@@ -1106,6 +1149,23 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
              SELECT 1 FROM team_work_members m WHERE m.team_work_id = team_work_days.id)`,
         )
         .bind(),
+      // The office's registers: the sick-pay list is health data, so its events go too (ADR 0141);
+      // holiday days, training hours and an apprenticeship go, a mentor's link ends.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'sick-pay-claim' AND resource_id IN (
+             SELECT id FROM sick_pay_claims WHERE worker_id = ?1)`,
+        )
+        .bind(w),
+      ...['sick_pay_claims', 'leave_allowances', 'training_attendance', 'apprentices'].map(
+        (table) => this.db.prepare(`DELETE FROM ${table} WHERE worker_id = ?1`).bind(w),
+      ),
+      this.db
+        .prepare(
+          `UPDATE apprentices SET mentor_worker_id = NULL, version = version + 1, updated_at = ?2
+           WHERE mentor_worker_id = ?1`,
+        )
+        .bind(w, at),
       // Manual or not (BC29, ADR 0050 amendment), the day the Limosa receipt was seen and the
       // part-time terms (BC55, ADR 0124): the engagement stays until ended-record retention removes it, without what the company
       // recorded about the worker.
