@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-b0c582d7-698a-4de9-9884-44cb8e66ed1d",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1831,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b892ad9a7d48a03b5e99caaa",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "startedAt": "2026-12-24T11:14:24Z",
+      "completedAt": "2026-12-24T11:17:03Z",
+      "assigned": [
+        "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf",
+          "inputSha256": "4a758122a894c9bcee4fd23865e4c591bbd75da26077dda5b67ce5a31ec75c80",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The explanatory part of annex 1 (Toelichting, version from 3 November 2026, passage p-c4bee0f9e7e53cc4cea14e48) adds that when an operator carries on several installations or activities of the same rubric in the same classified installation at one location, their capacities are added together. The record speaks of the 'total' nominal thermal input but does not state this aggregation rule, which matters for a company with several engines on one site.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optionally add a condition, quoted from the Toelichting, that the thermal inputs of several rubric 31.1 engines operated by the same operator in the same classified installation at a location are added together before applying the thresholds.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ebce4aa5304a1412d91801fa",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Rubric 31 heading and rubric 31.1 with its exceptions, 50% remark, overlap remark and the five class rows; matches e1, e2, e6-e12 verbatim."
+            },
+            {
+              "passageId": "p-32a956e5f9a96d92793b5555",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Definition of 'gebied' listing rubric 31.1 and the meaning of 'industriegebied' in a spatial implementation plan; matches e13."
+            },
+            {
+              "passageId": "p-a50a5af3cf235ae95b9a869f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Preceding rubrics 30.3-30.9."
+            },
+            {
+              "passageId": "p-64f65492eda843ba1e93ba7c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Following rubrics 32.2-32.8."
+            },
+            {
+              "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Soil-investigation symbols of the annex 1 explanatory part."
+            },
+            {
+              "passageId": "p-313e72fbca6825a3a6c88a65",
+              "outcome": "NO_RELEVANT_CLAIM",
+              "note": "Rubric 2 (waste); excerpt only."
+            },
+            {
+              "passageId": "p-c4bee0f9e7e53cc4cea14e48",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Toelichting: three classes, thresholds relate to capacity or power, capacities of same-rubric installations at one location are added (finding f1)."
+            },
+            {
+              "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Toelichting: column symbols (T, N, X, Y); rubric 31.1 carries no X or Y mark."
+            },
+            {
+              "passageId": "p-329b06dbff83aec5966ce0bf",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Rubric 12.1 rows, referenced for the electricity-production part."
+            }
+          ],
+          "dependencyDigests": {
+            "lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec": "2d052c0b7c294b55bc9dfee03a4957303f707824e79c38762ba5d1ad63cce071"
+          },
+          "unreadSources": [
+            "Rubric 43.3 of VLAREM II annex 1 (overlap remark) not read; the record says so.",
+            "Decree of 25 April 2014 on the environmental permit and its implementing rules (what class 1/2/3 entails) not read for this item; the record does not state it.",
+            "Earlier versions of the annex 1 rubric 30-36.4 article (before 3 November 2026) are not archived; not compared."
+          ],
+          "attestation": {
+            "propositionSha256": "4a758122a894c9bcee4fd23865e4c591bbd75da26077dda5b67ce5a31ec75c80",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Flemish construction company that operates fixed engines or gas turbines (for example yard or depot generators or pumps) outside a construction site is classified under rubric 31.1 by these thresholds; site engines are excluded by the linked exception record.",
+            "blind": true
+          },
+          "notes": "Verified against archived binding text: the rubric 30-36.4 Codex article version 1553169 from 3 November 2026; the class rows, 50% rule, 12.1 reference and 43.3 remark match the quotes. Currency: the later archived Codex consolidations flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13 show the same article 'Rubriek 30 tot 36.4 (03/11/2026 - ...)' with identical rubric 31.1 text and an unchanged 'gebied' definition listing rubric 31.1. The industrial emissions amendment decree of 1 October 2026 (art. 41, 150-151) changes only column 6 of rubrics 31.2 b) and 31.3; the explosives decree of 11 September 2026 replaces only rubric 38.1; the technical amending decree of 16 October 2026 does not touch rubric 31. Atomic: classes plus the counting rule for the same threshold; the exclusions and the hours register are in linked successor records (lk-708923ba, lk-d7e19079 with EXCEPTION_TO to this record, lk-925309ab). No other active record states the rubric 31.1 classes. DEPENDS_ON target digest recomputed with scripts/legal-review.py proposition_digest on origin/main 220400b8 (unchanged from the bundle). The record's limitations describe earlier reviews' findings on previous revisions; no conclusion on this digest was seen."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 12.8,
+          "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 6.7,
+          "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985"
+        }
+      ]
+    }
+  },
+  "baseCommit": "220400b8f71d5c35511112c2c36055dfb1392805",
+  "createdAt": "2026-12-24T11:17:14Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
