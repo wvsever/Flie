@@ -812,6 +812,9 @@ interface Plan {
                         names: dayOffNames(formDaysOff()),
                       })
                     }}
+                    @if (formRestDay()) {
+                      {{ i18n.t('plan.restDayWarning') }}
+                    }
                   </p>
                   <div class="field">
                     <label class="field-label" for="plan-day-off-reason">{{
@@ -945,6 +948,10 @@ export class PlanPage implements OnInit {
     const { entries, siteEntries } = this.formCalendar();
     return [...entries, ...this.forSite(siteEntries ?? [], this.siteId())];
   });
+  /** A collective rest day: the sector's own days have a rule on work and catch-up rest. */
+  protected readonly formRestDay = computed(() =>
+    this.formDaysOff().some((entry) => entry.kind === 'rest-day'),
+  );
   protected readonly dayOffReason = signal('');
   protected readonly canAdd = computed(
     () =>

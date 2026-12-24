@@ -310,11 +310,11 @@ export const pagesNl: PageMessages = {
   'catchUp.owedSundayFull':
     'Als de zondagsarbeid toegestaan was, een volle dag inhaalrust tegen {date} (Arbeidswet, art. 16).',
   'catchUp.owedSundayHalf':
-    'Als de zondagsarbeid toegestaan was, minstens een halve dag inhaalrust tegen {date} (Arbeidswet, art. 16).',
+    'Als de zondagsarbeid toegestaan was, minstens een halve dag inhaalrust tegen {date}, vóór of na 13 uur, met die dag hoogstens vijf uur werk (Arbeidswet, art. 16).',
   'catchUp.owedHolidayFull':
     'Als het werk op de feestdag toegestaan was, een volle dag inhaalrust tegen {date} (Feestdagenwet, art. 11).',
   'catchUp.owedHolidayHalf':
-    'Als het werk op de feestdag toegestaan was, minstens een halve dag inhaalrust tegen {date} (Feestdagenwet, art. 11).',
+    'Als het werk op de feestdag toegestaan was, minstens een halve dag inhaalrust tegen {date}, vóór of na 13 uur, met die dag hoogstens vijf uur werk (Feestdagenwet, art. 11).',
   'catchUp.next':
     'Plan een afwezigheid op de planning en vink Inhaalrustdag aan, of keur de aanvraag voor inhaalrust van de werknemer goed.',
   'catchUp.open': 'Open',
@@ -391,7 +391,7 @@ export const pagesNl: PageMessages = {
   'workingTime.next.sundayFull':
     'Zondagsarbeid mag alleen in de gevallen die de wet noemt; geldt er een, dan is een volle dag inhaalrust verschuldigd tegen {date} (art. 16).',
   'workingTime.next.sundayHalf':
-    'Zondagsarbeid mag alleen in de gevallen die de wet noemt; geldt er een, dan is minstens een halve dag inhaalrust verschuldigd tegen {date} (art. 16).',
+    'Zondagsarbeid mag alleen in de gevallen die de wet noemt; geldt er een, dan is minstens een halve dag inhaalrust verschuldigd tegen {date}, vóór of na 13 uur, met die dag hoogstens vijf uur werk (art. 16).',
   'workingTime.next.holiday':
     'Werken op een feestdag mag alleen waar zondagsarbeid toegestaan is (feestdagenwet, art. 4 en 10); was dat zo, dan is inhaalrust verschuldigd binnen zes weken, tegen {date} (art. 11). De werkgever verwittigt de door de Koning aangewezen ambtenaar uiterlijk acht dagen na de feestdag, en vóór de inhaalrust verleend wordt (art. 13 § 3).',
   'workingTime.next.holidayReplaced':
@@ -2461,6 +2461,8 @@ export const pagesNl: PageMessages = {
     'Shifts deze week op een vrije dag van het bedrijf: {n}. Ze blijven gepland; kijk na of elk ervan zo bedoeld is.',
   'plan.dayOffWarning':
     '{date} is een vrije dag van het bedrijf ({names}). Je kunt toch een shift plannen.',
+  'plan.restDayWarning':
+    'Is dit een rustdag van de bouw (paritair comité 124)? Dan mogen arbeiders alleen in enkele gevallen werken, met inhaalrust binnen zes weken, of zeven maanden als de cao een gewoonlijk drukke periode toelaat. De pagina Vrije dagen noemt de gevallen; Flie volgt deze inhaalrust niet op.',
   'plan.dayOffReason': 'Reden om op de vrije dag te werken (niet verplicht)',
   'plan.dayOffShift': 'Vrije dag: {reason}',
   'plan.dayOffNoReason': 'Op een vrije dag ({names})',
@@ -2492,18 +2494,34 @@ export const pagesNl: PageMessages = {
     'Rustdagen van de bouwsector in {year} volgens koninklijk besluit nr. 213 die nog niet zijn ingevoerd: {dates}.',
   'calendar.restDays.decree.hint':
     'Voor arbeiders van paritair comité 124 (bouw), vastgesteld bij koninklijk besluit van 4 oktober 2026. Ga na of ze voor je bedrijf gelden voor je ze toevoegt.',
+  'calendar.restDays.decree.hint2026':
+    'Voor arbeiders van paritair comité 124 (bouw), vastgesteld bij koninklijk besluit van 18 mei 2022, art. 5, zoals vervangen bij koninklijk besluit van 19 december 2025. Ga na of ze voor je bedrijf gelden voor je ze toevoegt.',
   'calendar.restDays.decree.add': 'De {n} rustdagen van {year} toevoegen (koninklijk besluit)',
   'calendar.restDays.decree.source':
     'Koninklijk besluit van 4 oktober 2026 tot vaststelling van de rustdagen van de werklieden van paritair comité 124 volgens koninklijk besluit nr. 213 (BS 13 oktober 2026), art. 2 en 3',
+  'calendar.restDays.decree.source2026':
+    'Koninklijk besluit van 18 mei 2022 over de rustdagen van paritair comité 124, art. 5, zoals vervangen bij koninklijk besluit van 19 december 2025 (BS 31 december 2025)',
   'calendar.restDays.decree.name': 'Rustdag (koninklijk besluit nr. 213)',
   'calendar.restDays.agreement.offer':
-    'Bijkomende rustdagen van {year} in de cao van 2 juli 2026 van de sector die nog niet zijn ingevoerd: {dates}.',
+    'Bijkomende rustdagen van {year} in de cao van de sector die nog niet zijn ingevoerd: {dates}.',
   'calendar.restDays.agreement.hint':
     'Een cao gesloten in paritair comité 124 bindt werkgevers die lid zijn van een ondertekenende organisatie vanaf haar inwerkingtreding (wet van 5 december 1968, art. 19). De andere werkgevers van PC 124 bindt ze vijftien dagen na de bekendmaking in het Belgisch Staatsblad, tenzij een schriftelijke individuele overeenkomst ervan afwijkt (art. 25 en 26). Het bericht over de cao van 2 juli 2026 verscheen in het Staatsblad van 17 augustus 2026 en de cao treedt in werking op 1 november 2026 (art. 19 van de cao), dus bindt ze hen vanaf 1 november 2026; er is geen koninklijk besluit bewaard dat ze algemeen verbindend verklaart.',
+  'calendar.restDays.agreement.hint2026':
+    'Cao van 10 februari 2022 (nr. 172954/CO/124), art. 2, zoals gewijzigd door de cao van 28 oktober 2025 (nr. 196413/CO/124). Het koninklijk besluit van 5 maart 2026 verklaart die wijziging algemeen verbindend: ze geldt voor alle werkgevers van paritair comité 124.',
   'calendar.restDays.agreement.add': 'De {n} rustdagen van de cao in {year} toevoegen',
   'calendar.restDays.agreement.source':
-    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; bericht in het Staatsblad van 17 augustus 2026, in werking op 1 november 2026',
+    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 3 en 6; bericht in het Staatsblad van 17 augustus 2026, in werking op 1 november 2026',
+  'calendar.restDays.agreement.source2026':
+    'Cao van 10 februari 2022 over de rustdagen (nr. 172954/CO/124), art. 2, gewijzigd door cao nr. 196413/CO/124, algemeen verbindend door het koninklijk besluit van 5 maart 2026 (BS 17 maart 2026)',
   'calendar.restDays.agreement.name': 'Rustdag (cao van 2 juli 2026)',
+  'calendar.restDays.agreement.name2026': 'Rustdag (cao van 28 oktober 2025)',
+  'calendar.restDays.regime.hint':
+    'Daarnaast geeft de cao in {year} twee rustdagen volgens een regime. A geldt voor vestigingen in het Vlaamse Gewest en de gemeenten van de Duitstalige Gemeenschap, B voor de andere vestigingen in het Waalse Gewest. Een bedrijf kon vóór 1 december {before} het andere regime kiezen. Voor een vestiging in Brussel moest het bedrijf zelf A of B kiezen, vóór 15 december {before} (cao, art. {articles}). Is er geen keuze gemaakt, vraag dan raad aan je sociaal secretariaat.',
+  'calendar.restDays.regime.one':
+    'Voeg alleen het regime toe dat voor je bedrijf geldt. Volgen je vestigingen een verschillend regime, voeg de dagen dan niet hier toe: ze zouden voor het hele bedrijf gelden.',
+  'calendar.restDays.regime.add': 'Regime {regime} toevoegen: {dates}',
+  'calendar.restDays.work':
+    'Op deze dagen mogen arbeiders niet werken. Uitzonderingen: waar zondagsarbeid mag (Arbeidswet, art. 12), klantendienst bij handelaars in bouwmaterialen en, alleen op de dagen van de cao, een gewoonlijk drukke periode. Wie dan werkt, krijgt inhaalrust binnen zes weken; na werk in zo’n drukke periode binnen zeven maanden (koninklijk besluit nr. 213, art. 3 en 4; cao 172954, art. 3 en 4, voor 2026; cao 200903, art. 7 en 8, vanaf 2027).',
   'calendar.restDaysAdded': 'Rustdagen toegevoegd: {n}.',
   'replacement.jointCommittee':
     'Een paritair comité kan de vervangingsdagen vastleggen; ze gelden zodra een koninklijk besluit ze algemeen verbindend verklaart (art. 7), en gaan dan voor op de eerste gewone activiteitsdag na de feestdag. Voor de bouwsector (PC 124) legt het koninklijk besluit van 7 september 2026 de dagen voor 2027 en 2028 vast. Voor andere sectoren kent Flie geen zulk besluit.',
@@ -5788,6 +5806,8 @@ export const pagesNl: PageMessages = {
   'wageCategories.none': 'Geen categorie opgegeven',
   'wageCategories.crewLeader':
     'Is ploegbaas: krijgt hulp van verschillende arbeiders en werkt zelf mee',
+  'wageCategories.crewLeaderPay':
+    'Een ploegbaas heeft recht op minstens 10% meer dan het uurloon van de eigen vakbekwaamheid. Hebben de arbeiders in de ploeg een verschillende vakbekwaamheid, dan ook op minstens het cao-loon van de hoogst geschoolde arbeider plus 10% (art. 14).',
   'wageCategories.from': 'Vanaf',
   'wageCategories.add': 'Vastleggen',
   'wageCategories.listTitle': 'Vastgelegd',
@@ -5822,9 +5842,9 @@ export const pagesNl: PageMessages = {
   'wageCategories.hint.II':
     'Niet volledig vertrouwd met een van de beroepen van categorie III en IV, of enige vaardigheid in het gewone werk (art. 6).',
   'wageCategories.hint.II-A':
-    'Werk van categorie II met meer dan gemiddelde bekwaamheid; ook chauffeurs van voertuigen met een laadvermogen onder 18 ton (art. 7).',
+    'Werk van categorie II met meer dan gemiddelde bekwaamheid; ook chauffeurs van voertuigen met een laadvermogen onder 18 ton (art. 7), tenzij ze als vrachtwagenchauffeur minstens drie jaar ervaring hebben: dan geldt categorie III (art. 8).',
   'wageCategories.hint.III':
-    'Grondige kennis van een vak, minstens drie jaar uitgeoefend met normale vaardigheid en normaal rendement (art. 8).',
+    'Grondige kennis van een vak, minstens drie jaar uitgeoefend met normale vaardigheid en normaal rendement; ook chauffeurs van voertuigen vanaf 18 ton laadvermogen, en andere vrachtwagenchauffeurs met minstens drie jaar ervaring (art. 8).',
   'wageCategories.hint.IV':
     'Duidelijk bekwamer dan categorie III; ook bepaalde machinebestuurders met twee jaar praktijk (art. 9).',
   'wageCategories.hint.foreman':
@@ -5865,7 +5885,7 @@ export const pagesNl: PageMessages = {
     'Volgens deze kilometers heeft de arbeider recht op een mobiliteitsdag, op te nemen in overleg met u tegen 31 maart {next}.',
   'travelYear.empty': 'Geen kilometers die dit jaar meetellen.',
   'travelYear.limits':
-    'Alleen dagen die in Flie zijn vastgelegd en nog bewaard worden, tellen mee: dagen met personeelsvervoer volledig, andere dagen vanaf 10 km, de fiets niet. Bron: cao PC 124 van 5 februari 2026 (201204/CO/124), art. 5, en van 30 september 2019, art. 10. Of de cao van 2026 algemeen verbindend is, weet Flie niet, en geen specialist heeft dit nagekeken.',
+    'Alleen dagen die in Flie zijn vastgelegd en nog bewaard worden, tellen mee: dagen met personeelsvervoer volledig, andere dagen vanaf 10 km, de fiets niet. Bron: cao PC 124 van 5 februari 2026 (198496/CO/124), art. 5, en van 30 september 2019, art. 10. Volgens het register van de FOD Werkgelegenheid van 24 december 2026 verklaart geen koninklijk besluit de cao van 2026 algemeen verbindend. Ze bindt de leden van de ondertekenende organisaties, en sinds 16 april 2026 ook de andere werkgevers van PC 124, tenzij een schriftelijke individuele overeenkomst ervan afwijkt (wet van 5 december 1968, art. 19 en 26). Geen specialist heeft dit nagekeken.',
   'travelDays.role.passenger': 'Passagier in een bedrijfsvoertuig',
   'travelDays.role.driver-staff': 'Vervoerde personeel met een bedrijfsvoertuig',
   'travelDays.role.driver-alone': 'Reed alleen op vraag van de werkgever',
@@ -6555,7 +6575,7 @@ export const pagesNl: PageMessages = {
   'allowances.meals.employer':
     'Gaf de onderneming voor 1 april 2026 nog geen cheques: de werkgever betaalt vanaf die dag € 1,50 per cheque en vanaf 1 juli 2026 € 2,00; de arbeider minstens € 1,09.',
   'allowances.meals.already':
-    'Gaf ze al cheques: het werkgeversdeel stijgt met dezelfde bedragen, tot het wettelijke maximum. Er zijn uitzonderingen voor ondernemingen die ze in 2026 invoerden of verhoogden of de ecocheques hadden vervangen.',
+    'Gaf ze al cheques: het werkgeversdeel stijgt met dezelfde bedragen, tot het wettelijke maximum. Uitzonderingen gelden voor ondernemingen die ze in 2026 al vóór 1 april invoerden of verhoogden (art. 10). Wie de ecocheques had omgezet in een gelijkwaardig voordeel en dat volledig behoudt, mag de invoering of verhoging op 1 april 2026 beperken tot € 1,00 per cheque (art. 20).',
   'allowances.meals.when':
     'Elke maand gecrediteerd. Het aantal wordt rechtgezet uiterlijk de laatste dag van de maand na het kwartaal.',
   'allowances.meals.note':
@@ -6572,9 +6592,9 @@ export const pagesNl: PageMessages = {
   'allowances.kit.clothing':
     'De werkgever stelt kledij tegen regen en koude ter beschikking van arbeiders die eraan zijn blootgesteld.',
   'allowances.kit.lodging':
-    'Een arbeider die niet elke dag naar huis kan, krijgt kost en huisvesting, of per werkdag € 16,9503 voor huisvesting en € 35,4838 voor kost (bedragen vanaf 1 oktober 2026, elk kwartaal geïndexeerd).',
+    'Een arbeider die niet elke dag naar huis kan, krijgt kost en huisvesting, of per werkdag € 16,9503 voor huisvesting en € 35,4838 voor kost. Dat zijn de bedragen van oktober tot december 2026; ze worden bij het begin van elk kwartaal aangepast. Kijk voor 2027 op minimumlonen.be.',
   'allowances.kit.note':
-    'Cao van 12 juni 2014. De bedragen voor kost en huisvesting komen uit de loondatabank van de FOD Werkgelegenheid, zoals gewijzigd op 8 oktober 2026. De gereedschapslijsten van de sector en het koninklijk besluit voor deze cao zijn niet gelezen. Gelezen op 23 december 2026.',
+    'Cao van 12 juni 2014, algemeen verbindend door het koninklijk besluit van 10 april 2015. De bedragen voor kost en huisvesting komen uit de loondatabank van de FOD Werkgelegenheid, zoals gewijzigd op 8 oktober 2026. De gereedschapslijsten van de sector zijn niet gelezen. Gelezen op 23 december 2026.',
   'payRecords.hoursLink': 'Uren met een toeslag',
   'payRecords.toolsLink': 'Eigen gereedschap',
   'payRecords.hoursTitle': 'Uren met een sectortoeslag',
@@ -8776,7 +8796,7 @@ export const pagesNl: PageMessages = {
   'teamWork.noTime': 'Een werknemer heeft die dag geen goedgekeurde tijd op deze werf.',
   'teamWork.list': 'De maandlijst',
   'teamWork.listHint':
-    'Alleen bevestigde ploeguren tellen. De toets: minstens een derde van de arbeidstijd van de maand in ploeg op de werf.',
+    'Alleen bevestigde ploeguren tellen. De toets: minstens een derde van de arbeidstijd van de maand in ploeg op de werf. Volgens de wet tellen ook uren zonder werk waarvoor u loon betaalt; Flie kent die niet, en ze kunnen de uitkomst veranderen.',
   'teamWork.hours': 'Ploeg op de werf: {team} uur van {total} geregistreerde uren',
   'teamWork.third': 'Minstens een derde van de geregistreerde uren.',
   'teamWork.belowThird': 'Minder dan een derde van de geregistreerde uren.',
@@ -8787,7 +8807,7 @@ export const pagesNl: PageMessages = {
   'teamWork.noTimeMonth': 'Geen geregistreerde uren in deze maand.',
   'teamWork.download': 'Download de ontwerplijst (CSV)',
   'teamWork.downloadNote':
-    'De kolommen voor betaalde uren zonder werk, loon, voorheffing en uurloon zijn leeg voor uw loonadministratie.',
+    'De kolommen voor betaalde uren zonder werk, loon, voorheffing en uurloon zijn leeg voor uw loonadministratie. De betaalde uren zonder werk staan in twee kolommen: die waarin de werknemer op een werf zou hebben gewerkt, en alle samen. De lijst vraagt ook de volledige identiteit van elke werknemer.',
   'teamWork.sites': 'Bewijs per werf',
   'teamWork.proof.declared': 'Aangifte van werken: {reference}',
   'teamWork.proof.notRequired': 'Genoteerd als niet verplicht: {reason}',
@@ -8795,7 +8815,7 @@ export const pagesNl: PageMessages = {
   'teamWork.agency':
     'Voor uitzendkrachten vraagt het uitzendkantoor de vrijstelling. Zij staan niet in deze lijst.',
   'teamWork.source':
-    'WIB 92, art. 275/5, § 5; KB/WIB 92, bijlage IIIter, V/3; hof van beroep Antwerpen, 6 mei 2025, 2023/AR/1570. Niet nagekeken door een specialist. Het minimumuurloon voor 2027 is nog niet gepubliceerd.',
+    'WIB 92, art. 275/5, § 5; KB/WIB 92, bijlage IIIter, V/3; hof van beroep Antwerpen, 6 mei 2025, 2023/AR/1570. Niet nagekeken door een specialist. Het minimumuurloon van € 17,64 geldt voor 2026 en mag niet voor 2027 dienen: dat bedrag wordt op 1 januari aangepast aan de gezondheidsindex van september en is nog niet gepubliceerd.',
   'choices.customerPayments.title': 'Betalingen van klanten',
   'choices.customerPayments.question':
     'Volgt het bedrijf in Flie op wat klanten betaalden en welke herinneringen verstuurd zijn?',
