@@ -1,0 +1,208 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T01:55:36Z",
+  "executorCommit": "49798424a1aa204282dcdd1d9c8981b8bbe9c791",
+  "requestCommit": "72bc94217e18fc2574ea8e69893b51d8c48b3147",
+  "resourceUsage": {
+   "processCpuNanoseconds": 412304891,
+   "processPeakRssBytes": 780599296,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 412304770,
+   "waitedChildCpuNanoseconds": 3518000,
+   "waitedChildPeakRssBytes": 780599296
+  },
+  "runAttempt": "1",
+  "runId": "51486562396",
+  "startedAt": "2026-12-24T01:55:36Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-d5baa932-8c95-4a10-9a29-cbd36c2d79fc",
+ "requestSha256": "05c1a9d7aa3e5b80114e97b5495069938627431181ec2796e3fbc3adbebe4b97",
+ "result": {
+  "allValid": false,
+  "binding": {
+   "bindingSha256": "1d21564461c751436e920b6dfa244343ebcd4d6736fe0297eba1e9d5d3ebb254",
+   "digestVersion": "2",
+   "executorCommit": "49798424a1aa204282dcdd1d9c8981b8bbe9c791",
+   "mainCommit": "49798424a1aa204282dcdd1d9c8981b8bbe9c791",
+   "propositionDigests": {
+    "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc": "08e4f894146f5c54e2928b103c3986dcf7efccd51361832bfc531cf08c2c6217",
+    "lk-6684d369-5dee-42fa-9669-f7b4dcab6007": "00e89837e1ade6980592a279974c350e00509093f94579a3f3184aad64b5e597"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "5ff32ef01d133f47558f2791ba1d60621995f3b982e553f08e42d59460ea9581",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "0a005a5d43a063db06999c26422fd59e033a70cad602266f2f2a60e0ef50832e"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "355ced2cb3f74728e1e3c0b494ae3a5b2bab21379c6bd2849b44efb3298acab9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 355ced2cb3f7; this record has 08e4f894146f",
+      "propositionId": "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "08e4f894146f5c54e2928b103c3986dcf7efccd51361832bfc531cf08c2c6217",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bf1e836742e6b8e9d9425bc1",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5d800fe704f720602f9ff44a",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-3545b53a685f09a3a77e9b16",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-164e0e36f17cf03645e38fc8",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-2c9be9591df91abc1fd930a2",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+    "valid": true
+   },
+   {
+    "currentDigest": "76a7022f5887cc9f2a13c112a39c13f7dd62778f90d4805229fba7628d266edd",
+    "diagnostics": [
+     {
+      "action": "run python3 scripts/legal-review.py fill",
+      "check": "evidence",
+      "code": "VERSION_DATES_MISMATCH",
+      "evidenceId": "e1",
+      "message": "version dates 2026-11-03T00:00:00..? differ from the archive's 2026-11-03..?",
+      "passageId": "p-eebc543041c06a7aaa448dce",
+      "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+      "severity": "ERROR",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 76a7022f5887; this record has 00e89837e1ad",
+      "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "00e89837e1ade6980592a279974c350e00509093f94579a3f3184aad64b5e597",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eebc543041c06a7aaa448dce",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "valid": false
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eebc543041c06a7aaa448dce",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+    "valid": false
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2,
+    "VERSION_DATES_MISMATCH": 1
+   },
+   "bySeverity": {
+    "ERROR": 1,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 1,
+   "records": 2,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
