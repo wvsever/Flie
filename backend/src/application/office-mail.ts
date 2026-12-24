@@ -6,24 +6,34 @@
  */
 import type { CompanySettings } from '../domain/company';
 import { localDateIn, type LocalDate } from '../domain/dates';
-import { composeOfficeMail, officeTotal, type OfficeCounts } from '../domain/office-mail';
+import {
+  composeOfficeMail,
+  officeTotal,
+  paperworkCounts,
+  type OfficeCounts,
+} from '../domain/office-mail';
 import { mailLanguage } from '../domain/signature-mail';
-import type { CompanyChoicesStore } from './company-choices';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Clock, Random } from './identity-ports';
 import type { MailSender } from './mail-ports';
+import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
 import { mailReminders, type LoggedReminder, type ReminderMailLog } from './reminder-mail';
+
+export interface OfficeMailOpen {
+  readonly before: LoggedReminder | null;
+  readonly counts: OfficeCounts;
+  readonly paperwork: PaperworkFound;
+}
 
 /** The log, by the Monday of the week. */
 export interface OfficeMailLog extends ReminderMailLog<LocalDate, LoggedReminder> {
   /** The week's e-mail, when there is one, and what asks for a look today, in one read. */
-  open(
-    week: LocalDate,
-    today: LocalDate,
-  ): Promise<{ readonly before: LoggedReminder | null; readonly counts: OfficeCounts }>;
+  open(week: LocalDate, today: LocalDate): Promise<OfficeMailOpen>;
 }
 
 export interface OfficeMailDeps {
   readonly choices: Pick<CompanyChoicesStore, 'get'>;
+  readonly paperworkSources: PaperworkSources;
   readonly log: OfficeMailLog;
   readonly mail: MailSender | null;
   readonly company: () => Promise<CompanySettings | null>;
@@ -46,14 +56,19 @@ export function weekStart(day: LocalDate): LocalDate {
 
 /** Counts only, so the log names nothing. */
 export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRun> {
-  if ((await deps.choices.get())?.officeMail !== true) return { run: 'off' };
+  const choices = await currentChoices(deps.choices);
+  if (!choices.officeMail) return { run: 'off' };
   const { mail } = deps;
   if (mail === null) return { run: 'no-mail' };
   const company = await deps.company();
   const today = localDateIn(new Date(deps.clock.now()), company?.timezone ?? 'Europe/Brussels');
   const week = weekStart(today);
-  const { before, counts } = await deps.log.open(week, today);
+  const { before, paperwork, counts: dates } = await deps.log.open(week, today);
   if (before?.state === 'sent') return { run: 'sent-this-week' };
+  const counts = {
+    ...dates,
+    ...paperworkCounts(await openPaperwork(paperwork, choices, deps.paperworkSources)),
+  };
   if (officeTotal(counts) === 0) return { run: 'nothing-due' };
   const result = await mailReminders({
     due: [week],

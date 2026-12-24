@@ -31,3 +31,7 @@ A shared version holds the texts of the dossier, in which somebody may have type
 
 - **Assembling the dossier live for the customer.** Rejected: every later edit would reach the customer unseen, and nothing would show what they were given.
 - **A customer's acceptance of the works in Flie.** Rejected for now: acceptance starts guarantee periods, so its form is a legal question for the owner.
+
+## Amendment: energy evidence (24 December 2026)
+
+The office can also share the energy section of the dossier ([ADR 0172](0172-links-between-papers.md)).

@@ -11,6 +11,7 @@ import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { answerBy, notifyBy } from '../shared/privacy-log';
 import { localToday } from '../shared/today';
 
 interface OfficeReminders {
@@ -21,7 +22,22 @@ interface OfficeReminders {
   readonly inspectionDay: string | null;
   /** Absent in an answer from before BC88. */
   readonly pumpingReturns?: number;
+  /** Absent in an answer from before its count was added (BC43). */
+  readonly publicLetters?: number;
+  /** The open paperwork (ADR 0171), absent in an answer from before it. */
+  readonly wasteReceipts?: readonly {
+    readonly worksiteId: string;
+    readonly worksiteLabel: string;
+    readonly count: number;
+  }[];
+  readonly privacyRequests?: readonly { readonly receivedOn: string; readonly extended: boolean }[];
+  readonly privacyIncidents?: readonly string[];
+  readonly privacySettingsChanged?: boolean;
+  readonly termsPassed?: number;
 }
+
+/** Sites named one by one; the others are counted. */
+const SITES_NAMED = 5;
 
 interface Line {
   readonly link: string;
@@ -30,9 +46,11 @@ interface Line {
 
 /**
  * The Overview's lines about money in and out (BC66, BC69, BC70 and BC77; ADRs 0133 to 0136) and
- * the yearly return for pumped groundwater (BC88, ADR 0152), for
- * administrators: counts and the first day to enter a claim, never a customer, a supplier or an
- * amount. Shown only when there is something to do; a failure leaves them out.
+ * the yearly return for pumped groundwater (BC88, ADR 0152), and letters on public works (BC43,
+ * ADR 0097), for administrators: counts and the first day to enter a claim, never a customer, a
+ * supplier or an amount. Below them the paperwork that is still open (BC52, BC63, BC86, ADR 0171),
+ * with the first day or moment to answer. Shown only when there is something to do; a failure
+ * leaves them out.
  */
 @Component({
   selector: 'flie-office-reminder',
@@ -41,7 +59,7 @@ interface Line {
   template: `
     @if (lines().length > 0) {
       <ul class="notice rows" data-office-reminder>
-        @for (line of lines(); track line.link) {
+        @for (line of lines(); track line.text) {
           <li>
             <a [routerLink]="line.link">{{ line.text }}</a>
           </li>
@@ -96,6 +114,7 @@ export class OfficeReminder implements OnInit {
               ),
             },
           ]),
+      ...counted('officeReminder.publicLetters', found.publicLetters ?? 0, '/sites'),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
       ...counted(
         'officeReminder.supplier',
@@ -104,8 +123,66 @@ export class OfficeReminder implements OnInit {
       ),
       ...counted('officeReminder.pumping', found.pumpingReturns ?? 0, '/pumping-years'),
       ...counted('officeReminder.ask', found.quotationsToAsk, '/quotations/follow-up'),
+      ...this.privacy(found, today),
+      ...counted('officeReminder.term', found.termsPassed ?? 0, '/shortcomings'),
+      ...this.receipts(found.wasteReceipts ?? []),
     ];
   });
+
+  private privacy(found: OfficeReminders, today: string): Line[] {
+    const [incident] = (found.privacyIncidents ?? []).map(notifyBy).sort();
+    const [request] = (found.privacyRequests ?? []).map(answerBy).sort();
+    const log = '/settings/privacy-log';
+    const lines: Line[] = [];
+    if (incident !== undefined)
+      lines.push({
+        link: log,
+        text: this.i18n.t(
+          incident < new Date().toISOString()
+            ? 'officeReminder.incidentPassed'
+            : 'officeReminder.incident',
+          { at: this.moment(incident) },
+        ),
+      });
+    if (request !== undefined)
+      lines.push({
+        link: log,
+        text: this.i18n.t(
+          request < today ? 'officeReminder.requestPassed' : 'officeReminder.request',
+          { day: this.i18n.formatLocalDate(request) },
+        ),
+      });
+    if (found.privacySettingsChanged === true)
+      lines.push({
+        link: '/settings/privacy-papers',
+        text: this.i18n.t('officeReminder.privacyPapers'),
+      });
+    return lines;
+  }
+
+  private receipts(sites: NonNullable<OfficeReminders['wasteReceipts']>): Line[] {
+    const more = sites.length - SITES_NAMED;
+    return [
+      ...sites.slice(0, SITES_NAMED).map(({ worksiteId, worksiteLabel, count }) => ({
+        link: `/sites/${worksiteId}`,
+        text: this.i18n.t(count === 1 ? 'officeReminder.receipts.one' : 'officeReminder.receipts', {
+          site: worksiteLabel,
+          count,
+        }),
+      })),
+      ...(more > 0
+        ? [{ link: '/sites', text: this.i18n.t('officeReminder.receiptsMore', { count: more }) }]
+        : []),
+    ];
+  }
+
+  private moment(iso: string): string {
+    return new Intl.DateTimeFormat(this.i18n.locale(), {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      timeZone: this.company.timeZone(),
+    }).format(new Date(iso));
+  }
 
   ngOnInit(): void {
     void this.api.get<OfficeReminders>('/office-reminders').then(

@@ -420,6 +420,34 @@ describe('money held back and guarantees', () => {
     expect((await audit(id)).at(-1)).toBe('held-amount.removed');
   });
 
+  it('names the subcontractor’s invoice, and loses only the link with it (ADR 0172)', async () => {
+    const invoice = async (projectId: string | null, number: string): Promise<string> => {
+      const id = crypto.randomUUID();
+      await env.DB.prepare(
+        `INSERT INTO supplier_invoices (id, kind, company_number, supplier_name, number, issued_on,
+           net_cents, vat_cents, project_id, recorded_by, recorded_at)
+         VALUES (?, 'invoice', '0123456749', 'Roofer (synthetic)', ?, ?, 1000, 0, ?, ?, ?)`,
+      )
+        .bind(id, number, ago(30), projectId, DEMO.admin, ago(30))
+        .run();
+      return id;
+    };
+    const linked = await invoice(null, 'SYNTHETIC-A');
+    const other = await invoice('7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a02', 'SYNTHETIC-B');
+    const fields = held({ side: 'theirs', form: 'money', rule: 'contract' });
+    expect(await reasonOf(post(PATH, { ...fields, supplierInvoiceId: other }))).toEqual([
+      422,
+      'supplierInvoiceId',
+      'unknown',
+    ]);
+    await added(PATH, { ...fields, supplierInvoiceId: linked });
+    expect((await get<Listed>(PATH)).amounts).toMatchObject([{ invoiceNumber: 'SYNTHETIC-A' }]);
+    expect((await remove(`/supplier-invoices/${linked}`)).status).toBe(200);
+    expect((await get<Listed>(PATH)).amounts).toMatchObject([
+      { id: fields['id'], supplierInvoiceId: null, invoiceNumber: null },
+    ]);
+  });
+
   it('refuses what cannot be', async () => {
     for (const [over, field, reason] of [
       [{ side: 'theirs' }, 'rule', 'not-allowed'],

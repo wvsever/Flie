@@ -1,4 +1,5 @@
 import {
+  askableCents,
   consumerTerm,
   groupOf,
   letterTerm,
@@ -20,6 +21,7 @@ const invoice = (over: Partial<CollectedInvoice> = {}): CollectedInvoice => ({
   dueOn: '2026-10-31',
   grossCents: 100_000,
   creditedCents: 0,
+  heldCents: 0,
   sellerName: 'Company Example',
   sellerAddress: '',
   sellerVatNumber: null,
@@ -69,6 +71,21 @@ describe('customer payments', () => {
     expect(groupOf(invoice({ disputedSince: '2026-11-02' }), today)).toBe('disputed');
     expect(groupOf({ ...paid(100_000), disputedSince: '2026-11-02' }, today)).toBe('settled');
     expect(groupOf(invoice({ dueOn: null }), today)).toBe('no-day');
+  });
+
+  it('asks for what is open without what the customer holds back (BC68, ADR 0172)', () => {
+    const today = '2026-12-31';
+    const paid = (cents: number) => invoice({ entries: [entry('payment', cents)] });
+    const part = invoice({ heldCents: 5_000 });
+    expect([openCents(part), askableCents(part), groupOf(part, today)]).toEqual([
+      100_000,
+      95_000,
+      'late-more',
+    ]);
+    // Only the held money is left, or less than it because the customer paid a part of it.
+    expect(groupOf({ ...paid(95_000), heldCents: 5_000 }, today)).toBe('held');
+    expect(askableCents({ ...paid(97_000), heldCents: 5_000 })).toBe(0);
+    expect(groupOf({ ...paid(100_000), heldCents: 5_000 }, today)).toBe('settled');
   });
 
   it.each([

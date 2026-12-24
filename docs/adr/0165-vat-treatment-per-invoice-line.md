@@ -30,6 +30,8 @@ Two AI reviews compared the rules with the texts: [first](../legal-review-2026-1
 
 ## Not in this slice
 
+[ADR 0174](0174-reduced-vat-rates-for-special-buildings.md) has since built the reduced rates for special buildings, the 12% rate and the suggestion on quotations.
+
 The reduced rates for schools, social housing and housing for people with a disability, and the 12% rate, which the card only points to an accountant for; the split of one price for a hybrid heating system; the share per owner of a declared rebuild; answers remembered from one invoice of a project to the next; a suggestion on quotations; sellers under the small-business scheme or outside Belgium.
 
 For an accountant: whether the first invoice or each invoice counts for the ten years, the heat-pump statement for a home never occupied, which energy class a heat pump needs, and how to prove a split.

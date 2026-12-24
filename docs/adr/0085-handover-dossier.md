@@ -28,3 +28,7 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 ## Amendment: sharing with the customer (24 December 2026)
 
 The office can share the dossier with the project's customers ([ADR 0164](0164-handover-file-shared-with-the-customer.md)). What is shared is stored as a numbered version, which replaces "Flie keeps no copy of an export" for those versions only. A download still leaves no copy.
+
+## Amendment: energy evidence (24 December 2026)
+
+The dossier has a section for the energy evidence while the company keeps it ([ADR 0172](0172-links-between-papers.md)).

@@ -3,6 +3,7 @@ import type {
   InstalledDevice,
   InstalledDeviceStore,
   NoticeDevice,
+  UntoldDevices,
 } from '../../application/installed-devices';
 import type { Device, NoticeRoute, Placement } from '../../domain/installed-devices';
 import type { SiteRegion } from '../../domain/sites';
@@ -176,6 +177,26 @@ export class D1InstalledDeviceStore implements InstalledDeviceStore {
       address: r.address,
       region: r.region,
       country: r.country,
+    }));
+  }
+
+  async untoldOn(day: string): Promise<UntoldDevices[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT o.id AS workOrderId, o.title, o.worksite_id AS worksiteId, s.label AS worksiteLabel,
+           s.region, json_group_array(DISTINCT d.device ORDER BY d.device) AS devices
+         FROM installed_devices d
+         JOIN work_orders o ON o.id = d.work_order_id
+         JOIN worksites s ON s.id = o.worksite_id
+         WHERE o.planned_on = ? AND o.state <> 'accepted' AND d.device <> 'oil-boiler'
+           AND d.sent_on IS NULL AND s.country = 'BE' AND (s.region = 'brussels' OR s.region IS NULL)
+         GROUP BY o.id ORDER BY o.created_at, o.id LIMIT 500`,
+      )
+      .bind(day)
+      .all<Omit<UntoldDevices, 'devices'> & { readonly devices: string }>();
+    return rows.results.map((row) => ({
+      ...row,
+      devices: JSON.parse(row.devices) as UntoldDevices['devices'],
     }));
   }
 

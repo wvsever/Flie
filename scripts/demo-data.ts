@@ -3089,6 +3089,8 @@ async function companyChoices(): Promise<{
     pumpingLog: true,
     // What supervisors record on site on public works; on in the demo only (ADR 0097).
     publicSiteEvents: true,
+    // A worker's own catch-up rest on Today; on in the demo only (ADR 0044).
+    workerCatchUp: true,
     // On in the demo only (ADR 0128).
     vehicleLetters: true,
     // Customers' payments and bankruptcy files; also on here only (ADRs 0133, 0136).
@@ -4788,6 +4790,28 @@ async function afterHandover(): Promise<number> {
     renewalMonths: 12,
     objectBy: addDays(today, 34),
     noticeMonths: 2,
+    billingMonths: 3,
+    priceCents: 18_000,
+  });
+  // Five hundred euro the customer holds on an invoice (BC68, ADR 0172).
+  const { invoices: issued } = await api<{
+    invoices: { id: string; billToName: string; creditedCents: number }[];
+  }>('admin', 'GET', '/customer-payments');
+  const heldOn = issued.find(
+    (invoice) => invoice.creditedCents === 0 && invoice.billToName === text.customer,
+  );
+  if (heldOn === undefined) throw new Error('no issued invoice to hold money on');
+  await api('admin', 'POST', '/held-amounts', {
+    id: randomUUID(),
+    projectId: projectIds.house,
+    side: 'ours',
+    party: text.customer,
+    form: 'money',
+    amountCents: 50_000,
+    rule: 'contract',
+    condition: text.afterHandover.reservation,
+    invoiceId: heldOn.id,
+    heldOn: addDays(today, -18),
   });
   const reminders = await api<{
     ending: { guarantees: unknown[] };
@@ -6739,8 +6763,8 @@ async function main(): Promise<void> {
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['two appliances in service, one with an unknown leak check', maintained === 2],
       [
-        'a guarantee ending, an open complaint, a deposit and a contract that renews',
-        handedOver === 4,
+        'a guarantee ending, an open complaint, a deposit, money held on an invoice and a contract that renews',
+        handedOver === 5,
       ],
       ['a file about a subcontractor who did not finish, with its term', noticed],
       ['energy evidence of the flats, linked to a delivery', energyKept],

@@ -1092,6 +1092,7 @@ export const pagesFr: PageMessages = {
   'quotes.costsPrivate':
     'Les coûts et marges ne sont visibles que par les administrateurs, jamais sur l’exemplaire du client.',
   'quotes.copyTitle': 'Devis',
+  'quotes.holdsHint': 'Figure sur cet exemplaire. Un jour vide n’est pas imprimé.',
   'quotes.print': 'Imprimer l’exemplaire du client',
   'quotes.saved': 'Brouillon enregistré.',
   'quotes.moved.in-review': 'Envoyée pour examen.',
@@ -1427,6 +1428,7 @@ export const pagesFr: PageMessages = {
     'Absents de Flie : les plans et dessins as-built, les documents des produits et le dossier d’intervention ultérieure du coordinateur. Ajoutez-les vous-même.',
   'handover.open': 'Ouvrir le dossier de réception',
   'handover.photos': 'Photos : {count}',
+  'handover.proofs': 'Livraisons, matériaux et photos liés : {count}',
   'handover.file.not-a-dossier': 'Ce n’est pas un fichier de réception de Flie.',
   'handover.file.other-project': 'Ce fichier concerne un autre projet.',
   'handover.section.certificates': 'Certificats et garanties',
@@ -1434,6 +1436,7 @@ export const pagesFr: PageMessages = {
   'handover.section.signatures': 'Signature du client sur les travaux acceptés',
   'handover.section.photos': 'Photos des travaux',
   'handover.section.materials': 'Matériaux utilisés',
+  'handover.section.energy': 'Preuves pour la déclaration de performance énergétique',
   'handover.section.snags': 'Réserves',
   'handover.state.present': 'Présent',
   'handover.state.not-applicable': 'Sans objet',
@@ -2086,6 +2089,8 @@ export const pagesFr: PageMessages = {
     'Ce jour n’est pas un jour ouvrable. Selon les règles de calcul, le délai court jusqu’au {day}, mais n’attendez pas ce jour.',
   'publicEvents.sent': 'Envoyée le {day}.',
   'publicEvents.sentLate': 'Envoyée le {day}, après ce délai.',
+  'publicEvents.refute':
+    'L’autorité peut réfuter l’ordre dans les trois jours ouvrables après la réception de votre lettre : jusqu’au {day} si c’était le {sent}, plus tard si elle est arrivée plus tard. Sans réfutation, votre lettre vaut ordre écrit (art. 80, § 1).',
   'publicEvents.passed': 'Délai dépassé',
   'publicEvents.figures.acceptance':
     'Envoyez les chiffres pour une indemnisation au plus tard le {day} : 90 jours après la notification de la réception provisoire. Flie compte depuis le jour de réception que vous avez noté.',
@@ -7835,6 +7840,10 @@ export const pagesFr: PageMessages = {
     'Rénovation d’un logement à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXI, § 1er, 5°). Indiquez aussi pourquoi le taux s’applique. D’autres règles valent pour d’autres travaux à 6 %.',
   'invoices.statement.heat-pump':
     'Pompe à chaleur à 6 % dans un logement de moins de dix ans : ce texte sur la facture est une condition du taux (arrêté royal n° 20, art. 1quater/1, § 2, 5°). Indiquez aussi pourquoi le taux s’applique. Pour un logement encore jamais occupé, demandez à votre comptable quel texte utiliser.',
+  'invoices.statement.adapted-home':
+    'Logement adapté à une personne handicapée à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXII, § 1er, 4°). Indiquez aussi pourquoi le taux s’applique.',
+  'invoices.statement.disability-housing':
+    'Bâtiment d’hébergement pour personnes handicapées à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXIII, § 1er, 3°). Indiquez aussi pourquoi le taux s’applique.',
   'invoices.statement.copy':
     'Copiez le texte dans la remarque de la facture. En cas de doute, demandez à votre comptable.',
   'invoiceVat.title': 'Régime de TVA par ligne',
@@ -7856,6 +7865,40 @@ export const pagesFr: PageMessages = {
   'invoiceVat.job.special':
     'Une école, un internat, une maison de repos, un centre d’accueil, un logement social ou pour personnes handicapées',
   'invoiceVat.job.other': 'Un autre bâtiment, comme un bureau ou un atelier',
+  'invoiceVat.special': 'De quel bâtiment s’agit-il ?',
+  'invoiceVat.special.school': 'Une école, une université ou un centre PMS',
+  'invoiceVat.special.social':
+    'Un logement d’une société de logement social ou d’un fonds du logement',
+  'invoiceVat.special.adapted': 'Un logement loué, adapté à une personne handicapée',
+  'invoiceVat.special.disability':
+    'Un bâtiment d’hébergement d’une institution pour personnes handicapées',
+  'invoiceVat.special.public':
+    'Un logement qu’une commune, une province ou un CPAS donne en location',
+  'invoiceVat.special.care':
+    'Une maison de repos, une résidence-services, un internat, un home pour jeunes, une maison d’accueil ou une maison de soins psychiatriques',
+  'invoiceVat.special.letting':
+    'Un logement d’un propriétaire privé, loué à une agence immobilière sociale ou à un pouvoir public',
+  'invoiceVat.special.let-care':
+    'Un bâtiment de soins d’un propriétaire privé, loué à celui qui le gère',
+  'invoiceVat.specialHelp':
+    'Chacun de ces bâtiments a ses propres conditions. Elles s’affichent ici après votre choix.',
+  'invoiceVat.specialHelp.school':
+    'Le bâtiment sert principalement à un enseignement exempté de TVA, quel que soit celui qui paie les travaux. Un internat qui dépend d’une école et est lui-même exempté au titre de l’enseignement en fait aussi partie. Demandez au client de confirmer par écrit la nature et l’usage du bâtiment : cela vous protège (circulaire 2018/C/6).',
+  'invoiceVat.specialHelp.social':
+    'Un logement privé destiné au logement dans le cadre de la politique sociale, que la société ou le fonds loue ou vend. Vous facturez à une société régionale de logement, à une société de logement social reconnue, au Vlaams Woningfonds ou au fonds du logement wallon ou bruxellois. Si elle loue seulement le logement à un propriétaire privé, choisissez le propriétaire privé. Demandez-lui de confirmer l’usage par écrit.',
+  'invoiceVat.specialHelp.adapted':
+    'Après les travaux, le logement est spécialement adapté. Une société de logement social, une province, une commune, un CPAS, une intercommunale, une ASBL reconnue, une fondation d’utilité publique ou une coopérative agréée comme entreprise sociale le loue à une personne handicapée aidée par un fonds ou une agence reconnus, et vous facturez à cet organisme. Pour le logement propre d’une personne, choisissez un logement existant ou neuf.',
+  'invoiceVat.specialHelp.disability':
+    'Vous facturez à l’institution. L’administration fiscale accepte aussi un propriétaire qui lui loue le bâtiment ; la mention fixe ne convient pas à un propriétaire, demandez donc à votre comptable. L’institution héberge durablement des personnes handicapées, de jour ou de nuit, et reçoit pour cela une aide d’un fonds ou d’une agence reconnus.',
+  'invoiceVat.specialHelp.public':
+    'Vous facturez à la province, à la commune, au CPAS, à l’intercommunale ou à une société holding mixte à majorité publique, qui loue le logement privé dans le cadre de la politique sociale, et non comme une location ordinaire : pour celle-ci, choisissez un logement existant ou neuf. Un CPAS peut aussi le vendre. Un logement d’au moins dix ans est à 6 %. Demandez au client de confirmer l’usage par écrit.',
+  'invoiceVat.specialHelp.care':
+    'Vous facturez à celui qui gère l’établissement. Une maison de repos, une résidence-services reconnue, un home pour jeunes, une maison d’accueil, une maison de soins psychiatriques ou une habitation protégée est reconnu par les autorités ; un internat dépend d’une école ou d’une université ; les chambres d’étudiants d’un propriétaire privé ne comptent pas. Si vous facturez à un propriétaire qui loue le bâtiment à ce gestionnaire, choisissez le bâtiment de soins d’un propriétaire privé. Un bâtiment d’au moins dix ans est à 6 %. Si un internat est lui-même exempté au titre de l’enseignement, choisissez l’école. Demandez au client de confirmer l’usage par écrit.',
+  'invoiceVat.specialHelp.letting':
+    'Vous facturez au propriétaire ou, pour de plus petits travaux, au locataire principal. Le propriétaire loue le logement, ou en confie la gestion, à une agence immobilière sociale, une société de logement social, une commune, un CPAS ou un autre organisme reconnu, qui le reloue. Le terme expire au plus tôt le 31 décembre de la quinzième année qui suit celle où le bail ou la gestion prend effet (circulaire 2022/C/73) et est fixé dès le début. Un logement d’au moins dix ans est à 6 %. Après démolition, le formulaire 111/2 peut donner 6 % : choisissez alors démoli et reconstruit.',
+  'invoiceVat.specialHelp.let-care':
+    'Vous facturez au propriétaire ou, pour de plus petits travaux, au locataire principal. Le propriétaire loue le bâtiment, ou en confie la gestion, à celui qui l’exploite : une maison de repos, une résidence-services, un home pour jeunes, une maison d’accueil, une maison de soins psychiatriques ou une habitation protégée, reconnus, ou un internat d’une école ou d’une université. Le terme expire au plus tôt le 31 décembre de la quinzième année qui suit celle où le bail ou la gestion prend effet (circulaire 2022/C/73) et est fixé dès le début. Un bâtiment d’au moins dix ans est à 6 %. Pour l’hébergement de personnes handicapées, choisissez leur institution.',
+  'invoiceVat.notOccupied': 'Personne n’y a encore habité, ou les travaux en font un bâtiment neuf',
   'invoiceVat.existingHelp':
     'Une extension ne compte comme logement existant que si l’ancienne partie reste supérieure à la moitié de la surface totale et si la nouvelle ne peut pas fonctionner seule. Reconstruire derrière une façade conservée, c’est un logement neuf. Lors d’une lourde transformation, les murs porteurs conservés doivent être ensemble nettement plus longs que les nouveaux ; sinon, c’est un logement neuf.',
   'invoiceVat.rebuildHelp':
@@ -7863,6 +7906,8 @@ export const pagesFr: PageMessages = {
   'invoiceVat.year': 'Année de la première occupation du logement',
   'invoiceVat.yearHelp':
     'Comparée à {year}, l’année de cette facture. La loi parle de la première facture des travaux ; les exemples de l’administration regardent chaque facture. Si cela fait une différence, demandez à votre comptable. Si un autre bâtiment devient un logement, prenez l’année de la première utilisation de ce bâtiment. Pour les parties communes d’un immeuble, c’est le premier appartement occupé qui compte.',
+  'invoiceVat.yearHelpQuotation':
+    'Comparée à {year}, l’année en cours. Le taux suit la facture : une autre année, il peut être différent. Si un autre bâtiment devient un logement, prenez l’année de la première utilisation de ce bâtiment. Pour les parties communes d’un immeuble, c’est le premier appartement occupé qui compte.',
   'invoiceVat.use': 'Comment le logement est-il utilisé après les travaux ?',
   'invoiceVat.use.private': 'Uniquement ou surtout pour y habiter',
   'invoiceVat.use.mixed':
@@ -7882,7 +7927,7 @@ export const pagesFr: PageMessages = {
     'Pas de travaux immobiliers : simple livraison, appareils de cuisine, lampes, contrôle ou autre service',
   'invoiceVat.workHelp': 'Quel travail va où ?',
   'invoiceVat.workHelp.fossil':
-    'Chauffage au gaz, au mazout ou au charbon : la chaudière avec sa régulation, sa pompe intégrée et son ballon d’eau chaude, le brûleur, le conduit de fumée, la conduite de combustible, la citerne ou le poêle. Remplacer l’un de ces éléments ou enlever l’ancienne chaudière en fait aussi partie. Réparations, entretien, radiateurs et conduites d’eau sont des travaux au bâtiment. Un prix unique pour le tout est à 21 %, donc séparez-le.',
+    'Chauffage au gaz, au mazout ou au charbon : la chaudière avec sa régulation, sa pompe intégrée et son ballon d’eau chaude, le brûleur, le conduit de fumée, la conduite de combustible, la citerne ou le poêle. Remplacer l’un de ces éléments ou enlever l’ancienne chaudière en fait aussi partie. Pour un poêle isolé dans un bâtiment à taux propre, choisissez « Pas de travaux immobiliers ». Réparations, entretien, radiateurs et conduites d’eau sont des travaux au bâtiment. Un prix unique pour le tout est à 21 %, donc séparez-le.',
   'invoiceVat.workHelp.pump':
     'Pompe à chaleur : vous la fournissez et la placez, elle ne partage pas son circuit d’eau avec un appareil qui utilise autre chose que l’électricité, elle ne sert pas seulement à chauffer une piscine ou à refroidir, et l’installateur confirme que son étiquette énergétique convient. Dans un logement de moins de dix ans, radiateurs, tuyaux et réparations sont des travaux au bâtiment.',
   'invoiceVat.workHelp.outside':
@@ -7898,6 +7943,13 @@ export const pagesFr: PageMessages = {
   'invoiceVat.treatment.renovation': '6 %, logement d’au moins dix ans',
   'invoiceVat.treatment.rebuild': '6 %, démolition et reconstruction',
   'invoiceVat.treatment.heat-pump': '6 %, pompe à chaleur',
+  'invoiceVat.treatment.education': '6 %, bâtiment d’enseignement',
+  'invoiceVat.treatment.social-housing': '6 %, logement d’une société de logement social',
+  'invoiceVat.treatment.adapted-home': '6 %, logement loué adapté à un handicap',
+  'invoiceVat.treatment.disability-housing': '6 %, institution pour personnes handicapées',
+  'invoiceVat.treatment.public-housing': '12 %, logement d’un pouvoir public ou d’un home',
+  'invoiceVat.treatment.social-letting':
+    '12 %, logement privé ou bâtiment de soins loué dans la politique sociale',
   'invoiceVat.reason.missing':
     'Répondez aux questions ci-dessus pour une proposition. Le taux normal est de 21 %.',
   'invoiceVat.reason.not-works':
@@ -7909,16 +7961,15 @@ export const pagesFr: PageMessages = {
   'invoiceVat.reason.outside':
     'Les taux réduits excluent jardins, clôtures, parkings, piscines et saunas.',
   'invoiceVat.reason.cleaning': 'Les taux réduits excluent le nettoyage courant.',
-  'invoiceVat.reason.business-rooms': 'Les taux réduits ne valent que pour le logement privé.',
-  'invoiceVat.reason.special':
-    'Un taux réduit peut s’appliquer selon des règles que Flie ne vérifie pas. Demandez à votre comptable.',
+  'invoiceVat.reason.business-rooms': 'Les taux réduits ne valent que pour le logement.',
   'invoiceVat.reason.rebuild':
     'Démolition et reconstruction avec la déclaration du client (arrêté royal n° 20, tableau A, rubrique XXXVII).',
   'invoiceVat.reason.customer-other':
     'Les taux réduits pour un logement ne valent que pour le consommateur final.',
-  'invoiceVat.reason.job-other': 'Les taux réduits ne valent que pour un logement privé.',
+  'invoiceVat.reason.job-other':
+    'Les taux réduits ne valent que pour un logement privé et pour les bâtiments à taux propre.',
   'invoiceVat.reason.new-home':
-    'Un logement neuf n’a pas de taux réduit sans la déclaration de démolition et reconstruction.',
+    'Un logement neuf n’a pas de taux réduit sans la déclaration de démolition et reconstruction, sauf s’il fait partie des bâtiments à taux propre.',
   'invoiceVat.reason.heat-pump-new-home':
     'Pour un logement neuf, cela repose sur une circulaire de l’administration (2026/C/19), pour un contrat d’entreprise et non une vente. Cela vaut jusqu’à fin 2030.',
   'invoiceVat.reason.split':
@@ -7929,9 +7980,37 @@ export const pagesFr: PageMessages = {
     'Une pompe à chaleur dans un logement de moins de dix ans, si la TVA est exigible de 2026 à 2030 (arrêté royal n° 20, art. 1quater/1).',
   'invoiceVat.reason.young-home':
     'Le logement a été occupé pour la première fois il y a moins de dix années civiles.',
+  'invoiceVat.reason.education':
+    'Travaux à un bâtiment destiné à l’enseignement ou à l’encadrement des élèves (arrêté royal n° 20, tableau A, rubrique XL).',
+  'invoiceVat.reason.social-housing':
+    'Travaux à un logement d’une société de logement social ou d’un fonds du logement, facturés à cet organisme (arrêté royal n° 20, tableau A, rubrique XXXVI).',
+  'invoiceVat.reason.adapted-home':
+    'Travaux à un logement loué adapté à une personne handicapée, facturés à l’organisme qui le loue (arrêté royal n° 20, tableau A, rubrique XXXII).',
+  'invoiceVat.reason.disability-housing':
+    'Travaux à un bâtiment d’hébergement pour personnes handicapées, facturés à l’institution (arrêté royal n° 20, tableau A, rubrique XXXIII).',
+  'invoiceVat.reason.public-housing':
+    'Logement dans le cadre de la politique sociale, facturé au pouvoir public ou au home (arrêté royal n° 20, tableau B, rubrique X).',
+  'invoiceVat.reason.social-letting':
+    'Un logement privé ou un bâtiment de soins loué dans le cadre de la politique sociale, avec les documents du client (arrêté royal n° 20, tableau B, rubrique XI).',
+  'invoiceVat.reason.school-outside':
+    'L’administration fiscale compte avec l’école son terrain et ce qui y est fixé, comme une cour de récréation, une clôture ou un parking (circulaire 2018/C/6). Une piscine ou une salle de sport exploitée par un tiers et où l’école n’a qu’un droit d’accès ne compte pas.',
+  'invoiceVat.reason.split-care':
+    'Seuls les locaux destinés au séjour des résidents peuvent bénéficier d’un taux réduit. Séparez le prix : une ligne pour ces locaux (choisissez « Travaux à la seule partie privée »), une pour l’accueil, les bureaux administratifs, les salles de réunion ou l’atelier (choisissez « Travaux aux seuls locaux professionnels »).',
+  'invoiceVat.careUse': 'À quoi servent les locaux du bâtiment après les travaux ?',
+  'invoiceVat.careUse.private':
+    'Tous au séjour des résidents, avec les cuisines, les réfectoires , les locaux de soins et ceux du personnel soignant',
+  'invoiceVat.careUse.mixed':
+    'Aussi à un accueil, des bureaux administratifs, des salles de réunion ou un atelier',
+  'invoiceVat.reason.split-heating':
+    'Seule la partie habitée peut bénéficier d’un taux réduit. Séparez le prix : le reste est à 21 %. Pour le taux de la partie habitée, répondez plus haut que tout le bâtiment sert à y habiter et voyez ce que Flie propose. Pour un chauffage, ne choisissez pas « Travaux à la seule partie privée » : cela masque ses règles propres.',
+  'invoiceVat.reason.special-fossil':
+    'Pour un poêle isolé, choisissez « Pas de travaux immobiliers » : il est à 21 %. La loi n’exclut le chauffage au gaz, au mazout ou au charbon que pour la rénovation et pour la démolition et reconstruction, pas pour ce bâtiment. L’administration ne l’explique que pour ces deux cas (circulaire 2025/C/47).',
+  'invoiceVat.reason.special-unclear':
+    'Les textes lus par Flie ne tranchent pas ce cas pour ce bâtiment. Le taux normal est de 21 % ; demandez à votre comptable si un taux réduit s’applique.',
   'invoiceVat.noCode.normal': 'Vous n’avez pas de code TVA actif à 21 %.',
   'invoiceVat.noCode.reverse-charge': 'Vous n’avez pas de code TVA actif à 0 %.',
   'invoiceVat.noCode.reduced': 'Vous n’avez pas de code TVA actif à 6 %.',
+  'invoiceVat.noCode.twelve': 'Vous n’avez pas de code TVA actif à 12 %.',
   'invoiceVat.addCode': 'Ajoutez-en un sur la page des factures',
   'invoiceVat.confirmed': '{treatment}, confirmé le {date}',
   'invoiceVat.confirm': 'Confirmer pour toutes les lignes',
@@ -7949,8 +8028,19 @@ export const pagesFr: PageMessages = {
     'Le taux de 6 % pour la rénovation ne couvre pas la démolition seule.',
   'invoiceVat.earlierYear':
     'Confirmé une année précédente. Le taux peut dépendre de l’année de la facture : répondez aux questions et confirmez à nouveau.',
+  'invoiceVat.lettingDuty':
+    'Ce taux exige des documents du client. Pour un bâtiment neuf ou une lourde transformation : une copie de la déclaration 110/1, signée par le client et par celui qui loue ou gère le bâtiment, et déposée avant que la TVA soit exigible. Ne facturez pas à 12 % avant son dépôt. Pour d’autres travaux : une copie certifiée conforme du contrat de location. Indiquez sur la facture la date et le numéro de la déclaration, ou la date du contrat de location, ainsi que l’office TVA du client. Envoyez une copie de la facture à votre propre office TVA au plus tard le dernier jour ouvrable du mois qui suit celui de la facture.',
   'invoiceVat.issueEarlierYear':
     'Le régime de TVA a été confirmé une année précédente et a pu changer. Émettre quand même la facture ?',
+  'quoteVat.title': 'Taux de TVA par ligne',
+  'quoteVat.intro':
+    'Vous hésitez sur le taux à proposer ? Répondez à quelques questions et Flie propose un code TVA par ligne.',
+  'quoteVat.open': 'Afficher les questions',
+  'quoteVat.keep': 'Laisser la ligne telle quelle',
+  'quoteVat.apply': 'Mettre ces codes TVA sur les lignes',
+  'quoteVat.applied': 'Les lignes ont ces codes TVA. Enregistrez l’offre pour les conserver.',
+  'quoteVat.notStored':
+    'Flie ne conserve pas vos réponses. Le taux suit la facture : vous y confirmez à nouveau le régime de TVA.',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',
   'invoices.lines': 'Lignes',
   'invoices.noLines': 'Pas encore de lignes.',
@@ -9241,12 +9331,14 @@ export const pagesFr: PageMessages = {
   'customerPayments.group.not-due': 'Pas encore échues',
   'customerPayments.group.no-day': 'Sans échéance',
   'customerPayments.group.disputed': 'Contestées par le client',
+  'customerPayments.group.held': 'Uniquement de l’argent retenu',
   'customerPayments.group.overpaid': 'Trop payées',
   'customerPayments.group.settled': 'Payées',
   'customerPayments.noDayHint':
     'Sans accord entre vous, une entreprise paie dans les 30 jours de la réception de la facture, ou de la livraison ou des travaux s’ils sont venus après. Un accord peut aller jusqu’à 60 jours (loi du 2 août 2002, art. 4).',
   'customerPayments.total': 'Total {amount}',
   'customerPayments.stillOpen': '{amount} à payer',
+  'customerPayments.held': '{amount} de ce montant est retenu jusqu’à la libération.',
   'customerPayments.over': '{amount} en trop',
   'customerPayments.settled': 'Payée',
   'customerPayments.issued': 'envoyée le {day}',
@@ -9318,6 +9410,7 @@ export const pagesFr: PageMessages = {
   'customerPayments.doc.due': 'Échéance : {day}',
   'customerPayments.doc.gross': 'Montant de la facture : {amount}',
   'customerPayments.doc.paid': 'Déjà payé ou crédité : {amount}',
+  'customerPayments.doc.held': 'Retenu jusqu’à la libération, non demandé maintenant : {amount}',
   'customerPayments.doc.left': 'Reste à payer : {amount}',
   'customerPayments.doc.reference': 'Votre référence : {reference}',
   'customerPayments.doc.earlier': 'Rappel précédent : {days}.',
@@ -9459,6 +9552,15 @@ export const pagesFr: PageMessages = {
   'bankruptcy.invoicesFull':
     'Avec le montant total : Flie ne suit pas ici les paiements des clients. Déduisez ce qui est déjà payé.',
   'bankruptcy.invoiceLine': 'Facture {number}',
+  'bankruptcy.addRemarks':
+    'Ajouter les plaintes ouvertes sur le travail de ce sous-traitant ({count})',
+  'bankruptcy.addRemarksHint':
+    'Elles sont ajoutées sans montant : indiquez ce que la réparation vous coûte, ou laissez vide.',
+  'bankruptcy.remarkLine': 'plainte du {day} : {text}',
+  'bankruptcy.remarks.subcontractor':
+    'Plaintes ouvertes sur le travail de ce sous-traitant : {count}. Modifiez le dossier pour les ajouter.',
+  'bankruptcy.remarks.customer':
+    'Plaintes ouvertes sur les projets de ce client : {count}. Elles ne sont pas dans la déclaration. Signalez-les à votre avocat.',
   'bankruptcy.save': 'Enregistrer',
   'bankruptcy.saved': 'Enregistré.',
   'bankruptcy.edit': 'Modifier',
@@ -9708,6 +9810,11 @@ export const pagesFr: PageMessages = {
   'held.form.deposit': 'Somme déposée',
   'held.amount': 'Montant en euros',
   'held.amountWrong': 'Saisissez un montant comme 1250,50.',
+  'held.invoice': 'Retenu sur la facture',
+  'held.invoiceHint':
+    'La facture émise qui n’est pas payée en entier. Flie laisse alors ce montant hors du rappel.',
+  'held.invoice.none': 'Aucune facture',
+  'held.fromInvoice': 'Retenu sur la facture {number}',
   'held.rule': 'Quand il est libéré',
   'held.rule.contract': 'Comme le contrat le prévoit',
   'held.rule.breyne': 'Loi Breyne : la moitié à chaque réception',
@@ -9750,6 +9857,7 @@ export const pagesFr: PageMessages = {
   'held.doc.to': 'À : {name}',
   'held.doc.works': 'Travaux : {name}',
   'held.doc.reference': 'Référence : {reference}',
+  'held.doc.invoice': 'Facture : {number}',
   'held.doc.ask': 'Nous vous demandons de libérer {amount} de la garantie.',
   'held.doc.ask.provisional':
     'La réception provisoire a eu lieu le {date}. Nous vous demandons de libérer {amount} de la garantie.',
@@ -9786,6 +9894,30 @@ export const pagesFr: PageMessages = {
   'contracts.notice': 'Préavis après un renouvellement, en mois',
   'contracts.endedOn': 'Arrêté le',
   'contracts.endedOnHint': 'Seulement si le contrat est définitivement arrêté.',
+  'contracts.billingMonths': 'Facturé tous les … mois',
+  'contracts.billingHint':
+    'Compté depuis le début du contrat. Laissez vide si vous ne faites pas de factures ici.',
+  'contracts.price': 'Prix par période, hors TVA',
+  'contracts.invoices': 'Factures par période',
+  'contracts.invoices.noPrice':
+    'Indiquez ci-dessous la fréquence de facturation et le prix d’une période. Vous pourrez alors faire les factures ici.',
+  'contracts.invoices.hint':
+    'Les douze dernières périodes et la suivante. Flie fait un brouillon ; vous le vérifiez et l’émettez.',
+  'contracts.invoices.noProject':
+    'Une facture appartient à un projet. Placez d’abord ce chantier sous un projet.',
+  'contracts.invoices.noCustomer': 'Indiquez d’abord le client.',
+  'contracts.invoices.short':
+    'Le contrat s’arrête avant la fin de cette période : vérifiez le prix.',
+  'contracts.invoices.period': '{from} au {to} inclus',
+  'contracts.invoices.draft': 'Brouillon',
+  'contracts.invoices.open': 'Pas de facture',
+  'contracts.invoices.make': 'Faire un brouillon',
+  'contracts.invoices.makeFor': 'Faire un brouillon pour {period}',
+  'contracts.invoices.prepare': 'Faire une facture',
+  'contracts.invoices.taxHint': 'Une période coûte {price} hors TVA.',
+  'draftInvoice.tax': 'Taux de TVA',
+  'draftInvoice.chooseTax': 'Choisissez un taux de TVA',
+  'draftInvoice.customer': 'Client sur la facture',
   'contracts.next.none': 'Aucune date de fin notée',
   'contracts.next.remind': 'Prévenir le client pour le {date}',
   'contracts.next.object': 'Le client peut s’opposer jusqu’au {date}',
@@ -10170,7 +10302,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, et les délais dépassés donnés à un sous-traitant ou fournisseur. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
@@ -10436,6 +10568,17 @@ export const pagesFr: PageMessages = {
   'choices.leaveBalance.law':
     'Les congés se prennent dans l’année (arrêté royal du 30 mars 1967, art. 64). Votre secrétariat social ou la caisse de vacances connaît le nombre de jours.',
   'choices.leaveBalance.link': 'Ouvrir l’aperçu des congés',
+  'choices.workerCatchUp.title': 'Repos compensatoire sur la page Aujourd’hui du travailleur',
+  'choices.workerCatchUp.question':
+    'Les travailleurs peuvent-ils voir leur propre repos compensatoire sur Aujourd’hui ?',
+  'choices.workerCatchUp.on': 'Oui, seulement le leur',
+  'choices.workerCatchUp.what':
+    'Rien. Flie le calcule à partir du temps enregistré et des jours de repos planifiés.',
+  'choices.workerCatchUp.law':
+    'Un jour de repos dans les six jours après un travail du dimanche, et dans les six semaines après un travail un jour férié ; une demi-journée pour quatre heures ou moins (loi sur le travail, art. 16 ; loi sur les jours fériés, art. 11). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.workerCatchUp.link': 'Ouvrir la liste des repos compensatoires',
+  'myCatchUp.planned': 'Jour de repos prévu le {date}.',
+  'myCatchUp.hint': 'Calculé à partir de vos heures enregistrées. Une erreur ? Demandez au bureau.',
   'choices.trainingRecords.title': 'Formations',
   'choices.trainingRecords.question':
     'Voulez-vous suivre dans Flie les formations et le remboursement par Constructiv ?',
@@ -10934,14 +11077,32 @@ export const pagesFr: PageMessages = {
   'stop.doc.undecided': 'Articles sans réponse sur le retour, non comptés : {count}',
   'stop.source':
     'Non vérifié par un spécialiste. Une clause du contrat peut fixer un autre montant et, pour un consommateur, une telle clause peut être abusive. Ce que l’équipe gagne ailleurs pendant ce temps doit peut-être être déduit. Consultez votre conseiller avant d’envoyer ceci.',
+  'stop.invoice': 'Facture à partir de cette feuille',
+  'stop.invoice.hint':
+    'Flie fait un brouillon avec le travail exécuté, les marchandises que vous gardez et le bénéfice perdu, et déduit ce que vous avez déjà facturé. L’argent reçu sans facture n’est pas déduit. Vérifiez le brouillon avant de l’émettre.',
+  'stop.invoice.prepare': 'Préparer la facture',
+  'stop.invoice.make': 'Faire le brouillon',
+  'stop.invoice.draft': 'Un brouillon a été fait à partir de cette feuille',
+  'stop.invoice.made': 'La facture {number} a été faite à partir de cette feuille',
+  'stop.invoice.tax': 'Taux de TVA pour les marchandises et le bénéfice perdu',
+  'stop.invoice.taxHint': 'Le travail exécuté garde le taux du devis.',
+  'stop.invoice.vat':
+    'La Cour de justice européenne considère ce qu’un client doit après avoir arrêté des travaux commencés, que l’entrepreneur était prêt à terminer, comme le prix d’un service, donc avec TVA (C-622/23, 28 novembre 2024). Flie n’a trouvé aucune page de l’administration fiscale belge à ce sujet. Demandez à votre comptable quel taux s’applique.',
+  'stop.invoice.total': 'Total hors TVA : {amount}',
+  'stop.invoice.nothing':
+    'Il ne reste rien à facturer. Si vous avez trop facturé, faites une note de crédit sur cette facture.',
+  'stop.invoice.tooMany': 'Une facture compte au plus {max} lignes. Faites celle-ci à la main.',
+  'stop.invoice.done': '{line} ({percent} % exécuté)',
+  'stop.invoice.margin': 'Bénéfice perdu sur la partie non exécutée',
+  'stop.invoice.before': 'Déjà facturé',
   'choices.renovationLoans.title': 'Prêts à la rénovation des clients',
   'choices.renovationLoans.question':
     'Le bureau note-t-il sur un devis qu’un client particulier demande un prêt à la rénovation ?',
   'choices.renovationLoans.off': 'Non : le bureau le suit ailleurs',
   'choices.renovationLoans.on':
-    'Oui : les administrateurs notent le prêteur et au plus trois dates',
+    'Oui : les administrateurs notent le prêteur et au plus quatre dates',
   'choices.renovationLoans.what':
-    'Le prêteur et les dates de demande, d’accord et de signature : cela dit quelque chose des finances d’un client. Jamais un revenu ni un montant. C’est conservé chiffré et supprimé après trois années civiles complètes sans modification, quand le client est effacé, ou quand vous le supprimez. Le désactiver masque tout et ne supprime rien.',
+    'Le prêteur, les dates de demande, d’accord et de signature, et le jour d’un acompte reçu sans facture : cela dit quelque chose des finances d’un client. Jamais un revenu ni un montant. C’est conservé chiffré et supprimé après trois années civiles complètes sans modification, quand le client est effacé, ou quand vous le supprimez. Le désactiver masque tout et ne supprime rien.',
   'choices.renovationLoans.law':
     'Certains prêteurs refusent des travaux signés, payés, facturés ou commencés trop tôt. Flie montre leur règle et les dates, ne bloque rien et ne dit jamais qu’un prêt est assuré. Aucun spécialiste n’a relu ceci.',
   'choices.renovationLoans.link': 'Ouvrir les devis',
@@ -10957,6 +11118,9 @@ export const pagesFr: PageMessages = {
   'loan.appliedOn': 'Prêt demandé le',
   'loan.approvedOn': 'Projet approuvé par le prêteur le',
   'loan.signedOn': 'Prêt signé le',
+  'loan.depositOn': 'Acompte reçu sans facture le',
+  'loan.depositHint':
+    'Uniquement le jour, jamais le montant. Un acompte doit être facturé au plus tard le 15 du mois suivant (arrêté royal n° 1, art. 4).',
   'loan.rule.swcs':
     'La SWCS l’indique sur son site : avant la signature du prêt, les travaux ne peuvent pas débuter et aucun acompte ne peut être versé (30 septembre 2026 ; consigne du prêteur, pas une loi). Son règlement demande aussi qu’aucun engagement contractuel n’ait été pris, sans dire jusqu’à quel jour : demandez à la SWCS quand le contrat d’entreprise peut être signé. Tous les travaux sont réalisés dans les deux ans de la signature du prêt. Les documents fournis avec la demande datent de moins de six mois. Source : règlements des crédits SWCS, arrêté du 8 octobre 2026 : règlement général, art. III-5, III-9 et IV-5 ; règlement spécifique, art. III-7.',
   'loan.rule.flw':
@@ -10967,16 +11131,17 @@ export const pagesFr: PageMessages = {
     'Flie ne connaît pas les règles de ce prêteur. Demandez-lui ce qui peut être signé, payé ou commencé avant l’octroi du prêt.',
   'loan.event.accepted': 'devis accepté le {day}',
   'loan.event.signed': 'contrat signé le {day}',
+  'loan.event.paid': 'acompte reçu sans facture le {day}',
   'loan.event.invoiced': 'première facture du projet datée du {day}',
   'loan.event.planned': 'première prestation sur les chantiers du projet le {day}',
   'loan.note.before-application':
-    'Signé, facturé ou planifié avant la demande de prêt : {events}. Demandez au prêteur ce que cela implique pour le prêt avant de continuer.',
+    'Signé, payé, facturé ou planifié avant la demande de prêt : {events}. Demandez au prêteur ce que cela implique pour le prêt avant de continuer.',
   'loan.note.before-approval':
     'Planifié avant l’accord du prêteur sur le projet : {events}. Demandez au prêteur quand les travaux peuvent commencer.',
   'loan.note.before-signature':
-    'Facturé ou planifié avant la signature du prêt, ou aucune signature n’est notée : {events}. La SWCS ne veut ni acompte ni travaux avant ce jour. Demandez à la SWCS avant de continuer.',
+    'Payé, facturé ou planifié avant la signature du prêt, ou aucune signature n’est notée : {events}. La SWCS ne veut ni acompte ni travaux avant ce jour. Demandez à la SWCS avant de continuer.',
   'loan.note.apply-first':
-    'Aucune date de demande n’est encore notée. Demandez au client si la demande est introduite avant de faire signer, de facturer ou de planifier les travaux.',
+    'Aucune date de demande n’est encore notée. Demandez au client si la demande est introduite avant de faire signer, d’accepter un acompte, de facturer ou de planifier les travaux.',
   'loan.note.old-6':
     'Le devis envoyé le {day} avait plus de 6 mois à la demande. Cela n’est admis que pour une association de copropriétaires. Demandez au prêteur s’il faut un nouveau devis.',
   'loan.note.old-12':
@@ -11083,6 +11248,10 @@ export const pagesFr: PageMessages = {
   'publicAdvance.setOff.reached':
     'Vos créances dépassent {at} ({percent} du marché) : {half} est récupérée, un paiement peut donc être plus bas.',
   'publicAdvance.setOff.half': 'la moitié de l’avance',
+  'publicAdvance.claimSetOff':
+    'Pour la déclaration de créance {label}, attendez environ {left} au lieu de {amount}, TVA comprise : {taken} de l’avance est récupéré.',
+  'publicAdvance.claimSetOff.noVat':
+    'Pour la déclaration de créance {label}, attendez environ {left} au lieu de {amount}, hors TVA : {taken} de l’avance est récupéré.',
   'publicAdvance.setOff.own':
     'Les documents du marché fixent leur propre rythme. Consultez-les avant de réclamer un paiement plus bas.',
   'publicAdvance.setOff.noValue':
@@ -11639,10 +11808,36 @@ export const pagesFr: PageMessages = {
   'facilities.doc.signSub': 'Date, nom et signature pour le sous-traitant :',
   'ready.code.first-aid-open':
     '{site} : qui donne les premiers secours ici ? Aucune personne planifiée n’a d’attestation encore valable ou, sans date de fin, datant de l’année écoulée (un recyclage est en principe demandé chaque année : Code du bien-être au travail, art. I.5-9). Si une autre entreprise s’en charge, notez-le sur la page des toilettes, du réfectoire et des premiers secours.',
+  'ready.code.operator-before-placing':
+    '{devices} à {site} : vous et le client devez informer ensemble le gestionnaire de réseau avant le placement (règlement technique électricité de Bruxelles, art. 3.25, § 7, et art. 3.71, § 3). Aucun jour n’est noté. Remplissez « Envoyé le » auprès des appareils placés dès que c’est fait.',
+  'ready.code.operator-before-service':
+    '{devices} à {site} : informez le gestionnaire de réseau, avec le client, avant la mise en service. Le règlement bruxellois cite aussi trente jours après (art. 2.5) ; le gestionnaire de réseau peut dire ce qui s’applique. Aucun jour n’est noté. Remplissez « Envoyé le » auprès des appareils placés dès que c’est fait.',
+  'ready.code.operator-region-unknown':
+    '{devices} à {site} : la région du chantier n’est pas notée, donc Flie ne sait pas s’il faut d’abord informer le gestionnaire de réseau.',
+  'ready.openDevices': 'Ouvrir les appareils placés',
+  'officeReminder.incident':
+    'Incident de données : décidez avant le {at} si vous informez l’autorité',
+  'officeReminder.incidentPassed':
+    'Incident de données : le moment d’informer l’autorité était le {at}, et aucune décision n’est notée',
+  'officeReminder.request': 'Demande sur les données : répondez au plus tard le {day}',
+  'officeReminder.requestPassed':
+    'Demande sur les données : le dernier jour pour répondre était le {day}',
+  'officeReminder.privacyPapers':
+    'Des paramètres ont changé depuis votre projet de documents de confidentialité',
+  'officeReminder.term': '{count} délais donnés à un sous-traitant ou fournisseur sont dépassés',
+  'officeReminder.term.one': '1 délai donné à un sous-traitant ou fournisseur est dépassé',
+  'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
+  'officeReminder.receipts.one': '{site} : 1 évacuation de déchets sans reçu enregistré',
+  'officeReminder.receiptsMore':
+    'Évacuations de déchets sans reçu enregistré sur d’autres chantiers : {count}',
   'officeReminder.pumping':
     '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
   'officeReminder.pumping.one':
     '1 pompage de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
+  'officeReminder.publicLetters':
+    '{count} lettres pour des marchés publics doivent partir bientôt, ou sont en retard',
+  'officeReminder.publicLetters.one':
+    '1 lettre pour un marché public doit partir bientôt, ou est en retard',
   'safety.kind.road-signs': 'Pose de signalisation',
   'choices.pollutionLog.title': 'Pollution sur le chantier',
   'choices.pollutionLog.question': 'Notez-vous une fuite ou un sol pollué dans Flie ?',

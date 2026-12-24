@@ -167,9 +167,13 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Extra work approved by the customer decision | [docs/adr/0163-extra-work-approved-by-the-customer.md](adr/0163-extra-work-approved-by-the-customer.md) |
 | Handover file shared with the customer decision | [docs/adr/0164-handover-file-shared-with-the-customer.md](adr/0164-handover-file-shared-with-the-customer.md) |
 | VAT treatment per invoice line decision | [docs/adr/0165-vat-treatment-per-invoice-line.md](adr/0165-vat-treatment-per-invoice-line.md) |
+| Reduced VAT rates for special buildings decision | [docs/adr/0174-reduced-vat-rates-for-special-buildings.md](adr/0174-reduced-vat-rates-for-special-buildings.md) |
 | Premium facts on a quotation line decision | [docs/adr/0166-premium-facts-on-a-quotation-line.md](adr/0166-premium-facts-on-a-quotation-line.md) |
 | Permit file and checklist for guiding traffic decision | [docs/adr/0167-permit-file-and-signal-checklist.md](adr/0167-permit-file-and-signal-checklist.md) |
 | Voluntary overtime and recovery year decision | [docs/adr/0168-overtime-counters.md](adr/0168-overtime-counters.md) |
+| Reminders for open paperwork decision | [docs/adr/0171-open-paperwork-reminders.md](adr/0171-open-paperwork-reminders.md) |
+| Links between papers decision | [docs/adr/0172-links-between-papers.md](adr/0172-links-between-papers.md) |
+| Invoices started from a contract period or a stop sheet decision | [docs/adr/0173-invoices-started-from-a-paper.md](adr/0173-invoices-started-from-a-paper.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

@@ -6,7 +6,6 @@ import {
   input,
   output,
   signal,
-  type WritableSignal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { InvoiceDetail, InvoiceLine, TaxCode, VatTreatment } from '../api/models';
@@ -16,22 +15,15 @@ import { localToday } from '../shared/today';
 import {
   confirmedEarlier,
   knownAnswers,
-  occupationYear,
-  suggestVat,
-  VAT_CUSTOMERS,
-  VAT_JOBS,
+  noVatCodeKey,
   VAT_RULES_VERSION,
   VAT_TREATMENTS,
-  VAT_USES,
   VAT_WORKS,
   vatCodes,
-  type VatAnswers,
-  type VatCustomer,
-  type VatJob,
   type VatSuggestion,
-  type VatUse,
   type VatWork,
 } from './invoice-vat-rules';
+import { VatForm, VatQuestions } from './vat-questions';
 
 /** What the office confirms, as the server takes it. */
 export interface VatConfirmed {
@@ -45,7 +37,6 @@ export interface VatConfirmed {
 
 interface Row {
   readonly line: InvoiceLine;
-  readonly work: VatWork | null;
   readonly suggestion: VatSuggestion;
   readonly treatment: VatTreatment | null;
   readonly codes: readonly TaxCode[];
@@ -64,7 +55,7 @@ type PerLine<T> = Readonly<Record<string, T>>;
  */
 @Component({
   selector: 'flie-invoice-vat',
-  imports: [RouterLink],
+  imports: [RouterLink, VatQuestions],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .vat-line {
@@ -88,113 +79,7 @@ type PerLine<T> = Readonly<Record<string, T>>;
         <h2 id="invoice-vat-heading">{{ i18n.t('invoiceVat.title') }}</h2>
         <p class="small">{{ i18n.t('invoiceVat.intro') }}</p>
         <form class="form" (submit)="$event.preventDefault(); confirm()">
-          <div class="field">
-            <label class="field-label" for="vat-customer">{{
-              i18n.t('invoiceVat.customer')
-            }}</label>
-            <select
-              id="vat-customer"
-              aria-describedby="vat-customer-help"
-              (change)="answer(customer, $any($event.target).value)"
-            >
-              <option value="" [selected]="answers().customer === null">
-                {{ i18n.t('invoiceVat.choose') }}
-              </option>
-              @for (option of customers; track option) {
-                <option [value]="option" [selected]="answers().customer === option">
-                  {{ i18n.t(customerKey(option)) }}
-                </option>
-              }
-            </select>
-            <p class="small muted" id="vat-customer-help">
-              {{ i18n.t('invoiceVat.customerHelp') }}
-            </p>
-          </div>
-          @if (answers().customer !== null && answers().customer !== 'returns') {
-            <div class="field">
-              <label class="field-label" for="vat-job">{{ i18n.t('invoiceVat.job') }}</label>
-              <select
-                id="vat-job"
-                aria-describedby="vat-job-help"
-                (change)="answer(job, $any($event.target).value)"
-              >
-                <option value="" [selected]="answers().job === null">
-                  {{ i18n.t('invoiceVat.choose') }}
-                </option>
-                @for (option of jobs; track option) {
-                  <option [value]="option" [selected]="answers().job === option">
-                    {{ i18n.t(jobKey(option)) }}
-                  </option>
-                }
-              </select>
-              <p class="small muted" id="vat-job-help">
-                {{
-                  i18n.t(
-                    answers().job === 'rebuild'
-                      ? 'invoiceVat.rebuildHelp'
-                      : 'invoiceVat.existingHelp'
-                  )
-                }}
-              </p>
-            </div>
-            @if (answers().job === 'existing-home') {
-              <div class="field">
-                <label class="field-label" for="vat-year">{{ i18n.t('invoiceVat.year') }}</label>
-                <input
-                  id="vat-year"
-                  inputmode="numeric"
-                  maxlength="4"
-                  autocomplete="off"
-                  aria-describedby="vat-year-help"
-                  [value]="year()"
-                  (input)="year.set($any($event.target).value); forget()"
-                />
-                <p class="small muted" id="vat-year-help">
-                  {{ i18n.t('invoiceVat.yearHelp', { year: invoiceYear() }) }}
-                </p>
-              </div>
-            }
-            @if (asksUse()) {
-              <div class="field">
-                <label class="field-label" for="vat-use">{{ i18n.t('invoiceVat.use') }}</label>
-                <select id="vat-use" (change)="answer(use, $any($event.target).value)">
-                  <option value="" [selected]="answers().use === null">
-                    {{ i18n.t('invoiceVat.choose') }}
-                  </option>
-                  @for (option of uses; track option) {
-                    <option [value]="option" [selected]="answers().use === option">
-                      {{ i18n.t(useKey(option)) }}
-                    </option>
-                  }
-                </select>
-              </div>
-            }
-          }
-          <div class="field">
-            <label class="field-label" for="vat-work">{{ i18n.t('invoiceVat.workAll') }}</label>
-            <select id="vat-work" (change)="answer(work, $any($event.target).value)">
-              <option value="" [selected]="work() === null">
-                {{ i18n.t('invoiceVat.choose') }}
-              </option>
-              @for (option of works; track option) {
-                <option [value]="option" [selected]="work() === option">
-                  {{ i18n.t(workKey(option)) }}
-                </option>
-              }
-            </select>
-          </div>
-          <details>
-            <summary>{{ i18n.t('invoiceVat.workHelp') }}</summary>
-            <ul class="small">
-              <li>{{ i18n.t('invoiceVat.workHelp.fossil') }}</li>
-              <li>{{ i18n.t('invoiceVat.workHelp.pump') }}</li>
-              <li>{{ i18n.t('invoiceVat.workHelp.outside') }}</li>
-              <li>{{ i18n.t('invoiceVat.workHelp.mixed') }}</li>
-              <li>{{ i18n.t('invoiceVat.workHelp.appliances') }}</li>
-              <li>{{ i18n.t('invoiceVat.workHelp.cleaning') }}</li>
-              <li>{{ i18n.t('invoiceVat.workHelp.other') }}</li>
-            </ul>
-          </details>
+          <flie-vat-questions [form]="form" (changed)="forget()" />
           @for (row of rows(); track row.line.id) {
             <fieldset class="vat-line" [attr.data-vat-line]="row.line.id">
               <legend>{{ row.line.position }}. {{ row.line.description }}</legend>
@@ -206,11 +91,11 @@ type PerLine<T> = Readonly<Record<string, T>>;
                   [id]="'vat-work-' + row.line.id"
                   (change)="setWork(row.line.id, $any($event.target).value)"
                 >
-                  <option value="" [selected]="lineWork()[row.line.id] === undefined">
+                  <option value="" [selected]="form.lineWork()[row.line.id] === undefined">
                     {{ i18n.t('invoiceVat.asAbove') }}
                   </option>
                   @for (option of works; track option) {
-                    <option [value]="option" [selected]="lineWork()[row.line.id] === option">
+                    <option [value]="option" [selected]="form.lineWork()[row.line.id] === option">
                       {{ i18n.t(workKey(option)) }}
                     </option>
                   }
@@ -268,10 +153,13 @@ type PerLine<T> = Readonly<Record<string, T>>;
                   </div>
                 } @else {
                   <p class="small" data-vat-no-code>
-                    {{ i18n.t(noCodeKey(row.treatment)) }}
+                    {{ i18n.t(noVatCodeKey(row.treatment)) }}
                     <a routerLink="/invoices">{{ i18n.t('invoiceVat.addCode') }}</a>
                   </p>
                 }
+              }
+              @if (row.treatment === 'social-letting') {
+                <p class="notice small" data-vat-letting>{{ i18n.t('invoiceVat.lettingDuty') }}</p>
               }
               @if (row.line.vat; as vat) {
                 <p class="small muted" data-vat-confirmed>{{ confirmedText(vat) }}</p>
@@ -305,6 +193,9 @@ type PerLine<T> = Readonly<Record<string, T>>;
             <li class="row">{{ line.position }}. {{ line.description }}: {{ line.text }}</li>
           }
         </ul>
+        @if (hasLetting()) {
+          <p class="notice small" data-vat-letting>{{ i18n.t('invoiceVat.lettingDuty') }}</p>
+        }
       </section>
     }
   `,
@@ -316,19 +207,11 @@ export class InvoiceVat {
   readonly busy = input(false);
   readonly confirmedLines = output<VatConfirmed>();
   protected readonly i18n = inject(I18n);
-  protected readonly customers = VAT_CUSTOMERS;
-  protected readonly jobs = VAT_JOBS;
-  protected readonly uses = VAT_USES;
   protected readonly works = VAT_WORKS;
   protected readonly treatments = VAT_TREATMENTS;
+  protected readonly noVatCodeKey = noVatCodeKey;
   protected readonly rulesVersion = VAT_RULES_VERSION;
 
-  protected readonly customer = signal<VatCustomer | null>(null);
-  protected readonly job = signal<VatJob | null>(null);
-  protected readonly use = signal<VatUse | null>(null);
-  protected readonly year = signal('');
-  protected readonly work = signal<VatWork | null>(null);
-  protected readonly lineWork = signal<PerLine<VatWork>>({});
   private readonly chosen = signal<PerLine<VatTreatment | null>>({});
   private readonly chosenCode = signal<PerLine<string>>({});
 
@@ -338,26 +221,14 @@ export class InvoiceVat {
   });
   /** A draft gets today's date when it is issued. */
   protected readonly invoiceYear = computed(() => Number(localToday(this.timeZone()).slice(0, 4)));
-  protected readonly answers = computed<VatAnswers>(() => {
-    const known = knownAnswers(this.detail().lines);
-    return {
-      customer: this.customer() ?? known.customer,
-      job: this.job() ?? known.job,
-      use: this.use(),
-      occupiedIn: occupationYear(this.year(), this.invoiceYear()),
-    };
-  });
-  /** An existing home, or a new one that gets a heat pump: only a private home has a lower rate. */
-  protected readonly asksUse = computed(() => {
-    const { job } = this.answers();
-    if (job === 'existing-home') return true;
-    if (job !== 'new-home' && job !== 'rebuild-undeclared') return false;
-    return this.detail().lines.some((line) => this.workOf(line) === 'heat-pump');
-  });
+  protected readonly form = new VatForm(
+    () => this.detail().lines,
+    () => this.invoiceYear(),
+    () => knownAnswers(this.detail().lines),
+  );
   protected readonly rows = computed<Row[]>(() =>
     this.detail().lines.map((line) => {
-      const work = this.workOf(line);
-      const suggestion = suggestVat(this.answers(), work, this.invoiceYear());
+      const suggestion = this.form.suggestion(line.id);
       const chosen = this.chosen()[line.id];
       const earlier = confirmedEarlier(line.vat, this.invoiceYear(), this.timeZone());
       const kept = earlier ? null : line.vat;
@@ -372,7 +243,6 @@ export class InvoiceVat {
       const wanted = this.chosenCode()[line.id] ?? own ?? first?.id ?? '';
       return {
         line,
-        work,
         suggestion,
         treatment,
         codes,
@@ -390,30 +260,16 @@ export class InvoiceVat {
     ),
   );
 
-  private workOf(line: InvoiceLine): VatWork | null {
-    return this.lineWork()[line.id] ?? this.work();
-  }
+  protected readonly hasLetting = computed(() =>
+    this.detail().lines.some(({ vat }) => vat?.treatment === 'social-letting'),
+  );
 
   /** Another answer: every choice made on the answers before it gives way to the suggestion. */
-  protected answer<T extends string>(question: WritableSignal<T | null>, value: T | ''): void {
-    question.set(value === '' ? null : value);
-    this.forget();
-  }
-
   protected forget(): void {
     this.chosen.set({});
     this.chosenCode.set({});
   }
 
-  protected customerKey(option: VatCustomer): MessageKey {
-    return `invoiceVat.customer.${option}`;
-  }
-  protected jobKey(option: VatJob): MessageKey {
-    return `invoiceVat.job.${option}`;
-  }
-  protected useKey(option: VatUse): MessageKey {
-    return `invoiceVat.use.${option}`;
-  }
   protected workKey(option: VatWork): MessageKey {
     return `invoiceVat.work.${option}`;
   }
@@ -423,14 +279,6 @@ export class InvoiceVat {
   protected reasonKey({ reason }: VatSuggestion): MessageKey {
     return `invoiceVat.reason.${reason}`;
   }
-  protected noCodeKey(treatment: VatTreatment): MessageKey {
-    return treatment === 'normal'
-      ? 'invoiceVat.noCode.normal'
-      : treatment === 'reverse-charge'
-        ? 'invoiceVat.noCode.reverse-charge'
-        : 'invoiceVat.noCode.reduced';
-  }
-
   protected confirmedText(vat: NonNullable<InvoiceLine['vat']>): string {
     return this.i18n.t('invoiceVat.confirmed', {
       treatment: this.i18n.t(this.treatmentKey(vat.treatment)),
@@ -439,10 +287,7 @@ export class InvoiceVat {
   }
 
   protected setWork(lineId: string, value: VatWork | ''): void {
-    this.lineWork.update((all) => {
-      const others = without(all, lineId);
-      return value === '' ? others : { ...others, [lineId]: value };
-    });
+    this.form.setWork(lineId, value);
     this.chosen.update((all) => without(all, lineId));
     this.chosenCode.update((all) => without(all, lineId));
   }

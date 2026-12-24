@@ -3,9 +3,11 @@ import { formatEuro } from '../shared/expense-receipts';
 import { formatRate } from '../shared/quotations';
 import {
   advanceOf,
+  claimSetOffs,
   REVERSE_RATE,
   setOffSteps,
   type AdvanceOutcome,
+  type PaidClaim,
   type PublicAdvance,
   type PublicAdvanceFacts,
 } from './public-advance-rules';
@@ -51,6 +53,28 @@ export function advanceText(facts: Recorded, i18n: I18n): AdvanceText {
 }
 
 /** When half of the advance is taken back, so a lower payment is not chased as unpaid. */
+/** What to expect for each claim the advance is set off against. */
+export function claimSetOffLines(
+  facts: Recorded,
+  claims: readonly PaidClaim[],
+  i18n: I18n,
+): readonly string[] {
+  const euro = (cents: number): string => formatEuro(cents, i18n.locale());
+  return claimSetOffs(facts, claims).map(({ claim, amountCents, takenCents, leftCents }) =>
+    i18n.t(
+      facts.advance.vat === 'reverse'
+        ? 'publicAdvance.claimSetOff.noVat'
+        : 'publicAdvance.claimSetOff',
+      {
+        label: claim.label,
+        left: euro(leftCents),
+        amount: euro(amountCents),
+        taken: euro(takenCents),
+      },
+    ),
+  );
+}
+
 export function setOffLines(facts: Recorded, i18n: I18n): readonly string[] {
   if (facts.advance.ownSetOff) return [i18n.t('publicAdvance.setOff.own')];
   const steps = setOffSteps(facts);

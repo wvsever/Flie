@@ -1,4 +1,4 @@
-import type { OfficeMailLog } from '../../application/office-mail';
+import type { OfficeMailLog, OfficeMailOpen } from '../../application/office-mail';
 import type {
   LoggedReminder,
   ReminderMailState,
@@ -6,7 +6,9 @@ import type {
 } from '../../application/reminder-mail';
 import type { LocalDate } from '../../domain/dates';
 import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
+import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OFFICE_DUE } from './d1-office-register-store';
+import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 
 interface Row {
   id: string;
@@ -42,7 +44,8 @@ const PAPERS_DUE = `SELECT
   (SELECT COUNT(*) FROM company_recognitions
    WHERE valid_until < ?1
      OR (provisional = 1 AND date(valid_until, '-3 months', '-30 days') <= ?1)
-  ) AS recognitions`;
+  ) AS recognitions,
+  ${PUBLIC_LETTERS_DUE} AS publicLetters`;
 
 /** One row per week the office e-mail was sent or tried (BC67, ADR 0137). */
 export class D1OfficeMailLog implements OfficeMailLog {
@@ -61,14 +64,12 @@ export class D1OfficeMailLog implements OfficeMailLog {
     return this.select(week).first<Row>();
   }
 
-  async open(
-    week: LocalDate,
-    today: LocalDate,
-  ): Promise<{ readonly before: LoggedReminder | null; readonly counts: OfficeCounts }> {
-    const [mail, due, papers] = await this.db.batch([
+  async open(week: LocalDate, today: LocalDate): Promise<OfficeMailOpen> {
+    const [mail, due, papers, open, holds] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
       this.db.prepare(PAPERS_DUE).bind(today),
+      ...paperworkStatements(this.db, today),
     ]);
     return {
       before: (mail?.results[0] as Row | undefined) ?? null,
@@ -77,6 +78,7 @@ export class D1OfficeMailLog implements OfficeMailLog {
         ...(due?.results[0] as Partial<OfficeCounts> | undefined),
         ...(papers?.results[0] as Partial<OfficeCounts> | undefined),
       },
+      paperwork: readPaperwork(open, holds),
     };
   }
 

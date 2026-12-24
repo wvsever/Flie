@@ -65,7 +65,17 @@ describe('statementsFor', () => {
     expect(inPlaceOfTax(at('reverse-charge', 0), 'nl')).toBe('Btw verlegd');
     expect(ids([at('reverse-charge', 0)])).toEqual(['reverse-charge']);
     expect(ids([at('renovation', 600)])).toEqual(['renovation']);
-    expect(ids([at('rebuild', 600)])).toEqual([]);
+    for (const none of ['rebuild', 'education', 'social-housing'] as const)
+      expect(ids([at(none, 600)])).toEqual([]);
+    for (const none of ['public-housing', 'social-letting'] as const)
+      expect(ids([at(none, 1200)])).toEqual([]);
+    const [adapted] = statementsFor([at('adapted-home', 600)], null, 'nl');
+    expect(adapted?.id).toBe('adapted-home');
+    expect(adapted?.words[0]).toContain('rubriek XXXII, § 1, 1°');
+    const [complex] = statementsFor([at('disability-housing', 600)], null, 'fr');
+    expect(complex?.id).toBe('disability-housing');
+    expect(complex?.words[0]).toContain("complexes d'habitation");
+    expect(ids([at('adapted-home', 600)], adapted?.words[0])).toEqual([]);
     const [pump] = statementsFor([at('heat-pump', 600)], null, 'nl');
     expect(pump?.id).toBe('heat-pump');
     expect(pump?.words[0]).toContain('minder dan tien jaar voorafgaat');

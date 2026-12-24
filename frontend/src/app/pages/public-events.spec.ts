@@ -107,6 +107,21 @@ describe('PublicEvents (BC43)', () => {
     expect(third).toContain('after that period');
   });
 
+  it('says until when the authority can refute an order that was confirmed in time', async () => {
+    const order = { ...EVENT, kind: 'oral-order', occurredOn: '2026-12-22' } as const;
+    await open([
+      // Sent on a Wednesday before Christmas: Thursday, Monday and Tuesday are the working days.
+      { ...order, sentOn: '2026-12-23' },
+      { ...order, id: 'e2', sentOn: '2026-12-28' },
+    ]);
+    const [inTime, late] = [...root().querySelectorAll('[data-event]')].map(
+      (row) => row.textContent,
+    );
+    expect(inTime).toContain('until 29 Dec 2026 if that was on 23 Dec 2026');
+    expect(late).toContain('after that period');
+    expect(late).not.toContain('can refute');
+  });
+
   it('asks only what the kind needs, and saves it with its version', async () => {
     await open([EVENT]);
     button('Record an event').click();

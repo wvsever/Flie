@@ -351,6 +351,7 @@ export type RouteId =
   | 'me.day'
   | 'siteLabels.list'
   | 'me.time'
+  | 'me.catchUpRest'
   | 'me.timeEvents.create'
   | 'me.timeEvent.linkSite'
   | 'timesheets.list'
@@ -611,6 +612,7 @@ export type RouteId =
   | 'tenders.list'
   | 'quotationFollowUps.list'
   | 'quotationRevision.followUp'
+  | 'quotationRevision.followUp.get'
   | 'quotation.tender.get'
   | 'quotation.tender.save'
   | 'quotation.tender.remove'
@@ -1517,7 +1519,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/quotation-revisions/:id/state', methods: { PUT: 'quotationRevision.move' } },
   // Following up a quotation without an answer (BC69, ADR 0134).
   { path: '/quotation-follow-ups', methods: { GET: 'quotationFollowUps.list' } },
-  { path: '/quotation-revisions/:id/follow-up', methods: { PUT: 'quotationRevision.followUp' } },
+  {
+    path: '/quotation-revisions/:id/follow-up',
+    methods: { GET: 'quotationRevision.followUp.get', PUT: 'quotationRevision.followUp' },
+  },
   // Lending notes (BC26, ADR 0047 amendment): administrators only.
   { path: '/lending-notes', methods: { GET: 'lendingNotes.list', POST: 'lendingNotes.create' } },
   {
@@ -1567,6 +1572,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
+  { path: '/me/catch-up-rest', methods: { GET: 'me.catchUpRest' } },
   { path: '/me/time-events', methods: { POST: 'me.timeEvents.create' } },
   { path: '/me/time-events/:id/site', methods: { POST: 'me.timeEvent.linkSite' } },
   { path: '/timesheets', methods: { GET: 'timesheets.list' } },

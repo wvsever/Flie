@@ -18,6 +18,7 @@ const saved = {
   appliedOn: '2026-01-12',
   approvedOn: null,
   signedOn: null,
+  depositOn: null,
   version: 1,
 };
 
@@ -81,6 +82,7 @@ describe('RenovationLoanCard (BC83)', () => {
       appliedOn: null,
       approvedOn: null,
       signedOn: null,
+      depositOn: null,
       version: 0,
     });
     request.flush({});
@@ -93,6 +95,34 @@ describe('RenovationLoanCard (BC83)', () => {
     });
     await settle(fixture);
     expect(root().textContent).toContain('Saved.');
+  });
+
+  it('asks the deposit’s day where the lender’s rules speak of money paid', async () => {
+    await open({
+      enabled: true,
+      recorded: true,
+      loan: { ...saved, depositOn: '2026-01-13' },
+      facts,
+    });
+    const field = () => root().querySelector<HTMLInputElement>('#field-loan-depositOn');
+    expect(field()?.value).toBe('2026-01-13');
+    expect(root().querySelector('[data-loan-note="before-signature"]')?.textContent).toContain(
+      'deposit received without an invoice',
+    );
+    const lender = root().querySelector<HTMLSelectElement>('select');
+    if (lender === null) throw new Error('lender');
+    lender.value = 'flw';
+    lender.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(field()).toBeNull();
+    root().querySelector('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    const request = http.expectOne({ method: 'PUT', url: PATH });
+    expect(request.request.body).toMatchObject({ lender: 'flw', depositOn: null });
+    request.flush({});
+    await settle(fixture);
+    http.expectOne(PATH).flush({ enabled: true, recorded: true, loan: saved, facts });
+    await settle(fixture);
   });
 
   it('still removes a record while switched off, or when it cannot be opened', async () => {

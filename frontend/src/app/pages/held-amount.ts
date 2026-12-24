@@ -7,6 +7,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import type { Project } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -25,6 +26,7 @@ import {
   releaseBy,
   unasked,
   type HeldAmount,
+  type HeldDocument,
   type HeldFields,
   type Part,
   type Release,
@@ -33,7 +35,7 @@ import {
 /** One amount held back or guarantee (BC68, ADR 0131), its requests, and the letter that asks. */
 @Component({
   selector: 'flie-held-amount',
-  imports: [FormField, HeldAmountForm, PrintPaper],
+  imports: [FormField, HeldAmountForm, PrintPaper, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p>
@@ -47,6 +49,15 @@ import {
         i18n.t('held.left', { left: euro(left()), total: euro(held().amountCents) })
       }}</strong>
     </p>
+    @if (held().invoiceNumber; as number) {
+      <p>
+        @if (held().invoiceId; as id) {
+          <a [routerLink]="['/invoices', id]">{{ i18n.t('held.fromInvoice', { number }) }}</a>
+        } @else {
+          <a routerLink="/supplier-invoices">{{ i18n.t('held.fromInvoice', { number }) }}</a>
+        }
+      </p>
+    }
     @if (held().condition; as condition) {
       <p>{{ i18n.t('held.conditionIs', { text: condition }) }}</p>
     }
@@ -152,6 +163,9 @@ import {
           @if (held().reference; as reference) {
             <br />{{ i18n.t('held.doc.reference', { reference }) }}
           }
+          @if (held().invoiceNumber; as number) {
+            <br />{{ i18n.t('held.doc.invoice', { number }) }}
+          }
         </p>
         <p>{{ letterText() }}</p>
         <p>
@@ -169,6 +183,7 @@ import {
     <flie-held-amount-form
       [held]="held()"
       [projects]="projects()"
+      [documents]="documents()"
       [today]="today()"
       [busy]="run().busy()"
       (saved)="save($event)"
@@ -186,6 +201,7 @@ export class HeldAmountDetail {
   private readonly api = inject(Api);
   readonly held = input.required<HeldAmount>();
   readonly projects = input.required<readonly Project[]>();
+  readonly documents = input<readonly HeldDocument[]>([]);
   readonly today = input.required<string>();
   readonly run = input.required<PageRun>();
   readonly gone = output();

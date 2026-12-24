@@ -15,6 +15,7 @@ import { I18n } from '../i18n/i18n.service';
 import { downloadCsv, HandoverText } from '../shared/handover-text';
 import type { Snag } from '../shared/snags';
 import { localToday } from '../shared/today';
+import type { EnergyEvidence } from './energy-rules';
 import {
   dossierChanges,
   dossierCsv,
@@ -109,7 +110,7 @@ const AT_ONCE = 6;
             }
           </div>
         </section>
-        <flie-handover-sharing [projectId]="id()" [lines]="lines" />
+        <flie-handover-sharing [projectId]="id()" [lines]="lines" [energy]="energy()" />
         @for (group of groups(); track group.section) {
           <section class="card" [attr.aria-label]="i18n.t(text.sectionKey(group.section))">
             <h2>{{ i18n.t(text.sectionKey(group.section)) }}</h2>
@@ -125,6 +126,11 @@ const AT_ONCE = 6;
                 <li class="muted">{{ i18n.t('handover.none') }}</li>
               }
             </ul>
+            @if (group.section === 'energy') {
+              <p>
+                <a [routerLink]="['/projects', id(), 'energy']">{{ i18n.t('energy.open') }}</a>
+              </p>
+            }
           </section>
         }
         <p class="small muted">{{ i18n.t('handover.notHeld') }}</p>
@@ -144,13 +150,15 @@ export class ProjectHandover implements OnInit {
   protected readonly text = new HandoverText(this.i18n);
   protected readonly label = signal('');
   protected readonly lines = signal<readonly DossierLine[] | null>(null);
+  /** Whether the company keeps energy evidence; the dossier leaves it out otherwise. */
+  protected readonly energy = signal(false);
   protected readonly cut = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly compareError = signal<string | null>(null);
   protected readonly changes = signal<readonly DossierChange[] | null>(null);
   private readonly earlierDay = signal('');
   protected readonly groups = computed(() =>
-    SECTIONS.map((section) => ({
+    SECTIONS.filter((section) => section !== 'energy' || this.energy()).map((section) => ({
       section,
       lines: (this.lines() ?? []).filter((line) => line.section === section),
     })),
@@ -192,12 +200,13 @@ export class ProjectHandover implements OnInit {
   private async load(): Promise<void> {
     const project = `/projects/${this.id()}`;
     try {
-      const [projects, sites, stored, billable, snags] = await Promise.all([
+      const [projects, sites, stored, billable, snags, energy] = await Promise.all([
         this.api.get<{ projects: Project[] }>('/projects'),
         this.api.get<{ worksites: Worksite[] }>('/worksites'),
         this.api.get<{ certificates: ProjectCertificate[] }>(`${project}/certificates`),
         this.api.get<Billable>(`${project}/billable`),
         this.api.get<{ snags: Snag[] }>(`${project}/snags`),
+        this.api.get<EnergyEvidence>(`${project}/energy-evidence`),
       ]);
       this.label.set(projects.projects.find((one) => one.id === this.id())?.label ?? '');
       const lists = await Promise.all(
@@ -210,6 +219,7 @@ export class ProjectHandover implements OnInit {
       this.cut.set(
         billable.materials.length >= MOST_BOOKINGS || billable.workOrders.length >= MOST_ORDERS,
       );
+      this.energy.set(energy.enabled);
       this.lines.set(
         dossierLines({
           certificates: stored.certificates,
@@ -222,6 +232,7 @@ export class ProjectHandover implements OnInit {
           ),
           photos,
           materials: billable.materials,
+          energy: energy.enabled ? (energy.file?.parts ?? []) : [],
           snags: snags.snags,
         }),
       );

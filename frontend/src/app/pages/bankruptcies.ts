@@ -15,6 +15,7 @@ import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday } from '../shared/today';
+import type { AfterSalesList } from './after-sales-rules';
 import {
   claimState,
   claimTotal,
@@ -22,10 +23,12 @@ import {
   LINE_KINDS,
   owedBy,
   PARTY_KINDS,
+  remarksAbout,
   type BankruptcyFile,
   type ClaimLine,
   type ClaimState,
   type LineKind,
+  type OpenRemark,
   type OwedInvoice,
   type PartyKind,
 } from './bankruptcy-rules';
@@ -162,6 +165,12 @@ const TONES: Readonly<Record<ClaimState, string>> = {
                     }
                     @if (file.closedOn === null && hasOwnGoods(file.lines)) {
                       <span class="small" data-own-goods>{{ i18n.t('bankruptcy.ownGoods') }}</span>
+                    }
+                    @if (remarksOf(file); as count) {
+                      <span class="small" data-remarks>
+                        {{ i18n.t(remarksKey(file.partyKind), { count }) }}
+                        <a routerLink="/after-sales">{{ i18n.t('afterSales.title') }}</a>
+                      </span>
                     }
                   </div>
                   <div class="row-actions">
@@ -360,10 +369,18 @@ const TONES: Readonly<Record<ClaimState, string>> = {
                     {{ i18n.t('bankruptcy.addInvoices', { count: owed().length }) }}
                   </button>
                 }
+                @if (remarksToAdd().length > 0) {
+                  <button type="button" class="btn btn-secondary" (click)="addRemarks()">
+                    {{ i18n.t('bankruptcy.addRemarks', { count: remarksToAdd().length }) }}
+                  </button>
+                }
                 <button type="button" class="btn btn-secondary" (click)="addLine()">
                   {{ i18n.t('bankruptcy.addLine') }}
                 </button>
               </div>
+              @if (remarksToAdd().length > 0) {
+                <p class="muted small">{{ i18n.t('bankruptcy.addRemarksHint') }}</p>
+              }
               @if (owed().length > 0) {
                 <p class="muted small">
                   {{
@@ -402,6 +419,8 @@ export class Bankruptcies implements OnInit {
   /** Null until the server answered. */
   protected readonly listed = signal<Listed | null>(null);
   private readonly invoices = signal<readonly OwedInvoice[]>([]);
+  /** Complaints after handover, while the company keeps them. */
+  private readonly remarks = signal<readonly OpenRemark[]>([]);
   /** The company's own number as its invoices state it; null while none is known. */
   private readonly ownNumber = signal<string | null>(null);
   /** Whether the invoices show what is open, or their full amount. */
@@ -423,6 +442,15 @@ export class Bankruptcies implements OnInit {
   protected readonly owed = computed(() =>
     owedBy(this.draft().partyName, this.invoices(), this.draft().lines),
   );
+  /** A subcontractor's open complaints that have no line yet; for a customer they are no claim. */
+  protected readonly remarksToAdd = computed(() => {
+    const draft = this.draft();
+    if (draft.partyKind !== 'subcontractor') return [];
+    const used = new Set(draft.lines.map(({ description }) => description));
+    return remarksAbout(draft, this.remarks(), this.invoices())
+      .map((remark) => this.remarkLine(remark))
+      .filter((line) => !used.has(line));
+  });
   protected readonly complete = computed(() => {
     const { partyName, judgmentOn, lines } = this.draft();
     return (
@@ -437,7 +465,9 @@ export class Bankruptcies implements OnInit {
 
   ngOnInit(): void {
     void this.run(() => Promise.resolve()).then(() =>
-      this.listed()?.enabled === true ? this.loadInvoices() : undefined,
+      this.listed()?.enabled === true
+        ? Promise.all([this.loadInvoices(), this.loadRemarks()])
+        : undefined,
     );
   }
 
@@ -456,6 +486,7 @@ export class Bankruptcies implements OnInit {
             id: invoice.id,
             number: invoice.number,
             customer: invoice.billToName,
+            projectLabel: invoice.projectLabel,
             cents: openCents(invoice),
           })),
         );
@@ -470,12 +501,39 @@ export class Bankruptcies implements OnInit {
             id: invoice.id,
             number: invoice.number ?? '',
             customer: invoice.billToName,
+            projectLabel: invoice.projectLabel,
             cents: invoice.grossCents ?? 0,
           })),
       );
     } catch {
       this.invoices.set([]);
     }
+  }
+
+  /** Only a help too: a company that keeps no complaints has none here. */
+  private async loadRemarks(): Promise<void> {
+    try {
+      const { enabled, files } = await this.api.get<AfterSalesList>('/after-sales');
+      this.remarks.set(enabled ? files : []);
+    } catch {
+      this.remarks.set([]);
+    }
+  }
+
+  private remarkLine({ reportedOn, projectLabel, description }: OpenRemark): string {
+    const day = this.i18n.formatLocalDate(reportedOn);
+    const text = this.i18n.t('bankruptcy.remarkLine', { day, text: description });
+    return (projectLabel === null ? text : `${projectLabel}: ${text}`)
+      .replace(/\s+/g, ' ')
+      .slice(0, 200)
+      .trim();
+  }
+
+  protected remarksOf(file: BankruptcyFile): number {
+    return file.closedOn === null ? remarksAbout(file, this.remarks(), this.invoices()).length : 0;
+  }
+  protected remarksKey(kind: PartyKind): MessageKey {
+    return `bankruptcy.remarks.${kind}`;
   }
 
   /** Material on site can still be the company's own, which a claim does not get back. */
@@ -515,6 +573,16 @@ export class Bankruptcies implements OnInit {
   }
   protected addLine(): void {
     this.set('lines', [...this.draft().lines, NEW_LINE]);
+  }
+  protected addRemarks(): void {
+    this.set('lines', [
+      ...this.draft().lines,
+      ...this.remarksToAdd().map((description) => ({
+        ...NEW_LINE,
+        kind: 'other' as const,
+        description,
+      })),
+    ]);
   }
   protected addInvoices(): void {
     this.set('lines', [

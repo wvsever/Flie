@@ -1,6 +1,14 @@
 import type { I18n } from '../i18n/i18n.service';
+import { workingDaysAfter } from '../shared/last-day';
 import { shiftDays } from '../shared/today';
-import { endsOn, eventState, PRICE_DAYS, sendBy, type PublicEvent } from './public-event-rules';
+import {
+  endsOn,
+  eventState,
+  PRICE_DAYS,
+  REFUTE_WORKING_DAYS,
+  sendBy,
+  type PublicEvent,
+} from './public-event-rules';
 
 /** What must be sent about an event and until when, for the office and for the site (BC43). */
 export function dueLines(
@@ -29,6 +37,13 @@ export function dueLines(
   if (event.sentOn !== null) {
     const late = eventState(event, zone, now) === 'sent-late';
     lines.push(t(late ? 'publicEvents.sentLate' : 'publicEvents.sent', { day: day(event.sentOn) }));
+    if (event.kind === 'oral-order' && !late)
+      lines.push(
+        t('publicEvents.refute', {
+          sent: day(event.sentOn),
+          day: day(workingDaysAfter(event.sentOn, REFUTE_WORKING_DAYS)),
+        }),
+      );
   }
   return lines;
 }
