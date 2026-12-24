@@ -1751,6 +1751,8 @@ export const pagesNl: PageMessages = {
   'chain.companyNumber': 'Ondernemingsnummer (niet verplicht)',
   'chain.value': 'Contractwaarde excl. btw, € (niet verplicht)',
   'chain.isOwn': 'Dit is ons bedrijf',
+  'chainChecks.intro':
+    'Voorstel: controleer de inhoudingsplicht voor deze bedrijven, want er is nog geen controle vastgelegd. De RSZ vraagt een controle bij het sluiten van de overeenkomst en opnieuw voor elke betaling.',
   'chainLiability.title': 'Voor wiens sociale schulden je bedrijf kan moeten betalen',
   'chainLiability.intro':
     'Enkel bij werken in onroerende staat. Flie weet niet of een van deze bedrijven schulden heeft.',
@@ -5949,6 +5951,22 @@ export const pagesNl: PageMessages = {
   'weatherMonth.note':
     'Verloren uren gaan over dagen waarop het werk begonnen was en dan stilviel. Dagen waarop iemand niet moest komen of niet kon beginnen, staan er zonder uren bij, als uw bedrijf ze registreert (Instellingen, Bedrijfskeuzes). Flie stuurt niets naar de RVA of het fonds voor bestaanszekerheid.',
   // The facts for the RVA's monthly bad-weather notice (BC6, ADR 0091).
+  'weatherYear.title': 'Weerverletdagen dit dienstjaar',
+  'weatherYear.intro':
+    'Hele dagen niet gewerkt door het weer, vastgelegd in Flie van {from} tot en met {to}.',
+  'weatherYear.count': 'Tel de dagen per werknemer',
+  'weatherYear.days': 'Vastgelegde dagen: {days}',
+  'weatherYear.none':
+    'Er is geen hele dag niet gewerkt vastgelegd voor een arbeider uit de bouwsector.',
+  'weatherYear.above':
+    'Meer dan 24 dagen: Constructiv kan van de werkgever de vergoedingen terugvorderen die het betaalde voor weerverletdagen boven de 24, tot en met dag 60.',
+  'weatherYear.notCovered':
+    'De overeenkomst die Flie las, loopt van 1 oktober 2025 tot en met 30 september 2027. Deze dagen worden dus niet met de 24 dagen vergeleken.',
+  'weatherYear.unsure':
+    'De categorieën van de werknemers konden niet gelezen worden. Er kunnen dus werknemers buiten PC 124 bij zijn.',
+  'weatherYear.failed': 'De dagen konden niet gelezen worden. Probeer opnieuw.',
+  'weatherYear.limits':
+    'Enkel dagen vastgelegd in Flie: Flie weet niet welke dagen tijdelijke werkloosheid waren of aanvaard zijn. De 24 dagen worden geteld in een zesdagenweek; Flie rekent niet om. Overeenkomst 199120/CO/124 van 5 februari 2026, art. 12. Niet gevalideerd door een specialist.',
   'weatherNotice.title': 'Voor de maandelijkse mededeling aan de RVA',
   'weatherNotice.intro':
     'Als je bedrijf deze arbeiders tijdelijk werkloos stelt wegens slecht weer, krijgt de RVA per arbeider en per kalendermaand één elektronische mededeling, over de eerste dag. Flie stuurt niets en weet niet of je dat doet. Een dag waarop iemand al begonnen was, is nooit zo’n dag.',

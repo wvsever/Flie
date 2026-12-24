@@ -22,6 +22,7 @@ import {
   type WeatherStop,
 } from '../shared/weather-stops';
 import { WeatherNotice } from './weather-notice';
+import { WeatherYear } from './weather-year';
 
 interface WorkerMonth {
   readonly workerId: string;
@@ -42,7 +43,7 @@ interface WorkerMonth {
  */
 @Component({
   selector: 'flie-weather-month',
-  imports: [RouterLink, WeatherNotice],
+  imports: [RouterLink, WeatherNotice, WeatherYear],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -97,6 +98,7 @@ interface WorkerMonth {
         @if (absences(); as absences) {
           @if (absences.length > 0) {
             <flie-weather-notice [absences]="absences" />
+            <flie-weather-year [month]="month()" />
           }
         }
       }

@@ -435,3 +435,51 @@ describe('ChainLiability in the chain', () => {
     expect(root.querySelector('flie-chain-liability details')).toBeNull();
   });
 });
+
+// BC3, ADR 0041 amendment of 24 December 2026; synthetic companies.
+describe('ChainChecks in the chain', () => {
+  const own = party({
+    id: 'm',
+    parentId: 'c',
+    role: 'main-contractor',
+    name: 'Us',
+    ownCompany: true,
+  });
+  const hired = (id: string, companyNumber: string | null, parentId = 'm') =>
+    party({ id, parentId, role: 'subcontractor', name: `Sub ${id}`, companyNumber });
+
+  it('suggests a check for a company it hired without one, and no other', async () => {
+    const { fixture, http, root } = await render([
+      party({ companyNumber: '0200000008' }),
+      own,
+      hired('a', '0200000107'),
+      hired('b', '0200000206'),
+      hired('c', null),
+      hired('d', '0200000305', 'a'),
+    ]);
+    expect(root.querySelector('flie-chain-checks li')).toBeNull();
+    http.expectOne('/api/v1/withholding-checks').flush({
+      checks: [{ companyNumber: '0200000206' }],
+      counterparties: [],
+      projects: [],
+      staleAfterDays: 1,
+      settingsVersion: 0,
+    });
+    await settle(fixture);
+    const links = [...root.querySelectorAll('flie-chain-checks a')];
+    expect(links.map((link) => link.textContent.trim())).toEqual(['Sub a']);
+    expect(links[0]?.getAttribute('href')).toContain('project=p1');
+  });
+
+  it('says nothing when the checks cannot be read, and reads none without a hired company', async () => {
+    const { fixture, http, root } = await render([party({}), own, hired('a', '0200000107')]);
+    http
+      .expectOne('/api/v1/withholding-checks')
+      .flush({ status: 503 }, { status: 503, statusText: 'Service Unavailable' });
+    await settle(fixture);
+    expect(root.querySelector('flie-chain-checks .notice')).toBeNull();
+    TestBed.resetTestingModule();
+    const { http: other } = await render([party({}), own]);
+    other.expectNone('/api/v1/withholding-checks');
+  });
+});

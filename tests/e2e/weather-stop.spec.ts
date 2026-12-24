@@ -94,6 +94,9 @@ test('the office switches on whole days not worked, and the site records one', a
   );
   const facts = admin.getByRole('region', { name: 'For the monthly notice to the RVA' });
   await expect(facts).toContainText('Royal decree of 14 November 2011, art. 1bis');
+  const year = admin.getByRole('region', { name: 'Bad-weather days this service year' });
+  await year.getByRole('button', { name: 'Count the days per worker' }).click();
+  await expect(year).toContainText(/Days recorded: \d+/);
   await expectNoAxeViolations(admin);
 
   // Leave the demo as it was: withdrawn, and the choice off again, which hides the day.

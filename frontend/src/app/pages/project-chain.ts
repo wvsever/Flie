@@ -19,6 +19,7 @@ import type {
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { AGENCY_SUBCONTRACTOR_SOURCE, formatCompanyNumber, treeOrder } from './chain';
+import { ChainChecks } from './chain-checks';
 import { ChainLiability } from './chain-liability';
 import { ChainStatement, type StatementDays } from './chain-statement';
 import { ProjectCatena } from './project-catena';
@@ -37,7 +38,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
  */
 @Component({
   selector: 'flie-project-chain',
-  imports: [ChainLiability, ChainStatement, ProjectCatena, RouterLink],
+  imports: [ChainChecks, ChainLiability, ChainStatement, ProjectCatena, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -319,6 +320,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           </button>
         </div>
       </form>
+      <flie-chain-checks [projectId]="project().id" [parties]="parties()" />
       <flie-chain-liability [parties]="parties()" />
       <p class="small muted">
         {{ i18n.t('chain.noRule') }}

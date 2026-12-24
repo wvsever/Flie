@@ -1771,6 +1771,8 @@ export const pagesFr: PageMessages = {
   'chain.companyNumber': 'Numéro d’entreprise (facultatif)',
   'chain.value': 'Valeur du contrat hors TVA, € (facultatif)',
   'chain.isOwn': 'C’est notre entreprise',
+  'chainChecks.intro':
+    'Suggestion : contrôlez l’obligation de retenue pour ces entreprises, car aucun contrôle n’est enregistré. L’ONSS demande un contrôle à la conclusion du contrat et de nouveau avant chaque paiement.',
   'chainLiability.title': 'Pour les dettes sociales de qui votre entreprise pourrait devoir payer',
   'chainLiability.intro':
     'Uniquement pour les travaux immobiliers. Flie ne sait pas si l’une de ces entreprises a des dettes.',
@@ -6005,6 +6007,22 @@ export const pagesFr: PageMessages = {
   'weatherMonth.note':
     'Les heures perdues concernent les jours où le travail avait commencé puis a été arrêté. Les jours où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer sont indiqués sans heures, si votre entreprise les enregistre (Paramètres, Choix de l’entreprise). Flie n’envoie rien à l’ONEM ni au fonds de sécurité d’existence.',
   // The facts for the RVA's monthly bad-weather notice (BC6, ADR 0091).
+  'weatherYear.title': 'Jours d’intempéries de cet exercice',
+  'weatherYear.intro':
+    'Jours entiers non travaillés à cause du temps, enregistrés dans Flie du {from} au {to}.',
+  'weatherYear.count': 'Compter les jours par travailleur',
+  'weatherYear.days': 'Jours enregistrés : {days}',
+  'weatherYear.none':
+    'Aucun jour entier non travaillé n’est enregistré pour un ouvrier du secteur de la construction.',
+  'weatherYear.above':
+    'Plus de 24 jours : Constructiv peut réclamer à l’employeur les indemnités payées pour les jours d’intempéries au-delà de 24, jusqu’au 60e jour.',
+  'weatherYear.notCovered':
+    'La convention lue par Flie va du 1er octobre 2025 au 30 septembre 2027. Ces jours ne sont donc pas comparés à ses 24 jours.',
+  'weatherYear.unsure':
+    'Les catégories des travailleurs n’ont pas pu être lues : des travailleurs hors CP 124 peuvent être inclus.',
+  'weatherYear.failed': 'Les jours n’ont pas pu être lus. Réessayez.',
+  'weatherYear.limits':
+    'Uniquement les jours enregistrés dans Flie : Flie ne sait pas quels jours étaient du chômage temporaire ni lesquels ont été acceptés. Les 24 jours se comptent en semaine de six jours ; Flie ne convertit pas. Convention 199120/CO/124 du 5 février 2026, art. 12. Non validé par un spécialiste.',
   'weatherNotice.title': 'Pour la communication mensuelle à l’ONEM',
   'weatherNotice.intro':
     'Si votre entreprise met ces ouvriers en chômage temporaire pour intempéries, l’ONEM reçoit une communication électronique par ouvrier et par mois civil, sur le premier jour. Flie n’envoie rien et ne sait pas si vous le faites. Un jour où quelqu’un avait commencé n’est jamais un tel jour.',
