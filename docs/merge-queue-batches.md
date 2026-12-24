@@ -53,6 +53,11 @@ against the older base commit in the pull request's metadata. A timeout
 (10 minutes per pending preparation request), red CI or an exhausted fairness fence returns control to the ordinary queue. This is
 not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
 
+A PR that no group can take goes first when it is already up to date with main and its CI is green, or still running
+with the queue waiting for it. Otherwise a new worker, which does not know the PR its predecessor had reserved, would
+prepare a group for minutes, move main and discard that CI. Each head and base goes first at most once per worker, and
+never ahead of a waiting `queue:priority` PR.
+
 ## Execution
 
 The queue constructs the exact union tree on the current main tree (including the independently recomputed
