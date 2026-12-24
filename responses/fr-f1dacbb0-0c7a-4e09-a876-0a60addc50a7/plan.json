@@ -1,0 +1,142 @@
+{
+ "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+ "counts": {
+  "EXCLUDED": 0,
+  "IMPROVE": 2,
+  "NO_EDIT": 2,
+  "RECHECK": 0
+ },
+ "items": [
+  {
+   "currentDigest": "39a9728739cb41cf4142c6ee1cbf14f88e4fd6b0d7be3065b968e17f4a34b539",
+   "id": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+   "pinnedDigest": "39a9728739cb41cf4142c6ee1cbf14f88e4fd6b0d7be3065b968e17f4a34b539",
+   "readinessReasons": [],
+   "reason": "current gate met and no review findings or follow-ups",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-28058b6729f12ff281f7a5ca-FINAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-28058b6729f12ff281f7a5ca-FINAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "NO_EDIT"
+  },
+  {
+   "currentDigest": "1a1697588a6c0ec1f3ecadbe8ba8b487d75621cb3c049f6f9c7e2f91c85f1dd1",
+   "id": "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+   "pinnedDigest": "1a1697588a6c0ec1f3ecadbe8ba8b487d75621cb3c049f6f9c7e2f91c85f1dd1",
+   "readinessReasons": [],
+   "reason": "current gate met and no review findings or follow-ups",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-28058b6729f12ff281f7a5ca-FINAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-28058b6729f12ff281f7a5ca-FINAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "NO_EDIT"
+  },
+  {
+   "currentDigest": "22c65feffbfed22a9c628aaeb338816f3b1bfc911c6490d0a2fd7bca2a086874",
+   "id": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+   "pinnedDigest": "22c65feffbfed22a9c628aaeb338816f3b1bfc911c6490d0a2fd7bca2a086874",
+   "readinessReasons": [
+    "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+    "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)"
+   ],
+   "reason": "review finding or explicit follow-up requires investigation",
+   "reviewResults": [
+    {
+     "disposition": "CORRECT",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-28058b6729f12ff281f7a5ca-FINAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "CORRECT",
+     "findingIds": [
+      "f1",
+      "f2"
+     ],
+     "result": "lp-28058b6729f12ff281f7a5ca-FINAL_REVIEW-claude-w25-rev-b.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-9aed477df02bdee323fd6edb-FINAL_REVIEW-claude-20261224-lr7-dates-66.json"
+    }
+   ],
+   "route": "IMPROVE"
+  },
+  {
+   "currentDigest": "6a10c552bb79e950906fca2ad6ed7ebc6512070620f75dd5bde5de01820be0b4",
+   "id": "lk-db736c56-3905-4760-ae71-413eda225edd",
+   "pinnedDigest": "6a10c552bb79e950906fca2ad6ed7ebc6512070620f75dd5bde5de01820be0b4",
+   "readinessReasons": [
+    "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+    "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+    "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+   ],
+   "reason": "review finding or explicit follow-up requires investigation",
+   "reviewResults": [
+    {
+     "disposition": "CORRECT",
+     "findingIds": [
+      "f1",
+      "f2"
+     ],
+     "result": "lp-28058b6729f12ff281f7a5ca-FINAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "CORRECT",
+     "findingIds": [
+      "f1",
+      "f2"
+     ],
+     "result": "lp-28058b6729f12ff281f7a5ca-FINAL_REVIEW-claude-w25-rev-b.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-9aed477df02bdee323fd6edb-FINAL_REVIEW-claude-20261224-lr7-dates-66.json"
+    }
+   ],
+   "route": "IMPROVE"
+  }
+ ],
+ "packages": [
+  {
+   "members": [
+    {
+     "digest": "22c65feffbfed22a9c628aaeb338816f3b1bfc911c6490d0a2fd7bca2a086874",
+     "id": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869"
+    },
+    {
+     "digest": "6a10c552bb79e950906fca2ad6ed7ebc6512070620f75dd5bde5de01820be0b4",
+     "id": "lk-db736c56-3905-4760-ae71-413eda225edd"
+    }
+   ],
+   "packageId": "lp-d9d8ef14f2844d79ab677570",
+   "protocolVersion": "1.1.0",
+   "scope": "improvement:lp-28058b6729f12ff281f7a5ca"
+  }
+ ],
+ "parentPackageId": "lp-28058b6729f12ff281f7a5ca",
+ "schemaVersion": "1.0.0"
+}
