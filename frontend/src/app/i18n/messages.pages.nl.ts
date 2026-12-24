@@ -11386,4 +11386,83 @@ export const pagesNl: PageMessages = {
     'De melding, de pompen, waar het water naartoe gaat en de meterstanden. Er wordt geen heffing berekend.',
   'choices.pumpingLog.law':
     'VLAREM II vraagt in Vlaanderen meterstanden op de eerste vijf werkdagen en daarna wekelijks. De andere gewesten zijn niet gelezen.',
+  'extras.title': 'Meerwerk dat de klant goedkeurt',
+  'extras.intro':
+    'Markeer deze offerte als meerwerk om de klant de prijs te laten goedkeuren en die goedkeuring met dag en versie te bewaren.',
+  'extras.mark': 'Dit is meerwerk',
+  'extras.unmark': 'Dit is geen meerwerk',
+  'extras.customer': 'Klant die de prijs ziet en mag goedkeuren',
+  'extras.customerHint':
+    'Alleen klanten met toegang tot dit project. Een verstuurde versie verschijnt in hun eigen pagina, zonder je kosten. Kies wie het contract tekende.',
+  'extras.nobody': 'Niemand: goedkeuring op papier',
+  'extras.noAccess': 'Een klant zonder toegang tot dit project vandaag',
+  'extras.saved': 'Opgeslagen.',
+  'extras.notShown':
+    'Verstuurd, maar geen klant ziet het in Flie. Noteer de goedkeuring op papier hieronder.',
+  'extras.waiting': 'Wacht op antwoord van {name}.',
+  'extras.missing':
+    'Versie {version} is aanvaard, maar er is geen goedkeuring van de klant genoteerd.',
+  'extras.approved':
+    '{name} keurde versie {version} goed voor {amount} inclusief belasting, in de klantpagina op {day}.',
+  'extras.refused': '{name} weigerde versie {version} in de klantpagina op {day}.',
+  'extras.approvedOnPaper':
+    'Versie {version} is op papier goedgekeurd op {day}, voor {amount} inclusief belasting. Papier: {reference}.',
+  'extras.noReference': 'plaats niet genoteerd',
+  'extras.formerCustomer': 'Een vroegere klant',
+  'extras.paper': 'Goedkeuring van versie {version} op papier',
+  'extras.day': 'Dag waarop de klant tekende',
+  'extras.reference': 'Waar het getekende papier ligt',
+  'extras.record': 'Goedkeuring noteren',
+  'extras.correct': 'Goedkeuring verbeteren',
+  'extras.recorded': 'De goedkeuring is genoteerd en de versie is aanvaard.',
+  'extras.law':
+    'Voor een gebouw tegen een vaste prijs volgens een afgesproken plan vraagt de wet de schriftelijke goedkeuring van de eigenaar voor het meerwerk en de prijs (oud Burgerlijk Wetboek, art. 1793, voor contracten van vóór 1 september 2027). Flie zegt niet of een goedkeuring in de klantpagina als schriftelijk telt: vraag een getekend papier als het ertoe doet.',
+  'extras.error.changed': 'Dit is gewijzigd sinds het getoond werd. Lees het hieronder opnieuw.',
+  'extras.error.answered': 'De klant heeft al op deze versie geantwoord.',
+  'customerExtras.title': 'Meerwerk',
+  'customerExtras.name': '{title}, versie {version}',
+  'customerExtras.hint':
+    '{company} vraagt uw goedkeuring voor dit werk wordt uitgevoerd. Vragen? Neem eerst contact op met het kantoor.',
+  'customerExtras.approve': 'Goedkeuren…',
+  'customerExtras.refuse': 'Weigeren…',
+  'customerExtras.askApprove':
+    'U keurt dit meerwerk goed, versie {version}, voor {amount} inclusief belasting. U kunt uw antwoord hier achteraf niet wijzigen.',
+  'customerExtras.askRefuse':
+    'U weigert dit meerwerk, versie {version}. U kunt uw antwoord hier achteraf niet wijzigen.',
+  'customerExtras.confirmApprove': 'Ja, ik keur goed',
+  'customerExtras.confirmRefuse': 'Ja, ik weiger',
+  'customerExtras.sent': 'Uw antwoord is genoteerd.',
+  'customerExtras.approved': 'U keurde dit goed op {day}.',
+  'customerExtras.refused': 'U weigerde dit op {day}.',
+  'handoverShare.title': 'Delen met de klant',
+  'handoverShare.intro':
+    'Elke klant met toegang tot dit project leest de aangevinkte delen, zoals ze nu op deze pagina staan. Een latere wijziging ziet de klant pas als je een nieuwe versie deelt.',
+  'handoverShare.parts': 'Delen die je deelt',
+  'handoverShare.names':
+    'Kijk eerst titels en teksten na: iemand kan er een naam van een persoon in getypt hebben.',
+  'handoverShare.share': 'Deze versie delen',
+  'handoverShare.shared':
+    'Gedeeld. Laat de klant weten dat het klaarstaat: Flie stuurt geen bericht.',
+  'handoverShare.versions': 'Gedeelde versies',
+  'handoverShare.version': 'Versie {version}, gedeeld op {day}. Regels: {count}',
+  'handoverShare.notReceived': 'Nog geen klant bevestigde de ontvangst.',
+  'handoverShare.received': '{name} ontving het op {day}',
+  'handoverShare.withdrawn': 'Ingetrokken op {day}. De regels zijn verwijderd.',
+  'handoverShare.withdraw': 'Intrekken en verwijderen',
+  'handoverShare.withdrawOne': 'Intrekken en verwijderen: versie {version}',
+  'handoverShare.error.size':
+    'Dit is te veel voor één bestand. Vink een deel uit en probeer opnieuw.',
+  'customerHandover.title': 'Opleverdossier, versie {version} van {day}',
+  'customerHandover.intro':
+    'Wat {company} noteerde voor de oplevering van dit project. Een deel met “Niet vastgelegd” staat nog open of wordt elders bewaard.',
+  'customerHandover.changes': 'Gewijzigd sinds versie {version}: {count}',
+  'customerHandover.receive': 'Ik heb dit dossier ontvangen',
+  'customerHandover.received': 'U bevestigde op {day} dat u deze versie ontving.',
+  'customerHandover.receiveHint':
+    'Dit zegt alleen dat u het dossier ontving. U aanvaardt er de werken niet mee.',
+  'invoices.extra': 'meerwerk',
+  'invoices.extraApproved': 'Meerwerk: de klant keurde versie {version} goed op {day}.',
+  'invoices.extraMissing':
+    'Meerwerk: voor versie {version} is geen goedkeuring van de klant genoteerd. Je kunt het toch factureren.',
+  'invoices.addWhole': 'Alle {count} niet-gefactureerde regels van “{title}” toevoegen',
 };

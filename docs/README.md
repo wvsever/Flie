@@ -162,6 +162,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Claims on a payment decision | [docs/adr/0158-claims-on-a-payment.md](adr/0158-claims-on-a-payment.md) |
 | Visits by an inspectorate decision | [docs/adr/0159-inspection-visits.md](adr/0159-inspection-visits.md) |
 | Nine points for a self-employed person decision | [docs/adr/0160-nine-points-sheet.md](adr/0160-nine-points-sheet.md) |
+| Extra work approved by the customer decision | [docs/adr/0163-extra-work-approved-by-the-customer.md](adr/0163-extra-work-approved-by-the-customer.md) |
+| Handover file shared with the customer decision | [docs/adr/0164-handover-file-shared-with-the-customer.md](adr/0164-handover-file-shared-with-the-customer.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

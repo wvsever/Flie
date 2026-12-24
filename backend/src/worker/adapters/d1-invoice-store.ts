@@ -484,7 +484,10 @@ export class D1InvoiceStore implements InvoiceStore {
              UNION ALL
              SELECT o.line_id, p.id, p.source_line_id
              FROM origin o JOIN quotation_lines p ON p.id = o.source_id)
-           SELECT l.id, a.quotation_id, a.title, a.number, o.id AS key, l.description,
+           SELECT l.id, a.quotation_id, a.title, a.number, o.id AS key,
+             EXISTS (SELECT 1 FROM quotation_extras e WHERE e.quotation_id = a.quotation_id) AS extra,
+             (SELECT s.answered_on FROM quotation_answers s
+              WHERE s.revision_id = a.id AND s.answer = 'approved') AS approved_on, l.description,
              l.quantity_thousandths, l.unit, l.unit_price_cents, l.tax_code_id,
              (SELECT COALESCE(SUM(b.source_quantity), 0) FROM invoice_lines b
               WHERE b.source_kind = 'quotation-line' AND b.source_key = o.id
@@ -537,6 +540,8 @@ export class D1InvoiceStore implements InvoiceStore {
       tax_code_id: string;
       billed: number;
       other_unit: number;
+      extra: number;
+      approved_on: string | null;
     };
     return {
       weeks: ((weeks?.results ?? []) as WeekRow[]).map((r) => ({
@@ -578,6 +583,7 @@ export class D1InvoiceStore implements InvoiceStore {
         taxCodeId: r.tax_code_id,
         billedThousandths: r.billed,
         billedInOtherUnit: r.other_unit === 1,
+        extra: r.extra === 1 ? { approvedOn: r.approved_on } : null,
       })),
       progressClaimedCents: ((progress?.results ?? []) as { claimed: number }[])[0]?.claimed ?? 0,
     };

@@ -1684,6 +1684,8 @@ export interface BillableSources {
     readonly taxCodeId: string;
     readonly billedThousandths: number;
     readonly billedInOtherUnit: boolean;
+    /** Extra work (ADR 0163), with the day the customer approved this version, if they did. */
+    readonly extra?: { readonly approvedOn: string | null } | null;
   }[];
   readonly progressClaimedCents: number;
 }
@@ -1810,4 +1812,90 @@ export interface InvoiceMatch {
     readonly expectedCents: number | null;
     readonly amountDiffers: boolean;
   } | null;
+}
+
+/** Extra work a customer approves, on a quotation (BC10, BC18, ADR 0163). */
+export interface ExtraAnswer {
+  readonly revisionId: string;
+  readonly answer: 'approved' | 'refused';
+  readonly way: 'account' | 'paper';
+  readonly customerName: string | null;
+  readonly answeredOn: string;
+  readonly reference: string | null;
+}
+export interface QuotationExtraPage {
+  readonly extra: { readonly customerId: string | null; readonly version: number } | null;
+  readonly customers: readonly { readonly id: string; readonly displayName: string }[];
+  readonly answers: readonly ExtraAnswer[];
+}
+/** The same work as the customer reads it: never what it costs the company. */
+export interface CustomerExtra {
+  readonly id: string;
+  readonly number: number;
+  readonly title: string;
+  readonly state: 'in-review' | 'accepted' | 'rejected';
+  readonly version: number;
+  readonly sentAt: string;
+  readonly lines: readonly {
+    readonly description: string;
+    readonly quantityThousandths: number;
+    readonly unit: string;
+    readonly unitPriceCents: number;
+    readonly taxLabel: string;
+    readonly taxRateBasisPoints: number;
+    readonly netCents: number;
+  }[];
+  readonly totals: {
+    readonly netCents: number;
+    readonly taxCents: number;
+    readonly grossCents: number;
+    readonly byRate: readonly {
+      readonly label: string;
+      readonly rateBasisPoints: number;
+      readonly baseCents: number;
+      readonly taxCents: number;
+    }[];
+  };
+  readonly answer: { readonly answer: 'approved' | 'refused'; readonly answeredOn: string } | null;
+  readonly digest: string;
+}
+
+/** One line of a project's handover dossier (BC40, ADR 0085). */
+export interface DossierLine {
+  readonly section: 'certificates' | 'work' | 'signatures' | 'photos' | 'materials' | 'snags';
+  /** Stable over time within a section. */
+  readonly key: string;
+  /** What a person named it, or the code of a listed certificate. */
+  readonly name: string;
+  readonly state: string;
+  readonly detail: string;
+}
+
+/** The handover file shared with a project's customers (BC40, BC18, ADR 0164). */
+export interface HandoverShare {
+  readonly id: string;
+  readonly number: number;
+  readonly sharedAt: string;
+  readonly withdrawnAt: string | null;
+  readonly lineCount: number;
+}
+export interface HandoverShares {
+  readonly shares: readonly HandoverShare[];
+  readonly receipts: readonly {
+    readonly shareId: string;
+    readonly customerName: string;
+    readonly receivedAt: string;
+  }[];
+}
+export interface CustomerHandoverPage {
+  readonly handover: {
+    readonly id: string;
+    readonly number: number;
+    readonly sharedAt: string;
+    readonly sections: readonly DossierLine['section'][];
+    readonly lines: readonly DossierLine[];
+    readonly receivedAt: string | null;
+  } | null;
+  /** The version shared before it, to say what changed. */
+  readonly previous: { readonly number: number; readonly lines: readonly DossierLine[] } | null;
 }

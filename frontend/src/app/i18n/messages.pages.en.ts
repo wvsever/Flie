@@ -11201,4 +11201,79 @@ export const pagesEn = {
     'The notification, the pumps, where the water goes and the readings. No levy is worked out.',
   'choices.pumpingLog.law':
     'VLAREM II asks readings in Flanders on the first five working days and then weekly. Other regions were not read.',
+  'extras.title': 'Extra work for the customer to approve',
+  'extras.intro':
+    'Mark this quotation as extra work to ask the customer’s approval of the price and keep it with its day and version.',
+  'extras.mark': 'This is extra work',
+  'extras.unmark': 'This is not extra work',
+  'extras.customer': 'Customer who sees the price and may approve',
+  'extras.customerHint':
+    'Only customers with access to this project. A sent version appears in their own area, without your costs. Choose the person who signed the contract.',
+  'extras.nobody': 'Nobody: approval on paper',
+  'extras.noAccess': 'A customer without access to this project today',
+  'extras.saved': 'Saved.',
+  'extras.notShown': 'Sent, but no customer sees it in Flie. Record the approval on paper below.',
+  'extras.waiting': 'Waiting for an answer from {name}.',
+  'extras.missing': 'Version {version} is accepted, but no approval by the customer is recorded.',
+  'extras.approved':
+    '{name} approved version {version} for {amount} including tax, in the customer area on {day}.',
+  'extras.refused': '{name} refused version {version} in the customer area on {day}.',
+  'extras.approvedOnPaper':
+    'Version {version} was approved on paper on {day}, for {amount} including tax. Paper: {reference}.',
+  'extras.noReference': 'place not noted',
+  'extras.formerCustomer': 'A former customer',
+  'extras.paper': 'Approval of version {version} on paper',
+  'extras.day': 'Day the customer signed',
+  'extras.reference': 'Where the signed paper is kept',
+  'extras.record': 'Record the approval',
+  'extras.correct': 'Correct the approval',
+  'extras.recorded': 'The approval is recorded and the version is accepted.',
+  'extras.law':
+    'For a building at a fixed price on an agreed plan, the law asks the owner’s written approval of the extra work and its price (old Civil Code, art. 1793, for contracts before 1 September 2027). Flie does not say whether an approval in the customer area counts as written: get a signed paper when it matters.',
+  'extras.error.changed': 'This changed since it was shown. Read it again below.',
+  'extras.error.answered': 'The customer already answered this version.',
+  'customerExtras.title': 'Extra work',
+  'customerExtras.name': '{title}, version {version}',
+  'customerExtras.hint':
+    '{company} asks for your approval before doing this work. Questions? Contact the office first.',
+  'customerExtras.approve': 'Approve…',
+  'customerExtras.refuse': 'Refuse…',
+  'customerExtras.askApprove':
+    'You approve this extra work, version {version}, for {amount} including tax. You cannot change your answer here afterwards.',
+  'customerExtras.askRefuse':
+    'You refuse this extra work, version {version}. You cannot change your answer here afterwards.',
+  'customerExtras.confirmApprove': 'Yes, I approve',
+  'customerExtras.confirmRefuse': 'Yes, I refuse',
+  'customerExtras.sent': 'Your answer is recorded.',
+  'customerExtras.approved': 'You approved this on {day}.',
+  'customerExtras.refused': 'You refused this on {day}.',
+  'handoverShare.title': 'Share with the customer',
+  'handoverShare.intro':
+    'Every customer with access to this project reads the ticked parts, as they are listed on this page now. A later change here does not reach them until you share a new version.',
+  'handoverShare.parts': 'Parts to share',
+  'handoverShare.names':
+    'Check titles and texts first: somebody may have typed a person’s name in them.',
+  'handoverShare.share': 'Share this version',
+  'handoverShare.shared': 'Shared. Tell the customer that it is ready: Flie sends no message.',
+  'handoverShare.versions': 'Shared versions',
+  'handoverShare.version': 'Version {version}, shared on {day}. Lines: {count}',
+  'handoverShare.notReceived': 'No customer confirmed having received it yet.',
+  'handoverShare.received': '{name} received it on {day}',
+  'handoverShare.withdrawn': 'Withdrawn on {day}. Its lines are deleted.',
+  'handoverShare.withdraw': 'Withdraw and delete',
+  'handoverShare.withdrawOne': 'Withdraw and delete version {version}',
+  'handoverShare.error.size': 'This is too much for one file. Untick a part and try again.',
+  'customerHandover.title': 'Handover file, version {version} of {day}',
+  'customerHandover.intro':
+    'What {company} recorded for the handover of this project. A part marked “Not recorded” is still open or kept elsewhere.',
+  'customerHandover.changes': 'Changed since version {version}: {count}',
+  'customerHandover.receive': 'I have received this file',
+  'customerHandover.received': 'You confirmed on {day} that you received this version.',
+  'customerHandover.receiveHint':
+    'This only says that you received the file. You do not accept the works with it.',
+  'invoices.extra': 'extra work',
+  'invoices.extraApproved': 'Extra work: the customer approved version {version} on {day}.',
+  'invoices.extraMissing':
+    'Extra work: no approval by the customer is recorded for version {version}. You can still bill it.',
+  'invoices.addWhole': 'Add all {count} unbilled lines of “{title}”',
 } as const;

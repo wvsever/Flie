@@ -24,3 +24,7 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 
 - **Storing each export on the server.** It gives a history without the file, but adds a record with its own retention, for a comparison the device can make.
 - **A PDF.** It cannot be compared later; the page can come with the customer's view.
+
+## Amendment: sharing with the customer (24 December 2026)
+
+The office can share the dossier with the project's customers ([ADR 0164](0164-handover-file-shared-with-the-customer.md)). What is shared is stored as a numbered version, which replaces "Flie keeps no copy of an export" for those versions only. A download still leaves no copy.
