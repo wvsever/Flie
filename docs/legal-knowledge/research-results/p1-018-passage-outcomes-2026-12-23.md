@@ -45,6 +45,14 @@ Every gap in the table above was researched on 24 December 2026. The table keeps
 | `p-99e973e7180e48e80a4900cf` | Annex I (2014-10-04.. v1540341) | [lk-6c27854f](../propositions/lk-6c27854f-1936-45ac-9565-3daf96a8d58e.json), [lk-c347a932](../propositions/lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd.json) |
 | `p-70d53f886007e65e35b939fd` | Annex I (2016-02-01.. v1540429) | [lk-1e6f87f5](../propositions/lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04.json) |
 
+## Closing state, 24 December 2026
+
+At main `533b3c5160`, 133 of the 189 assigned passages are cited by at least one record and the other 56 have an outcome in this report without a record of their own. Both gap passages now have a record.
+
+203 active records cite an assigned passage. For 128 of them the latest published review of the current text passes. The other 75 have no published review of their current text yet, or one that asks for a change. They are older records from other work, or records that other work changed after their review; they stay in the Factory's review queue. A passing review is not a RESEARCH_REVIEWED status, and policy can ask for a second review.
+
+Not established: whether every claim in a passage that a record cites is recorded.
+
 ## Notes and unknowns
 
 - The Annex I fragments of this batch repeat the consolidated Annex I (version 1356683). New rows are recorded once, from the consolidated text.
