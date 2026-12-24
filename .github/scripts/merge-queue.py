@@ -464,6 +464,48 @@ def verified_import_merge_allowed(pr, base):
         return False
 
 
+IMPORT_CHECKS = OrderedDict()
+IMPORT_CHECK_LIMIT = 64
+
+
+def remember_import_check(key, value):
+    IMPORT_CHECKS[key] = value
+    while len(IMPORT_CHECKS) > IMPORT_CHECK_LIMIT:
+        IMPORT_CHECKS.popitem(last=False)
+    return value
+
+
+def superseded_import_paths(pr, base):
+    """Files that main changed after the import was prepared; empty when none or unknown.
+
+    Negative-only and advisory: it never admits an import, and an unavailable
+    comparison leaves the ordinary path and its proof in charge.
+    """
+    if not reviewed_import_candidate(pr):
+        return []
+    branch = pr["head"]["ref"]  # binds the preparation's base and patch
+    found = IMPORT_CHECKS.get(("superseded", branch)) or IMPORT_CHECKS.get(("current", branch, base))
+    if found is not None:
+        return found
+    try:
+        paths = reviewed_import.superseded(pr, base, REPO)
+    except Exception as error:  # noqa: BLE001 - an optional check must not stop the queue
+        notice(f"#{pr['number']}: reviewed-import freshness unavailable ({type(error).__name__})")
+        return []
+    return remember_import_check(("superseded", branch) if paths else ("current", branch, base), paths)
+
+
+def import_may_reserve(pr, base):
+    """Let an import hold the queue during CI only after its complete proof on this exact head and base.
+
+    The result is used for waiting only; the merge verifies the proof again.
+    """
+    key = ("proof", pr["number"], pr["head"]["sha"], base, pr.get("body"))
+    if key in IMPORT_CHECKS:
+        return IMPORT_CHECKS[key]
+    return remember_import_check(key, verified_import_merge_allowed(pr, base))
+
+
 def same_repo(pr):
     return ((pr["head"].get("repo") or {}).get("full_name") or "").lower() == REPO.lower()
 
@@ -1632,6 +1674,13 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
     # The fresh pre-write and pre-merge head/base checks below are unchanged.
     base = main_sha() if observed_base is None else observed_base
     trace("candidate_evaluation", pr=number, head=head, base=base)
+    overwritten = superseded_import_paths(pr, base)
+    if overwritten:
+        # Synchronizing cannot repair the proof; it would only start another full CI run after
+        # every merge, and the waiting PR would stop groups at the fairness limit.
+        mark(pr, "queue:blocked", f"Main changed {len(overwritten)} file(s) of this reviewed import after its "
+             f"preparation ({overwritten[0]}); close it so that a fresh preparation can replace it", enabled)
+        return "skip"
     # Ranking is advisory; independently resolve the exact comparison before acting.
     comparison = api("GET", f"/compare/{base}...{head}?per_page=1")
     if comparison["behind_by"] != 0:
@@ -1815,9 +1864,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None, sync_blocked=
             mark(pr, "queue:waiting", f"CI run {run['html_url']} reservation expired "
                  f"({reservation['reason']}, {reservation['ageSeconds']}s); no longer holding the queue", enabled)
             return "skip"
-        # Reviewed-import evidence must be verified after green CI. Do not
-        # reserve main for a candidate that still needs this special proof.
-        if not queue_label_authorized(pr, owner):
+        # Never reserve main on a bot's claimed identity. An import whose complete
+        # proof already holds waits for its CI like any other PR; otherwise each
+        # merge ahead of it would restart its CI. The proof is repeated at the merge.
+        if not queue_label_authorized(pr, owner) and not import_may_reserve(pr, base):
             mark(pr, "queue:waiting", f"CI {run['status']} ({run['html_url']}); "
                  "reviewed-import evidence must be verified; not holding the queue", enabled)
             return "skip"
