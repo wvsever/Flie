@@ -1,0 +1,462 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6c1e853e-ec43-4ff0-9ca1-80deeaf98f9a",
+  "sessionId": "claude-20261224-b26-im6",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1788,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-5b8f52383d326d7efaee6771",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-b26-im6"
+      },
+      "baseCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+      "startedAt": "2026-12-24T09:46:31Z",
+      "completedAt": "2026-12-24T09:49:49Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-ai-act-regulation-2024-1689",
+          "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+        }
+      ],
+      "assigned": [
+        "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+        "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+        "lk-de944847-848f-4f34-9630-0632961e3cc5"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+          "inputSha256": "924891ac8bf304d4857c2fa76092daa5729467b518388931fb4cc73174a3e557",
+          "outputSha256": "4a2cc53996ad5e0d6c12906ec637d8360c9b738fbe5ede0f0e40ea7f851c59ae",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/0/text",
+              "explanation": "[claude-20261223-b26-rv3 f1] The condition does not say who is evaluated or classified. Article 5(1)(c) concerns natural persons or groups of persons. The quotation carries this, and the second condition speaks only of adverse treatment, so the effect is a loss of precision rather than a wrong rule.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Evaluation or classification of natural persons or groups of persons over a certain period based on their social behaviour or known, inferred or predicted personal or personality characteristics.",
+              "resolutionNote": "Confirmed in Article 5(1)(c): the archived text names \"natuurlijke personen of groepen personen\" and \"gedurende een bepaalde periode\". Condition 0 now says who is evaluated or classified. The other fields already matched the text and are unchanged.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "[claude-20261223-b26-rv3 f2] The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "The reviewer reference is removed from the limitation; the legal reservation in it is kept. The review history stays in the result files. A limitation now names what was not read, as the earlier review of chatgpt-p1002-20261214-ten recorded it.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1cfbacdaedf6038df26a7167",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e5599173ccdfa0a72c39cdf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744, with recitals and corrigenda: not in legal-sources/, not read. Only the archived informative Dutch consolidation of 27 July 2026 was read.",
+            "Other instruments the Regulation refers to, and Belgian implementing legislation: not read. This stays open from the review of chatgpt-p1002-20261214-ten."
+          ]
+        },
+        {
+          "propositionId": "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+          "inputSha256": "061a918c7ff862af686984b60be22dabbb121802a35bccc87ebfb9e1c2089f7a",
+          "outputSha256": "01f7cb398dada5c070ebfc4c1e3d6dcbadcc6e4d499e7f78507fa391d4bb203b",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[claude-20261223-b26-rv3 f1] The text says the Regulation does not preclude ('belet niet') such rules; it is a savings clause, not a grant of competence. 'May' can be read as conferring a power. It also omits that the rules are laws, regulations or administrative provisions. The title and kind 'reference' keep the meaning recognisable.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "The Regulation does not preclude the Union or Member States from maintaining or introducing laws, regulations or administrative provisions more favourable to workers as regards employer use of AI systems, or from encouraging or allowing more favourable collective agreements.",
+              "resolutionNote": "Confirmed in Article 2(11): \"belet ... niet\" is a savings clause and not a grant of power, and it names \"wettelijke of bestuursrechtelijke bepalingen\". The action now says so. The wording \"legislative or administrative provisions\" follows the archived Dutch text; the authentic English text was not read.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "[claude-20261223-b26-rv3 f2] The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "The reviewer reference is removed from the limitation; the legal reservation in it is kept. The review history stays in the result files. A limitation now names what was not read, as the earlier review of chatgpt-p1002-20261214-ten recorded it.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744, with recitals and corrigenda: not in legal-sources/, not read. Only the archived informative Dutch consolidation of 27 July 2026 was read.",
+            "Other instruments the Regulation refers to, and Belgian implementing legislation: not read. This stays open from the review of chatgpt-p1002-20261214-ten."
+          ]
+        },
+        {
+          "propositionId": "lk-de944847-848f-4f34-9630-0632961e3cc5",
+          "inputSha256": "22dde9285859d8a163349394ae3c1664096f3309c267911fc51d5bcbb13fcba0",
+          "outputSha256": "c46c8e1307cd54fbeec960a6eee44cfbc5cb669441580a78f3e369a04a553ade",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[claude-20261223-b26-rv3 f1] Article 2(12) excludes the AI systems themselves; it does not name releasers as its addressee. The action text states the object correctly, so the actor field is only an imprecise label.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "AI systems released under free and open-source licences (no specific actor named in Article 2(12)).",
+              "resolutionNote": "Confirmed in Article 2(12): the text excludes AI systems and names no actor. The actor field now says this, and the action names the excluded systems itself because it referred back to the old actor text.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/0/text",
+              "explanation": "[claude-20261223-b26-rv3 f2] The text ties both limbs to being placed on the market or put into service ('in de handel ... of in gebruik ... als AI-systemen met een hoog risico of als een AI-systeem dat onder artikel 5 of artikel 50 valt'). The record attaches this only to the high-risk limb.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "The exclusion does not cover systems placed on the market or put into service as high-risk AI systems or as an AI system falling under Article 5 or Article 50.",
+              "rootCause": "MISREAD_TEXT",
+              "resolutionNote": "Confirmed in Article 2(12): \"in de handel worden gebracht of in gebruik worden gesteld als\" governs both the high-risk limb and the Article 5 or 50 limb. The exception now says so.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "EVIDENCE",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "explanation": "[claude-20261223-b26-rv3 f3] The limitation still names an earlier review by a model family. It is process history, not a legal limitation, and belongs in the review history.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Drop the reviewer reference at the next substantive revision.",
+              "rootCause": "STALE_NOTE",
+              "resolutionNote": "The reviewer reference is removed from the limitation; the legal reservation in it is kept. The review history stays in the result files. A limitation now names what was not read, as the earlier review of chatgpt-p1002-20261214-ten recorded it.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-c5514d32db427c235288039b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c974e5fde47e9bc3520e1887",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6abc0547ec41fe9c00919b55",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Authentic Official Journal texts of Regulation (EU) 2024/1689 and amending Regulation (EU) 2026/1744, with recitals and corrigenda: not in legal-sources/, not read. Only the archived informative Dutch consolidation of 27 July 2026 was read.",
+            "Other instruments the Regulation refers to, and Belgian implementing legislation: not read. This stays open from the review of chatgpt-p1002-20261214-ten."
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-35fb9e72-0d09-444d-8249-2fe6a8737cfd",
+          "result": "PASS",
+          "kind": "EVIDENCE"
+        },
+        {
+          "command": "validate.proposition fr-35fb9e72-0d09-444d-8249-2fe6a8737cfd",
+          "result": "PASS",
+          "kind": "GRAPH"
+        },
+        {
+          "command": "validate.history fr-34ba1cc6-fbe7-4175-b396-192cecf2f69f",
+          "result": "PASS",
+          "kind": "OTHER"
+        }
+      ]
+    },
+    "propositions": {
+      "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-86528e30-034f-40e3-91b6-8ccea68cf8ea",
+        "kind": "prohibition",
+        "title": "AI Act social scoring prohibition",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het in de handel brengen, het in gebruik stellen of het gebruiken van AI-systemen voor de evaluatie of classificatie van natuurlijke personen of groepen personen gedurende een bepaalde periode op basis van hun sociale gedrag of bekende, afgeleide of voorspelde persoonlijke of persoonlijkheidskenmerken, waarbij de sociale score een of beide van de volgende gevolgen heeft:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de nadelige of ongunstige behandeling van bepaalde natuurlijke personen of groepen personen in een sociale context die geen verband houdt met de context waarin de data oorspronkelijk werden gegenereerd of verzameld;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-986d5b3c00a1ccb5f2c614c3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de nadelige of ongunstige behandeling van bepaalde natuurlijke personen of groepen personen die ongerechtvaardigd of onevenredig met hun sociale gedrag of de ernst hiervan is;"
+          }
+        ],
+        "actor": {
+          "text": "Actors marketing, putting into service or using the described AI systems.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Do not market, put into service or use social scoring AI where either prohibited adverse-treatment result follows.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The AI system is used to evaluate or classify natural persons or groups of persons over a certain period, based on their social behaviour or on known, inferred or predicted personal or personality characteristics.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Either adverse treatment in an unrelated social context or adverse treatment unjustified or disproportionate to the social behaviour or its seriousness.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived consolidated text of 27 July 2026; verify articles 2, 3, 6, 113, annexes, authentic amendments and role-specific applicability. No classification of Flie as a high-risk AI system is inferred.",
+          "Research proposition, not validated; empty claim lists are not proof that no additional conditions or exceptions exist.",
+          "Not read: the authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 with recitals and corrigenda, the other instruments the Regulation refers to, and Belgian implementing legislation. This record rests on the archived informative Dutch consolidation only."
+        ],
+        "review": null
+      },
+      "lk-d79877b2-90cf-4e27-a8bc-b3272a854925": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-d79877b2-90cf-4e27-a8bc-b3272a854925",
+        "kind": "reference",
+        "title": "AI Act preserves more favourable worker protections",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-c5514d32db427c235288039b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening belet de Unie of de lidstaten niet om wettelijke of bestuursrechtelijke bepalingen te handhaven of in te voeren die gunstiger zijn voor werknemers wat betreft de bescherming van hun rechten met betrekking tot het gebruik van AI-systemen door werkgevers, of om de toepassing van voor werknemers gunstigere collectieve overeenkomsten aan te moedigen of toe te staan."
+          }
+        ],
+        "actor": {
+          "text": "EU and Member States.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The Regulation does not preclude them from maintaining or introducing legislative or administrative provisions that are more favourable to workers as regards the protection of their rights in relation to the use of AI systems by employers, or from encouraging or allowing the application of collective agreements more favourable to workers.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived consolidated text of 27 July 2026; check authentic Official Journal acts, article 113 application dates, role and classification before applying. No legal classification of Flie is inferred.",
+          "Research proposition, not validated, not an executable rule. Empty arrays do not establish absence of other conditions or exceptions.",
+          "Not read: the authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 with recitals and corrigenda, the other instruments the Regulation refers to, and Belgian implementing legislation. This record rests on the archived informative Dutch consolidation only.",
+          "Whether any Belgian provision or collective agreement of this kind exists was not checked."
+        ],
+        "review": null
+      },
+      "lk-de944847-848f-4f34-9630-0632961e3cc5": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-de944847-848f-4f34-9630-0632961e3cc5",
+        "kind": "exception",
+        "title": "AI Act open-source system scope exception",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-ai-act-regulation-2024-1689",
+            "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+            "passageId": "p-c5514d32db427c235288039b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze verordening is niet van toepassing op AI-systemen die worden vrijgegeven onder vrije en opensource licenties, tenzij zij in de handel worden gebracht of in gebruik worden gesteld als AI-systemen met een hoog risico of als een AI-systeem dat onder artikel 5 of artikel 50 valt."
+          }
+        ],
+        "actor": {
+          "text": "No actor is named: Article 2(12) excludes AI systems released under free and open-source licences, not the persons who release them.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The Regulation does not apply to AI systems released under free and open-source licences, subject to the stated exception.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [
+          {
+            "text": "The exclusion does not cover systems that are placed on the market or put into service as high-risk AI systems or as an AI system falling under Article 5 or Article 50.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived consolidated text of 27 July 2026; check authentic Official Journal acts, article 113 application dates, role and classification before applying. No legal classification of Flie is inferred.",
+          "Research proposition, not validated, not an executable rule. Empty arrays do not establish absence of other conditions or exceptions.",
+          "Not read: the authentic Official Journal texts of Regulation (EU) 2024/1689 and of amending Regulation (EU) 2026/1744 with recitals and corrigenda, the other instruments the Regulation refers to, and Belgian implementing legislation. This record rests on the archived informative Dutch consolidation only."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+  "createdAt": "2026-12-24T09:49:50Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
