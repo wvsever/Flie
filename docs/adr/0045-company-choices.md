@@ -89,6 +89,8 @@ Accepted by the project owner on 6 December 2026 from a review of the worker's s
 5. **Workers book material on work orders.** Off: no material booking on the worker's work orders.
 6. **Customer signs on the worker's phone.** Off: no customer-signature step on the worker's work orders. Photos and Start and Mark complete stay.
 
+(A seventh choice, the driver's note on the mileage card, was added on 23 December 2026: [ADR 0049 amendment](0049-vehicle-papers.md#amendment-23-december-2026-the-drivers-note).)
+
 Supervisors and administrators keep every card on their own Today. Migration 0074 adds `worker_expense_receipts`, `worker_time_off`, `worker_snags`, `worker_trips`, `worker_materials` and `worker_signature` (0 or 1, default 0) to `company_choices`, with one change stamp for the card (`worker_screens_changed_at`, `_by`). `GET` and `PUT /company-choices` carry the six values (`workerExpenseReceipts` to `workerSignature`) and the card `workerScreens` in `changes`; a save is versioned and audited with the six values, and a `PUT` without them, from an older page, keeps the stored values.
 
 **How the phone learns them.** Workers are refused the company choices, so `GET /me/day`, which the phone already keeps for offline use, carries `workerScreens` (the six values), `receiptsToFollow` (the reader's own receipts waiting for a decision or rejected) and `openSnags` (open snags per today's site, only while the snags choice is on). A copy cached before these fields existed reads as all off.
@@ -115,6 +117,47 @@ Supervisors and administrators keep every card on their own Today. Migration 007
 
 **Demo data.** The demo company switches all six on, so the public demo shows them in use; the demo guide says a new installation has them off.
 
+*Added on 23 December 2026:* a seventh choice on this card, **Workers see a first-aid card** (`workerFirstAid`, migration 0110), off by default. Unlike the six, supervisors and administrators see that card only while the choice is on ([ADR 0065 amendment](0065-welcome-record.md#amendment-23-december-2026-the-first-aid-card)).
+
 ## Amendment: the notice count of economic unemployment (16 December 2026)
 
 Accepted by the agent on 16 December 2026 with [ADR 0064's amendment](0064-economic-unemployment-pc124.md#amendment-part-a-as-built-and-the-notice-count-16-december-2026). A seventh card asks which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment suspension in PC 124: no legal instrument defines the working day, so its default is *unknown* (not a careful reading, unlike the other cards), and the RVA's leaflet E21 (Monday to Saturday) and the Monday-to-Friday reading are offered as the company's own value ([D-047877e9-2593-41f5-8123-bc55b8264a28](../decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28), [Q-815241d0-7ca9-43fa-af7e-952bc450058d](../open-questions-details.md#q-815241d0-7ca9-43fa-af7e-952bc450058d)). The card also records, optionally, on whose advice, as a kind of adviser and never a person's name. Migration 0098 adds `economic_notice_count`, `economic_notice_advice` and the card's change stamp; the save is audited like the others, and a body without the two fields keeps the stored values. The value changes the economic-unemployment page's advice only.
+
+## Amendment: the site diary's cold and heat tick list (23 December 2026)
+
+Accepted by the agent on 23 December 2026 with [ADR 0051's amendment](0051-site-diary.md#amendment-the-cold-and-heat-tick-list-23-december-2026). One more card, off by default, decides whether the site diary offers the tick list (`diary_temperature`, migration 0119). It shapes the page only; the server refuses nothing because it is off.
+
+## Amendment: the year's kilometres (23 December 2026)
+
+Follows from the owner's answer of 23 December 2026 ([D-4a2d0403-edbe-44a6-8e69-02d820db58e1](../decisions-details.md#d-4a2d0403-edbe-44a6-8e69-02d820db58e1)) and [ADR 0077's amendment](0077-wage-categories.md#amendment-23-december-2026-the-years-kilometres). One more card, off by default, decides whether the daily travel page adds up each worker's kilometres of a year towards the PC 124 mobility day (`mobility_count`, migration 0127). Only administrators see the count, and nothing is refused because it is on or off.
+
+## Amendment: regional rules (23 December 2026)
+
+With [ADR 0093](0093-regional-rules-as-choices.md), one more card holds a choice per regional rule shown on a site's page (`regional_dust`, on by default because it was already shown; `regional_dewatering`, off; migration 0128), with one change stamp. They shape the site page only.
+
+
+## Amendment: the note on utility plans (23 December 2026)
+
+Accepted by the agent on 23 December 2026 with [ADR 0090](0090-works-near-pipelines.md), after the owner asked that this become a setting. An eighth card asks whether the ready-to-start check shows the note of [ADR 0069](0069-ground-works-gap-and-walloon-notice.md) on ground works with no plans recorded as received. It is on by default. Migration 0124 adds `ground_plans_note` and its change stamp; a body without the field keeps the stored value.
+
+
+## Amendment: the register of equipment inspections (23 December 2026)
+
+Accepted by the agent on 23 December 2026 with [ADR 0111](0111-equipment-inspections.md). One more card, off by default, decides whether the company keeps its register of equipment inspections in Flie (`equipment_register`, migration 0144). Unlike the cards that only shape a page, the server refuses a new line while it is off.
+
+## Amendment: the log of accidents and first aid (23 December 2026)
+
+With [ADR 0112](0112-accident-log.md). One more card, off by default, decides whether the company keeps its log of accidents and first aid in Flie (`accident_log`) and for how many years (`accident_years`, 1 to 30, 10 by default; migration 0145). It is health data, so the card says who sees it and asks to consult an adviser first. The server refuses a new or changed line while it is off.
+
+
+## Amendment: the Limosa receipt seen (23 December 2026)
+
+Decided by the project owner on 23 December 2026 as a setting of the company's administrator (D-4a2d0403-edbe-44a6-8e69-02d820db58e1). A ninth card asks whether administrators record, per worker posted to Belgium, the day they saw the Limosa receipt ([ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-23-december-2026-the-day-the-limosa-receipt-was-seen-as-a-company-choice)). It is off by default. Unlike the earlier cards, it decides whether personal data is recorded at all, so the card also says what is recorded and who is affected, and the server refuses a new day while it is off. Migration 0146 adds `limosa_seen` and its change stamp; a body without the field keeps the stored value.
+
+## Amendment: the Flemish chain check (23 December 2026)
+
+Accepted by the project owner on 23 December 2026 ([D-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915](../decisions-details.md#d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915)); the [ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-23-december-2026-the-flemish-chain-check-as-a-company-choice) owns the detail. A further card asks whether the ready-to-start check names, to administrators, a direct subcontractor on a planned Flemish site whose statement or documents have no day recorded. It is off by default and records nothing new. Migration 0148 adds `chain_check` and its change stamp; a body without the field keeps the stored value.
+
+## Amendment: whole days not worked because of the weather (24 December 2026)
+
+Decided by the project owner on 24 December 2026 as a setting of the company's administrator ([D-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18](../decisions-details.md#d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18)). One more card, off by default, asks whether supervisors and administrators record who was told not to come because of the weather, or arrived and could not start ([ADR 0091 amendment](0091-weather-stops.md#amendment-24-december-2026-whole-days-not-worked-as-a-company-choice)). Like the Limosa card it decides whether personal data is recorded, so it says what is recorded and who sees it, and the server refuses a new record while it is off. Migration 0151 adds `weather_absences` and its change stamp; a body without the field keeps the stored value.

@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/foreign-workers-act-1999.html)
 
+Lost characters are readable in the new copy [foreign-workers-act-1999-recopy-2026-12](foreign-workers-act-1999-recopy-2026-12.md). This copy stays because existing evidence quotes it.
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 - Text encoding needs review: the archived copy itself holds replacement characters, so the lost characters need a new copy. Read affected characters (accents, §, °, €) in the official text.

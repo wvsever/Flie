@@ -8,6 +8,7 @@ JSON response on the response branch, where any session reads it as an ordinary 
 Nothing here calls a model, uses a secret beyond the workflow's own token, runs a command named by a request or
 writes to main. Request payloads, proposition text and legal documents are untrusted data: every parameter is checked
 against a fixed type and pattern, and external programs run only with argument lists built from checked values."""
+import collections
 import concurrent.futures
 import copy
 import datetime
@@ -3644,41 +3645,67 @@ def live_objections(result, digests):
 
 
 def withhold_stale_reviews(ex, wt, base_ref, paths):
-    """Drop independent reviews whose dependency changed on main from a bulk publication, or change nothing.
+    """Drop outdated review files from a bulk publication, or change nothing.
 
-    One such review used to block every other review of its publication. Only a publication of nothing but new ordinary
-    initial or final review results qualifies, and only for a changed dependency digest. A result with an objection to
-    a current proposition is never withheld: readiness would no longer see the objection. So withholding can only
-    remove passes. Each result is a separate accepted submission: a withheld one is never edited or published and stays
-    staged as evidence, so its propositions still need a new review. Every remaining file passes the complete
+    One such file used to block every other review of its publication. Only a publication of nothing but new ordinary
+    initial or final review results and their quality assessments qualifies. Two kinds of file can be left out:
+    - an assessment of a proposition that itself changed on main. It says nothing about the current revision. Its
+      result stays: that file is history for the changed proposition and still counts for the others it reviews;
+    - a result whose dependency digest changed, together with its own assessments, which must all be outdated too. A
+      result with an objection to a current proposition is never withheld: readiness would no longer see it.
+    A withheld file is never edited or published and stays staged as evidence. Every remaining file passes the complete
     publication checks. Returns the withheld rows.
     """
     from . import quality
     paths = [path for path in paths if path]
-    if len(paths) < 2 or not all(path.startswith(queue.RESULTS + "/") and path.endswith(".json") for path in paths):
+    if not all(path.startswith((queue.RESULTS + "/", quality.ASSESSMENTS + "/")) and path.endswith(".json")
+               for path in paths):
         return []
-    blockers = quality.fresh_publication_blockers(wt, [], paths)
-    stale = sorted({b.get("resultPath") for b in blockers} - {None})
-    if (not stale or len(stale) == len(paths) or not set(stale) <= set(paths)
-            or any(b.get("code") != "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED" or not b.get("resultPath")
-                   for b in blockers)):
+    assessments = [path for path in paths if path.startswith(quality.ASSESSMENTS + "/")]
+    results = [path for path in paths if path.startswith(queue.RESULTS + "/")]
+    if any(not RESULT_FILE.fullmatch(pathlib.PurePosixPath(path).name) or "-IMPROVEMENT-" in path for path in results):
         return []
+    blockers = quality.fresh_publication_blockers(wt, assessments, results)
+    codes = collections.defaultdict(set)
+    for b in blockers:
+        codes[b.get("resultPath") or b.get("assessmentPath")].add(b.get("code"))
+    if not codes or not codes.keys() <= set(paths):
+        return []
+    dependency = {"REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED", "DEPENDENCY_DIGEST_CHANGED_OR_MISSING"}
+    stale_results = {path for path in results if path in codes}
+    if (any(codes[path] != {"REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED"} for path in stale_results)
+            or len(stale_results) == len(results)):
+        return []
+    owners = {}
+    for path in assessments:
+        if "ASSESSMENT_INVALID" in codes.get(path, ()):
+            return []
+        owners[path] = json.loads((wt / path).read_bytes())["resultReference"]
+        changed = "PROPOSITION_DIGEST_CHANGED" in codes.get(path, ())
+        if owners[path] in stale_results:
+            if not changed and not codes.get(path, set()) & dependency:
+                return []  # still current: it may hold an adverse value that readiness has to see
+        elif path in codes and not changed:
+            return []
+    stale = sorted(stale_results | {path for path in assessments if path in codes})
     if ex.git("ls-tree", "-r", "--name-only", base_ref, "--", *stale, cwd=wt):
-        return []  # never remove a result that main already holds
-    if any(not RESULT_FILE.fullmatch(pathlib.PurePosixPath(path).name) or "-IMPROVEMENT-" in path for path in paths):
-        return []
+        return []  # never remove a file that main already holds
     digests = {pid: record["digest"] for pid, record in queue.snapshot(wt)["records"].items()}
-    for path in stale:
+    for path in stale_results | {owners[path] for path in stale if path in owners}:
+        if path not in results:
+            return []
         result = json.loads((wt / path).read_bytes())
         if (result.get("phase") not in REVIEW_PHASES or result.get("reviewPurpose") == "ADVERSARIAL"
-                or live_objections(result, digests)):
+                or (path in stale_results and live_objections(result, digests))):
             return []
     ex.git("rm", "--quiet", "--", *stale, cwd=wt)
     ex.git("commit", "--quiet", "--no-verify", "-m",
-           f"Withhold {len(stale)} review result(s) with a changed dependency\n\n"
-           "A proposition they rely on changed on main after the review, so they need a new review.\n\n"
+           f"Withhold {len(stale)} outdated review file(s)\n\n"
+           "A proposition they assess or rely on changed on main after the review, so it needs a new review.\n\n"
            + "\n".join(f"- {pathlib.PurePosixPath(path).name}" for path in stale), cwd=wt)
-    return [{"resultPath": path, "blockers": [b for b in blockers if b["resultPath"] == path]} for path in stale]
+    return [{**({"assessmentPath": path, "resultPath": owners[path]} if path in owners else {"resultPath": path}),
+             "blockers": [b for b in blockers if (b.get("resultPath") or b.get("assessmentPath")) == path]}
+            for path in stale]
 
 
 def assessment_check(ex, worktree):
