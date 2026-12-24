@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-bd3fb364-fd9b-4d29-a2b1-b7217177db14",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), section III.c.6: a final customer may have several suppliers holding a valid supply licence for one access point, and must then contract with one of them so that it assumes all obligations imposed by the R.T. Gaz; the GRD's responsibility is limited to the overall metering, the main supplier splitting consumption between the suppliers; this applies only where the flow is measured; the designation of the supplier or suppliers must last at least three months (stated after the multi-supplier rules; whether it applies generally is not determined)",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-58a6bc8b1d19e2083b736af4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le client\nfinal peut avoir pour un point d'accès plusieurs fournisseurs titulaires d'une licence de fourniture\nvalable. Pour ce faire, il doit passer un contrat avec un des fournisseurs pour qu’il assume toutes les\nobligations imposées par le R.T. Gaz."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-58a6bc8b1d19e2083b736af4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La responsabilité du gestionnaire du réseau de distribution se\nlimite à la mesure globale, le fournisseur principal se chargeant lui-même de répartir les"
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c97651b46759f330a4fc97fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Cette disposition n'est applicable que lorsque\nle débit est mesuré."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c97651b46759f330a4fc97fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La désignation du ou des fournisseurs doit avoir une durée minimale de 3 mois."
+    },
+    {
+      "id": "e5",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c97651b46759f330a4fc97fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "consommations entre les fournisseurs du point d’accès."
+    }
+  ],
+  "actor": {
+    "text": "The final customer (client final) of an access point that wants several suppliers.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Contracts with one of the suppliers so that it assumes all obligations imposed by the R.T. Gaz.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Applies only where the flow is measured.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The GRD's responsibility is limited to the overall metering; the main supplier splits consumption between the suppliers of the access point.",
+      "evidenceIds": ["e2", "e5"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The designation of the supplier or suppliers must last at least three months; the sentence follows the multi-supplier rules and also says 'du ou des fournisseurs', so whether it applies to every supplier designation is not determined.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Minimum duration of the designation: 3 months.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "The R.T. Gaz obligations the supplier assumes are not archived. This is a supply-market arrangement with little bearing on construction work.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-2faff152-1a7f-4165-8de7-2af3f6c5534e (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-2faff152-1a7f-4165-8de7-2af3f6c5534e",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+      "note": "Atomic successor: III.c.6, several suppliers for one access point (measured flow only) and the three-month minimum designation."
+    }
+  ]
+}

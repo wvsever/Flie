@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6",
+  "kind": "financial",
+  "title": "ORES gas connection regulation (2014), section III.a: the connection costs are set notably according to the requested connection flow and are borne by the URD; the GRD sets the connection type on the basis of the R.T. Gaz and the existing network according to the requested flow, and the flow is agreed between the GRD and the URD within the capacity threshold of the R.T. Gaz",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les frais relatifs au raccordement sont définis notamment en fonction\ndu débit de raccordement demandé et à charge de l’URD."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le GRD définit, sur base des dispositions du R.T. GAZ et des caractéristiques du réseau existant, le\ntype de raccordement en fonction du débit de raccordement demandé."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le débit du raccordement est défini de commun accord entre le GRD et l’URD dans les limites du seuil\nde capacité fixé dans le R.T. Gaz."
+    }
+  ],
+  "actor": {
+    "text": "The URD requesting a new or adapted gas connection.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Bears the connection costs, set notably according to the requested flow.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The GRD sets the connection type on the basis of the R.T. Gaz and the characteristics of the existing network, according to the requested flow.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The connection flow is agreed between the GRD and the URD within the capacity threshold of the R.T. Gaz.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "The amounts are not in this source; the tariff basis is in section IX (see the successors of lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3).",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-94da6fb3-4d31-4292-a574-7fb0309b9213 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-94da6fb3-4d31-4292-a574-7fb0309b9213",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Atomic successor: III.a, connection costs borne by the URD according to the requested flow."
+    }
+  ]
+}
