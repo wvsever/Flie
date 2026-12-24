@@ -175,3 +175,4 @@
 | [D-ac5a95c9-ad77-4781-9708-02b38fdc7ba8](decisions/d-ac5a95c9-ad77-4781-9708-02b38fdc7ba8.md#d-ac5a95c9-ad77-4781-9708-02b38fdc7ba8) | BC43 and BC61: photos of events and signed papers |
 | [D-8dde4284-b336-4eb6-a03d-f65d8a9f3e36](decisions/d-8dde4284-b336-4eb6-a03d-f65d8a9f3e36.md#d-8dde4284-b336-4eb6-a03d-f65d8a9f3e36) | Letters e-mailed from Flie (BC54, BC64, BC66, BC69) |
 | [D-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1](decisions/d-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1.md#d-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1) | BC64: defects reported by customers |
+| [D-2ae8b125-a1a9-453c-b009-465dc5576fc8](decisions/d-2ae8b125-a1a9-453c-b009-465dc5576fc8.md#d-2ae8b125-a1a9-453c-b009-465dc5576fc8) | BC65: acceptance records per phase and signed on the screen |

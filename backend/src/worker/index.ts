@@ -283,6 +283,8 @@ import * as maintenanceContracts from '../application/maintenance-contracts';
 import { D1MaintenanceContractStore } from './adapters/d1-maintenance-contract-store';
 import * as publicAdvances from '../application/public-advances';
 import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
+import * as acceptanceRecords from '../application/acceptance-records';
+import { D1AcceptanceRecordStore } from './adapters/d1-acceptance-record-store';
 import * as projectAcceptances from '../application/project-acceptances';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as serviceJobs from '../application/service-jobs';
@@ -2958,6 +2960,15 @@ const acceptanceDeps = (c: Context): projectAcceptances.ProjectAcceptanceDeps =>
   ...c.sites,
   acceptances: new D1ProjectAcceptanceStore(c.env.DB),
 });
+const acceptanceRecordDeps = async (
+  c: Context,
+): Promise<acceptanceRecords.AcceptanceRecordDeps> => ({
+  ...c.sites,
+  records: new D1AcceptanceRecordStore(c.env.DB),
+  companyName: async () =>
+    (await new D1IdentityStore(c.env.DB).getCompany())?.displayName ?? 'Flie',
+  sealer: await recordSealer(c.env),
+});
 const afterSalesDeps = (c: Context): afterSales.AfterSalesDeps => ({
   ...c.sites,
   afterSales: new D1AfterSalesStore(c.env.DB),
@@ -3206,6 +3217,31 @@ const HANDED_OVER_HANDLERS = {
   ),
   'project.acceptance.remove': siteRead(
     (c) => projectAcceptances.removeAcceptance(acceptanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.acceptanceRecords.list': siteRead(
+    async (c) =>
+      acceptanceRecords.listAcceptanceRecords(await acceptanceRecordDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.acceptanceRecords.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await acceptanceRecords.addAcceptanceRecord(
+        await acceptanceRecordDeps(c),
+        c.actor,
+        id(c),
+        body,
+      );
+      return respond(
+        c,
+        result,
+        (value) => ({ record: value.record }),
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'acceptanceRecord.remove': siteRead(
+    async (c) =>
+      acceptanceRecords.removeAcceptanceRecord(await acceptanceRecordDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'project.stop.get': siteRead(

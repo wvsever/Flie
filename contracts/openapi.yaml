@@ -10842,6 +10842,84 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/acceptance-records:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listAcceptanceRecords
+      summary: Acceptance records of the whole works or a phase (administrators, BC65, ADR 0194).
+      responses:
+        '200':
+          description: Latest day first. canSign is false while the installation has no key for personal data.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [records, canSign]
+                properties:
+                  records: { type: array, items: { $ref: '#/components/schemas/AcceptanceRecord' } }
+                  canSign: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addAcceptanceRecord
+      summary: Add an acceptance record, copied from paper or signed on the screen (administrators).
+      description: >-
+        The browser chooses the id; a repeat answers 200, another request under it 409 mutation-reused. With signatures,
+        shownDigest is the SHA-256 of the JSON text {project, contractor, part, kind, acceptedOn, outcome, remarks, snags}
+        that both parties saw. A digest other than the server's, or a snag that is no longer open, is 409
+        changed-since-shown. Signatures without a key are 503 personal-data-key-missing. A record never changes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AcceptanceRecordFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+                    snagIds:
+                      type: array
+                      maxItems: 200
+                      items: { type: string, format: uuid }
+                      description: Open snags of the project to name; not with outcome without.
+                    signatures:
+                      oneOf:
+                        - type: object
+                          required: [client, contractor, shownDigest]
+                          properties:
+                            client: { $ref: '#/components/schemas/AcceptanceSigner' }
+                            contractor: { $ref: '#/components/schemas/AcceptanceSigner' }
+                            shownDigest: { type: string, pattern: '^[0-9a-f]{64}$' }
+                        - type: 'null'
+      responses:
+        '200':
+          description: Already stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AcceptanceRecordAnswer' }
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AcceptanceRecordAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /acceptance-records/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeAcceptanceRecord
+      summary: Remove an acceptance record with its signatures (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /after-sales:
     get:
       operationId: listAfterSales
@@ -21922,6 +22000,56 @@ components:
           { oneOf: [{ $ref: '#/components/schemas/AcceptanceDays' }, { type: 'null' }] }
         breyne: { oneOf: [{ $ref: '#/components/schemas/BreyneDays' }, { type: 'null' }] }
         warranties: { type: array, items: { $ref: '#/components/schemas/WarrantyEnd' } }
+    AcceptanceRecordFields:
+      type: object
+      required: [kind, acceptedOn, outcome]
+      properties:
+        part:
+          type: [string, 'null']
+          maxLength: 120
+          description: The phase or building; null is the whole works.
+        kind: { type: string, enum: [provisional, final, single] }
+        acceptedOn: { type: string, format: date, description: Not after today. }
+        outcome: { type: string, enum: [without, with, refused] }
+        remarks:
+          type: [string, 'null']
+          maxLength: 1000
+          description: The reservations, or the reason of a refusal; needed there unless a snag is named.
+    AcceptanceSigner:
+      type: object
+      required: [name, strokes]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        strokes:
+          type: string
+          minLength: 1
+          maxLength: 16384
+          description: The drawing as "x,y x,y;x,y" on a grid of 1,000 by 400.
+    AcceptanceRecord:
+      allOf:
+        - $ref: '#/components/schemas/AcceptanceRecordFields'
+        - type: object
+          required: [id, projectId, snags, createdAt, signed, locked]
+          properties:
+            id: { type: string, format: uuid }
+            projectId: { type: string, format: uuid }
+            snags: { type: array, items: { type: string }, description: As they read that day. }
+            createdAt: { type: string, format: date-time }
+            signed:
+              oneOf:
+                - type: object
+                  required: [client, contractor, digest]
+                  properties:
+                    client: { $ref: '#/components/schemas/AcceptanceSigner' }
+                    contractor: { $ref: '#/components/schemas/AcceptanceSigner' }
+                    digest: { type: string }
+                - type: 'null'
+            locked: { type: boolean, description: Signed, but the present key does not open it. }
+    AcceptanceRecordAnswer:
+      type: object
+      required: [record]
+      properties:
+        record: { $ref: '#/components/schemas/AcceptanceRecord' }
     BreyneDays:
       allOf:
         - $ref: '#/components/schemas/AcceptanceDays'

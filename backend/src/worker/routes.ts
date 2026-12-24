@@ -180,6 +180,9 @@ export type RouteId =
   | 'project.acceptance.get'
   | 'project.acceptance.save'
   | 'project.acceptance.remove'
+  | 'project.acceptanceRecords.list'
+  | 'project.acceptanceRecords.add'
+  | 'acceptanceRecord.remove'
   | 'project.stop.get'
   | 'project.stop.save'
   | 'project.stop.remove'
@@ -1028,6 +1031,12 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'project.acceptance.remove',
     },
   },
+  // The records of the whole works or one phase, also signed on the screen (ADR 0194).
+  {
+    path: '/projects/:id/acceptance-records',
+    methods: { GET: 'project.acceptanceRecords.list', POST: 'project.acceptanceRecords.add' },
+  },
+  { path: '/acceptance-records/:id', methods: { DELETE: 'acceptanceRecord.remove' } },
   // A job that stops before it is done (BC93, ADR 0147).
   {
     path: '/projects/:id/stop',

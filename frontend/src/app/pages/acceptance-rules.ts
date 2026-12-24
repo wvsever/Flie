@@ -116,3 +116,60 @@ export function endState(endsOn: string, today: string): EndState {
   if (endsOn < today) return 'ended';
   return endsOn <= shiftDays(today, 60) ? 'soon' : 'running';
 }
+
+/** An acceptance record of the whole works or one phase (ADR 0194). */
+export interface AcceptanceRecordFields {
+  /** The phase or building; null is the whole works. */
+  readonly part: string | null;
+  readonly kind: 'provisional' | 'final' | 'single';
+  readonly acceptedOn: string;
+  readonly outcome: 'without' | 'with' | 'refused';
+  readonly remarks: string | null;
+}
+export interface Signer {
+  readonly name: string;
+  readonly strokes: string;
+}
+export interface AcceptanceRecord extends AcceptanceRecordFields {
+  readonly id: string;
+  readonly snags: readonly string[];
+  readonly createdAt: string;
+  readonly signed: {
+    readonly client: Signer;
+    readonly contractor: Signer;
+    readonly digest: string;
+  } | null;
+  /** Signed, but the installation's key does not open it. */
+  readonly locked: boolean;
+}
+export interface ShownAcceptance extends AcceptanceRecordFields {
+  readonly project: string;
+  readonly contractor: string;
+  readonly snags: readonly string[];
+}
+
+/** The chosen snags as the record names them; the same order as the server's. */
+export const snagLines = (
+  snags: readonly {
+    readonly id: string;
+    readonly siteLabel: string;
+    readonly location: string;
+    readonly description: string;
+  }[],
+): string[] =>
+  [...snags]
+    .sort((a, b) => (a.id < b.id ? -1 : 1))
+    .map((snag) => `${snag.siteLabel}, ${snag.location}: ${snag.description}`);
+
+/** What both parties sign, as text; the server refuses a signature for any other. */
+export const canonicalAcceptance = (shown: ShownAcceptance): string =>
+  JSON.stringify({
+    project: shown.project,
+    contractor: shown.contractor,
+    part: shown.part,
+    kind: shown.kind,
+    acceptedOn: shown.acceptedOn,
+    outcome: shown.outcome,
+    remarks: shown.remarks,
+    snags: shown.snags,
+  });

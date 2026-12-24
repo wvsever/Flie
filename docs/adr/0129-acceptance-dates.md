@@ -25,3 +25,7 @@ One start day for the ten years under the old law, which would be a guess; a fie
 ## Consequences
 
 The record goes with its archived project under ended-record retention. A company that wants the dates for ten years sets that period to at least ten years, or leaves the project unarchived. Not built: a signature on the screen, and the acceptance per phase or building. For a specialist: the start of the ten years under the old law. The Dutch and French texts need a native speaker's review.
+
+## Amendment: records per phase and on the screen (24 December 2026)
+
+A project now also holds acceptance records, per phase or for the whole works, from paper or signed on the screen ([ADR 0194](0194-acceptance-records.md)). The dates and the advice here did not change.

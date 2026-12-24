@@ -1,4 +1,3 @@
-import type { ElementRef } from '@angular/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -19,9 +18,9 @@ import { I18n } from '../i18n/i18n.service';
 import { CompanyProfile } from '../company/company.service';
 import { Outbox, type OutboxAction } from '../offline/outbox';
 import { CustomerCopy } from './customer-copy';
+import { SignaturePad } from './signature-pad';
 import {
   canonicalSummary,
-  encodeStrokes,
   GRID_HEIGHT,
   GRID_WIDTH,
   sha256Hex,
@@ -39,7 +38,7 @@ const REFUSALS = ['stale-version', 'not-signable', 'changed-since-shown', 'alrea
  */
 @Component({
   selector: 'flie-work-order-signature',
-  imports: [CustomerCopy],
+  imports: [CustomerCopy, SignaturePad],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -54,10 +53,6 @@ const REFUSALS = ['stale-version', 'not-signable', 'changed-since-shown', 'alrea
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface, #fff);
-    }
-    canvas.drawing {
-      touch-action: none;
-      cursor: crosshair;
     }
     .panel {
       display: grid;
@@ -196,18 +191,7 @@ const REFUSALS = ['stale-version', 'not-signable', 'changed-since-shown', 'alrea
               />
             </label>
             <span class="small">{{ i18n.t('signature.draw') }}</span>
-            <canvas
-              #pad
-              class="drawing"
-              [attr.width]="width"
-              [attr.height]="height"
-              role="img"
-              [attr.aria-label]="i18n.t('signature.pad')"
-              (pointerdown)="down($event)"
-              (pointermove)="move($event)"
-              (pointerup)="up()"
-              (pointerleave)="up()"
-            ></canvas>
+            <flie-signature-pad [label]="i18n.t('signature.pad')" />
             <p class="small muted">{{ i18n.t('signature.privacy') }}</p>
             <div class="row-actions">
               <button type="submit" class="btn btn-primary" [disabled]="busy()">
@@ -239,8 +223,6 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
   /** A supervisor or administrator: signs online. */
   readonly reviewer = input(false);
 
-  protected readonly width = GRID_WIDTH;
-  protected readonly height = GRID_HEIGHT;
   protected readonly viewBox = `0 0 ${String(GRID_WIDTH)} ${String(GRID_HEIGHT)}`;
   protected readonly signed = signal<Signature[]>([]);
   private readonly materials = signal<Material[]>([]);
@@ -254,9 +236,7 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
   protected readonly busy = signal(false);
   protected readonly name = signal('');
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
-  private readonly pad = viewChild<ElementRef<HTMLCanvasElement>>('pad');
-  private strokes: [number, number][][] = [];
-  private drawing = false;
+  private readonly pad = viewChild(SignaturePad);
 
   private readonly path_ = computed(() => `/work-orders/${this.order().id}/signatures`);
   private readonly materialsPath = computed(() => `/work-orders/${this.order().id}/materials`);
@@ -381,7 +361,6 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
     this.name.set('');
     // The last address given at this site, which the customer may change or clear.
     this.email.set(this.suggestedEmail() ?? '');
-    this.strokes = [];
     this.open.set(true);
   }
 
@@ -389,57 +368,8 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
     this.open.set(false);
   }
 
-  /** The pointer's position on the 1,000 by 400 grid. */
-  private point(event: PointerEvent): [number, number] | null {
-    const canvas = this.pad()?.nativeElement;
-    if (canvas === undefined) return null;
-    const box = canvas.getBoundingClientRect();
-    if (box.width === 0 || box.height === 0) return null;
-    const x = Math.round(((event.clientX - box.left) / box.width) * GRID_WIDTH);
-    const y = Math.round(((event.clientY - box.top) / box.height) * GRID_HEIGHT);
-    return [Math.min(Math.max(x, 0), GRID_WIDTH), Math.min(Math.max(y, 0), GRID_HEIGHT)];
-  }
-
-  protected down(event: PointerEvent): void {
-    const point = this.point(event);
-    if (point === null) return;
-    this.drawing = true;
-    this.strokes.push([point]);
-    this.paint();
-  }
-
-  protected move(event: PointerEvent): void {
-    if (!this.drawing) return;
-    const point = this.point(event);
-    const stroke = this.strokes.at(-1);
-    if (point === null || stroke === undefined) return;
-    const last = stroke.at(-1);
-    // Skip points closer than a few grid units: smaller, and the line looks the same.
-    if (last !== undefined && Math.abs(last[0] - point[0]) + Math.abs(last[1] - point[1]) < 4)
-      return;
-    stroke.push(point);
-    this.paint();
-  }
-
-  protected up(): void {
-    this.drawing = false;
-  }
-
   protected clear(): void {
-    this.strokes = [];
-    this.paint();
-  }
-
-  private paint(): void {
-    const canvas = this.pad()?.nativeElement;
-    const context = canvas?.getContext('2d');
-    if (canvas === undefined || context === null || context === undefined) return;
-    context.clearRect(0, 0, GRID_WIDTH, GRID_HEIGHT);
-    context.lineWidth = 4;
-    context.lineCap = 'round';
-    context.lineJoin = 'round';
-    context.strokeStyle = getComputedStyle(canvas).color;
-    context.stroke(new Path2D(strokePath(encodeStrokes(this.strokes))));
+    this.pad()?.clear();
   }
 
   protected async submit(event: Event): Promise<void> {
@@ -459,7 +389,7 @@ export class WorkOrderSignature implements OnInit, OnDestroy {
       id: crypto.randomUUID(),
       version: order.version,
       signerName,
-      strokes: encodeStrokes(this.strokes),
+      strokes: this.pad()?.encoded() ?? '',
       ...(signerEmail === '' ? {} : { signerEmail }),
       shownDigest: await sha256Hex(canonicalSummary(order, this.shownMaterials())),
     };

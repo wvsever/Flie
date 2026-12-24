@@ -4759,6 +4759,14 @@ async function afterHandover(): Promise<number> {
     finalOn: null,
     guaranteeEndsOn: addDays(today, 40),
   });
+  // The garden was accepted on its own, on paper: a drawing would need a key the demo lacks.
+  await api('admin', 'POST', `/projects/${projectIds.house}/acceptance-records`, {
+    id: randomUUID(),
+    part: text.afterHandover.phase,
+    kind: 'provisional',
+    acceptedOn: addDays(today, -300),
+    outcome: 'without',
+  });
   const heldId = randomUUID();
   await api('admin', 'POST', '/held-amounts', {
     id: heldId,

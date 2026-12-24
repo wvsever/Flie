@@ -429,6 +429,7 @@ export interface DemoText {
   /** A house handed over, a leak reported later and a contract that renews (BC64, 65, 68, 76). */
   readonly afterHandover: {
     readonly reservation: string;
+    readonly phase: string;
     readonly buyer: string;
     readonly customer: string;
     readonly leak: string;
@@ -786,6 +787,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     afterHandover: {
       reservation: 'Voegwerk aan de achtergevel nog af te werken (demo)',
+      phase: 'Fase 2: tuin en oprit (demo)',
       buyer: 'Koper woning (demo)',
       customer: 'Klant Voorbeeld (demo)',
       leak: 'Water aan het dakraam na hevige regen (demo)',
@@ -1137,6 +1139,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     afterHandover: {
       reservation: 'Joints de la façade arrière à terminer (démo)',
+      phase: 'Phase 2 : jardin et allée (démo)',
       buyer: 'Acquéreur de la maison (démo)',
       customer: 'Client Exemple (démo)',
       leak: 'Infiltration au châssis de toit après de fortes pluies (démo)',
