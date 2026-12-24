@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6dee7ee430be3d93e1de6267",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+  "startedAt": "2026-12-24T11:14:25Z",
+  "completedAt": "2026-12-24T11:18:12Z",
+  "assigned": [
+    "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+    "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+    "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+      "inputSha256": "1403c8b7e3978bef497884a6c9257a776bde8eca418a03b4107169fa0a30f373",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e470ba957c0325a64d136143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0fc41042f289e9b6cc62c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97654fa564add2e9e106c265",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92e4f4bb2c0fe93befa13ff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c50ed17d8818122bccfaa0d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeec1c90943cadc8ea8659ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43f36202ea3137ec7e192441",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the decree of 1 October 2026 amending VLAREM II (only the Codex consolidation was read)",
+        "Federal welfare-at-work rules on setting up the committee for prevention and protection at work (not archived/read; record bounds this in its limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "1403c8b7e3978bef497884a6c9257a776bde8eca418a03b4107169fa0a30f373",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a class 1 or 2 classified installation (e.g. a depot or plant) with a committee for prevention and protection at work is the operator addressed by art. 4.1.9.5.1 § 1 within the scope of art. 4.1.9.1.1.",
+        "blind": true
+      },
+      "notes": "Verified against the archived Codex Vlaanderen copy flemish-vlarem-ii-1995-codex-2026-12-13 (read at origin/main 220400b8; proposition and source files unchanged since base 05e6cdea): art. 4.1.9.1.1 (scope: classes 1 and 2) and art. 4.1.9.5.1 §§ 1-2 (both 'vanaf 2026-11-03', TOC '03/11/2026 - ...', no future version) match every quotation; the action covers § 1, 1° to 6° completely and § 2 is correctly kept as context. Searched propositions for art. 4.1.9.5.1: lk-21e9ab0d is an amendment record and lk-c25c1a67 states art. 4.1.5.2, so no true duplicate. No penalty is stated, so the art. 78 Criminal Code point does not arise."
+    },
+    {
+      "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+      "inputSha256": "1a6a02b6602509f7269c3f80908a698856513de8467b7ad2c0fc8de8838636c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "The condition says a discharge left unclassified by rubric 3.8 a) to d) 'is reached by the limits of § 5' without repeating in the same sentence that § 5 lies in section 6.2.2, which art. 6.2.2.1.1 § 1, 4° limits to 'niet-verontreinigd bemalingswater' in municipalities with a definitively adopted zoning plan; dewatering water within exception a) or b) may contain annex 2C substances below the thresholds. The scope condition (/conditions/3) and the limitations state this open point, so the conjunctive reading is correct, but the sentence alone reads broader.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2",
+            "e8",
+            "e9",
+            "e18",
+            "e19"
+          ],
+          "proposedCorrection": "Add to /conditions/5: 'within the scope of section 6.2.2 (non-polluted dewatering water, municipality with a definitively adopted zoning plan)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09787f3f20b4f9d28d51b5c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34b3832274f2c53aba4cbe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd925775a03119aa2c496c7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b84570554dbd2835884b4b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d07296aa7072abb39b834fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e": "45ef672dc0222bdc4afa2be510c7ce127be0a8fa571994511b7f9131099cc9aa"
+      },
+      "unreadSources": [
+        "Official Gazette text of the decree that produced art. 6.2.2.1.2 from 8 April 2025 (not archived)",
+        "Water-catchment decrees of 1985 for protection zones (archived, not analysed for dewatering; bounded in the record)",
+        "Later consolidated version of integral water policy decree art. 2.6.2.1 after 23 January 2023 (only the archived version was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "1a6a02b6602509f7269c3f80908a698856513de8467b7ad2c0fc8de8838636c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building-site dewatering by a construction company or its subcontractor whose discharge is unclassified falls under art. 6.2.2.1.2 § 5; the record maps that scope.",
+        "blind": false
+      },
+      "notes": "Verified against the archived Codex Vlaanderen copy flemish-vlarem-ii-1995-codex-2026-12-13 (read at origin/main 220400b8; proposition and source files unchanged since base 05e6cdea) for arts. 6.2.2.1.1 (2014-10-04) and 6.2.2.1.2 § 5 (2025-04-08), section 6.2.2 heading and art. 5.53.6.1.1 (2025-04-08, single paragraph, no § 2, confirming the stated gap in the water-decree reference); rubric 3 note 2 h) and rubric 3.8 a)-d) read in full in the per-rubric JSON source (version 1553162); rubric 53 exceptions a-d read in the 2026-11-03 and 2027-09-26 per-rubric sources. All quotations match. Record is a reference record that labels each rule as stated elsewhere and adds the § 5 scope synthesis that no other record holds, so not a true duplicate; DEPENDS_ON digest of lk-7b940a3b computed with scripts/legal-review.py proposition_digest at origin/main. Blind false: member listed in knownReviewExposure and its limitations cite earlier review conclusions."
+    },
+    {
+      "propositionId": "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8",
+      "inputSha256": "d1ccf2fb3006fc74c4710f8bc54457ce407f3af026e66b057ea8d01bd6e82b45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Materials Decree of 23 December 2011 (applies alongside; not read)",
+        "Any ministerial decree on certificate content and form under art. 6.5.5.5 (not archived)",
+        "Official Gazette text of the amending decree giving the version from 1 January 2025 (only the Codex consolidation was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "d1ccf2fb3006fc74c4710f8bc54457ce407f3af026e66b057ea8d01bd6e82b45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation and heating contractors removing or decommissioning private heating-oil tanks under 5,000 kg in dwellings deal directly with art. 6.5.5.5 duties and certificates.",
+        "blind": true
+      },
+      "notes": "Verified against the archived Codex Vlaanderen copy flemish-vlarem-ii-1995-codex-2026-12-13 (read at origin/main 220400b8; proposition and source files unchanged since base 05e6cdea): chapter 6.5 TOC and arts. 6.5.1.1, 6.5.5.4, 6.5.5.5 (all 'vanaf 2025-01-01', TOC '01/01/2025 - ...') and transitional arts. 6.5.7.1-6.5.7.2 (no transition for decommissioning). All quotations match; the passive actor, the 36-month scope limited to emptying and cleaning, the cumulative Materials Decree clause and both certificate dates are read correctly. Only record on art. 6.5.5.5 in propositions/, no duplicate. Certificate duties are kept with the same decommissioning event; acceptable as one rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.7
+    }
+  ],
+  "notes": "Blind attestations true for lk-c4fa447f and lk-ce444134 (no other conclusion on these exact digests seen); false for lk-c6609597 (knownReviewExposure)."
+}
