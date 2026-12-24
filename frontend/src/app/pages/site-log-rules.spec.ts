@@ -1,6 +1,7 @@
 import {
   firstReadingDays,
   lowerReadings,
+  capacityUnknown,
   mayNeedReturn,
   needsConsent,
   outsideRhythm,
@@ -109,6 +110,16 @@ describe('pumping', () => {
     expect(mayNeedReturn({ ...large, litresPerHour: 10_000 })).toBe(false);
     expect(mayNeedReturn({ ...large, route: 'surface' })).toBe(false);
     expect(mayNeedReturn({ ...large, region: 'brussels' })).toBe(false);
+  });
+
+  it('says when the flow into a sewer is not recorded', () => {
+    const job = { litresPerHour: null, route: 'sewer' } as const;
+    expect(capacityUnknown(job)).toBe(true);
+    expect(capacityUnknown({ ...job, route: 'sewer-plant', region: 'flanders' })).toBe(true);
+    expect(capacityUnknown({ ...job, route: null })).toBe(true);
+    expect(capacityUnknown({ ...job, route: 'surface' })).toBe(false);
+    expect(capacityUnknown({ ...job, region: 'brussels' })).toBe(false);
+    expect(capacityUnknown({ ...job, litresPerHour: 9_000 })).toBe(false);
   });
 
   it('adds up the readings of a year, a changed meter as a second series', () => {

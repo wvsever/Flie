@@ -3881,7 +3881,13 @@ export const pagesFr: PageMessages = {
   'installed.powerW': 'Puissance (kW)',
   'installed.customer': 'Client',
   'installed.customerHint':
-    'Un nom ou un numéro de TVA, et une adresse e-mail ou un numéro de téléphone.',
+    'Pour un particulier : prénom et nom. Pour une entreprise : un nom ou un numéro de TVA. Aussi une adresse e-mail ou un numéro de téléphone.',
+  'installed.boiler.flanders':
+    'Flandre : pas de chaudière au mazout dans une construction neuve ou une rénovation énergétique lourde dont le permis est demandé à partir du 1er janvier 2022. Dans les autres bâtiments, seulement si le réseau de gaz n’est pas dans la rue ou ne peut pas être raccordé (décret flamand sur l’énergie, art. 11.1/1.3).',
+  'installed.boiler.brussels':
+    'Bruxelles : depuis le 1er juin 2025, une nouvelle chaudière à combustible liquide ne peut fonctionner qu’avec un combustible liquide renouvelable, avec un rendement et des émissions de particules équivalents à une chaudière gaz à condensation. Une construction neuve dont le permis est demandé à partir du 1er janvier 2025 se chauffe uniquement à l’électricité ou aux énergies renouvelables. Des dérogations existent : demandez à Bruxelles Environnement (code bruxellois de l’air, du climat et de l’énergie, art. 2.2.28).',
+  'installed.boiler.wallonia':
+    'Wallonie : à partir du 1er janvier 2031, une chaudière au mazout ne peut plus être placée dans un bâtiment existant (décret sur la performance énergétique des bâtiments, art. 71/1, inséré par le décret du 2 juillet 2026). Demandez à la région les règles pour les constructions neuves.',
   'installed.customerName': 'Nom ou entreprise',
   'installed.customerFirstName': 'Prénom',
   'installed.customerEmail': 'E-mail',
@@ -4591,8 +4597,10 @@ export const pagesFr: PageMessages = {
     'Les pompes sont commandées automatiquement, pour que la nappe ne baisse pas plus que chaque phase ne l’exige.',
   'siteWater.cascade':
     'Dans cet ordre : pomper moins ou rendre l’eau au sol, l’utiliser, la rejeter dans une eau de surface ou une évacuation d’eau de pluie, et seulement ensuite à l’égout.',
+  'siteWater.return':
+    'De l’eau est-elle pompée d’une fouille pendant plus de 30 jours, et est-elle assez propre ? Alors une partie au moins retourne au sol si c’est possible à moins de 200 m de conduite (500 m pour la classe 1 de plus de six mois). Si la nappe est aussi rabattue à plus de 6 m sous le sol : au moins 75 %. Le permis peut en décider autrement. Pas pour des travaux autorisés ou notifiés avant le 1er juillet 2025 et commencés au plus tard le 31 décembre 2026.',
   'siteWater.sewer':
-    'Plus de 10 m³ par heure à l’égout public exige l’autorisation expresse de l’exploitant de la station d’épuration à laquelle il est raccordé.',
+    'Pas de rejet à l’égout public si une eau de surface ou une évacuation d’eau de pluie se trouve à moins de 200 m. Plus de 10 m³ par heure à l’égout public exige l’autorisation expresse de l’exploitant de la station d’épuration à laquelle il est raccordé.',
   'siteWater.stop':
     'Ne rabattez pas la nappe plus longtemps que la phase ne l’exige. Si le projet s’arrête plus de quatre semaines, adaptez le rabattement selon un plan approuvé par un expert.',
   'siteWater.sample':
@@ -5029,19 +5037,19 @@ export const pagesFr: PageMessages = {
   'ready.readySites': 'Chantiers prêts : {names}.',
   'startNotices.title': 'Avis avant le début d’un chantier',
   'startNotices.hint':
-    'Pour les chantiers dont le premier jour planifié tombe dans les 60 jours. Le dernier jour est compté en jours calendrier à rebours de ce premier jour du planning, et bouge donc avec lui. Flie n’envoie rien et ne décide pas si l’avis s’applique à vos travaux. Non validé par un spécialiste.',
+    'Pour les chantiers dont le premier jour planifié tombe dans les 60 jours. Le dernier jour est compté en jours calendrier à rebours de ce premier jour du planning, et bouge donc avec lui. Non compté ici : à Bruxelles, le titulaire d’une autorisation d’exécution de chantier en voirie annonce le début, ou l’abandon du chantier, au moins cinq jours ouvrables avant (ordonnance du 3 mai 2018, art. 56). Flie n’envoie rien et ne décide pas si l’avis s’applique à vos travaux. Non validé par un spécialiste.',
   'startNotices.due': 'Au plus tard le {date}',
   'startNotices.late': 'Devait être fait le {date} au plus tard',
   'startNotices.doneOn': 'Fait le {date}',
   'startNotices.done': 'Fait aujourd’hui',
   'startNotices.rule.gipod-entered':
-    'encodez les travaux dans GIPOD, pour « {permit} ». Début prévu le {start}. Quatre semaines avant, pour des travaux de plus d’un jour qui occupent une bande de circulation ou ferment une rue, ou qui ouvrent plus de 3 m² ou 10 mètres de voirie (arrêté du 9 décembre 2016, art. 3/1 et 3/4). Les terrassements plus petits ou urgents ont des délais plus courts, les plus grands des délais plus longs.',
+    'encodez les travaux dans GIPOD, pour « {permit} ». Début prévu le {start}. Quatre semaines avant, pour des travaux de plus d’un jour qui occupent une bande de circulation ou ferment une rue, ou qui ouvrent plus de 3 m² ou 10 mètres de voirie (arrêté du 9 décembre 2016, art. 3/1 et 3/4). Les plus grands travaux : deux mois avant, ou six si d’autres conduites doivent peut-être être déplacées. Terrassements plus petits : le jour ouvrable précédent ; les urgents ont leurs propres délais. Pour des travaux de plus de 50 m², aussi une demande de projet 60 jours avant, sauf si une réunion de coordination a eu lieu six mois avant (décret GIPOD, art. 11/1).',
   'startNotices.rule.brussels-notice':
     'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant l’ouverture du chantier (arrêté du 8 septembre 2011, art. 4).',
   'startNotices.rule.brussels-letter':
     'envoyez la lettre de début par recommandé, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant (CoBAT, art. 194/2).',
   'startNotices.rule.wallonia-letter':
-    'le titulaire du permis avertit le collège communal et le fonctionnaire délégué du début, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Quinze jours avant (CoDT, art. D.IV.71).',
+    'le titulaire du permis avertit le collège communal et le fonctionnaire délégué du début, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Quinze jours avant (CoDT, art. D.IV.71). Pour une construction nouvelle ou une emprise au sol plus grande, le collège communal valide aussi l’implantation indiquée sur place, avant le jour du début (art. D.IV.72) ; en Communauté germanophone, la commune l’indique elle-même.',
   'startNotices.rule.wallonia-notice':
     'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Avant l’ouverture du chantier (CoDT, art. D.IV.70).',
   'ready.noClaim':
@@ -8161,7 +8169,7 @@ export const pagesFr: PageMessages = {
   'waste.note.brussels-own':
     'Plus de 500 kg avec votre propre transport à Bruxelles : conservez le document de traçabilité. Lecture de Brudalex, art. 1.5, par Flie, non vérifiée par un spécialiste.',
   'waste.note.flemish-2027':
-    'La liste flamande des déchets à trier peut différer à partir du 1er janvier 2027 ; Flie n’a que le texte jusqu’en 2026.',
+    'À partir du 1er janvier 2027, la Flandre demande aussi de trier la laine de verre, la laine de roche et les matériaux bitumineux de toiture ou d’étanchéité (VLAREMA, art. 4.3.2, 30° à 32°).',
   'waste.invoice': 'Facture de ces déchets',
   'waste.invoices': 'Factures de déchets de ce chantier',
   'waste.invoicesHint':
@@ -8318,7 +8326,9 @@ export const pagesFr: PageMessages = {
   'maintenance.facts': 'L’appareil',
   'maintenance.next': 'Ce qui découle des règles',
   'maintenance.service.no-rule':
-    'Flie ne contient pas de règle pour les chaudières de ce chantier : seule la règle flamande y est, et elle sert quand la région du chantier est notée comme Flandre.',
+    'Flie ne contient pas de règle pour les chaudières de ce chantier : il ne compte des jours que si la région du chantier est notée comme Flandre. Si la région manque, notez-la sur le chantier.',
+  'maintenance.service.brussels':
+    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. L’attestation va à Bruxelles Environnement dans les 30 jours. Lu dans la version de novembre 2024 ; Flie ne compte pas de dates pour Bruxelles, et les modifications ultérieures n’ont pas été vérifiées.',
   'maintenance.service.unknown':
     'Le délai dépend du combustible et de la puissance, et l’un des deux n’est pas noté.',
   'maintenance.service.no-interval':
@@ -8341,6 +8351,12 @@ export const pagesFr: PageMessages = {
     'Un contrôle d’étanchéité tous les {months} mois. Aucun contrôle ni installation n’est noté ; le prochain jour n’est donc pas connu.',
   'maintenance.leak.recheck':
     'Une fuite a été réparée : du personnel certifié recontrôle au plus tard le {date}, et pas avant 24 heures de fonctionnement.',
+  'maintenance.leak.flanders':
+    'La Flandre demande davantage (VLAREM II, art. 5.16.3.3 et 6.8.1.2) à partir de 5 tonnes d’équivalent CO₂ de gaz fluoré, ou 10 si l’appareil est étiqueté hermétiquement scellé. Mesures pour trouver et colmater une fuite dans les 14 jours ; pas d’appoint avant la réparation et un contrôle d’étanchéité ; un nouveau contrôle dans le mois, mais pas le jour de la réparation. Perte de 5 % au plus par année civile. Plus de 10 % deux années de suite : mise hors service dans les 12 mois, et avis écrit au service flamand de contrôle de l’environnement dans les 14 jours. L’entreprise de froid avertit le propriétaire par écrit si la perte est trop élevée (VLAREL, art. 53/7). Climatisation de plus de 70 kW : un contrôle tous les cinq ans. Ces textes flamands citent encore l’ancien règlement européen 517/2014.',
+  'maintenance.leak.brussels':
+    'Bruxelles a ses propres contrôles pour les installations soumises à permis d’environnement ou à déclaration, aussi avec du propane, de l’ammoniac ou du CO₂ comme fluide. Ils peuvent être plus stricts : le guide de Bruxelles Environnement (février 2025) cite un contrôle visuel chaque mois, un entretien chaque année et des contrôles d’étanchéité à partir de 3 kg. Ce guide explique les règles ; il n’est pas la loi elle-même. Regardez dans le permis et demandez à Bruxelles Environnement.',
+  'maintenance.leak.wallonia':
+    'La Wallonie peut demander plus que ce règlement européen. Flie ne contient pas les règles wallonnes sur le froid : demandez à l’administration wallonne.',
   'maintenance.leak.source':
     'Règlement (UE) 2024/573, art. 4 et 5. Les registres sont conservés cinq ans au moins (art. 7).',
   'maintenance.plan': 'Planifier un bon de travail',
@@ -10927,13 +10943,13 @@ export const pagesFr: PageMessages = {
   'pollution.tell.flanders.found':
     'Flandre : prévenez le client et convenez de qui demande à la commune ou à l’OVAM ce qu’il faut faire.',
   'pollution.tell.brussels.caused':
-    'Bruxelles : la personne qui l’a causée la déclare au plus vite à Bruxelles Environnement.',
+    'Bruxelles : la personne qui l’a causée prévient au plus vite trois parties : Bruxelles Environnement, l’exploitant, et le propriétaire ou autre titulaire d’un droit réel sur le terrain, s’il est connu.',
   'pollution.tell.brussels.found':
-    'Bruxelles : prévenez le propriétaire ou l’exploitant du terrain.',
+    'Bruxelles : prévenez au plus vite à la fois le propriétaire (ou autre titulaire d’un droit réel) et l’exploitant du terrain. Si vous ne pouvez pas les identifier, prévenez Bruxelles Environnement. Dès qu’ils le savent, ils doivent eux-mêmes le déclarer à Bruxelles Environnement.',
   'pollution.tell.wallonia.caused':
-    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain. Demandez qui appelle l’autorité.',
+    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain. Demandez qui appelle l’autorité. Si la pollution dépasse les valeurs légales, l’exploitant ou le gardien du terrain prévient aussitôt le fonctionnaire chargé de la surveillance et le collège communal (décret du 1er mars 2018, art. 6). Demandez à votre conseiller si vous êtes le gardien pendant les travaux.',
   'pollution.tell.wallonia.found':
-    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain.',
+    'Wallonie : la personne qui exécute les travaux prévient le maître d’ouvrage, l’exploitant ou le gardien du terrain. Si la pollution dépasse les valeurs légales, l’exploitant ou le gardien du terrain prévient aussitôt le fonctionnaire chargé de la surveillance et le collège communal (décret du 1er mars 2018, art. 6). Demandez à votre conseiller si vous êtes le gardien pendant les travaux.',
   'pollution.reportBy':
     'Flandre : déclarez tout de suite, n’attendez pas ce jour. Le {date} est le 30e jour, le dernier pour la procédure courte.',
   'pollution.askAuthority':
@@ -10944,7 +10960,7 @@ export const pagesFr: PageMessages = {
   'pollution.paperTitle': 'Pollution sur le chantier : les faits',
   'pollution.none': 'Aucune pollution notée sur ce chantier.',
   'pollution.law':
-    'Sources : décret flamand sur le sol du 27 octobre 2006 (cas de dommages), ordonnance bruxelloise du 5 mars 2009, art. 4, arrêté wallon du 5 juillet 2018, art. 28. Flie ne décide pas s’il faut déclarer. Aucun spécialiste n’a vérifié cette lecture.',
+    'Sources : décret flamand sur le sol du 27 octobre 2006 (cas de dommages), ordonnance bruxelloise du 5 mars 2009, art. 4, décret wallon sur les sols du 1er mars 2018, art. 6, et arrêté du 5 juillet 2018, art. 28. Flie ne décide pas s’il faut déclarer. Aucun spécialiste n’a vérifié cette lecture.',
   'signs.title': 'Signalisation autour de notre travail',
   'signs.hint':
     'Qui répond de la signalisation, les tournées de contrôle et les appels. Flie ne demande aucune localisation et ne dit jamais que la signalisation est conforme.',
@@ -11056,6 +11072,8 @@ export const pagesFr: PageMessages = {
   'pumping.consentOf': 'Accord de déversement du {date}, référence {reference}.',
   'pumping.return':
     'Plus de 10 m³ par heure dans l’égout public : une déclaration à la Vlaamse Milieumaatschappij peut être due avant le 15 mars de l’année suivante. Vérifiez qui l’introduit.',
+  'pumping.capacityUnknown':
+    'Le débit de la pompe n’est pas noté. Au-delà de 10 m³ par heure à l’égout public, l’exploitant de la station d’épuration doit donner son accord et une déclaration peut être due avant le 15 mars de l’année suivante. Notez le débit.',
   'pumping.law':
     'Sources : VLAREM II, art. 5.53.6.1.2 et 5.53.6.1.3, et le décret flamand sur la politique intégrée de l’eau, art. 4.2.1.1.6 et 4.2.4.1. Aucun spécialiste n’a vérifié cette lecture.',
   'pumping.error.number': 'Tapez un nombre en m³, comme 12,5.',

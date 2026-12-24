@@ -12,8 +12,8 @@ A machine loses oil or the digger opens smelly soil. Whom to tell differs per re
 - **An event** is caused by us or found, on a day, with a place in words, a product, litres, first measures, up to five photos, and the day of the authority's decision. **Notices** under it say which kind of party was told, the organisation, when and how. The forms ask for no name of a person.
 - **Whom to tell** is shown for the site's region, and for all three while the region is not recorded:
   - Flanders, caused: at once to the mayor, or to OVAM for some land, by the operator, user or owner of the land. Whether a contractor is the "user" is unknown, so Flie says to agree with the client who reports.
-  - Brussels: whoever caused it reports to Brussels Environment; pollution that is found goes to the owner or operator.
-  - Wallonia: whoever carries out the works tells the client, operator or guard of the land.
+  - Brussels: whoever caused it reports to Brussels Environment, the owner's side and the operator; pollution that is found goes to the owner's side and the operator, and to Brussels Environment when they cannot be identified.
+  - Wallonia: whoever carries out the works tells the client, operator or guard of the land; above the legal values the operator or guard tells the supervising official and the municipal college (decree of 1 March 2018, art. 6).
 - **The days of the Flemish short procedure** are advice for caused pollution only: day 30 after it happened, with "report at once, do not wait for this day", and day 180 after a decision. 4 March 2027 gives 3 April; a decision on 20 March gives 16 September. After day 30 with no authority told the page says to ask the authority, never "too late".
 - **Flie tells nobody** and never says whether something must be reported.
 - **Who:** administrators on every site, a supervisor on a site they supervise that day. A supervisor removes only what they recorded.

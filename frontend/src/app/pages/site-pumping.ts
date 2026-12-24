@@ -8,6 +8,7 @@ import { SiteLogPage } from './site-log-page';
 import {
   firstReadingDays,
   lowerReadings,
+  capacityUnknown,
   mayNeedReturn,
   needsConsent,
   outsideRhythm,
@@ -350,6 +351,7 @@ export default class SitePumping extends SiteLogPage<PumpingPage> {
           ]
         : []),
       ...(mayNeedReturn(job) ? [this.i18n.t('pumping.return')] : []),
+      ...(capacityUnknown(job) ? [this.i18n.t('pumping.capacityUnknown')] : []),
     ];
   }
 

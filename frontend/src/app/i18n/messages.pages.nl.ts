@@ -3843,7 +3843,14 @@ export const pagesNl: PageMessages = {
   'installed.capacityWh': 'Bruikbare capaciteit (kWh)',
   'installed.powerW': 'Vermogen (kW)',
   'installed.customer': 'Klant',
-  'installed.customerHint': 'Een naam of een btw-nummer, en een e-mailadres of een telefoonnummer.',
+  'installed.customerHint':
+    'Voor een particulier: voor- en achternaam. Voor een bedrijf: een naam of een btw-nummer. Ook een e-mailadres of een telefoonnummer.',
+  'installed.boiler.flanders':
+    'Vlaanderen: geen stookolieketel in een nieuwbouw of ingrijpende energetische renovatie met een vergunning aangevraagd vanaf 1 januari 2022. In andere gebouwen alleen als er geen aardgasnet in de straat is of als het gebouw er niet op aangesloten kan worden (Energiedecreet, art. 11.1/1.3).',
+  'installed.boiler.brussels':
+    'Brussel: sinds 1 juni 2025 mag een nieuwe ketel op vloeibare brandstof alleen op hernieuwbare vloeibare brandstof werken, met een rendement en deeltjesuitstoot gelijkwaardig aan een gascondensatieketel. Nieuwbouw met een vergunning aangevraagd vanaf 1 januari 2025 verwarmt alleen met elektriciteit of hernieuwbare energie. Er zijn afwijkingen: vraag het aan Leefmilieu Brussel (Brussels wetboek van lucht, klimaat en energie, art. 2.2.28).',
+  'installed.boiler.wallonia':
+    'Wallonië: vanaf 1 januari 2031 mag er geen stookolieketel meer geplaatst worden in een bestaand gebouw (decreet over de energieprestatie van gebouwen, art. 71/1, ingevoegd door het decreet van 2 juli 2026). Vraag het gewest naar de regels voor nieuwbouw.',
   'installed.customerName': 'Naam of bedrijf',
   'installed.customerFirstName': 'Voornaam',
   'installed.customerEmail': 'E-mail',
@@ -4548,8 +4555,10 @@ export const pagesNl: PageMessages = {
     'De pompen worden automatisch gestuurd, zodat het grondwater niet verder daalt dan elke bouwfase vraagt.',
   'siteWater.cascade':
     'In deze volgorde: minder oppompen of het water weer in de grond brengen, het nuttig gebruiken, lozen in oppervlaktewater of een regenwaterafvoer, en pas dan in de riolering.',
+  'siteWater.return':
+    'Wordt er langer dan 30 dagen water uit een bouwput gepompt en is het zuiver genoeg? Dan gaat minstens een deel terug in de grond als dat kan binnen 200 m leiding (500 m voor klasse 1 van meer dan zes maanden). Wordt het grondwater ook meer dan 6 m onder het maaiveld verlaagd: minstens 75%. De vergunning kan anders bepalen. Niet voor werken die vóór 1 juli 2025 zijn vergund of gemeld en uiterlijk op 31 december 2026 zijn gestart.',
   'siteWater.sewer':
-    'Meer dan 10 m³ per uur in de openbare riolering vraagt de uitdrukkelijke toelating van de exploitant van de zuiveringsinstallatie waarop die is aangesloten.',
+    'Niet lozen in de openbare riolering als er binnen 200 m oppervlaktewater of een regenwaterafvoer ligt. Meer dan 10 m³ per uur in de openbare riolering vraagt de uitdrukkelijke toelating van de exploitant van de zuiveringsinstallatie waarop die is aangesloten.',
   'siteWater.stop':
     'Verlaag het grondwater niet langer dan de fase vraagt. Ligt het project langer dan vier weken stil, pas de bemaling dan aan volgens een plan dat een deskundige goedkeurt.',
   'siteWater.sample':
@@ -4984,19 +4993,19 @@ export const pagesNl: PageMessages = {
   'ready.readySites': 'Werven klaar: {names}.',
   'startNotices.title': 'Meldingen voor een werf start',
   'startNotices.hint':
-    'Voor werven waarvan de eerste geplande dag binnen 60 dagen valt. De laatste dag is geteld in kalenderdagen terug vanaf die eerste dag in de planning, en schuift dus mee met de planning. Flie verstuurt niets en beslist niet of de melding voor uw werken geldt. Niet gevalideerd door een specialist.',
+    'Voor werven waarvan de eerste geplande dag binnen 60 dagen valt. De laatste dag is geteld in kalenderdagen terug vanaf die eerste dag in de planning, en schuift dus mee met de planning. Hier niet meegeteld: in Brussel meldt de houder van een uitvoeringsvergunning voor een bouwplaats op de weg de start, of dat de werken niet doorgaan, minstens vijf werkdagen vooraf (ordonnantie van 3 mei 2018, art. 56). Flie verstuurt niets en beslist niet of de melding voor uw werken geldt. Niet gevalideerd door een specialist.',
   'startNotices.due': 'Uiterlijk op {date}',
   'startNotices.late': 'Moest uiterlijk op {date}',
   'startNotices.doneOn': 'Gedaan op {date}',
   'startNotices.done': 'Vandaag gedaan',
   'startNotices.rule.gipod-entered':
-    'voer de werken in GIPOD in, voor “{permit}”. Start gepland op {start}. Vier weken vooraf, voor werken van meer dan een dag die een rijstrook innemen of een straat afsluiten, of die meer dan 3 m² of 10 meter weg openleggen (besluit van 9 december 2016, art. 3/1 en 3/4). Kleinere of dringende grondwerken hebben kortere termijnen, de grootste langere.',
+    'voer de werken in GIPOD in, voor “{permit}”. Start gepland op {start}. Vier weken vooraf, voor werken van meer dan een dag die een rijstrook innemen of een straat afsluiten, of die meer dan 3 m² of 10 meter weg openleggen (besluit van 9 december 2016, art. 3/1 en 3/4). De grootste werken: twee maanden vooraf, of zes als andere leidingen misschien verplaatst moeten worden. Kleinere grondwerken: de werkdag ervoor; dringende hebben eigen termijnen. Voor werken groter dan 50 m² ook een projectaanvraag 60 dagen vooraf, tenzij er zes maanden vooraf een coördinatievergadering was (GIPOD-decreet, art. 11/1).',
   'startNotices.rule.brussels-notice':
     'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen voor de opening van de werf (besluit van 8 september 2011, art. 4).',
   'startNotices.rule.brussels-letter':
     'verstuur de startbrief aangetekend, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen vooraf (BWRO, art. 194/2).',
   'startNotices.rule.wallonia-letter':
-    'de vergunninghouder meldt de start aan de gemeente en de gemachtigde ambtenaar, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Vijftien dagen vooraf (CoDT, art. D.IV.71).',
+    'de vergunninghouder meldt de start aan de gemeente en de gemachtigde ambtenaar, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Vijftien dagen vooraf (CoDT, art. D.IV.71). Voor een nieuw gebouw of een grotere grondoppervlakte keurt het gemeentecollege ook de op het terrein uitgezette inplanting goed, vóór de startdag (art. D.IV.72); in de Duitstalige Gemeenschap zet de gemeente ze zelf uit.',
   'startNotices.rule.wallonia-notice':
     'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Voor de opening van de werf (CoDT, art. D.IV.70).',
   'ready.noClaim':
@@ -8087,7 +8096,7 @@ export const pagesNl: PageMessages = {
   'waste.note.brussels-own':
     'Meer dan 500 kg met eigen vervoer in Brussel: bewaar het traceerbaarheidsdocument. Flie’s lezing van Brudalex, art. 1.5, niet nagekeken door een specialist.',
   'waste.note.flemish-2027':
-    'De Vlaamse lijst van te sorteren afval kan verschillen vanaf 1 januari 2027; Flie heeft alleen de tekst tot en met 2026.',
+    'Vanaf 1 januari 2027 moet u in Vlaanderen ook glaswol, rotswol en bitumineus dakbedekkings- of afdichtingsmateriaal apart sorteren (VLAREMA, art. 4.3.2, 30° tot 32°).',
   'waste.invoice': 'Factuur voor dit afval',
   'waste.invoices': 'Afvalfacturen van deze werf',
   'waste.invoicesHint':
@@ -8243,7 +8252,9 @@ export const pagesNl: PageMessages = {
   'maintenance.facts': 'Het toestel',
   'maintenance.next': 'Wat uit de regels volgt',
   'maintenance.service.no-rule':
-    'Flie heeft geen regel voor ketels op deze werf: alleen de Vlaamse staat in Flie, en die geldt als het gewest van de werf als Vlaanderen genoteerd is.',
+    'Flie heeft geen regel voor ketels op deze werf: het telt alleen dagen als het gewest van de werf als Vlaanderen genoteerd is. Ontbreekt het gewest, noteer het dan bij de werf.',
+  'maintenance.service.brussels':
+    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. Gelezen in de versie van november 2024; Flie telt voor Brussel geen dagen, en latere wijzigingen zijn niet nagekeken.',
   'maintenance.service.unknown':
     'De termijn hangt af van de brandstof en het vermogen, en een ervan is niet genoteerd.',
   'maintenance.service.no-interval':
@@ -8265,6 +8276,12 @@ export const pagesNl: PageMessages = {
     'Om de {months} maanden een lekcontrole. Er is geen controle of installatie genoteerd, dus is de volgende dag niet bekend.',
   'maintenance.leak.recheck':
     'Er is een lek hersteld: gecertificeerd personeel controleert opnieuw uiterlijk op {date}, en niet voor 24 draaiuren.',
+  'maintenance.leak.flanders':
+    'Vlaanderen vraagt meer (VLAREM II, art. 5.16.3.3 en 6.8.1.2) vanaf 5 ton CO₂-equivalent gefluoreerd gas, of 10 ton als het toestel het etiket hermetisch afgesloten draagt. Maatregelen om een lek te vinden en te dichten binnen 14 dagen; niet bijvullen vóór de herstelling en een lekcontrole; een nieuwe controle binnen een maand, maar niet op de dag van de herstelling. Lekverlies hoogstens 5% per kalenderjaar. Meer dan 10% twee jaar na elkaar: buiten bedrijf binnen 12 maanden, en binnen 14 dagen schriftelijk melden aan de afdeling milieuhandhaving. Het koeltechnisch bedrijf waarschuwt de eigenaar schriftelijk als het verlies te hoog is (VLAREL, art. 53/7). Airco boven 70 kW: om de vijf jaar een keuring. Deze Vlaamse teksten verwijzen nog naar de vroegere EU-verordening 517/2014.',
+  'maintenance.leak.brussels':
+    'Brussel heeft eigen controles voor installaties die een milieuvergunning of aangifte nodig hebben, ook met propaan, ammoniak of CO₂ als koelmiddel. Ze kunnen strenger zijn: de gids van Leefmilieu Brussel (februari 2025) noemt elke maand een visuele controle, elk jaar onderhoud en lekcontroles vanaf 3 kg. Die gids legt de regels uit; hij is niet de wet zelf. Kijk in de vergunning en vraag het aan Leefmilieu Brussel.',
+  'maintenance.leak.wallonia':
+    'Wallonië kan meer vragen dan deze EU-verordening. Flie heeft de Waalse regels voor koeling niet: vraag het aan de Waalse administratie.',
   'maintenance.leak.source':
     'Verordening (EU) 2024/573, art. 4 en 5. Registers worden minstens vijf jaar bewaard (art. 7).',
   'maintenance.plan': 'Een werkbon plannen',
@@ -10822,12 +10839,13 @@ export const pagesNl: PageMessages = {
   'pollution.tell.flanders.found':
     'Vlaanderen: licht de opdrachtgever in en spreek af wie de gemeente of OVAM vraagt wat nodig is.',
   'pollution.tell.brussels.caused':
-    'Brussel: wie het veroorzaakte, meldt het zo snel mogelijk aan Leefmilieu Brussel.',
-  'pollution.tell.brussels.found': 'Brussel: licht de eigenaar of exploitant van de grond in.',
+    'Brussel: wie het veroorzaakte, meldt het zo snel mogelijk aan drie partijen: Leefmilieu Brussel, de exploitant, en de eigenaar of andere houder van een zakelijk recht op de grond, als die bekend is.',
+  'pollution.tell.brussels.found':
+    'Brussel: licht zo snel mogelijk zowel de eigenaar (of andere houder van een zakelijk recht) als de exploitant van de grond in. Kunt u niet achterhalen wie dat zijn, meld het dan aan Leefmilieu Brussel. Zodra zij het weten, moeten zij het zelf aan Leefmilieu Brussel melden.',
   'pollution.tell.wallonia.caused':
-    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Vraag wie de overheid belt.',
+    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Vraag wie de overheid belt. Ligt de verontreiniging boven de wettelijke waarden, dan licht de exploitant of bewaarder van de grond meteen de toezichthoudende ambtenaar en het gemeentecollege in (decreet van 1 maart 2018, art. 6). Vraag uw adviseur of u tijdens de werken de bewaarder bent.',
   'pollution.tell.wallonia.found':
-    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in.',
+    'Wallonië: wie de werken uitvoert, licht de opdrachtgever, de exploitant of de bewaarder van de grond in. Ligt de verontreiniging boven de wettelijke waarden, dan licht de exploitant of bewaarder van de grond meteen de toezichthoudende ambtenaar en het gemeentecollege in (decreet van 1 maart 2018, art. 6). Vraag uw adviseur of u tijdens de werken de bewaarder bent.',
   'pollution.reportBy':
     'Vlaanderen: meld meteen, wacht niet op deze dag. {date} is dag 30, de laatste dag voor de korte procedure.',
   'pollution.askAuthority':
@@ -10838,7 +10856,7 @@ export const pagesNl: PageMessages = {
   'pollution.paperTitle': 'Verontreiniging op de werf: de feiten',
   'pollution.none': 'Geen verontreiniging genoteerd op deze werf.',
   'pollution.law':
-    'Bronnen: Vlaams Bodemdecreet van 27 oktober 2006 (schadegevallen), Brusselse ordonnantie van 5 maart 2009, art. 4, Waals besluit van 5 juli 2018, art. 28. Flie beslist niet of iets gemeld moet worden. Geen specialist heeft deze lezing nagekeken.',
+    'Bronnen: Vlaams Bodemdecreet van 27 oktober 2006 (schadegevallen), Brusselse ordonnantie van 5 maart 2009, art. 4, Waals bodemdecreet van 1 maart 2018, art. 6, en besluit van 5 juli 2018, art. 28. Flie beslist niet of iets gemeld moet worden. Geen specialist heeft deze lezing nagekeken.',
   'signs.title': 'Signalisatie rond ons werk',
   'signs.hint':
     'Wie verantwoordelijk is voor de signalisatie, de controlerondes en de oproepen. Flie vraagt geen locatie en zegt nooit dat de signalisatie in orde is met de regels.',
@@ -10948,6 +10966,8 @@ export const pagesNl: PageMessages = {
   'pumping.consentOf': 'Toelating om te lozen van {date}, kenmerk {reference}.',
   'pumping.return':
     'Meer dan 10 m³ per uur in de openbare riolering: mogelijk moet er voor 15 maart van het volgende jaar een aangifte bij de Vlaamse Milieumaatschappij. Ga na wie die indient.',
+  'pumping.capacityUnknown':
+    'Het debiet van de pomp is niet genoteerd. Boven 10 m³ per uur in de openbare riolering moet de exploitant van de zuiveringsinstallatie toestemmen en kan een aangifte nodig zijn vóór 15 maart van het volgende jaar. Vul het debiet in.',
   'pumping.law':
     'Bronnen: VLAREM II, art. 5.53.6.1.2 en 5.53.6.1.3, en het decreet integraal waterbeleid, art. 4.2.1.1.6 en 4.2.4.1. Geen specialist heeft deze lezing nagekeken.',
   'pumping.error.number': 'Typ een getal in m³, zoals 12,5.',

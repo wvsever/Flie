@@ -168,9 +168,11 @@ describe('ApplianceDetail', () => {
     expect(root.textContent).not.toContain('Reported today');
   });
 
-  it('says that no rule is recorded for a boiler in Brussels', async () => {
+  it('names the Brussels rule for a boiler in words, without a date', async () => {
     const { root } = await detail(appliance({ worksiteId: 's2', visits: [visit({})] }));
-    expect(root.textContent).toContain('Flie does not hold a rule');
+    expect(root.textContent).toContain('decree of 21 June 2018, art. 2.2.1');
+    expect(root.textContent).not.toContain('Flie does not hold a rule');
+    expect(root.textContent).not.toContain('Flemish decree');
     expect(root.textContent).not.toContain('energy agency by');
   });
 

@@ -3776,7 +3776,14 @@ export const pagesEn = {
   'installed.capacityWh': 'Usable capacity (kWh)',
   'installed.powerW': 'Power (kW)',
   'installed.customer': 'Customer',
-  'installed.customerHint': 'A name or a VAT number, and an e-mail address or a phone number.',
+  'installed.customerHint':
+    'For a private person: first and last name. For a business: a name or a VAT number. Also an e-mail address or a phone number.',
+  'installed.boiler.flanders':
+    'Flanders: no oil boiler in a new building or a major energy renovation with a permit requested from 1 January 2022. In other buildings only when the gas network is not in the street or cannot be reached (Energy Decree, art. 11.1/1.3).',
+  'installed.boiler.brussels':
+    'Brussels: since 1 June 2025 a new boiler on liquid fuel may run only on renewable liquid fuel and must be as efficient and as clean in particles as a gas condensing boiler. New buildings with a permit requested from 1 January 2025 heat with electricity or renewable energy only. Exceptions exist: ask Brussels Environment (Brussels air, climate and energy code, art. 2.2.28).',
+  'installed.boiler.wallonia':
+    'Wallonia: from 1 January 2031 an oil boiler may no longer be placed in an existing building (decree on the energy performance of buildings, art. 71/1, inserted by the decree of 2 July 2026). Ask your region for the rules on new buildings.',
   'installed.customerName': 'Last name or company',
   'installed.customerFirstName': 'First name',
   'installed.customerEmail': 'E-mail',
@@ -4469,8 +4476,10 @@ export const pagesEn = {
     'The pumps are controlled automatically, so the groundwater drops no further than each building phase needs.',
   'siteWater.cascade':
     'In this order: pump less or return the water to the ground, use it, discharge it to surface water or a rainwater drain, and only then to the sewer.',
+  'siteWater.return':
+    'Is water pumped for more than 30 days from a building pit, and is it clean enough? Then at least part goes back into the ground when that is possible within 200 m of pipe (500 m for class 1 of more than six months). If the water is also lowered more than 6 m below ground level: at least 75%. The permit may say otherwise. Not for works permitted or notified before 1 July 2025 and started by 31 December 2026.',
   'siteWater.sewer':
-    'More than 10 m³ an hour to a public sewer needs the express consent of the operator of the treatment plant it leads to.',
+    'No discharge to a public sewer when surface water or a rainwater drain lies within 200 m. More than 10 m³ an hour to a public sewer needs the express consent of the operator of the treatment plant it leads to.',
   'siteWater.stop':
     'Lower the groundwater no longer than the phase needs. If the project stops for more than four weeks, adjust the dewatering to a plan approved by an expert.',
   'siteWater.sample':
@@ -4898,19 +4907,19 @@ export const pagesEn = {
   'ready.readySites': 'Sites ready: {names}.',
   'startNotices.title': 'Notices before a site starts',
   'startNotices.hint':
-    'For sites whose first planned day is within 60 days. The last day is counted in calendar days back from that first day in the plan, so it moves when the plan moves. Flie sends nothing and does not decide whether the notice applies to your works. Not validated by a specialist.',
+    'For sites whose first planned day is within 60 days. The last day is counted in calendar days back from that first day in the plan, so it moves when the plan moves. Not counted here: in Brussels the holder of a permit to carry out road works reports the start, or that the works are given up, at least five working days before (ordinance of 3 May 2018, art. 56). Flie sends nothing and does not decide whether the notice applies to your works. Not validated by a specialist.',
   'startNotices.due': 'Due by {date}',
   'startNotices.late': 'Was due by {date}',
   'startNotices.doneOn': 'Done on {date}',
   'startNotices.done': 'Done today',
   'startNotices.rule.gipod-entered':
-    'enter the works in GIPOD, for “{permit}”. Start planned on {start}. Four weeks before, for works of more than a day that take up a lane or close a street, or that open up more than 3 m² or 10 metres of road (government decree of 9 December 2016, arts. 3/1 and 3/4). Smaller or urgent ground works have shorter terms, the largest ones longer.',
+    'enter the works in GIPOD, for “{permit}”. Start planned on {start}. Four weeks before, for works of more than a day that take up a lane or close a street, or that open up more than 3 m² or 10 metres of road (government decree of 9 December 2016, arts. 3/1 and 3/4). The largest works: two months before, or six if other lines may have to move. Smaller ground works: the working day before; urgent ones have their own terms. For works above 50 m², also a project request 60 days before, unless a coordination meeting was held six months before (GIPOD decree, art. 11/1).',
   'startNotices.rule.brussels-notice':
     'post the notice on site, if “{permit}” is an urban planning permit. Start planned on {start}. At least eight days before the site opens (government decree of 8 September 2011, art. 4).',
   'startNotices.rule.brussels-letter':
     'send the start letter by registered post, if “{permit}” is an urban planning permit. Start planned on {start}. At least eight days before (COBAT, art. 194/2).',
   'startNotices.rule.wallonia-letter':
-    'the permit holder notifies the municipality and the delegated official of the start, if “{permit}” is a planning permit. Start planned on {start}. Fifteen days before (CoDT, art. D.IV.71).',
+    'the permit holder notifies the municipality and the delegated official of the start, if “{permit}” is a planning permit. Start planned on {start}. Fifteen days before (CoDT, art. D.IV.71). For a new building or a larger footprint, also have the position marked on site validated by the municipal college before the start day (art. D.IV.72); in the German-speaking Community the municipality marks it itself.',
   'startNotices.rule.wallonia-notice':
     'post the notice on site, if “{permit}” is a planning permit. Start planned on {start}. Before the site opens (CoDT, art. D.IV.70).',
   'ready.noClaim':
@@ -7946,7 +7955,7 @@ export const pagesEn = {
   'waste.note.brussels-own':
     'More than 500 kg with your own transport in Brussels: keep the traceability document. Flie’s reading of Brudalex, art. 1.5, not checked by a specialist.',
   'waste.note.flemish-2027':
-    'Flanders’ list of waste to sort may differ from 1 January 2027; Flie has only the text up to 2026.',
+    'From 1 January 2027 Flanders also asks to sort glass wool, rock wool, and bituminous roofing and sealing material (VLAREMA, art. 4.3.2, 30° to 32°).',
   'waste.invoice': 'Invoice for this waste',
   'waste.invoices': 'Waste invoices for this site',
   'waste.invoicesHint':
@@ -8102,7 +8111,9 @@ export const pagesEn = {
   'maintenance.facts': 'The appliance',
   'maintenance.next': 'What follows from the rules',
   'maintenance.service.no-rule':
-    'Flie does not hold a rule for boilers at this site: only the Flemish one is in Flie, and it is used when the site’s region is recorded as Flanders.',
+    'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders. If the region is missing, record it with the site.',
+  'maintenance.service.brussels':
+    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. The certificate goes to Brussels Environment within 30 days. Read in the version of November 2024; Flie counts no dates for Brussels, and later changes were not checked.',
   'maintenance.service.unknown':
     'The interval depends on the fuel and the power, and one of them is not recorded.',
   'maintenance.service.no-interval':
@@ -8124,6 +8135,12 @@ export const pagesEn = {
     'A leak check every {months} months. No check or installation is recorded, so the next day is not known.',
   'maintenance.leak.recheck':
     'A leak was repaired: certified staff check again by {date}, and not before 24 running hours.',
+  'maintenance.leak.flanders':
+    'Flanders asks more (VLAREM II, arts. 5.16.3.3 and 6.8.1.2) from 5 tonnes CO₂ equivalent of fluorinated gas, or 10 when the unit is labelled hermetically sealed. Measures to find and close a leak within 14 days; no top-up before the repair and a leak check; another check within a month, but not on the day of the repair. Leak loss at most 5% per calendar year. Above 10% two years in a row: out of service within 12 months, and written notice to the environmental enforcement division within 14 days. The cooling company warns the owner in writing when the loss is too high (VLAREL, art. 53/7). Air conditioning above 70 kW: an inspection every five years. These Flemish texts still cite the former EU regulation 517/2014.',
+  'maintenance.leak.brussels':
+    'Brussels has its own checks for installations that need an environmental permit or declaration, also with propane, ammonia or CO₂ as refrigerant. They can be stricter: the guide of Brussels Environment (February 2025) names a visual check every month, maintenance every year and leak checks from 3 kg. That guide explains the rules; it is not the law itself. Look in the permit and ask Brussels Environment.',
+  'maintenance.leak.wallonia':
+    'Wallonia may ask more than this EU regulation. Flie does not hold the Walloon rules for cooling: ask the Walloon administration.',
   'maintenance.leak.source':
     'Regulation (EU) 2024/573, art. 4 and 5. Records are kept five years at least (art. 7).',
   'maintenance.plan': 'Plan a work order',
@@ -10643,12 +10660,13 @@ export const pagesEn = {
   'pollution.tell.flanders.found':
     'Flanders: tell the client and agree who asks the municipality or OVAM what is needed.',
   'pollution.tell.brussels.caused':
-    'Brussels: whoever caused it reports it to Brussels Environment as soon as possible.',
-  'pollution.tell.brussels.found': 'Brussels: tell the owner or operator of the land.',
+    'Brussels: whoever caused it tells three parties as soon as possible: Brussels Environment, the operator, and the owner or other holder of a right in rem on the land, if known.',
+  'pollution.tell.brussels.found':
+    'Brussels: tell both the owner (or other holder of a right in rem) and the operator of the land as soon as possible. If you cannot find out who they are, tell Brussels Environment. They must report to Brussels Environment themselves once they know.',
   'pollution.tell.wallonia.caused':
-    'Wallonia: whoever carries out the works tells the client, the operator or the guard of the land. Ask them who calls the authority.',
+    'Wallonia: whoever carries out the works tells the client, the operator or the guard of the land. Ask them who calls the authority. If pollution is above the legal values, the operator or guard of the land tells the supervising official and the municipal college at once (decree of 1 March 2018, art. 6). Ask your adviser whether you are the guard during the works.',
   'pollution.tell.wallonia.found':
-    'Wallonia: whoever carries out the works tells the client, the operator or the guard of the land.',
+    'Wallonia: whoever carries out the works tells the client, the operator or the guard of the land. If pollution is above the legal values, the operator or guard of the land tells the supervising official and the municipal college at once (decree of 1 March 2018, art. 6). Ask your adviser whether you are the guard during the works.',
   'pollution.reportBy':
     'Flanders: report at once, do not wait for this day. {date} is day 30, the last day for the short procedure.',
   'pollution.askAuthority':
@@ -10659,7 +10677,7 @@ export const pagesEn = {
   'pollution.paperTitle': 'Pollution on site: the facts',
   'pollution.none': 'No pollution recorded on this site.',
   'pollution.law':
-    'Sources: Flemish Soil Decree of 27 October 2006 (damage cases), Brussels ordinance of 5 March 2009, art. 4, Walloon decree of 5 July 2018, art. 28. Flie does not decide whether something must be reported. No specialist checked this reading.',
+    'Sources: Flemish Soil Decree of 27 October 2006 (damage cases), Brussels ordinance of 5 March 2009, art. 4, Walloon soil decree of 1 March 2018, art. 6, and government decree of 5 July 2018, art. 28. Flie does not decide whether something must be reported. No specialist checked this reading.',
   'signs.title': 'Signs around our work',
   'signs.hint':
     'Who answers for the signs, the rounds along them and the calls about them. Flie asks no location and never says that the signs comply.',
@@ -10769,6 +10787,8 @@ export const pagesEn = {
   'pumping.consentOf': 'Consent to discharge of {date}, reference {reference}.',
   'pumping.return':
     'More than 10 m³ per hour into the public sewer: a return to the Flemish Environment Agency may be due before 15 March of the next year. Check who files.',
+  'pumping.capacityUnknown':
+    'The pump’s flow is not recorded. Above 10 m³ per hour into the public sewer, the treatment plant’s operator must agree and a return may be due before 15 March of the next year. Fill in the flow.',
   'pumping.law':
     'Sources: VLAREM II, arts. 5.53.6.1.2 and 5.53.6.1.3, and the Flemish decree on integrated water policy, arts. 4.2.1.1.6 and 4.2.4.1. No specialist checked this reading.',
   'pumping.error.number': 'Type a number in m³, such as 12,5.',
