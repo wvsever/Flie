@@ -82,6 +82,12 @@ interface InvoiceDraft {
       margin: 0.5rem 0;
       border-radius: 8px;
     }
+    /* Alone under the download button, so it needs a touch size and room of its own. */
+    [data-invoice-export] {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.25rem 0;
+    }
     .totals {
       list-style: none;
       padding: 0;
