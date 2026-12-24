@@ -1,0 +1,586 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ade25fb89094ce3583c34134",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:11Z",
+  "completedAt": "2026-12-24T20:26:02Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    }
+  ],
+  "assigned": [
+    "lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7",
+    "lk-81fca9fa-cd51-47f3-8701-f517d298266f",
+    "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+    "lk-8fabb0f2-4c21-4c10-ae36-e91134c3b252",
+    "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+    "lk-9bbba7ec-f92c-456f-a8df-e8bdb6460144",
+    "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+    "lk-a2bb5489-4344-4934-9ac8-a2b8017c3d3b",
+    "lk-ace5999d-44cf-4e16-ad51-dc7825ef03ab",
+    "lk-adc048e3-1d0f-43ee-8da2-3b1bdb303c99"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7",
+      "inputSha256": "8c32fb65434f9cba45903f88840a35be111f40a7a235d9af48e0bf66d35d86dd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e8"],
+          "explanation": "The record states three separate deadline rules from art. 11.1.8 (version 1540858 from 1 March 2026): § 1 for new buildings (twelve months from the first of occupation or completion of works, six-year outer limit, per-phase computation for expressly phased permits), § 1/1 for other buildings subject to EPB requirements (six years after permit or notification, with its own phasing rule), and the transitional rule for buildings whose planning permit was applied for in 2006. Each has its own building category and trigger, so the record holds more than one rule.",
+          "proposedCorrection": "Split into (a) art. 11.1.8 § 1 new-build deadline with its six-year cap and phased-permit computation, (b) art. 11.1.8 § 1/1 six-year deadline for other EPB buildings with its phasing rule, and (c) the 2006 permit-application cohort rule as a separate transitional record, marked as historical in practice.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e6"],
+          "explanation": "The 2006 permit-application cohort rule is still in the consolidated text, but its six-year outer limit after the permit was granted has in practice run out for most such files. The record presents it alongside current deadlines without saying so.",
+          "proposedCorrection": "In the split transitional record, say that the rule covers only planning permits applied for in 2006 and is in practice historical.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation about verifying commencement 'including 1 September 2026 for article 11.2/2.1' concerns a different article and does not bear on art. 11.1.8.",
+          "proposedCorrection": "Remove or move the art. 11.2/2.1 commencement note.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2ed84fcd3c122ab99417df9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5316a914f85d802719b99a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-689d1ba0bea11b8f267993fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-793f6e14322e1f71f6d2bf6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 February 2026 on various energy and climate provisions (the amending act behind the 2026 Codex versions) is not archived separately; currency checked only against the archived Codex Vlaanderen consolidation, which lists no future version of the article."
+      ],
+      "notes": "Quotes match art. 11.1.8 version 1540858; no future version archived; no other ACTIVE record states these deadlines."
+    },
+    {
+      "propositionId": "lk-81fca9fa-cd51-47f3-8701-f517d298266f",
+      "inputSha256": "de5968eff275b1fc7d4f4c0171c65f1aa5c195115d8b28e1fa6521cbe0d9ca37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e87bc297833f92af433a859a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5f68aff93354ee2e9f6b619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfeb62cf8896024d4cdb35d9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "de5968eff275b1fc7d4f4c0171c65f1aa5c195115d8b28e1fa6521cbe0d9ca37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Declarant-side EPB fine computation (annex part 1, section 1.1.1, applied through art. 13.4.6 at 60 euro per W/K) that reaches a construction company acting as building owner or developer subject to EPB requirements.",
+        "blind": true
+      },
+      "notes": "Checked against annex part 1 version 1490045 (from 17 December 2023) and art. 13.4.6 version 1490038; formulas, units and the common-part equal split match; the record correctly says the deviation is not the final fine."
+    },
+    {
+      "propositionId": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+      "inputSha256": "c3aa5c2c54b861db48e9a71f28062c682fd8fc98519800d300629f9efd2453ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e3"],
+          "explanation": "Art. 13.4.7/1 § 1 third paragraph refers to 'de natuurlijke personen, vermeld in artikel 1.1.3, 127°', but art. 1.1.3, 127° (version 1547365) only defines 'verslaggever' as a natural or legal person and lists no natural persons. 'Specified natural persons' therefore has no identified content in the archived text.",
+          "proposedCorrection": "State that the cross-referenced definition (art. 1.1.3, 127°) does not list the natural persons concerned, and keep who they are as unknown.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The appeal route in the same article (§ 2: appeal to the minister within thirty days of notification, decision within thirty days, appeal deemed granted if no decision is notified in time) is not mentioned.",
+          "proposedCorrection": "Add a short mention or a link to a separate record for the art. 13.4.7/1 § 2 appeal.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c18a48977803fd916414ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 February 2026 on various energy and climate provisions (the amending act behind the 2026 Codex versions) is not archived separately; currency checked only against the archived Codex Vlaanderen consolidation, which lists no future version of the article."
+      ],
+      "attestation": {
+        "propositionSha256": "c3aa5c2c54b861db48e9a71f28062c682fd8fc98519800d300629f9efd2453ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Sanctions on EPB reporters; under art. 11.1.6/1 § 1 the reporter role is incompatible with being a contractor, so a construction contractor is not itself the addressee.",
+        "blind": true
+      },
+      "notes": "Text matches art. 13.4.7/1 version 1540877 (from 21 March 2026); no future version archived."
+    },
+    {
+      "propositionId": "lk-8fabb0f2-4c21-4c10-ae36-e91134c3b252",
+      "inputSha256": "d47fc00ff835556ab1627339a9eeb5afc5d4c96a0f2913887e576a4ae0d6000b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ab220046569b68baec21c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dd8b0c7c5e81b22011767ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe25fae5f847acfd06b32048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ac82810b81b45132459c17",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d47fc00ff835556ab1627339a9eeb5afc5d4c96a0f2913887e576a4ae0d6000b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 11.1.6/1 § 1 makes the EPB reporter role incompatible with being a contractor or holding any function in a contracting firm, which directly limits what a construction company and its staff may do.",
+        "blind": true
+      },
+      "notes": "Matches art. 11.1.6/1 version 1312298 (from 30 March 2017), the only archived version. The sentences on commercial proposals and on appointing a reporter are covered by separate records (lk-119de7ef, lk-6c15974f), so this is not a duplicate."
+    },
+    {
+      "propositionId": "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+      "inputSha256": "a95b80e3d7166ccdf006096ce4bf70e53fb1a0f1a982e95d405f0c55cd28a167",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.4.10 says that the fines in § 3 and § 3/1 (for the owner or user) and § 3/1/1 cannot be combined with the § 2 sanction, and § 4 makes the art. 13.4.8 procedure apply. The record leaves out these non-cumulation and procedure links.",
+          "proposedCorrection": "Add that the § 2 fine cannot be combined with the § 3, § 3/1 (owner or user) and § 3/1/1 fines, and that the art. 13.4.8 procedure applies (§ 4).",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f28e5774e123ef79c2683d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 February 2026 on various energy and climate provisions (the amending act behind the 2026 Codex versions) is not archived separately; currency checked only against the archived Codex Vlaanderen consolidation, which lists no future version of the article."
+      ],
+      "attestation": {
+        "propositionSha256": "a95b80e3d7166ccdf006096ce4bf70e53fb1a0f1a982e95d405f0c55cd28a167",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns or uses a building which must have an EPC under art. 11.2.1 § 1 and its implementing rules is exposed to this administrative fine.",
+        "blind": true
+      },
+      "notes": "Text matches art. 13.4.10 § 2 version 1540880 (from 21 March 2026); 'legt ... op' is mandatory, and setting a first new deadline is discretionary, as the record says. Administrative fine, not a criminal fine, so Criminal Code art. 78 does not apply."
+    },
+    {
+      "propositionId": "lk-9bbba7ec-f92c-456f-a8df-e8bdb6460144",
+      "inputSha256": "ebe3390ce4c3fde0aa2dbaa356f2ffc617214e47c9af865b90f1cc68eced21b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Storing' is a defined term (art. 1.1.3, 114°/2: any exceedance of standard NBN EN 50160 in the electricity supply, or any deviation from the permitted pressure levels of the gas distribution network). 'Netbeheerder' (90°) and 'netgebruiker' (91°/1) are also defined. The record does not show that 'disturbance' has this narrower technical meaning.",
+          "proposedCorrection": "Add the art. 1.1.3, 114°/2 definition of 'storing' to the conditions.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-375cd6f67c1d59845623ff15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5893fc3b2254fd03d09a5c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20805244c5a07ee3722284c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ebe3390ce4c3fde0aa2dbaa356f2ffc617214e47c9af865b90f1cc68eced21b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company connected to a Flemish distribution network as a network user can claim under art. 4.1.11/1.",
+        "blind": true
+      },
+      "notes": "Matches art. 4.1.11/1 version 1230881 (from 1 January 2015), with no later or future version. The indexation in art. 4.1.11/2 covers arts. 4.1.11/3-5 and /7-7/1, not this cap. lk-d68e318d covers the separate art. 4.1.11/2 cap and is not a duplicate."
+    },
+    {
+      "propositionId": "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+      "inputSha256": "dd56a19ed55724c062cc50323150fefcbee2241c5a2567252d9797683e55cfb0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "explanation": "The record combines the Energy Decree art. 7.7.3 § 1 enabling power and statutory thresholds with two separate operative deadline rules of the Energiebesluit: art. 6.7.3 § 1 (general, >1 GWh, version 1536384) and art. 6.7.8 § 1 (sole public-organisation owners, >250 MWh and >100 MWh from 2026, version 1536390). These rules have different instruments, addressees and deadlines.",
+          "proposedCorrection": "Keep this record to art. 7.7.3 § 1 (enabling power, general >1 GWh and public 500/250/100 MWh statutory thresholds). Move the art. 6.7.3 § 1 general deadlines and the art. 6.7.8 § 1 public-organisation deadlines into separate records, each with its own 10% average-consumption exemption and joint-liability rules.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "explanation": "'Do not restart an existing deadline when a lower threshold begins' is not stated in art. 6.7.8 § 1. How the 100 MWh cohort from 2026 interacts with offtake points already above 250 MWh is an interpretation the text does not settle.",
+          "proposedCorrection": "Restate it as an open point (UNKNOWN), not a rule.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f55b0278c70c54f2d7909d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7475cc176ed6a07fe00ca6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-001705590680ba886ce2c417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65df673ccc6e6f9118963d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66a0edf05becc1915f8f41a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4564493775c1c64a44f3c9fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35c601bef69a7465d227c02c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a82d8e0bbec70cb039787d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eead70fd32cd38618467da73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92e8ac2213e0959c6c71c97d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 February 2026 on various energy and climate provisions (the amending act behind the 2026 Codex versions) is not archived separately; currency checked only against the archived Codex Vlaanderen consolidation, which lists no future version of the article."
+      ],
+      "notes": "Quotes match art. 7.7.3 version 1540854 and Energiebesluit arts. 6.7.3/6.7.8 versions from 16 April 2026, with no future versions archived. The 29 May 2026 Energiebesluit amending decree does not change arts. 6.7.x. No ACTIVE duplicate of the art. 6.7.3 § 1 / 6.7.8 § 1 deadlines was found."
+    },
+    {
+      "propositionId": "lk-a2bb5489-4344-4934-9ac8-a2b8017c3d3b",
+      "inputSha256": "244e468e7b34bce23026db9e4b8ab1dcfc7a0f3139400d2dc9f26ec73b9f483c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "Art. 7.1.1 § 2 (version 1490020) contains several distinct rules, and the record merges them: the entitlement of the owner or designee for post-2012 installations, the art. 11.1.3 exclusion for the PV production needed to meet the EPB renewable-energy minimum, the support duration (depreciation period), the certificate count (1 x banding factor per 1,000 kWh), and the separate power of the Flemish Government to limit awards by full-load hours or cap them. The actor mixes the beneficiary and the Government.",
+          "proposedCorrection": "Split into (a) the post-2012 entitlement with duration and count, (b) the art. 11.1.3 PV exclusion (relevant to new-build EPB compliance), and (c) the Flemish Government's limiting and capping powers, recorded as delegated powers rather than exceptions.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e5"],
+          "explanation": "The Government's power to limit or cap certificates is an enabling power, not an exception that applies by itself. It works only through implementing rules.",
+          "proposedCorrection": "Describe it as a delegated power whose effect depends on implementing rules in the Energiebesluit.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73726890726178f5fbbe549b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d54157b112d0dc647eec92f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0a5c7d507d2bd49d672551",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e959b84101b275ac6d00454a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Quotes match art. 7.1.1 version 1490020, the only version, with no future version. Art. 11.1.3 (version 1182024) is the enabling basis for the EPB renewable minimum. The last paragraph of § 2 (PV expansions 2019-2022) is covered by lk-0f0d7b26, and § 3 by lk-fc1d4919. No duplicate of the main § 2 rule was found."
+    },
+    {
+      "propositionId": "lk-ace5999d-44cf-4e16-ad51-dc7825ef03ab",
+      "inputSha256": "6bd6500e692583fbd13d3e9fba9336b00ae0540a56a1db196cb1a73a4a1c352a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e6"],
+          "explanation": "Art. 7.1.1 § 1, sixth paragraph, says that an installation that applies for the fourth-paragraph extension without first applying under the third paragraph loses all rights to the third-paragraph extension. This consequence is quoted in e6 but appears in no action, condition or timing field, while the record describes how to apply. A reader would miss a forfeiture of rights.",
+          "proposedCorrection": "State the forfeiture expressly (or in a separate linked record): applying under the fourth paragraph without an earlier third-paragraph application forfeits the third-paragraph extension rights.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "explanation": "The record merges the supplementary five-year support entitlement and its banding-factor basis (fourth paragraph), the certificate count, banding-factor caps and the one-time second period (fifth paragraph), the application deadlines of the owner or designee (fifth paragraph), and VEKA's assessment and the applicant's duty to provide evidence and information (sixth paragraph). These rules have different actors and triggers.",
+          "proposedCorrection": "Split into (a) the supplementary-support entitlement and its calculation (fourth paragraph and the fifth-paragraph count and caps), (b) the application deadlines for the first and second five-year periods, and (c) VEKA assessment, evidence duties and forfeiture (sixth paragraph). Link the €4,000 fee of § 1/1 (lk-f0c75c64).",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac7b6205303a0c239b869569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-825cb6ff052f0bb67672f56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc0111287a8ad2bdcb606fa2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Constitutional Court judgment no. 8/2014 of 23 January 2014 (annulling point a) is not archived; the annulment is taken only from the Codex annotation in art. 7.1.1."
+      ],
+      "notes": "Quotes match art. 7.1.1 version 1490020. lk-67e6ec08 (first paragraph) and lk-56143df6 (third paragraph) cover other paragraphs; no duplicate found. Low construction relevance (pre-2013 production installations)."
+    },
+    {
+      "propositionId": "lk-adc048e3-1d0f-43ee-8da2-3b1bdb303c99",
+      "inputSha256": "8f86e00de566c7dcae87913e3696aa96fe43bd2ce5cadc77efa73dc5edc68817",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e87bc297833f92af433a859a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5f68aff93354ee2e9f6b619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-359f385f40dd028264388649",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfeb62cf8896024d4cdb35d9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8f86e00de566c7dcae87913e3696aa96fe43bd2ce5cadc77efa73dc5edc68817",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Declarant-side K-level deviation calculation (annex part 1, section 1.1.2, applied through art. 13.4.6) for a construction company acting as building owner or developer subject to EPB requirements.",
+        "blind": true
+      },
+      "notes": "Matches annex part 1 version 1490045, including the multi-unit pro-rata allocation that excludes adjacent unheated spaces and common parts. lk-294a2dcf is the reporter-side (part 2) verification rule and not a duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.6
+    }
+  ],
+  "notes": "Blind initial review. Verified against the archived Codex Vlaanderen JSON consolidations of the Energy Decree 2009 and the Energiebesluit 2010 (current and future versions) and the archived 29 May 2026 Energiebesluit amending decree; searched propositions/ for ACTIVE duplicates."
+}

@@ -1,0 +1,870 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ce44ec33361bd16013b1e915",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:11Z",
+  "completedAt": "2026-12-24T20:30:43Z",
+  "assigned": [
+    "lk-012b15f9-cddc-447a-9c40-0af7eb26eb04",
+    "lk-0f5b23f0-24a4-4c08-944e-728af591c98f",
+    "lk-243bac97-6d47-4970-8f25-32ddf403b652",
+    "lk-35558040-4906-4204-ab1b-54d38afa8eba",
+    "lk-52699fd6-9fa2-4721-ba48-77cb25549ed6",
+    "lk-6f77973c-2efe-4c90-be0d-a0bf3676c999",
+    "lk-bc2b4cc7-12aa-4476-9e99-acc81be034bf",
+    "lk-dd025dbd-9a9d-4873-8af1-d344cd5b1a1d",
+    "lk-e04b32e1-8d02-4850-b84f-c20135304f9a",
+    "lk-efea4d7b-4465-4963-80d7-16e3825658c2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-012b15f9-cddc-447a-9c40-0af7eb26eb04",
+      "inputSha256": "f90a0c411e666b12e13d459904844051815eec97b663f89b9abd16b740036831",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e4", "e19", "e20"],
+          "explanation": "The record joins two independent premium categories with their own criteria and amendable rules: floor or basement-ceiling insulation (MD 25 February 2026 art. 3, 5° and art. 6, 5°; Energiebesluit art. 6.4.1/1, § 1, first paragraph, 5°; BVCW art. 5.189, § 2, 4°, a)) and surface glazing (art. 3, 6° and art. 6, 6°; Energiebesluit 6°; BVCW 3°, a) and d)). They share no actor-specific trigger beyond the common heated-space rule; the corresponding historical rules of the ministerial decree of 26 June 2025 are held in separate records (lk-a7914ac8 floor, lk-45dadece glazing).",
+          "proposedCorrection": "Split into one record for floor/basement-ceiling insulation (art. 3, 5° a)-e) and art. 6, 5° f)-j)) and one for glazing (art. 3, 6° a)-f) and art. 6, 6° g)-l)), keeping the scope condition on arts. 3 and 6 in both.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e3", "e10", "e11", "e12", "e13"],
+          "explanation": "Title and action present the file contents as 'at least the date, brand and type, and cost of material and placing'. The archived decree requires a longer minimum for glazing (art. 3, 6°, f), 4)-10) and art. 6, 6°, l), 14)-20)): the m² of glazing, plates or domes; the Ug or U value; where applicable the type of glazing replaced; a declaration that the glass was not placed in a veranda; a declaration on the NBN EN 673 / 16153 / 1873 method; a declaration that the invoices concern only heated spaces; and a dated photo of the placed glass clearly showing the building. For floor insulation art. 3, 5°, e) 1)-9) also requires kind, m², thickness, Rd and three declarations. Stating a shorter 'at least' list understates the legal minimum, and a contractor relying on it could leave out required items such as the dated photo. The limitation says these items were not cited although they are archived.",
+          "missingSource": "mvp-technical-ministerial-decree-2026 art. 3, 6°, f), 4)-10) (p-cd8986e39e69cf8f96d9bad2) and art. 6, 6°, l), 14)-20) (p-513ce14a605cc44ec0284e2d)",
+          "proposedCorrection": "List the full minimum file contents per category with quotes from p-cd8986e39e69cf8f96d9bad2 and p-513ce14a605cc44ec0284e2d, including the dated photo.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e18"],
+          "explanation": "'the same Rd, lambda, area and heated-space rules apply' refers to rules the record does not state, so it is not self-contained: art. 3, 5°, a) and b) (existing and finishing layers not counted; lambda per ETA or CE/DoP) are not quoted.",
+          "proposedCorrection": "State the floor rules a)-d) directly and quote a) and b).",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8df5cffd76635044c13ceb83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd8986e39e69cf8f96d9bad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f04ab4c63b1255d2da98e5bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323910925b8c4d43a9782584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c513345c6251cedab046f276",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45779266db614dbeccc59c88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026: not read; the archived Codex Vlaanderen consolidation (all articles 1-9 and annex, no future versions) was read in full."
+      ],
+      "attestation": {
+        "propositionSha256": "f90a0c411e666b12e13d459904844051815eec97b663f89b9abd16b740036831",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation/energy premium rule for works placed by a contractor; a Belgian construction contractor fills in the signed certificate and invoices that the applicant files, so it is relevant to construction companies working in Flanders, without making the contractor the applicant.",
+        "blind": true
+      },
+      "notes": "Read the whole MD 25 Feb 2026 (Codex JSON, no future versions; art. 7 repeals the MD of 26 June 2025, art. 8 keeps it for applications before 1 March 2026, art. 9 in force 1 March 2026), Energiebesluit arts. 6.4.1/1 and 6.4.1/2 (version from 1 January 2026) and BVCW art. 5.189 (version from 1 January 2026). Quotes, scope condition and thresholds (R >= 2, U <= 1.0) are correct; the defects are compound scope and an understated minimum file list."
+    },
+    {
+      "propositionId": "lk-0f5b23f0-24a4-4c08-944e-728af591c98f",
+      "inputSha256": "73db6f6b8a602b4008a5cfa6d64e095a42a9bb9fb1d70dc7b199e6d39a3f2f22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e8"],
+          "explanation": "Outside (3°) and inside (4°) outer-wall insulation are separate premium categories; the non-split is defensible because points a)-f) are word for word the same, but the inside-only architect-or-certificate declaration (art. 3, 4°, f), 10); art. 6, 4°, 20)) is independently amendable.",
+          "proposedCorrection": "Optionally keep the inside-only declaration in its own record or state the reason for the non-split.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-323910925b8c4d43a9782584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8df5cffd76635044c13ceb83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45779266db614dbeccc59c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c513345c6251cedab046f276",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d80fe10190fb0e8ebef65d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026: not read; the archived Codex Vlaanderen consolidation (all articles 1-9 and annex, no future versions) was read in full."
+      ],
+      "attestation": {
+        "propositionSha256": "73db6f6b8a602b4008a5cfa6d64e095a42a9bb9fb1d70dc7b199e6d39a3f2f22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation/energy premium rule for works placed by a contractor; a Belgian construction contractor fills in the signed certificate and invoices that the applicant files, so it is relevant to construction companies working in Flanders, without making the contractor the applicant.",
+        "blind": true
+      },
+      "notes": "Checked against MD 25 Feb 2026 art. 3, 3°-4° and art. 6, 3°-4°, Energiebesluit art. 6.4.1/1, § 1, first paragraph, 3°-4° (Rd >= 3, R >= 2), art. 6.4.1/2, § 2 and art. 8.5.1, § 1, 8° (voluntary certificate of competence), BVCW art. 5.189, § 2, 2°, b)-c). lk-415d1600 (form record) restates these rules but links this record with IMPLEMENTS, so it is not a duplicate."
+    },
+    {
+      "propositionId": "lk-243bac97-6d47-4970-8f25-32ddf403b652",
+      "inputSha256": "3e4392538b5a54d66edde0525e04af2a064bbfffe0e0bd04a3ef2f46485fee87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e7"],
+          "explanation": "The decree requires compliance with 'de STS, vermeld in artikel 1, 1°, van het koninklijk besluit van 1 februari 2018' and disapplies point 5.5 of STS 71-1; it does not itself name STS 71-1 as the applicable STS. The title's '(STS 71-1, except its point 5.5)' is a reasonable inference that should be marked as such.",
+          "proposedCorrection": "Write 'the STS of art. 1, 1° of the royal decree of 1 February 2018 (point 5.5 of STS 71-1 does not apply)'.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323910925b8c4d43a9782584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45779266db614dbeccc59c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c513345c6251cedab046f276",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026: not read; the archived Codex Vlaanderen consolidation (all articles 1-9 and annex, no future versions) was read in full.",
+        "STS 71-1 (not archived): content, including point 5.5 and any installer certification requirement, not read."
+      ],
+      "attestation": {
+        "propositionSha256": "3e4392538b5a54d66edde0525e04af2a064bbfffe0e0bd04a3ef2f46485fee87",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation/energy premium rule for works placed by a contractor; a Belgian construction contractor fills in the signed certificate and invoices that the applicant files, so it is relevant to construction companies working in Flanders, without making the contractor the applicant.",
+        "blind": true
+      },
+      "notes": "Checked art. 3, 2° a)-i) and art. 6, 2° j)-r) word for word; Energiebesluit art. 6.4.1/1, § 1, first paragraph, 2° sets no Rd minimum for cavity walls, which matches the record."
+    },
+    {
+      "propositionId": "lk-35558040-4906-4204-ab1b-54d38afa8eba",
+      "inputSha256": "1482d14423a1418ecf67cac8fa5b3ffa3fb6ed84baca112d9d454950db4a3c57",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a406d1bd14a95be82359259",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9c60ca8940341fc657c1f8f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6a3a09ca4e7b7fb470e58d3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit annex IX (air supply requirements): not read.",
+        "Annex 18/4 part IX.2 of the ministerial decree of 28 December 2018: archived text layer is glyph codes, so the minimum ventilation provisions could not be read; its amendment from 1 July 2026 is not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "1482d14423a1418ecf67cac8fa5b3ffa3fb6ed84baca112d9d454950db4a3c57",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Proof rule for the housing premium when a window or door contractor replaces joinery in habitable rooms; relevant to Belgian construction (joinery) contractors whose invoice is one of the two permitted proofs, while the duty to prove lies with the applicant.",
+        "blind": true
+      },
+      "notes": "Read MD 28 June 2022 in full (Codex JSON; art. 5 version from 1 July 2025, no end date, no future versions; arts. 3, 4 and 7 empty). MD 25 Feb 2026 art. 7 repeals only the MD of 26 June 2025, so art. 5 stands. BVCW art. 5.189, § 2, fourth and fifth paragraphs (version from 1 January 2026) match the conditions. lk-e402136b states the BVCW paragraph itself; this record states the ministerial proof rule, so no duplicate."
+    },
+    {
+      "propositionId": "lk-52699fd6-9fa2-4721-ba48-77cb25549ed6",
+      "inputSha256": "ce759cee2e0e12496bef47071f2fbb020f4050f1f4141ad24720e1d7b11ada56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e8", "e9"],
+          "explanation": "Art. 4, 1° excludes the 'huisvestingsmaatschappijen' as defined in art. 1, 17°, which covers both the public property companies recognised by the BGHM/SLRB and the Woningfonds (Brussels Housing Fund); 'social housing companies' omits the Housing Fund. Art. 4 also says these bodies may not apply 'of geen premie genieten' (nor receive a premium), and art. 2 covers 'desgevallend' an energy premium as well.",
+          "proposedCorrection": "Name the Woningfonds with the public property companies, add 'nor receive a premium', and mention the energy premium of art. 2.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "evidenceIds": ["e2", "e8"],
+          "explanation": "kind 'definition' does not fit; arts. 3 and 4 set who may and may not apply (an eligibility rule).",
+          "proposedCorrection": "Use the kind for an eligibility rule or condition.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d73d8c1abccf90ba661c9214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5490fce5345c71c9d4b035cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93687573c08f9517076718b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35ce44ffc205433413c358df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aab62368f6258944dae64663",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text of the Brussels government decree of 31 March 2022 (Justel consolidations read, including the recopy of December 2026, which gives the same text and no amendment)."
+      ],
+      "attestation": {
+        "propositionSha256": "ce759cee2e0e12496bef47071f2fbb020f4050f1f4141ad24720e1d7b11ada56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels renovation premium eligibility of the contractor's customer; relevant to Belgian construction contractors working in Brussels when advising which customers can apply.",
+        "blind": false
+      },
+      "notes": "Not blind: listed in knownReviewExposure; verified independently against arts. 1-5 of the archived Justel text and the 2026-12 recopy (same text, no amendment)."
+    },
+    {
+      "propositionId": "lk-6f77973c-2efe-4c90-be0d-a0bf3676c999",
+      "inputSha256": "02b5427c860440c999c0174a23ead2a37d1af7ed387b61418803980af42f4be0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323910925b8c4d43a9782584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c513345c6251cedab046f276",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45779266db614dbeccc59c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026: not read; the archived Codex Vlaanderen consolidation (all articles 1-9 and annex, no future versions) was read in full."
+      ],
+      "attestation": {
+        "propositionSha256": "02b5427c860440c999c0174a23ead2a37d1af7ed387b61418803980af42f4be0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation/energy premium rule for works placed by a contractor; a Belgian construction contractor fills in the signed certificate and invoices that the applicant files, so it is relevant to construction companies working in Flanders, without making the contractor the applicant.",
+        "blind": true
+      },
+      "notes": "Checked art. 3, 1° a)-h) 1)-12) and art. 6, 1° i)-p) word for word, Energiebesluit art. 6.4.1/1, § 1, first paragraph, 1° (Rd >= 4.5) and BVCW art. 5.189, § 2, 1°, a). Scope condition on arts. 3 and 6 matches art. 6.4.1/2, § 2 and art. 5.189, § 2, sixth paragraph."
+    },
+    {
+      "propositionId": "lk-bc2b4cc7-12aa-4476-9e99-acc81be034bf",
+      "inputSha256": "2c3cd50b24501b89317ce09fdf38bfa3b71f9832874842959c3bcf94ce70b4e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a5ff236877c8af4ef25ac4e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631839d06efe212727cee28f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0384f160c3163b62e5988786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1127551080d00b8cf8c0a8c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ba1921667d3838641408db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df80e29370d913567e38001",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Annex I of the ministerial decree of 19 December 2022 (Gazette 20 January 2023, pp. 8558-8584): archived PDF yields glyph codes, not readable; annex passages p-5b10c5e73b3e44fbdb7d4f7c and p-cf978dc7f890f115355f7493 not read."
+      ],
+      "attestation": {
+        "propositionSha256": "2c3cd50b24501b89317ce09fdf38bfa3b71f9832874842959c3bcf94ce70b4e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines which Brussels premium annex applies to a contractor's final invoice; relevant to Belgian construction contractors in Brussels.",
+        "blind": true
+      },
+      "notes": "Arts. 1-3 and recital read in both languages; the French/Dutch difference in art. 2, 2° is correctly flagged. The Justel consolidation of the MD of 31 March 2022 (including the 2026-12 recopy) is updated to 20 January 2023 and lists only MB 2022-12-19/12."
+    },
+    {
+      "propositionId": "lk-dd025dbd-9a9d-4873-8af1-d344cd5b1a1d",
+      "inputSha256": "71bb8bae1c7de5cd13377afd949b57b3559f8f439e8d19a7c32227cd6dbe241d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e1"],
+          "explanation": "The limitation says the adaptation premium 'is understood to have been integrated into Mijn VerbouwPremie' without any source. The archived texts show MD 2019 art. 7 (version from 1 January 2021) and BVCW arts. 5.196-5.207 in force with no end date and no future version; no archived text integrates or repeals them.",
+          "proposedCorrection": "Replace the unsourced statement with what the archived versions show and keep the later status as not verified.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the invoices of BVCW art. 5.203, second paragraph and any retention period were not read, but they are archived: the premium is calculated on invoices for works by a contractor in the applicant's name (or by a recognised local service-economy body), on invoices for materials the applicant placed, dated before the application and at most two years old (art. 5.203); art. 5.200 has the applicant keep payment proofs available for two years after payout.",
+          "missingSource": "flemish-housing-code-government-decree-2021 arts. 5.200 and 5.203 (p-21d00fb02717166c79faaa29, p-5bcf9fe1b16efe9d9485009b)",
+          "proposedCorrection": "Quote art. 5.203, second paragraph and art. 5.200 in the limitation or a linked record.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-547b43d41f10503436800627",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70df999158c29880dba449b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa01aa29f3df68c358ce4c47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bcf9fe1b16efe9d9485009b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "BVCW art. 5.203 (invoices), read for f2"
+        },
+        {
+          "passageId": "p-21d00fb02717166c79faaa29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "BVCW art. 5.200 (two-year payment proofs), read for f2"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71bb8bae1c7de5cd13377afd949b57b3559f8f439e8d19a7c32227cd6dbe241d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish adaptation premium paid on contractor invoices; relevant to Belgian construction contractors whose original invoices the applicant must be able to produce.",
+        "blind": true
+      },
+      "notes": "Read the whole archived MD 2019 (Codex JSON, no future versions) and BVCW arts. 5.196-5.207."
+    },
+    {
+      "propositionId": "lk-e04b32e1-8d02-4850-b84f-c20135304f9a",
+      "inputSha256": "1ad3f1e0312c72bfb174ef5704d9e370ea9bf41e28df89101276e337e816bea1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e15"],
+          "explanation": "The proof of the ventilation requirement of BVCW art. 5.189, § 2, fourth paragraph is set by binding law, art. 5 of the ministerial decree of 28 June 2022 (version from 1 July 2025, archived; held in lk-35558040): either an invoice mentioning the placing of a ventilation system or of separate grilles meeting the air-supply requirements of Energiebesluit annex IX for the rooms concerned, or a residential EPC dated from 2 January 2024 and after the works. The condition states the sheet's list instead (an invoice for new windows with grilles; measurement report; EPB declaration number with cover-page photo) and the limitation leaves the comparison unchecked although the binding text is archived. The sheet's list departs from the decree in both directions (the decree accepts separate grilles and does not list measurement reports or EPB declarations), so the binding text does not lead.",
+          "missingSource": "mvp-technical-ministerial-decree-2022 art. 5 (p-9c60ca8940341fc657c1f8f0)",
+          "proposedCorrection": "Lead with the binding proof list of MD 28 June 2022 art. 5 (quote it or link lk-35558040) and mark the sheet-only items as guidance not found in the decree.",
+          "resolution": "OPEN",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e3", "e14", "e15", "e16", "e18", "e19"],
+          "explanation": "The glazing-only fallback is recorded as an exception on the sheet's authority, and the title leads with it. On their wording the binding texts give it no basis: Energiebesluit art. 6.4.1/1, § 1, seventh paragraph attaches the ventilation requirement to the glazing premium itself when new glazing goes with replaced joinery (applications 1 July 2025 to 28 February 2026); BVCW art. 5.189, § 2, first paragraph, 3°, d) covers only glazing placed 'in het bestaande buitenschrijnwerk'; and the fourth paragraph makes the requirement a condition of 3°, a). The agency's windows page agrees with the binding text. Under D-047877e9 the instrument in force is the default; the sheet's fallback should be kept as conflicting guidance without a basis in the binding wording, not as an exception.",
+          "proposedCorrection": "Move the fallback out of exceptions into a limitation or conflict note ('guidance only; not supported by the wording of Energiebesluit art. 6.4.1/1, § 1, seventh paragraph and BVCW art. 5.189, § 2, first paragraph, 3°, a) and d)'), and lead the title with the binding requirement.",
+          "resolution": "OPEN",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e17"],
+          "explanation": "The 1.0 W/m²K maximum is cited from the agency page although the binding Energiebesluit art. 6.4.1/1, § 1, first paragraph, 6° (U of new glazing at most 1.0 W/m²K), to which BVCW art. 5.189, § 2, 3°, a) and d) refer, is archived.",
+          "proposedCorrection": "Cite the Energiebesluit for the value; keep the page as secondary.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record also bundles cost-eligibility exclusions (grilles not built into the windows, verandas), loan-intent guidance and the U value with the ventilation rule.",
+          "proposedCorrection": "Keep the exclusions and loan guidance in separate guidance records.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37f9873a98d50f618aeeaf7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-404256a5f613849e7f17f9b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f04ab4c63b1255d2da98e5bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d1b021564b826a16fdf09a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c60ca8940341fc657c1f8f0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "MD 28 June 2022 art. 5, binding proof list, read for f1"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit annex IX and annex 18/4 part IX.2 of the MD of 28 December 2018 (glyph text layer): not read.",
+        "Bundle context passages not read: mvp-contractor-information-sheet p-fd6bf2aa795b4c80d94a7264, p-694bd42d193569c5c8132947, p-6d43f853bcb9d9c7fe0c44c9, p-dac76564cedcc262e0f06524; mvp-guidance-windows-doors p-22df52f0f244a7c5126deda3, p-f1ecb80745ee662252f2a9ba, p-8d1eb12444c6e7c3f99c8da1, p-98baf4dcc9f89c66a8c4e933."
+      ],
+      "attestation": {
+        "propositionSha256": "1ad3f1e0312c72bfb174ef5704d9e370ea9bf41e28df89101276e337e816bea1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns what a window contractor's invoice must show for the customer's Flemish premium; relevant to Belgian construction contractors.",
+        "blind": true
+      },
+      "notes": "Guidance record (INSTRUCTION). The cited quotes match the sheet and page; the defects are that binding proof and eligibility texts, all archived, do not lead."
+    },
+    {
+      "propositionId": "lk-efea4d7b-4465-4963-80d7-16e3825658c2",
+      "inputSha256": "bb788506dbc3c3062f1c5e7a7a4352909ea331dd1bdccf85f4d9b4f27a712b3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e4"],
+          "explanation": "The third condition ('If the owner refuses to have the necessary works carried out, the Region or the municipality may act in its place') is art. 240, § 2, a separate power with its own trigger (owner refusal) and consequences (substitution, cost recovery, recovery by warrant). It is not a prerequisite of the cost contribution of §§ 1 and 4 that the title covers, and listing it as a condition misstates the logic of the subsidy rule.",
+          "proposedCorrection": "Remove it from conditions (it is already in the limitations) or move § 2 into its own record.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "§§ 1 and 4 empower the Region and the municipality to contribute but do not name the beneficiary; the owner as beneficiary is an inference (the conditions are left to the Government).",
+          "proposedCorrection": "Mark the beneficiary as 'not named in the article; set by Government decree'.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2512de123ec4d9030f21e1d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f8b7c11cea818a63367f25d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Government decrees setting the conditions, rates and procedure for heritage conservation subsidies under art. 240: not archived.",
+        "CoBAT art. 239/2 context passage p-5aad5a169ef4ab805f377136: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "bb788506dbc3c3062f1c5e7a7a4352909ea331dd1bdccf85f4d9b4f27a712b3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Subsidy power for conservation works on protected heritage carried out by contractors; relevant to Belgian construction companies working on Brussels heritage.",
+        "blind": true
+      },
+      "notes": "Art. 240 read in full (§§ 1-7 with amendment notes 1-5; Justel text updated to 27 October 2026)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.9
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2022",
+      "sourceSha256": "56ee681ec58175c619899311146847e83375ed4829bd5e6a12f5950d042ec51c"
+    }
+  ]
+}
