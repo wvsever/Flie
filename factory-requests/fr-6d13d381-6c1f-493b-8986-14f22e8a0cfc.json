@@ -1,0 +1,498 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6d13d381-6c1f-493b-8986-14f22e8a0cfc",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1774,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-bdab7947af263e45839e953f",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+      "startedAt": "2026-12-24T09:36:55Z",
+      "completedAt": "2026-12-24T09:44:09Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+          "sourceSha256": "2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+          "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+        }
+      ],
+      "assigned": [
+        "lk-82218606-e5ee-41c9-b3c4-20c4777db0cd",
+        "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-82218606-e5ee-41c9-b3c4-20c4777db0cd",
+          "inputSha256": "3127380e0bbbf28d256f301d6f1e750107e24b71fb699639c44489e49bb08c0a",
+          "outputSha256": "e05b271f476bbd13e31738a6628c152a39c3aa5bac305f69109abf1237759f84",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus claude-w25-rev-b f1] The limitation says that force of the 'vanaf 2025-01-01' annex version on 24 December 2026 was not verified, but the archived Codex copies of 10 and 13 December 2026 show annex 5.17.2 with the same version heading and identical text, and the archived amending decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06) replaced the annex with effect from 1 January 2025.",
+              "proposedCorrection": "State that the Codex copies of 10 and 13 December 2026 show the same version and text and name the replacing decree of 6 September 2024; keep the Gazette caveat.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Verified: in the archived Codex copies of 10 and 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10, -2026-12-13) annex 5.17.2 carries the heading 'BIJLAGE 5.17.2. (vanaf 2025-01-01)' and its text (heading to annex 5.17.3) is line-for-line identical to the copy the record cites; their tables of contents list '5.17.2. (01/01/2025 - ...)'. Art. 68 of the archived decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06) reads 'Bijlage 5.17.2 bij hetzelfde besluit, ... wordt vervangen door de bijlage die als bijlage 1 bij dit besluit is gevoegd.' and art. 72 'Dit besluit treedt in werking op 1 januari 2025, met uitzondering van artikel 71'. Limitation 0 now states this, keeps the caveat that the Gazette texts were not read and that an amendment after 13 December 2026 was not checked; a dated LR5 limitation line records the change.",
+              "resolutionEvidence": [
+                "p-68508edbb8528bf31f1a08ea",
+                "p-40c226b3e6cc5d2b2d905a70",
+                "p-a146d5cd91d2821e02763952",
+                "p-f6710c9397118420c766a6b7",
+                "p-a409a5d28c7dd1055dfab81f",
+                "p-9277940993c007a797e02c9a"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68508edbb8528bf31f1a08ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40c226b3e6cc5d2b2d905a70",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a146d5cd91d2821e02763952",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f6710c9397118420c766a6b7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a409a5d28c7dd1055dfab81f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9277940993c007a797e02c9a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decree of 6 September 2024 and of any later amending decree: not read; the archived Codex texts were used.",
+            "Annex 5.17.2 as it applied before 1 January 2025 (governs tanks built before that date): not archived."
+          ],
+          "notes": "LR5 improvement 2026-12-24: currency limitation 0 updated from the Codex copies of 10 and 13 December 2026 and arts. 68 and 72 of the decree of 6 September 2024; no other field changed."
+        },
+        {
+          "propositionId": "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479",
+          "inputSha256": "a6a7af9b73fdbef1b5eba31197834c4681892425b0fe1e4566a15dc28652cebe",
+          "outputSha256": "e8f12ef25bf85825f18cc1715bac24fecced9b4fd2338acd957112ad99b2ac04",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus claude-w25-rev-b f1] The limitation says that force of the 'vanaf 2025-01-01' annex version on 24 December 2026 was not verified, but the archived Codex copies of 10 and 13 December 2026 show annex 5.17.2 with the same version heading and identical text, and the archived amending decree of 6 September 2024 replaced the annex with effect from 1 January 2025.",
+              "proposedCorrection": "State that the Codex copies of 10 and 13 December 2026 show the same version and text and name the replacing decree of 6 September 2024; keep the Gazette caveat.",
+              "rootCause": "STALE_NOTE",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Verified: in the archived Codex copies of 10 and 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10, -2026-12-13) annex 5.17.2 carries the heading 'BIJLAGE 5.17.2. (vanaf 2025-01-01)' and its text (heading to annex 5.17.3) is line-for-line identical to the copy the record cites; their tables of contents list '5.17.2. (01/01/2025 - ...)'. Art. 68 of the archived decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06) reads 'Bijlage 5.17.2 bij hetzelfde besluit, ... wordt vervangen door de bijlage die als bijlage 1 bij dit besluit is gevoegd.' and art. 72 'Dit besluit treedt in werking op 1 januari 2025, met uitzondering van artikel 71'. Limitation 0 now states this, keeps the caveat that the Gazette texts were not read and that an amendment after 13 December 2026 was not checked; a dated LR5 limitation line records the change.",
+              "resolutionEvidence": [
+                "p-68508edbb8528bf31f1a08ea",
+                "p-40c226b3e6cc5d2b2d905a70",
+                "p-a146d5cd91d2821e02763952",
+                "p-f6710c9397118420c766a6b7",
+                "p-a409a5d28c7dd1055dfab81f",
+                "p-9277940993c007a797e02c9a"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68508edbb8528bf31f1a08ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-40c226b3e6cc5d2b2d905a70",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a146d5cd91d2821e02763952",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f6710c9397118420c766a6b7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a409a5d28c7dd1055dfab81f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9277940993c007a797e02c9a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette texts of the decree of 6 September 2024 and of any later amending decree: not read; the archived Codex texts were used.",
+            "Annex 5.17.2 as it applied before 1 January 2025 (governs tanks built before that date): not archived."
+          ],
+          "notes": "LR5 improvement 2026-12-24: currency limitation 0 updated from the Codex copies of 10 and 13 December 2026 and arts. 68 and 72 of the decree of 6 September 2024; no other field changed."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9463 propositions, worktree at main 752622393c7e with the two corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9463 records, 3569 edges, 0 errors, 0 dependency cycles, 30 warnings (none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-e2ae7e14-ab70-44fe-a4a2-755c034910b7 and validate.history fr-4d7c3bfe-f468-41fa-95c1-a589db59e839",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 2 records at main 20ee02a0698d, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-bdab7947af263e45839e953f, fence 1774 (scope improvement:lp-c84c9135b785a91176efd59a), routed by improvement.plan fr-888e5312-cb6b-4aa8-b20e-2ed8167f0f37. Findings handled: f1 (CURRENCY, MINOR) of the FINAL_REVIEW claude-w25-rev-b on both members, resolved; claude-w25-rev-a had no findings. No MAJOR finding, no split, merge or dismissal. Twins not edited (outside the package): lk-d5855840-ce1c-4a09-8096-9120c0e0c765 carries the same 'not verified' annex 5.17.2 currency limitation, as does the SPLIT original lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24 (history). The EXCLUDED SPLIT record lk-cf30352b-e25c-4d92-8649-5199f0769c4a has a MINOR rubric 2.2.2 h) finding (claude-w25-rev-b f1) whose sentence is repeated in its unassigned successors lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c, lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15 and lk-74d7f256-994a-4011-b537-81cbfa0bafdb; not handled here."
+    },
+    "propositions": {
+      "lk-82218606-e5ee-41c9-b3c4-20c4777db0cd": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-82218606-e5ee-41c9-b3c4-20c4777db0cd",
+        "kind": "obligation",
+        "title": "VLAREM II annex 5.17.2, point 2.3.2 (construction control of a repair or modification of a tank, version from 1 January 2025): every repair or modification of a tank is submitted to the expert, who decides whether it calls for a new construction control and communicates the findings in writing to the builder or the operator; important modifications include replacing part of a tank because of corrosion, adding manholes, adding connections, adding a gas scrubber and changing essential construction parts; the construction control is carried out as set out in points 2.1 and 2.2, and the tank gets an additional identification plate under point 4.3 referring to that control",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "BIJLAGE 5.17.2. (vanaf 2025-01-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b963a2e0f165614e34f7f6c2",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Elke herstelling of wijziging aan de houder wordt voorgelegd aan de deskundige die bepaalt of die herstelling of wijziging aanleiding geeft tot een nieuwe controle op de bouw. De bevindingen worden schriftelijk meegedeeld aan de constructeur of de exploitant."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b963a2e0f165614e34f7f6c2",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Belangrijke wijzigingen zijn onder meer het vervangen van een gedeelte van een houder vanwege corrosie, het toevoegen van mangat(en), het toevoegen van aansluitingen, het toevoegen van gaswasser, het aanpassen van essenti\u00eble constructieonderdelen.\nDe controle op de bouw zal uitgevoerd worden zoals aangegeven onder punt 2.1 en 2.2."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b963a2e0f165614e34f7f6c2",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "De houder zal voorzien worden van een bijkomende kenplaat conform de eisen onder punt 4.3 en verwijzing naar de controle op de bouw."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f23226341a3f3e74ef99d384",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Deze bijlage is van toepassing op houders die gebouwd zijn vanaf 1 januari 2025."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f23226341a3f3e74ef99d384",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Behoudens andersluidende bepalingen voldoen houders die v\u00f3\u00f3r 1 januari 2025 gebouwd zijn, aan de bepalingen van bijlage 5.17.2, zoals van toepassing v\u00f3\u00f3r 1 januari 2025."
+          }
+        ],
+        "actor": {
+          "text": "Not named: the paragraph is passive ('wordt voorgelegd') and does not say who submits the repair or modification; the expert decides and communicates the findings to the builder or the operator.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Submits every repair or modification of the tank to the expert, who decides whether it calls for a new construction control and communicates the findings in writing to the builder or the operator; where a construction control follows, it is carried out under points 2.1 and 2.2 and the tank gets an additional identification plate referring to it.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Important modifications include replacing part of a tank because of corrosion, adding manholes, adding connections, adding a gas scrubber and changing essential construction parts.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "The annex in this version applies to tanks built from 1 January 2025; unless otherwise provided, tanks built before that date meet annex 5.17.2 as it applied before 1 January 2025 (annex point 6).",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Annex version from 1 January 2025; the repair or modification is submitted to the expert, who then decides; the text sets no period.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144\u2026); annex 5.17.2 is shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. The later archived Codex copies of 10 and 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10 and flemish-vlarem-ii-1995-codex-2026-12-13) show annex 5.17.2 under the same heading 'BIJLAGE 5.17.2. (vanaf 2025-01-01)' with identical text, and their table of contents lists it as '5.17.2. (01/01/2025 - ...)'. Art. 68 of the archived Flemish government decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06, Codex text) replaces annex 5.17.2 by annex 1 to that decree, and its art. 72 makes the decree enter into force on 1 January 2025. The Belgian Official Gazette texts were not read, and an amendment after 13 December 2026 was not checked.",
+          "The annexes 5.17.2, 5.17.3 and 5.17.7 apply to classified tanks of chapter 5.6 and section 5.17.4 and to private heating-oil tanks of chapter 6.5 as the articles refer to them; much of their text addresses tank and system builders and the recognised experts who inspect them. Point 1 of the annex defines the expert ('deskundige') as a competent expert or an environmental expert in the discipline tanks for gases and dangerous substances recognised in the applicable (sub)domains (read, not quoted).",
+          "Extraction anomaly: the annex text is mechanically labelled 'Art. 6.5.7.2' in the passage index because it follows that article; the annex headings in the text ('BIJLAGE 5.17.x. (vanaf 2025-01-01)') show the real location.",
+          "Annex point 6 limits this version to tanks built from 1 January 2025; the former annex that governs older tanks is not in the archived text, so what it requires was not read.",
+          "Relevant to contractors who repair, cut into or modify tanks: the annex makes the expert's prior assessment the gate. Submission to the expert is required for every repair or modification; a new construction control follows only where the expert decides it is needed.",
+          "LR5 improvement 2026-12-24: split from lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24, which joined points 2.3.1 and 2.3.2 of annex 5.17.2 (different triggers and consequences); two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-b64aca53a888bf72f3d697cd) and a GPT-6.2 review asked for a split. The actor now says that the paragraph does not name who submits.",
+          "LR5 improvement 2026-12-24: the currency limitation on annex 5.17.2 now states what the archived Codex copies of 10 and 13 December 2026 and the replacing decree of 6 September 2024 (art. 68 and 72) show, instead of saying that force was not verified (finding f1 of the final review claude-w25-rev-b, package lp-c84c9135b785a91176efd59a).",
+          "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that the company falls under the rule or complies with it; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ],
+            "note": "Atomic successor: annex 5.17.2, point 2.3.2 (repair or modification of a tank)."
+          }
+        ],
+        "review": null
+      },
+      "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479",
+        "kind": "obligation",
+        "title": "VLAREM II annex 5.17.2, point 2.3.1 (construction control after a change of destination of a built tank, version from 1 January 2025): where a tank was originally not classified and had no control of the built tank at construction, or no construction control was requested for a classified tank, and the operator wants to use it as a classified tank, or where the necessary documents are missing, the expert may still carry out a construction control under a code of good practice, as set out in points 2.1 and 2.2, judging whether an incomplete construction file suffices; a construction control that follows filling with another liquid than the one the tank was designed for is likewise carried out under points 2.1 and 2.2; such a control ends in a report approving or rejecting the tank, an approved tank gets a new identification plate under point 4.3 referring to the control, and if the builder is unknown the operator provides that plate himself without the builder's name and mark",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "BIJLAGE 5.17.2. (vanaf 2025-01-01)"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b963a2e0f165614e34f7f6c2",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Als een houder oorspronkelijk niet ingedeeld was en geen controle op de gebouwde houder onderging bij de constructie of er geen controle op de bouw is aangevraagd voor een ingedeelde houder en als de exploitant die wil inzetten als ingedeelde\nhouder of als de noodzakelijke documenten ontbreken, kan de deskundige alsnog overgaan tot een controle op de bouw conform een code van goede praktijk."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b963a2e0f165614e34f7f6c2",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "De controle op de bouw zal uitgevoerd worden zoals aangegeven onder punt 2.1 en 2.2. Als het uitvoeringsdossier onvolledig is, is het aan de deskundige om te oordelen of de verkregen informatie volstaat om de houder te beoordelen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b963a2e0f165614e34f7f6c2",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Als een houder een controle op de bouw ondergaat ten gevolge van vulling met een andere vloeistof dan die waarvoor hij is ontworpen, zal die controle uitgevoerd worden zoals aangegeven onder punt 2.1 en 2.2."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b963a2e0f165614e34f7f6c2",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Na een dergelijke controle op de bouw wordt een verslag opgesteld met de goedkeuring of de afkeuring van de houder. De goedgekeurde houder wordt voorzien van een nieuwe kenplaat conform de eisen onder punt 4.3 met een verwijzing naar de controle op de bouw. Als de constructeur niet bekend is, zorgt de exploitant zelf voor een kenplaat conform de eisen onder punt 4.3, met uitzondering van een verwijzing naar de naam en het merkteken van de constructeur."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f23226341a3f3e74ef99d384",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Deze bijlage is van toepassing op houders die gebouwd zijn vanaf 1 januari 2025."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f23226341a3f3e74ef99d384",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Behoudens andersluidende bepalingen voldoen houders die v\u00f3\u00f3r 1 januari 2025 gebouwd zijn, aan de bepalingen van bijlage 5.17.2, zoals van toepassing v\u00f3\u00f3r 1 januari 2025."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-a4f55eb337eb0996be2c044a",
+            "versionId": "",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "8\u00b0 een houder kan niet gevuld worden met een andere vloeistof dan de vloeistof waarvoor de houder is ontworpen, tenzij na een onderzoek conform bijlage 5.17.2, die bij dit besluit is gevoegd, door een milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen, of door een bevoegd deskundige is bewezen dat die houder geschikt is en dat de installatie voldoet aan de voorschriften, vermeld in dit besluit."
+          }
+        ],
+        "actor": {
+          "text": "The expert (who may carry out the control and writes the report) and the operator of the tank (who wants to use it as a classified tank and, if the builder is unknown, provides the identification plate).",
+          "evidenceIds": [
+            "e2",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "The expert may still carry out a construction control under a code of good practice, as set out in points 2.1 and 2.2, and judges whether an incomplete construction file gives enough information; after the control a report approves or rejects the tank, an approved tank gets a new identification plate under point 4.3 referring to the control, and where the builder is unknown the operator provides that plate himself.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The tank was originally not classified and had no control of the built tank at construction, or no construction control was requested for a classified tank, and the operator wants to use it as a classified tank; or the necessary documents are missing.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Third paragraph: a construction control that a tank undergoes because it is filled with another liquid than the one it was designed for is carried out as set out in points 2.1 and 2.2. The paragraph says how such a control is done, not when it is required; for section 5.6.1 tanks, art. 5.6.1.1.10, first subparagraph, 8\u00b0 (version from 1 January 2025) provides that a tank cannot be filled with another liquid than the one it was designed for unless an examination under annex 5.17.2 by an environmental expert in the discipline tanks for gases or dangerous substances, or by a competent expert, has shown that the tank is suitable and the installation meets the decree.",
+            "evidenceIds": [
+              "e4",
+              "e8"
+            ]
+          },
+          {
+            "text": "The annex in this version applies to tanks built from 1 January 2025; unless otherwise provided, tanks built before that date meet annex 5.17.2 as it applied before 1 January 2025 (annex point 6).",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Annex version from 1 January 2025.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144\u2026); annex 5.17.2 is shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. The later archived Codex copies of 10 and 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10 and flemish-vlarem-ii-1995-codex-2026-12-13) show annex 5.17.2 under the same heading 'BIJLAGE 5.17.2. (vanaf 2025-01-01)' with identical text, and their table of contents lists it as '5.17.2. (01/01/2025 - ...)'. Art. 68 of the archived Flemish government decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06, Codex text) replaces annex 5.17.2 by annex 1 to that decree, and its art. 72 makes the decree enter into force on 1 January 2025. The Belgian Official Gazette texts were not read, and an amendment after 13 December 2026 was not checked.",
+          "The annexes 5.17.2, 5.17.3 and 5.17.7 apply to classified tanks of chapter 5.6 and section 5.17.4 and to private heating-oil tanks of chapter 6.5 as the articles refer to them; much of their text addresses tank and system builders and the recognised experts who inspect them. Point 1 of the annex defines the expert ('deskundige') as a competent expert or an environmental expert in the discipline tanks for gases and dangerous substances recognised in the applicable (sub)domains (read, not quoted).",
+          "Extraction anomaly: the annex text is mechanically labelled 'Art. 6.5.7.2' in the passage index because it follows that article; the annex headings in the text ('BIJLAGE 5.17.x. (vanaf 2025-01-01)') show the real location.",
+          "Annex point 6 limits this version to tanks built from 1 January 2025; the former annex that governs older tanks is not in the archived text, so what it requires was not read.",
+          "Art. 5.6.1.1.10, first subparagraph, 8\u00b0 is quoted only for section 5.6.1 tanks; whether chapter 5.17 and chapter 6.5 contain a similar rule was not read for this proposition.",
+          "LR5 improvement 2026-12-24: split from lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24, which joined points 2.3.1 and 2.3.2 of annex 5.17.2 (different triggers and consequences); two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-b64aca53a888bf72f3d697cd) and a GPT-6.2 review asked for a split. The different-liquid paragraph is now stated as a rule on how the control is carried out, not as a separate ground for a late control, and the operative rule of art. 5.6.1.1.10, first subparagraph, 8\u00b0 is added.",
+          "LR5 improvement 2026-12-24: the currency limitation on annex 5.17.2 now states what the archived Codex copies of 10 and 13 December 2026 and the replacing decree of 6 September 2024 (art. 68 and 72) show, instead of saying that force was not verified (finding f1 of the final review claude-w25-rev-b, package lp-c84c9135b785a91176efd59a).",
+          "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that the company falls under the rule or complies with it; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24",
+            "evidenceIds": [
+              "e2",
+              "e5"
+            ],
+            "note": "Atomic successor: annex 5.17.2, point 2.3.1 (construction control after a change of destination)."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+  "createdAt": "2026-12-24T09:44:17Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
