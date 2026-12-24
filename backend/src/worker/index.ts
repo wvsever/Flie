@@ -244,6 +244,16 @@ import { billRetainmentReader } from './bill-retainment-reader';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as purchaseInvoices from '../application/purchase-invoices';
 import * as supplierInvoices from '../application/supplier-invoices';
+import * as supplierSettlements from '../application/supplier-settlements';
+import { D1SettlementStore } from './adapters/d1-settlement-store';
+import * as customerPayments from '../application/customer-payments';
+import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
+import * as quotationFollowUps from '../application/quotation-follow-ups';
+import { D1FollowUpStore } from './adapters/d1-follow-up-store';
+import * as bankruptcyFiles from '../application/bankruptcy-files';
+import { D1BankruptcyStore } from './adapters/d1-bankruptcy-store';
+import { readOfficeReminders } from '../application/office-reminders';
+import { D1OfficeReminderStore } from './adapters/d1-office-reminder-store';
 import { D1SupplierInvoiceStore } from './adapters/d1-supplier-invoice-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
 import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-store';
@@ -2695,6 +2705,98 @@ const SUPPLIER_INVOICE_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** What settled a supplier's invoice (BC70, ADR 0135). */
+function settlementDeps(c: Context): supplierSettlements.SettlementDeps {
+  return {
+    settlements: new D1SettlementStore(c.env.DB),
+    supplierInvoices: new D1SupplierInvoiceStore(c.env.DB),
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
+
+function customerPaymentDeps(c: Context): customerPayments.CustomerPaymentDeps {
+  return { ...c.sites, customerPayments: new D1CustomerPaymentStore(c.env.DB) };
+}
+
+function followUpDeps(c: Context): quotationFollowUps.FollowUpDeps {
+  return {
+    followUps: new D1FollowUpStore(c.env.DB),
+    quotations: new D1QuotationStore(c.env.DB),
+    clock: c.sites.clock,
+  };
+}
+
+function bankruptcyDeps(c: Context): bankruptcyFiles.BankruptcyDeps {
+  return { ...c.sites, bankruptcies: new D1BankruptcyStore(c.env.DB) };
+}
+
+/** Money in and out: BC66, BC69, BC70 and BC77 (ADRs 0133 to 0136); administrators only. */
+const OFFICE_MONEY_HANDLERS = {
+  'customerPayments.list': siteRead(
+    (c) => customerPayments.listCustomerPayments(customerPaymentDeps(c), c.actor),
+    (value) => value,
+  ),
+  'customerPayments.addEntry': (c) =>
+    withJson(c, async (body) => {
+      const deps = customerPaymentDeps(c);
+      const result = await customerPayments.addPaymentEntry(deps, c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'customerPayments.saveCollection': siteMutation((c, b) =>
+    customerPayments.saveCollection(customerPaymentDeps(c), c.actor, id(c), b),
+  ),
+  'customerPaymentEntry.remove': siteRead(
+    (c) => customerPayments.removePaymentEntry(customerPaymentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotationFollowUps.list': siteRead(
+    (c) => quotationFollowUps.listFollowUps(followUpDeps(c), c.actor),
+    (value) => value,
+  ),
+  'quotationRevision.followUp': siteMutation((c, b) =>
+    quotationFollowUps.saveFollowUp(followUpDeps(c), c.actor, id(c), b),
+  ),
+  'supplierInvoices.toPay': siteRead(
+    (c) => supplierSettlements.listToPay(settlementDeps(c), c.actor),
+    (value) => value,
+  ),
+  'supplierInvoice.settle': (c) =>
+    withJson(c, async (body) => {
+      const deps = settlementDeps(c);
+      const result = await supplierSettlements.addSettlement(deps, c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'supplierInvoiceSettlement.remove': siteRead(
+    (c) => supplierSettlements.removeSettlement(settlementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'bankruptcyFiles.list': siteRead(
+    (c) => bankruptcyFiles.listBankruptcyFiles(bankruptcyDeps(c), c.actor),
+    (value) => value,
+  ),
+  'bankruptcyFiles.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await bankruptcyFiles.addBankruptcyFile(bankruptcyDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'bankruptcyFile.update': siteMutation((c, b) =>
+    bankruptcyFiles.updateBankruptcyFile(bankruptcyDeps(c), c.actor, id(c), b),
+  ),
+  'bankruptcyFile.remove': siteRead(
+    (c) => bankruptcyFiles.removeBankruptcyFile(bankruptcyDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'officeReminders.read': siteRead(
+    (c) =>
+      readOfficeReminders(
+        { ...c.sites, officeReminders: new D1OfficeReminderStore(c.env.DB) },
+        c.actor,
+      ),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Working-time arrangements (BC22, ADR 0044 amendment of 6 December 2026). */
 function arrangementDeps(c: Context): workingTimeArrangements.ArrangementDeps {
   return {
@@ -4394,6 +4496,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...ENERGY_EVIDENCE_HANDLERS,
   ...INSTALLED_DEVICE_HANDLERS,
   ...VEHICLE_LETTER_HANDLERS,
+  ...OFFICE_MONEY_HANDLERS,
   ...CONDITION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,

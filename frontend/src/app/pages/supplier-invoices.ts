@@ -60,6 +60,11 @@ interface SupplierInvoiceListing {
       <header class="page-header">
         <h1>{{ i18n.t('supplierInvoices.title') }}</h1>
         <p class="muted">{{ i18n.t('supplierInvoices.hint') }}</p>
+        <p>
+          <a routerLink="/withholding-checks/supplier-invoices/to-pay">{{
+            i18n.t('toPay.title')
+          }}</a>
+        </p>
       </header>
       <p class="notice" role="note">{{ i18n.t('supplierInvoices.never') }}</p>
       @if (message(); as message) {

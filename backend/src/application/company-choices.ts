@@ -114,6 +114,8 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   asbestosCheck: view.asbestosCheck,
   maintenanceRegister: view.maintenanceRegister,
   energyEvidence: view.energyEvidence,
+  customerPayments: view.customerPayments,
+  bankruptcyFiles: view.bankruptcyFiles,
   sickPaySize: view.sickPaySize,
   sickPaySizeOn: view.sickPaySizeOn,
   sickPayOffice: view.sickPayOffice,

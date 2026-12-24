@@ -2985,6 +2985,9 @@ async function companyChoices(): Promise<{
     neighbourPhotos: true,
     // On in the demo only (ADR 0128).
     vehicleLetters: true,
+    // Customers' payments and bankruptcy files; also on here only (ADRs 0133, 0136).
+    customerPayments: true,
+    bankruptcyFiles: true,
     weatherListActivity: 'yes',
     // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
     limosaSeen: true,
@@ -4128,6 +4131,101 @@ async function accidentLog(): Promise<number> {
   ];
   for (const line of lines) await api('admin', 'POST', '/accidents', { id: randomUUID(), ...line });
   return (await api<{ accidents: unknown[] }>('admin', 'GET', '/accidents')).accidents.length;
+}
+
+/**
+ * Money in and out (BC66, BC69, BC70 and BC77; ADRs 0133 to 0136): the first invoice moved fifty
+ * days back, partly paid and reminded once; the flats' quotation to ask about today; the roofer's
+ * invoice settled by its payment, the facade company's still open beside one; and a file for an
+ * invented bankrupt customer. Invented days and amounts; nothing is sent, paid or claimed.
+ */
+async function officeMoney(): Promise<{
+  readonly lateInvoices: number;
+  readonly quotationsToAsk: number;
+  readonly supplierInvoicesDue: number;
+  readonly claimDays: readonly string[];
+}> {
+  const wording = INVOICE_TEXT[language];
+  const { invoices: issued } = await api<{
+    invoices: { id: string; number: string; dueOn: string | null; creditedCents: number }[];
+  }>('admin', 'GET', '/customer-payments');
+  const late = issued.find((invoice) => invoice.creditedCents === 0);
+  if (late === undefined) throw new Error('no issued invoice to pay');
+  await executeSql('late-invoice', [
+    `UPDATE invoices SET issued_on = '${addDays(today, -50)}', due_on = '${addDays(today, -20)}'
+     WHERE id = '${late.id}'`,
+  ]);
+  await api('admin', 'PUT', `/invoices/${late.id}/collection`, {
+    customerKind: 'consumer',
+    disputedSince: null,
+    version: 0,
+  });
+  for (const entry of [
+    { kind: 'payment', happenedOn: addDays(today, -18), amountCents: 250_000, channel: null },
+    { kind: 'reminder', happenedOn: addDays(today, -7), amountCents: null, channel: 'electronic' },
+  ])
+    await api('admin', 'POST', `/invoices/${late.id}/payment-entries`, {
+      id: randomUUID(),
+      ...entry,
+    });
+
+  const { followUps } = await api<{ followUps: { revisionId: string; title: string }[] }>(
+    'admin',
+    'GET',
+    '/quotation-follow-ups',
+  );
+  const waiting = followUps.find((each) => each.title === text.quotation.planTitle);
+  if (waiting === undefined) throw new Error('no quotation without an answer');
+  await api('admin', 'PUT', `/quotation-revisions/${waiting.revisionId}/follow-up`, {
+    validUntil: addDays(today, 9),
+    askAgainOn: today,
+    lostReason: null,
+    version: 0,
+  });
+
+  const { documents, payments } = await api<{
+    documents: { id: string; number: string; openCents: number }[];
+    payments: { paymentId: string; invoiceReference: string | null }[];
+  }>('admin', 'GET', '/supplier-invoices-to-pay');
+  const roofing = documents.find((each) => each.number === 'SYNTH-DAK-0002');
+  const paid = payments.find((each) => each.invoiceReference === 'SYNTH-DAK-0002');
+  if (roofing === undefined || paid === undefined) throw new Error('no roofer invoice to settle');
+  await api('admin', 'POST', `/supplier-invoices/${roofing.id}/settlements`, {
+    id: randomUUID(),
+    paymentId: paid.paymentId,
+    creditNoteId: null,
+    paidOn: null,
+    amountCents: roofing.openCents,
+  });
+
+  await api('admin', 'POST', '/bankruptcy-files', {
+    id: randomUUID(),
+    partyKind: 'customer',
+    partyName: wording.bankruptCustomer,
+    companyNumber: null,
+    judgmentOn: addDays(today, -12),
+    claimBy: addDays(today, 18),
+    court: null,
+    trustee: wording.trustee,
+    enteredOn: null,
+    reference: null,
+    closedOn: null,
+    lines: [
+      {
+        kind: 'work',
+        invoiceId: null,
+        description: wording.bankruptWork,
+        amountCents: 184_000,
+      },
+      {
+        kind: 'material',
+        invoiceId: null,
+        description: wording.bankruptMaterial,
+        amountCents: null,
+      },
+    ],
+  });
+  return api('admin', 'GET', '/office-reminders');
 }
 
 /**
@@ -5310,6 +5408,12 @@ const DATE_COLUMNS = new Set([
   'restored_on',
   'taken_on',
   'until_on',
+  // Quotations to follow up and bankruptcy files (BC69, BC77).
+  'ask_again_on',
+  'claim_by',
+  'disputed_since',
+  'entered_on',
+  'judgment_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -5568,6 +5672,7 @@ async function main(): Promise<void> {
     ).country;
     const agency = await agencyInvoices();
     const billed = await invoices(quoted.codes);
+    const money = await officeMoney();
     const safe = await safety();
     const { recorded: permits, container } = await sitePermits();
     const reminded = await permitReminders(container, papers.van1);
@@ -5952,6 +6057,13 @@ async function main(): Promise<void> {
       ['two hazardous products in Mechelen, one with diisocyanates', products === 2],
       ['two waste removals in Mechelen, one without its receipt', receiptsMissing === 1],
       ['a letter about a van to answer, and one answered', letters === 2],
+      [
+        'one late customer invoice, one quotation to ask about, one overdue supplier invoice and one claim to enter',
+        money.lateInvoices === 1 &&
+          money.quotationsToAsk === 1 &&
+          money.supplierInvoicesDue === 1 &&
+          money.claimDays.length === 1,
+      ],
       [
         'two places next to Mechelen looked at before the work, and one access notice to send',
         condition.places === 2 && condition.notices === 1,

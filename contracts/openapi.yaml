@@ -9197,6 +9197,395 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /customer-payments:
+    get:
+      operationId: listCustomerPayments
+      summary: What customers paid on issued invoices, and the reminders sent (administrators, BC66, ADR 0133).
+      description: >-
+        Issued invoices of the last paymentYears years and older ones that still have an entry, latest first, at most 1 000. The
+        browser works out what is open and how late it is. While the company choice customerPayments is off, enabled is
+        false and the list is empty. Anyone but an administrator gets 404, as for the invoices themselves.
+      responses:
+        '200':
+          description: Whether the company records payments here, and the invoices.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, invoices, truncated]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1 }
+                  invoices:
+                    { type: array, items: { $ref: '#/components/schemas/CollectedInvoice' } }
+                  truncated: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/payment-entries:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addInvoicePaymentEntry
+      summary: Record a payment, a withheld part, a refund or a reminder that was sent (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused. An entry is
+        never changed: remove it and record it again. 409 switched-off while the company choice is off, too-many-records at
+        100 entries. 422 before-invoice for a reminder older than the invoice. Flie receives no money and sends nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/InvoicePaymentFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entry, replayed]
+                properties:
+                  entry: { $ref: '#/components/schemas/InvoicePaymentEntry' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/collection:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveInvoiceCollection
+      summary: Say what kind of customer it is and whether the invoice is disputed (administrators).
+      description: >-
+        Version 0 the first time. 409 stale-version when somebody changed it since, switched-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/InvoiceCollectionFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: What is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invoiceId, customerKind, disputedSince, version]
+                properties:
+                  invoiceId: { type: string, format: uuid }
+                  customerKind: { type: string }
+                  disputedSince: { type: [string, 'null'], format: date }
+                  version: { type: integer, minimum: 1 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoice-payment-entries/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeInvoicePaymentEntry
+      summary: Remove an entry recorded by mistake (administrators).
+      description: >-
+        Also while the company choice is off.
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [removed]
+                properties:
+                  removed: { type: boolean, const: true }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /quotation-follow-ups:
+    get:
+      operationId: listQuotationFollowUps
+      summary: Quotations waiting for an answer or refused, with the days to follow them up (administrators, BC69, ADR 0134).
+      description: >-
+        The newest version of each quotation while it waits for the customer or was refused; an accepted one leaves the list.
+      responses:
+        '200':
+          description: The quotations.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [followUps]
+                properties:
+                  followUps:
+                    { type: array, items: { $ref: '#/components/schemas/QuotationFollowUp' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /quotation-revisions/{id}/follow-up:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveQuotationFollowUp
+      summary: Save until when the price holds, when to ask again and why it was lost (administrators).
+      description: >-
+        Belongs to one version of the quotation. Version 0 the first time; 409 stale-version when somebody changed it since. 422
+        not-refused when a reason is given for a version the customer has not refused. Nothing is sent or refused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/QuotationFollowUpFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: What is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [revisionId, validUntil, askAgainOn, lostReason, version]
+                properties:
+                  revisionId: { type: string, format: uuid }
+                  validUntil: { type: [string, 'null'], format: date }
+                  askAgainOn: { type: [string, 'null'], format: date }
+                  lostReason: { type: [string, 'null'] }
+                  version: { type: integer, minimum: 1 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices-to-pay:
+    get:
+      operationId: listSupplierInvoicesToPay
+      summary: Supplier invoices with what is still open, and what settled them (administrators, BC70, ADR 0135).
+      description: >-
+        openCents is what an invoice still asks, or what a credit note still has to set off. payments are recorded payments with
+        an amount no invoice is linked to yet. Flie pays nothing and prepares no transfer.
+      responses:
+        '200':
+          description: The documents, the links and the payments without one.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [documents, settlements, payments, truncated]
+                properties:
+                  documents:
+                    { type: array, items: { $ref: '#/components/schemas/PayableDocument' } }
+                  settlements:
+                    {
+                      type: array,
+                      items: { $ref: '#/components/schemas/ListedSupplierSettlement' },
+                    }
+                  payments:
+                    { type: array, items: { $ref: '#/components/schemas/UnlinkedSupplierPayment' } }
+                  truncated: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /supplier-invoices/{id}/settlements:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: settleSupplierInvoice
+      summary: Link a recorded payment, a credit note or a day of payment to an invoice (administrators).
+      description: >-
+        Exactly one of paymentId, creditNoteId and paidOn is given (422 one-source). 422 other-company, over-payment,
+        over-credit-note or over-invoice when the link does not fit; 409 already-settled when somebody linked it first. The
+        browser chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/SupplierSettlementFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Linked.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [settlement, replayed]
+                properties:
+                  settlement: { $ref: '#/components/schemas/SupplierSettlement' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /supplier-invoice-settlements/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeSupplierSettlement
+      summary: Undo a link made by mistake (administrators).
+      description: >-
+        The payment, the credit note and the invoice stay.
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [removed]
+                properties:
+                  removed: { type: boolean, const: true }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /bankruptcy-files:
+    get:
+      operationId: listBankruptcyFiles
+      summary: Files for a claim in a bankruptcy (administrators, BC77, ADR 0136).
+      description: >-
+        Open files first. Each reading that returns a file is audited (bankruptcy-files.viewed). While the company choice
+        bankruptcyFiles is off, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: Whether the company keeps files here, and the files.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, files]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1 }
+                  files: { type: array, items: { $ref: '#/components/schemas/BankruptcyFile' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addBankruptcyFile
+      summary: Start a file (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200, other fields 409 mutation-reused. 409 switched-off
+        while the company choice is off, too-many-records at 500 files. Flie enters no claim and works out no last day.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/BankruptcyFileFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Started.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [file, replayed]
+                properties:
+                  file: { $ref: '#/components/schemas/BankruptcyFile' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /bankruptcy-files/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateBankruptcyFile
+      summary: Change a file against the version read (administrators).
+      description: >-
+        409 stale-version when somebody changed it since, switched-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/BankruptcyFileFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored file.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [file]
+                properties:
+                  file: { $ref: '#/components/schemas/BankruptcyFile' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeBankruptcyFile
+      summary: Remove a file (administrators).
+      description: >-
+        Also while the company choice is off; the audit keeps that it was there.
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [removed]
+                properties:
+                  removed: { type: boolean, const: true }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /office-reminders:
+    get:
+      operationId: readOfficeReminders
+      summary: Counts for the Overview about money in and out (administrators, ADRs 0133 to 0136).
+      description: >-
+        Counts and days only: no customer, supplier or amount. What belongs to a company choice that is off is 0 or empty.
+      responses:
+        '200':
+          description: The counts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [lateInvoices, quotationsToAsk, supplierInvoicesDue, claimDays]
+                properties:
+                  lateInvoices: { type: integer, minimum: 0 }
+                  quotationsToAsk: { type: integer, minimum: 0 }
+                  supplierInvoicesDue: { type: integer, minimum: 0 }
+                  claimDays: { type: array, items: { type: string, format: date } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:
     get:
       operationId: listVehicleLetters
@@ -10244,7 +10633,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, customerPayments, bankruptcyFiles, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -10333,6 +10722,8 @@ paths:
                 chainCheck: { type: boolean }
                 maintenanceRegister: { type: boolean }
                 energyEvidence: { type: boolean }
+                customerPayments: { type: boolean }
+                bankruptcyFiles: { type: boolean }
                 sickPaySize: { type: [string, 'null'], enum: [below-20, 20-or-more, null] }
                 sickPaySizeOn: { type: [string, 'null'], format: date }
                 sickPayOffice: { type: [string, 'null'], maxLength: 120 }
@@ -14242,6 +14633,252 @@ components:
             description: Required unless the outcome is open.,
           }
         closedOn: { type: [string, 'null'], format: date, description: Only on a contested letter. }
+    InvoicePaymentFields:
+      type: object
+      required: [kind, happenedOn]
+      properties:
+        kind:
+          {
+            type: string,
+            enum: [payment, withheld, refund, reminder],
+            description: 'withheld: the part the customer paid to RSZ or the tax service.',
+          }
+        happenedOn: { type: string, format: date, description: Not after today. }
+        amountCents:
+          {
+            type: [integer, 'null'],
+            minimum: 1,
+            maximum: 100000000000,
+            description: Always positive; null for a reminder.,
+          }
+        channel:
+          {
+            type: [string, 'null'],
+            enum: [post, electronic, null],
+            description: How a reminder was sent; null for money.,
+          }
+    InvoicePaymentEntry:
+      allOf:
+        - $ref: '#/components/schemas/InvoicePaymentFields'
+        - type: object
+          required: [id, invoiceId, recordedAt]
+          properties:
+            id: { type: string, format: uuid }
+            invoiceId: { type: string, format: uuid }
+            recordedAt: { type: string, format: date-time }
+    InvoiceCollectionFields:
+      type: object
+      required: [customerKind]
+      properties:
+        customerKind: { type: string, enum: [unknown, consumer, business, authority] }
+        disputedSince: { type: [string, 'null'], format: date }
+    CollectedInvoice:
+      type: object
+      required:
+        [
+          id,
+          number,
+          projectLabel,
+          billToName,
+          billToAddress,
+          billToVatNumber,
+          customerReference,
+          issuedOn,
+          dueOn,
+          grossCents,
+          creditedCents,
+          sellerName,
+          sellerAddress,
+          sellerVatNumber,
+          sellerBankAccount,
+          customerKind,
+          disputedSince,
+          version,
+          entries,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        number: { type: string }
+        projectLabel: { type: string }
+        billToName: { type: string }
+        billToAddress: { type: string }
+        billToVatNumber: { type: [string, 'null'] }
+        customerReference: { type: [string, 'null'] }
+        issuedOn: { type: string, format: date }
+        dueOn: { type: [string, 'null'], format: date }
+        grossCents: { type: integer }
+        creditedCents:
+          { type: integer, minimum: 0, description: What issued credit notes took off. }
+        sellerName: { type: string }
+        sellerAddress: { type: string }
+        sellerVatNumber: { type: [string, 'null'] }
+        sellerBankAccount: { type: [string, 'null'] }
+        customerKind: { type: string, enum: [unknown, consumer, business, authority] }
+        disputedSince: { type: [string, 'null'], format: date }
+        version: { type: integer, minimum: 0 }
+        entries: { type: array, items: { $ref: '#/components/schemas/InvoicePaymentEntry' } }
+    QuotationFollowUpFields:
+      type: object
+      properties:
+        validUntil: { type: [string, 'null'], format: date }
+        askAgainOn: { type: [string, 'null'], format: date }
+        lostReason:
+          {
+            type: [string, 'null'],
+            enum: [price, timing, other-contractor, postponed, cancelled, no-answer, other, null],
+            description: Only on a refused version.,
+          }
+    QuotationFollowUp:
+      allOf:
+        - $ref: '#/components/schemas/QuotationFollowUpFields'
+        - type: object
+          required:
+            [
+              revisionId,
+              quotationId,
+              projectLabel,
+              title,
+              number,
+              state,
+              sentAt,
+              decidedAt,
+              grossCents,
+              version,
+            ]
+          properties:
+            revisionId: { type: string, format: uuid }
+            quotationId: { type: string, format: uuid }
+            projectLabel: { type: string }
+            title: { type: string }
+            number: { type: integer }
+            state: { type: string, enum: [in-review, rejected] }
+            sentAt: { type: string, format: date-time }
+            decidedAt: { type: [string, 'null'], format: date-time }
+            grossCents: { type: integer }
+            version: { type: integer, minimum: 0 }
+    SupplierSettlementFields:
+      type: object
+      required: [amountCents]
+      properties:
+        paymentId: { type: [string, 'null'], format: uuid }
+        creditNoteId: { type: [string, 'null'], format: uuid }
+        paidOn: { type: [string, 'null'], format: date }
+        amountCents:
+          {
+            type: integer,
+            minimum: 1,
+            maximum: 20000000000,
+            description: 'With VAT, what was withheld included.',
+          }
+    SupplierSettlement:
+      allOf:
+        - $ref: '#/components/schemas/SupplierSettlementFields'
+        - type: object
+          required: [id, invoiceId, recordedAt]
+          properties:
+            id: { type: string, format: uuid }
+            invoiceId: { type: string, format: uuid }
+            recordedAt: { type: string, format: date-time }
+    ListedSupplierSettlement:
+      allOf:
+        - $ref: '#/components/schemas/SupplierSettlement'
+        - type: object
+          required: [on, cancelled]
+          properties:
+            on:
+              {
+                type: string,
+                format: date,
+                description: 'The day of the payment or credit note, or the typed day.',
+              }
+            cancelled:
+              { type: boolean, description: True once the payment was corrected to 'not made'. }
+    PayableDocument:
+      type: object
+      required:
+        [
+          id,
+          kind,
+          companyNumber,
+          supplierName,
+          number,
+          issuedOn,
+          dueOn,
+          projectId,
+          netCents,
+          vatCents,
+          openCents,
+          approval,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [invoice, credit-note] }
+        companyNumber: { type: string }
+        supplierName: { type: string }
+        number: { type: string }
+        issuedOn: { type: string, format: date }
+        dueOn: { type: [string, 'null'], format: date }
+        projectId: { type: [string, 'null'], format: uuid }
+        netCents: { type: integer }
+        vatCents: { type: integer }
+        openCents: { type: integer, minimum: 0 }
+        approval:
+          {
+            type: [string, 'null'],
+            enum: [open, approved, null],
+            description: Null without an order.,
+          }
+    UnlinkedSupplierPayment:
+      type: object
+      required: [paymentId, companyNumber, paidOn, invoiceReference, totalCents, leftCents]
+      properties:
+        paymentId: { type: string, format: uuid }
+        companyNumber: { type: string }
+        paidOn: { type: string, format: date }
+        invoiceReference: { type: [string, 'null'] }
+        totalCents: { type: integer }
+        leftCents: { type: integer, minimum: 0 }
+    BankruptcyClaimLine:
+      type: object
+      required: [kind, description]
+      properties:
+        kind: { type: string, enum: [invoice, work, material, other] }
+        invoiceId:
+          {
+            type: [string, 'null'],
+            format: uuid,
+            description: An issued invoice; only on an invoice line.,
+          }
+        description: { type: string, minLength: 1, maxLength: 200 }
+        amountCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000000 }
+    BankruptcyFileFields:
+      type: object
+      required: [partyKind, partyName, judgmentOn, lines]
+      properties:
+        partyKind: { type: string, enum: [customer, subcontractor] }
+        partyName: { type: string, minLength: 1, maxLength: 160 }
+        companyNumber: { type: [string, 'null'] }
+        judgmentOn: { type: string, format: date }
+        claimBy: { type: [string, 'null'], format: date, description: Typed from the judgment. }
+        court: { type: [string, 'null'], maxLength: 120 }
+        trustee: { type: [string, 'null'], maxLength: 200 }
+        enteredOn: { type: [string, 'null'], format: date }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        closedOn: { type: [string, 'null'], format: date }
+        lines:
+          {
+            type: array,
+            maxItems: 100,
+            items: { $ref: '#/components/schemas/BankruptcyClaimLine' },
+          }
+    BankruptcyFile:
+      allOf:
+        - $ref: '#/components/schemas/BankruptcyFileFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
     VehicleLetter:
       allOf:
         - $ref: '#/components/schemas/VehicleLetterFields'
@@ -15206,6 +15843,8 @@ components:
           asbestosCheck,
           maintenanceRegister,
           energyEvidence,
+          customerPayments,
+          bankruptcyFiles,
           sickPaySize,
           sickPaySizeOn,
           sickPayOffice,
@@ -15461,6 +16100,16 @@ components:
           description: >-
             Whether administrators collect, per project, what counts for the energy performance declaration (BC62,
             ADR 0117). False by default; switching it off hides it and deletes nothing.
+        customerPayments:
+          type: boolean
+          description: >-
+            Whether administrators record what customers paid and which reminders were sent (BC66, ADR 0133). False by
+            default; switching it off hides it and deletes nothing. Kept as many years as paymentYears.
+        bankruptcyFiles:
+          type: boolean
+          description: >-
+            Whether administrators keep a file for the claim when a customer or subcontractor goes bankrupt (BC77, ADR
+            0136). False by default; switching it off hides it and deletes nothing.
         sickPaySize:
           type: [string, 'null']
           enum: [below-20, 20-or-more, null]
@@ -15536,6 +16185,8 @@ components:
               privacyLog,
               maintenanceRegister,
               energyEvidence,
+              customerPayments,
+              bankruptcyFiles,
               sickPay,
               partTime,
               teamWork,
@@ -15562,6 +16213,8 @@ components:
             privacyLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             maintenanceRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
             energyEvidence: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            customerPayments: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            bankruptcyFiles: { $ref: '#/components/schemas/CompanyChoiceChange' }
             sickPay: { $ref: '#/components/schemas/CompanyChoiceChange' }
             partTime: { $ref: '#/components/schemas/CompanyChoiceChange' }
             teamWork: { $ref: '#/components/schemas/CompanyChoiceChange' }

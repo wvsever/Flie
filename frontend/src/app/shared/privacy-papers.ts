@@ -64,10 +64,13 @@ function groupsPresent(settings: PrivacySettings): Set<Group> {
   if (
     settings['holds.customers'] === true ||
     settings['holds.signatures'] === true ||
+    settings['choice.customerPayments'] === true ||
+    settings['choice.bankruptcyFiles'] === true ||
     settings['choice.workerSignature'] === true
   )
     present.add('customers');
-  if (settings['holds.counterparties'] === true) present.add('traders');
+  if (settings['holds.counterparties'] === true || settings['choice.bankruptcyFiles'] === true)
+    present.add('traders');
   return present;
 }
 

@@ -1,0 +1,62 @@
+/**
+ * What the Overview reminds the office of about money (BC66, BC69, BC70 and BC77; ADRs 0133 to
+ * 0136): counts and days only, never a customer, a supplier or an amount. One call to the database
+ * for all four, so the Overview stays cheap. Anyone but an administrator is refused.
+ */
+import type { LocalDate } from '../domain/dates';
+import { hasPermission } from '../domain/roles';
+import { addDays } from '../domain/timesheets';
+import { checkCutoffDay } from '../domain/withholding-checks';
+import { currentChoices, type CompanyChoicesDeps } from './company-choices';
+import type { Actor } from './identity-ports';
+import { fail, ok, type Result } from './result';
+import { today, type SiteDeps } from './sites';
+
+/** How many days ahead a supplier invoice or a claim is announced. */
+export const DUE_WITHIN_DAYS = 7;
+export const CLAIM_WITHIN_DAYS = 30;
+
+export interface OfficeReminders {
+  /** Customer invoices past their due day, still open and not disputed; 0 while that is off. */
+  readonly lateInvoices: number;
+  /** Quotations waiting for an answer whose day to ask again has come. */
+  readonly quotationsToAsk: number;
+  /** Supplier invoices still open and due within a week, or overdue. */
+  readonly supplierInvoicesDue: number;
+  /** The last days to enter a claim, for open files without one entered; none while that is off. */
+  readonly claimDays: readonly LocalDate[];
+}
+
+export interface OfficeReminderStore {
+  read(days: {
+    readonly today: LocalDate;
+    /** Customer invoices issued before this day are no longer followed. */
+    readonly invoicesSince: LocalDate;
+    readonly dueUntil: LocalDate;
+    readonly claimsUntil: LocalDate;
+  }): Promise<OfficeReminders>;
+}
+
+export interface OfficeReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
+  readonly officeReminders: OfficeReminderStore;
+}
+
+export async function readOfficeReminders(
+  deps: OfficeReminderDeps,
+  actor: Actor | null,
+): Promise<Result<OfficeReminders>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'invoices:manage')) return fail({ kind: 'forbidden' });
+  const [choices, day] = await Promise.all([currentChoices(deps.choices), today(deps)]);
+  const found = await deps.officeReminders.read({
+    today: day,
+    invoicesSince: checkCutoffDay(day, choices.paymentYears),
+    dueUntil: addDays(day, DUE_WITHIN_DAYS),
+    claimsUntil: addDays(day, CLAIM_WITHIN_DAYS),
+  });
+  return ok({
+    ...found,
+    lateInvoices: choices.customerPayments ? found.lateInvoices : 0,
+    claimDays: choices.bankruptcyFiles ? found.claimDays : [],
+  });
+}

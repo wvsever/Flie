@@ -78,6 +78,8 @@ describe('company choices', () => {
       chainCheck: false,
       maintenanceRegister: false,
       energyEvidence: false,
+      customerPayments: false,
+      bankruptcyFiles: false,
       sickPaySize: null,
       sickPaySizeOn: null,
       sickPayOffice: null,

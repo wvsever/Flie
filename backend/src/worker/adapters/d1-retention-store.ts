@@ -96,6 +96,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'condition-round': 'SELECT 1 FROM condition_rounds r WHERE r.id = a.resource_id',
   'access-notice': 'SELECT 1 FROM site_access_notices r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
+  'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'purchase-request': 'SELECT 1 FROM purchase_requests r WHERE r.id = a.resource_id',
   'purchase-order': 'SELECT 1 FROM purchase_orders r WHERE r.id = a.resource_id',
@@ -1675,7 +1676,14 @@ export class D1RetentionStore implements RetentionStore {
       .all<{ payment_id: string }>();
     if (old.results.length === 0) return { payments: 0, entries: 0, auditEvents: 0 };
     const ids = JSON.stringify(old.results.map((row) => row.payment_id));
-    const [auditEvents, entries] = await this.db.batch([
+    const [, auditEvents, entries] = await this.db.batch([
+      // Which supplier invoices they settled (BC70, ADR 0135).
+      this.db
+        .prepare(
+          `DELETE FROM supplier_invoice_settlements
+           WHERE payment_id IN (SELECT value FROM json_each(?))`,
+        )
+        .bind(ids),
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'counterparty-payment'
@@ -1707,8 +1715,23 @@ export class D1RetentionStore implements RetentionStore {
     const matches = ['supplier_invoice_order_lines', 'supplier_invoice_orders'].map((table) =>
       this.db.prepare(`DELETE FROM ${table} WHERE invoice_id IN (${old})`).bind(beforeDay, limit),
     );
-    const [, , auditEvents, invoices] = await this.db.batch([
+    // Customers' payments go once the invoice and its last entry are that old (BC66, ADR 0133), and
+    // a bankruptcy file once it was closed before it (BC77, ADR 0136): the same years and the same
+    // call, as a run may make fewer than 50 to D1.
+    const paid = `SELECT i.id FROM invoices i WHERE i.issued_on < ?1
+      AND (EXISTS (SELECT 1 FROM invoice_payment_entries e WHERE e.invoice_id = i.id)
+        OR EXISTS (SELECT 1 FROM invoice_collections c WHERE c.invoice_id = i.id))
+      AND NOT EXISTS (SELECT 1 FROM invoice_payment_entries e
+        WHERE e.invoice_id = i.id AND e.happened_on >= ?1)
+      ORDER BY i.issued_on, i.id LIMIT ?2`;
+    const closed = `SELECT b.id FROM bankruptcy_files b WHERE b.closed_on < ?1
+      ORDER BY b.closed_on, b.id LIMIT ?2`;
+    const statement = (sql: string): D1PreparedStatement =>
+      this.db.prepare(sql).bind(beforeDay, limit);
+    const [, , , auditEvents, invoices, , entries, , , files] = await this.db.batch([
       ...matches,
+      statement(`DELETE FROM supplier_invoice_settlements
+        WHERE invoice_id IN (${old}) OR credit_note_id IN (${old})`),
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'supplier-invoice'
@@ -1716,8 +1739,20 @@ export class D1RetentionStore implements RetentionStore {
         )
         .bind(beforeDay, limit),
       this.db.prepare(`DELETE FROM supplier_invoices WHERE id IN (${old})`).bind(beforeDay, limit),
+      // What was said about the invoice first: it is found by its entries.
+      statement(`DELETE FROM invoice_collections WHERE invoice_id IN (${paid})`),
+      statement(`DELETE FROM invoice_payment_entries WHERE invoice_id IN (${paid})`),
+      statement(`DELETE FROM audit_events
+        WHERE resource_type = 'bankruptcy-file' AND resource_id IN (${closed})`),
+      statement(`DELETE FROM bankruptcy_lines WHERE file_id IN (${closed})`),
+      statement(`DELETE FROM bankruptcy_files WHERE id IN (${closed})`),
     ]);
-    return { invoices: changes(invoices), auditEvents: changes(auditEvents) };
+    return {
+      invoices: changes(invoices),
+      auditEvents: changes(auditEvents),
+      customerPaymentEntries: changes(entries),
+      bankruptcyFiles: changes(files),
+    };
   }
 
   async deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents> {

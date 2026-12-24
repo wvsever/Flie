@@ -1,0 +1,249 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
+import { addDays } from '../../src/domain/timesheets';
+import worker from '../../src/worker/index';
+import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
+
+// BC70, ADR 0135: what settled a supplier's invoice. Synthetic companies and amounts.
+const ROOFER = '0876543270';
+const ELECTRICIAN = '0102030439';
+const today = localDateIn(new Date(), 'Europe/Brussels');
+
+let admin = '';
+let sequence = 0;
+beforeEach(async () => {
+  await resetDatabase();
+  admin = await signIn(DEMO.admin);
+  sequence = 0;
+});
+
+async function document(over: Record<string, unknown> = {}): Promise<string> {
+  const id = crypto.randomUUID();
+  sequence += 1;
+  const saved = await call('/api/v1/supplier-invoices', {
+    method: 'POST',
+    cookie: admin,
+    body: {
+      id,
+      kind: 'invoice',
+      companyNumber: ROOFER,
+      supplierName: 'Roofing Example (synthetic)',
+      number: `SYNTH-${String(sequence)}`,
+      issuedOn: addDays(today, -30),
+      dueOn: today,
+      netCents: 100_000,
+      vatCents: 0,
+      ...over,
+    },
+  });
+  expect(saved.status, await saved.clone().text()).toBe(201);
+  return id;
+}
+async function payment(over: Record<string, unknown> = {}): Promise<string> {
+  const id = crypto.randomUUID();
+  const saved = await call('/api/v1/counterparty-payments', {
+    method: 'POST',
+    cookie: admin,
+    body: { id, companyNumber: ROOFER, paidOn: today, amountCents: 100_000, ...over },
+  });
+  expect(saved.status, await saved.clone().text()).toBe(201);
+  return id;
+}
+const link = (over: Record<string, unknown>) => ({
+  id: crypto.randomUUID(),
+  paymentId: null,
+  creditNoteId: null,
+  paidOn: null,
+  amountCents: 100_000,
+  ...over,
+});
+const settle = (invoiceId: string, body: unknown, cookie: string | null = admin) =>
+  call(`/api/v1/supplier-invoices/${invoiceId}/settlements`, { method: 'POST', cookie, body });
+const remove = (id: string, cookie: string | null = admin) =>
+  call(`/api/v1/supplier-invoice-settlements/${id}`, { method: 'DELETE', cookie });
+interface ToPay {
+  documents: { id: string; openCents: number }[];
+  settlements: { id: string; on: string; cancelled: boolean }[];
+  payments: { paymentId: string; totalCents: number; leftCents: number }[];
+  truncated: boolean;
+}
+const list = async () =>
+  json<ToPay>(await call('/api/v1/supplier-invoices-to-pay', { cookie: admin }));
+const open = async (): Promise<Record<string, number>> =>
+  Object.fromEntries((await list()).documents.map((row) => [row.id, row.openCents]));
+const due = async () =>
+  (
+    await json<{ supplierInvoicesDue: number }>(
+      await call('/api/v1/office-reminders', { cookie: admin }),
+    )
+  ).supplierInvoicesDue;
+const reasonOf = async (response: Response): Promise<unknown[]> => {
+  const problem = await json<{ field?: string; reason?: string }>(response);
+  return [response.status, problem.field, problem.reason];
+};
+
+describe('what settled a supplier invoice', () => {
+  it('links one payment to two invoices, in parts, and no more than there is', async () => {
+    const [first, second] = [await document(), await document()];
+    const paid = await payment({ amountCents: 150_000 });
+    expect((await list()).payments).toMatchObject([
+      { paymentId: paid, totalCents: 150_000, leftCents: 150_000 },
+    ]);
+    const one = link({ paymentId: paid });
+    expect((await settle(first, one)).status).toBe(201);
+    expect((await settle(first, one)).status).toBe(200);
+    expect(await reasonOf(await settle(first, { ...one, amountCents: 1 }))).toEqual([
+      409,
+      undefined,
+      'mutation-reused',
+    ]);
+    expect(await reasonOf(await settle(second, link({ paymentId: paid })))).toEqual([
+      422,
+      'amountCents',
+      'over-payment',
+    ]);
+    expect(await reasonOf(await settle(first, link({ paidOn: today, amountCents: 1 })))).toEqual([
+      422,
+      'amountCents',
+      'over-invoice',
+    ]);
+    expect((await settle(second, link({ paymentId: paid, amountCents: 50_000 }))).status).toBe(201);
+    expect(await open()).toEqual({ [first]: 0, [second]: 50_000 });
+    expect((await list()).payments).toEqual([]);
+    expect(await due()).toBe(1);
+    expect((await settle(second, link({ paidOn: today, amountCents: 50_000 }))).status).toBe(201);
+    expect(await due()).toBe(0);
+
+    expect((await remove(one.id)).status).toBe(200);
+    expect((await remove(one.id)).status).toBe(404);
+    expect((await open())[first]).toBe(100_000);
+    const audit = await env.DB.prepare(
+      "SELECT action, metadata FROM audit_events WHERE action LIKE 'supplier-invoice.settle%' ORDER BY rowid",
+    ).all<{ action: string; metadata: string }>();
+    expect(audit.results.map((row) => `${row.action} ${row.metadata}`)).toEqual([
+      'supplier-invoice.settled {"by":"payment"}',
+      'supplier-invoice.settled {"by":"payment"}',
+      'supplier-invoice.settled {"by":"day"}',
+      'supplier-invoice.settlement-removed {"by":"payment"}',
+    ]);
+  });
+
+  it('counts what was withheld with the payment', async () => {
+    const id = await document();
+    const paid = await payment({
+      amountCents: 65_000,
+      withheld: { rszCents: 35_000, taxCents: 0, rsvzCents: 0 },
+    });
+    expect((await settle(id, link({ paymentId: paid }))).status).toBe(201);
+    expect(await open()).toEqual({ [id]: 0 });
+  });
+
+  it('opens the invoice again when its payment turns out not to be made', async () => {
+    const id = await document();
+    const paid = await payment();
+    await settle(id, link({ paymentId: paid }));
+    const undone = await call('/api/v1/counterparty-payments', {
+      method: 'POST',
+      cookie: admin,
+      body: {
+        id: crypto.randomUUID(),
+        companyNumber: ROOFER,
+        paidOn: today,
+        amountCents: 0,
+        corrects: { paymentId: paid, revision: 1 },
+      },
+    });
+    expect(undone.status).toBe(201);
+    expect(await open()).toEqual({ [id]: 100_000 });
+    expect((await list()).settlements).toMatchObject([{ cancelled: true, on: today }]);
+  });
+
+  it('sets off a credit note of the same supplier once', async () => {
+    const id = await document();
+    const note = await document({ kind: 'credit-note', netCents: 30_000, dueOn: null });
+    expect(await reasonOf(await settle(id, link({ creditNoteId: note })))).toEqual([
+      422,
+      'amountCents',
+      'over-credit-note',
+    ]);
+    expect((await settle(id, link({ creditNoteId: note, amountCents: 30_000 }))).status).toBe(201);
+    expect(await open()).toEqual({ [id]: 70_000, [note]: 0 });
+    // Nothing settles a credit note itself.
+    expect((await settle(note, link({ paidOn: today }))).status).toBe(404);
+  });
+
+  it('refuses what cannot be right', async () => {
+    const id = await document();
+    const elsewhere = await payment({ companyNumber: ELECTRICIAN });
+    const otherNote = await document({ kind: 'credit-note', companyNumber: ELECTRICIAN });
+    for (const [change, field, reason] of [
+      [{}, 'paymentId', 'one-source'],
+      [{ paidOn: today, paymentId: elsewhere }, 'paymentId', 'one-source'],
+      [{ paidOn: addDays(today, 1) }, 'paidOn', 'future'],
+      [{ paidOn: 'soon' }, 'paidOn', 'date'],
+      [{ paidOn: today, amountCents: 0 }, 'amountCents', 'range'],
+      [{ paidOn: today, id: 'x' }, 'id', 'uuid'],
+      [{ paymentId: elsewhere }, 'paymentId', 'other-company'],
+      [{ paymentId: crypto.randomUUID() }, 'paymentId', 'unknown'],
+      [{ creditNoteId: otherNote }, 'creditNoteId', 'other-company'],
+      [{ creditNoteId: id }, 'creditNoteId', 'unknown'],
+    ] as const)
+      expect(await reasonOf(await settle(id, link(change)))).toEqual([422, field, reason]);
+    expect((await settle(crypto.randomUUID(), link({ paidOn: today }))).status).toBe(404);
+  });
+
+  it('refuses supervisors, workers and visitors', async () => {
+    const id = await document();
+    const one = link({ paidOn: today });
+    await settle(id, one);
+    for (const [cookie, status] of [
+      [await signIn(DEMO.supervisor), 403],
+      [await signIn(DEMO.employee), 403],
+      [null, 401],
+    ] as const) {
+      expect((await call('/api/v1/supplier-invoices-to-pay', { cookie })).status).toBe(status);
+      expect((await settle(id, link({ paidOn: today }), cookie)).status).toBe(status);
+      expect((await remove(one.id, cookie)).status).toBe(status);
+    }
+  });
+
+  it('goes with the invoice, the company’s payments and the years for payments', async () => {
+    const count = async () =>
+      (
+        await env.DB.prepare('SELECT count(*) AS n FROM supplier_invoice_settlements').first<{
+          n: number;
+        }>()
+      )?.n;
+    const id = await document();
+    const paid = await payment();
+    await settle(id, link({ paymentId: paid }));
+    const deleted = await call('/api/v1/counterparty-payment-deletions', {
+      method: 'POST',
+      cookie: admin,
+      body: { companyNumber: ROOFER },
+    });
+    expect(deleted.status).toBe(200);
+    expect(await count()).toBe(0);
+    expect(await open()).toEqual({ [id]: 100_000 });
+
+    await settle(id, link({ paidOn: today }));
+    expect(
+      (await call(`/api/v1/supplier-invoices/${id}`, { method: 'DELETE', cookie: admin })).status,
+    ).toBe(200);
+    expect(await count()).toBe(0);
+
+    const past = `${String(Number(today.slice(0, 4)) - 9)}-06-01`;
+    const old = await document({ issuedOn: past, dueOn: null });
+    const oldPayment = await payment();
+    await settle(old, link({ paymentId: oldPayment, amountCents: 60_000 }));
+    const recent = await document();
+    await settle(recent, link({ paymentId: oldPayment, amountCents: 40_000 }));
+    await worker.scheduled(
+      { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+      workerEnv(),
+    );
+    expect(await open()).toEqual({ [recent]: 60_000 });
+    expect(await count()).toBe(1);
+  });
+});

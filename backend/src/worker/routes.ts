@@ -76,6 +76,15 @@ export type RouteId =
   | 'agencyInvoiceLine.decide'
   | 'invoices.list'
   | 'invoices.create'
+  | 'customerPayments.list'
+  | 'customerPayments.addEntry'
+  | 'customerPayments.saveCollection'
+  | 'customerPaymentEntry.remove'
+  | 'bankruptcyFiles.list'
+  | 'bankruptcyFiles.add'
+  | 'bankruptcyFile.update'
+  | 'bankruptcyFile.remove'
+  | 'officeReminders.read'
   | 'invoice.premiumSheet.get'
   | 'invoice.premiumSheet.save'
   | 'invoice.premiumStatements.issue'
@@ -420,6 +429,8 @@ export type RouteId =
   | 'quotation.revisions.create'
   // Private-customer contract checks and the ten-year insurance (BC24, ADR 0087).
   | 'tenders.list'
+  | 'quotationFollowUps.list'
+  | 'quotationRevision.followUp'
   | 'quotation.tender.get'
   | 'quotation.tender.save'
   | 'quotation.tender.remove'
@@ -454,6 +465,9 @@ export type RouteId =
   // Invoices received from suppliers (BC38, ADR 0080).
   | 'supplierInvoices.list'
   | 'supplierInvoices.record'
+  | 'supplierInvoices.toPay'
+  | 'supplierInvoice.settle'
+  | 'supplierInvoiceSettlement.remove'
   | 'supplierInvoice.link'
   | 'supplierInvoice.remove'
   | 'supplierInvoice.order'
@@ -665,6 +679,25 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
   { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },
   { path: '/invoice-settings', methods: { PUT: 'invoiceSettings.save' } },
+  // What customers paid and the reminders sent, a company choice (BC66, ADR 0133).
+  { path: '/customer-payments', methods: { GET: 'customerPayments.list' } },
+  {
+    path: '/invoices/:id/payment-entries',
+    methods: { POST: 'customerPayments.addEntry' },
+  },
+  { path: '/invoices/:id/collection', methods: { PUT: 'customerPayments.saveCollection' } },
+  { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
+  // Files for a claim in a bankruptcy, a company choice (BC77, ADR 0136).
+  {
+    path: '/bankruptcy-files',
+    methods: { GET: 'bankruptcyFiles.list', POST: 'bankruptcyFiles.add' },
+  },
+  {
+    path: '/bankruptcy-files/:id',
+    methods: { PUT: 'bankruptcyFile.update', DELETE: 'bankruptcyFile.remove' },
+  },
+  // Counts for the Overview about invoices, quotations and claims (ADRs 0133 to 0136).
+  { path: '/office-reminders', methods: { GET: 'officeReminders.read' } },
   { path: '/safety', methods: { GET: 'safety.get' } },
   { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
   { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },
@@ -991,6 +1024,9 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/quotation-revisions/:id', methods: { PUT: 'quotationRevision.save' } },
   { path: '/quotation-revisions/:id/state', methods: { PUT: 'quotationRevision.move' } },
+  // Following up a quotation without an answer (BC69, ADR 0134).
+  { path: '/quotation-follow-ups', methods: { GET: 'quotationFollowUps.list' } },
+  { path: '/quotation-revisions/:id/follow-up', methods: { PUT: 'quotationRevision.followUp' } },
   // Lending notes (BC26, ADR 0047 amendment): administrators only.
   { path: '/lending-notes', methods: { GET: 'lendingNotes.list', POST: 'lendingNotes.create' } },
   {
@@ -1238,6 +1274,13 @@ const ROUTES: readonly RouteDefinition[] = [
     },
   },
   { path: '/supplier-invoices/:id/approval', methods: { POST: 'supplierInvoice.decide' } },
+  // What is still to pay, and which payment settled which document (BC70, ADR 0135).
+  { path: '/supplier-invoices-to-pay', methods: { GET: 'supplierInvoices.toPay' } },
+  { path: '/supplier-invoices/:id/settlements', methods: { POST: 'supplierInvoice.settle' } },
+  {
+    path: '/supplier-invoice-settlements/:id',
+    methods: { DELETE: 'supplierInvoiceSettlement.remove' },
+  },
   // Expense receipts by photo (BC14, ADR 0037).
   {
     path: '/expense-receipts',
