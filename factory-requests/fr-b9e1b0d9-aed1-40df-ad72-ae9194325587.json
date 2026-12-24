@@ -1,0 +1,944 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-b9e1b0d9-aed1-40df-ad72-ae9194325587",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2395,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-23bb58ac643b8e3ea038bcfc",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+      "startedAt": "2026-12-24T23:00:18Z",
+      "completedAt": "2026-12-24T23:10:35Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "brussels-renovation-premiums-decree-2022",
+          "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3"
+        },
+        {
+          "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+          "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef"
+        }
+      ],
+      "assigned": [
+        "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+        "lk-992bb2c9-4ef6-432d-9849-4465359667d6"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+          "inputSha256": "120c40b88827a30601d9510bf12212cff7567ca07779cacb81fd47a09a82c5fb",
+          "outputSha256": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "successorIds": [
+            "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+            "lk-3b55890d-21e2-4d93-9178-207fb56cc615"
+          ],
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus claude-w25-rev-a f1] The record joins two independently amendable rules with different actors: art. 12, \u00a7 1 (the applicant's admissibility conditions for filing: online form, complete art. 13 file, competent administration, within twelve months of the final-settlement invoice) and art. 16 (the administration's ninety-day decision period, the ninety-day completion period with a thirty-day extension on request, suspension and inadmissibility).",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "proposedCorrection": "Split into (1) art. 12, \u00a7 1: the applicant files on pain of inadmissibility via the online form, with a complete file under art. 13, with the competent administration, within twelve months of the invoice date containing the final settlement; and (2) art. 16: the administration notifies its decision within ninety days of receipt; an incomplete file is completed within ninety days (extendable by thirty days on request before expiry), the decision period is suspended meanwhile, otherwise the application is declared inadmissible.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted; rev-b passed the record without addressing atomicity, and the binding text supports rev-a: art. 12, \u00a7 1 (chapter V, section 1 'Indiening van de aanvraag') sets the applicant's filing conditions on pain of inadmissibility, while art. 16 (section 3 'Behandeling van de aanvraag') sets the administration's ninety-day decision period and the completion procedure for an incomplete file; the actors and triggers differ and each article can be amended alone. Split into lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a (art. 12, \u00a7 1, with the art. 13 last-paragraph rule that a file lacking only the income elements of 2\u00b0, c) and 3\u00b0, d) is deemed complete) and lk-3b55890d-21e2-4d93-9178-207fb56cc615 (art. 16, now also quoting the suspension sentence of \u00a7 2, third paragraph). The original is marked SPLIT and keeps its text; its formal review is set to null because the added limitation changes its digest.",
+              "resolutionEvidence": [
+                "e1",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8",
+                "p-b199b9e9b730f60da1ad9d9d",
+                "p-0e29c3f7fb9eea31432ed2f8",
+                "p-38995dfabb56c1b9aa0070b3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b199b9e9b730f60da1ad9d9d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b615a1f53346bd45a10ce8a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-38995dfabb56c1b9aa0070b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d7e8b69c236978988e8886e9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b0e5b2721f2481c544cd412b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Brussels government decree of 31 March 2022, art. 10, \u00a7 3 (income categories), referred to by art. 13, last paragraph: not read.",
+            "Whether the RENOLUTION scheme still accepts applications: no archived source says so."
+          ],
+          "notes": "Arts. 12 to 17 read in the archived Justel text (the extraction renders \u00a7 and \u00b0 as U+FFFD; quotations avoid those characters). No typed edge in the corpus targets this record. Successors carry review null and no secondOpinions."
+        },
+        {
+          "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+          "inputSha256": "ca3e31be8776e99bfacfee25295268dce868552af2b9b2c5fbe46d689fb37369",
+          "outputSha256": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-a f1] The record presents itself as the full set of cavity-wall rules and minimum file content but omits binding parts of art. 2, 2\u00b0: point d) (lambda values used are determined per NBN B 62-002, an ETA or the CE marking and DoP) and, in point i), the declarations 7) (lambda determination), 10) (invoices only for (in)directly heated spaces) and 11) (floor plan for buildings other than (new) premium dwellings or residential buildings). A file built from this record would lack required declarations.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e5",
+                "e9"
+              ],
+              "proposedCorrection": "Add condition 2\u00b0 d) and list items 7), 10) and 11) of 2\u00b0 i); adjust the title to 'the contractor's signed attestation and evidence state at least the date, material, cost, m\u00b2 filled, thickness, lambda value, the declarations on lambda determination, STS conformity, previously uninsulated cavity and heated spaces, and for other buildings a floor plan'.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted; both reviewers agree and the archived Gazette text supports them. Art. 2, 2\u00b0, d) (p-e0d82d27d97c82f95c9bc70f) requires the lambda values used for the Rd calculation to be determined under NBN B 62-002 or an ETA, or to appear on the CE marking and DoP; point i) also lists 7) a declaration on that lambda determination (same passage) and 10) a declaration that the invoices concern only directly or indirectly heated spaces and 11) a floor plan for buildings other than (new) premium dwellings, residential buildings or collective residential buildings (p-68bbcc3e8af818211a685ced). Added as condition 2 (e10) and to the action and title (e11, e12); the art. 1, 2\u00b0 and 3\u00b0 definitions of directly and indirectly heated spaces (p-caf03d8689a4368b86adcbd1) are quoted (e13) in the heated-spaces condition. A dated LR5 limitation records the change.",
+              "resolutionEvidence": [
+                "e10",
+                "e11",
+                "e12",
+                "e13",
+                "p-e0d82d27d97c82f95c9bc70f",
+                "p-68bbcc3e8af818211a685ced",
+                "p-caf03d8689a4368b86adcbd1"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "[Opus claude-w25-rev-a f2] Limitations 2 and 3 repeat the same STS-garbling note; and the standard limitation calls the Energiebesluit 'Energy Decree'.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Remove the duplicated STS limitation and write 'Energy Order (Energiebesluit) of 19 November 2010'.",
+              "rootCause": "OTHER",
+              "resolutionNote": "Accepted. Limitations 2 and 3 repeated one note; they are replaced by one limitation. The archived extraction renders the full STS reference ('vermeld in artikel 1, 1\u00b0, van het koninklijk besluit van 1 februari 2018 betreffende de statuten en de procedure voor de vaststelling van de Technische Specificaties'), so e8 now quotes it in full and the 'garbled character' note is dropped as stale; the royal decree and the STS remain unread. 'Energy Decree' in limitation 0 is now 'Energiebesluit (Flemish Government Energy Order)', distinguishing it from the Energy Decree (Energiedecreet) of 8 May 2009.",
+              "resolutionEvidence": [
+                "e8",
+                "p-e0d82d27d97c82f95c9bc70f"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 2, 2\u00b0 of the 2025 decree also requires (d) that lambda values be determined under NBN B 62-002, an ETA or the CE marking and DoP, and its list i) requires item 7) a declaration on that lambda determination, item 10) a declaration that the invoices concern only (in)directly heated spaces and item 11) a floor plan for buildings other than (new) premium dwellings and residential buildings; the record presents the cavity-wall rules and the minimum file contents but omits all four, so a contractor relying on it would sign an incomplete attestation.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "proposedCorrection": "Add art. 2, 2\u00b0, d) as a condition and items 7), 10) and 11) of art. 2, 2\u00b0, i) to the action/title, quoting passages p-e0d82d27d97c82f95c9bc70f and p-68bbcc3e8af818211a685ced.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted; both reviewers agree and the archived Gazette text supports them. Art. 2, 2\u00b0, d) (p-e0d82d27d97c82f95c9bc70f) requires the lambda values used for the Rd calculation to be determined under NBN B 62-002 or an ETA, or to appear on the CE marking and DoP; point i) also lists 7) a declaration on that lambda determination (same passage) and 10) a declaration that the invoices concern only directly or indirectly heated spaces and 11) a floor plan for buildings other than (new) premium dwellings, residential buildings or collective residential buildings (p-68bbcc3e8af818211a685ced). Added as condition 2 (e10) and to the action and title (e11, e12); the art. 1, 2\u00b0 and 3\u00b0 definitions of directly and indirectly heated spaces (p-caf03d8689a4368b86adcbd1) are quoted (e13) in the heated-spaces condition. A dated LR5 limitation records the change.",
+              "resolutionEvidence": [
+                "e10",
+                "e11",
+                "e12",
+                "e13",
+                "p-e0d82d27d97c82f95c9bc70f",
+                "p-68bbcc3e8af818211a685ced",
+                "p-caf03d8689a4368b86adcbd1"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "[Opus claude-w25-rev-b f2] The limitation on the garbled STS reference is repeated twice (limitations 2 and 3).",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Remove the duplicated limitation.",
+              "rootCause": "OTHER",
+              "resolutionNote": "Accepted. Limitations 2 and 3 repeated one note; they are replaced by one limitation. The archived extraction renders the full STS reference ('vermeld in artikel 1, 1\u00b0, van het koninklijk besluit van 1 februari 2018 betreffende de statuten en de procedure voor de vaststelling van de Technische Specificaties'), so e8 now quotes it in full and the 'garbled character' note is dropped as stale; the royal decree and the STS remain unread. 'Energy Decree' in limitation 0 is now 'Energiebesluit (Flemish Government Energy Order)', distinguishing it from the Energy Decree (Energiedecreet) of 8 May 2009.",
+              "resolutionEvidence": [
+                "e8",
+                "p-e0d82d27d97c82f95c9bc70f"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-caf03d8689a4368b86adcbd1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0d82d27d97c82f95c9bc70f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-68bbcc3e8af818211a685ced",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Royal decree of 1 February 2018 on the Technical Specifications and the STS documents (STS 71-1): not archived.",
+            "Flemish Government decree of 4 February 2022 (single desk), art. 3, second paragraph, 7\u00b0: archived (flemish-single-desk-premiums-decree-2022-02-04) but not read; only referred to.",
+            "Definitions of 'premiewoning', 'woongebouw' and 'collectief woongebouw' (not in art. 1 of this decree): not looked up."
+          ],
+          "notes": "Art. 1 and art. 2, 2\u00b0 read in the archived Gazette text of the ministerial decree of 26 June 2025. The 2026 successor rule is lk-243bac97 (not in this package, not edited). No typed edge targets this record."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9848 propositions, worktree at main ea13c6262a79 with the 2 corrections and 2 new successor records"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9848 records, 4112 edges, 0 errors, 0 dependency cycles, 60 warnings (none on the changed or new records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-06fbf207-c544-4451-b38e-9447fd064a26 and validate.history fr-93d06141-223d-46f3-b3ee-17b877889c39",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 4 records at main 3fe631970ceb, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-23bb58ac643b8e3ea038bcfc, fence 2395 (scope improvement:lp-80dfe7eff8baf20e25d0c296), routed by improvement.plan fr-2371a451-853c-4600-8364-f88d37cab25e. Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8 split into lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a (art. 12, \u00a7 1) and lk-3b55890d-21e2-4d93-9178-207fb56cc615 (art. 16); lk-992bb2c9-4ef6-432d-9849-4465359667d6 corrected. No typed edge in the corpus points to either assigned record."
+    },
+    "propositions": {
+      "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+        "kind": "deadline",
+        "title": "Brussels RENOLUTION premium decree of 31 March 2022, arts. 12, \u00a7 1, and 16: on pain of inadmissibility, the application is filed on the regional online form with a complete file within twelve months of the date of the invoice holding the final settlement of the eligible works; the administration makes its decision known within ninety days of receiving the application, and an incomplete file must be completed within ninety days, extendable once by thirty days on request, or is declared inadmissible",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Op straffe van niet-ontvankelijkheid dient de aanvraag te worden ingediend:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- door middel van het behoorlijk ingevulde formulier, dat op het gewestelijke onlineportaal beschikbaar is;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- vergezeld van een volledig dossier, conform artikel 13 van dit besluit;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- binnen de twaalf maanden na de factuurdatum die de eindafrekening bevat van de in aanmerking komende werken die door de aannemer werden uitgevoerd."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De beslissing over de premieaanvraag wordt door het bevoegd bestuur binnen negentig dagen na de ontvangst van de aanvraag, bekendgemaakt."
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de aanvraag onvolledig is, deelt het bevoegde bestuur dit mee aan de aanvrager met vermelding van de ontbrekende documenten of inlichtingen die binnen een termijn van negentig dagen dienen te worden ingediend."
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor het verstrijken van de termijn, bedoeld in het eerste lid, kan de aanvrager een bijkomende termijn van dertig dagen vragen om zijn dossier te vervolledigen."
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien het geheel van de documenten, gevraagd in overeenstemming met de eisen in dit besluit, niet binnen een termijn van negentig dagen, bedoeld in het eerste lid, die eventueel werd verlengd conform het tweede lid, werd bezorgd, wordt de aanvraag niet-ontvankelijk verklaard."
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- bij het bevoegde bestuur;"
+          }
+        ],
+        "actor": {
+          "text": "The premium applicant (the contractor's customer); the competent administration decides.",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "The applicant files the application on the regional online form, with a complete file under art. 13, with the competent administration, within twelve months of the date of the invoice holding the final settlement of the eligible works carried out by the contractor.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e9"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Each element of \u00a7 1 is required on pain of inadmissibility.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "If the file is incomplete, the administration lists the missing documents or information, which must be filed within ninety days; before that period ends the applicant may ask for thirty more days.",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Application: within twelve months of the final-settlement invoice date.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Decision: made known (bekendgemaakt) by the competent administration within ninety days of receipt of the application; that period is suspended during the period for completing the file.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "text": "Completion: ninety days, extendable by thirty days on request; otherwise the application is inadmissible.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Package rq-b9db0ce0afa8444e974dcd48767d5ed5. Passages read: arts. 12, 13, 14 and 16 (p-b199b9e9b730f60da1ad9d9d, p-b615a1f53346bd45a10ce8a5, p-38995dfabb56c1b9aa0070b3, p-0e29c3f7fb9eea31432ed2f8).",
+          "Source: Justel consolidated Dutch text of the Brussels government decree of 31 March 2022 on premiums for improving the housing environment (published 4 May 2022, in force 31 March 2022, art. 23); the extractor renders the degree and paragraph signs as U+FFFD. The copy shows no later amendment. The Justel list of implementing decrees of this decree, archived on 10 December 2026 (brussels-renovation-premiums-decree-2022-implementing-decrees-list, secondary source), names only two: the ministerial decree of 31 March 2022 (Gazette 8 June 2022) and its amending ministerial decree of 19 December 2022 (Gazette 20 January 2023). No implementing decree published after January 2023 is listed as of that date. The list does not show amendments of the government decree itself; the source register records that the current Justel page of the decree, read on 10 December 2026 but not kept, gave the same text as this copy. A decree published but not yet linked by Justel cannot be ruled out. Whether the scheme still accepts applications was not verified; no source read says so.",
+          "The twelve months run from the date of the invoice with the final settlement, not from the end of the works; how an advance invoice or several partial invoices are treated was not settled. Whether 'dagen' are calendar days is not stated in the passages read.",
+          "For Flie: The office could see, for a customer who said they will apply, the date of the final invoice and a reminder that the customer's twelve-month window runs from it, as information only. Flie never applies for a premium, computes an amount, or tells a customer that works qualify; the customer and the administration decide.",
+          "LR5 improvement 2026-12-24: split into lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a (art. 12, \u00a7 1, the applicant's filing conditions and twelve-month deadline) and lk-3b55890d-21e2-4d93-9178-207fb56cc615 (art. 16, the administration's ninety-day decision period and the completion of an incomplete file) after a blind Opus initial review (claude-w25-rev-a, package lp-80dfe7eff8baf20e25d0c296) found the record compound. The original text is kept for history.",
+          "Research proposition reviewed by Opus against the saved texts, not validated (batch P1-101, rb-9119a19f43e18229315cc812); not legal advice and no executable rule. Empty arrays do not establish the absence of further conditions, exceptions, deadlines or quantities."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Claude Opus 5.5",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+          },
+          {
+            "reviewer": "Claude Opus 5.5",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
+          }
+        ],
+        "review": null,
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining two independently amendable rules with different actors of the Brussels government decree of 31 March 2022: art. 12, \u00a7 1 (the applicant's filing conditions and twelve-month deadline) and art. 16 (the administration's ninety-day decision period and the completion of an incomplete file); a blind Opus initial review (claude-w25-rev-a, package lp-80dfe7eff8baf20e25d0c296) asked for a split. Original meaning and history are kept.",
+          "successorIds": [
+            "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+            "lk-3b55890d-21e2-4d93-9178-207fb56cc615"
+          ]
+        }
+      },
+      "lk-992bb2c9-4ef6-432d-9849-4465359667d6": {
+        "schemaVersion": "1.1.0",
+        "id": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+        "kind": "obligation",
+        "title": "Ministerial decree of 26 June 2025 on energy-premium technical requirements, art. 2, 2\u00b0 (cavity-wall insulation): the cavity is at least 50 mm wide and fully filled, the insulation lambda is at most 0.065 W/m.K and lambda values are determined under NBN B 62-002, an ETA or the product's CE marking and declaration of performance, only previously uninsulated cavity walls of (in)directly heated spaces qualify, shared walls of semi-detached or terraced buildings do not, materials, techniques and installers comply fully with the STS (STS 71-1 point 5.5 not applicable), and the application form, the contractor's signed attestation, invoices and evidence together state at least the date, material, cost, m\u00b2 filled, thickness and lambda value, declarations on the lambda determination, STS conformity, a previously uninsulated cavity and (in)directly heated spaces, and, for a building other than a (new) premium dwelling, residential building or collective residential building, a floor plan marking the insulated surfaces",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-e0d82d27d97c82f95c9bc70f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a) de spouw heeft een minimale breedte van 50 millimeter;\nb) de volledige spouwbreedte moet worden opgevuld met het isolatiemateriaal;\nc) de lambdawaarde van het gebruikte isolatiemateriaal mag hoogstens 0,065 W/m.K bedragen;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-e0d82d27d97c82f95c9bc70f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "e) alleen isolatie van spouwmuren waarin nog geen isolatie aanwezig was, komt in aanmerking;\nf) alleen isolatie van ruimtes die na het aanbrengen van de isolatie direct of indirect verwarmd zijn komt in aanmerking;\ng) het isoleren van gemeenschappelijke muren, in het geval van een halfopen of gesloten bebouwing, komt niet in aanmerking;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-e0d82d27d97c82f95c9bc70f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Punt 5.5 van de STS71-1 is daarbij niet van toepassing;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-e0d82d27d97c82f95c9bc70f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-e0d82d27d97c82f95c9bc70f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4) het aantal opgevulde vierkante meter;\n5) de dikte van het gebruikte isolatiemateriaal;\n6) de lambdawaarde van het gebruikte isolatiemateriaal;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-68bbcc3e8af818211a685ced",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "8) een verklaring van overeenkomstigheid waaruit blijkt dat is voldaan aan de STS, vermeld in 2"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-68bbcc3e8af818211a685ced",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "9) een verklaring dat de ingediende facturen enkel betrekking hebben op isolatie van een spouwmuur waarin nog geen isolatie aanwezig was;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-e0d82d27d97c82f95c9bc70f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "h) de gebruikte materialen, plaatsingstechnieken en plaatsers moeten volledig voldoen aan de STS, vermeld in artikel 1, 1\u00b0, van het koninklijk besluit van 1 februari 2018 betreffende de statuten en de procedure voor de vaststelling van de Technische Specificaties."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-e0d82d27d97c82f95c9bc70f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1) de datum waarop de werken werden uitgevoerd;\n2) de soort, het merk en het type van het isolatiemateriaal;\n3) de kostprijs van het materiaal en de plaatsing;\n4) het aantal opgevulde vierkante meter;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-e0d82d27d97c82f95c9bc70f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "d) de lambdawaarden die gebruikt worden voor de berekening van de Rd-waarde worden bepaald volgens de richtlijnen van NBN B 62-002 of ETA (Europese Technische Goedkeuring) of komen voor op de CE-markering en de bijhorende DOP (Verklaring van Prestatie) van het product;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-e0d82d27d97c82f95c9bc70f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7) een verklaring dat de lambdawaarden bepaald worden volgens de richtlijnen van NBN B62-002 of ETA (Europese Technische Goedkeuring) of voorkomen op de CE-markering en de bijhorende DOP (Verklaring van Prestatie) van het product;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-68bbcc3e8af818211a685ced",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "10) een verklaring dat de ingediende facturen enkel betrekking hebben op isolatie van direct of indirect verwarmde ruimtes;\n11) als de spouwmuurisolatie werd aangebracht in een ander gebouw dan een premiewoning, woongebouw, collectief woongebouw of een nieuwe premiewoning, nieuw woongebouw of nieuw collectief woongebouw: een grondplan van het gebouw waar de isolatie werd aangebracht, met aanduiding van de betrokken oppervlaktes;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+            "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+            "passageId": "p-caf03d8689a4368b86adcbd1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 direct verwarmde ruimte: elke ruimte voorzien van een gebouwgebonden warmteafgiftetoestel;\n3\u00b0 indirect verwarmde ruimte: elke ruimte die zelf niet direct verwarmd wordt, maar die minstens \u00e9\u00e9n niet-permanente opening deelt met een direct verwarmde ruimte van dezelfde gebouweenheid."
+          }
+        ],
+        "actor": {
+          "text": "Premium applicant and the cavity-wall insulation contractor who signs the attestation.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Cavity-wall insulation meets the technical rules, and the application form, the contractor's completed and signed attestation, the invoices and other evidence together contain at least: the date of the works; kind, brand and type of insulation; cost of material and placing; m\u00b2 filled; thickness; lambda value; a declaration that the lambda values are determined under NBN B 62-002, an ETA or the CE marking and declaration of performance; a declaration of conformity with the STS; declarations that the invoices concern only a previously uninsulated cavity wall and only directly or indirectly heated spaces; and, for a building other than a premium dwelling, residential building, collective residential building or their new counterparts, a floor plan of the building marking the surfaces concerned.",
+          "evidenceIds": [
+            "e4",
+            "e9",
+            "e5",
+            "e11",
+            "e6",
+            "e7",
+            "e12"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Cavity at least 50 mm and fully filled; lambda at most 0.065 W/m.K.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The lambda values used to calculate the Rd value are determined under the guidelines of NBN B 62-002 or an ETA (European Technical Approval), or appear on the product's CE marking and accompanying declaration of performance (DoP).",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "Only cavities without earlier insulation, of spaces that are directly or indirectly heated after insulation (art. 1, 2\u00b0 and 3\u00b0: a directly heated space has a building-bound heat emitter; an indirectly heated space is not itself directly heated but shares at least one non-permanent opening with a directly heated space of the same building unit).",
+            "evidenceIds": [
+              "e2",
+              "e7",
+              "e12",
+              "e13"
+            ]
+          },
+          {
+            "text": "Materials, placing techniques and installers comply fully with the STS referred to in art. 1, 1\u00b0, of the royal decree of 1 February 2018 on the statutes and procedure for establishing the Technical Specifications.",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Shared walls of semi-detached or terraced buildings do not qualify.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Point 5.5 of STS 71-1 does not apply.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "50 mm; 0.065 W/m.K.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Belgian Official Gazette text of the ministerial decree of 26 June 2025 (SHA-256 c4f09bd4\u2026), in force 1 July 2025 (art. 8); later amendments were not checked. The underlying premium articles 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1 of the Energiebesluit (Flemish Government Energy Order) of 19 November 2010 (premium amounts, Rd or U minimums, who may apply, application deadlines) are not in this source and were not verified.",
+          "Added in the second-opinion review of 10 December 2026: the decree of 26 June 2025 is repealed from 1 March 2026 by art. 7 of the ministerial decree of 25 February 2026 (archived as mvp-technical-ministerial-decree-2026, passage p-5a4c2e1b8e259c7b110d8d88), and art. 8 of that decree (p-785b981678b3fbf508619d1c) keeps the 2025 rules only for premium applications made before 1 March 2026. The rules quoted here therefore govern applications made from 1 July 2025 to 28 February 2026; later applications follow the 2026 decree, which was not compared here.",
+          "The STS reference of art. 2, 2\u00b0, h) is quoted in full (e8); the royal decree of 1 February 2018 and the STS documents (including STS 71-1) are not archived and were not checked. The 'premiewoning', 'woongebouw' and 'collectief woongebouw' categories of item 11) are not defined in art. 1 of this decree and were not looked up. The attestation and evidence are those of art. 3, second paragraph, 7\u00b0, of the Flemish Government decree of 4 February 2022 (single desk), which was not read here.",
+          "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-80dfe7eff8baf20e25d0c296) found binding parts of art. 2, 2\u00b0 missing. Added from the archived Gazette text: point d) (lambda determination) and items 7) (declaration on lambda determination), 10) (invoices only for directly or indirectly heated spaces) and 11) (floor plan for other buildings) of point i), with the art. 1, 2\u00b0 and 3\u00b0 definitions of directly and indirectly heated spaces. The duplicated note on a garbled STS reference is replaced: the archived extraction renders the full reference, now quoted.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Claude Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+          }
+        ],
+        "review": null
+      },
+      "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+        "kind": "deadline",
+        "title": "Brussels RENOLUTION premium decree of 31 March 2022, art. 12, \u00a7 1: on pain of inadmissibility, the premium application is filed on the duly completed form of the regional online portal, with a complete file under art. 13, with the competent administration, within twelve months of the date of the invoice holding the final settlement of the eligible works carried out by the contractor",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Op straffe van niet-ontvankelijkheid dient de aanvraag te worden ingediend:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- door middel van het behoorlijk ingevulde formulier, dat op het gewestelijke onlineportaal beschikbaar is;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- vergezeld van een volledig dossier, conform artikel 13 van dit besluit;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- bij het bevoegde bestuur;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-b199b9e9b730f60da1ad9d9d",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- binnen de twaalf maanden na de factuurdatum die de eindafrekening bevat van de in aanmerking komende werken die door de aannemer werden uitgevoerd."
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-38995dfabb56c1b9aa0070b3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ontbreken, wordt de aanvraag geacht volledig te zijn en wordt de aanvrager beschouwd als behorend tot de inkomenscategorie I"
+          }
+        ],
+        "actor": {
+          "text": "The premium applicant (the contractor's customer).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The applicant files the application on the duly completed form of the regional online portal, with a complete file under art. 13, with the competent administration, within twelve months of the date of the invoice holding the final settlement of the eligible works carried out by the contractor.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e9"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Each element of \u00a7 1 is required on pain of inadmissibility.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 13, last paragraph: when only the income elements of art. 13, 2\u00b0, c) and 3\u00b0, d) are missing, the application is deemed complete and the applicant is treated as belonging to income category I (art. 10, \u00a7 3, fourth paragraph).",
+            "evidenceIds": [
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Within twelve months of the date of the invoice holding the final settlement of the eligible works.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Passages read: arts. 12, 13, 14 and 16 (p-b199b9e9b730f60da1ad9d9d, p-b615a1f53346bd45a10ce8a5, p-38995dfabb56c1b9aa0070b3, p-d7e8b69c236978988e8886e9, p-0e29c3f7fb9eea31432ed2f8). Art. 10, \u00a7 3 (income categories) was not read.",
+          "Source: Justel consolidated Dutch text of the Brussels government decree of 31 March 2022 on premiums for improving the housing environment (published 4 May 2022, in force 31 March 2022, art. 23); the extractor renders the degree and paragraph signs as U+FFFD. The copy shows no later amendment. The Justel list of implementing decrees of this decree, archived on 10 December 2026 (brussels-renovation-premiums-decree-2022-implementing-decrees-list, secondary source), names only two: the ministerial decree of 31 March 2022 (Gazette 8 June 2022) and its amending ministerial decree of 19 December 2022 (Gazette 20 January 2023). No implementing decree published after January 2023 is listed as of that date. The list does not show amendments of the government decree itself; the source register records that the current Justel page of the decree, read on 10 December 2026 but not kept, gave the same text as this copy. A decree published but not yet linked by Justel cannot be ruled out. Whether the scheme still accepts applications was not verified; no source read says so.",
+          "The twelve months run from the date of the invoice with the final settlement, not from the end of the works; how an advance invoice or several partial invoices are treated was not settled. The handling of an incomplete file (art. 16, \u00a7 2: ninety days to complete, thirty more on request, otherwise inadmissible) is stated in the sibling successor lk-3b55890d-21e2-4d93-9178-207fb56cc615.",
+          "For Flie: The office could see, for a customer who said they will apply, the date of the final invoice and a reminder that the customer's twelve-month window runs from it, as information only. Flie never applies for a premium, computes an amount, or tells a customer that works qualify; the customer and the administration decide.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8, which a blind Opus initial review (claude-w25-rev-a, package lp-80dfe7eff8baf20e25d0c296) found joined the applicant's filing conditions of art. 12, \u00a7 1 and the administration's decision and completion periods of art. 16; this record states the art. 12, \u00a7 1 filing conditions and deadline. Quotations re-checked against the archived Justel text.",
+          "Research proposition, not validated; not legal advice and no executable rule. Empty arrays do not establish the absence of further conditions, exceptions, deadlines or quantities."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e9"
+            ],
+            "note": "Atomic successor: art. 12, \u00a7 1 (applicant's filing conditions and twelve-month deadline)."
+          }
+        ]
+      },
+      "lk-3b55890d-21e2-4d93-9178-207fb56cc615": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+        "kind": "deadline",
+        "title": "Brussels RENOLUTION premium decree of 31 March 2022, art. 16: the competent administration makes its decision on a premium application known within ninety days of receiving it; if the application is incomplete it tells the applicant which documents or information are missing, these must be supplied within ninety days (the applicant may ask for thirty more days before that period ends), the decision period is suspended meanwhile, and otherwise the application is declared inadmissible",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e5",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De beslissing over de premieaanvraag wordt door het bevoegd bestuur binnen negentig dagen na de ontvangst van de aanvraag, bekendgemaakt."
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de aanvraag onvolledig is, deelt het bevoegde bestuur dit mee aan de aanvrager met vermelding van de ontbrekende documenten of inlichtingen die binnen een termijn van negentig dagen dienen te worden ingediend."
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor het verstrijken van de termijn, bedoeld in het eerste lid, kan de aanvrager een bijkomende termijn van dertig dagen vragen om zijn dossier te vervolledigen."
+          },
+          {
+            "id": "e10",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wordt opgeschort tijdens de termijn, bedoeld in het eerste lid, eventueel verlengd in overeenstemming met het tweede lid."
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-renovation-premiums-decree-2022",
+            "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3",
+            "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien het geheel van de documenten, gevraagd in overeenstemming met de eisen in dit besluit, niet binnen een termijn van negentig dagen, bedoeld in het eerste lid, die eventueel werd verlengd conform het tweede lid, werd bezorgd, wordt de aanvraag niet-ontvankelijk verklaard."
+          }
+        ],
+        "actor": {
+          "text": "The competent administration (decision and notice of incompleteness); the premium applicant (completion of the file).",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7"
+          ]
+        },
+        "action": {
+          "text": "The competent administration makes its decision known within ninety days of receipt of the application; for an incomplete application it informs the applicant of the missing documents or information, which the applicant must supply within ninety days.",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The completion procedure applies when the application is incomplete.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Decision: made known (bekendgemaakt) within ninety days of receipt of the application; that initial period is suspended during the completion period, as extended.",
+            "evidenceIds": [
+              "e5",
+              "e10"
+            ]
+          },
+          {
+            "text": "Completion: ninety days; before it ends the applicant may ask for an additional thirty days; if the requested documents are not all supplied within that (extended) period, the application is declared inadmissible.",
+            "evidenceIds": [
+              "e6",
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Passages read: arts. 12, 13, 14 and 16 (p-b199b9e9b730f60da1ad9d9d, p-b615a1f53346bd45a10ce8a5, p-38995dfabb56c1b9aa0070b3, p-d7e8b69c236978988e8886e9, p-0e29c3f7fb9eea31432ed2f8).",
+          "Source: Justel consolidated Dutch text of the Brussels government decree of 31 March 2022 on premiums for improving the housing environment (published 4 May 2022, in force 31 March 2022, art. 23); the extractor renders the degree and paragraph signs as U+FFFD. The copy shows no later amendment. The Justel list of implementing decrees of this decree, archived on 10 December 2026 (brussels-renovation-premiums-decree-2022-implementing-decrees-list, secondary source), names only two: the ministerial decree of 31 March 2022 (Gazette 8 June 2022) and its amending ministerial decree of 19 December 2022 (Gazette 20 January 2023). No implementing decree published after January 2023 is listed as of that date. The list does not show amendments of the government decree itself; the source register records that the current Justel page of the decree, read on 10 December 2026 but not kept, gave the same text as this copy. A decree published but not yet linked by Justel cannot be ruled out. Whether the scheme still accepts applications was not verified; no source read says so.",
+          "Art. 16 states no consequence if the administration does not decide within ninety days; none is assumed. An application lacking only the income elements of art. 13, 2\u00b0, c) and 3\u00b0, d) is deemed complete (art. 13, last paragraph; see lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a). Art. 14 lets the administration ask for further elements during the procedure; art. 16 suspends the decision period only during the completion period of \u00a7 2, first paragraph. Whether 'dagen' are calendar days is not stated in the passages read. The applicant's filing conditions and twelve-month deadline (art. 12, \u00a7 1) are stated in the sibling successor lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a.",
+          "For Flie: the office could note, as information only, that the customer's premium file may be returned as incomplete with a ninety-day completion period; Flie never applies for a premium or tells a customer that works qualify; the customer and the administration decide.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8, which a blind Opus initial review (claude-w25-rev-a, package lp-80dfe7eff8baf20e25d0c296) found joined the applicant's filing conditions of art. 12, \u00a7 1 and the administration's decision and completion periods of art. 16; this record states the art. 16 decision period and completion procedure; the suspension sentence of art. 16, \u00a7 2, third paragraph is now quoted (e10). Quotations re-checked against the archived Justel text.",
+          "Research proposition, not validated; not legal advice and no executable rule. Empty arrays do not establish the absence of further conditions, exceptions, deadlines or quantities."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "note": "Atomic successor: art. 16 (decision period, completion of an incomplete file, suspension, inadmissibility)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "3fe631970ceb3694de80012ff46de9f9175202b7",
+  "createdAt": "2026-12-24T23:10:43Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
