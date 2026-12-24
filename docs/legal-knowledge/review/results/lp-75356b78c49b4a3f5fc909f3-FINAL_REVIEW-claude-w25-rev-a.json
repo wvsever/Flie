@@ -1,0 +1,757 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-75356b78c49b4a3f5fc909f3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0743492453f8c94287aad392ea9893963c451736",
+  "startedAt": "2026-12-24T03:16:27Z",
+  "completedAt": "2026-12-24T03:22:15Z",
+  "assigned": [
+    "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+    "lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2",
+    "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+    "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+    "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+    "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+    "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+    "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+    "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1",
+    "lk-d64b050a-80c8-47d3-8c44-27be80ee3059"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+      "inputSha256": "63b86f22a65d8551a05a520dcddc77fc553e7d6daa0a641a9db7159618e49dfe",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: ACTIVE lk-5f1676d3-256b-46be-a49b-90427d0fef67 states the same contractor obligation (yellow-on-black panel with the name and telephone number of the person responsible for the signalling beyond the works, arts. 3.1.4/3.2.4 and 4.1.4/4.2.4 of the ministerial decree of 7 May 1999, same distances and letter heights); this record covers it as a subset for all categories, and lk-5f1676d3 even gives category 3 only as 'at most 30 m', omitting the 50 m of art. 4.1.4 b) for strongly hindering works.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Keep lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5; mark lk-5f1676d3-256b-46be-a49b-90427d0fef67 MERGED into it (its Ghent art. 21 condition, if kept, as a separate Ghent record or a limitation here).",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The removal duty of art. 1.5.1 (panels removed once the works are finished) is a separately amendable rule already held in ACTIVE lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891; repeating it here and in the title creates an overlap.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22"],
+          "proposedCorrection": "Drop the removal clause from the title and conditions and point to lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891 in a limitation."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 5.3 (category 4 works on verges that pedestrians must use for want of a pavement: delimitation, lighting and a 1.00 m corridor) also provides no panel, but is not listed with arts. 5.2.2 and 7 as a no-panel case.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 5.3 to the no-panel cases."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d845e94398cbbba81845289c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af17c467258e4f7d8ebfc0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c39dca13f7374ce97830588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fb153a2790d0335b2c51943",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7f43632671ad69e38165a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b5d3a4b167b4d65171631b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e3eb4f14cb9ba3f295718ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a298527228db7e6bd4c7a08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3114b3d29009e609fb30c25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac803139c422fc169e8111ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0535d7bea36be3f5554f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21b74f3016156e42ccc442db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e439fe66e9b0c0a79eeda02c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abafdf72cefc4c0239451b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-453252e6a5562c611f3f53e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d4966b031a62883b1dc4cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f237179dc126ea341abd553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395ec86b3b08b527bf0b65e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8920ea556138f9cdc68bea61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f1ea93476c2b7c054a6eb5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings, not extracted as text; not material to the panel rule).",
+        "Flemish traffic regulation of 19 July 2024 and any Flemish or Brussels act replacing the 1999 decree after 1 June 2027: not checked here; the record states this as unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "63b86f22a65d8551a05a520dcddc77fc553e7d6daa0a641a9db7159618e49dfe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors performing works on the public road in Flanders and Brussels are the addressees; the decree is repealed for the Walloon Region from 1 March 2021.",
+        "blind": false
+      },
+      "notes": "Verified against the Justel consolidation (arts. 1.5.1, 2-9, 12, 13) and the Gazette passages: distances, letter heights, the art. 5.2 corridor condition, the category 5 references and commencement (1 July / 1 October 1999) are correct. Blocking only on the duplicate."
+    },
+    {
+      "propositionId": "lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2",
+      "inputSha256": "4fcb36f1ddea777f056e145c9d624628edcacfa24e28b92122a30fa11d0bd094",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36539ae2a64e6dea133a33de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18ef7cddafbb3ac9a60fa488",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c05058fa02474c55fb9dea10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b792fa05eecb9531c7ce0340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a417c9457cb8c098d3c15df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d64b050a-80c8-47d3-8c44-27be80ee3059": "0a3d5fcbf26f058929ab67cf9bf2c86c6fdcdf2a0eec3375a0f4310691c10288"
+      },
+      "attestation": {
+        "propositionSha256": "4fcb36f1ddea777f056e145c9d624628edcacfa24e28b92122a30fa11d0bd094",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREMA binds holders and handlers of waste in the Flemish Region, including a construction company producing and handing over site waste.",
+        "blind": true
+      },
+      "notes": "Art. 4.5.1 (version from 23 July 2026; its third paragraph confirmed in the amendment decree of 5 June 2026) and art. 4.5.3 §§ 1-2 match the quotations; no future version archived; Materials Decree art. 46 cross-references checked; no ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+      "inputSha256": "b58c0863c18ef666f9e808b9d3acfa2640864257a375b5efecdea24f5e82f2e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ceda38bcd8ed90aefee83e6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36539ae2a64e6dea133a33de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39017511f6cc8f214b79f0c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00482c222908afdeb000a103",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b58c0863c18ef666f9e808b9d3acfa2640864257a375b5efecdea24f5e82f2e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREMA binds holders and handlers of waste in the Flemish Region, including a construction company producing and handing over site waste.",
+        "blind": true
+      },
+      "notes": "SPLIT original kept as history; the compound record is resolved by ACTIVE successors lk-d64b050a and lk-51b9487c, which carry SPLIT_FROM edges and together cover every claim, including the art. 4.5.3 § 1 derogation for the incineration ban; claims match arts. 4.5.1-4.5.3 as archived."
+    },
+    {
+      "propositionId": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+      "inputSha256": "32448e08e47596680a05db26ed6eeaf817c1389a70f9d8902e0d9553fab363f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c62fef5512df8eed5efd084",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2066c36fb08e4da78d182688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56807515f260a3ab92c9b1ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17213489d33d9f37626cffc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20bf80a7d81f9007a355e5a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f486e231faa8f3a68ee0e09b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b55085cb1296314994b909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c4125a6f86801415c79de18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7385820d021f903d5d89085b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "32448e08e47596680a05db26ed6eeaf817c1389a70f9d8902e0d9553fab363f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREMA binds holders and handlers of waste in the Flemish Region, including a construction company producing and handing over site waste.",
+        "blind": true
+      },
+      "notes": "SPLIT original kept as history and marked not to be used; the split is confirmed by arts. 5.5.3.1, 5.5.3.4-5.5.3.7, 5.5.4.5 and 5.5.5.1 (distinct regimes and actors, mandatory refusal of hazardous waste in art. 5.5.3.6); all six successors are ACTIVE with SPLIT_FROM edges."
+    },
+    {
+      "propositionId": "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+      "inputSha256": "572d88b4c5f5e22d2ee41cddc68c3fe2abcd7308567d7785692ee2b32ddf5b93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-34cd0b34f2846e73073c99e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20245a7032a40666e3a4b65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d36d7d7d0e10300824aebc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65935d2c3645ac4327a4c323",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure for the traceability system (VLAREMA art. 4.3.5 § 3): not archived; the record says so."
+      ],
+      "attestation": {
+        "propositionSha256": "572d88b4c5f5e22d2ee41cddc68c3fe2abcd7308567d7785692ee2b32ddf5b93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREMA binds holders and handlers of waste in the Flemish Region, including a construction company producing and handing over site waste.",
+        "blind": true
+      },
+      "notes": "SPLIT original kept as history; art. 4.3.5 (version from 8 April 2024) read in full; the three successors are ACTIVE with SPLIT_FROM edges and the 4° processing permit is held in lk-273488b2."
+    },
+    {
+      "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+      "inputSha256": "967b016e2ecbc8fd855fcdfe94672dacd2b7faa3ba26a1d8af5b66588825d0ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b2e09cbbd418d8e242be6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e0b408765cfe8e106438e83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c23b2c06f732b2ad85c1bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "967b016e2ecbc8fd855fcdfe94672dacd2b7faa3ba26a1d8af5b66588825d0ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it collects or transports waste professionally or acts as broker, dealer or notified processor; the record bounds this as an open question.",
+        "blind": false
+      },
+      "notes": "Materials Decree art. 13 § 1 (version from 1 June 2012; no later or future version archived; the 2024 amendment decree cites art. 13 § 2 only as legal basis) matches the quotations; implementing VLAREMA rules correctly left to other records; no ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+      "inputSha256": "90cd0ae7ef066e0bc18a574a39219c0e9daf6830568fa80ca74328bba922ee55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-95dce2c497d24ac81a6416f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6903efacd8a7d94611490d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483a7feb88a9f61dad92e702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-627a6c64531cf4500c92738e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b9d4d2c74ca966eba96fb16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "90cd0ae7ef066e0bc18a574a39219c0e9daf6830568fa80ca74328bba922ee55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREMA binds holders and handlers of waste in the Flemish Region, including a construction company producing and handing over site waste.",
+        "blind": true
+      },
+      "notes": "SPLIT original kept as history; arts. 4.6.1 and 4.6.2 and definitions 77°/2 and 91° of art. 1.2.1 § 2 verified; the two successors are ACTIVE with SPLIT_FROM edges."
+    },
+    {
+      "propositionId": "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+      "inputSha256": "f3374e3bef8a0fa94b5783c579ff94897fcee9f09a890fb03c0999e91f6954b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ed37d19e267b1626ca4bb686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3bb8c5985fe17a69492d81b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6443f935997dcc69946221b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f3374e3bef8a0fa94b5783c579ff94897fcee9f09a890fb03c0999e91f6954b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company replacing or discarding its own professional electrical equipment is a user other than a private household under art. 3.4.4.4, 2°.",
+        "blind": false
+      },
+      "notes": "Art. 3.4.4.4, 2° (version from 22 September 2014, no later version archived) matches word for word; the take-back exclusions of art. 3.4.4.1 §§ 2-3 are correctly bounded by a limitation; no ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1",
+      "inputSha256": "569b983126d4f8968954911e9078ebd6fbf02cc34b54b7287393c1bfb7b0c043",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-22bd2265465864ebf8c63819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95f3e2616b1a54dab182fd4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea746ca4eaceab8636be53d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f53b9a1e3c385021bcc45eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e55e1b1b09a8420a0375fb03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6787c9fcd6ace813eaa70971",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56d4f60618900aa840de1e5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75176f4ffdc500ea78d222c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9f41fd17cc5d2d1da611408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a3d93033e508f43fe5eac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cb2de3a3e14936a67e2471e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2544eca13cd09b72fab724f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4ff264ea5735b07ab2361b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "569b983126d4f8968954911e9078ebd6fbf02cc34b54b7287393c1bfb7b0c043",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it holds PCB-containing devices, as the record states.",
+        "blind": true
+      },
+      "notes": "SPLIT original kept as history; art. 5.2.8.4 (version from 1 June 2012) read in full; the three successors are ACTIVE with SPLIT_FROM edges."
+    },
+    {
+      "propositionId": "lk-d64b050a-80c8-47d3-8c44-27be80ee3059",
+      "inputSha256": "0a3d5fcbf26f058929ab67cf9bf2c86c6fdcdf2a0eec3375a0f4310691c10288",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ceda38bcd8ed90aefee83e6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39017511f6cc8f214b79f0c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00482c222908afdeb000a103",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18ef7cddafbb3ac9a60fa488",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c05058fa02474c55fb9dea10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b792fa05eecb9531c7ce0340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a417c9457cb8c098d3c15df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0a3d5fcbf26f058929ab67cf9bf2c86c6fdcdf2a0eec3375a0f4310691c10288",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREMA binds holders and handlers of waste in the Flemish Region, including a construction company producing and handing over site waste.",
+        "blind": true
+      },
+      "notes": "Art. 4.5.2 §§ 1 and 3 (version from 23 July 2026; the 5 June 2026 amendment of § 1, 1° confirmed) and art. 4.5.3 §§ 1-2 match; omitted items 3°, 5° and § 2 are disclosed; no future version archived; no ACTIVE duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "effort": {
+    "toolCalls": 55
+  }
+}

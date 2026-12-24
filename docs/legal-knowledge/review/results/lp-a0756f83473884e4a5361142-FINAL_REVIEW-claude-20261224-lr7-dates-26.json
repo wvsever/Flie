@@ -1,0 +1,1535 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a0756f83473884e4a5361142",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-26"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T03:52:49Z",
+  "completedAt": "2026-12-24T04:01:06Z",
+  "assigned": [
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80009",
+    "lk-1ac95ab0-3718-4d58-bb38-5cc458277d23",
+    "lk-52cd32c1-1b78-43c0-883a-25304730da88",
+    "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+    "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e",
+    "lk-6805c1ec-ee05-485e-99ec-9a0563780cb9",
+    "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+    "lk-740ab86e-8196-485b-976e-24d3c712254e",
+    "lk-784a90e1-53f9-476e-b18d-0a7068b32789",
+    "lk-7af48f70-ab98-4e18-a9ea-4622baec4845",
+    "lk-8dc96bfd-17e5-4667-9bb2-f63d346f18b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002",
+      "inputSha256": "7d2517aae005073373f567b6ed2713ae22e2928defe1421c9b10d46fe8b225db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2017-04-01 is later than necessary. The cited entry note e5 is art. 93 of the royal decree of 7 December 2016 (annex 7 chapter 2, lobbies); it says nothing about annex 5/1. Annex 5/1 was inserted by the royal decree of 12 July 2012 (art. 23) with effect from 1 December 2012, and its point 4.3 has no bracket marker of a later amendment. The rule was already in force in these words. It is not hidden today, so this is not blocking.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set 2012-12-01 and cite '<Ingevoegd bij KB 2012-07-12/38, art. 23, 008; Inwerkingtreding : 01-12-2012>' in passage p-a1371e72711b3bb31589b2f5.",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 5/1. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 5/1 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e5"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69606f0b265720f085b50f59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "7d2517aae005073373f567b6ed2713ae22e2928defe1421c9b10d46fe8b225db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004",
+      "inputSha256": "b5a405eb05881766835cf85422cb2fb4cea04df54250cf4ef50baea99ceeb7c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e5 is the entry note of art. 49 (annex 7 point 0.2, list of plates), an unrelated part. The wording of Annex 5/1 point 6 (Table V, footnote 5) has its date from art. 27, annex 5/1 footnote (2). Footnote numbers restart in each annex. Both notes give the same date, so the date 2022-07-01 itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 27, annex 5/1 footnote (2) instead of e5.",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 5/1. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 5/1 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e5"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7525834def6a781f70a824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "b5a405eb05881766835cf85422cb2fb4cea04df54250cf4ef50baea99ceeb7c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005",
+      "inputSha256": "fe84a5f7e74db8cd3c76cbc76fc14d38783da08161acb7cf7b5b8e19a3ca782f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e12 is the entry note of art. 49 (annex 7 point 0.2, list of plates), an unrelated part. The wording of Annex 5/1 point 6 (Table V, footnote 6) has its date from art. 27, annex 5/1 footnote (2), already quoted as e11. Footnote numbers restart in each annex. Both notes give the same date, so the date 2022-07-01 itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 27, annex 5/1 footnote (2), already quoted as e11 instead of e12.",
+          "evidenceIds": ["e12"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 5/1. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 5/1 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e12"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7525834def6a781f70a824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "fe84a5f7e74db8cd3c76cbc76fc14d38783da08161acb7cf7b5b8e19a3ca782f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006",
+      "inputSha256": "1fe762fcffe71741c55e469b344d27dba269d8921cf776e766d3ae64acce05ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e14 is the entry note of art. 49 (annex 7 point 0.2, list of plates), an unrelated part. The wording of Annex 5/1 point 6.1.2.1 has its date from art. 27, annex 5/1 footnote (2), already quoted as e13. Footnote numbers restart in each annex. Both notes give the same date, so the date 2022-07-01 itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 27, annex 5/1 footnote (2), already quoted as e13 instead of e14.",
+          "evidenceIds": ["e14"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 5/1. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 5/1 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e14"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7525834def6a781f70a824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "1fe762fcffe71741c55e469b344d27dba269d8921cf776e766d3ae64acce05ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007",
+      "inputSha256": "3ad65f6d6db3ab5b9bf645835891d67218cc7de3198e3b8f06bc1d397149e2a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2022-07-01 is later than necessary. The cited entry note e8 is art. 49 of the royal decree of 20 May 2022 (annex 7 point 0.2, list of plates); it says nothing about annex 5/1. Annex 5/1 was inserted by the royal decree of 12 July 2012 (art. 23) with effect from 1 December 2012, and its point 7 has no bracket marker of a later amendment. The rule was already in force in these words. It is not hidden today, so this is not blocking.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set 2012-12-01 and cite '<Ingevoegd bij KB 2012-07-12/38, art. 23, 008; Inwerkingtreding : 01-12-2012>' in passage p-a1371e72711b3bb31589b2f5.",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 5/1. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 5/1 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e8"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "3ad65f6d6db3ab5b9bf645835891d67218cc7de3198e3b8f06bc1d397149e2a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008",
+      "inputSha256": "dae6ef07a48f4e3ea809246e9aa45535332932519c9118b0e5ddc95ef5523e5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e13 is the entry note of art. 51 (annex 7 chapter 3, parkings), an unrelated part. The wording of Annex 5/1 point 8.3 has its date from art. 29, annex 5/1 footnote (4). Footnote numbers restart in each annex. Both notes give the same date, so the date 2022-07-01 itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 29, annex 5/1 footnote (4) instead of e13.",
+          "evidenceIds": ["e13"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 5/1. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 5/1 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e13"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "dae6ef07a48f4e3ea809246e9aa45535332932519c9118b0e5ddc95ef5523e5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd80009",
+      "inputSha256": "6e66ed7ab4fa31f116480465437d736aad07baf2b449534e9b2e9175c4445b27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e11 is the entry note of art. 93 (annex 7 chapter 2, lobbies), an unrelated part. The wording of Annex 6 point 1.2 (scope and exclusions stated in the record) has its date from art. 91, annex 6 footnote (1). Footnote numbers restart in each annex. Both notes give the same date, so the date 2017-04-01 itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 91, annex 6 footnote (1) instead of e11.",
+          "evidenceIds": ["e11"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 6. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 6 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e11"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "6e66ed7ab4fa31f116480465437d736aad07baf2b449534e9b2e9175c4445b27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that builds or uses an industrial building within annex 6 can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-1ac95ab0-3718-4d58-bb38-5cc458277d23",
+      "inputSha256": "afc3eb0177c5eab664cec1c159fded9aebca0a4a3c9bd0c1cc0055f4198f775e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 7. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 7 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e3"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "afc3eb0177c5eab664cec1c159fded9aebca0a4a3c9bd0c1cc0055f4198f775e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-52cd32c1-1b78-43c0-883a-25304730da88",
+      "inputSha256": "4475689b930b3ac4174386d462b1ce8ca68975727c104881d85169dfddf3ded0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 7. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 7 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e5"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "4475689b930b3ac4174386d462b1ce8ca68975727c104881d85169dfddf3ded0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-56f2ac91-3e84-4b57-8da6-0e61c7f93b25",
+      "inputSha256": "475d60be115215e3a93767843012329637375f12bd63448bbc872235783e14f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e17 is the entry note of art. 93 (annex 7 chapter 2, lobbies), an unrelated part. The wording of Annex 6 point 1.2 (scope and exclusions stated in the record) has its date from art. 91, annex 6 footnote (1), already quoted as e16. Footnote numbers restart in each annex. Both notes give the same date, so the date 2017-04-01 itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 91, annex 6 footnote (1), already quoted as e16 instead of e17.",
+          "evidenceIds": ["e17"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 6. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 6 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e17"],
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "explanation": "The condition says 'total-monitoring type'. The Dutch word 'totale' replaced 'algemene' in point 1.2.1, 3 only from 1 July 2022 (royal decree of 20 May 2022, art. 31). That article changes the Dutch text only, so it is a language correction and does not make 2017-04-01 too early in substance.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally add the 1 July 2022 wording change to the timing.",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The timing says that art. 91 of the 2016 decree replaced points 1.2 to 8.3, including 8.2.1. The archived bracket [1 opens at point 1.2 and is closed twice, first at the end of point 1.2.2 and again after 8.3, while point 7.2 carries its own marker for art. 92. The replacement is therefore certain only for point 1.2; the 2016 decree itself is not archived. The date is still right because the record states point 1.2 as scope.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that point 1.2 was replaced and that it is not established whether point 8.2.1 was.",
+          "evidenceIds": ["e16"],
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "475d60be115215e3a93767843012329637375f12bd63448bbc872235783e14f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that builds or uses an industrial building within annex 6 can meet this rule; the date of the building application and the scope decide.",
+        "blind": false
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened. Not blind: the limitations of this record describe findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e",
+      "inputSha256": "4ff42110f062f87690b1d78b93ae63a479d18265664ac1c1ba1a3d19cb8a7599",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 7. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 7 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e2"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3998bfda8b1fc6a75578d037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69606f0b265720f085b50f59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "4ff42110f062f87690b1d78b93ae63a479d18265664ac1c1ba1a3d19cb8a7599",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-6805c1ec-ee05-485e-99ec-9a0563780cb9",
+      "inputSha256": "4e7be587df04ba444cf21c322e194ff99f984bfe5eb8d17d12d34405a71c240c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e11 is the entry note of art. 93 (annex 7 chapter 2, lobbies), an unrelated part. The wording of Annex 6 point 1.2 (scope and exclusions stated in the record) has its date from art. 91, annex 6 footnote (1). Footnote numbers restart in each annex. Both notes give the same date, so the date 2017-04-01 itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 91, annex 6 footnote (1) instead of e11.",
+          "evidenceIds": ["e11"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 6. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 6 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e11"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "4e7be587df04ba444cf21c322e194ff99f984bfe5eb8d17d12d34405a71c240c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened.",
+      "dependencyDigests": {
+        "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "4715ba5bc4fb24a7fb634b1976fccdc780f12ca712019fb074d3269386011fb6"
+      }
+    },
+    {
+      "propositionId": "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+      "inputSha256": "6e5d7453e4d724bd880eb00a0647799c16a07c6f01dcddc6e53bced9b133ab08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e11 is the entry note of art. 53 (annex 7 chapter 5, green roofs), an unrelated part. The wording of Annex 7 point 4.5.2.4 has its date from art. 52, annex 7 footnote (5), already quoted as e10. Footnote numbers restart in each annex. Both notes give the same date, so the date 2022-07-01 itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 52, annex 7 footnote (5), already quoted as e10 instead of e11.",
+          "evidenceIds": ["e11"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 7. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 7 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e11"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "6e5d7453e4d724bd880eb00a0647799c16a07c6f01dcddc6e53bced9b133ab08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": false
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened. Not blind: the limitations of this record describe findings of earlier reviews."
+    },
+    {
+      "propositionId": "lk-740ab86e-8196-485b-976e-24d3c712254e",
+      "inputSha256": "55ea6f4401fc1974e82a4874340720d5acb7bf36e370443020dd4d93f766a486",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 7. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 7 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e4"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "55ea6f4401fc1974e82a4874340720d5acb7bf36e370443020dd4d93f766a486",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-784a90e1-53f9-476e-b18d-0a7068b32789",
+      "inputSha256": "37438056e3da8dc2bd787c1fd59c00174a66a57385d1f078fd4cca66494ebfd8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 7. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 7 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e3"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "37438056e3da8dc2bd787c1fd59c00174a66a57385d1f078fd4cca66494ebfd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened."
+    },
+    {
+      "propositionId": "lk-7af48f70-ab98-4e18-a9ea-4622baec4845",
+      "inputSha256": "3cb6b04be2540739f501ce2f5ac9826e2fe44563f4c9cf6901db07abcffb17ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 7. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 7 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e13"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "3cb6b04be2540739f501ce2f5ac9826e2fe44563f4c9cf6901db07abcffb17ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": true
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened.",
+      "dependencyDigests": {
+        "lk-b92c750e-51e4-4a87-b6ca-0e319a720010": "4715ba5bc4fb24a7fb634b1976fccdc780f12ca712019fb074d3269386011fb6"
+      }
+    },
+    {
+      "propositionId": "lk-8dc96bfd-17e5-4667-9bb2-f63d346f18b0",
+      "inputSha256": "45148d4bffb18fd48b8e9dc70383d9234baa395bb68c7e7a98e251b7b4355a84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "e10 is the entry note of art. 53 (annex 7 chapter 5, green roofs), an unrelated part. The wording of Annex 7 point 3.6.2 has its date from art. 51, annex 7 footnote (4), already quoted as e9. Footnote numbers restart in each annex. Both notes give the same date, so the date 2022-07-01 itself is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 51, annex 7 footnote (4), already quoted as e9 instead of e10.",
+          "evidenceIds": ["e10"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names 'Art. 7' for text that stands in annex 7. Art. 7 of the decree is only the execution clause; the passage index labels the annexes 'Art. 7' mechanically.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 7 and the point in the note instead of Art. 7.",
+          "evidenceIds": ["e10"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50da9d75fd857cc05738c05e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f34daf29b79eeea15044877",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0fa5eed8ce0646df3db43c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db365f71a2b12d78682f68e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 7 December 2016 and 12 July 2012 (own articles): not archived and not read; dates taken from the Justel notes",
+        "Annexes 1, 2/1, 3/1 and 4/1 and the tables and plates printed as images in the archived decree"
+      ],
+      "attestation": {
+        "propositionSha256": "45148d4bffb18fd48b8e9dc70383d9234baa395bb68c7e7a98e251b7b4355a84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that designs or builds a new building or extension within the annexes can meet this rule; the date of the building application and the scope decide.",
+        "blind": false
+      },
+      "notes": "Read annexes 5/1, 6 and 7 with arts. 1 to 7 and all entry notes in the archived decree. Also read arts. 24 to 55 of the royal decree of 20 May 2022 in the EU notification copy (TRIS 17497): art. 54 sets 1 July 2022 without a general transitional rule. The FPS Interior consolidations of 2016 and 2022 list annex 5/1 for applications from 1 December 2012. No later amendment was found, but the current Justel page could not be opened. Not blind: the limitations of this record describe findings of earlier reviews."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.5,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.0,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    }
+  ]
+}

@@ -1,0 +1,795 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-73ca6ac5c576e24a902cbdbe",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-24"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T03:52:49Z",
+  "completedAt": "2026-12-24T03:59:49Z",
+  "assigned": [
+    "lk-06db70dd-0142-40bb-afba-ecd3eabc3f21",
+    "lk-080081fe-ee96-480e-831f-e59fa3bcdfb8",
+    "lk-0cf59e71-33a7-4d57-b2d8-9a0a3dd97a78",
+    "lk-11c5a720-00db-43e6-809b-2615f23efd51",
+    "lk-18ceea55-a37d-41aa-bd73-e99e0ca8790d",
+    "lk-2f3a4f0c-5df1-4e82-98e1-2c5dab0bc7c2",
+    "lk-467d1302-13b3-40a2-809a-61b16b5cea63",
+    "lk-46a38151-a675-48fe-9b4b-13966d55d015",
+    "lk-4865ff1f-c0b9-40fe-85dd-d312d311e2e6",
+    "lk-4cbc2de3-e97d-4f68-950b-00469e26e052",
+    "lk-4cbd91e4-31fa-40e3-9b2e-6c0c2fdb2df3",
+    "lk-61ecc235-7088-42b1-831c-436f5138a34f",
+    "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+    "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+    "lk-6e893595-5fd0-4449-8d1d-e6bf716db696",
+    "lk-7d2f52b5-dedf-4ec1-b096-ef7106c690ec",
+    "lk-7ff25404-8484-49ff-8d46-30249488ccb8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06db70dd-0142-40bb-afba-ecd3eabc3f21",
+      "inputSha256": "01570a4455b9c7c71bebb1b6ac6c5bef25b962d684f44414020335fca76db61c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2014-05-31 comes from a marker of another provision. The quoted marker (e7, W 2014-04-02/21 art. 2) stands under the heading 'HOOFDSTUK 8 - Definities eigen aan boek X' that follows art. I.10 in the same passage. Art. I.10's own footnote (1) is W 2013-04-25/10 art. 2, in force 12-12-2013; footnote (2), W 2016-06-29/01, changes only item 5 (service), which this record does not state. Arts. IX.1 and IX.8 are also in force since 12-12-2013. The date is therefore over five months too late and the note is wrong that it is the start shown for art. I.10. The rule is in force today either way.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Set applicationFrom to 2013-12-12 and replace the marker quotation by '<Ingevoegd bij W 2013-04-25/10, art. 2, 004; Inwerkingtreding : 12-12-2013 par KB 2013-12-08/01, art. 2>' from the same passage; adjust the note.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 8 December 2013 and the amending acts themselves (not archived); entry-into-force dates taken from the Justel footnotes"
+      ],
+      "notes": "Complete articles, footnotes and the page's list of amending acts read; the Act of 20 July 2026 does not amend them. The record text mentions reviews of the record it was split from; no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "01570a4455b9c7c71bebb1b6ac6c5bef25b962d684f44414020335fca76db61c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-080081fe-ee96-480e-831f-e59fa3bcdfb8",
+      "inputSha256": "1ab9d626cfa148a251dac46e00de201e1e71aa4bf09cef99ce1e51a49171f9fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8853b977b123015a6b882a96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba0ef3347d569e175c31ff0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force article of the Act of 13 April 2019 (not in the archived Book 8 copy); date taken from the Justel header"
+      ],
+      "notes": "Header gives 1 November 2020. Page lists later amendments only of arts. 8.11, 8.25 and 8.35; checked the quoted articles against them. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "1ab9d626cfa148a251dac46e00de201e1e71aa4bf09cef99ce1e51a49171f9fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-0cf59e71-33a7-4d57-b2d8-9a0a3dd97a78",
+      "inputSha256": "4c78aec8383061538cd90b96b3bfdb4092514a1de64d29eda12ad206450ca626",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2014-05-31 comes from a marker of another provision. The quoted marker (e16, W 2014-04-02/21 art. 2) stands under the heading 'HOOFDSTUK 8 - Definities eigen aan boek X' that follows art. I.10 in the same passage. Art. I.10's own footnote (1) is W 2013-04-25/10 art. 2, in force 12-12-2013; footnote (2), W 2016-06-29/01, changes only item 5 (service), which this record does not state. Arts. IX.1 and IX.8 are also in force since 12-12-2013. The date is therefore over five months too late and the note is wrong that it is the start shown for art. I.10. The rule is in force today either way. Art. IX.12 also dates from 12-12-2013; its 2016 amendment replaces only 'gebruikers' in item 1, which the record does not state.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Set applicationFrom to 2013-12-12 and replace the marker quotation by '<Ingevoegd bij W 2013-04-25/10, art. 2, 004; Inwerkingtreding : 12-12-2013 par KB 2013-12-08/01, art. 2>' from the same passage; adjust the note.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34d7f0a582cf2cb66a75a2a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 8 December 2013 and the amending acts themselves (not archived); entry-into-force dates taken from the Justel footnotes"
+      ],
+      "notes": "Complete articles, footnotes and the page's list of amending acts read; the Act of 20 July 2026 does not amend them. The record text mentions reviews of the record it was split from; no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "4c78aec8383061538cd90b96b3bfdb4092514a1de64d29eda12ad206450ca626",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-11c5a720-00db-43e6-809b-2615f23efd51",
+      "inputSha256": "27935e7bf3ffc9a20c4bd6fe9cab06dfdf2c44921e16547216c9cd78af62f23a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The exception for agricultural enterprises (art. III.82 § 1, second paragraph, 2°) has its current wording since 1 May 2019 (footnotes 2 and 3 of the article: W 2019-03-23/06 art. 28 and W 2019-03-17/14 art. 118). The record states it only as 'certain agricultural enterprises', which was already true under the 2018 text (enterprises operating a farm, except those subject to corporate income tax; the 2019 text adds 'uitsluitend'). The date 2018-11-01 is thus right for what the record states, but the note does not show that a listed exception was amended later.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e6"],
+          "proposedCorrection": "Add to the note that the wording of the agricultural exception dates from 1 May 2019.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-098d024696723d298aad7a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ceb1588b732a9e8f9eae5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85724492a5e3d68c6c013407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b63bf30eba300bbbeb0e80ed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 15 April 2018 as published in the Gazette (not archived; Justel blocked by a robot check); the adopted text DOC 54 2828/010 was read instead"
+      ],
+      "notes": "Complete articles, footnotes and the page's list of amending acts read; the Act of 20 July 2026 does not amend them. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "27935e7bf3ffc9a20c4bd6fe9cab06dfdf2c44921e16547216c9cd78af62f23a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-18ceea55-a37d-41aa-bd73-e99e0ca8790d",
+      "inputSha256": "b82ca825c8bde9eecf7aa0d2d3974163bc2a3998e5e5688e2c1031783537835a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba0ef3347d569e175c31ff0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force article of the Act of 13 April 2019 (not in the archived Book 8 copy); date taken from the Justel header"
+      ],
+      "notes": "Header gives 1 November 2020. Page lists later amendments only of arts. 8.11, 8.25 and 8.35; checked the quoted articles against them. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "b82ca825c8bde9eecf7aa0d2d3974163bc2a3998e5e5688e2c1031783537835a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-2f3a4f0c-5df1-4e82-98e1-2c5dab0bc7c2",
+      "inputSha256": "0e7fb6a778ef68c0c58a8bc6687b2521061a8515294a9753662315c52f50fa98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0a9379ce44dc4480fb0560b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256d14015834de5090430f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51b8e7c0c9bc2c9c0d3f0e6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ed3ac0901401908de8200c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2596cb3964db4383b81eb82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d81baa1f4204da378bbfefa8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive (EU) 2024/2853: none found in the archive or by web search; not confirmed on Justel (robot check)"
+      ],
+      "notes": "Read the Act's articles quoted and its arts. 42-45 in full: published 1 July 2024, in force the first day of the sixth month after, so 1 January 2025. Undivided entry into force; art. 44 limits it to later facts. No amendment is listed. The record text mentions reviews of the record it was split from; no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "0e7fb6a778ef68c0c58a8bc6687b2521061a8515294a9753662315c52f50fa98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-467d1302-13b3-40a2-809a-61b16b5cea63",
+      "inputSha256": "38bd7170b053ad823bccc6fc3081ffa3bee9aebd55575051191e8a6e1b80248b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b41ef1d9c9dbb31a1cc4c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive (EU) 2024/2853: none found in the archive or by web search; not confirmed on Justel (robot check)"
+      ],
+      "notes": "Read the Act's articles quoted and its arts. 42-45 in full: published 1 July 2024, in force the first day of the sixth month after, so 1 January 2025. Undivided entry into force; art. 44 limits it to later facts. No amendment is listed. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "38bd7170b053ad823bccc6fc3081ffa3bee9aebd55575051191e8a6e1b80248b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-46a38151-a675-48fe-9b4b-13966d55d015",
+      "inputSha256": "3b3e5ddd576f3188814ecf0c71bf8081c4d43cfcca536b357cab96b10ea6cc40",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-67fa96584fcc4d0d570a0340",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force clause of the amending act (not archived); date taken from the Justel marker"
+      ],
+      "notes": "Arts. 18-19bis read. Art. 19 § 2 and § 4 carry the 1994 marker (1 January 1994); the 2017 amendment concerns § 1 and § 3 only. The record text mentions reviews of the record it was split from; no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "3b3e5ddd576f3188814ecf0c71bf8081c4d43cfcca536b357cab96b10ea6cc40",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4865ff1f-c0b9-40fe-85dd-d312d311e2e6",
+      "inputSha256": "f3c0020773b5bf17fa2a0b61564c82deea5b2ce68885a2c550d6c4445be63360",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-20d2b5d2db5167c80425bfb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a79504a037d4e8f25445f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9dbb3b409884e56486ec63e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddd2a2974a171c7cce45c4b3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts themselves (not archived); entry-into-force dates taken from the Justel footnotes"
+      ],
+      "notes": "Complete articles, footnotes and the page's list of amending acts read; the Act of 20 July 2026 does not amend them. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "f3c0020773b5bf17fa2a0b61564c82deea5b2ce68885a2c550d6c4445be63360",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4cbc2de3-e97d-4f68-950b-00469e26e052",
+      "inputSha256": "eb3ed4ddd304ae8354286a9e5509e9c7dd8abd7d2efd89cd7f995290f70b66e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0228f5998925ef0cbc3c5197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256d14015834de5090430f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe27332304e4529be7f7d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39cc9d5e81be601ff9c9f6f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive (EU) 2024/2853: none found in the archive or by web search; not confirmed on Justel (robot check)"
+      ],
+      "notes": "Read the Act's articles quoted and its arts. 42-45 in full: published 1 July 2024, in force the first day of the sixth month after, so 1 January 2025. Undivided entry into force; art. 44 limits it to later facts. No amendment is listed. The record text mentions reviews of the record it was split from; no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "eb3ed4ddd304ae8354286a9e5509e9c7dd8abd7d2efd89cd7f995290f70b66e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-52cf6067-c3a7-4d1a-a839-714cd82ead08": "41f10ec8bd65929677e182df01d5a85e0c15708e16ec0f9f8c9b7edbdac774b4"
+      }
+    },
+    {
+      "propositionId": "lk-4cbd91e4-31fa-40e3-9b2e-6c0c2fdb2df3",
+      "inputSha256": "4f1919a6bfe1ec6b0aa08296c59097006e3d26fb3dbf911dbf4f91d2b3aaef5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2019-09-01 comes from a marker of another provision: e6 (W 2019-04-04/53 art. 26) belongs to the heading of the section on unfair market practices between enterprises, after art. VI.103/1. The footnotes of arts. VI.95, VI.103 and VI.38 give W 2013-12-21/23 art. 3, in force 31-05-2014, and the later amendments of art. VI.38 (2022, 2026) concern its second paragraph, not the third paragraph quoted here. The date is over five years too late and the note is wrong that art. VI.103 shows it. The rule is in force today either way.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Set applicationFrom to 2014-05-31, drop e6 and cite the footnote of art. VI.103 (W 2013-12-21/23, art. 3; 31-05-2014) with e7; adjust the note.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2449465d7e2f314bfafef126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da1049eedbb8f3a7c2acdaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7af5494648cd81dedb2fc0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fac0e7da2aad249fd724baa9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts themselves (not archived); entry-into-force dates taken from the Justel footnotes"
+      ],
+      "notes": "Complete articles, footnotes and the page's list of amending acts read; the Act of 20 July 2026 does not amend them. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "4f1919a6bfe1ec6b0aa08296c59097006e3d26fb3dbf911dbf4f91d2b3aaef5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-61ecc235-7088-42b1-831c-436f5138a34f",
+      "inputSha256": "90ecc8de5d6e5ac124b41bbdda557114caec4ca45d14399488fe7e827b00a543",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2018-05-01 is too early for the general definition of enterprise. The Justel marker gives only the partial early start. Art. 260 of the Act of 15 April 2018 (text adopted in plenary and submitted for royal assent, Chamber DOC 54 2828/010) puts the Act into force on 1 November 2018, and art. 35 (which replaces art. I.1, 1°) on 1 May 2018 only 'voor wat betreft de toepassing van de bepalingen van boek XX'. This record states the definition for the whole Code and for laws that refer to it, such as Civil Code Book 8, so for that scope the wording applies from 1 November 2018. A reader would wrongly treat for example non-profit associations and liberal professions under the new definition from May to October 2018.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Set applicationFrom to 2018-11-01 and say in the note that the definition applied from 1 May 2018 only for Book XX (insolvency), per art. 260 of the Act of 15 April 2018; archive that Act as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Act of 15 April 2018 reforming enterprise law, arts. 35 and 260 (Belgian Official Gazette 27 April 2018)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-098d024696723d298aad7a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ceb1588b732a9e8f9eae5e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 15 April 2018 as published in the Gazette (not archived; Justel blocked by a robot check); the adopted text DOC 54 2828/010 was read instead"
+      ],
+      "notes": "Complete articles, footnotes and the page's list of amending acts read; the Act of 20 July 2026 does not amend them. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "90ecc8de5d6e5ac124b41bbdda557114caec4ca45d14399488fe7e827b00a543",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+      "inputSha256": "cca850aa44c13bba980f77fa06807e814237cb143e81a849524e2327de4e83eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2014-05-31 comes from a marker of another provision. The quoted marker (e16, W 2014-04-02/21 art. 2) stands under the heading 'HOOFDSTUK 8 - Definities eigen aan boek X' that follows art. I.10 in the same passage. Art. I.10's own footnote (1) is W 2013-04-25/10 art. 2, in force 12-12-2013; footnote (2), W 2016-06-29/01, changes only item 5 (service), which this record does not state. Arts. IX.1 and IX.8 are also in force since 12-12-2013. The date is therefore over five months too late and the note is wrong that it is the start shown for art. I.10. The rule is in force today either way.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Set applicationFrom to 2013-12-12 and replace the marker quotation by '<Ingevoegd bij W 2013-04-25/10, art. 2, 004; Inwerkingtreding : 12-12-2013 par KB 2013-12-08/01, art. 2>' from the same passage; adjust the note.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 8 December 2013 and the amending acts themselves (not archived); entry-into-force dates taken from the Justel footnotes"
+      ],
+      "notes": "Complete articles, footnotes and the page's list of amending acts read; the Act of 20 July 2026 does not amend them. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "cca850aa44c13bba980f77fa06807e814237cb143e81a849524e2327de4e83eb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+      "inputSha256": "d1673a7786928d843291afd39434fbf61669b4583dd9e1829b9edce87c2fc857",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2014-05-31 comes from a marker of another provision. The quoted marker (e16, W 2014-04-02/21 art. 2) stands under the heading 'HOOFDSTUK 8 - Definities eigen aan boek X' that follows art. I.10 in the same passage. Art. I.10's own footnote (1) is W 2013-04-25/10 art. 2, in force 12-12-2013; footnote (2), W 2016-06-29/01, changes only item 5 (service), which this record does not state. Arts. IX.1 and IX.8 are also in force since 12-12-2013. The date is therefore over five months too late and the note is wrong that it is the start shown for art. I.10. The rule is in force today either way.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Set applicationFrom to 2013-12-12 and replace the marker quotation by '<Ingevoegd bij W 2013-04-25/10, art. 2, 004; Inwerkingtreding : 12-12-2013 par KB 2013-12-08/01, art. 2>' from the same passage; adjust the note.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 8 December 2013 and the amending acts themselves (not archived); entry-into-force dates taken from the Justel footnotes"
+      ],
+      "notes": "Complete articles, footnotes and the page's list of amending acts read; the Act of 20 July 2026 does not amend them. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "d1673a7786928d843291afd39434fbf61669b4583dd9e1829b9edce87c2fc857",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6e893595-5fd0-4449-8d1d-e6bf716db696",
+      "inputSha256": "ee2eb3346e80ee82abb224894dc03cbb5565cb3f815a2c903220556149c4baf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0228f5998925ef0cbc3c5197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256d14015834de5090430f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe27332304e4529be7f7d94",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive (EU) 2024/2853: none found in the archive or by web search; not confirmed on Justel (robot check)"
+      ],
+      "notes": "Read the Act's articles quoted and its arts. 42-45 in full: published 1 July 2024, in force the first day of the sixth month after, so 1 January 2025. Undivided entry into force; art. 44 limits it to later facts. No amendment is listed. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "ee2eb3346e80ee82abb224894dc03cbb5565cb3f815a2c903220556149c4baf8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-52cf6067-c3a7-4d1a-a839-714cd82ead08": "41f10ec8bd65929677e182df01d5a85e0c15708e16ec0f9f8c9b7edbdac774b4"
+      }
+    },
+    {
+      "propositionId": "lk-7d2f52b5-dedf-4ec1-b096-ef7106c690ec",
+      "inputSha256": "9c5341d66f77694cc05390c3945d8350ee0615e6a2ac1518535bc425cf4d3ae1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85177db561baa04e1858b5e6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive (EU) 2024/2853: none found in the archive or by web search; not confirmed on Justel (robot check)"
+      ],
+      "notes": "Read the Act's articles quoted and its arts. 42-45 in full: published 1 July 2024, in force the first day of the sixth month after, so 1 January 2025. Undivided entry into force; art. 44 limits it to later facts. No amendment is listed. The record text mentions reviews of the record it was split from; no conclusion on this record was seen.",
+      "attestation": {
+        "propositionSha256": "9c5341d66f77694cc05390c3945d8350ee0615e6a2ac1518535bc425cf4d3ae1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-52cf6067-c3a7-4d1a-a839-714cd82ead08": "41f10ec8bd65929677e182df01d5a85e0c15708e16ec0f9f8c9b7edbdac774b4"
+      }
+    },
+    {
+      "propositionId": "lk-7ff25404-8484-49ff-8d46-30249488ccb8",
+      "inputSha256": "696aab5041877654b6bd43e9e79a208c2880431919edc72ab75e194a2224ec16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba0ef3347d569e175c31ff0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Entry-into-force article of the Act of 13 April 2019 (not in the archived Book 8 copy); date taken from the Justel header"
+      ],
+      "notes": "Header gives 1 November 2020. Page lists later amendments only of arts. 8.11, 8.25 and 8.35; checked the quoted articles against them. Not blind: the bundle lists earlier review exposure or the record text mentions earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "696aab5041877654b6bd43e9e79a208c2880431919edc72ab75e194a2224ec16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian rule that can apply to a construction company in the role the record describes.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.7,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.5,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "civil-code-1804-limitation-part",
+      "sourceSha256": "175f1dc833a95b357dfdc85e45be0dcaed3394805d8aba06a3075b88a799dc02"
+    },
+    {
+      "sourceId": "civil-code-book-6-extracontractual-liability-2024",
+      "sourceSha256": "39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde"
+    },
+    {
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66"
+    },
+    {
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c"
+    },
+    {
+      "sourceId": "contractor-recognition-act-1991",
+      "sourceSha256": "b94bafeed87e5cf66920b69f4960f3a90104cf6474198eaaa8b9c8fa73429d71"
+    },
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    }
+  ]
+}
