@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6dee7ee430be3d93e1de6267",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+  "startedAt": "2026-12-24T11:14:24Z",
+  "completedAt": "2026-12-24T11:22:59Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "sourceSha256": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0"
+    },
+    {
+      "sourceId": "flemish-environment-technical-update-decree-2011-12-23",
+      "sourceSha256": "e7f68d998da0765a5378f6fffc2c0d73552966a639e4441e124a9d70cd1afcbc"
+    }
+  ],
+  "assigned": [
+    "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+    "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+    "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+      "inputSha256": "1403c8b7e3978bef497884a6c9257a776bde8eca418a03b4107169fa0a30f373",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e470ba957c0325a64d136143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0fc41042f289e9b6cc62c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97654fa564add2e9e106c265",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92e4f4bb2c0fe93befa13ff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c50ed17d8818122bccfaa0d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeec1c90943cadc8ea8659ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43f36202ea3137ec7e192441",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Flemish government decree of 1 October 2026 (only the archived text copy flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01 was read)",
+        "Federal welfare-at-work law on setting up the committee for prevention and protection at work (not archived in this reading; the record leaves it out of scope)"
+      ],
+      "attestation": {
+        "propositionSha256": "1403c8b7e3978bef497884a6c9257a776bde8eca418a03b4107169fa0a30f373",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a class 1 or 2 classified installation (for example a depot or crushing installation) and has a committee for prevention and protection at work owes these duties.",
+        "blind": true
+      },
+      "notes": "Also read in full in the later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (local archive on origin/main 220400b8): the whole of section 4.1.9 (arts. 4.1.9.1.1 to 4.1.9.5.1, all 'vanaf 2026-11-03'); art. 4.1.9.5.1 §§ 1-2 match the quotes word for word and the table of contents gives no later version. Cross-checked art. 4.1.9.5.1 in art. 15 of the amending decree of 1 October 2026 (same wording). Section scope (art. 4.1.9.1.1: class 1 and 2) is correct; § 1 is complete in the action; § 2 is correctly context only. Union-delegation fallback appears in arts. 4.1.9.2.3 § 3 and 4.1.9.2.4 § 1 but not in art. 4.1.9.5.1, as the limitation says. No active duplicate: lk-21e9ab0d is an amendment record and lk-c25c1a67 states art. 4.1.5.2, a different article."
+    },
+    {
+      "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+      "inputSha256": "1a6a02b6602509f7269c3f80908a698856513de8467b7ad2c0fc8de8838636c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "evidenceIds": [
+            "e2",
+            "e8",
+            "e9",
+            "e17"
+          ],
+          "explanation": "The title and condition 5 say that discharges left unclassified by rubric 3.8 a) to d) 'are therefore reached by the limits of § 5 unless another subrubric classifies them'. § 5 sits in section 6.2.2, whose scope (art. 6.2.2.1.1 § 1, 4°, and last sentence) is non-polluted dewatering water in municipalities with a definitively adopted zoning plan; the record states that scope in condition 3 and keeps 'niet-verontreinigd' open in its limitations, but the 'therefore' sentence omits it, so it reads more absolute than the text.",
+          "proposedCorrection": "Write: '... is dewatering water whose discharge is not classified and is reached by the limits of § 5 where it also falls within the scope of section 6.2.2 (non-polluted dewatering water, municipality with a definitively adopted zoning plan); a discharge classified under rubric 3.8 is not.' and shorten the title accordingly.",
+          "resolution": "OPEN",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09787f3f20b4f9d28d51b5c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34b3832274f2c53aba4cbe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd925775a03119aa2c496c7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b84570554dbd2835884b4b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d07296aa7072abb39b834fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02e49d3263ad2bafba30f754",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-817670bd7e2c3b9626974007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44b50ab7535ae4b0a658377d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e": "45ef672dc0222bdc4afa2be510c7ce127be0a8fa571994511b7f9131099cc9aa"
+      },
+      "unreadSources": [
+        "Official Gazette text of the decree that produced the version of art. 6.2.2.1.2 from 8 April 2025 (not archived)",
+        "Water-catchment decrees of 1985 for dewatering inside protection zones (archived, not analysed; the record leaves them open)"
+      ],
+      "attestation": {
+        "propositionSha256": "1a6a02b6602509f7269c3f80908a698856513de8467b7ad2c0fc8de8838636c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building-site dewatering and the discharge of its water are routine construction activities in Flanders.",
+        "blind": false
+      },
+      "notes": "Blind false: this member is listed in knownReviewExposure and its limitations describe earlier review conclusions. Also read in full in the later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (local archive on origin/main 220400b8): arts. 5.53.6.1.1 (single paragraph, no § 2, confirming the water-decree cross-reference gap), 6.2.2.1.1 and 6.2.2.1.2; table of contents lists 6.2.2.1.2 as 08/04/2025 - ..., rubric block 2.3.4.2-3.7 as 03/11/2026 - ..., rubric 46-56.2 as 03/11/2026 - 25/09/2027; in the version from 26/09/2027 rubric 53 exception d and the 'buiten beschermingszone type III' sentence are unchanged. Rubric 53 exception d also covers archaeological pre-investigation and includes useful use up to 5,000 m³ a year; the record's 'among others' covers that. Reference record: every element is cross-referenced to the record that states it as a rule (7b940a3b, a0aeede0, 5ab0ef1b, 84133a1c); its own content is the scope linkage, so not a true duplicate. Dependency digest of lk-7b940a3b recomputed on origin/main 220400b8 with scripts/legal-review.py proposition_digest."
+    },
+    {
+      "propositionId": "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8",
+      "inputSha256": "d1ccf2fb3006fc74c4710f8bc54457ce407f3af026e66b057ea8d01bd6e82b45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b8f16aefaeada2b9395b98f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree on the minimum content and form of the decommissioning certificate (not archived)",
+        "Materials Decree of 23 December 2011 and soil rules for tank removal (not read; the record keeps them as a cumulative regime)"
+      ],
+      "attestation": {
+        "propositionSha256": "d1ccf2fb3006fc74c4710f8bc54457ce407f3af026e66b057ea8d01bd6e82b45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation and heating contractors routinely decommission private heating-oil tanks under 5,000 kg in dwellings.",
+        "blind": true
+      },
+      "notes": "Also read in full in the later Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 (local archive on origin/main 220400b8): the whole of chapter 6.5 in its version from 1 January 2025 (arts. 6.5.1.1 to 6.5.7.2) and the part 6 heading 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen'; art. 6.5.5.5 matches the quotes and has no later version. Transitional art. 6.5.7.1 does not touch decommissioning. Context passage p-03e73f6c (36 months to empty, clean and remove) is part 5 (arts. 5.6.1.2.13, 5.17.4.2.13, 5.17.4.3.21: classified installations), consistent with the record's statement that chapter 6.5 does not govern classified tanks. The certificate duties stay in this record because the same article ties them to the same decommissioning; acceptable. No active duplicate found for art. 6.5.5.5."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.7,
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985"
+    }
+  ],
+  "effort": {
+    "toolCalls": 53
+  }
+}
