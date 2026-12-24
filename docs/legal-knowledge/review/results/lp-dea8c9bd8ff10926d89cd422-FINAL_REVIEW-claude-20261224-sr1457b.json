@@ -1,0 +1,546 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dea8c9bd8ff10926d89cd422",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-sr1457b"
+  },
+  "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "startedAt": "2026-12-24T09:29:53Z",
+  "completedAt": "2026-12-24T09:35:27Z",
+  "assigned": [
+    "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+    "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+    "lk-3bbabe7a-08ea-4b73-8829-5e0525d80a25",
+    "lk-463f2473-456a-4bcd-aec2-3424e28af1d4",
+    "lk-5120b853-166f-4dfb-95dc-ae10fa0ea05e",
+    "lk-549362eb-1ca2-47ed-9b0a-dd4be7848b09",
+    "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+    "lk-620cc963-8226-4486-8f3c-21d7ff28764e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+      "inputSha256": "a04ba143ea5b1f3d379c62d1492ba1b32306f1325ce9e331edc499407883eb54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e12", "e13"],
+          "explanation": "The change note of 8 December 2026 still says not to apply the figures to notices given before 1 August 2026. Art. 5 of the Act of 3 June 2026 makes the start of the contract decisive, not the date of the notice, and only for the rows below six months. The timing entries and the update of 9 December state it correctly.",
+          "proposedCorrection": "Mark the sentence of 8 December as superseded.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/quantities",
+          "evidenceIds": ["e12", "e13", "e44"],
+          "explanation": "Both scale rows give one week below six months without saying there that contracts started before 1 August 2026 keep the earlier rows. The timing entry says so.",
+          "proposedCorrection": "Add a short pointer to the transitional rule in the two quantity entries.",
+          "resolution": "OPEN",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c31e1b75796fc2a909e390ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-338c65a89b82c464c2010fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5924b8ff13a9595089b4c1ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c8f9a36e52ed883cc9a477",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed6a3e11f7bc9913bb85ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-230115811614637416317aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da7cae447e3176d6d4514e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-127dbfd51e6ad65aef7922ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121cac168b882ef0e255ed53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685c522352731d4143c80b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d493570f69d3307b88bc988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fa47e567caad6a41a17bc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bee939b0777ada28605c66b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3a8d9bc83da0e0a96e7d51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b5533515547a569f75a1064",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e61844f8077ddb2905fab5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d8ea4057b8711c0d292ae6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc2df2af5f63adea9f49d6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39beb5ef41a41f434b5ce2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48db36317e5d7756c02bcdec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a04ba143ea5b1f3d379c62d1492ba1b32306f1325ce9e331edc499407883eb54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived consolidation of the Employment Contracts Act updated to 15 June 2026, with the amending Acts of 26 March 2018 and 3 June 2026 and the transitional rule read; the scales are in force on the review date.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+      "inputSha256": "bce343bac432ad77b39f4339c4bab402020f7b713d60db8df816c3a4936144d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0b391030540aa808bfc3c8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2c6661cf82ab083d844f97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba20600c9b24bbc92ae04aa0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3bf8d3e6aeba27b4bbdac5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4404edfb00680ee60e748e6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {
+        "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62": "15356d31559755e64339ca6dbcf44947d1cbb167963b2e61dea8e51b75ad2624",
+        "lk-d4ccb251-f110-495b-a5d5-2fd0277f6009": "1626480c7420ce3952e5bc4643025bda7c4b9ef31d92433931573463239df75f"
+      },
+      "attestation": {
+        "propositionSha256": "bce343bac432ad77b39f4339c4bab402020f7b713d60db8df816c3a4936144d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read against the archived new copy of the Act of 24 July 1987, text updated to 1 June 2026, including the change by the Act of 18 May 2026.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3bbabe7a-08ea-4b73-8829-5e0525d80a25",
+      "inputSha256": "1c12f1ce8b7508423cadaa2a207a1ceb32b67fb374b978af0c8d8f744806abf3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d5274df2ba7ffa17e903f607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db02e47b4ea6e71e7522cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24216094460bde8cffb9b40e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f2e07555a145042635f2497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edac956af605e33e22b2572b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {
+        "lk-0149e3cd-1bcb-4103-b00b-7ddd83bbf387": "20d37b199508b2201327e6d6d491f50cbbb7ec7104fb2ff38fccf4bd3105028c"
+      },
+      "attestation": {
+        "propositionSha256": "1c12f1ce8b7508423cadaa2a207a1ceb32b67fb374b978af0c8d8f744806abf3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read against agreement 123570 with the amendment by agreement 172483; the federal posting sheet for PC 124, modified 13 October 2026, still gives the same categorisation.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-463f2473-456a-4bcd-aec2-3424e28af1d4",
+      "inputSha256": "e1fa55d2bd8714677174c1f92ff4b7179fdccca25637830b484921e3434c9f25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ecf1865ee92b2d5d6d85987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6c52ac87b1b2fb09b9e1124",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e1fa55d2bd8714677174c1f92ff4b7179fdccca25637830b484921e3434c9f25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the archived Codex consolidation updated to 3 June 2026.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5120b853-166f-4dfb-95dc-ae10fa0ea05e",
+      "inputSha256": "237d35858b3cc55505fa2cc9df32cdf9b3d7bf7fe9f4829c669dc451d925f188",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a533d12b2cc87b0e69fa385a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e9be9126afa307334abd45a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "237d35858b3cc55505fa2cc9df32cdf9b3d7bf7fe9f4829c669dc451d925f188",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the National Labour Council's coordinated text; agreement no. 108/3 changes only art. 34, § 1, 2°. The Council's table of April 2026 lists nos. 108, 108/2 and 108/3 as made generally binding and shows no repeal.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-549362eb-1ca2-47ed-9b0a-dd4be7848b09",
+      "inputSha256": "6beb956173ce6f01cf018325fb960543032f386c19b9f42937c2df87f1101ce1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The first limitation says that art. 3 of the royal decree of 5 March 1986 and arts. 1 to 5 of the royal decree of 26 December 2015 are cited. This record has no quotation from them; the 2015 decree is cited in lk-973f8ede.",
+          "proposedCorrection": "Say that they were read and that the 2015 decree is recorded in lk-973f8ede.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95c9d2c4246e69f302e6fbd9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {
+        "lk-973f8ede-2f38-43e8-ab1d-c1164f78f106": "ed3dc2435a8df392117f03a0811b0adc0845b16a42d7413fdca7f09b8f1ebb31"
+      },
+      "attestation": {
+        "propositionSha256": "6beb956173ce6f01cf018325fb960543032f386c19b9f42937c2df87f1101ce1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the archived consolidation of the Wage Protection Act updated to 14 April 2026 and the royal decree of 5 March 1986. Whether cash payment is allowed in PC 124 stays UNKNOWN, as the record says.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+      "inputSha256": "1c5380e9d22e8b3ee4898b3c4b3540b6a5e8123d08cb75bf699e5e55ba064c57",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e8"],
+          "explanation": "Art. 6.4.1/6, § 5, of the Energy Decision (version of 1 July 2025 to 31 December 2026) says that the premiums of arts. 6.4.1/1 to 6.4.1/5/2, § 1, can be applied for only after the final invoice for the work has been drawn up. The record neither states this condition nor says that it left it out. It decides whether an application can still be made before 1 January 2027, the cut-off the record does give.",
+          "proposedCorrection": "Add the condition with a quotation from p-2a1acc49ff737f3dd350cc60, and link it to the cut-off date in the timing entry.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ce5dd2390983c235d4ca200",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00af2ccf78e3347a516ed916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-620cc963-8226-4486-8f3c-21d7ff28764e",
+      "inputSha256": "4c6a6313530cfe052721b933d1572c177edb2de625dc4a71e1900800be1dc39b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e6"],
+          "explanation": "For the voluntary activity, art. 18, § 4, of the ministerial decree disregards reimbursed costs and benefits that are not taxable. The record only says 'unpaid'.",
+          "proposedCorrection": "Add the treatment of reimbursed costs and non-taxable benefits, or say that it is not covered.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": ["e2"],
+          "explanation": "The record mentions ordinary management of one's own property but not the test of art. 45 for it.",
+          "proposedCorrection": "State the test, or say that it is not covered.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3307f104f5ebc0f2e7d7b0b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae8779dc25c0b4adcddaad6a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4c6a6313530cfe052721b933d1572c177edb2de625dc4a71e1900800be1dc39b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read in the archived consolidation of the unemployment royal decree updated to 14 October 2026.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.1
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "economic-growth-social-cohesion-act-2018-03-26",
+      "sourceSha256": "edbd6fb55bc6c3128d8fe88e855a64d31372bc965cb89a9ddca6fc74b7a253c5"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "nar-cao-table-2026-04",
+      "sourceSha256": "f3131bbdf718f19d6974b7ca6871dd26682ae31fd259d288182ca4fa3fd7199b"
+    },
+    {
+      "sourceId": "notice-periods-act-2026-06-03",
+      "sourceSha256": "172b4fa955c375a9c027d02ea5f676d4a66b30c72182448897e69f606478d1da"
+    },
+    {
+      "sourceId": "pc124-worker-categories-amendment-cao-binding-2022-10-14",
+      "sourceSha256": "6fc7b0cd5276723c84eddb64463cf00b8730f9b50ba29858eef66b448617b91c"
+    },
+    {
+      "sourceId": "scriptural-wage-payment-royal-decree-1986-03-05",
+      "sourceSha256": "35b7266e859852420b3bb6b9f89170971eb1d6e453601e758fcbd6ad50129d62"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    },
+    {
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    },
+    {
+      "sourceId": "unified-status-act-2013-12-26",
+      "sourceSha256": "2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "notes": "Independent second final review. Passages were read in the archived sources. A package list used to check for claims showed a count of two open findings for a package that holds lk-463f2473, lk-c58d2ac1 and lk-d9e0f0fd; no finding or conclusion was seen."
+}

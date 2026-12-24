@@ -1,0 +1,769 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aecb2f40db32dc04ef1976df",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "7c7a8abfd5e544383a810a129eddbada3b422a9d",
+  "startedAt": "2026-12-24T08:26:12Z",
+  "completedAt": "2026-12-24T08:31:58Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+    },
+    {
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+    },
+    {
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e"
+    }
+  ],
+  "assigned": [
+    "lk-0ca82e02-574d-427f-a45f-a8f6fcb2e1bb",
+    "lk-239e9eba-5734-4b50-8b69-d1774fe71e7f",
+    "lk-3ec11a24-52f4-4991-bf76-26f996ea6201",
+    "lk-454f4aec-6408-4c63-9ee5-9db18116946d",
+    "lk-49a8f8ff-493b-4d3d-8696-fe8efaafe4ae",
+    "lk-74323038-3963-434a-9a7f-41bf1804de62",
+    "lk-78c3322e-097e-4ac1-9d51-634bbbf68112",
+    "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6",
+    "lk-9f701a64-f55a-4d27-b3e5-3f5ef941d304",
+    "lk-c0491758-37ec-49e4-b2c9-866f2ac9575a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ca82e02-574d-427f-a45f-a8f6fcb2e1bb",
+      "inputSha256": "6df48225b76b3dfcc674c1fd884a45d5fbabfac87195454e462baa0cef22d823",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "explanation": "The record makes the outside cabinet conditional on arts. 61 § 1 and 95 § 4 of the R.T. Gaz and states that they are not archived. They are archived binding law (walloon-gas-distribution-technical-regulation-2007): art. 61 § 1 has the URD make available a wall part or space (possibly land) whose extent and location are determined in consultation, taking account of the URD's interest in a free standard connection; art. 95 § 4 has the GRD define the route and components; art. 145 places the meter in the immediate vicinity of the access point. The binding conditions that bound the GRD's option are therefore readable and missing, and the stated limitation is false.",
+          "proposedCorrection": "Remove the 'not archived' statement; add the binding conditions of R.T. Gaz art. 61 § 1 (space provided by the URD, extent and location set in consultation, URD's interest in a free standard connection), art. 95 § 4 (GRD defines the route) and art. 145 (meter in the immediate vicinity of the access point) as conditions or context, citing the archived passages; keep 'immediate vicinity' undefined in law.",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2491b7580082840cc68759d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 61 § 1"
+        },
+        {
+          "passageId": "p-b01a90c57726a7dd1bce51fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 95 § 4"
+        },
+        {
+          "passageId": "p-b66a0a292ecc61d1b06704a8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 145"
+        },
+        {
+          "passageId": "p-66cba9f02b5d2d5036e6ef8c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 51"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market (arts. 26 § 3 and 32): not archived",
+        "Any ORES connection regulation version later than the archived 2014 text (CWaPE approval 24 April 2014, erratum 16 May 2014): not archived",
+        "Later amendments to the R.T. Gaz: the archived Wallex page (walloon-gas-distribution-technical-regulation-2007) shows one version in force from 21 August 2007 with no end date; whether it is fully consolidated was not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "6df48225b76b3dfcc674c1fd884a45d5fbabfac87195454e462baa0cef22d823",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Walloon gas connection below 250 m³(n)/h on the ORES network; a construction company is the URD for its own premises and otherwise acts for the client URD or owner under its contract.",
+        "blind": true
+      },
+      "notes": "Quotes match the archived ORES PDF III.b; atomic. Blocking: the referenced R.T. Gaz arts. 61 § 1 and 95 § 4 are archived, not unknown."
+    },
+    {
+      "propositionId": "lk-239e9eba-5734-4b50-8b69-d1774fe71e7f",
+      "inputSha256": "75897f28431a7cca596efd10704f9a813467fcae1ea5ee1a3c7ce9e971d24686",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Among the binding provisions the room must respect, R.T. Gaz art. 60 requires electrical installations in rooms or enclosures containing the connection to comply with the RGIE, with inspections at the URD's cost; worth naming as a known example.",
+          "proposedCorrection": "Add to the limitation that R.T. Gaz art. 60 is one identified binding requirement for the room (RGIE conformity of electrical installations, inspection costs on the URD).",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd03ac8a9f8d27eb7dacb6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 60"
+        },
+        {
+          "passageId": "p-b66a0a292ecc61d1b06704a8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 145"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market (arts. 26 § 3 and 32): not archived",
+        "Any ORES connection regulation version later than the archived 2014 text (CWaPE approval 24 April 2014, erratum 16 May 2014): not archived",
+        "Later amendments to the R.T. Gaz: the archived Wallex page (walloon-gas-distribution-technical-regulation-2007) shows one version in force from 21 August 2007 with no end date; whether it is fully consolidated was not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "75897f28431a7cca596efd10704f9a813467fcae1ea5ee1a3c7ce9e971d24686",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Walloon gas connection below 250 m³(n)/h on the ORES network; a construction company is the URD for its own premises and otherwise acts for the client URD or owner under its contract.",
+        "blind": true
+      },
+      "notes": "Quotes match III.b and II; one rule; actor and impersonal wording correctly bounded; the next sentence (shocks, vibrations) correctly excluded."
+    },
+    {
+      "propositionId": "lk-3ec11a24-52f4-4991-bf76-26f996ea6201",
+      "inputSha256": "002f8b2e13f8b2276436503c7825083ac468193d34accbdb28a4ab5c831824e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-101938e5380559684cc1b6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b01a90c57726a7dd1bce51fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 95 § 4"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market (arts. 26 § 3 and 32): not archived",
+        "Any ORES connection regulation version later than the archived 2014 text (CWaPE approval 24 April 2014, erratum 16 May 2014): not archived",
+        "Later amendments to the R.T. Gaz: the archived Wallex page (walloon-gas-distribution-technical-regulation-2007) shows one version in force from 21 August 2007 with no end date; whether it is fully consolidated was not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "002f8b2e13f8b2276436503c7825083ac468193d34accbdb28a4ab5c831824e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Walloon gas connection below 250 m³(n)/h on the ORES network; a construction company is the URD for its own premises and otherwise acts for the client URD or owner under its contract.",
+        "blind": true
+      },
+      "notes": "Quote spans the page break and matches III.a; one rule; no easement provision found in the archived R.T. Gaz."
+    },
+    {
+      "propositionId": "lk-454f4aec-6408-4c63-9ee5-9db18116946d",
+      "inputSha256": "7a59c5b7fdf8569b897f7628439a0a394e3f93c3c0ce4ff3ba7fa15499803662",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "explanation": "The timing says lead times are those of the accepted offer and that 'the text sets none itself'. The ORES regulation is subject to the R.T. Gaz, which prevails and is archived: art. 72 § 2 and art. 84 § 6 require the offer to state the realisation period after firm order; art. 73 §§ 2-5 cap the normal realisation of a simple connection at 15 working days after all administrative authorisations (30 with roadworks, up to 60 with a network extension), save agreement and justified extension; art. 85 §§ 1-2 cap a non-simple connection at six months from firm order, save agreement and justified extension. The record presents the offer as the only source of lead times and omits these binding maxima.",
+          "proposedCorrection": "Keep the ORES rule but state in timing/limitations that the offer's lead times operate within R.T. Gaz arts. 72-73 and 84-85 (15/30/60 working days for a simple connection after authorisations and once the URD's own works are done; six months for a non-simple connection; extensions only on the listed justified grounds; 250 m³(n)/h and above by agreement), citing the archived passages.",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6237bd8bd2f09f885de87e11",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 72 § 2"
+        },
+        {
+          "passageId": "p-e2d514fd056aa91c82f7b3c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 73 § 2"
+        },
+        {
+          "passageId": "p-04d79b3624e7ba4730245bf7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 73 § 3"
+        },
+        {
+          "passageId": "p-49959ba845e71beae2c9996d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 73 § 4"
+        },
+        {
+          "passageId": "p-5c78ad37cdfb4ecb591d027b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 73 § 5"
+        },
+        {
+          "passageId": "p-b00efd04c42b75f6a9646c52",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 84 § 6"
+        },
+        {
+          "passageId": "p-0f4535aed0dbe0fb866cf4f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 85 § 1"
+        },
+        {
+          "passageId": "p-3eebd709ed0a82757b54595b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 85 § 2"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market (arts. 26 § 3 and 32): not archived",
+        "Any ORES connection regulation version later than the archived 2014 text (CWaPE approval 24 April 2014, erratum 16 May 2014): not archived",
+        "Later amendments to the R.T. Gaz: the archived Wallex page (walloon-gas-distribution-technical-regulation-2007) shows one version in force from 21 August 2007 with no end date; whether it is fully consolidated was not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "7a59c5b7fdf8569b897f7628439a0a394e3f93c3c0ce4ff3ba7fa15499803662",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Walloon gas connection below 250 m³(n)/h on the ORES network; a construction company is the URD for its own premises and otherwise acts for the client URD or owner under its contract.",
+        "blind": true
+      },
+      "notes": "Quote matches III.a; atomic. Blocking: binding R.T. Gaz maximum lead times omitted."
+    },
+    {
+      "propositionId": "lk-49a8f8ff-493b-4d3d-8696-fe8efaafe4ae",
+      "inputSha256": "c770f678b6e98ead11fc760d417dd9ad4de1e0d368d407cc55c0d09833aab76b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e3"],
+          "explanation": "That the meter is supplied, installed and owned by the GRD applies to every access point and is not a condition of the grouped individual-meter rule; ORES IV.a also makes the GRD's ownership 'sauf dérogation contractuelle'. Listing it as a condition (and in the title) blurs the rule's logic, although the limitation labels it context.",
+          "proposedCorrection": "Move the GRD-supply/ownership statement from conditions to a limitation (context), noting the IV.a contractual-derogation proviso, and shorten the title accordingly.",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b66a0a292ecc61d1b06704a8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 145"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market (arts. 26 § 3 and 32): not archived",
+        "Any ORES connection regulation version later than the archived 2014 text (CWaPE approval 24 April 2014, erratum 16 May 2014): not archived",
+        "Later amendments to the R.T. Gaz: the archived Wallex page (walloon-gas-distribution-technical-regulation-2007) shows one version in force from 21 August 2007 with no end date; whether it is fully consolidated was not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "c770f678b6e98ead11fc760d417dd9ad4de1e0d368d407cc55c0d09833aab76b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Walloon gas connection below 250 m³(n)/h on the ORES network; a construction company is the URD for its own premises and otherwise acts for the client URD or owner under its contract.",
+        "blind": true
+      },
+      "notes": "Quotes match III.b; art. 26 § 3 of the gas decree is not archived and is kept unknown; exceptions correctly unspecified."
+    },
+    {
+      "propositionId": "lk-74323038-3963-434a-9a7f-41bf1804de62",
+      "inputSha256": "1bdbf1bb59a2e5554850bf2ab7ad32450dac7f7e5c60c3cb87242a46aeefd4f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9b20ee0dcda098dd574b6aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ac1150208b36affc4d181a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 24 June 2013 on municipal administrative sanctions: not archived",
+        "Ghent council amendments after 27 June 2023, if any: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1bdbf1bb59a2e5554850bf2ab7ad32450dac7f7e5c60c3cb87242a46aeefd4f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to works carried out in the City of Ghent outside the port area (except its residential streets), which includes construction companies' works.",
+        "blind": true
+      },
+      "notes": "Read the whole archived regulation (arts. 1-13); quotes match art. 12, second sentence and art. 13; 'de betrokkene' undefined as stated; art. 8 cost rules are covered by another record and are not duplicated."
+    },
+    {
+      "propositionId": "lk-78c3322e-097e-4ac1-9d51-634bbbf68112",
+      "inputSha256": "6c79c5d8275fca0958c9dfc92e5267a611afec5173d4307cd0e8078fc63cfcab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The binding R.T. Gaz, which prevails, has the GRD define the route and components (art. 95 § 4), sets the meter space's extent and location in consultation (art. 61 § 1) and places the meter in the immediate vicinity of the access point (art. 145); these are consistent with the ORES rule and worth citing.",
+          "proposedCorrection": "Add a limitation citing R.T. Gaz arts. 95 § 4, 61 § 1 and 145 as the binding frame of the route and meter location.",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-101938e5380559684cc1b6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b01a90c57726a7dd1bce51fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 95 § 4"
+        },
+        {
+          "passageId": "p-2491b7580082840cc68759d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 61 § 1"
+        },
+        {
+          "passageId": "p-b66a0a292ecc61d1b06704a8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 145"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market (arts. 26 § 3 and 32): not archived",
+        "Any ORES connection regulation version later than the archived 2014 text (CWaPE approval 24 April 2014, erratum 16 May 2014): not archived",
+        "Later amendments to the R.T. Gaz: the archived Wallex page (walloon-gas-distribution-technical-regulation-2007) shows one version in force from 21 August 2007 with no end date; whether it is fully consolidated was not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "6c79c5d8275fca0958c9dfc92e5267a611afec5173d4307cd0e8078fc63cfcab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Walloon gas connection below 250 m³(n)/h on the ORES network; a construction company is the URD for its own premises and otherwise acts for the client URD or owner under its contract.",
+        "blind": true
+      },
+      "notes": "Quote matches III.a; one rule; the following GRD-choice paragraph correctly excluded."
+    },
+    {
+      "propositionId": "lk-96a8df1d-c5e7-4b58-8454-b301991ac9d6",
+      "inputSha256": "437fba7b3a3c4e2cd9efc6c09c1d5bbf0053f646c7c725434813bc78668e87b1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "missingSource": "Walloon decree of 19 December 2002 on the regional gas market, art. 32, 3°, c (not archived)",
+          "explanation": "The record states without qualification that connection costs are borne by the URD. The same ORES regulation (III.c.5) and the binding R.T. Gaz (art. 61 § 1) refer to the URD's interest in a free standard connection, and R.T. Gaz art. 51 defines the 'raccordement standard' of art. 32, 3°, c of the gas decree (at most 8 m, at most 10 m³(n)/h, 21-25 mbar, put into service within twelve months). A possible free standard connection is thus a material exception or open question for the cost rule, and the record neither states it nor marks it unknown.",
+          "proposedCorrection": "Add an exception or limitation: the archived texts refer to a free standard connection (R.T. Gaz arts. 51 and 61 § 1, ORES III.c.5) defined in R.T. Gaz art. 51; whether and for whom it is free under the current art. 32, 3°, c of the gas decree is unknown because the decree is not archived; do not present the URD's liability for connection costs as unconditional.",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-101938e5380559684cc1b6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cba9f02b5d2d5036e6ef8c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 51"
+        },
+        {
+          "passageId": "p-2491b7580082840cc68759d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 61 § 1"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market (arts. 26 § 3 and 32): not archived",
+        "Any ORES connection regulation version later than the archived 2014 text (CWaPE approval 24 April 2014, erratum 16 May 2014): not archived",
+        "Later amendments to the R.T. Gaz: the archived Wallex page (walloon-gas-distribution-technical-regulation-2007) shows one version in force from 21 August 2007 with no end date; whether it is fully consolidated was not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "437fba7b3a3c4e2cd9efc6c09c1d5bbf0053f646c7c725434813bc78668e87b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Walloon gas connection below 250 m³(n)/h on the ORES network; a construction company is the URD for its own premises and otherwise acts for the client URD or owner under its contract.",
+        "blind": true
+      },
+      "notes": "Quotes match III.a. Blocking: free standard connection exception omitted."
+    },
+    {
+      "propositionId": "lk-9f701a64-f55a-4d27-b3e5-3f5ef941d304",
+      "inputSha256": "3190dee31e32722290dc1c66bfa55b89c00dcb1de6d11297d95cfa038ff33953",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9b20ee0dcda098dd574b6aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ac1150208b36affc4d181a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 24 June 2013 on municipal administrative sanctions: not archived",
+        "Ghent council amendments after 27 June 2023, if any: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3190dee31e32722290dc1c66bfa55b89c00dcb1de6d11297d95cfa038ff33953",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to works carried out in the City of Ghent outside the port area (except its residential streets), which includes construction companies' works.",
+        "blind": true
+      },
+      "notes": "Read the whole archived regulation; quotes match art. 12, first sentence and art. 13. These are municipal administrative fines, not criminal fines under a special law, so no Criminal Code surcharge reading applies; the federal sanctions Act is not archived and kept unknown."
+    },
+    {
+      "propositionId": "lk-c0491758-37ec-49e4-b2c9-866f2ac9575a",
+      "inputSha256": "70c7c6d939489266b8e17a2ce61a131b29af499913e4483a202d3c6d488e5255",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says it was not checked whether the 2007 R.T. Gaz has been replaced; the R.T. Gaz is archived (walloon-gas-distribution-technical-regulation-2007, Wallex, version in force from 21 August 2007 with no end date) and the registry notes it is still the reference cited by the 2024 gas public-service decree.",
+          "proposedCorrection": "Replace the 'not checked' wording with a reference to the archived R.T. Gaz (Wallex, in force from 21 August 2007, no end date shown; later consolidation not verified).",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Related binding context is not cited: R.T. Gaz art. 148 (the GRD seals the meter connection; seals may be broken or removed only by the GRD or with its prior written consent) and art. 56 § 2 (URD informs the GRD immediately of damage it can reasonably notice); ORES IV.b repeats the custody of seals for all connection equipment.",
+          "proposedCorrection": "Add a limitation citing R.T. Gaz arts. 148 and 56 § 2 and ORES IV.b as related rules.",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458827fdb3a4e72762584e34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 148 § 1"
+        },
+        {
+          "passageId": "p-4d5bb39958c1251937c2dd47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 148 § 2"
+        },
+        {
+          "passageId": "p-8a0b2a266237c875147a6bda",
+          "outcome": "CONTEXT_ONLY",
+          "note": "R.T. Gaz art. 56 § 2"
+        }
+      ],
+      "unreadSources": [
+        "Walloon decree of 19 December 2002 on the regional gas market (arts. 26 § 3 and 32): not archived",
+        "Any ORES connection regulation version later than the archived 2014 text (CWaPE approval 24 April 2014, erratum 16 May 2014): not archived",
+        "Later amendments to the R.T. Gaz: the archived Wallex page (walloon-gas-distribution-technical-regulation-2007) shows one version in force from 21 August 2007 with no end date; whether it is fully consolidated was not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "70c7c6d939489266b8e17a2ce61a131b29af499913e4483a202d3c6d488e5255",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Walloon gas connection below 250 m³(n)/h on the ORES network; a construction company is the URD for its own premises and otherwise acts for the client URD or owner under its contract.",
+        "blind": true
+      },
+      "notes": "Quote matches III.b; one rule; no active duplicate found (lk-a3e12789 covers IV.f / R.T. Gaz art. 56 § 2 damage reporting on the connection, a different provision)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.3
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  },
+  "notes": "Blind final review of split successors against the archived ORES 2014 PDF, the Ghent police regulation PDF and the archived R.T. Gaz (Wallex). Records unchanged between the bundle base commit and origin/main 23f7005f."
+}
