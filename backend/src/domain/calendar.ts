@@ -4,6 +4,7 @@
  * no dates: every entry comes from the company, optionally with where its dates come from.
  */
 import { isLocalDate } from './dates';
+import { readRegion, type SiteRegion } from './sites';
 import { addDays } from './timesheets';
 
 export const CALENDAR_KINDS = ['public-holiday', 'rest-day', 'building-holiday'] as const;
@@ -17,6 +18,17 @@ export interface CalendarEntry {
   readonly endsOn: string;
   /** Where the dates come from, as a person named it; null when not given (ADR 0033 amendment). */
   readonly origin: string | null;
+  /** The one site the day off is for; absent for the whole company or a region. */
+  readonly worksiteId?: string;
+  /** The region whose sites the day off is for; absent for the whole company or one site. */
+  readonly region?: SiteRegion;
+}
+
+/** The sites an entry is about, read from a site's own facts. */
+export interface CalendarSite {
+  readonly id: string;
+  /** Null until recorded: a region's day off then does not reach the site. */
+  readonly region: SiteRegion | null;
 }
 
 /** The longest entry: a summer building holiday is about three weeks. */
@@ -32,7 +44,8 @@ export const MAX_ENTRIES_PER_REQUEST = 30;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export type EntryProblem =
-  | { readonly field: 'id'; readonly reason: 'uuid' }
+  | { readonly field: 'id' | 'worksiteId'; readonly reason: 'uuid' }
+  | { readonly field: 'region'; readonly reason: 'unknown' | 'one-scope' }
   | { readonly field: 'kind'; readonly reason: 'unknown' }
   | { readonly field: 'name'; readonly reason: 'required' | 'too-long' }
   | { readonly field: 'origin'; readonly reason: 'too-long' }
@@ -72,13 +85,34 @@ export function readCalendarEntry(
   if (endsOn < startsOn) return { ok: false, problem: { field: 'endsOn', reason: 'before-start' } };
   if (addDays(startsOn, MAX_ENTRY_DAYS - 1) < endsOn)
     return { ok: false, problem: { field: 'endsOn', reason: 'too-long' } };
-  return { ok: true, entry: { id, kind, name, startsOn, endsOn, origin } };
+  const worksiteId = body['worksiteId'] ?? null;
+  if (worksiteId !== null && (typeof worksiteId !== 'string' || !UUID.test(worksiteId)))
+    return { ok: false, problem: { field: 'worksiteId', reason: 'uuid' } };
+  const region = readRegion(body['region'] ?? null);
+  if (!('value' in region)) return { ok: false, problem: { field: 'region', reason: 'unknown' } };
+  if (worksiteId !== null && region.value !== null)
+    return { ok: false, problem: { field: 'region', reason: 'one-scope' } };
+  const scope = {
+    ...(worksiteId === null ? {} : { worksiteId }),
+    ...(region.value === null ? {} : { region: region.value }),
+  };
+  return { ok: true, entry: { id, kind, name, startsOn, endsOn, origin, ...scope } };
 }
 
 /** The entries that make `date` a day off. Entries may overlap: a holiday inside a closure. */
 export function entriesOn(entries: readonly CalendarEntry[], date: string): CalendarEntry[] {
   return entries.filter((entry) => entry.startsOn <= date && date <= entry.endsOn);
 }
+
+/** Whether an entry is for the whole company rather than one site or region. */
+export const isCompanyWide = (entry: CalendarEntry): boolean =>
+  entry.worksiteId === undefined && entry.region === undefined;
+
+/** Whether an entry makes its days off at a site: the company's, its region's or its own. */
+export const appliesToSite = (entry: CalendarEntry, site: CalendarSite): boolean =>
+  isCompanyWide(entry) ||
+  entry.worksiteId === site.id ||
+  (entry.region !== undefined && entry.region === site.region);
 
 export function sameEntry(a: CalendarEntry, b: CalendarEntry): boolean {
   return (
@@ -87,6 +121,8 @@ export function sameEntry(a: CalendarEntry, b: CalendarEntry): boolean {
     a.name === b.name &&
     a.startsOn === b.startsOn &&
     a.endsOn === b.endsOn &&
-    a.origin === b.origin
+    a.origin === b.origin &&
+    a.worksiteId === b.worksiteId &&
+    a.region === b.region
   );
 }

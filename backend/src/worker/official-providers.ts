@@ -3,13 +3,13 @@ import type {
   OfficialContextSource,
 } from '../application/official-attendance-ports';
 import { isLocalDate, type LocalDate } from '../domain/dates';
-import type { CiaoEnvironment } from '../integrations/ciao/ciao-contract';
+import { CIAO_SCOPE, type CiaoEnvironment } from '../integrations/ciao/ciao-contract';
 import { CiaoProvider } from '../integrations/ciao/ciao-provider';
-import { CiaoTokens, type CiaoKeyAlgorithm } from '../integrations/ciao/ciao-tokens';
 import { MockAttendanceProvider } from '../integrations/mock/mock-attendance-provider';
+import { RszTokens, type RszKeyAlgorithm } from '../integrations/rsz/rsz-tokens';
 import type { Env } from './env';
 
-const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+export const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 type ProviderEnv = Pick<
   Env,
@@ -47,11 +47,12 @@ export function ciaoAdapter(env: ProviderEnv, runtime: ProviderRuntime): CiaoPro
     runtime.contexts === null
   )
     return null;
-  const tokens = new CiaoTokens(
+  const tokens = new RszTokens(
     {
       clientId: env.CIAO_CLIENT_ID.trim(),
       privateKeyPem: env.CIAO_PRIVATE_KEY,
-      algorithm: algorithm satisfies CiaoKeyAlgorithm,
+      algorithm: algorithm satisfies RszKeyAlgorithm,
+      scope: CIAO_SCOPE,
     },
     runtime.fetch,
   );

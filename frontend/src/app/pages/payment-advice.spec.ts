@@ -42,6 +42,8 @@ const LISTING: WithholdingListing = {
   settingsVersion: 0,
 };
 
+const HISTORY = '/api/v1/withholding-checks?companyNumber=0417497106';
+
 describe('PaymentAdvicePage (BC3, ADR 0053)', () => {
   let fixture: ComponentFixture<PaymentAdvicePage>;
   let http: HttpTestingController;
@@ -68,12 +70,17 @@ describe('PaymentAdvicePage (BC3, ADR 0053)', () => {
     await settle(fixture);
   }
 
+  async function answerHistory(checks: readonly WithholdingCheck[]): Promise<void> {
+    http.expectOne(HISTORY).flush({ ...LISTING, checks });
+    await settle(fixture);
+  }
+
   const advice = (): string[] =>
     [...root.querySelectorAll('[data-advice]')].map((li) => li.getAttribute('data-advice') ?? '');
   const text = (): string => root.textContent.replace(/\s+/g, ' ');
 
   afterEach(() => {
-    // Only the listing is read: the page stores nothing and sends nothing.
+    // Only checks are read: the page stores nothing and sends nothing.
     http.verify();
     fixture.destroy();
   });
@@ -133,8 +140,52 @@ describe('PaymentAdvicePage (BC3, ADR 0053)', () => {
 
     await choose('#payment-company', '0417497106');
     await choose('#payment-day', shiftDays(localToday('Europe/Brussels'), -25));
+    // The listing holds only the latest check, so nothing is said before the earlier ones are read.
+    expect(root.querySelector('[data-payment-advice]')).toBeNull();
+    expect(text()).toContain('Reading this company’s earlier checks');
+    await answerHistory([FACADES]);
     expect(advice()).toEqual(['none', 'later']);
     expect(text()).toContain('Checks recorded after this day: 1.');
+  });
+
+  it('finds the earlier check that counted on a past payment day, and reads the checks once', async () => {
+    await render('0417497106');
+    await choose('#payment-day', shiftDays(localToday('Europe/Brussels'), -30));
+    const earlier: WithholdingCheck = {
+      ...FACADES,
+      id: 'c0',
+      checkedAt: new Date(Date.now() - 30 * DAY).toISOString(),
+      outcome: 'no-obligation',
+      evidenceReference: 'SYNTH-CHECK-0000',
+    };
+    await answerHistory([FACADES, earlier]);
+    expect(advice()).toEqual(['same-day', 'later']);
+    expect(root.querySelector('[data-latest-check]')?.textContent).toContain('SYNTH-CHECK-0000');
+
+    await choose('#payment-day', shiftDays(localToday('Europe/Brussels'), -31));
+    expect(advice()).toEqual(['none', 'later']);
+  });
+
+  it('says nothing about the day when the earlier checks cannot be read, until a retry', async () => {
+    await render('0417497106');
+    await choose('#payment-day', shiftDays(localToday('Europe/Brussels'), -25));
+    http
+      .expectOne(HISTORY)
+      .flush({ error: { code: 'internal' } }, { status: 500, statusText: 'Error' });
+    await settle(fixture);
+    expect(root.querySelector('[data-payment-advice]')).toBeNull();
+    expect(text()).toContain('could not be read, so Flie says nothing about this day');
+    root.querySelector<HTMLButtonElement>('[role="alert"] button')?.click();
+    await answerHistory([FACADES]);
+    expect(advice()).toEqual(['none', 'later']);
+  });
+
+  it('does not claim there was no check when older ones were left out of the answer', async () => {
+    await render('0417497106');
+    await choose('#payment-day', shiftDays(localToday('Europe/Brussels'), -25));
+    await answerHistory(Array.from({ length: 200 }, (_, n) => ({ ...FACADES, id: `h${n}` })));
+    expect(root.querySelector('[data-payment-advice]')).toBeNull();
+    expect(root.querySelector('[data-history-cut]')?.textContent).toContain('latest 200 checks');
   });
 
   it('asks for a day when the field is cleared, and shows no advice without one', async () => {

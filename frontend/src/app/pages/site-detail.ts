@@ -28,9 +28,12 @@ import { SnagLinks } from './snag-links';
 import { SiteCrewMessages } from './site-crew-messages';
 import { SiteDeclarations } from './site-declarations';
 import { SiteDossierCard } from './site-dossier';
+import { SiteRegionalRules } from './site-regional-rules';
+import { SitePublicContractCard } from './site-public-contract';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
 import { SiteCoordinationCard } from './site-coordination';
+import { SiteSafetyRecords } from './site-safety-records';
 import { SiteZoneCard } from './site-zone';
 import { SiteSnags } from './site-snags';
 import { SitePermits } from './site-permits';
@@ -47,10 +50,13 @@ import { localToday } from '../shared/today';
     SnagLinks,
     SiteDeclarations,
     SiteDossierCard,
+    SiteRegionalRules,
+    SitePublicContractCard,
     SiteCrewMessages,
     SiteQr,
     SiteRegionCard,
     SiteSafetyCard,
+    SiteSafetyRecords,
     SiteCoordinationCard,
     SiteZoneCard,
     SiteSnags,
@@ -85,6 +91,14 @@ import { localToday } from '../shared/today';
           <p>
             <a class="btn" [routerLink]="['/sites', site.id, 'diary']">{{
               i18n.t('sites.diary')
+            }}</a>
+            @if (admin()) {
+              <a class="btn" [routerLink]="['/sites', site.id, 'inspection']">{{
+                i18n.t('inspection.title')
+              }}</a>
+            }
+            <a class="btn" [routerLink]="['/sites', site.id, 'weather-stop']">{{
+              i18n.t('sites.weatherStop')
             }}</a>
           </p>
           <nav class="jump-links" [attr.aria-label]="i18n.t('sites.jumpTo')">
@@ -143,11 +157,22 @@ import { localToday } from '../shared/today';
             [open]="site.state === 'active'"
           />
 
+          <flie-site-safety-records
+            [siteId]="site.id"
+            [canManage]="admin()"
+            [siteActive]="site.state === 'active'"
+          />
+
           <flie-site-coordination
             [siteId]="site.id"
+            [address]="site.address"
             [projectId]="site.projectId"
             [canManage]="admin() && site.state === 'active'"
           />
+
+          <flie-site-public-contract [siteId]="site.id" [projectId]="site.projectId" />
+
+          <flie-site-regional-rules [site]="site" (shownRules)="regionalRules.set($event)" />
 
           <flie-site-dossier [siteId]="site.id" />
 
@@ -267,6 +292,9 @@ export class SiteDetail implements OnInit {
 
   protected readonly admin = computed(() => this.session.isAdmin());
 
+  /** The regional rules shown, as their card reports them once the server answered. */
+  protected readonly regionalRules = signal<readonly string[]>([]);
+
   /** The cards of this page, in order, each by its heading's id; a card not shown is skipped. */
   protected readonly jumps = computed(() => {
     const site = this.site();
@@ -275,7 +303,26 @@ export class SiteDetail implements OnInit {
       { id: 'crew-heading', label: 'sites.crew' },
       { id: 'site-messages-heading', label: 'crewMessages.siteTitle' },
       { id: 'site-safety-heading', label: 'siteSafety.title' },
+      { id: 'safety-records-heading', label: 'safetyRecords.title' },
       { id: 'site-coordination-heading', label: 'coordination.title' },
+      ...(this.regionalRules().includes('asbestos')
+        ? [{ id: 'site-asbestos-heading', label: 'siteAsbestos.jump' as const }]
+        : []),
+      ...(this.regionalRules().includes('dust')
+        ? [{ id: 'site-dust-heading', label: 'siteDust.title' as const }]
+        : []),
+      ...(this.regionalRules().includes('dewatering')
+        ? [{ id: 'site-water-heading', label: 'siteWater.title' as const }]
+        : []),
+      ...(this.regionalRules().some((rule) => rule.endsWith('-soil'))
+        ? [{ id: 'site-soil-heading', label: 'siteSoil.jump' as const }]
+        : []),
+      ...(this.regionalRules().includes('flemish-crusher')
+        ? [{ id: 'site-crusher-heading', label: 'siteCrusher.jump' as const }]
+        : []),
+      ...(this.regionalRules().includes('brussels-waste')
+        ? [{ id: 'site-waste-heading', label: 'siteWaste.jump' as const }]
+        : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },
       { id: `snags-heading-${site.id}`, label: 'snags.title' },

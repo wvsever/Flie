@@ -1,0 +1,46 @@
+import { expect, test } from './fixtures';
+import { expectNoAxeViolations, signInAs } from './support';
+
+// BC37, ADR 0111: the register of equipment inspections is off until an administrator switches it
+// on under Company choices; then the Dossier links to it and the site's inspection dossier shows it.
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+
+test('an administrator switches the register on and records an inspection', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/equipment-inspections');
+  await expect(page.getByRole('note')).toContainText('does not keep this register');
+  await page.getByRole('link', { name: 'Company choices' }).click();
+  const card = page.getByRole('region', { name: 'Equipment inspections' });
+  await card.getByLabel(/^Yes:/).check();
+  await page.getByRole('button', { name: 'Save the choices' }).click();
+  await card.getByRole('link', { name: 'Open the register' }).click();
+
+  await page.getByLabel('Equipment', { exact: true }).fill('Tower crane 2');
+  await page.getByLabel('Inspected by').fill('Example Inspections (demo)');
+  await page.getByLabel('What the report says').selectOption({ label: 'Remarks to deal with' });
+  await page.getByLabel('Site (optional)').selectOption(HARBOUR);
+  await page.getByRole('button', { name: 'Record inspection' }).click();
+  await expect(page.getByRole('status')).toContainText('Inspection recorded.');
+  const list = page.getByRole('region', { name: 'Recorded inspections' });
+  await expect(list.getByRole('listitem')).toContainText('Remarks to deal with');
+  await expectNoAxeViolations(page);
+
+  await page.goto(`/sites/${HARBOUR}/inspection`);
+  await page.getByRole('button', { name: 'Make the dossier' }).click();
+  await expect(page.getByRole('region', { name: 'Recorded', exact: true })).toContainText(
+    'Tower crane 2',
+  );
+
+  // Off again: hidden, not deleted.
+  await page.goto('/settings/choices');
+  await card.getByLabel(/^No:/).check();
+  await page.getByRole('button', { name: 'Save the choices' }).click();
+  await expect(card.getByRole('link')).toHaveCount(0);
+});
+
+test('a supervisor is refused', async ({ page }) => {
+  await signInAs(page, /Sam Supervisor/);
+  expect(
+    await page.evaluate(async () => (await fetch('/api/v1/equipment-inspections')).status),
+  ).toBe(403);
+});

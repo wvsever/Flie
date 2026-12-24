@@ -118,11 +118,15 @@ class PublicationTests(unittest.TestCase):
                               {"act-a": source}, {"act-a": index})
 
     def test_index_digest_and_passage_binding(self):
-        _, _, _, index, _ = self.fixture()
+        source, _, _, index, _ = self.fixture()
         row = {"id": "act-a", "sha256": index["archiveSha256"], "extraction": "EXTRACTED", "passages": 1}
-        m.verify_index(json.dumps(row).encode(), {"act-a": index})
+        m.verify_index(json.dumps(row).encode(), {"act-a": index}, {"act-a": source})
         with self.assertRaisesRegex(ValueError, "INDEX_BINDING_MISMATCH"):
-            m.verify_index(json.dumps(dict(row, passages=0)).encode(), {"act-a": index})
+            m.verify_index(json.dumps(dict(row, passages=0)).encode(), {"act-a": index}, {"act-a": source})
+        gaps = json.dumps(dict(row, extraction="EXTRACTED_WITH_GAPS")).encode()
+        with self.assertRaisesRegex(ValueError, "INDEX_BINDING_MISMATCH"):
+            m.verify_index(gaps, {"act-a": index}, {"act-a": source})
+        m.verify_index(gaps, {"act-a": index}, {"act-a": dict(source, format="pdf", reviewedBlankPages=[2])})
 
     def test_historical_pr_or_other_open_publication_prevents_writes(self):
         *_, report = self.fixture()

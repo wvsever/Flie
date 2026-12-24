@@ -195,7 +195,7 @@ export async function openSettled(page: Page, path: string, quietMs = 150): Prom
   }
 }
 
-/** The six company choices of what a worker's phone shows (ADR 0045 amendment, 6 December 2026). */
+/** The company choices of what a worker's phone shows (ADR 0045 amendment, 6 December 2026). */
 export const WORKER_SCREENS = [
   'workerExpenseReceipts',
   'workerTimeOff',
@@ -203,6 +203,8 @@ export const WORKER_SCREENS = [
   'workerTrips',
   'workerMaterials',
   'workerSignature',
+  'workerDeliveries',
+  'workerVehiclePapers',
 ] as const;
 
 /**
@@ -242,12 +244,20 @@ export async function asAdmin<T>(
  * seed with the next file.
  */
 export async function setWorkerScreens(baseURL: string | undefined, on: boolean): Promise<void> {
+  await setCompanyChoices(baseURL, Object.fromEntries(WORKER_SCREENS.map((key) => [key, on])));
+}
+
+/** Saves some of the company's choices as its administrator, leaving the others as they are. */
+export async function setCompanyChoices(
+  baseURL: string | undefined,
+  values: Readonly<Record<string, unknown>>,
+): Promise<void> {
   await asAdmin(baseURL, async (api, headers) => {
     const read = await api.get('/api/v1/company-choices', { headers });
     expect(read.status(), await read.text()).toBe(200);
     const body: Record<string, unknown> = { ...((await read.json()) as Record<string, unknown>) };
     delete body['changes'];
-    for (const key of WORKER_SCREENS) body[key] = on;
+    Object.assign(body, values);
     const saved = await api.put('/api/v1/company-choices', { data: body, headers });
     expect(saved.status(), await saved.text()).toBe(200);
   });

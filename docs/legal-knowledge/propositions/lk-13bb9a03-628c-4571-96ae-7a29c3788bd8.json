@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-13bb9a03-628c-4571-96ae-7a29c3788bd8",
   "kind": "obligation",
-  "title": "CPR Article 22(6): accompanying product information",
+  "title": "CPR Article 22(6): when making a product available on the market, the manufacturer must supply general product information, instructions for use and safety information in the required language",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4"],
   "evidence": [
@@ -15,37 +15,71 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "6. Bij het op de markt aanbieden van een product zorgt de fabrikant ervoor dat het vergezeld gaat van algemene productinformatie, gebruiksaanwijzingen en veiligheidsinformatie zoals bedoeld in bijlage IV in een door de betrokken lidstaat te bepalen taal of, bij ontstentenis daarvan, in een taal die de gebruikers gemakkelijk kunnen begrijpen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+      "passageId": "p-03b40845f39c9fa6a288216c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verplichtingen van marktdeelnemers uit hoofde van dit hoofdstuk zijn alleen van toepassing op producten die onder een geharmoniseerde technische specificatie vallen of op producten die op basis van een Europese technische beoordeling een CE-markering hebben gekregen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in de hoofdstukken I tot en met III vastgestelde vereisten en verplichtingen voor marktdeelnemers zijn alleen van toepassing op een bepaalde productfamilie of een bepaalde productcategorie binnen een dergelijke familie vanaf één jaar na de datum van vaststelling van een in artikel 5, lid 8, bedoelde uitvoeringshandeling die een geharmoniseerde norm verplicht stelt of een in artikel 6, lid 1, bedoelde uitvoeringshandeling die betrekking heeft op die productfamilie of -categorie, tenzij in de uitvoeringshandeling een latere toepassingsdatum is vastgesteld."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+      "passageId": "p-a0e7fd422e46bd34110ee851",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Marktdeelnemers kunnen er niettemin voor kiezen die geharmoniseerde technische specificaties vanaf de inwerkingtreding ervan toe te passen door de procedure te volgen die tot een prestatie- en conformiteitsverklaring leidt."
     }
   ],
   "actor": {
-    "text": "Manufacturer",
+    "text": "Manufacturer.",
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Ensure products made available on the market are accompanied by Annex IV general product information, instructions and safety information.",
+    "text": "Must ensure that the product is accompanied by general product information, instructions for use and safety information as referred to in Annex IV, in a language determined by the Member State concerned or, if that Member State has determined none, in a language that users can easily understand.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Use the language determined by the relevant Member State or, absent such a determination, a language users can easily understand.",
-      "evidenceIds": ["e1"]
+      "text": "The product is covered by a harmonised technical specification, OR it has been CE-marked on the basis of a European technical assessment; either one is enough. The Chapter III duties of economic operators apply to no other products (Article 20(1)).",
+      "evidenceIds": ["e2"]
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "When making the product available on the market.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Article 95(9): the requirements and obligations for economic operators in Chapters I to III apply to a product family, or to a product category within it, only from one year after the adoption of the implementing act under Article 5(8) (making a harmonised standard mandatory) or under Article 6(1) that covers that family or category, unless that act sets a later application date. Economic operators may choose to apply those harmonised technical specifications earlier, from their entry into force, by following the procedure that leads to a declaration of performance and conformity.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived CPR Dutch text as published; package rq-fe90abdb231098dfe13292eeb1992892. Verify authentic publication, amendments, referenced annexes and role-specific applicability.",
-    "Article 20 scope, Article 95 product-family transition and implementing acts, and Article 96 dates require separate verification. No verified product-specific effective period or executable rule. Empty arrays do not establish absence of conditions or exceptions."
+    "Read in the archived Dutch text of Regulation (EU) 2024/3110 as published in the Official Journal; package rq-fe90abdb231098dfe13292eeb1992892. Corrigenda and amending acts are not archived, so later changes are not excluded. The English wording is a translation.",
+    "The content required by Annex IV is not listed here. Which language Belgium or a Region has determined was not checked and is UNKNOWN.",
+    "Article 91(2) contains separate rules on giving this information electronically, through the digital product passport or, at the request of the end user, on paper.",
+    "UNKNOWN: the start date for any particular product family or category. No implementing act under Article 5(8) or 6(1) is archived. The general application date in Article 96 (8 January 2026) does not by itself start these duties for a product family. Products still placed on the market under Regulation (EU) No 305/2011 are outside this record. Article 95(9) names only the acts under Articles 5(8) and 6(1); how it applies to a product CE-marked solely on the basis of a European technical assessment is UNKNOWN. A construction company that only buys or installs products is not automatically an economic operator; its actual role must be established.",
+    "No executable rule. Empty arrays do not establish absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b28-im2): the language rule was moved from the conditions to the action, and the Article 20(1) scope and the Article 95(9) timing were added with evidence. Not yet independently reviewed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4",
-    "propositionSha256": "df2ea8edfa09ac8df9c9bacc2995d884be0bf5ff5458d6535767908bb8c11764",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 22(6) of Regulation 2024/3110 was read with art. 9 and annex IV; the duty and the language rule are quoted as written. It sets the instructions and safety information a company should receive with delivered products and binds it where it acts as manufacturer."
-  }
+  "review": null
 }

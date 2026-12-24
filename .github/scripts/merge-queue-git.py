@@ -222,8 +222,15 @@ class GitStore:
         except GitUnavailable:
             check(self.fetches < 128, "local Git fetch count exceeds worker bound")
             self.fetches += 1
-            self.run("fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-gc",
-                     "--filter=blob:none", "origin", sha + ":refs/queue/objects/" + sha, fetch=True)
+            command = ("fetch", "--no-tags", "--no-recurse-submodules", "--no-auto-gc",
+                       "--filter=blob:none", "origin", sha + ":refs/queue/objects/" + sha)
+            try:
+                self.run(*command, fetch=True)
+            except GitUnavailable:
+                # One retry: a single failed transfer otherwise removes a PR from its group.
+                check(self.fetches < 128, "local Git fetch count exceeds worker bound")
+                self.fetches += 1
+                self.run(*command, fetch=True)
             kind = self.run("cat-file", "-t", sha).strip()
         check(kind == b"commit", "requested Git object is not a commit")
         check(self.run("rev-parse", "--is-shallow-repository").strip() == b"false",
@@ -408,6 +415,18 @@ class GitStore:
         for sha, content in fresh.items():
             self.blob_bytes.put(sha, content)
         return {sha: result[sha] for sha in shas}
+
+    @profile_git("merge_file")
+    def merge_file(self, ancestor, ours, theirs):
+        """Git's own three-way content merge of exact bytes; any conflict or binary file is refused."""
+        with tempfile.TemporaryDirectory(dir=self.root) as directory:
+            names = []
+            for name, content in (("ours", ours), ("ancestor", ancestor), ("theirs", theirs)):
+                path = Path(directory) / name
+                path.write_bytes(content)
+                names.append(str(path))
+            # The exit status is the number of conflicts, so run() refuses every nonzero status.
+            return self.run("merge-file", "--stdout", "--quiet", *names)
 
     @profile_git("combined_tree")
     def combined_tree(self, root, changes):

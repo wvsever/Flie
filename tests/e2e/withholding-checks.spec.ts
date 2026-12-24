@@ -3,7 +3,8 @@ import { expectNoAxeViolations, openFromMore, signInAs } from './support';
 
 // BC3, ADR 0041: counterparty withholding checks recorded by hand. The office records what the
 // official service reported, with optional evidence; supervisors and workers are refused. Flie
-// consults no service, computes no amount and never says a payment is cleared.
+// computes no amount here and never says a payment is cleared. The local mock of RSZ's service
+// (BC34, ADR 0081) answers with invented data; nothing is sent to RSZ.
 
 /** A valid synthetic company number of its own, so the browser projects do not meet. */
 function companyNumber(): string {
@@ -23,10 +24,8 @@ test('an administrator records a check from the dossier and sees it as checked, 
   await expect(page).toHaveURL(/\/withholding-checks$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Withholding checks' })).toBeVisible();
   await expect(
-    page.getByRole('note').filter({ hasText: 'Flie does not consult the service' }),
-  ).toContainText(
-    'Flie does not consult the service, compute an amount to withhold or say that a payment may be made.',
-  );
+    page.getByRole('note').filter({ hasText: 'Flie asks the service only when' }),
+  ).toContainText('does not say that a payment may be made.');
 
   const form = page.getByRole('form', { name: 'Record a check' });
   await form.getByLabel('Company number').fill(number);
@@ -115,7 +114,7 @@ test('a check names the project it is for, filled in from the link, and is advis
   await expect(advice).toHaveCount(0);
 });
 
-test('before a payment, the office sees what its checks say about the day it pays, and nothing is saved', async ({
+test('before a payment, the office sees what its checks say about the day it pays, and saves only the payment it records', async ({
   page,
 }) => {
   // BC3, ADR 0053: advice in the browser from the recorded checks; no block.
@@ -199,6 +198,23 @@ test('before a payment, the office sees what its checks say about the day it pay
   await expect(
     page.getByRole('region', { name: `Paying ${name}` }).locator('[data-advice="obligation"]'),
   ).toBeVisible();
+
+  // The confirmed amounts are taken to the payments page, where the office saves them.
+  await proposal.getByLabel('Invoice number (optional)').fill('SYNTH-INV-2');
+  await proposal.getByLabel('Whole invoice, without VAT').fill('1000');
+  await proposal.getByLabel('This payment, without VAT').fill('1000');
+  await proposal.getByLabel('Social debts (RSZ)', { exact: true }).check();
+  await proposal.getByRole('button', { name: 'Record this payment' }).click();
+  await expect(page).toHaveURL(/\/withholding-checks\/payments\?number=\d{10}$/);
+  const record = page.getByRole('form', { name: 'Record a payment' });
+  await expect(record.getByLabel('Amount paid (€)')).toHaveValue('650.00');
+  await expect(record.getByLabel('Invoice reference (optional)')).toHaveValue('SYNTH-INV-2');
+  await expect(record.getByLabel('Social debts (RSZ)')).toHaveValue('350.00');
+  await expectNoAxeViolations(page);
+  await record.getByRole('button', { name: 'Save the payment' }).click();
+  await expect(
+    page.getByRole('region', { name: `Payments to ${name}` }).locator('[data-withheld]'),
+  ).toHaveText('Withheld: Social debts (RSZ): €350.00');
 });
 
 test('the office records a payment, corrects it, downloads the CSV and deletes it on request', async ({

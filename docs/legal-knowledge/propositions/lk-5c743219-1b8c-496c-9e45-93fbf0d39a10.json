@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5c743219-1b8c-496c-9e45-93fbf0d39a10",
   "kind": "deadline",
   "title": "CPR Article 22(12): product risk notification",
@@ -36,16 +36,17 @@
   "quantities": [],
   "limitations": [
     "Draft reading of archived CPR Dutch text as published; package rq-fe90abdb231098dfe13292eeb1992892. Verify authentic publication, amendments, referenced annexes and role-specific applicability.",
-    "Article 20 scope, Article 95 product-family transition and implementing acts, and Article 96 dates require separate verification. No verified product-specific effective period or executable rule. Empty arrays do not establish absence of conditions or exceptions."
+    "Article 20 scope, Article 95 product-family transition and implementing acts, and Article 96 dates require separate verification. No verified product-specific effective period or executable rule. Empty arrays do not establish absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b28-im2): split into lk-3b8a761f-40d6-450f-9b07-1eb86e1d4cec (notification), lk-cd165db8-0212-405c-8ecb-9bf99fd43936 (public information) and lk-6416ab77-faa1-443d-9202-da1c660ec046 (serious risk); use the successors, not this text. Not yet independently reviewed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4",
-    "propositionSha256": "27ba722296fed6f8d385324ac890dead96fc34a128a87b77dfed874975ba62a9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 22(12) of Regulation 2024/3110 was read with arts. 20, 25 and 26; the notice within three working days and the recall rule are quoted as written. It binds the company where it places products on the market as manufacturer."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Article 22(12) contains three duties with different triggers and consequences: notification of a risk, public information where users cannot be reached, and withdrawal and recall for a serious risk.",
+    "successorIds": [
+      "lk-3b8a761f-40d6-450f-9b07-1eb86e1d4cec",
+      "lk-cd165db8-0212-405c-8ecb-9bf99fd43936",
+      "lk-6416ab77-faa1-443d-9202-da1c660ec046"
+    ]
   }
 }

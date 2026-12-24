@@ -7,6 +7,8 @@ import { ABSENCE_CATEGORIES, type AbsenceCategory } from './absences';
 import type { DayOff } from './calendar';
 import { notHolidayDayOn, type NamedDay } from './holiday-days';
 import { mondayOf, shiftDays } from './today';
+import { wageCategoryOn, type DatedWageCategory } from './wage-categories';
+import { lostDays, type WeatherListActivity, type WeatherStop } from './weather-stops';
 
 /**
  * `public-holiday` and `rest-day` are days of an approved holiday that the company calendar marks
@@ -21,6 +23,9 @@ export const PAYROLL_KINDS = [
   // Compensatory rest approved as construction catch-up rest: royal decree of 10 June 2001,
   // art. 16, 2° (ADR 0024 amendment of 5 December 2026).
   'construction-catch-up-rest',
+  // Hours lost to bad weather after the work had started: royal decree of 10 June 2001, art. 23,
+  // 3° (BC6, ADR 0091).
+  'weather-stop',
 ] as const;
 export type PayrollKind = (typeof PAYROLL_KINDS)[number];
 export type PayrollCodes = Readonly<Record<PayrollKind, string | null>>;
@@ -33,11 +38,13 @@ export function payrollKindLabel(
   | 'payroll.kind.public-holiday'
   | 'payroll.kind.rest-day'
   | 'payroll.kind.construction-catch-up-rest'
+  | 'payroll.kind.weather-stop'
   | `absence.category.${AbsenceCategory}` {
   return kind === 'worked' ||
     kind === 'public-holiday' ||
     kind === 'rest-day' ||
-    kind === 'construction-catch-up-rest'
+    kind === 'construction-catch-up-rest' ||
+    kind === 'weather-stop'
     ? `payroll.kind.${kind}`
     : `absence.category.${kind}`;
 }
@@ -86,6 +93,11 @@ export interface PayrollWorker {
    * absent from weeks read before the mark was sent, which then read as not marked.
    */
   readonly pc124BlueCollar?: boolean;
+  /**
+   * The wage categories the company recorded that count on a day of the week, oldest first (BC35,
+   * ADR 0077); absent from older answers, which then read as none recorded.
+   */
+  readonly wageCategories?: readonly DatedWageCategory[];
 }
 
 /**
@@ -107,6 +119,10 @@ export interface PayrollWeek {
   readonly workers: readonly PayrollWorker[];
   /** The company's days off that touch the week (ADR 0033); absent from older answers. */
   readonly daysOff?: readonly DayOff[];
+  /** The week's weather stops (BC6, ADR 0091); absent from older answers. */
+  readonly weatherStops?: readonly WeatherStop[];
+  /** The company's answer about the 1981 list; null or absent while not known. */
+  readonly weatherListActivity?: WeatherListActivity | null;
 }
 
 /** One line of the payroll file: one worker, one day, one kind of hours. */
@@ -127,6 +143,8 @@ export interface PayrollLine {
    * `day_off` column so the payroll office sees why the line has its kind; otherwise null.
    */
   readonly dayOff: NamedDay | null;
+  /** The recorded wage category that counts on the day, or null (BC35, ADR 0077). */
+  readonly wage: DatedWageCategory | null;
 }
 
 export interface PayrollTotal {
@@ -177,6 +195,11 @@ export interface PayrollFile {
   readonly lines: readonly PayrollLine[];
   /** Rest days kept as holiday lines because the worker is not marked as PC 124 blue-collar. */
   readonly restDaysKept: readonly RestDayKept[];
+  /**
+   * Names of the workers marked as PC 124 blue-collar with a line on a day without a recorded wage
+   * category. Their lines stay in the file with the column empty.
+   */
+  readonly withoutWageCategory: readonly string[];
   readonly missing: readonly MissingKind[];
   /** Workers with time this week that is not approved; none of their lines are in the file. */
   readonly heldBack: readonly PayrollWorker[];
@@ -278,6 +301,26 @@ function absenceLine(
 const exportable = (week: PayrollWeek): PayrollWorker[] =>
   week.workers.filter((worker) => worker.timesheet !== 'not-approved');
 
+/**
+ * The minutes each approved worker lost to weather stops, by day (BC6, ADR 0091). None when the
+ * company answered that the 1981 list does not cover its work. Approved leave on the day is not
+ * lost time. A week that waits for approval has none, as it has no other lines.
+ */
+function weatherDays(week: PayrollWeek, worker: PayrollWorker): Map<string, number> {
+  const days = new Map<string, number>();
+  if (week.weatherListActivity === 'no' || worker.timesheet !== 'approved') return days;
+  const stops = (week.weatherStops ?? []).map((stop) => ({
+    ...stop,
+    workers: stop.workers.filter((member) => member.workerId === worker.workerId),
+  }));
+  const absent = (_: string, date: string): PayrollAbsenceDay[] =>
+    worker.absences.filter((day) => day.date === date);
+  // An approved week has no time still running, so "now" is never read.
+  for (const { date, lost } of lostDays(stops, week.timeZone, `${week.week}T00:00:00.000Z`, absent))
+    if (lost.lostMinutes > 0) days.set(date, lost.lostMinutes);
+  return days;
+}
+
 /** Whether the company's choice keeps a worker's agency days out of the file. */
 const leftOut = (week: PayrollWeek): boolean => week.agencyWorkers === 'leave-out';
 
@@ -345,6 +388,16 @@ function minutesByDay(week: PayrollWeek): DayEntry[] {
         PAYROLL_KINDS.indexOf(a.kind) - PAYROLL_KINDS.indexOf(b.kind),
     ))
       entries.push({ worker, ...entry, agency: agencyOn(worker, entry.date) });
+    for (const [date, minutes] of weatherDays(week, worker))
+      entries.push({
+        worker,
+        date,
+        kind: 'weather-stop',
+        minutes,
+        wholeDay: false,
+        agency: agencyOn(worker, date),
+        dayOff: null,
+      });
   }
   return entries;
 }
@@ -383,10 +436,19 @@ export function buildPayrollFile(week: PayrollWeek): PayrollFile {
       wholeDay: entry.wholeDay,
       agency: week.agencyWorkers === 'mark' ? (entry.agency?.employerName ?? null) : null,
       dayOff: entry.dayOff,
+      wage: wageCategoryOn(entry.worker.wageCategories ?? [], entry.date),
     });
   }
+  const marked = new Set(week.workers.filter((w) => w.pc124BlueCollar).map((w) => w.workerId));
   return {
     lines,
+    withoutWageCategory: [
+      ...new Set(
+        lines
+          .filter((line) => line.wage === null && marked.has(line.workerId))
+          .map((line) => line.workerName),
+      ),
+    ],
     restDaysKept: lines.flatMap((line) =>
       line.kind === 'holiday' && line.dayOff?.kind === 'rest-day'
         ? [{ workerName: line.workerName, date: line.date, name: line.dayOff.name }]
@@ -450,6 +512,9 @@ export function expectedTotals(week: PayrollWeek): PayrollTotal[] {
       const { kind } = absenceLine(week, worker, day);
       leave.set(kind, (leave.get(kind) ?? 0) + day.minutes);
     }
+    for (const [date, minutes] of weatherDays(week, worker))
+      if (!skip(worker, date))
+        leave.set('weather-stop', (leave.get('weather-stop') ?? 0) + minutes);
     for (const kind of PAYROLL_KINDS) {
       const minutes = leave.get(kind) ?? 0;
       if (minutes > 0) totals.push({ workerId: worker.workerId, kind, minutes });
@@ -533,10 +598,14 @@ export const PAYROLL_CSV_HEADER = [
   'day_off',
 ] as const;
 
+/** Always the last columns, so the earlier ones keep their place (BC35, ADR 0077). */
+export const PAYROLL_WAGE_HEADER = ['wage_category', 'crew_leader'] as const;
+
 /**
  * The payroll file as CSV, with the mapping version on every line so it can be built again; with
  * no mapping in force the version and format columns are empty, like the codes. When the company chose to mark agency days, an `agency` column at the end names the agency
- * that pays the line's day, empty for every other line.
+ * that pays the line's day, empty for every other line. The wage category and whether the worker
+ * leads a crew come last, empty where the company recorded none for the day.
  */
 export function payrollCsv(
   week: string,
@@ -545,7 +614,11 @@ export function payrollCsv(
   choice: AgencyPayrollChoice = 'leave-out',
 ): string {
   const marked = choice === 'mark';
-  const header: readonly string[] = marked ? [...PAYROLL_CSV_HEADER, 'agency'] : PAYROLL_CSV_HEADER;
+  const header: readonly string[] = [
+    ...PAYROLL_CSV_HEADER,
+    ...(marked ? ['agency'] : []),
+    ...PAYROLL_WAGE_HEADER,
+  ];
   const rows = [header.map(csvField).join(',')];
   for (const line of lines)
     rows.push(
@@ -563,6 +636,8 @@ export function payrollCsv(
         mapping?.formatName ?? '',
         line.dayOff === null ? '' : `${line.dayOff.kind}: ${line.dayOff.name}`,
         ...(marked ? [line.agency ?? ''] : []),
+        line.wage?.category ?? '',
+        line.wage === null ? '' : line.wage.crewLeader ? 'yes' : 'no',
       ]
         .map(csvField)
         .join(','),

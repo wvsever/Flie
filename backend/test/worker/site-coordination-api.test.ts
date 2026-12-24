@@ -22,6 +22,7 @@ interface Coordination {
   surface: string | null;
   annexV: boolean | null;
   riskActivities: string[] | null;
+  riskActivityDays: Record<string, number> | null;
   workingDays: number | null;
   peakWorkers: number | null;
   manDays: number | null;
@@ -77,6 +78,7 @@ describe('site coordination facts', () => {
       surface: null,
       annexV: null,
       riskActivities: null,
+      riskActivityDays: null,
       workingDays: null,
       peakWorkers: null,
       manDays: null,
@@ -122,11 +124,26 @@ describe('site coordination facts', () => {
       noticeReference: 'SYNTH-NOTICE 0001',
       version: 2,
     });
+    // The planned days per activity (amendment of 23 December 2026), read back by the supervisor.
+    const timed = await json<Coordination>(
+      await save(SITE.harbour, {
+        version: 2,
+        riskActivityDays: { 'heavy-prefabricated': 2, 'burial-sinking-falling': 4 },
+      }),
+    );
+    expect(timed.riskActivityDays).toEqual({
+      'burial-sinking-falling': 4,
+      'heavy-prefabricated': 2,
+    });
+    expect(
+      (await json<Coordination>(await read(SITE.harbour, supervisor))).riskActivityDays,
+    ).toEqual(timed.riskActivityDays);
     // No risk activity at all is recorded as an empty list, not as unknown.
     const none = await json<Coordination>(
-      await save(SITE.harbour, { version: 2, riskActivities: [] }),
+      await save(SITE.harbour, { version: 3, riskActivities: [] }),
     );
     expect(none.riskActivities).toEqual([]);
+    expect(none.riskActivityDays).toBeNull();
   });
 
   it('audits each save without the reference, the company or the dates', async () => {
@@ -176,6 +193,8 @@ describe('site coordination facts', () => {
       [{ annexV: 'yes' }, 'annexV'],
       [{ riskActivities: ['roofing'] }, 'riskActivities'],
       [{ riskActivities: 'burial-sinking-falling' }, 'riskActivities'],
+      [{ riskActivityDays: { roofing: 4 } }, 'riskActivityDays'],
+      [{ riskActivityDays: { diving: 0 } }, 'riskActivityDays'],
       [{ workingDays: 0 }, 'workingDays'],
       [{ workingDays: 2.5 }, 'workingDays'],
       [{ peakWorkers: 10_001 }, 'peakWorkers'],
