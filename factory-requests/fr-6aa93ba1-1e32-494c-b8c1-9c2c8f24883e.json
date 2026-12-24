@@ -1,0 +1,1450 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-6aa93ba1-1e32-494c-b8c1-9c2c8f24883e",
+  "sessionId": "claude-20261224-lr7-dates-67",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1629,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-b2e9c6bde833d43cf965daef",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-67"
+      },
+      "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+      "startedAt": "2026-12-24T07:41:07Z",
+      "completedAt": "2026-12-24T07:50:40Z",
+      "assigned": [
+        "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+        "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+        "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+        "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7",
+        "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+        "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+        "lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06",
+        "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+        "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+        "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+        "lk-8835da77-d01d-4815-9d40-46e43d64647e",
+        "lk-8bd6d559-2c0d-40f6-97e2-606ca919ac78",
+        "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+        "lk-91b2f8ce-13a8-4c95-ac87-804cf4ac2395",
+        "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+        "lk-95361508-c4d5-4fef-b39f-4655f36c9f81",
+        "lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c",
+        "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+        "lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6",
+        "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+          "inputSha256": "a72cb25f272cc11f646deee6540c29eba9485a88a5baa2932554351ff9edd6b7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e032c4aef3e1b9ef8840276a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-838e7792a7b6dce379f67010",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ef0051f0d7b850823cc265a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46c98ec1337abdfae22706c7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-10863f37cfd27c2962b447d2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "a72cb25f272cc11f646deee6540c29eba9485a88a5baa2932554351ff9edd6b7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that owns or uses land under investigation can receive an access order.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+          "inputSha256": "923cea5fc84181b9ded402c27a76cfa2332a1357aa0496df780d500d7af1f94a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The recorded start 2026-03-23 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 27 February 2026 (in force 23 March 2026) changed only art. 9, § 4, which is not quoted. The newest other quoted text is art. 11 (1 April 2018). The stated rule is supported from 2018-04-01. The rule is not hidden today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2018-04-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a237270a7b9f6297d0ff84d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0d1572ded0d328df61e44ef8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78dea8af94d7194f806eee93",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f70e56047fefa3b9914aa1d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-12851653f73f807507d24bea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4861674f5752aac13d119f17",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6859018a23a37f58f2e6b49",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-274a0d517be488b80925f489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7dfa620d8ce06db27a9f853",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b90ecb9ce532f1fb744acb67",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c131c6ea2ae4af0d11c30f14",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78c424dada467c41a117b496",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "923cea5fc84181b9ded402c27a76cfa2332a1357aa0496df780d500d7af1f94a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company can own the land where the contamination arose.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "d2e9a285de4a52df63e2c951fc354a0ce710c12f4c3e863c1cd5793a22dbdcd8",
+            "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "532bb217d3a9cc4a9cb2ca3ba7f6472e3ca5197c4ec45ff4590fb70e29b7386f"
+          }
+        },
+        {
+          "propositionId": "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+          "inputSha256": "6711936888061bc1975fd597279acedf9305f66a17a65188e62e7d6892d93250",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6b82063272e8429464dca946",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cc6f670adecf049a59f2ce5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92dd74a43c0e9dfe587778da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cfc966c107c479403edefab8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b456f89019a75ff3a172411b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a31db5d01b7746f20ac2ad78",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "6711936888061bc1975fd597279acedf9305f66a17a65188e62e7d6892d93250",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that transfers risk land must have the investigation carried out.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7",
+          "inputSha256": "3ba27c2cec110ecda08064cb2b8084ea5d65e1b8fcf4c2a6765e4cf565caa0a3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e033ae280449003aa490cc21",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-00f837685556155237967b0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aeb9447882a808f53b660a05",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4fdadd023277946bea214c77",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d02055c93e3680c213b808b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fee08f0fb91634344777a0e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9be3b495b3658523159c337e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a237270a7b9f6297d0ff84d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-987cf6eaa684f45738283d65",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0d1572ded0d328df61e44ef8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "3ba27c2cec110ecda08064cb2b8084ea5d65e1b8fcf4c2a6765e4cf565caa0a3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that operates a risk installation, such as a depot with fuel storage, must notify its closure.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+          "inputSha256": "9c34b4e7e549046149d01ba2f3824ef7413a9c9c3c9c2b23d0d5270514d32d87",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-11c05d700f7ac597955bb054",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-872cf3769468a34dd4deb6a1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-826913472e6f9978d714cb7c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "9c34b4e7e549046149d01ba2f3824ef7413a9c9c3c9c2b23d0d5270514d32d87",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that owns or uses land along a water course can be affected by this exception.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+          "inputSha256": "0b12cb702b8183756bd787eecf1f02257f916c7a842b746cad5f5d7ad37baa66",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f2ea9e77462a2832e051d214",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a972ab9258959726d2fe08a8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e032c4aef3e1b9ef8840276a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "0b12cb702b8183756bd787eecf1f02257f916c7a842b746cad5f5d7ad37baa66",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The provision only enables the Flemish Government to subsidise public authorities.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06",
+          "inputSha256": "6ea52e5cf7225d4d1bbf7a95d49ad02f95ee0705cbfed325bce61929f0074127",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The recorded start 2026-08-20 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 26 June 2026 (in force 20 August 2026), arts. 59 and 60, only removed 'bij aangetekende brief' from art. 154, § 2 and art. 155, § 2; the quoted § 1 texts were not changed. The decree of 8 December 2017 replaced only art. 4, § 2 from 1 April 2019; the quoted § 1 is older. Art. 27, § 1 and art. 154, § 1, first paragraph date from 1 January 2015. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5",
+                "e8"
+              ],
+              "id": "f1"
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "The note says the archived Codex version shows no end date. The archived text does show a publisher end of 2999-12-31 with a condition (date to be set by the Flemish Government) and a future version in which the appeal is dropped (decree of 18 June 2021). OPEN_ENDED is still fair today, because that date is not set.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say that the version ends on a date the Flemish Government still has to set, and that the future version no longer contains this appeal.",
+              "rootCause": "STALE_NOTE",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d39862839ecea9f602fc9987",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d20fa8782c8bd5c6a173584",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bcb362d4612071d6ae150623",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-947cea77898d49958aee24c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79fe547ed71c75817acf51e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60d959765e9fd812090cc1a8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f5d0c1bcb437888ef9852571",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e354834b6aef262b42c395a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b3e197738f65128461ebd22",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fee08f0fb91634344777a0e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9be3b495b3658523159c337e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a237270a7b9f6297d0ff84d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee692fe745af6021a41f48ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.  Not blind: the limitations in the bundle describe conclusions of earlier reviews on an older revision. No review files, results or history were opened.",
+          "attestation": {
+            "propositionSha256": "6ea52e5cf7225d4d1bbf7a95d49ad02f95ee0705cbfed325bce61929f0074127",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company can lodge this appeal as an interested party.",
+            "blind": false
+          },
+          "dependencyDigests": {
+            "lk-3822e406-7c93-48de-b95e-4255060ffcd3": "4148d33401b5286d20e7bf42126b608142aa130699b1ab320739e55e78d35d89"
+          }
+        },
+        {
+          "propositionId": "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+          "inputSha256": "69c9efb55a9ecae65f43b33623a284ba7c05cf18b702e095a45dc204c15216e4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-1525021332a20f911ba28f64",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6b82063272e8429464dca946",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5cade6f85b76336e5eb0d9e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7070783f5b21753df632941f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f2d99b657b6a45f74ca1c09",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "69c9efb55a9ecae65f43b33623a284ba7c05cf18b702e095a45dc204c15216e4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that sells units in a co-owned building on risk land can rely on this rule.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+          "inputSha256": "a91e097d54883d792070046ee1b835b3fdd049b1d7629b403af8b801bd69693d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The recorded start 2024-06-22 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 17 May 2024 (in force 22 June 2024), art. 2, changed only point 27° and added points 39° and 40° of art. 2; the quoted definitions were not changed. Art. 12 dates from 1 January 2015. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e2"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-12851653f73f807507d24bea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4861674f5752aac13d119f17",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a2be85c2c69ac81a0705d1c5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e287476522d8097d5552494e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c46604dca28804611dffb53",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f807c3873f43dc7b465a623",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f70e56047fefa3b9914aa1d",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "a91e097d54883d792070046ee1b835b3fdd049b1d7629b403af8b801bd69693d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company as user or owner can lose its exemption under this rule.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "d2e9a285de4a52df63e2c951fc354a0ce710c12f4c3e863c1cd5793a22dbdcd8",
+            "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04": "121e97a82e26ba34b2d15f8d13afe127dc360006dc2672533228e87933939cf3",
+            "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "532bb217d3a9cc4a9cb2ca3ba7f6472e3ca5197c4ec45ff4590fb70e29b7386f"
+          }
+        },
+        {
+          "propositionId": "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+          "inputSha256": "58a1499ee5ee9523b695985927ea2476d91be5a13e5e388702d4daffac89babb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The recorded start 2026-08-20 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 26 June 2026 (in force 20 August 2026), arts. 59 and 60, only removed 'bij aangetekende brief' from art. 154, § 2 and art. 155, § 2; the quoted § 1 texts were not changed. Art. 154, § 1, first paragraph dates from 1 January 2015 and the second from 14 February 2009. The stated rule is supported from 2015-01-01. The rule is not hidden today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2015-01-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "id": "f1"
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "The note says the archived Codex version shows no end date. The archived text does show a publisher end of 2999-12-31 with a condition (date to be set by the Flemish Government) and a future version in which the appeal is dropped (decree of 18 June 2021). OPEN_ENDED is still fair today, because that date is not set. No other field of this record mentions the future repeal.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say that the version ends on a date the Flemish Government still has to set, and that the future version no longer contains this appeal.",
+              "rootCause": "STALE_NOTE",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f5d0c1bcb437888ef9852571",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e354834b6aef262b42c395a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b3e197738f65128461ebd22",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "58a1499ee5ee9523b695985927ea2476d91be5a13e5e388702d4daffac89babb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company can lodge this appeal as an interested party.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-8835da77-d01d-4815-9d40-46e43d64647e",
+          "inputSha256": "94b5056975788371be0aba96eaa32e1dd79623b3aac1b4c53f777c837e0ec4b1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The recorded start 2018-01-01 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The expropriation decree of 24 February 2017 (in force 1 January 2018) only repealed the fourth paragraph of art. 119; the quoted first sentence was not changed. The stated rule is supported from 2008-06-01. The rule is not hidden today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2008-06-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-047f3d9906679d60bc8da3a8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-94513e3a5fa0211579cf3471",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b01a9a10a624bb0e26a21a06",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "94b5056975788371be0aba96eaa32e1dd79623b3aac1b4c53f777c837e0ec4b1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The duty rests on the expropriating authority, not on a construction company.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-8bd6d559-2c0d-40f6-97e2-606ca919ac78",
+          "inputSha256": "8a8f52eb9585f983df7d7009af42cd0c3b38ea7722b885e0fcda8ba6b6acdd1f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-f04e2d01c5de1b6da138b98f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-047f3d9906679d60bc8da3a8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-94513e3a5fa0211579cf3471",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "8a8f52eb9585f983df7d7009af42cd0c3b38ea7722b885e0fcda8ba6b6acdd1f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The rule limits what OVAM recovers and creates no duty for a construction company; it concerns the decision of a public body.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+          "inputSha256": "3f27bd3a26acb2be57867e123fbe044c8dcc466250083610a7ef0cc8b16d9704",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The recorded start 2026-11-03 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The DABM decree of 10 July 2026 (archived; in force 3 November 2026), art. 20, replaced only point 13° of DABM art. 5.1.1; the quoted definitions of operator and operating were not changed. The decree of 27 February 2026 (in force 23 March 2026) changed only art. 9, § 4, which is not quoted. The decree of 17 May 2024 (in force 22 June 2024), art. 2, changed only point 27° and added points 39° and 40° of art. 2; the quoted definitions were not changed. The amendment of art. 10 of 15 April 2024 was not traced word by word; the rule itself is in art. 11 (1 April 2018). The stated rule is supported from 2018-04-01. The rule is not hidden today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2018-04-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e10",
+                "e11"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a237270a7b9f6297d0ff84d7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0d1572ded0d328df61e44ef8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78dea8af94d7194f806eee93",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6859018a23a37f58f2e6b49",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-274a0d517be488b80925f489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a7dfa620d8ce06db27a9f853",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b90ecb9ce532f1fb744acb67",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c131c6ea2ae4af0d11c30f14",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78c424dada467c41a117b496",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-efab74f12874401c32b08165",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91b257234afbfd0f06fd8b1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1f807c3873f43dc7b465a623",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f70e56047fefa3b9914aa1d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-12851653f73f807507d24bea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-92dd74a43c0e9dfe587778da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cfc966c107c479403edefab8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d52ebd4676ffa99bbb35f11c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be03bb96565b3f776998d094",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a3b8677900575155d26288ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b310363f8e6cd87ad77ae885",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer. The date is not in the future today.",
+          "attestation": {
+            "propositionSha256": "3f27bd3a26acb2be57867e123fbe044c8dcc466250083610a7ef0cc8b16d9704",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company can operate a notifiable or licensable installation.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-91b2f8ce-13a8-4c95-ac87-804cf4ac2395",
+          "inputSha256": "c68628b4240c1a2438c82dc87e2cad09ff9ec5023d533d101501288ed037b88b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2d8c64e199667b75fc2b93c9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46c7dcb6c51ce0a8740627f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56ac02be5f2ddfd7f989d7f0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a65ed5a9624097630a8dc00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-375d1fa3b9c06c13f44911e4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c01d6016091cdbc09638f6c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-efab74f12874401c32b08165",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91b257234afbfd0f06fd8b1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e287476522d8097d5552494e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d20fa8782c8bd5c6a173584",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bcb362d4612071d6ae150623",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bacf8683910d5749eca62bf4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f02d650f177625ccc07565eb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-653956a194dfd0d17bd96fe9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60b98cefc002b168be51130b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-57b7c3e74700a3ce3dc6c76c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c5803b5221c7ce3804a8e1e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aaa729f70ffdbec0071a2e19",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ebf46cecadaf3691d40b3e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6b82063272e8429464dca946",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1cc6f670adecf049a59f2ce5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92dd74a43c0e9dfe587778da",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b456f89019a75ff3a172411b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a31db5d01b7746f20ac2ad78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b651ae05f059a743c466d68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-65e8bf9e35721e3e66d14632",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-101096c59b3923db0f05d1e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8881315440d742f4bfe95c7a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6a9228aef82a386affbb111",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6b8e210b7f4525e4e4c4908b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-079b58e863d442824e2833e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b2a64a2f990014f0aa8d22d6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4178dc85b1f1addb25eeefc2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "c68628b4240c1a2438c82dc87e2cad09ff9ec5023d533d101501288ed037b88b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that transfers contaminated risk land is bound by this prohibition.",
+            "blind": true
+          },
+          "dependencyDigests": {
+            "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502": "51322e9f0455c17b5e363ec7193ea805b28d00125a19f1977f47921af94c13ac"
+          }
+        },
+        {
+          "propositionId": "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+          "inputSha256": "7555778b8587bc38717919dec5a46cb33d9aa2c56b442f57c4598191dd7f720f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The recorded start 2026-08-20 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 26 June 2026 (in force 20 August 2026), arts. 59 and 60, only removed 'bij aangetekende brief' from art. 154, § 2 and art. 155, § 2; the quoted § 1 texts were not changed. The first sentence of art. 155, § 1 got its present wording on 22 June 2024; the amendment of art. 22 of 20 July 2024 extended only its fourth paragraph, which is not the appeal rule. The stated rule is supported from 2024-06-22. The rule is not hidden today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2024-06-22 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "id": "f1"
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "The note says the archived Codex version shows no end date. The archived text does show a publisher end of 2999-12-31 with a condition (date to be set by the Flemish Government) and a future version in which the appeal is dropped (decree of 18 June 2021). OPEN_ENDED is still fair today, because that date is not set.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say that the version ends on a date the Flemish Government still has to set, and that the future version no longer contains this appeal.",
+              "rootCause": "STALE_NOTE",
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-09ebf02a9f42d7279c66e14b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b456f89019a75ff3a172411b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-947cea77898d49958aee24c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-79fe547ed71c75817acf51e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-60d959765e9fd812090cc1a8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f5d0c1bcb437888ef9852571",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e354834b6aef262b42c395a0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b3e197738f65128461ebd22",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ee692fe745af6021a41f48ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fee08f0fb91634344777a0e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9be3b495b3658523159c337e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a237270a7b9f6297d0ff84d7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0d1572ded0d328df61e44ef8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "7555778b8587bc38717919dec5a46cb33d9aa2c56b442f57c4598191dd7f720f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company can lodge this appeal as an interested party.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-95361508-c4d5-4fef-b39f-4655f36c9f81",
+          "inputSha256": "77f14d7f794f8cd89a124fd6d31df7c66e26c5d54e0f6cd14d231a53751f006f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The recorded start 2019-04-01 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 8 December 2017 replaced only art. 4, § 2 from 1 April 2019; the quoted § 1 is older. The newest other quoted text is art. 80 (23 February 2017). If the condition of art. 74 is added (see the other finding), the date becomes 2018-02-12. The stated rule is supported from 2017-02-23. The rule is not hidden today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2017-02-23 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ],
+              "id": "f1"
+            },
+            {
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "Art. 74 (Codex version 1329960, from 12 February 2018) limits this section to incidents that are reported to the authority within 30 days and whose treatment lasts at most 180 days. The record does not state this scope condition; it only tells the reader to read the cited provisions.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the scope condition of art. 74 with its quotation, and take 2018-02-12 as the earliest start.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "id": "f2"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e95a4a25319ada1890b16299",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e0a77223d209270043cc2432",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9b6421d5d19ae8d5e916cc4c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a7970108f56a8bf428849ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fc73c9266de8d92c73dd1553",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9c870695c216e9a8f05b3be6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fee08f0fb91634344777a0e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9be3b495b3658523159c337e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a237270a7b9f6297d0ff84d7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "77f14d7f794f8cd89a124fd6d31df7c66e26c5d54e0f6cd14d231a53751f006f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that causes or suffers a soil damage incident can be the responsible person.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c",
+          "inputSha256": "d578e9f2d2418cd88ac3e85ab42526010a0954c2e3da5add8409dde7d80d5046",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b456f89019a75ff3a172411b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a31db5d01b7746f20ac2ad78",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "d578e9f2d2418cd88ac3e85ab42526010a0954c2e3da5add8409dde7d80d5046",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "NOT_APPLICABLE",
+            "applicabilityBasis": "The exception covers only transfers in a merger of municipalities.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-97618ab3-d7b0-4d9a-b367-277e7b24ef5a",
+          "inputSha256": "fdc7800b2b0e1da820f120de555ac337a7f7a05d63a00524683f7b9fb3132761",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The recorded start 2024-06-22 is later than necessary: it is the start of a Codex version that changed only text the record does not state. The decree of 17 May 2024 (in force 22 June 2024), art. 2, changed only point 27° and added points 39° and 40° of art. 2; the quoted definitions were not changed. Arts. 136 and 137 and the definitions in points 33° and 34° date from 1 April 2019. The stated rule is supported from 2019-04-01. The rule is not hidden today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Set applicationFrom to 2019-04-01 once the amending act is archived as evidence, or say in the note that the last amendment did not change the quoted text.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7",
+                "e8"
+              ],
+              "id": "f1"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-47508d24e8eae53c94900b3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0c0cfb95a2a0823e42904836",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea1a58badfaa4f98e8fc4c87",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-430f97f28b94b954065538c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e287476522d8097d5552494e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c46604dca28804611dffb53",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-62457d9634bc24cb84cc34b9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)",
+            "The 1993 and 2003 decrees named in art. 137"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "fdc7800b2b0e1da820f120de555ac337a7f7a05d63a00524683f7b9fb3132761",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Construction companies move excavated soil and minerals, so this scope exclusion concerns them directly.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6",
+          "inputSha256": "eff15ec272e8f4dc05a4e70661f624949122b4f6579e37869fbda3dce6aad0dd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-aefb6bd43d8fda833c42ed90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-657fedf252e783660f96e75e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ca3d0aa2bc6ff3dc3c984d42",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer.",
+          "attestation": {
+            "propositionSha256": "eff15ec272e8f4dc05a4e70661f624949122b4f6579e37869fbda3dce6aad0dd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Rules made under this power can affect a construction company that holds or acquires an exemption; the power itself lies with the Flemish Government.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+          "inputSha256": "f230355d4b575ef6926b1dda7b0315fd97fa277907fe54f5f8dc27feddf41e28",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f94e5b10442cf446831f0690",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c755b3cabfb0f7fb15bca131",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette originals of the amending acts (read only through the Codex Vlaanderen API)",
+            "Older consolidated versions of the cited articles (only the amending texts were read)"
+          ],
+          "notes": "Read the whole record, the full archived text of the cited articles including archived future versions, and the context passages. Checked the amendment history and amending texts through the Codex Vlaanderen open data API (codex.opendata.api.vlaanderen.be). The start date is supported; no wording in the record is newer. The transitional rule of art. 139, § 2 of the decree of 17 May 2024 on environmental assessment keeps the old DABM rules for screening notes given to the competent authority before 1 December 2025. Its effect on soil remediation projects is not stated; no finding.",
+          "attestation": {
+            "propositionSha256": "f230355d4b575ef6926b1dda7b0315fd97fa277907fe54f5f8dc27feddf41e28",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company that submits a soil remediation project gets this screening decision from OVAM.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 6.0
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-dabm-amendment-decree-2026-07-10",
+          "sourceSha256": "71ef950fe5944597fb5fc427ea245bc718aa00d5ba0501303580bbbcc5a6b6eb"
+        },
+        {
+          "sourceId": "flemish-dabm-decree-1995",
+          "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        {
+          "sourceId": "flemish-soil-decree-2006",
+          "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+        },
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        }
+      ]
+    }
+  },
+  "baseCommit": "aaad9489cb23323323a0edfc5d46c90da4b4a775",
+  "createdAt": "2026-12-24T07:50:41Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
