@@ -1,0 +1,317 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T11:52:05Z",
+  "executorCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "requestCommit": "9e77d8c8ea6ceef2320ad4f6ebf92b430248fe0b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 541645588,
+   "processPeakRssBytes": 812871680,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 541644606,
+   "waitedChildCpuNanoseconds": 3790000,
+   "waitedChildPeakRssBytes": 812871680
+  },
+  "runAttempt": "1",
+  "runId": "51578973813",
+  "startedAt": "2026-12-24T11:52:05Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-4a2b3a7b-f554-43db-a6bd-4f11acfa868b",
+ "requestSha256": "ed5ee661cb0272192c6a58e4ea59de8cc7be8b49c0695ec8ab4edee36c08b385",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "5bc702a364cc253af9d29d95c95bd6ed6eec4877b8765e733666af3324efb72b",
+   "digestVersion": "2",
+   "executorCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+   "mainCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+   "propositionDigests": {
+    "lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb": "4125e63844441f1749cb3106f0df28dcfe47bf6ca3ab7d73e8e1efe1c6eeffd5",
+    "lk-51de679f-8645-4cf4-8f31-4feee2474d03": "c3855cec237e1d2c5ffe8faaee7f296f45831e0adb40ef7377312349a1551ace",
+    "lk-ec0bef12-e136-4d8e-b625-e7de940cacb0": "22db6df4015a16a13c65c2dd35d5d8f3afa0122b42bf9424f70f3cf5f29a9e77",
+    "lk-fb37e62b-41c6-4357-9562-c5294e17f131": "dd81d07435a1faaaa7a291f400be59cccca02f32be1bc2e8c67486fad55bd4d2"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "6778ec4b47b9b18e317d7848b157b6cfd273e539045b7c662fbc94b63587ccef",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 625fe0f89e60; main is d34aa043ed4a",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "a45e14ad5991cfc1b65c69b0e447031348779c9acf52a9b589726d2430cdfd33",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a45e14ad5991; this record has 4125e6384444",
+      "propositionId": "lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4125e63844441f1749cb3106f0df28dcfe47bf6ca3ab7d73e8e1efe1c6eeffd5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-60d3ca0162820a8fb22442f2",
+      "sourceId": "pipelines-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-60d3ca0162820a8fb22442f2",
+      "sourceId": "pipelines-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-60d3ca0162820a8fb22442f2",
+      "sourceId": "pipelines-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-60d3ca0162820a8fb22442f2",
+      "sourceId": "pipelines-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9a6e1377e8647755f16c613a",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2c025f9cf55afa75c207eb8e",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f0803676ea34e8a468ce19c1",
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-23a10ca2bb29e9230b5493b4",
+      "sourceId": "pipelines-works-royal-decree-1988",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb",
+    "valid": true
+   },
+   {
+    "currentDigest": "8be1c1925900ba0e6906de9f8b4ecb96a824ac2b495ef433d2e69ee22e14e0fb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8be1c1925900; this record has c3855cec237e",
+      "propositionId": "lk-51de679f-8645-4cf4-8f31-4feee2474d03",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c3855cec237e1d2c5ffe8faaee7f296f45831e0adb40ef7377312349a1551ace",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b0afa9950980672f9e32cb76",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b0afa9950980672f9e32cb76",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-98082d1ca5e5346e73a17eb1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1477f30d22ccc14c50cab5a0",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-51de679f-8645-4cf4-8f31-4feee2474d03",
+    "valid": true
+   },
+   {
+    "currentDigest": "e3295c47f325a28396ab8707e7f31fc2c75b66da13cef6929a00787d33949a7b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e3295c47f325; this record has 22db6df4015a",
+      "propositionId": "lk-ec0bef12-e136-4d8e-b625-e7de940cacb0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "22db6df4015a16a13c65c2dd35d5d8f3afa0122b42bf9424f70f3cf5f29a9e77",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d8a999ae06461bc0ec502cde",
+      "sourceId": "pipelines-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d8a999ae06461bc0ec502cde",
+      "sourceId": "pipelines-act-1965",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4cbd1e477b77cb159f0f21bb",
+      "sourceId": "pipelines-act-1965",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ec0bef12-e136-4d8e-b625-e7de940cacb0",
+    "valid": true
+   },
+   {
+    "currentDigest": "99dae3e651efc4b649efa4036115c5aa6d68ef82dfde97e00dfb0a055f8b95da",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 99dae3e651ef; this record has dd81d07435a1",
+      "propositionId": "lk-fb37e62b-41c6-4357-9562-c5294e17f131",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "dd81d07435a1faaaa7a291f400be59cccca02f32be1bc2e8c67486fad55bd4d2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-aba027f90bf1fa4111eebc13",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5f097187cb8879c0e15ce814",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-98082d1ca5e5346e73a17eb1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-98082d1ca5e5346e73a17eb1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-98082d1ca5e5346e73a17eb1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-98082d1ca5e5346e73a17eb1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1477f30d22ccc14c50cab5a0",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1477f30d22ccc14c50cab5a0",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fb37e62b-41c6-4357-9562-c5294e17f131",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
