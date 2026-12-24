@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-42d225515237f9023a90d40c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+  "startedAt": "2026-12-24T09:06:41Z",
+  "completedAt": "2026-12-24T09:10:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "e318e888bb62aca4e233be1f47ac3ee403c5b0157607868826a290ddeeee0bab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record treats the implementing rules for this appeal as unread and unknown (conditions 1 and 2: further documents and digital route), but the implementing order is archived: VLAREBO (flemish-vlarebo-2007) art. 211 governs the appeal of art. 153 of the Soil Decree. In the version from 6 December 2026 (Codex 1553785, p-09747c0604f598c2358fe659) the appeal is served by a registered postal item ('met een ter post aangetekende zending') or delivered against receipt to the Flemish Government at the address of the legal service ('per adres van de juridische dienst'), and its second paragraph requires only the copy of the contested decision, on pain of inadmissibility; no other document is prescribed there. The version up to 5 December 2026 (Codex 1106268, p-6dd40e711064aa0886ad8a63) required a registered postal item with acknowledgment of receipt. VLAREBO art. 12/1 (p-4904b2337effea02cafe27ec) delegates to the minister which notifications and procedures may run digitally. The addressee and the archived implementing form are material for a company lodging this appeal, and stating as unknown what the archive answers leaves the record incomplete.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "missingSource": "flemish-vlarebo-2007 art. 211 (versions 1106268 and 1553785) and art. 12/1",
+          "proposedCorrection": "Add VLAREBO art. 211 as evidence: the appeal is sent by registered postal item or delivered against receipt to the Flemish Government at the address of its legal service (version from 6 December 2026; until 5 December 2026 a registered item with acknowledgment of receipt), with the copy of the contested decision on pain of inadmissibility; state that VLAREBO art. 211 prescribes no further document (other implementing acts not read). Replace the art. 4, § 2 condition with VLAREBO art. 12/1 (the minister decides which procedures may run digitally; whether a ministerial decree opens a digital route for this appeal is not archived and unknown). Add flemish-vlarebo-2007 to the record's sources and keep the decree's registered-letter-or-receipt form as the binding inadmissibility rule.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is KNOWN 2026-08-20, the start of the archived art. 154 version; the appeal right of art. 11 and art. 153 existed earlier, and the record itself says the earlier form and term are unverified. The status reads as if the rule began on that date.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "Say in the note that 2026-08-20 bounds only the verified wording of art. 154, § 1, not the start of the appeal right.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception of art. 153 (cases governed by arts. 146 to 152) cannot apply to an art. 11 decision: art. 146 covers only conformity declarations of (limited) soil remediation projects and the setting of conditions and term for remediation works. Listing it unqualified suggests a possible alternative route.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Note that the Section I procedure (art. 146) concerns conformity declarations and works conditions, so the art. 153 route applies to the art. 11, second paragraph decision.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 11 current version 1329942; appeal sentence verified"
+        },
+        {
+          "passageId": "p-b922d947a552bccd23824377",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11 future version 1429109 (start to be set by the Flemish Government): appeal sentence absent"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 153 version 1124492, non-suspensive appeal and exception for arts. 146-152"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 153 future version reads only dots"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 154, § 1 version 1548629"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 154, § 2"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 154 future version reads only dots"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 155, § 1 full or marginal review"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 155, § 2"
+        },
+        {
+          "passageId": "p-10f70e7be6b9885a127dbaf6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 155, § 3 delegation to the Flemish Government"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 155 future version"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4, § 1 term start and expiry"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4, § 2 digital route"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 146: Section I covers conformity declarations and works conditions, not the art. 11 decision"
+        },
+        {
+          "passageId": "p-54328e26f8c5f5eeced4336a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 147"
+        },
+        {
+          "passageId": "p-cf2f5cc5dee46a43a8444b11",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 148"
+        },
+        {
+          "passageId": "p-e6296ecb9840a4da461541ce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 149"
+        },
+        {
+          "passageId": "p-608aeb5c545ab3ecf536f67b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 152"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 150, § 4 (Section I only)"
+        },
+        {
+          "passageId": "p-6dd40e711064aa0886ad8a63",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREBO art. 211 version 1106268 (to 5 December 2026): form and addressee of the art. 153 appeal"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREBO art. 211 version 1553785 (from 6 December 2026): registered postal item or delivery against receipt to the Flemish Government at the address of the legal service"
+        },
+        {
+          "passageId": "p-4904b2337effea02cafe27ec",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREBO art. 12/1: the minister determines which procedures can run digitally"
+        },
+        {
+          "passageId": "p-d2367cf2fa522f74594dbb1e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 212 version to 5 December 2026: admissibility examined by the legal service"
+        },
+        {
+          "passageId": "p-415691e1b0145691d7336cde",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 212 version from 6 December 2026"
+        }
+      ],
+      "unreadSources": [
+        "Amending acts behind Soil Decree Codex versions 1548629/1548630 (20 August 2026) and the future versions 1429109 and 1429133-1429135: not archived; earlier versions of arts. 154-155 not archived",
+        "Ministerial decree under VLAREBO art. 12/1 on digital procedures: not archived",
+        "Authentic Belgian Official Gazette texts of the Soil Decree and VLAREBO: not read (Codex consolidations only)"
+      ],
+      "attestation": {
+        "propositionSha256": "e318e888bb62aca4e233be1f47ac3ee403c5b0157607868826a290ddeeee0bab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating, using or owning contaminated land in Flanders can be the person OVAM points to its remediation duty under art. 11 and needs the appeal form and term.",
+        "blind": true
+      },
+      "notes": "Verified against the archived Codex JSON: art. 11 (1329942) last sentence, art. 153 (1124492), art. 154, § 1 (1548629), art. 4 (1329939, no future version), Chapter XV Section II scope, future art. 11 (1429109) without the appeal sentence and future arts. 153-155 as dots. Actor, term, start and expiry computation, non-suspensive effect and inadmissibility conditions are correct. No true duplicate: lk-8603465a states only the generic art. 154, § 1 rule; sibling records (arts. 12, 22, 27, 122) cover other decisions. Open MAJOR: archived VLAREBO art. 211/12-1 not used."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.8
+    }
+  ]
+}
