@@ -135,6 +135,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'payment-holds',
     loadComponent: () => import('./payment-holds').then((m) => m.PaymentHoldsPage),
   },
+  // Visits by an inspectorate, a company choice (BC92, ADR 0159), linked from the sites.
+  {
+    path: 'inspection-visits',
+    loadComponent: () => import('./inspection-visits').then((m) => m.InspectionVisitsPage),
+  },
   // The obligation inventory and coverage matrix (BC32, ADR 0072), linked from Obligations.
   {
     path: 'obligations/inventory',

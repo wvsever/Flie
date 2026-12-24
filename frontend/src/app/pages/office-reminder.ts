@@ -18,6 +18,7 @@ interface OfficeReminders {
   readonly quotationsToAsk: number;
   readonly supplierInvoicesDue: number;
   readonly claimDays: readonly string[];
+  readonly inspectionDay: string | null;
 }
 
 interface Line {
@@ -65,7 +66,9 @@ export class OfficeReminder implements OnInit {
             },
           ];
     const [first] = found.claimDays;
-    const passed = first !== undefined && first < localToday(this.company.timeZone());
+    const today = localToday(this.company.timeZone());
+    const passed = first !== undefined && first < today;
+    const inspection = found.inspectionDay;
     return [
       ...(first === undefined
         ? []
@@ -75,6 +78,19 @@ export class OfficeReminder implements OnInit {
               text: this.i18n.t(passed ? 'officeReminder.claimPassed' : 'officeReminder.claim', {
                 day: this.i18n.formatLocalDate(first),
               }),
+            },
+          ]),
+      ...(inspection === null
+        ? []
+        : [
+            {
+              link: '/inspection-visits',
+              text: this.i18n.t(
+                inspection < today
+                  ? 'officeReminder.inspectionPassed'
+                  : 'officeReminder.inspection',
+                { day: this.i18n.formatLocalDate(inspection) },
+              ),
             },
           ]),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
