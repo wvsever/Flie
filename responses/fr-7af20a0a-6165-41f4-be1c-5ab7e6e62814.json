@@ -1,0 +1,370 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T15:50:11Z",
+  "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "requestCommit": "91f64a1bf9315342ffba79cc7136bdfc4f9cab42",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1106502521,
+   "processPeakRssBytes": 823099392,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1106502954,
+   "waitedChildCpuNanoseconds": 1198757000,
+   "waitedChildPeakRssBytes": 823099392
+  },
+  "runAttempt": "1",
+  "runId": "51618315626",
+  "startedAt": "2026-12-24T15:50:07Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-7af20a0a-6165-41f4-be1c-5ab7e6e62814",
+ "requestSha256": "a9c16b3f064497406db0a6b103ab9fd46381a27f73e2639254a5e3fe7ba235e7",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "aa9be06c5a7fcee1e31ee3f0a0b0908d8335704133dd4b6c2431badb59a95cf7",
+   "digestVersion": "2",
+   "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "mainCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "propositionDigests": {
+    "lk-85725166-d918-4cf5-b130-1879661daa97": "f3da24087013e97233cbf9e9206df1b768c57df38bc8ea7c92f811b95defc670",
+    "lk-bee6f095-281a-404c-abcb-fe60eac26c79": "1a61ba3f11de4c9ffbaebc74012e9df84bdcc7438b166865011fb230e0762047"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "ff22ecd831658a4de8eb1ef4fffd3f7a8573bc0b53c8f7c79169d17ec93c38a1",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1dde4e8ceb80dc679fac784a09dd3f955e880f9f52150e619bc45983dea028d5"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "c1135bf29e1b513e94462e2b3cafcf108c8d96093808987295f944c186845796",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c1135bf29e1b; this record has f3da24087013",
+      "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f3da24087013e97233cbf9e9206df1b768c57df38bc8ea7c92f811b95defc670",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-dec522fca0e66c93a5707fad",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-91d486a8f2424b81759715ab",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fbed6e0233fbbd314169feed",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-96e6aad92c96d0198f0095d5",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-646a3be8246e447e1298a380",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3a08cf6df33510f06aa11d66",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-752970ddee3515a20a7e4605",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-752970ddee3515a20a7e4605",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-69318745dae7d7d0fe90343d",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-da85197a53bd279605a18f4c",
+      "sourceId": "flemish-foreign-workers-amendment-2025-11-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-8e90c180a004a4840f519b10",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+    "valid": true
+   },
+   {
+    "currentDigest": "cec0df8b7363deb92ed7c483af9863d34db2bc669bcd13e97088c161f9ff706d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cec0df8b7363; this record has 1a61ba3f11de",
+      "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1a61ba3f11de4c9ffbaebc74012e9df84bdcc7438b166865011fb230e0762047",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e4fd9011c2bfd869e0941e3f",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e4fd9011c2bfd869e0941e3f",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-71ad866bf10517fd958372bf",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f0677303d073b8693cb1a5ef",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dec522fca0e66c93a5707fad",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e4fd9011c2bfd869e0941e3f",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-91d486a8f2424b81759715ab",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3a08cf6df33510f06aa11d66",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6b3554452f87b1d10e6c4af1",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-646a3be8246e447e1298a380",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-fbed6e0233fbbd314169feed",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6b3554452f87b1d10e6c4af1",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6b3554452f87b1d10e6c4af1",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-d66ec4e2bf1ca56eb9c04510",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-752970ddee3515a20a7e4605",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-752970ddee3515a20a7e4605",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-69318745dae7d7d0fe90343d",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-da85197a53bd279605a18f4c",
+      "sourceId": "flemish-foreign-workers-amendment-2025-11-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
