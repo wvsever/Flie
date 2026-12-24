@@ -1,0 +1,909 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6390df85cae4d27b073d2e0e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+  "startedAt": "2026-12-24T09:06:41Z",
+  "completedAt": "2026-12-24T09:11:53Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000001",
+    "lk-7016b71a-2f4a-42a2-af92-000000000005",
+    "lk-7016b71a-2f4a-42a2-af92-000000000097",
+    "lk-7016b71a-2f4a-42a2-af92-000000000098",
+    "lk-7016b71a-2f4a-42a2-af92-000000000101",
+    "lk-7016b71a-2f4a-42a2-af92-000000000103",
+    "lk-7016b71a-2f4a-42a2-af92-000000000104",
+    "lk-7016b71a-2f4a-42a2-af92-000000000106",
+    "lk-7016b71a-2f4a-42a2-af92-000000000107",
+    "lk-7016b71a-2f4a-42a2-af92-000000000108"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000001",
+      "inputSha256": "c3f9c12187a1159f355953f0ec170eb0e21025d3c545cd598a7a2593b7f5ae83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-38c41a327578e6313432f5fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a8606ebdbefee60f316030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5344f5a063f5d258635c2b95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 22 December 2023 on the Vastgoedinformatieplatform (art. 2, 18°, 20°, 23°): not archived; definition of professional applicant UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "c3f9c12187a1159f355953f0ec170eb0e21025d3c545cd598a7a2593b7f5ae83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to anyone, including a construction company, requesting a Flemish soil certificate; whether such a company is a professional applicant stays UNKNOWN because the VIP decree is not archived, as the record says.",
+        "blind": true
+      },
+      "notes": "Art. 17 version 1535334 (from 1 January 2026) is the only archived version; no future version. Third paragraph, its reference to the first paragraph, 1° and the separate zero-fee derogation are stated correctly; the interaction of the two derogations is rightly left UNKNOWN. No other ACTIVE record states the third-paragraph rule."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000005",
+      "inputSha256": "c01211cad6656974f155d94aa340ed307e21483156fc7bebc11ff0b8b7747a37",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The legend B is the legend of the VLAREBO Annex I column 'Categorie'. Under art. 21, first paragraph, 1° (version 1494946, from 12 February 2024) Annex I lists only risk establishments whose exploitation began before 1 June 2015; later ones are listed in column 8 of the DABM art. 5.2.1, § 1 classification list (art. 21, first paragraph, 2°). Art. 21, second paragraph, also excludes from the notion of risk establishment those closed before 11 February 1946, temporary and mobile establishments or activities, functional paving with waste and remediation-works establishments. The record speaks of an installation in 'the applicable classification list' and states none of this, so it does not say which list the legend governs and omits the exclusions that the sibling legend records and all rubric records carry.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "State that the legend B is that of Annex I (art. 21, first paragraph, 1°: establishments whose exploitation began before 1 June 2015), cite art. 21 (version 1494946) and the consolidated Annex I (version 1356683, passage p-cb728d0ab4e198c709a5925f), add the art. 21, second paragraph, exclusions and say the record states nothing on column 8 establishments.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Every ten years' is the legend wording, but the operator's periodic duty for Annex I category B is set by art. 61 (version 1310285, from 23 February 2017): a first investigation by 31 December 2011, by 31 December 2015, or within six or ten years of the start of exploitation depending on its date and site history, then every ten years.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "Add that the periodic schedule is set by art. 61 (record lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a) and that the legend alone does not give a due date.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "All five quotations come from per-rubric Codex fragments whose 2014 to 2019 start dates are publisher metadata; the consolidated Annex I version 1356683 (from 1 April 2019, open-ended) carries the same legend and is not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e5"
+          ],
+          "proposedCorrection": "Cite the legend from the consolidated Annex I version 1356683 and base applicationFrom on it and on art. 21."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-173acca20b88f796baccbcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b42a6464c57174be2f1e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0630d709cc90f4b2dcd70c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c34d266a7e5381b38b2e41d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366465094661da4f7f0ee603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375d342eac61bc2b67b183df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9581318fe12441d83273fc80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)): not archived.",
+        "DABM art. 5.1.1, 10° and 11° (flemish-dabm-decree-1995) and the classification list column 8 under DABM art. 5.2.1, § 1 (VLAREM II Annex 1 sources): archived but not read for this review; the records state nothing on them."
+      ],
+      "attestation": {
+        "propositionSha256": "c01211cad6656974f155d94aa340ed307e21483156fc7bebc11ff0b8b7747a37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Category B legend governs the soil-investigation duty of Flemish operators or transferors of listed pre-1 June 2015 establishments, which can include a construction company's permanent yard or plant.",
+        "blind": true
+      },
+      "notes": "Legend wording verified in the consolidated Annex I 1356683 and the cited fragments; art. 21 and art. 61 read. Not a duplicate: lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a states the art. 61 schedule, lk-...-003 and -004 the O and A legends."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000097",
+      "inputSha256": "e2ddff9358bfba0bb56cbd64ad019d45ca4417899c269589b12e5c2891f85182",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The record calls the content of the excluded rubric 20.3.5 UNKNOWN. The VLAREM I list of 31 May 2015 is indeed not archived, but the consolidated Annex I itself contains the corresponding row 20.3.5 (manufacture of ceramic products by heating, such as roof tiles, bricks, refractory bricks, tiles, earthenware or porcelain, category A in the listed power, capacity and kiln bands), which shows what the exclusion is about.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the Annex I row 20.3.5 description and category A as the Annex I counterpart of the excluded rubric, keeping the full 31 May 2015 rubric UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)): not archived.",
+        "DABM art. 5.1.1, 10° and 11° (flemish-dabm-decree-1995) and the classification list column 8 under DABM art. 5.2.1, § 1 (VLAREM II Annex 1 sources): archived but not read for this review; the records state nothing on them."
+      ],
+      "attestation": {
+        "propositionSha256": "e2ddff9358bfba0bb56cbd64ad019d45ca4417899c269589b12e5c2891f85182",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator or transferor of a pre-1 June 2015 risk establishment of this rubric; for a construction company only a permanent yard or plant, since art. 21 excludes temporary and mobile establishments or activities.",
+        "blind": false
+      },
+      "notes": "Rubric 30.2, 1° b) and c) (both O), its three exclusions, the O legend and the art. 21 scope and exclusions match the archived text. Verified against art. 21 (version 1494946, from 12 February 2024, no later or future version archived), the consolidated Annex I (version 1356683, from 1 April 2019), its legend and footnotes (1) to (4); no future version of art. 21 or Annex I in the archive. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000098",
+      "inputSha256": "a75048e955497fdf8be6495972acd16352c97bacfc51c213460ef486f5252ecd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c26cbbf4b8071721c8ef43e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)): not archived.",
+        "DABM art. 5.1.1, 10° and 11° (flemish-dabm-decree-1995) and the classification list column 8 under DABM art. 5.2.1, § 1 (VLAREM II Annex 1 sources): archived but not read for this review; the records state nothing on them."
+      ],
+      "attestation": {
+        "propositionSha256": "a75048e955497fdf8be6495972acd16352c97bacfc51c213460ef486f5252ecd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator or transferor of a pre-1 June 2015 risk establishment of this rubric; for a construction company only a permanent yard or plant, since art. 21 excludes temporary and mobile establishments or activities.",
+        "blind": true
+      },
+      "notes": "Rubric 30.2, 2° kiln thresholds (strictly more than 500 t/day rotary, more than 50 t/day other) and category O match the consolidated Annex I. Verified against art. 21 (version 1494946, from 12 February 2024, no later or future version archived), the consolidated Annex I (version 1356683, from 1 April 2019), its legend and footnotes (1) to (4); no future version of art. 21 or Annex I in the archive. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000101",
+      "inputSha256": "7166f2597ede5b484a2cd5df8bb2e8a22607816d30abb1d26a177a3567624b2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b294012d1bf4cfa391bfff1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)): not archived.",
+        "DABM art. 5.1.1, 10° and 11° (flemish-dabm-decree-1995) and the classification list column 8 under DABM art. 5.2.1, § 1 (VLAREM II Annex 1 sources): archived but not read for this review; the records state nothing on them."
+      ],
+      "attestation": {
+        "propositionSha256": "7166f2597ede5b484a2cd5df8bb2e8a22607816d30abb1d26a177a3567624b2d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator or transferor of a pre-1 June 2015 risk establishment of this rubric; for a construction company only a permanent yard or plant, since art. 21 excludes temporary and mobile establishments or activities.",
+        "blind": true
+      },
+      "notes": "Rubric 30.6 bands (A above 10 kW up to 200 kW, B above 200 kW), the A and B legends, art. 62 (current version to 5 December 2026 and version 1553778 from 6 December 2026, only the column reference changed) and art. 61 schedules verified. One rubric row with two bands is one classification rule. Verified against art. 21 (version 1494946, from 12 February 2024, no later or future version archived), the consolidated Annex I (version 1356683, from 1 April 2019), its legend and footnotes (1) to (4); no future version of art. 21 or Annex I in the archive. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000103",
+      "inputSha256": "2db870de882c7416587690a1a7bdb2b04bac8fb947854565f5c5df3a9562ac1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93534e04d61af0f79f95de41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)): not archived.",
+        "DABM art. 5.1.1, 10° and 11° (flemish-dabm-decree-1995) and the classification list column 8 under DABM art. 5.2.1, § 1 (VLAREM II Annex 1 sources): archived but not read for this review; the records state nothing on them."
+      ],
+      "attestation": {
+        "propositionSha256": "2db870de882c7416587690a1a7bdb2b04bac8fb947854565f5c5df3a9562ac1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The footnotes govern how any Flemish operator or transferor, including a construction company with a listed pre-1 June 2015 establishment, reads Annex I rubrics.",
+        "blind": true
+      },
+      "notes": "Footnotes (1) to (4) verified word for word in the consolidated Annex I 1356683 and fragment 1540326; the qualifier 'unless expressly stated otherwise' is correctly confined to footnote (2). Art. 21 scope verified. No other ACTIVE record states the footnotes (lk-2ce2101e-6e21-45bc-897a-defa342c4b84 is MERGED)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000104",
+      "inputSha256": "f942ff08cf96d54f3a0fc2040e5db4b1e1b60700c49e1c3f5ad2f9fd50722f45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c74c985c71f1b74d2a1adf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ba3dfeb6fe246350645f440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)): not archived.",
+        "DABM art. 5.1.1, 10° and 11° (flemish-dabm-decree-1995) and the classification list column 8 under DABM art. 5.2.1, § 1 (VLAREM II Annex 1 sources): archived but not read for this review; the records state nothing on them."
+      ],
+      "attestation": {
+        "propositionSha256": "f942ff08cf96d54f3a0fc2040e5db4b1e1b60700c49e1c3f5ad2f9fd50722f45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator or transferor of a pre-1 June 2015 risk establishment of this rubric; for a construction company only a permanent yard or plant, since art. 21 excludes temporary and mobile establishments or activities.",
+        "blind": false
+      },
+      "notes": "Rubric 60, 2° (filling with uncontaminated excavated soil and dredging spoil above 10,000 m3, category O) matches the consolidated Annex I, which lists only band 2°. Verified against art. 21 (version 1494946, from 12 February 2024, no later or future version archived), the consolidated Annex I (version 1356683, from 1 April 2019), its legend and footnotes (1) to (4); no future version of art. 21 or Annex I in the archive. No duplicate ACTIVE record; the VLAREM II art. 5.60.2 and VLAREBO art. 181 records state different rules."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000106",
+      "inputSha256": "75833a5cded9bb893c8e4c19c01c641f21953ba015658b2cdab1b0fb18db638e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I rubric 2 'Afvalstoffen' is headed 'inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 betreffende de voorkoming en het beheer van afvalstoffen en zijn uitvoeringsbesluiten' (read as in force on 31 May 2015 under footnote (2)). The record does not state this table context, which the sibling rubric 2.4.4 record lk-7016b71a-2f4a-42a2-af92-000000000108 carries.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the rubric 2 heading as table context, quoted from the consolidated Annex I 1356683 or fragment 1540429.",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)): not archived.",
+        "DABM art. 5.1.1, 10° and 11° (flemish-dabm-decree-1995) and the classification list column 8 under DABM art. 5.2.1, § 1 (VLAREM II Annex 1 sources): archived but not read for this review; the records state nothing on them."
+      ],
+      "attestation": {
+        "propositionSha256": "75833a5cded9bb893c8e4c19c01c641f21953ba015658b2cdab1b0fb18db638e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator or transferor of a pre-1 June 2015 risk establishment of this rubric; for a construction company only a permanent yard or plant, since art. 21 excludes temporary and mobile establishments or activities.",
+        "blind": true
+      },
+      "notes": "Rubric 2.1.2 b) and c) (each above 1 tonne, category A; no subrubric a) in the in-force row), the A legend and the art. 62 schedule verified. Verified against art. 21 (version 1494946, from 12 February 2024, no later or future version archived), the consolidated Annex I (version 1356683, from 1 April 2019), its legend and footnotes (1) to (4); no future version of art. 21 or Annex I in the archive. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000107",
+      "inputSha256": "c597aa060d4042885fca4d723d213b15e8ae64ee9ac7d652bce04d2933600470",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex I rubric 2 'Afvalstoffen' is headed 'inrichtingen voor de verwerking van afvalstoffen overeenkomstig het decreet van 2 juli 1981 betreffende de voorkoming en het beheer van afvalstoffen en zijn uitvoeringsbesluiten' (read as in force on 31 May 2015 under footnote (2)). The record does not state this table context, which the sibling rubric 2.4.4 record lk-7016b71a-2f4a-42a2-af92-000000000108 carries.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the rubric 2 heading as table context, quoted from the consolidated Annex I 1356683 or fragment 1540429.",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)): not archived.",
+        "DABM art. 5.1.1, 10° and 11° (flemish-dabm-decree-1995) and the classification list column 8 under DABM art. 5.2.1, § 1 (VLAREM II Annex 1 sources): archived but not read for this review; the records state nothing on them."
+      ],
+      "attestation": {
+        "propositionSha256": "c597aa060d4042885fca4d723d213b15e8ae64ee9ac7d652bce04d2933600470",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator or transferor of a pre-1 June 2015 risk establishment of this rubric; for a construction company only a permanent yard or plant, since art. 21 excludes temporary and mobile establishments or activities.",
+        "blind": true
+      },
+      "notes": "Rubric 2.1.3 (at most 10,000 m3 O, above A) and the O and A legends and art. 62 verified; rubric 61.2 (storage meeting a use) is a different row. Verified against art. 21 (version 1494946, from 12 February 2024, no later or future version archived), the consolidated Annex I (version 1356683, from 1 April 2019), its legend and footnotes (1) to (4); no future version of art. 21 or Annex I in the archive. No duplicate ACTIVE record."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inputSha256": "bcc7567e79d0cdc8be9f99d4f84fda4a7f3afd2fd77dbe0aee419c3aefba05e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cade6f85b76336e5eb0d9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f2d99b657b6a45f74ca1c09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1f580e7776e7b703968adb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2) to (4)): not archived.",
+        "DABM art. 5.1.1, 10° and 11° (flemish-dabm-decree-1995) and the classification list column 8 under DABM art. 5.2.1, § 1 (VLAREM II Annex 1 sources): archived but not read for this review; the records state nothing on them."
+      ],
+      "attestation": {
+        "propositionSha256": "bcc7567e79d0cdc8be9f99d4f84fda4a7f3afd2fd77dbe0aee419c3aefba05e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Flemish Region to the operator or transferor of a pre-1 June 2015 risk establishment of this rubric; for a construction company only a permanent yard or plant, since art. 21 excludes temporary and mobile establishments or activities.",
+        "blind": true
+      },
+      "notes": "Rubric 2.4.4 (more than 10 t/day or more than 25,000 t, inert landfills excluded, category B), the B legend, art. 61 and art. 64, § 1 (version 1520649, from 23 January 2025) verified, including the rubric 2 heading context. Verified against art. 21 (version 1494946, from 12 February 2024, no later or future version archived), the consolidated Annex I (version 1356683, from 1 April 2019), its legend and footnotes (1) to (4); no future version of art. 21 or Annex I in the archive. No duplicate ACTIVE record (lk-e00f8af6-e41e-43e1-9533-45225bc65b26 is MERGED)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
