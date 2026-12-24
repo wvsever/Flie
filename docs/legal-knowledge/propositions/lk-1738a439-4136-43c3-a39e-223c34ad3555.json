@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1738a439-4136-43c3-a39e-223c34ad3555",
   "kind": "threshold",
-  "title": "Walloon government decree of 16 December 2020 on signalling works, art. 21, § 1, fourth to eighth paragraphs: a physical barrier is mandatory at the central reservation where a motorway carries two-way traffic, and over 100 m on either side; temporary barriers reach at least level T3 of NBN EN 1317-2 and their ends facing traffic may not be left free",
+  "title": "Walloon government decree of 16 December 2020 on signalling works, art. 21, § 1, fourth to eighth paragraphs: a physical barrier is mandatory at the central reservation where a motorway carries two-way traffic, and over 100 m on either side; temporary barriers reach at least level T3 of NBN EN 1317-2, and level H2 upstream and downstream of works of more than 7 days, and their ends facing traffic may not be left free",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -85,6 +85,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(1)<BWG 2024-06-06/35, art. 12, 002; Inwerkingtreding : 28-11-2024>"
+    },
+    {
+      "id": "e9",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-f646fb03753ac6d9fda60492",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "> 7 X H2 - A\nY T3 minimum W5 maximum A ou B"
+    },
+    {
+      "id": "e10",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-f646fb03753ac6d9fda60492",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "≤ 7 X et Y T3 minimum W5 maximum A ou B"
+    },
+    {
+      "id": "e11",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-f646fb03753ac6d9fda60492",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "X: inrichting die zich stroomopwaarts/afwaarts van de werken bevindt. Y: inrichting die grenst aan de werken."
+    },
+    {
+      "id": "e12",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-f646fb03753ac6d9fda60492",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Aantal dagen Positie van het veiligheidshek Mate van beperking Werkingsbreedte ASI"
+    },
+    {
+      "id": "e13",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+      "passageId": "p-f646fb03753ac6d9fda60492",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor inrichtingen die langer zijn dan een kilometer wordt elke kilometer een kantelbeveiliging geïnstalleerd."
     }
   ],
   "actor": {
@@ -93,7 +143,7 @@
   },
   "action": {
     "text": "Install the physical barrier and close off its ends.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e9", "e10"]
   },
   "conditions": [
     {
@@ -107,6 +157,18 @@
     {
       "text": "Above 50 km/h the ends carry a tested terminal.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Works of more than 7 days: a barrier upstream or downstream of the works has level H2 and ASI class A; a barrier alongside the works has at least level T3, working width W5 at most and ASI class A or B.",
+      "evidenceIds": ["e12", "e9", "e11"]
+    },
+    {
+      "text": "Works of up to 7 days: in both positions at least level T3, working width W5 at most and ASI class A or B.",
+      "evidenceIds": ["e12", "e10", "e11"]
+    },
+    {
+      "text": "Devices longer than one kilometre get, in the Dutch wording, a \"kantelbeveiliging\" (tilt protection) every kilometre.",
+      "evidenceIds": ["e13"]
     }
   ],
   "exceptions": [],
@@ -120,15 +182,20 @@
     {
       "text": "100 m on either side; level T3 or higher.",
       "evidenceIds": ["e1", "e3"]
+    },
+    {
+      "text": "H2 upstream or downstream of works of more than 7 days; working width W5 at most in the other cases; every kilometre for devices longer than one kilometre.",
+      "evidenceIds": ["e9", "e10", "e11", "e13"]
     }
   ],
   "limitations": [
-    "The Dutch text says \"autoweg\"; the section concerns motorways (\"autosnelweg\"), so this is probably a translation slip. The table that sets containment level, working width and ASI class for works of more than and up to 7 days is garbled in the archived text and is not recorded.",
+    "The Dutch text says \"autoweg\"; the section concerns motorways (\"autosnelweg\"), so this is probably a translation slip. The table on containment level, working width and ASI class is archived as plain text without cell borders; the reading recorded here should be checked against the layout of the French or Gazette text. The term \"kantelbeveiliging\" is unclear in Dutch.",
     "The standards were not read.",
     "Read on the archived Dutch Justel consolidation (text updated to 18 November 2024). The French version is not archived: on 24 December 2026 Justel answered the request for it with a CAPTCHA page, which was not bypassed; it is listed for download through the hosted acquisition. The Dutch text has visible drafting and translation slips elsewhere (arts. 9 and 68, § 2), so compare the French text before relying on the wording.",
     "The decree refers to signs of the 1975 Road Code, which the Walloon decree of 17 July 2025 repeals from 1 June 2027 (regulatory register). How those references read from that date was not researched.",
     "The article was amended by the Walloon government decree of 6 June 2024, in force 28 November 2024 according to the Justel note; that decree is not archived and the earlier wording was not compared.",
     "The authorisation of the 2007 decree, art. 10, § 2, may add signs or adapt the speed limit; it was not possible to read any individual authorisation or municipal rule.",
+    "LR5 improvement 2026-12-24: the table by duration and position and the one-kilometre rule added; the earlier title suggested that T3 is always enough.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "legalValidity": {
