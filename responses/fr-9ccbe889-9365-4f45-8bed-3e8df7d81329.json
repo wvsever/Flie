@@ -1,0 +1,53 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T03:22:01Z",
+  "executorCommit": "7c92ce6b4e06196b4b61c3fdfe7051285bd480de",
+  "requestCommit": "6ae01785bf5167fa01b0e4f4b4f6e36febb84c52",
+  "resourceUsage": {
+   "processCpuNanoseconds": 879821588,
+   "processPeakRssBytes": 569769984,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 879821108,
+   "waitedChildCpuNanoseconds": 153761000,
+   "waitedChildPeakRssBytes": 569769984
+  },
+  "runAttempt": "1",
+  "runId": "51499459155",
+  "startedAt": "2026-12-24T03:22:00Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "staged-names/lp-7148f2ec4cc8f747eb9b657c-FINAL_REVIEW-claude-w25-rev-b.json",
+   "sha256": "5cf1ea5017951aa32101ae617fd67e5b84e7b47fc518bbf7006105bd22b8f038"
+  },
+  {
+   "bytes": 26813,
+   "path": "submissions/fr-9ccbe889-9365-4f45-8bed-3e8df7d81329/result.json",
+   "sha256": "0c72d4408c630c8d33d89c9865f6a34454a890a6dd874eb578c46043c0b13fc8"
+  }
+ ],
+ "operation": "submit.result",
+ "requestId": "fr-9ccbe889-9365-4f45-8bed-3e8df7d81329",
+ "requestSha256": "3d9448f934507d98719d2ee27990e42062efd454f98fc63ce571c563fd1e3bcd",
+ "result": {
+  "assessments": [],
+  "corrections": [],
+  "fence": 1365,
+  "next": "Complete the claim; leave the accepted result staged for scheduled bulk publication unless bulk is disabled or an urgent explicit publication is needed.",
+  "packageId": "lp-7148f2ec4cc8f747eb9b657c",
+  "phase": "FINAL_REVIEW",
+  "publicationMode": "BULK_CANDIDATE",
+  "resultFile": "lp-7148f2ec4cc8f747eb9b657c-FINAL_REVIEW-claude-w25-rev-b.json",
+  "reviewerSession": "claude-w25-rev-b",
+  "staged": [
+   "staged-names/lp-7148f2ec4cc8f747eb9b657c-FINAL_REVIEW-claude-w25-rev-b.json",
+   "submissions/fr-9ccbe889-9365-4f45-8bed-3e8df7d81329/result.json"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-rev-b",
+ "status": "OK"
+}
