@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
   "kind": "obligation",
-  "title": "Ministerial decree of 20 May 2022 on energy-premium technical requirements, art. 3, 2° and annex 1 as replaced from 1 July 2022 by the ministerial decree of 29 June 2022 (historical, heat pumps, for applications before 1 July 2025): in premium dwellings and residential or collective residential buildings a heat pump meets the minimum efficiency of annex 1 (geothermal A++, air-to-water and air-to-air A+, hybrid air-to-water package 110%; under the later table of the decree of 15 April 2024 also by capacity), an air-to-water heat pump is the only central heating, active cooling is irreversibly disabled unless (final invoice from 1 July 2022) a PV installation is registered with Fluvius on the application date and the heat pump is the only central heating, emission is at most 55 °C and a certified person validates the installation",
+  "title": "Ministerial decree of 20 May 2022 on energy-premium technical requirements, art. 3, 2° and annex 1 as replaced from 1 July 2022 by the ministerial decree of 29 June 2022 (historical, heat pumps, for applications before 1 July 2025): in premium dwellings and residential or collective residential buildings a heat pump meets the minimum efficiency of annex 1 (geothermal A++, air-to-water and air-to-air A+, or the annex 2 method for an air-to-air heat pump without a label for the unit combination, hybrid air-to-water package 110%; under the later table of the decree of 15 April 2024 also by capacity), an air-to-water heat pump is the only central heating, active cooling is irreversibly disabled unless (final invoice from 1 July 2022) a PV installation is registered with Fluvius on the application date and the heat pump is the only central heating, emission is at most 55 °C and a certified person validates the installation",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -24,7 +24,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "b) de hybride lucht-waterwarmtepomp is de combinatie van een nieuwe elektrische lucht-waterwarmtepomp die minstens gebruikt wordt voor ruimteverwarming, met een nieuwe of bestaande gascondensatieketel, aangesloten op hetzelfde afgiftesysteem"
+      "quote": "b) de hybride lucht-waterwarmtepomp is de combinatie van een nieuwe elektrische lucht-waterwarmtepomp die minstens gebruikt wordt voor ruimteverwarming, met een nieuwe of bestaande gascondensatieketel, aangesloten op hetzelfde afgiftesysteem, die beiden worden aangestuurd met een gemeenschappelijke regeling die de opwekker of opwekkers met het beste rendement selecteert;"
     },
     {
       "id": "e3",
@@ -34,7 +34,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "c) de warmtepomp kan niet worden gebruikt voor actieve koeling. Als de warmtepomp over een actieve koelfunctie beschikt, moet de actieve koelfunctie onomkeerbaar uitgeschakeld zijn."
+      "quote": "c) de warmtepomp kan niet worden gebruikt voor actieve koeling. Als de warmtepomp over een actieve koelfunctie beschikt, moet de actieve koelfunctie onomkeerbaar uitgeschakeld zijn. Dit kan enkel aangetoond worden doordat 'reversibel' een productoptie is die niet voorzien werd in de warmtepomp of de warmtepomp standaard niet reversibel is;"
     },
     {
       "id": "e4",
@@ -155,6 +155,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(1)<MB 2024-04-15/04, art. 7, 003; Inwerkingtreding : 01-01-2025>"
+    },
+    {
+      "id": "e16",
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+      "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5",
+      "passageId": "p-308926deec9f2c2b40dc6607",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "waarvoor geen Europees productlabel voor de combinatie van buiten- en binnenunits beschikbaar is, de berekeningswijze voor lucht/lucht warmtepompen, vermeld in punt 3 van de tabel uit bijlage 2 bij dit besluit van toepassing."
+    },
+    {
+      "id": "e17",
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+      "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5",
+      "passageId": "p-308926deec9f2c2b40dc6607",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3. Lucht/lucht 160% <= Ns ** 137% <= Ns * * * 137% <= Ns * * *"
     }
   ],
   "actor": {
@@ -167,7 +187,7 @@
   },
   "conditions": [
     {
-      "text": "Active cooling irreversibly disabled.",
+      "text": "Active cooling irreversibly disabled. This can only be shown by the fact that 'reversible' is a product option not provided in the heat pump, or that the heat pump is not reversible as standard.",
       "evidenceIds": ["e3"]
     },
     {
@@ -179,7 +199,7 @@
       "evidenceIds": ["e1"]
     },
     {
-      "text": "A hybrid air-to-water heat pump combines a new electric air-to-water heat pump, used at least for space heating, with a new or existing gas condensing boiler on the same emission system.",
+      "text": "A hybrid air-to-water heat pump combines a new electric air-to-water heat pump, used at least for space heating, with a new or existing gas condensing boiler on the same emission system, both run by a common control that selects the most efficient generator or generators.",
       "evidenceIds": ["e2"]
     },
     {
@@ -195,6 +215,10 @@
     {
       "text": "Cooling allowed for final invoices from 1 July 2022 if a PV installation is registered with Fluvius on the application date and the heat pump is the only central heating.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "For an air-to-air heat pump without a European product label for the combination of outdoor and indoor units, the calculation method for air-to-air heat pumps of annex 2, point 3, applies instead of the label. Annex 2 requires a seasonal efficiency of at least 160% up to 12 kW and at least 137% above.",
+      "evidenceIds": ["e16", "e17"]
     }
   ],
   "timing": [
@@ -223,6 +247,7 @@
     "Difference with 2025: the 2025 text no longer mentions the PV installation registered with Fluvius for the cooling exception. Point i) of art. 3, 2° lists the data of the premium file; that list is not restated here.",
     "A premium file is the client's application; Flie could help the contractor keep the data its signed attestation must contain (dates, product, quantities, values, photos), but it must not file applications, decide eligibility or claim that a premium will be granted.",
     "LR5 improvement 2026-12-24: the record described the original text of 20 May 2022, which was replaced on the day it took effect; it is rewritten from the amending decrees, and the open start date of the 2024 table is recorded as unknown.",
+    "LR5 improvement 2026-12-24: the derogation for air-to-air heat pumps without a label is added, and the hybrid and cooling conditions are completed.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
