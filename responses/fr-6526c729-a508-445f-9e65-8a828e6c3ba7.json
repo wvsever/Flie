@@ -1,0 +1,85 @@
+{
+ "errors": [
+  {
+   "code": "PUBLICATION_EVIDENCE_BINDING_INVALID",
+   "message": "publish.prepare: 6 evidence binding blocker(s); nothing was pushed"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-24T03:45:37Z",
+  "executorCommit": "491822197329f763d41d65016cbc8c69e2945c9b",
+  "requestCommit": "37e593022db163eb27324d5df38603b6625e737a",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6078762688,
+   "processPeakRssBytes": 477921280,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6078762498,
+   "waitedChildCpuNanoseconds": 5805348000,
+   "waitedChildPeakRssBytes": 619761664
+  },
+  "runAttempt": "1",
+  "runId": "51502897103",
+  "startedAt": "2026-12-24T03:45:21Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.prepare",
+ "requestId": "fr-6526c729-a508-445f-9e65-8a828e6c3ba7",
+ "requestSha256": "16653a72ef20366f94b4abbd35c5d263c562b3db428c0bb964eeac754d880952",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "expectedDigest": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51",
+    "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "resultPath": "docs/legal-knowledge/review/results/lp-904d1915e51b6bc43cd99587-INITIAL_REVIEW-claude-20261224-rev630.json"
+   },
+   {
+    "actualDigest": "616dfc11e9b117838488e5f200100d6b3c8555ababf80bdf09e3f13f345cca61",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+    "expectedDigest": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27",
+    "propositionId": "lk-6edb38a2-4a41-4257-8752-e3d75a985c11",
+    "resultPath": "docs/legal-knowledge/review/results/lp-904d1915e51b6bc43cd99587-INITIAL_REVIEW-claude-20261224-rev630.json"
+   },
+   {
+    "actualDigest": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "expectedDigest": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51",
+    "propositionId": "lk-79ef2d3c-b5ac-4f94-b794-1dd29f028f18",
+    "resultPath": "docs/legal-knowledge/review/results/lp-904d1915e51b6bc43cd99587-INITIAL_REVIEW-claude-20261224-rev630.json"
+   },
+   {
+    "actualDigest": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "expectedDigest": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51",
+    "propositionId": "lk-94d8a8fa-22be-439f-99d1-666411ab366c",
+    "resultPath": "docs/legal-knowledge/review/results/lp-904d1915e51b6bc43cd99587-INITIAL_REVIEW-claude-20261224-rev630.json"
+   },
+   {
+    "actualDigest": "616dfc11e9b117838488e5f200100d6b3c8555ababf80bdf09e3f13f345cca61",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+    "expectedDigest": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27",
+    "propositionId": "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+    "resultPath": "docs/legal-knowledge/review/results/lp-904d1915e51b6bc43cd99587-INITIAL_REVIEW-claude-20261224-rev630.json"
+   },
+   {
+    "actualDigest": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "expectedDigest": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51",
+    "propositionId": "lk-fd571624-b450-4939-9b82-6c8aed44d77b",
+    "resultPath": "docs/legal-knowledge/review/results/lp-904d1915e51b6bc43cd99587-INITIAL_REVIEW-claude-20261224-rev630.json"
+   }
+  ],
+  "stage": "publish.prepare"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-rb5a",
+ "status": "STALE"
+}
