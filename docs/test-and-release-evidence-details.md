@@ -143,3 +143,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6"></a>[Letters still to send and a claim's expected payment (BC43, BC81)](evidence/ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6.md)
 - <a id="ev-0af76921-9351-438d-8ba9-ef48bc38666e"></a>[Reminders for open paperwork (BC52, BC56, BC63, BC86)](evidence/ev-0af76921-9351-438d-8ba9-ef48bc38666e.md)
 - <a id="ev-25e511ff-737e-4410-8156-34159c6ad825"></a>[VAT rates for special buildings, the suggestion on quotations, and deposits without an invoice (BC10, BC83)](evidence/ev-25e511ff-737e-4410-8156-34159c6ad825.md)
+- <a id="ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3"></a>[Reminders for safety, tenders, vehicle fines and inspections (BC49, BC58, BC60, BC92)](evidence/ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3.md)

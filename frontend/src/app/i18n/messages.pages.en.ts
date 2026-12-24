@@ -10041,7 +10041,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, and passed terms given to a subcontractor or supplier. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, letters about vehicle fines and inspection visits. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',
@@ -11482,6 +11482,12 @@ export const pagesEn = {
   'officeReminder.term': '{count} terms you gave a subcontractor or supplier have passed',
   'officeReminder.term.one': '1 term you gave a subcontractor or supplier has passed',
   'officeReminder.receipts': '{site}: {count} waste removals without a receipt recorded',
+  'officeReminder.training': '{count} workers whose diisocyanate training ends soon or has ended',
+  'officeReminder.training.one': '1 worker whose diisocyanate training ends soon or has ended',
+  'officeReminder.products':
+    '{count} hazardous products in use without a safety data sheet, or without an answer about diisocyanates',
+  'officeReminder.products.one':
+    '1 hazardous product in use without a safety data sheet, or without an answer about diisocyanates',
   'officeReminder.receipts.one': '{site}: 1 waste removal without a receipt recorded',
   'officeReminder.receiptsMore':
     'Waste removals without a receipt recorded on other sites: {count}',

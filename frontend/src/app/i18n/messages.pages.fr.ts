@@ -10300,7 +10300,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, et les délais dépassés donnés à un sous-traitant ou fournisseur. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les lettres sur des amendes de véhicules et les visites d’inspection. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
@@ -11785,6 +11785,14 @@ export const pagesFr: PageMessages = {
   'officeReminder.term': '{count} délais donnés à un sous-traitant ou fournisseur sont dépassés',
   'officeReminder.term.one': '1 délai donné à un sous-traitant ou fournisseur est dépassé',
   'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
+  'officeReminder.training':
+    '{count} travailleurs dont la formation aux diisocyanates se termine bientôt ou est expirée',
+  'officeReminder.training.one':
+    '1 travailleur dont la formation aux diisocyanates se termine bientôt ou est expirée',
+  'officeReminder.products':
+    '{count} produits dangereux utilisés sans fiche de données de sécurité, ou sans réponse sur les diisocyanates',
+  'officeReminder.products.one':
+    '1 produit dangereux utilisé sans fiche de données de sécurité, ou sans réponse sur les diisocyanates',
   'officeReminder.receipts.one': '{site} : 1 évacuation de déchets sans reçu enregistré',
   'officeReminder.receiptsMore':
     'Évacuations de déchets sans reçu enregistré sur d’autres chantiers : {count}',

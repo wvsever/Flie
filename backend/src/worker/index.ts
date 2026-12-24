@@ -6122,7 +6122,7 @@ export default {
           demo !== 'misconfigured' && signInProviders(env).offered.length > 0,
         ),
       },
-      log: new D1OfficeMailLog(env.DB),
+      log: new D1OfficeMailLog(env.DB, new D1InspectionVisitStore(env.DB, await recordSealer(env))),
       mail: nightlySites.mail,
       company: () => deps.store.getCompany(),
       clock: deps.clock,

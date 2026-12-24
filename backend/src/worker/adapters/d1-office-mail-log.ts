@@ -1,4 +1,4 @@
-import type { OfficeMailLog, OfficeMailOpen } from '../../application/office-mail';
+import type { OfficeMailLog, OfficeMailOpen, WaitingLetter } from '../../application/office-mail';
 import type {
   LoggedReminder,
   ReminderMailState,
@@ -8,6 +8,9 @@ import type { LocalDate } from '../../domain/dates';
 import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OFFICE_DUE } from './d1-office-register-store';
+import type { Row as StoredRow } from './d1-records';
+import { D1InspectionVisitStore } from './d1-inspection-visit-store';
+import { toTender, type TenderRow } from './d1-tender-store';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 
 interface Row {
@@ -47,9 +50,19 @@ const PAPERS_DUE = `SELECT
   ) AS recognitions,
   ${PUBLIC_LETTERS_DUE} AS publicLetters`;
 
+/** As many tenders as the Overview reads, latest last day first. */
+const TENDERS = 'SELECT * FROM quotation_tenders ORDER BY closes_on DESC, quotation_id LIMIT 500';
+/** Only what decides whether a letter waits: no vehicle, reference or worker. */
+const LETTERS = `SELECT sender, sent_on AS sentOn, outcome, closed_on AS closedOn
+  FROM vehicle_letters WHERE outcome = 'open' OR (outcome = 'contested' AND closed_on IS NULL)`;
+
 /** One row per week the office e-mail was sent or tried (BC67, ADR 0137). */
 export class D1OfficeMailLog implements OfficeMailLog {
-  constructor(private readonly db: D1Database) {}
+  constructor(
+    private readonly db: D1Database,
+    /** With the installation's key; without one no visit is counted. */
+    private readonly visits = new D1InspectionVisitStore(db, null),
+  ) {}
 
   private select(week: LocalDate): D1PreparedStatement {
     return this.db
@@ -65,11 +78,14 @@ export class D1OfficeMailLog implements OfficeMailLog {
   }
 
   async open(week: LocalDate, today: LocalDate): Promise<OfficeMailOpen> {
-    const [mail, due, papers, open, holds] = await this.db.batch([
+    const [mail, due, papers, open, holds, tenders, letters, visits] = await this.db.batch([
       this.select(week),
       this.db.prepare(OFFICE_DUE).bind(today),
       this.db.prepare(PAPERS_DUE).bind(today),
       ...paperworkStatements(this.db, today),
+      this.db.prepare(TENDERS),
+      this.db.prepare(LETTERS),
+      this.visits.openStatement(null),
     ]);
     return {
       before: (mail?.results[0] as Row | undefined) ?? null,
@@ -79,6 +95,12 @@ export class D1OfficeMailLog implements OfficeMailLog {
         ...(papers?.results[0] as Partial<OfficeCounts> | undefined),
       },
       paperwork: readPaperwork(open, holds),
+      tenders: ((tenders?.results ?? []) as TenderRow[]).map(toTender),
+      letters: (letters?.results ?? []) as WaitingLetter[],
+      visits: {
+        unlocked: this.visits.unlocked,
+        open: () => this.visits.opened((visits?.results ?? []) as StoredRow[]),
+      },
     };
   }
 
