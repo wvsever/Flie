@@ -1,0 +1,65 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T07:50:47Z",
+  "executorCommit": "aaad9489cb23323323a0edfc5d46c90da4b4a775",
+  "requestCommit": "5509fa675f0f644cbfe7c1adad38f63bb752c359",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6582472,
+   "processPeakRssBytes": 40308736,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6582332,
+   "waitedChildCpuNanoseconds": 20093318000,
+   "waitedChildPeakRssBytes": 926199808
+  },
+  "runAttempt": "1",
+  "runId": "51539424298",
+  "startedAt": "2026-12-24T07:50:25Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 8051,
+   "path": "responses/fr-5c747e98-75a4-41e6-b85c-f6fc4042616e/review-bundle-index.json",
+   "sha256": "e6f538eb0b33a1d3b12613dfa705444ee1e4d71099240c27e23a80fd8d7cda00"
+  },
+  {
+   "bytes": 104366,
+   "path": "responses/fr-5c747e98-75a4-41e6-b85c-f6fc4042616e/review-bundle.md",
+   "sha256": "333044f69de8d7b9e07039604546f96d89e966dfce41f362ba60a566423aab2d"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-5c747e98-75a4-41e6-b85c-f6fc4042616e",
+ "requestSha256": "01aad6c048ee2af263a2c761eb29c99b412680ff78b1a79831f7d79e9658384f",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at aaad9489cb23323323a0edfc5d46c90da4b4a775",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 14.3
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at aaad9489cb23323323a0edfc5d46c90da4b4a775",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 6.4
+   }
+  ],
+  "knownReviewExposure": [],
+  "members": [
+   {
+    "digest": "fadb8c33c607688ad667576cdf4cf0770438a49fab0840e6cad1306bd921c4ce",
+    "id": "lk-d8333f01-10dd-4800-859e-9ecf77fd8965"
+   }
+  ],
+  "note": "review and secondOpinions are hidden; digest-bearing text remains intact. No detected exposure does not prove blindness; attest truthfully."
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7-dates-61",
+ "status": "OK"
+}
