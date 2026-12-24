@@ -1,0 +1,378 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-90aa4622f7b97ae5737926a1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+  "startedAt": "2026-12-24T07:00:22Z",
+  "completedAt": "2026-12-24T07:06:53Z",
+  "assigned": [
+    "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+    "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+    "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+    "lk-fce8ee9a-2183-40f1-987d-baacb275bedd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+      "inputSha256": "94f0a839daa100f39f597fdacc2b1ceb39202b673fd2ba0733cde3ae3b33423f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 5.5.3.7, 1° and 2°, also state that no further result requirements apply ('Er zijn daarvoor geen verdere resultaatsvoorschriften van toepassing'), i.e. art. 5.5.4.4 does not apply to the remaining load under those options; the quotation e3 contains it but the condition text leaves it implicit.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "Add to the condition: 'no further result requirements apply to that load'."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Arts. 5.5.3.6 and 5.5.3.7 only say the container's content is not taken into the vehicle; 'the waste producer keeps a refused container' is an inference (the express 'blijven staan bij de afvalstoffenproducent' is in art. 5.5.4.5 under subsection 5.5.4).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'the refused content is not loaded' or mark the producer keeping it as an inference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20bf80a7d81f9007a355e5a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f486e231faa8f3a68ee0e09b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b262e72dfe7335bca03fe065",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-fce8ee9a-2183-40f1-987d-baacb275bedd": "f16370f615b8eeae2764df44eb7c8ea8151eb5e1c5fac3d4bcce459430133d56"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "94f0a839daa100f39f597fdacc2b1ceb39202b673fd2ba0733cde3ae3b33423f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Flanders is a first waste producer whose business residual waste is collected under section 5.5; these collector-side rules decide whether its container is refused, how a non-conformity is recorded and when it is notified.",
+        "blind": true
+      },
+      "notes": "Checked against the archived VLAREMA consolidation: arts. 5.5.3.6 (27-08-2021), 5.5.3.7 and 5.5.3.8 (01-09-2021) open-ended, no future versions; subsection 5.5.3 heading; arts. 5.5.1.1 and 5.5.6.1; amending BVR 5 June 2026 does not touch section 5.5. Hazardous refusal mandatory, three options for non-hazardous correctly stated. No active duplicate found (lk-5dffd995 is SPLIT history)."
+    },
+    {
+      "propositionId": "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+      "inputSha256": "cb461ed784ceb8f3720121c0828d43d3b04f122b2d7b00180fbb1e2639c98233",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c4125a6f86801415c79de18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b55085cb1296314994b909",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7385820d021f903d5d89085b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b262e72dfe7335bca03fe065",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f7911266-c211-4ef2-b246-36f2bcba1472": "015e56b554c588cd2aeb574f4fd8f36b6b16f6742acaba511612ec1db03ab155"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb461ed784ceb8f3720121c0828d43d3b04f122b2d7b00180fbb1e2639c98233",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Flanders is a first waste producer whose business residual waste is collected under section 5.5; these collector-side rules decide whether its container is refused, how a non-conformity is recorded and when it is notified.",
+        "blind": true
+      },
+      "notes": "Art. 5.5.4.5 (version 1431690 from 01-09-2021, open-ended) is quoted and paraphrased correctly, including the sole-trader exception for the register entry; subsection 5.5.4 heading verified; the art. 5.5.5.1 processor derogation is correctly pointed to lk-197725ac. No active duplicate."
+    },
+    {
+      "propositionId": "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+      "inputSha256": "015e56b554c588cd2aeb574f4fd8f36b6b16f6742acaba511612ec1db03ab155",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7385820d021f903d5d89085b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f486e231faa8f3a68ee0e09b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b55085cb1296314994b909",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c4125a6f86801415c79de18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b262e72dfe7335bca03fe065",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "OVAM standard-format template for the non-conformity register (agency website, not archived; referenced by art. 5.5.4.2 but not needed to state the rule)"
+      ],
+      "attestation": {
+        "propositionSha256": "015e56b554c588cd2aeb574f4fd8f36b6b16f6742acaba511612ec1db03ab155",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Flanders is a first waste producer whose business residual waste is collected under section 5.5; these collector-side rules decide whether its container is refused, how a non-conformity is recorded and when it is notified.",
+        "blind": true
+      },
+      "notes": "Arts. 5.5.4.1 and 5.5.4.3/1 (08-04-2024), 5.5.4.2 and 5.5.4.6 (01-09-2021), 5.5.5.1 first paragraph and 5.5.6.1 (27-08-2021) all open-ended in the archive; only art. 5.5.4.4 (not restated) has a version from 01-01-2027. Scope, fallbacks of art. 5.5.6.1, register contents, electronic format, retention and central-register erasure correct. Check and register of one subsection form one coherent rule; lk-effb53c3 (art. 5.5.4.4 result limits) is distinct."
+    },
+    {
+      "propositionId": "lk-fce8ee9a-2183-40f1-987d-baacb275bedd",
+      "inputSha256": "f16370f615b8eeae2764df44eb7c8ea8151eb5e1c5fac3d4bcce459430133d56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2066c36fb08e4da78d182688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56807515f260a3ab92c9b1ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f486e231faa8f3a68ee0e09b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c62fef5512df8eed5efd084",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17213489d33d9f37626cffc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20bf80a7d81f9007a355e5a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b262e72dfe7335bca03fe065",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "OVAM standard-format template for the non-conformity register (agency website, not archived; referenced by art. 5.5.3.4 but not needed to state the rule)"
+      ],
+      "attestation": {
+        "propositionSha256": "f16370f615b8eeae2764df44eb7c8ea8151eb5e1c5fac3d4bcce459430133d56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in Flanders is a first waste producer whose business residual waste is collected under section 5.5; these collector-side rules decide whether its container is refused, how a non-conformity is recorded and when it is notified.",
+        "blind": true
+      },
+      "notes": "Arts. 5.5.3.1, 5.5.3.2 and 5.5.3.5/1 (08-04-2024) and 5.5.3.4, 5.5.3.9 (01-09-2021) open-ended, no future versions; camera derogation with prior OVAM approval, lid opening, closed bags, one non-conformity per producer and collection, opaque bag as non-conformity, register contents and retention correctly stated; art. 5.5.3.3 (no inciting opaque bags) is a separate rule, not needed here. No active duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.6
+    }
+  ],
+  "notes": "Blind final review (claude-opus-5-5) against legal-sources/flemish-vlarema-2012.json at 025ad299 (all section 5.5 article versions, future versions and subsection headings) and the BVR 5 June 2026 amending decree."
+}
