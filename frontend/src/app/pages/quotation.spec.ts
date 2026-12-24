@@ -137,6 +137,9 @@ describe('QuotationPage (B1)', () => {
     });
     request.flush(revision({ version: 2 }));
     await settle(fixture);
+    // The version just stored is not known yet, so nothing can be sent over the one before.
+    const save = root().querySelector<HTMLButtonElement>('form button[type=submit]');
+    expect(save?.disabled).toBe(true);
     http.expectOne(`/api/v1/quotations/${QUOTATION}`).flush({
       quotation: { id: QUOTATION, projectId: PROJECT },
       budgetRevisionId: null,
@@ -145,6 +148,7 @@ describe('QuotationPage (B1)', () => {
     http.expectOne('/api/v1/tax-codes').flush({ taxCodes: [code] });
     http.expectOne('/api/v1/projects').flush({ projects: [] });
     await settle(fixture);
+    expect(save?.disabled).toBe(false);
   });
 
   it('shows an accepted version read only, with a customer copy that has no costs', async () => {

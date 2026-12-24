@@ -871,10 +871,10 @@ export class QuotationPage implements OnInit {
       this.dirty.set(false);
     } catch (error: unknown) {
       this.fail(error);
-    } finally {
-      this.busy.set(false);
     }
+    // Still busy while it loads: the next step needs the version just stored, not the one before.
     await this.load();
+    this.busy.set(false);
     restore();
   }
 
