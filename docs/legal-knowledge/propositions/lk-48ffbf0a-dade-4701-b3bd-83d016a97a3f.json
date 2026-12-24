@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f",
   "kind": "obligation",
   "title": "Ministerial decree of 7 May 1999 on signalling works, arts. 1.3-1.4 (Gazette 21 May 1999): all road signs are retroreflective or self-lit and red-white stripes are retroreflective; where lighting is provided it works from dusk to dawn and whenever visibility is below about 200 m, makes the signalling visible from at least 150 m in clear weather, and white or yellowish lamps may be replaced by amber flashing lights",
@@ -135,6 +135,7 @@
     "The archived PDF is a whole Gazette issue that also holds individual appointments and company notices with personal data (an earlier copy pinned in the risk register); nothing from those pages is used here.",
     "The ministerial decree of 11 October 1976 was not read for this proposition.",
     "For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.",
+    "LR5 improvement 2026-12-24: split into lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820 (art. 1.3) and lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5 (art. 1.4) (ATOMICITY, MAJOR, claude-w25-rev-a f1 and claude-w25-rev-b f1; SCOPE, MAJOR, chatgpt-20261220-1723-lr7c-c8e2 f1); the stripe rule is limited in the successor to the stripes of arts. 7.1.1° and 8.1 and of the annexes. This record is kept as SPLIT history.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -145,14 +146,13 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "95861d3a4480d47b628ff8969967db8607972ba3cb16528a3f335dd7e02daca7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read arts. 1.3 and 1.4 of the ministerial decree of 7 May 1999 in the Gazette copy and the Justel consolidation; the sign, stripe and lighting rules match the text. It applies to a company that signals works on the public road where the decree is in force."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 1.3 (retroreflective or self-lit signs, retroreflective stripes of arts. 7.1.1° and 8.1 and of the annexes, dimension rules of the ministerial decree of 11 October 1976) and art. 1.4 (operation of lighting where it is provided) of the ministerial decree of 7 May 1999, provisions with different triggers. Two Opus initial reviews (claude-w25-rev-a f1, claude-w25-rev-b f1, package lp-e8eaa875deaedc266684b88f) asked for a split; a GPT-6.2 review (chatgpt-20261220-1723-lr7c-c8e2 f1) found the stripe rule overgeneralised. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820",
+      "lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5"
+    ]
   }
 }

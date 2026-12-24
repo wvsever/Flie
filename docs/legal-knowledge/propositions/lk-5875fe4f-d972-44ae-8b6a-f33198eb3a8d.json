@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d",
   "kind": "obligation",
   "title": "Dewatering cascade for building-site dewatering (VLAREM II art. 5.53.6.1.3 §§ 1, 4 and 5, version from 8 April 2025, subrubric 53.2): the operator applies a cascade in order of priority (1 limit the pumped volume or return it to the ground, 2 useful use, 3 discharge into surface water, an artificial rainwater drain or the rainwater part of a separate sewer, 4 discharge into the public sewer); water not returned to the ground or used goes to surface water or a rainwater drain unless these cannot be reached with best available techniques; the public sewer is allowed only if no other way is possible with best available techniques, not where a rainwater drain or surface water can be reached via public land with a pipe of at most 200 m from the pump (unless the permit says otherwise), above 10 m³ an hour only into a sewer connected to a sewage treatment plant with the plant operator's express consent, and the discharge must not cause flooding for third parties",
@@ -305,16 +305,16 @@
     "The older hierarchy of art. 6.2.1.2 § 3 quoted in lk-7016b71a-2f4a-42a2-af92-000000000036 (another batch) differs from this cascade and is repealed: art. 197 of the Flemish government decree of 23 December 2011 (flemish-environment-technical-update-decree-2011-12-23, passage p-44b50ab7535ae4b0a658377d) repeals section 6.2.1, from 31 March 2012 according to Codex; see lk-a0aeede0-3e44-43cd-99b8-f90a41631124.",
     "The text uses the passive voice; 'operator' is taken from the classified-activity regime (the permit or notification holder) and was not checked against the permit.",
     "For Flie: a site with dewatering could carry company-entered data on the cascade step used, the discharge point, the pipe distance to the nearest rainwater drain or surface water as the company measured it, and the reference of the plant operator's consent. Flie must not decide that water is non-polluted, that a step of the cascade was impossible, that a discharge meets the limits or that consent was obtained; it may keep what the company enters and show the text as unvalidated research.",
+    "LR5 improvement 2026-12-24: split into lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c (art. 5.53.6.1.3, § 1, order of the cascade, with the scope of art. 5.53.6.1.1 and rubric 53 exception d) and lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9 (subrubric 53.2 classes with exception d) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-0578d454f81f696a39e38664) found the record compound; §§ 4 and 5 are left to lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd and the water-decree context to lk-84133a1c-d40c-4a0c-886d-54385754537d. The original text is kept for history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "aeb1c93611b20154e28ab5e88d15f4833151d817dee54a2928613b0581b61646",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.53.6.1.1 and 5.53.6.1.3 §§ 1 to 5 (version from 8 April 2025), rubric 53 in the per-rubric source (3 November 2026 to 25 September 2027) with its exceptions and subrubric 53.2, the version from 26 September 2027, art. 41 of the industrial emissions decree, art. 2.6.2.1 §§ 1 and 2 of the integral water policy decree and arts. 1 and 22 of the 2014 sanitation-contract decree were read. All 23 quotes are exact; the cascade, the 200 m rule with its permit exception, the 10 m³ an hour rule and the class thresholds of 53.2 follow from the texts, and every rubric 53 quote stands unchanged in the 2027 version. The water decree is used as context only, and the limitation correctly leaves open whether its reference to art. 5.53.6.1.1 § 2 now means the express consent of § 5. Nothing is claimed as compliance. Building-site dewatering is a construction company's activity."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the cascade order of VLAREM II art. 5.53.6.1.3, § 1, the discharge rules of §§ 4 and 5 (already stated in the ACTIVE record lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd), the subrubric 53.2 classes of annex 1 and context from art. 2.6.2.1 of the integral water policy decree; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-0578d454f81f696a39e38664) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-9d8be6a5-4ff2-48ff-8e38-73e17d046b1c",
+      "lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9"
+    ]
   }
 }

@@ -1,0 +1,598 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6d8b61f5b3352a33b28dd1ca",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:12:18Z",
+  "completedAt": "2026-12-24T17:31:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "road-code-1975",
+      "sourceSha256": "3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-38edc5f9-dccd-4ba4-bde9-a92cd3c63e7a",
+    "lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f",
+    "lk-4a088aa2-8167-448e-a87e-8b8eeba144f8"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-38edc5f9-dccd-4ba4-bde9-a92cd3c63e7a",
+      "inputSha256": "8edfb614173202f4274712ced6c09eb904d3f2beb8fb69c4028b4227bb7b3dd8",
+      "outputSha256": "de9053b9a5d813119b8fd1acf28a8fcab608a6301c579d7b25f770436060d97c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[GPT-6.2 chatgpt-20261220-1723-lr7c-c8e2 f1] Art. 2.1.1.1(a) measures approximate distances from A31 except expressly different references, including the A51 distance from the works; it permits adjustment to site layout. Guidance at A31 is conditional on layout. Art. 2.1.1.3 permits a red-white physical separation or type III devices as an alternative to the type II lateral beacons with 0.50 m safety zone. The 50 km/h substitution and authorization-based 30 km/h option are omitted, and the 90 km/h sign has an advance announcement. The hardly hindering pedestrian corridor has additional segregation and lighting conditions. The summary is not a complete executable specification.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22"
+          ],
+          "proposedCorrection": "Split strongly/ hardly hindering and motorway/other roads; explicitly bind each measurement origin, guidance conditions, speed exceptions, physical barrier alternatives and relevant annex drawings.",
+          "resolutionNote": "Accepted against the Gazette text and handled in the split. Measurement origin: 'a) Les distances mentionnées ci-après sont approximatives et mesurées à partir du signal A31; elles peuvent être adaptées à la disposition des lieux' is stated in lk-818653db-b888-483b-8bad-a54d6345bd48 and lk-ab418d53-1a36-4175-a3f1-287e019daa4c, the A51 'avant le début du chantier' in lk-818653db-b888-483b-8bad-a54d6345bd48. Guidance conditional on layout ('Si la disposition des lieux le permet, un guidage est aménagé'), the 'séparation physique alternativement de couleur rouge et blanche' alternative to type II beacons, the 50 km/h C43 'si la disposition des lieux l’exige' and the 30 km/h option of the art. 1.2.1 authorisation, and the 90 km/h C43 'annoncé à 300 m' are stated in lk-818653db-b888-483b-8bad-a54d6345bd48; the corridor's separation and lighting conditions (2.2.2.3° b) in lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe. Bounded: the annex 1 to 4 drawings are not captured by the text extraction and stay an explicit limitation and unread source in every successor.",
+          "resolutionEvidence": [
+            "p-1890f7854f91c6503fef282d",
+            "p-de5c16a312d907ecb21857f5",
+            "p-d845e94398cbbba81845289c",
+            "p-6b6687b4bc62b571cdcda0e5",
+            "p-b5f38303d781b1e33c4870de"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins in one obligation the whole of art. 2: strongly hindering works on motorways (2.1.1), strongly hindering works on other public roads (2.1.2, with its own distances and the annex 4 barrier where local traffic is allowed), and hardly hindering works on motorways and other roads (2.2.1, 2.2.2, with or without narrowing and the 1.00 m corridor). These are independently amendable rules with their own triggers (type of road, degree of hindrance), and the conditions array mixes them so that a reader cannot tell which distances apply to which case. The sibling art. 3 has already been split into 3.1 and 3.2 (lk-645ec2d9, lk-60e5067f).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e12", "e14", "e15", "e20", "e21"],
+          "proposedCorrection": "Split into at least art. 2.1 (strongly hindering: motorways and other roads, possibly further split) and art. 2.2 (hardly hindering), each stating advance, start, lateral and end signalling for its case; keep the lane-marking rule of art. 2.1.1.5 with the motorway record and say art. 2.1.2 does not refer to it.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both blind Opus reviews ask for the split and the archived Gazette supports it: art. 2 holds four regimes, each with its own heading and trigger, '2.1.1. Sur les autoroutes.', '2.1.2. Sur les autres voies publiques :', '2.2.1. Sur les autoroutes.' and '2.2.2. Sur les autres voies publiques.', under '2.1. Chantiers gênant fortement la circulation.' and '2.2. Chantiers gênant peu la circulation.'. Split into lk-818653db-b888-483b-8bad-a54d6345bd48 (2.1.1), lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741 (2.1.2, DEPENDS_ON lk-818653db-b888-483b-8bad-a54d6345bd48 because 2.1.2.1°, 3° and 4° apply the motorway rules), lk-ab418d53-1a36-4175-a3f1-287e019daa4c (2.2.1) and lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe (2.2.2, DEPENDS_ON lk-ab418d53-1a36-4175-a3f1-287e019daa4c); each states its advance, start, lateral and end signalling. The original is marked SPLIT with successorIds and keeps its content and history; no other record has a typed edge to it. The category classification (lk-f2c2d730-422b-4198-b29c-6b09e32a826c), the name panel (lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5) and art. 6.1 (lk-76337821-244e-43b9-8ee9-336b82f17a63) are cross-referenced in the successors' limitations, not as typed edges. Lane markings of 2.1.1.5° stay with lk-818653db-b888-483b-8bad-a54d6345bd48; lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741 says art. 2.1.2 does not refer to them.",
+          "resolutionEvidence": [
+            "e18",
+            "e20",
+            "e21",
+            "p-1890f7854f91c6503fef282d",
+            "p-3af17c467258e4f7d8ebfc0f",
+            "p-25112819795af3ee67e15fb5",
+            "p-f753677747a271babdc0b4ce"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 2.1.1.3 offers an alternative to lateral type II beacons at most 30 m apart: a physical separation in alternating white and red or carrying type III annex 2 devices. The record presents the beacons as the only option. Start signalling (type II annex 3 device on each closed lane, 2.1.1.2), end signalling (F47 about 50 m beyond, 2.1.1.4) and the art. 6.1 modifications for daylight category 5 works are not stated or linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "In the split records, state the physical-separation alternative, the start and end signalling, and link lk-76337821 for art. 6.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: 2.1.1.3° reads '- soit par des dispositifs du type II de l’annexe 2 ... - soit par une séparation physique alternativement de couleur rouge et blanche ou sur laquelle des dispositifs du type III de l’annexe 2 au présent arrêté sont apposés.' lk-818653db-b888-483b-8bad-a54d6345bd48 states both options, the start device of 2.1.1.2° (type II of annex 3 on each closed lane, without the A31) and the end signalling of 2.1.1.4° a); art. 6.1 is cross-referenced to lk-76337821-244e-43b9-8ee9-336b82f17a63 in the limitations.",
+          "resolutionEvidence": ["p-d845e94398cbbba81845289c", "p-6b6687b4bc62b571cdcda0e5"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins four regimes of art. 2 that each have their own trigger and can be amended on their own: 2.1.1 strongly hindering works on motorways, 2.1.2 strongly hindering works on other public roads (its own F79-F85 and C43 distances and the annex 4 barrier for local traffic), 2.2.1 hardly hindering works on motorways (split again into with and without narrowing) and 2.2.2 hardly hindering works on other roads (with the 1.00 m corridor). Each regime has its own advance, start, lateral and end signalling. The action ('place the signalling art. 2 prescribes') cannot be checked as one rule. Its sibling art. 3, 5 and 7 records were split for the same reason.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e12", "e13", "e14", "e15", "e16", "e17", "e20", "e21"],
+          "proposedCorrection": "Keep this record as SPLIT and write atomic successors at least for art. 2.1.1 (motorways, strongly hindering, with 2.1.1.5 lane markings), art. 2.1.2 (other roads, strongly hindering), art. 2.2.1 (motorways, hardly hindering) and art. 2.2.2 (other roads, hardly hindering, with the 2.2.2.3 b corridor). Each successor should state its full start signalling (type II annex 3 device or annex 4 barrier, D1 above the barrier, amber lights) and end signalling (F47 about 50 m beyond the works), and link lk-f2c2d730 (categories, strongly/hardly hindering) and lk-00efb3a4 (name panel).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both blind Opus reviews ask for the split and the archived Gazette supports it: art. 2 holds four regimes, each with its own heading and trigger, '2.1.1. Sur les autoroutes.', '2.1.2. Sur les autres voies publiques :', '2.2.1. Sur les autoroutes.' and '2.2.2. Sur les autres voies publiques.', under '2.1. Chantiers gênant fortement la circulation.' and '2.2. Chantiers gênant peu la circulation.'. Split into lk-818653db-b888-483b-8bad-a54d6345bd48 (2.1.1), lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741 (2.1.2, DEPENDS_ON lk-818653db-b888-483b-8bad-a54d6345bd48 because 2.1.2.1°, 3° and 4° apply the motorway rules), lk-ab418d53-1a36-4175-a3f1-287e019daa4c (2.2.1) and lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe (2.2.2, DEPENDS_ON lk-ab418d53-1a36-4175-a3f1-287e019daa4c); each states its advance, start, lateral and end signalling. The original is marked SPLIT with successorIds and keeps its content and history; no other record has a typed edge to it. The category classification (lk-f2c2d730-422b-4198-b29c-6b09e32a826c), the name panel (lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5) and art. 6.1 (lk-76337821-244e-43b9-8ee9-336b82f17a63) are cross-referenced in the successors' limitations, not as typed edges. Lane markings of 2.1.1.5° stay with lk-818653db-b888-483b-8bad-a54d6345bd48; lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741 says art. 2.1.2 does not refer to them.",
+          "resolutionEvidence": [
+            "e18",
+            "e20",
+            "e21",
+            "p-1890f7854f91c6503fef282d",
+            "p-3af17c467258e4f7d8ebfc0f",
+            "p-25112819795af3ee67e15fb5",
+            "p-f753677747a271babdc0b4ce"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The hardly hindering condition mixes the two cases of art. 2.2.1.1 ('C43 90 km/h at 400 m ... or without narrowing an A31 about 300 m ahead'). In the text the C43 at 400 m (with A7 signs) applies where the works narrow the carriageway (A), and the A31 at about 300 m with a type I panel applies where they do not (B). The text also leaves out the D1 signs above the guidance beacons (2.1.1.1 b), the amber light on the first F79-F85 and on the A51, and the F47 at about 50 m beyond the works. In art. 2.2.2.3 b the users leave the pavement and follow the carriageway, and the 2.1.1.3 safety zone is then not required.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14", "e15", "e16", "e17"],
+          "proposedCorrection": "In the successors, state the narrowing / no-narrowing alternative of art. 2.2.1.1 A and B separately, and add the omitted signs.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: 2.2.1.1° separates 'A. L’aménagement du chantier entraîne un rétrécissement de la chaussée' (C43 90 km/h at 400 m announced at 300 m, A7 at 150 m announced at 1.000 m) from 'B. ... n’entraîne pas un rétrécissement' ('Le signal A31 est placé à 300 m environ du début du chantier' with a type I annex 1 panel); lk-ab418d53-1a36-4175-a3f1-287e019daa4c states A and B separately. The D1 signs above the guidance beacons, the amber lights on the first F79-F85 and on the A51 and the F47 about 50 m beyond the works are stated in lk-818653db-b888-483b-8bad-a54d6345bd48; the corridor of 2.2.2.3° b) and 'la zone de sécurité prévue à l’article 2.1.1.3° n’est pas obligatoire' in lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe.",
+          "resolutionEvidence": [
+            "p-fee49b85d050e6f92a2c3c96",
+            "p-145f3aa091593e9553ce16a2",
+            "p-de5c16a312d907ecb21857f5",
+            "p-b5f38303d781b1e33c4870de"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-818653db-b888-483b-8bad-a54d6345bd48",
+        "lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741",
+        "lk-ab418d53-1a36-4175-a3f1-287e019daa4c",
+        "lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe"
+      ],
+      "passages": [
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d845e94398cbbba81845289c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af17c467258e4f7d8ebfc0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee49b85d050e6f92a2c3c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145f3aa091593e9553ce16a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f753677747a271babdc0b4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0746902fc970ffdc8eb241b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5f38303d781b1e33c4870de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barrier): not captured by the text extraction; the device types they define were not checked",
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the stated unknown"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-818653db-b888-483b-8bad-a54d6345bd48, lk-917b1dd0-ce4f-43c2-a2c4-9c5749dba741, lk-ab418d53-1a36-4175-a3f1-287e019daa4c and lk-9c71b57a-5dde-49da-94b4-e4f9360b4cfe; successors carry review null, no secondOpinions and a SPLIT_FROM edge. Re-read the Gazette text of art. 2 (French and Dutch columns), art. 13, the Justel consolidation (header and art. 1.11) and arts. 72 and 73 of the archived Walloon government decree of 16 December 2020: its transitional rule excludes category 1 works, so the successors state the Walloon repeal without transitional survival."
+    },
+    {
+      "propositionId": "lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f",
+      "inputSha256": "95861d3a4480d47b628ff8969967db8607972ba3cb16528a3f335dd7e02daca7",
+      "outputSha256": "cf0d847bffc709593506339a944d0fddf7a46a2b1336db72a1213c875a09889a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261220-1723-lr7c-c8e2 f1] The original and consolidated art. 1.3.1 restrict the alternating red-white stripe provision to the stripes referred to in arts. 7.1.1°, 8.1 and annexes, not every red-white stripe. Art. 1.4 is conditional on a lighting device being prescribed and distinguishes 150 m clear-weather visibility from approximately 200 m trigger; it permits independent, simultaneous or sequential flashing. The cited 1976 decree remains material to dimensions and placement.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Limit stripe obligation to the enumerated references, retain conditional lighting requirement and explicitly bind 1976 decree and current regional scope.",
+          "resolutionNote": "Accepted against the Gazette text: the stripe rule is limited to the stripes of arts. 7.1.1° and 8.1 and of the annexes in lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820; lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5 states that art. 1.4 applies 'Lorsqu’un dispositif d’éclairage est prévu', keeps the about 200 m trigger ('jusqu’à une distance d’environ 200 m') apart from the 150 m clear-weather visibility ('visible à 150 m au moins') and adds 'Les feux peuvent clignoter indépendamment, simultanément ou en cadence.' The Walloon repeal with the art. 73 transitional rule is stated in both successors. Bounded: the ministerial decree of 11 October 1976 to which art. 1.3.2 refers is not archived and stays unknown; force in the Flemish and Brussels-Capital Regions on the current date stays unverified.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "p-70e757faf10642c9b880ccfb",
+            "p-74e9eca71d87a283a22c3ade",
+            "p-70e9d5bce4b787b270be14a3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three independently amendable provisions with different triggers: art. 1.3.1 (all road signs retroreflective or self-lit; certain stripes retroreflective, always applicable), art. 1.3.2 (dimensions and placement follow the ministerial decree of 11 October 1976, a cross-reference stated as a condition) and art. 1.4 (operation of lighting only where lighting is provided: dusk to dawn and visibility under about 200 m, visible at 150 m in clear weather, white or yellowish lamps replaceable by amber flashing lights).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Split into an art. 1.3 record (retroreflective or self-lit signs, retroreflective stripes of arts. 7.1.1, 8.1 and the annexes, dimensions per the 1976 decree) and an art. 1.4 record (operation of lighting).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both Opus reviews ask for the split and the Gazette text supports it: '1.3.1. Tous les signaux routiers doivent être soit du type rétro-réfléchissant soit du type à éclairage propre.' and 1.3.2 (dimension rules of the 1976 decree) apply always, while '1.4. Lorsqu’un dispositif d’éclairage est prévu, il fonctionne ...' applies only where lighting is provided. Split into lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820 (art. 1.3) and lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5 (art. 1.4); the original is marked SPLIT with successorIds and keeps its content and history. No record has a typed edge to the original; lk-ed05f988-6610-4600-a177-0b3589728e80 names it in a quantity text (not edited, unassigned).",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e5",
+            "p-70e757faf10642c9b880ccfb",
+            "p-74e9eca71d87a283a22c3ade"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 1.3.1, second paragraph, requires retroreflection only for the alternating white and red stripes referred to in arts. 7.1.1 and 8.1 and in the annexes; the title and action say red-white stripes in general.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say 'the red-white stripes of arts. 7.1.1 and 8.1 and of the annexes are retroreflective'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted: the Gazette reads 'Les bandes alternées de couleur rouge et blanche, prévues aux articles 7.1.1° et 8.1. et aux annexes au présent arrêté, sont munies de produits rétro-réfléchissants.' and, in Dutch, '... bedoeld in de artikelen 7.1.1° en 8.1. en in de bijlagen bij dit besluit, moeten retroflecterend zijn.' lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820 limits the stripe rule to those stripes in title, action and a condition, and cites both the French requirement line and the Dutch line that carries 'moeten retroflecterend zijn'.",
+          "resolutionEvidence": ["e3", "p-70e757faf10642c9b880ccfb"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Arts. 1.3.1, 1.3.2 and 1.4 are separate provisions with different triggers and duties: 1.3.1 makes every road sign retroreflective or self-lit and the stripes of arts. 7.1.1 and 8.1 and of the annexes retroreflective; 1.3.2 applies the dimension and placement rules of the ministerial decree of 11 October 1976; 1.4 applies only where a lighting device is provided and sets its operating hours, a 150 m visibility rule and the option to use amber flashing lights. Each can be amended on its own, and the lighting rule has its own trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e8", "e9"],
+          "proposedCorrection": "Split into a record for art. 1.3 (sign and stripe material, with the 1976 decree reference marked as not read) and a record for art. 1.4 (operation of lighting where it is provided). Keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both Opus reviews ask for the split and the Gazette text supports it: '1.3.1. Tous les signaux routiers doivent être soit du type rétro-réfléchissant soit du type à éclairage propre.' and 1.3.2 (dimension rules of the 1976 decree) apply always, while '1.4. Lorsqu’un dispositif d’éclairage est prévu, il fonctionne ...' applies only where lighting is provided. Split into lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820 (art. 1.3) and lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5 (art. 1.4); the original is marked SPLIT with successorIds and keeps its content and history. No record has a typed edge to the original; lk-ed05f988-6610-4600-a177-0b3589728e80 names it in a quantity text (not edited, unassigned).",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e5",
+            "p-70e757faf10642c9b880ccfb",
+            "p-74e9eca71d87a283a22c3ade"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The title says 'red-white stripes are retroreflective' in general. Art. 1.3.1, second paragraph, covers only the alternating stripes of arts. 7.1.1 and 8.1 and of the annexes. Evidence e3 is a Dutch fragment that names those articles but does not itself carry the retroreflective requirement; the French text says 'sont munies de produits rétro-réfléchissants'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Limit the stripe rule to the stripes of arts. 7.1.1 and 8.1 and of the annexes, and cite the line that states the requirement.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted: the Gazette reads 'Les bandes alternées de couleur rouge et blanche, prévues aux articles 7.1.1° et 8.1. et aux annexes au présent arrêté, sont munies de produits rétro-réfléchissants.' and, in Dutch, '... bedoeld in de artikelen 7.1.1° en 8.1. en in de bijlagen bij dit besluit, moeten retroflecterend zijn.' lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820 limits the stripe rule to those stripes in title, action and a condition, and cites both the French requirement line and the Dutch line that carries 'moeten retroflecterend zijn'.",
+          "resolutionEvidence": ["e3", "p-70e757faf10642c9b880ccfb"]
+        }
+      ],
+      "successorIds": [
+        "lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820",
+        "lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5"
+      ],
+      "passages": [
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree of 11 October 1976 on minimum dimensions and particular placement conditions of road signs: not archived; art. 1.3.2 depends on it",
+        "Flemish traffic regulation of 19 July 2024 and Brussels code of the public road: not read for whether the ministerial decree of 7 May 1999 survives after 1 June 2027; kept as the stated unknown"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820 and lk-ad5209a1-5eff-4924-b9cc-a6bf43311ca5; successors carry review null, no secondOpinions and a SPLIT_FROM edge. The original's formal review (Opus, 2026-12-10) no longer binds the new digest and is set to null; it stays in git history. Re-read arts. 1.3 and 1.4 in the Gazette (French and Dutch columns), art. 13, the Justel header and arts. 72 and 73 of the Walloon government decree of 16 December 2020."
+    },
+    {
+      "propositionId": "lk-4a088aa2-8167-448e-a87e-8b8eeba144f8",
+      "inputSha256": "14b5bdfe8d618507a8e5baa43ba2bbbe7873b034b3c4792ab6b1b0c7e524ac09",
+      "outputSha256": "0084beb3f39f0a5bb2fb55efb84db59016c795c3a9b934cb9a75aac237209f2a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-20261220-1723-lr7c-c8e2 f1] Original amending art. 2 and art. 4 and ministerial arts. 1–2 establish insertion of site supervisors and commencement on publication, 21 May 1999. Archived consolidated Road Code art. 41.3.1 2° d) restricts directions to safety of public-road works personnel; art. 41.3.2 requires a C3 disc to stop traffic. The ministerial amendment changes the heading of the disc provision, not an unrestricted power to direct traffic. Current regional succession and exact disc characteristics remain unresolved.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19"
+          ],
+          "proposedCorrection": "Bind operative amended provisions and disc characteristics, retain safety-purpose limit, distinguish historical amendments from current regional authority.",
+          "resolutionNote": "Accepted in part, checked against the Gazette and the consolidated Road Code. Bound in lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b: the operative amendments of royal decree art. 2 (1° heading, 2° 'L’article 41.3.1. est complété comme suit : « d) du personnel des chantiers établis sur la voie publique, par les surveillants de chantiers. »', 3° art. 41.3.2), commencement on publication (art. 4), the safety-purpose limit of 41.3.1, 2°, and the disc showing C3 of 41.3.2; lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873 states that the ministerial amendment changes the heading of art. 2 of the 1975 ministerial decree, not a power to direct traffic. Bounded: the 1975 ministerial decree, hence the disc's characteristics, is not archived and stays unknown; the regional codes that replace the Road Code from 1 June 2027 are kept as a limitation, not stated as current law.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "p-206e693efaac58e58cf22b61",
+            "p-3091697348cc6a913acca4c9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two amending instruments with separate subject matter and separate entry-into-force articles: the royal decree of 7 May 1999, art. 2 (Road Code art. 41: heading, new 41.3.1, 2 d) and site supervisors added to 41.3.2), in force by its art. 4, and the ministerial decree of 7 May 1999, art. 1 (heading of art. 2 of the ministerial decree of 1 December 1975), in force by its art. 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e13", "e14", "e15"],
+          "proposedCorrection": "Keep one record for the royal decree's amendment of art. 41 (with its current consolidated wording) and a separate record for the ministerial decree's amendment of the 1975 ministerial decree.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted against the Gazette, where the reviewers disagree (claude-w25-rev-a SPLIT; claude-w25-rev-b PASS, finding the join justified because the ministerial decree carries out the disc power). The text supports two records: the royal decree's 'Art. 2. A l’article 41 du même arrêté ...' and the ministerial decree's 'Article 1 . Dans l’intitulé de l’article 2 de l’arrêté ministériel du 1er décembre 1975 ...' are separate instruments with separate entry-into-force articles ('Art. 4. Le présent arrêté entre en vigueur le jour de sa publication' and 'Art. 2. Le présent arrêté entre en vigueur le jour de sa publication au Moniteur belge'), each amendable on its own. Split into lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b (royal decree, Road Code art. 41) and lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873 (ministerial decree, heading of art. 2 of the 1975 ministerial decree); the original is marked SPLIT with successorIds and keeps its content and history. No record has a typed edge to the original.",
+          "resolutionEvidence": [
+            "e6",
+            "e13",
+            "e14",
+            "e15",
+            "p-206e693efaac58e58cf22b61",
+            "p-34ea0f2769bf9db3863bb059",
+            "p-e27dcb0ecfa6fc4664e45d84",
+            "p-54296e676f09d4a8ced7b778"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The action says the ministerial decree 'adds site supervisors to the heading on the disc they use'. Its art. 1 replaces words in the heading (intitule / opschrift) of art. 2 of the ministerial decree of 1 December 1975, the article that sets the disc's characteristics; it does not put a heading or text on the disc. As written the record suggests a marking requirement on the disc that the text does not contain.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "State that art. 1 of the ministerial decree adds 'site supervisors' to the heading of art. 2 of the ministerial decree of 1 December 1975, so that the disc characteristics set there cover them; the 1975 ministerial decree itself is not archived.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted: art. 1 reads 'Dans l’intitulé de l’article 2 de l’arrêté ministériel du 1er décembre 1975 ... les mots « et les chefs de groupes » sont remplacés par les mots « , les chefs de groupes et les surveillants de chantiers »' (Dutch 'In het opschrift van artikel 2 ...'). lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873 states that it amends the heading of art. 2 of the 1975 ministerial decree, that it puts no text or marking on the disc, and that the 1975 decree is not archived; the link to the disc rests on the preamble ('fixer quelles sont les caractéristiques de ce disque').",
+          "resolutionEvidence": ["e13", "p-34ea0f2769bf9db3863bb059", "p-af27bb28aad58c5b5bf51d65"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The preamble's stated reason (risks to personnel) is recorded as a condition; a recital is not a legal condition of the power.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Move the recital to limitations or context.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted: the recitals ('Considérant que ... ce personnel doit être sans délai mieux protégé par les surveillants de chantier') are not a legal condition. lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b moves them to the limitations and states as conditions the real scope: art. 41.3.1, 2°, 'om de veiligheid te verzekeren', point d) 'van het personeel van de werken op de openbare weg door de werfopzichters', and the disc of art. 41.3.2; the consolidation finding is a limitation.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e5",
+            "p-d8875a5526389ddeb131e82c",
+            "p-51fd0ba4617bd5628b303c0a",
+            "p-3091697348cc6a913acca4c9"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Conditions 0 and 1 are not legal prerequisites. Condition 0 is the preamble's stated reason for urgency, and condition 1 describes the consolidated Road Code. Neither limits when the power applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Move the stated reason and the consolidation finding to limitations or notes. Leave conditions empty, or state the real scope: works on the public road and directions given for the safety of the site personnel.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted: the recitals ('Considérant que ... ce personnel doit être sans délai mieux protégé par les surveillants de chantier') are not a legal condition. lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b moves them to the limitations and states as conditions the real scope: art. 41.3.1, 2°, 'om de veiligheid te verzekeren', point d) 'van het personeel van de werken op de openbare weg door de werfopzichters', and the disc of art. 41.3.2; the consolidation finding is a limitation.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e5",
+            "p-d8875a5526389ddeb131e82c",
+            "p-51fd0ba4617bd5628b303c0a",
+            "p-3091697348cc6a913acca4c9"
+          ]
+        }
+      ],
+      "successorIds": [
+        "lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b",
+        "lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873"
+      ],
+      "passages": [
+        {
+          "passageId": "p-070a53675a7bf6ae7552407b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7078c24e26ff3a89f14faaf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8875a5526389ddeb131e82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51fd0ba4617bd5628b303c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38cdee08379e3c52bce4be27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e693efaac58e58cf22b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d091fbc5ecbbbad776e35a8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e27dcb0ecfa6fc4664e45d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ae36c76a22aa3c19693cc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3330610e7c3435e8e8bf56fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af27bb28aad58c5b5bf51d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ea0f2769bf9db3863bb059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54296e676f09d4a8ced7b778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3091697348cc6a913acca4c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df2333e24d397afd71b646c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree of 1 December 1975 determining the characteristics of certain discs, signals and plates (original and consolidated): not archived; the disc's characteristics are unknown",
+        "Flemish traffic regulation of 19 July 2024 arts. 61-62, Brussels code of the public road and Walloon decree of 17 July 2025: not re-read for successor flagger rules from 1 June 2027"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-b89e0523-5fdd-469d-bacd-b34a0ec22c7b and lk-dbd3d948-c9bc-4b2f-a547-1378f65e8873; successors carry review null, no secondOpinions and a SPLIT_FROM edge. Re-read the Gazette text of the royal decree (title, preamble, arts. 1 to 5) and of the ministerial decree (title, preamble, arts. 1 and 2), and Road Code art. 41 in the consolidation updated to 16 October 2026."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9691 propositions, worktree at main dd2fc10262 with 3 SPLIT originals and 8 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9691 records, 3856 edges, 0 errors, 0 dependency cycles, 36 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-3e197c6c-8769-4798-b2d5-3ceda5a390be; validate.history fr-3a47e916-33c3-4273-891b-2963c33a234b",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 11 records at main e8a5a508bbe0, no errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; 8 new records need no chain"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-6d8b61f5b3352a33b28dd1ca, fence 2081 (scope improvement:lp-e8eaa875deaedc266684b88f). Findings handled: the published INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (package lp-e8eaa875deaedc266684b88f) and chatgpt-20261220-1723-lr7c-c8e2 (package lp-184746e22a083e8527c8f161); every finding resolved or bounded. No record has a typed edge to the three split originals; lk-ed05f988-6610-4600-a177-0b3589728e80 names lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f in a quantity text (art. 1.3.1 now in lk-35c7b8d2-7d3f-4c8b-b3c4-4fe4e8ebb820; not edited, unassigned). Possible twins with the same compound defect, not edited (unassigned): lk-040b1ce8-db4f-4955-843c-7c4904c349ce (arts. 1.6-1.10 in one record) and lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5 (name panel across categories)."
+}
