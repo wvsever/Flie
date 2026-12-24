@@ -1,0 +1,846 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-77bb04932bd8cbcc48467c0d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b28-rv9"
+  },
+  "baseCommit": "9da5bb62f9ca8654e83c671d2e3c5bf8f92c802e",
+  "startedAt": "2026-12-24T00:27:35Z",
+  "completedAt": "2026-12-24T00:32:03Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    },
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-596c8184-ccab-4527-9e90-d5cf23b79eb5",
+    "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000008",
+    "lk-891cfb40-5a92-49f9-ae0c-000000000009",
+    "lk-a62bc821-b31c-46c5-853a-718bdf3e448b",
+    "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+    "lk-b69d8a60-91d3-4c56-bbcd-4b8ee50f6d41",
+    "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+    "lk-bf284f5c-2b18-45f1-bf56-000000000001"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-596c8184-ccab-4527-9e90-d5cf23b79eb5",
+      "inputSha256": "4ecd37434c16a36ad5dafd1aabfe1ad0f5f9c0f793bb591a17fd97e595085f2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/actor/evidenceIds",
+          "explanation": "The three quotations are passive and name no actor. The supplier follows from Annex II point 0.1.1 in the neighbouring passage (p-ed4bf9216d9c5365b9f37521), which is not cited. The claim itself is correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add point 0.1.1 as evidence for the actor.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed4bf9216d9c5365b9f37521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8703571373963c5e50a73403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-847365c0b6b7cf4bcbbe2c88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the informational consolidation of 22 June 2026 was read."
+      ],
+      "notes": "Point 0.2.5 supports the date, the revision marking with an indication of the replaced version, and the change notice with its 'indicated elsewhere' exception. Negative scenario: a first edition needs a compilation date but no revision marking or change notice. The earlier MAJOR finding (revision marking missing) is resolved. Earlier findings and the improvement were read only after my own reading.",
+      "attestation": {
+        "propositionSha256": "4ecd37434c16a36ad5dafd1aabfe1ad0f5f9c0f793bb591a17fd97e595085f2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc",
+      "inputSha256": "fcee207df94f3138f99f1630d98772f6c1d1677f623e635d5f8db5ad3234bb4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Renewal at least every five years is a duty in its own sentence of point 8, but it is stated only as timing while the action covers documentation. The text names no actor for the renewal. The limitation explains why both are kept together.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the renewal in the action, or split it if it is used on its own.",
+          "evidenceIds": ["e2"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The point 1 restriction applies after 24 August 2023. The quotation e3 holds the date and the linked record on point 1 states it, but the text of this record does not.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add \"after 24 August 2023\" to the condition.",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b24307b2de743611584f52ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c7a6b0b5a2585121cf54f8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47766ef72cf4b5a7667e94d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8f7c5027fe3de318d2941c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca5978705e2a22911784e130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cdce40254c4a95eda91574f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the informational consolidation of 22 June 2026 was read.",
+        "Belgian requirements for the training under entry 74 point 6: not checked for this record."
+      ],
+      "notes": "Entry 74 points 1, 3, 4, 5, 6 and 8 were read. Documentation by the employer or self-employed person, the five-year interval and the below-0.1% exception (individually and in combination) are supported. Negative scenario: a mixture with a verified combined concentration of 0.05% does not trigger the training. Both dependency targets were read at the bound digests and fit. The earlier MAJOR finding (missing trigger and links) is resolved. Earlier findings and the improvement were read only after my own reading.",
+      "attestation": {
+        "propositionSha256": "fcee207df94f3138f99f1630d98772f6c1d1677f623e635d5f8db5ad3234bb4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-e3d1db20-1294-4f85-87fb-b8797cb21f32": "87ee726a4af675e603247f83e27fe21b7233dc1e90d20f4c72db2993d72e0ba7",
+        "lk-f7738340-e560-4d7a-9232-113c839d0115": "498e62343884a3892d6cfc24870946d0c37c868374cbff583d406678c6ae206b"
+      }
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000008",
+      "inputSha256": "fac46101bf12374c27739093375cd8e14c7d86ccf6bbef88abdf4fde148c1e5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Article 12(1) empowers the Commission to set, by delegated act, conditions under which the obligations on general product information, instructions for use and safety information can be fulfilled by complying with other Union law. No such act is archived and the record does not mention the route. Nothing stated is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally name Article 12(1) in the limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-896480c431fec6334b315ba4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4165880951fa00a7df63522f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5236589dc87ccf647c690b31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7722e71ec22463df2ae39136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5067b230d2c4acb54322596e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ffc179d337468bf7e7e557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-473e6802876bd2bc83f6a2d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda and amending acts to Regulation (EU) 2024/3110, and any implementing act under Article 5(8) or 6(1): not in the archive."
+      ],
+      "notes": "Annex IV point 2.1(a) to (e) with its heading, and Articles 9(1), 20(1), 22(6), 95(9) and 96 support every claim; Articles 24(3), 26 and 91(2) were read in the archived text. Negative scenario: a product family without an Article 5(8) or 6(1) act has no start date from this record. The earlier MAJOR finding (risks of the product itself missing) is resolved. Earlier findings and the improvement were read only after my own reading.",
+      "attestation": {
+        "propositionSha256": "fac46101bf12374c27739093375cd8e14c7d86ccf6bbef88abdf4fde148c1e5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-891cfb40-5a92-49f9-ae0c-000000000009",
+      "inputSha256": "72aa3af91df88ef1e90becb97db17d32062180de139ad6078b9fdcd116d591e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Article 12(1) empowers the Commission to set, by delegated act, conditions under which the obligations on general product information, instructions for use and safety information can be fulfilled by complying with other Union law. No such act is archived and the record does not mention the route. Nothing stated is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally name Article 12(1) in the limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4165880951fa00a7df63522f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5236589dc87ccf647c690b31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0feb32dcce5dee00c22c0c53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7722e71ec22463df2ae39136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5067b230d2c4acb54322596e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ffc179d337468bf7e7e557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fbf393b2ba41d0552d96a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-473e6802876bd2bc83f6a2d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda and amending acts to Regulation (EU) 2024/3110, and any implementing act under Article 5(8) or 6(1): not in the archive."
+      ],
+      "notes": "Annex IV point 2.3(a) to (c) with its heading, and Articles 9(1), 20(1), 22(6), 95(9) and 96 support every claim. 'Waar nodig' indeed qualifies only wear parts and their replacement criteria. Negative scenario: a contractor that only installs a product does not owe this information as manufacturer. Both earlier MAJOR findings (safety and durability ground, point (c)) are resolved. Earlier findings and the improvement were read only after my own reading.",
+      "attestation": {
+        "propositionSha256": "72aa3af91df88ef1e90becb97db17d32062180de139ad6078b9fdcd116d591e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a62bc821-b31c-46c5-853a-718bdf3e448b",
+      "inputSha256": "9004489dda4de9bc8720b48638bb1b675abf6f3e43f692aba648bcf432f8aef6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record also covers a declaration based on a European assessment document (Article 13(1), last sentence), but Article 95(9) names only acts under Articles 5(8) and 6(1). How the start rule works for a product outside the harmonised technical specifications is not settled by the text, and the record does not say that this is unknown.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the effect of Article 95(9) on a declaration based solely on a European assessment document is UNKNOWN.",
+          "evidenceIds": ["e3", "e6"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8901699a91abd21595c31ecf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b0e81a3f5c756883303ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda and amending acts to Regulation (EU) 2024/3110, and any implementing act under Article 5(8) or 6(1): not in the archive."
+      ],
+      "notes": "Articles 13(1), 14, 15(1), 95(9) and 96 support every claim, both subparagraphs of 15(1) included. Negative scenario: a custom-made product that meets all Article 14(a) conditions may go without a declaration. Both earlier MAJOR findings (conformity statement, family-specific start) are resolved. Earlier findings and the improvement were read only after my own reading.",
+      "attestation": {
+        "propositionSha256": "9004489dda4de9bc8720b48638bb1b675abf6f3e43f692aba648bcf432f8aef6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005",
+      "inputSha256": "cbd637db699324f0a258410cb308e5a9e10e0ef90a9e415595b998c43bba1b42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The cited passages support the text, but four quotations stop before the part that is stated: e4 before points (a) to (c) on capacity, quantity and GWP, e9 before the purpose of use, e10 before the sentence that the safety rules are named on the label, and e12 before the specific location and the sources of the rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend the quotations from the same passages.",
+          "evidenceIds": ["e4", "e9", "e10", "e12"],
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Implementing Regulation (EU) 2026/2486 could exempt equipment that footnote (1) brings under point 9(b). It is not archived, so its effect stays unknown. The record says so and does not present the prohibition as free of exemptions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Acquire the act and review the exceptions again."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-010a59e2abf22e1aefe376c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140fd374db944886d9764c84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914440b6dda2ae9adfd58536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c29188ad0368c69169cf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56118404186f6e72f43aa26b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417e7a7994f83a2f9fc73a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a5840cd3e622a298e83846",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-148573fc74f6737e62e4608b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8c5f27562e6df05f06534a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78c1685ac2239c6e6427d12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e518f234a01eae22fa00e0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f763ed612c1144db7bea341e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Commission Implementing Regulation (EU) 2026/2486: not in the archive, only listed for acquisition.",
+        "Authentic Official Journal text of Regulation (EU) 2024/573 and later amendments: only the informational consolidation of 20 February 2024 with corrigenda C1 to C3 was read."
+      ],
+      "notes": "Article 11(1), (2) and (5), Article 3(6), (7), (20), (21), (39) and (42), Article 12(2) and (15), Article 13(19) and (20), and Annex IV points 8 and 9 with footnote (1) were read. Boundaries (up to and including 12 kW, GWP 150 or more), date and exceptions match. Negative scenario: an air-to-water split system of 14 kW falls outside point 9(b). The earlier MAJOR finding on footnote (1) is resolved as an open reading; those on Article 11 are resolved, and the unread act is bounded. Earlier findings and the improvement were read only after my own reading.",
+      "attestation": {
+        "propositionSha256": "cbd637db699324f0a258410cb308e5a9e10e0ef90a9e415595b998c43bba1b42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b69d8a60-91d3-4c56-bbcd-4b8ee50f6d41",
+      "inputSha256": "9d19b4a3e3b9232d4ec33fd1c6c9faef35b310360dd04fe54651f9dbd053ab55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Appendix 7 point 3.3 is a further case with a notice: articles taken out of plastic or similar packaging and marketed separately unpackaged need a notice with each unit. The record gives only the notice of point 4. The minimum size is not affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention point 3.3 as an exception or in the limitations.",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0af1664dffb62965cb24ed4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11d6848d4380a24be99c45ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc4fce08dfd655b32bbd7ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25c2ae73cf1bf74c7f0de471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0bbf8f74fd1c0b2606ad83a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d42c3879418cbfc643f090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72b6beb7119c954917e072f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-539a17e2a2a472051f5a97a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1907/2006 and its amending acts: only the informational consolidation of 22 June 2026 was read.",
+        "Belgian rules on marketing articles that contain asbestos: not checked."
+      ],
+      "notes": "Appendix 7 points 1 to 7 and entry 6 points 1 to 3 were read. Size, model, condition and exceptions are supported, and the record gives no permission to market asbestos. Negative scenario: a part too small to carry a label needs none under point 2(b). The earlier MAJOR finding (scope of the action) is resolved. Earlier findings and the improvement were read only after my own reading.",
+      "attestation": {
+        "propositionSha256": "9d19b4a3e3b9232d4ec33fd1c6c9faef35b310360dd04fe54651f9dbd053ab55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
+      "inputSha256": "1a0ceaf1c0be512385ae563c97f4d126075b0fbff39fd683fa3ce6fa1b7910f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932661a36c657c87d0cd444c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53a46caedf7d5db92c1c4d9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, delegated and implementing acts and later amendments: only the informational consolidation of 20 November 2024 with corrigenda C1 and C2 was read."
+      ],
+      "notes": "Annex I part II point 8, Article 3(13), Article 13(8) to (10), Article 69 and Article 71 support every claim. The agreement clause qualifies only 'kosteloos'. Article 13(10) relaxes point 2, not point 8. Negative scenario: a product placed on the market in 2026 and not substantially modified from 11 December 2027 is outside the requirement. The earlier MAJOR finding (reach of the exception) is resolved. Earlier findings and the improvement were read only after my own reading.",
+      "attestation": {
+        "propositionSha256": "1a0ceaf1c0be512385ae563c97f4d126075b0fbff39fd683fa3ce6fa1b7910f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-bf284f5c-2b18-45f1-bf56-000000000001",
+      "inputSha256": "a9c5ee17e5772bc69ded51c769692c7114e903fa1bce738dcf89832f96fb0b2a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Article 29(1) and (2) allow label elements to be given differently or reduced for small or awkward packaging under Annex I section 1.5. The record does not mention this and warns that empty arrays do not establish absence of exceptions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally name Article 29 in the limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f20964fac466c180cf8beac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4858eb448e92a5557dd8b977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0820b479ce8cfc03bd5bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0f41771cba642cd320a7318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42af2978fd14645258f6be37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e8b133d626665d0406ae3b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cd2a31e9b52b3136954791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96e06a8aeaa6bdf07a449d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cae4502e68066d33c1d5a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258151f0bea1dd32bd5e8320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b3ae4700b06d86d9453d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc5fee5e8938c8fafc83f917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a56ff8fe43e2b4a656e3d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7335a09750685a3b206c495c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8aedc3091adc5e3fb52947f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa26902f8ad12e68300d6829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98d75ac565ee3794e32b435b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ada545e75ab6959d61d9e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe3897055308980fe61eea9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2372e2f90b6ff4e88ff1d0c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6da3914aba2e8f2ef022249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7d606871564549a6b095a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be0633f716eaf9637aada202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-245c0898b0b47fbb345ce186",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d146310f1f6688d219cf0aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal texts of Regulation (EC) No 1272/2008 and its amending acts: only the informational consolidation of 1 July 2026 was read.",
+        "Annex I section 1.5 (small packaging): not read for this record."
+      ],
+      "notes": "The P371 entry and the combined entry in Annex IV and tables 2.13.2, 2.14.2 and 2.17.2 in Annex I give the same three classes and categories; a search of the archived text shows no other class for P371. Negative scenario: an oxidising liquid of category 2 gets P370 + P378, not P371. The earlier MAJOR finding (two classes missing) is resolved. Earlier findings and the improvement were read only after my own reading.",
+      "attestation": {
+        "propositionSha256": "a9c5ee17e5772bc69ded51c769692c7114e903fa1bce738dcf89832f96fb0b2a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9da5bb62f9ca8654e83c671d2e3c5bf8f92c802e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9da5bb62f9ca8654e83c671d2e3c5bf8f92c802e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.0
+    }
+  ],
+  "notes": "Final review of corrected revisions. blind is false: improvement notes are in the records and earlier findings, including an earlier final review of each digest, were read after my own reading and before submission."
+}
