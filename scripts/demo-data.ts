@@ -2778,7 +2778,8 @@ async function lendingNote(): Promise<number> {
  * the public demo shows them in use. The office also recorded, on its social secretariat's advice,
  * that it counts the notice days of economic unemployment from Monday to Friday (ADR 0064
  * amendment), so the economic-unemployment page shows that count as the company's own value next
- * to the RVA's; a new installation has no count recorded and shows both as unknown.
+ * to the RVA's; a new installation has no count recorded and shows both as unknown. The sick-pay
+ * refund names an invented compensation office (BC50).
  */
 async function companyChoices(): Promise<{
   withholdingEvidence: string;
@@ -2839,8 +2840,76 @@ async function companyChoices(): Promise<{
     regionalWalloonWaste: true,
     regionalFinds: true,
     regionalEnergyPapers: true,
+    // The refund page (BC50), part-time work (BC55) and team work on site (BC51); all empty or off
+    // in a new installation (ADRs 0123 to 0125).
+    sickPaySize: 'below-20',
+    sickPaySizeOn: `${today.slice(0, 4)}-01-01`,
+    sickPayOffice: text.sickPayOffice,
+    sickPayOfficeUrl: 'https://pvd.example.invalid/',
+    sickPaySender: 'company',
+    partTime: true,
+    teamWork: true,
     version: 0,
   });
+}
+
+/**
+ * The Gent worker works part-time on a variable schedule (BC55, ADR 0124). The office published
+ * the coming days today and changed next Thursday afterwards, so his page shows late notice.
+ */
+async function partTimeWork(): Promise<boolean> {
+  const { engagements } = await api<{
+    engagements: { engagementId: string; workerId: string; version: number }[];
+  }>('admin', 'GET', `/part-time?from=${thisMonday}&to=${addDays(thisMonday, 13)}`);
+  const mine = engagements.find((engagement) => engagement.workerId === workerOf('e5'));
+  if (mine === undefined) throw new Error('e5 has no engagement with the company');
+  await api('admin', 'PUT', `/engagements/${mine.engagementId}/part-time`, {
+    version: mine.version,
+    schedule: 'variable',
+    weeklyMinutes: 32 * 60,
+    referenceMonths: 3,
+  });
+  const { planned } = await api<{ planned: { versions: unknown[] }[] }>(
+    'admin',
+    'GET',
+    `/part-time?from=${thisMonday}&to=${addDays(thisMonday, 13)}`,
+  );
+  return planned.some((day) => day.versions.length === 2);
+}
+
+/**
+ * Team work the office confirmed (BC51, ADR 0125): the two at the house worked on the roof together
+ * on one day of an approved week and on separate tasks on another. The other days stay open.
+ */
+async function teamWork(): Promise<number> {
+  const pair = [workerOf('e1'), workerOf('e2')];
+  const from = weeks[0] ?? thisMonday;
+  const days = new Map<string, Map<string, number>>();
+  for (const month of [...new Set([from.slice(0, 7), addDays(twoWeeksAgo, -1).slice(0, 7)])]) {
+    const { sessions } = await api<{
+      sessions: { workerId: string; date: string; worksiteId: string | null; minutes: number }[];
+    }>('admin', 'GET', `/payroll/team-work?month=${month}`);
+    for (const { workerId, date, worksiteId, minutes } of sessions) {
+      if (worksiteId !== siteIds.bruges || !pair.includes(workerId)) continue;
+      const members = days.get(date) ?? new Map<string, number>();
+      members.set(workerId, (members.get(workerId) ?? 0) + minutes);
+      days.set(date, members);
+    }
+  }
+  const both = [...days]
+    .filter(([, members]) => members.size === 2)
+    .sort()
+    .slice(-2);
+  for (const [index, [date, members]] of both.entries())
+    await api('admin', 'POST', '/payroll/team-work', {
+      id: randomUUID(),
+      worksiteId: siteIds.bruges,
+      date,
+      outcome: index === 0 ? 'team' : 'separate',
+      task: index === 0 ? text.teamTask : null,
+      members: [...members].map(([workerId, minutes]) => ({ workerId, minutes })),
+    });
+  return both.length;
 }
 
 /**
@@ -4524,6 +4593,8 @@ const DATE_COLUMNS = new Set([
   'trip_date',
   // Daily travel (BC35).
   'travel_date',
+  // The size class for the sick-pay refund (BC50).
+  'sick_pay_size_on',
   // Collective agreements the company adds (BC30).
   'concluded_on',
   'notice_on',
@@ -4848,6 +4919,8 @@ async function main(): Promise<void> {
     const paid = await counterpartyPayments();
     const received = await supplierInvoices();
     const choices = await companyChoices();
+    const partTimeLate = await partTimeWork();
+    const teamDays = await teamWork();
     const firstAiders = await firstAidCard();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(
@@ -5228,6 +5301,8 @@ async function main(): Promise<void> {
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['an accident to declare and one with first aid only', accidents === 2],
+      ['a part-time shift announced late', partTimeLate],
+      ['one day of team work and one of separate tasks confirmed', teamDays === 2],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.

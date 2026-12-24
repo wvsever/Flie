@@ -203,6 +203,10 @@ export interface DemoText {
   readonly companyAgreement: string;
   readonly gutters: string;
   /** The lines of the town hall's claims (BC25). */
+  /** The invented compensation office of the sick-pay refund page (BC50). */
+  readonly sickPayOffice: string;
+  /** What the two at the house did together (BC51). */
+  readonly teamTask: string;
   readonly claimLines: {
     readonly gutter: string;
     readonly scaffold: string;
@@ -532,6 +536,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     town: 'Gemeente Voorbeeld (demo)',
     preventionService: 'Externe preventiedienst Voorbeeld (demo)',
     companyAgreement: 'Eigen cao over het gereedschap van arbeiders (demo)',
+    sickPayOffice: 'Vereveningsdienst Voorbeeld (demo)',
+    teamTask: 'Samen de dakgoot vernieuwd',
     claimLines: {
       gutter: 'Zinken dakgoot plaatsen',
       scaffold: 'Steiger plaatsen en verwijderen',
@@ -783,6 +789,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     town: 'Commune d’Exemple (démo)',
     preventionService: 'Service externe de prévention Exemple (démo)',
     companyAgreement: 'Convention d’entreprise sur l’outillage des ouvriers (démo)',
+    sickPayOffice: 'Service de péréquation Exemple (démo)',
+    teamTask: 'Remplacé ensemble la gouttière',
     claimLines: {
       gutter: 'Pose de gouttières en zinc',
       scaffold: 'Montage et démontage de l’échafaudage',

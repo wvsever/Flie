@@ -148,7 +148,7 @@ describe('company choices', () => {
       ['sickPayOffice', 'x'.repeat(121)],
       ['sickPayOfficeUrl', 'http://office.example.invalid'],
       ['sickPayOfficeUrl', 'javascript:alert(1)'],
-      ['sickPayOfficeUrl', 'https://user:secret@office.example.invalid'],
+      ['sickPayOfficeUrl', 'https://user@office.example.invalid'],
       ['sickPaySender', 'agency'],
       ['partTime', 1],
       ['partTimeNoticeDays', 2],

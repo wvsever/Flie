@@ -2978,6 +2978,94 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /engagements/{id}/part-time:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: setEngagementPartTime
+      summary: Records what a part-time contract says, or clears it (administrators, BC55).
+      description: >-
+        Against the version read (409 stale-version); a repeat of the same request answers the stored value. A new
+        value is refused with 409 choice-off while the choice partTime is off, and with 409 other-employer for an
+        engagement with another company. A schedule of null clears the terms and always works. Audited as
+        engagement.part-time.set, without the hours. Refuses no plan (ADR 0124).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, schedule]
+              properties:
+                version: { type: integer, minimum: 1 }
+                schedule: { type: [string, 'null'], enum: [fixed, variable, null] }
+                weeklyMinutes: { type: integer, minimum: 1, maximum: 2400 }
+                referenceMonths:
+                  type: [integer, 'null']
+                  minimum: 1
+                  maximum: 12
+                  description: For a variable schedule only; the months over which the hours are reached on average.
+      responses:
+        '200':
+          description: The terms as stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [engagementId, terms, version]
+                properties:
+                  engagementId: { type: string, format: uuid }
+                  terms:
+                    oneOf:
+                      - $ref: '#/components/schemas/PartTimeTerms'
+                      - type: 'null'
+                  version: { type: integer }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /part-time:
+    get:
+      operationId: readPartTime
+      summary: Part-time engagements and how their published plan came about (administrators, BC55).
+      description: >-
+        At most 62 days. Empty with enabled false while the choice partTime is off. The browser works out the last day
+        to give notice and what was published or changed later. Advice only.
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: The period.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PartTimeOverview' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /part-time/records:
+    get:
+      operationId: readPartTimeRecords
+      summary: One part-time worker's recorded time and how each entry came in (administrators, BC55).
+      description: >-
+        At most 31 days, and only for a worker with part-time terms in the period (404 otherwise); 409 choice-off
+        while the choice is off.
+      parameters:
+        - { name: workerId, in: query, required: true, schema: { type: string, format: uuid } }
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: The sessions that started in the period.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PartTimeRecords' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worker-categories:
     get:
       operationId: listWorkerCategories
@@ -8373,6 +8461,69 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /payroll/team-work:
+    get:
+      operationId: readTeamWork
+      summary: One month's sessions of approved weeks and the team work confirmed (administrators, BC51).
+      description: >-
+        For the wage-tax exemption for teams on site (Income Tax Code 1992, art. 275/5, § 5; ADR 0125). Empty with
+        enabled false until the company switches the choice teamWork on. The browser suggests who overlapped, adds up
+        the confirmed hours and builds the draft list; being on a site together is never counted by itself. No pay,
+        tax or amount.
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$' }
+      responses:
+        '200':
+          description: The month.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TeamWorkMonth' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: confirmTeamWork
+      summary: Record what the office says about one team on one day (administrators, BC51).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, other content is 409 mutation-reused.
+        Refused with 409 choice-off while the choice is off and 409 week-not-approved for a member whose week is not
+        approved; with 422 for a member without time at the site that day (no-time) or with more minutes than worked
+        there over all teams (more-than-worked). Audited as team-work.confirm with the site, the day and the number of
+        members, without names.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TeamWorkInput' }
+      responses:
+        '200':
+          description: A replay of the same confirmation.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TeamWorkDay' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TeamWorkDay' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /payroll/team-work/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeTeamWork
+      summary: Remove a confirmation, also while the choice is off (administrators, BC51).
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /payroll/week:
     get:
       operationId: payrollWeek
@@ -13293,6 +13444,227 @@ components:
         reference: { type: [string, 'null'] }
         issuer: { type: [string, 'null'], description: The company or body that issued it. }
         issuedOn: { type: [string, 'null'], format: date }
+    PartTimeTerms:
+      type: object
+      required: [schedule, weeklyMinutes, referenceMonths]
+      properties:
+        schedule: { type: string, enum: [fixed, variable] }
+        weeklyMinutes: { type: integer, minimum: 1, maximum: 2400 }
+        referenceMonths: { type: [integer, 'null'], minimum: 1, maximum: 12 }
+    PartTimeOverview:
+      type: object
+      required:
+        [
+          enabled,
+          noticeDays,
+          agreement,
+          appNotice,
+          timeZone,
+          engagements,
+          planned,
+          historyComplete,
+          daysOff,
+        ]
+      properties:
+        enabled: { type: boolean }
+        noticeDays: { type: integer }
+        agreement: { type: [string, 'null'] }
+        appNotice: { type: [string, 'null'], enum: ['yes', 'no', null] }
+        timeZone: { type: string }
+        engagements:
+          type: array
+          description: The company's own engagements in the period, by worker's name.
+          items:
+            type: object
+            required:
+              [engagementId, workerId, workerName, employerName, startsOn, endsOn, terms, version]
+            properties:
+              engagementId: { type: string, format: uuid }
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              employerName: { type: string }
+              startsOn: { type: string, format: date }
+              endsOn: { type: [string, 'null'], format: date }
+              terms:
+                description: Null for full-time work, or while not recorded.
+                oneOf:
+                  - $ref: '#/components/schemas/PartTimeTerms'
+                  - type: 'null'
+              version: { type: integer }
+        planned:
+          type: array
+          items:
+            type: object
+            required: [workerId, date, versions]
+            properties:
+              workerId: { type: string, format: uuid }
+              date: { type: string, format: date }
+              versions:
+                type: array
+                description: Oldest first; only the publications that changed the day's hours or site.
+                items:
+                  type: object
+                  required: [publishedAt, shifts]
+                  properties:
+                    publishedAt: { type: string, format: date-time }
+                    shifts:
+                      type: array
+                      items:
+                        type: object
+                        required: [startsAt, endsAt, worksiteId]
+                        properties:
+                          startsAt: { type: string }
+                          endsAt: { type: string }
+                          worksiteId: { type: string, format: uuid }
+        historyComplete:
+          type: boolean
+          description: False when an older published plan was deleted, so a first publication may be missing.
+        daysOff:
+          type: array
+          items:
+            type: object
+            required: [startsOn, endsOn]
+            properties:
+              startsOn: { type: string, format: date }
+              endsOn: { type: string, format: date }
+    PartTimeRecords:
+      type: object
+      required: [workerId, sessions, voided]
+      properties:
+        workerId: { type: string, format: uuid }
+        sessions:
+          type: array
+          items:
+            type: object
+            required: [date, startedAt, endedAt, workedMs, breakMs, worksiteId, events]
+            properties:
+              date: { type: string, format: date }
+              startedAt: { type: string, format: date-time }
+              endedAt: { type: [string, 'null'], format: date-time }
+              workedMs: { type: integer }
+              breakMs: { type: integer }
+              worksiteId: { type: [string, 'null'], format: uuid }
+              events:
+                type: array
+                items:
+                  type: object
+                  required: [type, occurredAt, receivedAt, origin]
+                  properties:
+                    type: { type: string, enum: [start, break, resume, stop] }
+                    occurredAt: { type: string, format: date-time }
+                    receivedAt: { type: string, format: date-time }
+                    origin:
+                      type: string
+                      enum: [live, later, correction]
+                      description: >-
+                        live, received within five minutes; later, received afterwards; correction, added by a
+                        reviewer.
+        voided:
+          type: integer
+          description: Entries a reviewer took out.
+    TeamWorkInput:
+      type: object
+      required: [id, worksiteId, date, outcome, members]
+      properties:
+        id: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        outcome:
+          type: string
+          enum: [team, separate, unsure]
+          description: Only team counts. Task and partner are kept for a team only.
+        task:
+          type: [string, 'null']
+          maxLength: 200
+          description: What the team did together; required for a team.
+        partner:
+          type: [string, 'null']
+          enum: [manager, subcontractor, null]
+          description: Someone in the team without hours in Flie. A team of one member needs one.
+        members:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            type: object
+            required: [workerId, minutes]
+            properties:
+              workerId: { type: string, format: uuid }
+              minutes: { type: integer, minimum: 1, maximum: 1440 }
+              learner:
+                type: boolean
+                default: false
+                description: A student or a learner in alternating training, who does not make the two.
+    TeamWorkDay:
+      allOf:
+        - $ref: '#/components/schemas/TeamWorkInput'
+        - type: object
+          required: [confirmedAt, confirmedByName]
+          properties:
+            confirmedAt: { type: string, format: date-time }
+            confirmedByName: { type: string }
+    TeamWorkMonth:
+      type: object
+      required: [month, enabled, timeZone, sessions, people, days, sites, waiting]
+      properties:
+        month: { type: string }
+        enabled: { type: boolean }
+        timeZone: { type: string }
+        sessions:
+          type: array
+          description: Sessions of approved weeks, on the local day they started.
+          items:
+            type: object
+            required: [workerId, date, worksiteId, startedAt, endedAt, minutes]
+            properties:
+              workerId: { type: string, format: uuid }
+              date: { type: string, format: date }
+              worksiteId: { type: [string, 'null'], format: uuid }
+              startedAt: { type: string, format: date-time }
+              endedAt: { type: string, format: date-time }
+              minutes: { type: integer }
+        people:
+          type: array
+          items:
+            type: object
+            required: [workerId, workerName, employer, startsOn, endsOn]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              employer: { type: [string, 'null'], enum: [own, agency, other, null] }
+              startsOn: { type: string, format: date }
+              endsOn: { type: [string, 'null'], format: date }
+        days: { type: array, items: { $ref: '#/components/schemas/TeamWorkDay' } }
+        sites:
+          type: array
+          items:
+            type: object
+            required: [worksiteId, label, declarations, notRequired]
+            properties:
+              worksiteId: { type: string, format: uuid }
+              label: { type: string }
+              declarations:
+                type: array
+                items:
+                  type: object
+                  required: [reference, startsOn, endsOn]
+                  properties:
+                    reference: { type: string }
+                    startsOn: { type: string, format: date }
+                    endsOn: { type: [string, 'null'], format: date }
+              notRequired:
+                type: array
+                items: { type: string }
+                description: Why the company's contract on the site's project needs no declaration, as recorded.
+        waiting:
+          type: array
+          description: Minutes in weeks that are not approved, which the list leaves out.
+          items:
+            type: object
+            required: [workerId, minutes]
+            properties:
+              workerId: { type: string, format: uuid }
+              minutes: { type: integer }
     TravelDay:
       type: object
       required: [id, workerId, date, role, kilometres]
