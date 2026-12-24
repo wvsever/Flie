@@ -1,0 +1,438 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-96108d70716b1774064e17a9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4d9d48529667849e6af19d5f70baf5616283d6ae",
+  "startedAt": "2026-12-24T19:05:37Z",
+  "completedAt": "2026-12-24T19:17:37Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-33d30d1c-1af4-4f11-8643-afda8253d24f",
+    "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+    "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-33d30d1c-1af4-4f11-8643-afda8253d24f",
+      "inputSha256": "de8f47c29915bc47de79313b2abdf67289880da43b2836daebfad8b16f877cb6",
+      "outputSha256": "9348ae0885c313aed7948b3be983cdff810571865e016022fa95b37ba5232f69",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines three independently amendable obligations from three different sections of chapter X: the advance A31 sign at 50 m (art. 51, signalling before the works), the annex 4 barrier with a lamp (art. 52, signalling at the start) and the corridor with its side marking (art. 53, side signalling). The corpus records the matching sections for categories 2 and 3 and art. 54 separately.",
+          "proposedCorrection": "Split into three records (art. 51; art. 52; art. 53), keep this one as SPLIT with successor edges, and keep the category 4 DEPENDS_ON edge on each.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the text supports rev-b over rev-a's CORRECT disposition. Arts. 51, 52 and 53 stand in three sections of chapter X (the archived text closes art. 51 with the heading 'Afdeling 2. - Signalisatie aan het begin van het werk' and art. 52 with 'Afdeling 3. - Zijdelingse signalisatie') and each lays down its own duty: the A31 at 50 m (art. 51), the annex 4 device with at least one lamp (art. 52) and the corridor with its side marking (art. 53). Split into lk-2106ad91-8f4f-4b6e-8dc9-3c9d27f41c09 (art. 51), lk-25d75bdd-73b2-418a-8874-401c155b92a2 (art. 52) and lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659 (art. 53); each keeps the category 4 DEPENDS_ON edge and carries SPLIT_FROM; the original is marked SPLIT with successorIds.",
+          "resolutionEvidence": [
+            "p-be8dd1174233b80ad0bd0a5a",
+            "p-0872781f185ddbad4e2107b9",
+            "p-9ea844d37269a374b97995ea"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e4"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 53, third paragraph, of the archived text also requires that the side marking separating pedestrians, cyclists and moped riders from the other road users is placed and lit with type II means of annex 2 ('De zijdelingse afbakening die het verkeer van de voetgangers, de fietsers en de bestuurders van tweewielige bromfietsen scheidt van dat van de andere weggebruikers, wordt aangebracht en verlicht door middel van de middelen van type II bedoeld in bijlage 2.'). The record lists the other duties of arts. 51 to 53 but omits this one, and no other record states it, so a user following the record would leave out a mandatory separation.",
+          "proposedCorrection": "Add an evidence quote of art. 53, third paragraph, and a condition or action element: the separation from other road users is placed and lit with type II means of annex 2; mention it in the title.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the archived art. 53, third sentence, reads 'De zijdelingse afbakening die het verkeer van de voetgangers, de fietsers en de bestuurders van tweewielige bromfietsen scheidt van dat van de andere weggebruikers, wordt aangebracht en verlicht door middel van de middelen van type II bedoeld in bijlage 2.' The art. 53 successor lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659 quotes it (e3) and states it in its title, action and conditions.",
+          "resolutionEvidence": ["p-9ea844d37269a374b97995ea"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 53, third paragraph, also requires that the side marking separating pedestrians, cyclists and moped riders from other road users be placed and lit using type II devices of annex 2. The record leaves this out without a limitation, but it records the level-difference rules of the same article.",
+          "proposedCorrection": "In the art. 53 successor, add the type II separation marking that must be placed and lit, quoting art. 53, third paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the archived art. 53, third sentence, reads 'De zijdelingse afbakening die het verkeer van de voetgangers, de fietsers en de bestuurders van tweewielige bromfietsen scheidt van dat van de andere weggebruikers, wordt aangebracht en verlicht door middel van de middelen van type II bedoeld in bijlage 2.' The art. 53 successor lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659 quotes it (e3) and states it in its title, action and conditions.",
+          "resolutionEvidence": ["p-9ea844d37269a374b97995ea"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-b f3] The words '(at least 1 m)' in the title read as a general minimum. Art. 53 requires the same width as the interrupted path and allows a reduction to 1 m only where the layout does not permit that width.",
+          "proposedCorrection": "Word it as 'as wide as the interrupted path, reducible to 1 m where the layout does not allow that'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 53 requires a corridor 'met dezelfde breedte als het onderbroken pad' and allows 'Wanneer dit vanwege de configuratie van de plaatsgesteldheid niet mogelijk is' a reduction to 1 m. The title and quantity of lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659 now say 'as wide as the interrupted path (reducible to 1 m where the layout does not allow that)'.",
+          "resolutionEvidence": ["p-9ea844d37269a374b97995ea"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0369eace5c5d6223d7b7cccd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be8dd1174233b80ad0bd0a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0872781f185ddbad4e2107b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea844d37269a374b97995ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27fe2d53e57eb810eafce51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021, pp. 13101 ff.): images not included in the archived copy"
+      ],
+      "successorIds": [
+        "lk-2106ad91-8f4f-4b6e-8dc9-3c9d27f41c09",
+        "lk-25d75bdd-73b2-418a-8874-401c155b92a2",
+        "lk-e8a28eb1-f8c8-40ea-a14b-9eca9da75659"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 3 atomic successors with SPLIT_FROM edges after reading arts. 50 to 55 of the archived Dutch consolidation. Unassigned records with typed edges to the split original, not edited: lk-6ba45adc-d2ba-4d47-8bb9-443977e04b71 (DEPENDS_ON, art. 54), lk-c5fda31b-2719-4cd2-a402-5d1e183d9747 (DEPENDS_ON, art. 55) and lk-6cac5643-9e2c-45fd-a070-022b27ad31f1 (EXCEPTION_TO, art. 61, waiving the lighting of arts. 52 and 53); graph reports them as DEPENDENCY_ON_INACTIVE warnings and they should be retargeted to the successors in their own packages."
+    },
+    {
+      "propositionId": "lk-3664a722-4364-4dd6-92d4-913fe2d04ba8",
+      "inputSha256": "41f9fa76b5af5dc00bf34295d96c9cf41246c48c7484a891aa4c2400f5995f63",
+      "outputSha256": "50d7e3ee2c3d7579b0e53eca0ba7058ae8dd3d0f09f60ad46d645a9119bcb20f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-a f1] The quantities state that the A31 sign on the signalling vehicle has a side of at least 0.70 m, but art. 68, § 1, sixth and seventh paragraphs, let that A31 be reduced to 0.40 m where a vehicle-mounted type IV FLR device replaces the type III device ('In dat geval mag het signaal A31 op het voertuig worden verkleind tot 0,40 m') and where, at 50 km/h or less, a D1 sign replaces the FLR device ('In dit geval kan op het voertuig het signaal A31 worden verkleind tot 0,40 m'). The record records both replacements as exceptions but presents the 0.70 m minimum as unconditional.",
+          "proposedCorrection": "Quote both reduction sentences and add to the two replacement exceptions (and to the quantities) that the A31 on the vehicle may then be reduced to 0.40 m.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 68, § 1, says after the type IV replacement 'In dat geval mag het signaal A31 op het voertuig worden verkleind tot 0,40 m.' and after the D1 replacement 'In dit geval kan op het voertuig het signaal A31 worden verkleind tot 0,40 m.' Both sentences are quoted (e11, e12) and added to the two replacement exceptions, the quantity and the title.",
+          "resolutionEvidence": ["p-825b96195398292e33b87c4b"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 68, § 1, second and third paragraphs, which the title and action cover ('the vehicle carries red-white stripes front and rear'), also require the stripes to meet at least retroreflection class RA1 of NBN EN 12899-1 or equivalent, and, where the vehicle cannot carry at least 1.00 m2 of stripes or the stripes are less than 0.50 m high, a striped board at least 0.50 m high and about as wide as the vehicle fixed to it. These mandatory elements are omitted and are not recorded elsewhere; art. 8, § 3, also makes the stripes retroreflective.",
+          "proposedCorrection": "Add evidence and conditions/quantities for the RA1 retroreflection class and the striped board of at least 0.50 m high; optionally note the LED screen option (NBN EN 12966) for the FLR device.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 68, § 1, second and third sentences, require 'De retroreflectie van die strepen moet tenminste voldoen aan de klasse RA1 van de norm NBN EN 12899-1 of gelijkwaardig.' and, where the vehicle cannot carry at least 1,00 m2 of stripes or the stripes are less than 0,50 m high, a striped board at least 0,50 m high and about as wide as the vehicle. Quoted as e10 and e14 and added as conditions, in the quantity, the action and the title.",
+          "resolutionEvidence": ["p-825b96195398292e33b87c4b", "p-c5981c65423195e56c3c9277"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 68, § 1, second and third paragraphs set binding requirements on the same stripes that the record leaves out: retroreflection of at least class RA1 of NBN EN 12899-1 or equivalent, and a striped board at least 0.50 m high and about as wide as the vehicle where the vehicle cannot carry 1.00 m2 of stripes or the stripes are less than 0.50 m high. No other record in propositions/ covers art. 68, § 1, so a user would miss these duties.",
+          "proposedCorrection": "Add the RA1 class and the striped-board rule (quoting the second and third paragraphs) to the quantities and conditions, or split them into their own record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 68, § 1, second and third sentences, require 'De retroreflectie van die strepen moet tenminste voldoen aan de klasse RA1 van de norm NBN EN 12899-1 of gelijkwaardig.' and, where the vehicle cannot carry at least 1,00 m2 of stripes or the stripes are less than 0,50 m high, a striped board at least 0,50 m high and about as wide as the vehicle. Quoted as e10 and e14 and added as conditions, in the quantity, the action and the title.",
+          "resolutionEvidence": ["p-825b96195398292e33b87c4b"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "explanation": "[Opus claude-w25-rev-b f2] Several alternatives in the same paragraph are missing: with a type IV FLR, or the D1 replacement at 50 km/h or less, the A31 may be reduced to 0.40 m; an LED screen to NBN EN 12966 may be used; and the art. 64 amber lights are not mandatory when an FLR or LED screen is used. The A31 quantity of at least 0.70 m is therefore stated without its reduction.",
+          "proposedCorrection": "Add the 0.40 m reduction, the LED-screen option and the release from the amber lights as exceptions.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the 0.40 m reduction is handled as in the MAJOR finding (e11, e12); the LED screen option ('Een LED-scherm conform NBN EN 12966 of gelijkwaardig mag worden gebruikt, de bepalingen van artikel 8, § 1, van dit besluit en die van artikel 65.3 van de Wegcode zijn van toepassing.') is added as an exception (e13); the release from the art. 64 amber lights ('Indien een FLR-inrichting of een LED-scherm wordt gebruikt, zijn de in artikel 64 bedoelde oranjegele knipperlichten op het voertuig niet verplicht') is already recorded in lk-dafb1fd5-7eda-4f91-abaa-4e54a2069538 and is now named in a limitation instead of duplicated.",
+          "resolutionEvidence": ["p-825b96195398292e33b87c4b", "p-daccf0cb7e2657db9916762f"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-b f3] The title says 'on, or less than 0.50 m from' the carriageway. Art. 68 covers works wholly or partly on the carriageway or cycle path; works outside the carriageway within 0.50 m of its edge fall under art. 69, which applies art. 68 by speed limit.",
+          "proposedCorrection": "Use the wording of the article and mention art. 69 in a limitation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; § 1 opens 'Tijdens de werken van 6e categorie uitgevoerd geheel of gedeeltelijk op de rijbaan of op het fietspad', and section 3 ('Werken van 6e categorie uitgevoerd buiten de rijbaan en op minder dan 0,50 m van de rand ervan') holds art. 69, which applies art. 68 according to the speed limit. The title now uses the article's wording ('wholly or partly on the carriageway or cycle path') and a limitation names art. 69 and the unclear extra words 'en op minder dan 0,50 m van de rand ervan'.",
+          "resolutionEvidence": ["p-825b96195398292e33b87c4b", "p-061b8a5dd8cc7c107e90a36c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-948ba31ead883ce38531bb42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825b96195398292e33b87c4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-061b8a5dd8cc7c107e90a36c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daccf0cb7e2657db9916762f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5981c65423195e56c3c9277",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b1778c04-481f-49fe-b21e-37a4181deeff": "f3b3a546971f53b73b983575f3241945e5abc8492493b1d66a26802ed6e1b681"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the 2020 decree: not archived; earlier wording not compared",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021, pp. 13101 ff.): images not included in the archived copy"
+      ],
+      "notes": "LR5 improvement 2026-12-24: read art. 68 in full with arts. 8, 64 and 69 of the archived Dutch consolidation."
+    },
+    {
+      "propositionId": "lk-573d05ae-19e4-4d39-8bdb-321d0451a3cd",
+      "inputSha256": "69742a3234074c70603a452a518a396c5c73b134cd35db85cdaffbd5d0adc19c",
+      "outputSha256": "f6b932261e77eaed195725e1e48dd99d4d0ac7db9d0b103d27ac25c5478b9db6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "evidenceIds": ["e1", "e4"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 27, § 2, 1°, requires, where the works narrow the carriageway, the A31 and D1 signs at the reference point of art. 5 in a type I frame device of annex 3, and the same paragraph requires guidance from the C39 sign (where the layout allows, or from a farther A31 with a distance plate) with type Ia.2 or Ib.2 beacons at most 5 m apart, one in three with an L8L or L8M yellow light. The title, action and quantities list the narrowing series without these mandatory elements, and no other record states them.",
+          "proposedCorrection": "Quote art. 27, § 2, 1°, and the guidance sentences, and add the A31 and D1 in a type I frame at the reference point and the guidance beacons to the action, quantities and title.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; art. 27, § 2, 1°, reads '1° de verkeersborden A31 en D1 worden in het in artikel 5, lid 1, bedoelde referentiepunt geplaatst in een in bijlage 3 bedoelde kaderinrichting van type I.' and the paragraph lays out guidance 'door de middelen van type Ia.2 ou Ib.2 bedoeld in bijlage 2', beacons 'maximum 5 m van elkaar verwijderd', one in three with an L8L or L8M light in yellow C1. Quoted (e12 to e14) and added to the title, action, conditions and quantity. The Dutch text starts the guidance 'vanaf dit verkeersbord' right after the C39 but under 'wat het eerste lid, 1°, betreft'; whether it starts at the C39 or at the A31 is recorded as unclear in a limitation rather than decided.",
+          "resolutionEvidence": ["p-64908e6d6c793104815fdcca", "p-cea5c47c8dd002e6772deb4d"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e5", "e6"],
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 27, § 2, second paragraph, adds that the 90 km/h C43 at 400 m is announced at 200 m by an identical sign with a distance plate ('op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord'), and the third paragraph places the 1,000 m A7 announcement in a type I frame device completed with an F81 sign. The record quotes the sentences around them but omits the announcing C43 and the frame/F81, so the sign series is incomplete.",
+          "proposedCorrection": "Add the announcing 90 km/h C43 at 200 m with distance plate (and the same placement ambiguity limitation used for arts. 19 and 35), and the type I frame with F81 for the A7 announcement.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the paragraph reads 'Wat het eerste lid, 2°, betreft, wordt het verkeersbord dat de snelheid beperkt tot 90 km/h, op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord.' and the A7 announcement at 1 000 m is made by an identical sign 'dat in een in bijlage 3 bedoelde kaderinrichting van type I wordt geplaatst, aangevuld met een F81-verkeersbord.' Both are quoted (e15, e16) and added, with a limitation that where the announcing C43 stands is not clear from the Dutch wording.",
+          "resolutionEvidence": ["p-64908e6d6c793104815fdcca"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-a f3] Unlike its sibling records, this record has no DEPENDS_ON links to the category definition (lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9), the hindrance definition (lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd) or the art. 5 reference point (lk-ad1b4ac6-c5e6-4481-94ce-0dfa0057dc64), all of which its distances and scope rely on.",
+          "proposedCorrection": "Add the three DEPENDS_ON relationships.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; § 1 concerns 'werken van 1e categorie op een autosnelweg met weinig verkeershinder' and § 2, 1°, uses 'het in artikel 5, lid 1, bedoelde referentiepunt'. Added DEPENDS_ON lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9 (category 1, e8), lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd (works that hardly hinder traffic, e8) and lk-ad1b4ac6-c5e6-4481-94ce-0dfa0057dc64 (reference point, e12).",
+          "resolutionEvidence": ["p-64908e6d6c793104815fdcca", "p-cea5c47c8dd002e6772deb4d"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e2", "e6"],
+          "explanation": "[Opus claude-w25-rev-b f1] The title and quantities present the art. 27, § 2, series as complete but leave out mandatory elements: the A31 and D1 at the reference point in a type I frame device (§ 2, 1°); the announcement of the 90 km/h C43 at 200 m by an identical sign with a distance plate (second paragraph); the F81 sign that goes with the A7 announcement at 1,000 m in a type I frame (third paragraph); and the guidance with Ia.2/Ib.2 beacons at most 5 m apart, one in three lit, starting from the C39 where the layout allows. No other record covers art. 27.",
+          "proposedCorrection": "Add the A31/D1 at the reference point, the C43 announcement at 200 m, the F81 with the A7 announcement and the guidance beacons, or split the guidance into its own record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; handled together with the rev-a findings: A31 and D1 in a type I frame at the reference point (e12), the 200 m C43 announcement (e15), the type I frame and F81 sign with the A7 announcement (e16) and the guidance beacons (e13, e14) are now in the title, action, conditions and quantity.",
+          "resolutionEvidence": ["p-64908e6d6c793104815fdcca"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 58 applies chapters IV and V to daytime-only category 5 works on motorways and roads above 90 km/h, with relaxations; this is not mentioned.",
+          "proposedCorrection": "Add a limitation that refers to art. 58 (lk-6d80fe57).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; a limitation now names art. 58 and lk-6d80fe57-c9f4-4382-8b25-6f02d8c1cc9a, which applies the signalling of chapters IV and V, with adjustments, to daytime-only category 5 works that hardly hinder traffic on motorways and roads above 90 km/h. Art. 58 reads 'De signalisatie bedoeld in de hoofdstukken 4 en 5 is van toepassing voor werken van 5e categorie overdag alleen op de autosnelwegen en op andere openbare wegen waar de maximum toegelaten snelheid hoger is dan 90 km/u, waarbij het verkeer weinig wordt gehinderd.', followed by 'Evenwel :' and four adjustments.",
+          "resolutionEvidence": ["p-066ca7623262c3f43c8e4ce6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f0564062b04625a8c7e15c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64908e6d6c793104815fdcca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28a2799318ac3073d4b6a988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50bf46de0b08edf3b68131b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c5255fe54fb54356153af5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6503517099f8168cf958f953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0a394e64a459594b089656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea5c47c8dd002e6772deb4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-625ec103339f71348ea040f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-066ca7623262c3f43c8e4ce6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f2d574c6-35f9-462d-9f56-69c7c93e64c9": "451bc95d9ae58c63576ceec2d4cf0adb25dda11a8f13dfc1b3fadd58d8c37247",
+        "lk-90595bc0-ce9f-4537-8988-3b90ec8b6cdd": "202dbc74e5b9aaac63cc01a34a2bf031ce156ebb17ae8d387edeab4ff49bc829",
+        "lk-ad1b4ac6-c5e6-4481-94ce-0dfa0057dc64": "5c0fb36ba99b1172b6c126d3d2516cb9db81ba673ef10dcce2377ed80ce02117"
+      },
+      "unreadSources": [
+        "French-language version of the Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020 is only the Dutch Justel consolidation; French text not archived)",
+        "Walloon government decree of 6 June 2024 (BWG 2024-06-06/35) amending the 2020 decree: not archived; earlier wording not compared",
+        "Annex drawings of the 2020 decree (Official Gazette 11 February 2021, pp. 13101 ff.): images not included in the archived copy"
+      ],
+      "notes": "LR5 improvement 2026-12-24: read art. 27 in full with arts. 5, 26, 28, 31 and 58 of the archived Dutch consolidation."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9758 propositions, worktree at main 4d9d48529667 with 3 changed and 3 new records; no diagnostics on them"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9758 records, 3979 edges, 0 errors, 0 dependency cycles, 40 warnings; 3 are DEPENDENCY_ON_INACTIVE on unassigned records pointing to the split original lk-33d30d1c"
+    },
+    {
+      "command": "Factory validate.proposition fr-101d51e7-5934-46c3-bf0c-f85f6adeb442 and validate.history fr-bdee9b0a-5688-413f-8997-544bf91ca4ad",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main cd1e933ff922, 0 errors; expectedDigests matched; history requires the 3 IMPROVEMENT chains given in the items; successors are new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-96108d70716b1774064e17a9, fence 2149 (scope improvement:lp-26c8ca65158a9375ac4a8bd2), routed by improvement.plan fr-e23e5ad4-46cf-400a-ad47-e3c68f48cb2a. Findings handled: every finding of INITIAL_REVIEW claude-w25-rev-a and claude-w25-rev-b on the three IMPROVE records; all resolved, none dismissed. Reviewer disagreement on lk-33d30d1c (CORRECT vs SPLIT) followed the SPLIT, which the section structure of chapter X supports. No ACTIVE duplicate of the successors found (only the original cites the art. 51 to 53 passages). No twin with the same defect verified."
+}
