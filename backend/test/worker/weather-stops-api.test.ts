@@ -18,6 +18,7 @@ const WORKER = {
 interface Stop {
   id: string;
   date: string;
+  kind: string;
   weather: string;
   stoppedAt: string;
   resumedAt: string | null;
@@ -35,12 +36,20 @@ interface Day {
   crew: { workerId: string; planned: unknown[] }[];
   stops: Stop[];
   canWrite: boolean;
+  absences: boolean;
 }
 
 const localDay = (offset = 0): string =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
     new Date(Date.now() + offset * 86_400_000),
   );
+const localDayOf = (iso: string): string =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(new Date(iso));
+const mondayOf = (day: string): string => {
+  const date = new Date(`${day}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  return date.toISOString().slice(0, 10);
+};
 const DAY = localDay(-1);
 const STOPPED = `${DAY}T09:00:00.000Z`;
 
@@ -238,5 +247,93 @@ describe('what the office reads', () => {
     );
     expect(week.weatherStops.map((stop) => stop.date)).toEqual([DAY]);
     expect(week.weatherListActivity).toBeNull();
+  });
+});
+
+describe('a whole day not worked, as the company chooses (ADR 0091 amendment)', () => {
+  const month = `/api/v1/weather-stops?from=${DAY}&to=${DAY}`;
+  let version = 0;
+  beforeEach(() => {
+    version = 0;
+  });
+  const choose = async (weatherAbsences: boolean): Promise<void> => {
+    const response = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        subcontractorCounting: 'every-level',
+        agencyAttendance: 'rsz-service',
+        withholdingYears: 7,
+        withholdingEvidence: 'optional',
+        invoiceArchive: false,
+        weatherAbsences,
+        version,
+      },
+    });
+    expect(response.status).toBe(200);
+    version += 1;
+  };
+  const absent = (kind: string): Record<string, unknown> =>
+    input({ kind, stoppedAt: undefined, workerIds: undefined });
+
+  it('is refused while the choice is off, and stores nothing', async () => {
+    const response = await record(sam, absent('told-not-to-come'));
+    expect(response.status).toBe(409);
+    expect(await json(response)).toMatchObject({ reason: 'choice-off' });
+    expect(await json<Day>(await read(sam))).toMatchObject({ absences: false, stops: [] });
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM weather_stops').first<{ n: number }>(),
+    ).toEqual({ n: 0 });
+  });
+
+  it('keeps who was planned with the planned times, once for a resend, and only withdraws', async () => {
+    await choose(true);
+    // Someone with time at the site did start, so they are not taken along.
+    await event(WORKER.kim, 'start', `${DAY}T06:30:00.000Z`, SITE.harbour);
+    const body = absent('could-not-start');
+    const first = await record(sam, body);
+    expect(first.status).toBe(201);
+    const stop = await json<Stop>(first);
+    expect(stop).toMatchObject({
+      kind: 'could-not-start',
+      resumedAt: null,
+      keptAvailable: false,
+      workers: [{ workerId: WORKER.robin, planned: [{ startsAt: '07:30', endsAt: '16:00' }] }],
+    });
+    expect(stop.workers).toHaveLength(1);
+    expect(localDayOf(stop.stoppedAt)).toBe(DAY);
+    expect((await record(sam, body)).status).toBe(200);
+    expect((await record(sam, { ...body, kind: 'told-not-to-come' })).status).toBe(409);
+    expect((await record(robin, absent('told-not-to-come'))).status).toBe(403);
+    expect((await record(sam, absent('told-not-to-come'), SITE.yard)).status).toBe(404);
+
+    for (const change of [
+      { action: 'resume', resumedAt: `${DAY}T10:00:00.000Z` },
+      { action: 'keep-available', keptAvailable: true },
+    ])
+      expect((await act(sam, stop.id, { version: 1, ...change })).status).toBe(409);
+    expect((await act(sam, stop.id, { version: 1, action: 'withdraw' })).status).toBe(200);
+  });
+
+  it('is listed for the office, never in the payroll week, and hidden once switched off', async () => {
+    await choose(true);
+    const stop = await json<Stop>(await record(sam, absent('told-not-to-come')));
+    await record(sam, input());
+    const kinds = async (): Promise<string[]> =>
+      (await json<{ stops: Stop[] }>(await call(month, { cookie: admin }))).stops.map(
+        ({ kind }) => kind,
+      );
+    expect(await kinds()).toEqual(['told-not-to-come', 'stopped']);
+    const payroll = await json<{ weatherStops: Stop[] }>(
+      await call(`/api/v1/payroll/week?week=${mondayOf(DAY)}`, { cookie: admin }),
+    );
+    expect(payroll.weatherStops.map(({ kind }) => kind)).toEqual(['stopped']);
+
+    await choose(false);
+    expect(await kinds()).toEqual(['stopped']);
+    expect((await json<Day>(await read(sam))).stops.map(({ kind }) => kind)).toEqual(['stopped']);
+    expect((await act(sam, stop.id, { version: 1, action: 'withdraw' })).status).toBe(409);
+    await choose(true);
+    expect(await kinds()).toEqual(['told-not-to-come', 'stopped']);
   });
 });

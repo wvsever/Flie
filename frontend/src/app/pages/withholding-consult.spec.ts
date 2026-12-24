@@ -21,6 +21,9 @@ const READ: Extract<RetainmentReading, { outcome: 'read' }> = {
     tax: { situation: 'obligation', percentage: 15, validUntil: null },
   },
 };
+const NONE = { situation: 'no-obligation', percentage: 0, validUntil: null } as const;
+const OWED = (percentage: number) =>
+  ({ situation: 'obligation', percentage, validUntil: null }) as const;
 
 describe('WithholdingConsult', () => {
   let fixture: ComponentFixture<WithholdingConsult>;
@@ -106,6 +109,29 @@ describe('WithholdingConsult', () => {
     });
     expect(root.querySelector('[role="alert"]')?.textContent).toContain(text);
     expect(button('Fill in this answer')).toBeUndefined();
+  });
+
+  it('ticks debts on a proposed withholding, and fills in no check there', async () => {
+    render(NUMBER);
+    fixture.componentRef.setInput('forPayment', true);
+    const debts: unknown[] = [];
+    fixture.componentInstance.useDebts.subscribe((shown) => debts.push(shown));
+    await answer(READ);
+    expect(button('Fill in this answer')).toBeUndefined();
+    button('Tick these debts')?.click();
+    expect(debts).toEqual([{ rsz: false, tax: true, rsvz: false }]);
+  });
+
+  it.each([
+    ['production', NONE, NONE, 'none'],
+    ['production', OWED(50), OWED(15), 'unknown'],
+    ['simulation', OWED(35), OWED(15), null],
+  ] as const)('offers no debts to tick: %s %o %o', async (mode, social, tax, said) => {
+    render(NUMBER, mode);
+    fixture.componentRef.setInput('forPayment', true);
+    await answer({ ...READ, mode, status: { reference: null, social, tax } });
+    expect(button('Tick these debts')).toBeUndefined();
+    expect(root.querySelector('[data-debts]')?.getAttribute('data-debts') ?? null).toBe(said);
   });
 
   it('needs a valid number first', () => {

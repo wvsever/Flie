@@ -46,6 +46,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Open questions: reading of the saved law texts, 6 December 2026 (what the texts settle for thirteen questions and owner items 52 to 62) | [docs/open-questions-analysis-2026-12-06.md](open-questions-analysis-2026-12-06.md) |
 | Legal texts saved on 5 December 2026: what they say and what Flie should do | [docs/legal-analysis-2026-12-05.md](legal-analysis-2026-12-05.md) |
 | Legal texts read on 6 December 2026: second reading, what they say and what Flie should do | [docs/legal-analysis-2026-12-06.md](legal-analysis-2026-12-06.md) |
+| Legal reading of 23 December 2026: new business cases BC48 to BC63 and what was left out | [docs/legal-analysis-2026-12-23.md](legal-analysis-2026-12-23.md) |
 | Decisions awaiting the owner: one checklist | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
@@ -70,6 +71,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Public demo mode decision | [docs/adr/0016-public-demo-mode.md](adr/0016-public-demo-mode.md) |
 | Official attendance ports decision | [docs/adr/0017-official-attendance-ports.md](adr/0017-official-attendance-ports.md) |
 | Qualify the CIaO connection in simulation (runbook) | [docs/ciao-qualification.md](ciao-qualification.md) |
+| Qualify the BillRetainment connection in simulation (runbook) | [docs/billretainment-qualification.md](billretainment-qualification.md) |
 | CIaO adapter decision | [docs/adr/0018-ciao-adapter.md](adr/0018-ciao-adapter.md) |
 | Restricted official identifiers decision | [docs/adr/0019-official-identifiers.md](adr/0019-official-identifiers.md) |
 | CIAW signing decision | [docs/adr/0020-ciaw-signing.md](adr/0020-ciaw-signing.md) |
@@ -141,7 +143,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Contribution workflow | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | Branch rules and required reviews | [docs/repository-protection.md](repository-protection.md) |
 | Pull request checklist | [.github/pull_request_template.md](../.github/pull_request_template.md) |
-| Belgian construction expansion (BC1–BC47): queue and gates, with one page per ticket in `docs/belgian-construction/` | [docs/belgian-construction-plan.md](belgian-construction-plan.md) |
+| Belgian construction expansion (BC1–BC63): queue and gates, with one page per ticket in `docs/belgian-construction/` | [docs/belgian-construction-plan.md](belgian-construction-plan.md) |
 | Belgian market evidence and pilot hypotheses | [docs/market-research.md](market-research.md) |
 | Competitor review and discovery | [docs/competitors.md](competitors.md) |
 | Belgian regulatory applicability and research | [docs/regulations.md](regulations.md) |

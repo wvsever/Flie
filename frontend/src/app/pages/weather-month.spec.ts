@@ -63,5 +63,21 @@ it('adds up a month per worker and kind of weather (BC6)', async () => {
     '12:00 hours lost · Rain 6:00 · Frost 6:00',
   );
   expect(root.querySelectorAll('section li')).toHaveLength(2);
+
+  // A whole day not worked is listed without hours, also for someone with no other day.
+  month.value = '2027-02';
+  month.dispatchEvent(new Event('change'));
+  await settle(fixture);
+  const absence: WeatherStop = {
+    ...stop('2027-02-03', 'frost'),
+    kind: 'told-not-to-come',
+    workers: stop('2027-02-03', 'frost').workers.map((worker) => ({ ...worker, recorded: [] })),
+  };
+  http.expectOne('/api/v1/weather-stops?from=2027-02-01&to=2027-02-28').flush({ stops: [absence] });
+  await settle(fixture);
+  expect(root.querySelector('section p')).toBeNull();
+  expect(root.querySelector('section li')?.textContent).toContain(
+    'Frost, told not to come, planned 07:30–16:00',
+  );
   http.verify();
 });

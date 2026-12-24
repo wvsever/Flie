@@ -54,6 +54,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/supplier-invoices',
     loadComponent: () => import('./supplier-invoices').then((m) => m.SupplierInvoicesPage),
   },
+  // One of them against its purchase order (BC13, ADR 0086), linked from both lists.
+  {
+    path: 'withholding-checks/supplier-invoices/:id/order',
+    loadComponent: () => import('./supplier-invoice-order'),
+  },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   // Itemised quotations (B1, ADR 0067); one quotation is linked from the list.
   { path: 'quotations', loadComponent: () => import('./quotations').then((m) => m.Quotations) },
@@ -116,6 +121,11 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'settings/agreements',
     loadComponent: () => import('./agreement-sources').then((m) => m.AgreementSources),
+  },
+  // What construction agreements add to the wage (BC35, ADR 0074), linked from the page above.
+  {
+    path: 'settings/agreements/allowances',
+    loadComponent: () => import('./sector-allowances').then((m) => m.SectorAllowances),
   },
   // Permit expiry reminders by e-mail (BC16, ADR 0052), linked from the permit reminder card
   // on Settings.

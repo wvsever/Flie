@@ -16,6 +16,8 @@ import { PaymentDrafts } from '../shared/payment-draft';
 import { InvoicePrefills } from '../shared/payment-prefill';
 import { localToday } from '../shared/today';
 import { formatMoney, parseCents, plainAmount } from './invoice-rules';
+import type { RetainmentMode } from './withholding-check-rules';
+import { WithholdingConsult } from './withholding-consult';
 import {
   proposalCsv,
   proposeWithholding,
@@ -38,6 +40,7 @@ type Texts = Readonly<Partial<Record<Regime, string>>>;
  */
 @Component({
   selector: 'flie-withholding-proposal',
+  imports: [WithholdingConsult],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -133,6 +136,14 @@ type Texts = Readonly<Partial<Record<Regime, string>>>;
           />
         </div>
       </div>
+      @if (askable(); as mode) {
+        <flie-withholding-consult
+          [companyNumber]="companyNumber()"
+          [mode]="mode"
+          [forPayment]="true"
+          (useDebts)="shown.set($event)"
+        />
+      }
       <fieldset>
         <legend class="field-label">{{ i18n.t('withholdingProposal.shown') }}</legend>
         @for (regime of regimes; track regime) {
@@ -256,6 +267,8 @@ export class WithholdingProposal implements OnInit {
   readonly paymentDay = input.required<string>();
   /** When the check that counts was made, for the file. */
   readonly checkedAt = input.required<string>();
+  /** How RSZ's service is configured; null where it is not. */
+  readonly service = input<RetainmentMode | null>(null);
 
   protected readonly rates = WITHHOLDING_RATES;
   protected readonly regimes = REGIMES;
@@ -347,6 +360,11 @@ export class WithholdingProposal implements OnInit {
     if (withheldCents > paymentCents) return null;
     return { withheldCents, restCents: paymentCents + (this.vatCents() ?? 0) - withheldCents };
   });
+
+  /** An obligation shown holds only when it is asked, so the service says nothing of another day. */
+  protected readonly askable = computed(() =>
+    this.paymentDay() === localToday(this.company.timeZone()) ? this.service() : null,
+  );
 
   /** Only a payment made can be recorded, so not one planned for a later day. */
   protected readonly mayRecord = computed(

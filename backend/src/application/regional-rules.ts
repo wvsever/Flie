@@ -1,6 +1,6 @@
 /**
- * Which regional rules a site's page shows (BC39, ADR 0093): those of the site's region that the
- * company switched on. The page holds the text; the server answers which ones apply. Advice only:
+ * Which rules a site's page shows (BC39, ADR 0093): the federal ones and those of the site's region
+ * that the company switched on, on a site in Belgium. The page holds the text; the server answers which ones apply. Advice only:
  * nothing is stored about the site and nothing is refused because of a rule.
  */
 import { regionalRulesFor, type RegionalRule } from '../domain/company-choices';
@@ -31,7 +31,7 @@ export async function readRegionalRules(
     if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
   }
   const rules =
-    site.state === 'active'
+    site.state === 'active' && site.country === 'BE'
       ? regionalRulesFor(site.region ?? null, await currentChoices(deps.choices))
       : [];
   return ok({ rules });

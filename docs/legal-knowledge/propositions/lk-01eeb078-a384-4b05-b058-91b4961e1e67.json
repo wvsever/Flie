@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-01eeb078-a384-4b05-b058-91b4961e1e67",
   "kind": "deadline",
   "title": "Royal decree of 8 August 1980, article 21: copies of the individual account for the worker",
@@ -95,6 +95,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Iedere wijziging van de in artikel 15, 11"
+    },
+    {
+      "id": "e10",
+      "sourceId": "social-documents-royal-decree-1980",
+      "sourceSha256": "89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349",
+      "passageId": "p-670670a69781edcec1166dbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2003-06-26/43, art. 2, 010 ; Inwerkingtreding : 25-10-2002>"
+    },
+    {
+      "id": "e11",
+      "sourceId": "social-documents-royal-decree-1980",
+      "sourceSha256": "89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349",
+      "passageId": "p-0a08747f84ee8789f06bf1d8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2001-10-02/30, art. 1, 007; Inwerkingtreding : 01-01-2002>"
     }
   ],
   "actor": {
@@ -156,14 +176,18 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "fc5f37b919a1cf738fd2f90f112e40deb970da3e799693d00e479abb6bdc6a55",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the copy of the individual account and its deadline follow article 21 of the royal decree of 8 August 1980."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2002-10-25",
+      "evidenceIds": ["e10", "e11"],
+      "note": "Start of the wording quoted in this record: the latest start date that the Justel consolidation shows for the quoted parts of Art. 21, Art. 15. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived consolidation; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-23"
   }
 }

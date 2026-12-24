@@ -11,6 +11,14 @@ import { isWritableDay } from './site-diary';
 export const STOP_WEATHER = ['rain', 'wind', 'frost', 'snow', 'heat'] as const;
 export type StopWeather = (typeof STOP_WEATHER)[number];
 
+/**
+ * What the weather did (ADR 0091 amendment of 24 December 2026). `stopped`: the work had started.
+ * The two others are a whole day not worked, recorded only while the company's choice is on: the
+ * crew was told beforehand not to come, or arrived and could not start.
+ */
+export const STOP_KINDS = ['stopped', 'told-not-to-come', 'could-not-start'] as const;
+export type StopKind = (typeof STOP_KINDS)[number];
+
 export const STOP_ACTIONS = ['resume', 'keep-available', 'withdraw'] as const;
 export type StopAction = (typeof STOP_ACTIONS)[number];
 
@@ -24,7 +32,9 @@ const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
 
 export interface NewStopFields {
   readonly date: LocalDate;
+  readonly kind: StopKind;
   readonly weather: StopWeather;
+  /** For a whole day not worked, the start of that local day. */
   readonly stoppedAt: string;
   readonly keptAvailable: boolean;
   /** Null when the phone had no crew list (offline all day): the server takes the plan's crew. */
@@ -57,16 +67,25 @@ function readInstant(
 /** Whether a stop may still be recorded or changed for a day: today or the six days before. */
 export const isStopDay = isWritableDay;
 
-/** Reads a new stop; `date` was checked with the caller's access to the site on that day. */
+/**
+ * Reads a new stop; `date` was checked with the caller's access to the site on that day, and
+ * `dayStart` is when that local day starts. A phone from before the kinds sends none: `stopped`.
+ */
 export function readNewStop(
   body: Readonly<Record<string, unknown>>,
   date: LocalDate,
   now: number,
   localDate: (iso: string) => LocalDate,
+  dayStart: string,
 ): Read<NewStopFields> {
+  const kind = body['kind'] ?? 'stopped';
+  if (!(STOP_KINDS as readonly unknown[]).includes(kind)) return refuse('kind', 'unknown');
+  const wholeDay = kind !== 'stopped';
   const weather = body['weather'];
   if (!(STOP_WEATHER as readonly unknown[]).includes(weather)) return refuse('weather', 'unknown');
-  const stoppedAt = readInstant(body['stoppedAt'], 'stoppedAt', date, now, localDate);
+  const stoppedAt: Read<string> = wholeDay
+    ? { ok: true, value: dayStart }
+    : readInstant(body['stoppedAt'], 'stoppedAt', date, now, localDate);
   if (!stoppedAt.ok) return stoppedAt;
   const kept = body['keptAvailable'] ?? false;
   if (typeof kept !== 'boolean') return refuse('keptAvailable', 'boolean');
@@ -83,9 +102,10 @@ export function readNewStop(
     ok: true,
     value: {
       date,
+      kind: kind as StopKind,
       weather: weather as StopWeather,
       stoppedAt: stoppedAt.value,
-      keptAvailable: kept,
+      keptAvailable: kept && !wholeDay,
       workerIds,
     },
   };

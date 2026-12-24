@@ -2,6 +2,7 @@
  * The company's contractor recognitions (BC31, ADR 0083), typed from its own certificate. Flie
  * queries no official list and decides no category. Pure functions, no I/O.
  */
+import type { ChainParty } from './chain';
 import { isLocalDate, type LocalDate } from './dates';
 
 /** The categories and subcategories of art. 4 of the royal decree of 26 September 1991. */
@@ -90,3 +91,23 @@ export const sameRecognition = (a: CompanyRecognition, b: CompanyRecognition): b
   (
     ['id', 'category', 'recognitionClass', 'registerNumber', 'provisional', 'validUntil'] as const
   ).every((key) => a[key] === b[key]);
+
+/** How deep each subcontractor sits under the main contractor: 1 for a direct one, null unknown. */
+export function subcontractorLevels(
+  parties: readonly Pick<ChainParty, 'id' | 'parentId' | 'role' | 'name'>[],
+): { readonly id: string; readonly name: string; readonly level: number | null }[] {
+  const byId = new Map(parties.map((party) => [party.id, party]));
+  const levelOf = (parentId: string | null): number | null => {
+    let above = parentId === null ? undefined : byId.get(parentId);
+    for (let level = 1; level <= parties.length; level += 1) {
+      if (above === undefined || above.role === 'client') return null;
+      if (above.role === 'main-contractor') return level;
+      above = above.parentId === null ? undefined : byId.get(above.parentId);
+    }
+    return null;
+  };
+  return parties
+    .filter((party) => party.role === 'subcontractor')
+    .map(({ id, name, parentId }) => ({ id, name, level: levelOf(parentId) }))
+    .sort((a, b) => (a.level ?? 99) - (b.level ?? 99) || a.name.localeCompare(b.name));
+}
