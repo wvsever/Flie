@@ -34,6 +34,7 @@ export const SAFETY_KINDS: readonly SafetyKind[] = [
   'crane',
   'first-aid',
   'diisocyanate-training',
+  'road-signs',
   'other',
 ];
 /**
@@ -50,6 +51,12 @@ export const TRAINING_LEVELS: readonly TrainingLevel[] = ['general', 'intermedia
  * is renewed at least every five years (Flie's reading, not checked by a specialist, ADR 0114).
  */
 export const trainingEnds = (obtainedOn: string): string => shiftDays(addYears(obtainedOn, 5), -1);
+
+/**
+ * The day five years after a training in placing road signs, for the form to suggest: contracts on
+ * the Flemish standard specification SB250 ask proof of at most five years (BC87, ADR 0151).
+ */
+export const signTrainingEnds = (obtainedOn: string): string => addYears(obtainedOn, 5);
 
 /** How a record stands on a day: the dossier's four states, with the same 30-day window. */
 export function safetyValidity(record: SafetyValidity, day: string): Validity {

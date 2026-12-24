@@ -246,10 +246,22 @@ export const AUDIT_RECORD_TYPES = [
   // The state of the street and neighbours, and access notices (BC54, ADR 0127).
   'condition-round',
   'access-notice',
+  // Pollution (BC84), signs (BC87) and pumping (BC88), ADRs 0150 to 0152.
+  'pollution-event',
+  'pollution-notice',
+  'sign-record',
+  'pumping-job',
+  'pumping-reading',
   // Letters about a vehicle's fines (BC60, ADR 0128).
   'vehicle-letter',
   // Files for a claim in a bankruptcy (BC77, ADR 0136).
   'bankruptcy-file',
+  // Files about a party who does not deliver (BC86, ADR 0146).
+  'shortcoming',
+  // Letters that a creditor claims what the company owes (BC82, ADR 0158).
+  'payment-hold',
+  // Visits by an inspectorate (BC92, ADR 0159).
+  'inspection-visit',
   // Complaints after handover (BC64), money held back (BC68) and maintenance contracts (BC76).
   'after-sales-file',
   'held-amount',
@@ -259,6 +271,11 @@ export const AUDIT_RECORD_TYPES = [
   'leave-allowance',
   'training',
   'apprentice',
+  // Encrypted records about workers (ADRs 0154 to 0156, and BC6's notice numbers).
+  'flexi-job',
+  'student-contract',
+  'worker-request',
+  'weather-notice-number',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',

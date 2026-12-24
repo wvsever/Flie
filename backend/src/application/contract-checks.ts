@@ -14,16 +14,39 @@ import {
   type ContractFacts,
   type LiabilityInsurance,
 } from '../domain/contract-checks';
+import type { LocalDate } from '../domain/dates';
 import type { Quotation } from '../domain/quotations';
 import { hasPermission } from '../domain/roles';
+import { addDays } from '../domain/timesheets';
 import type { Actor, Clock } from './identity-ports';
 import { fail, ok, type Result } from './result';
+import { today, type SiteDeps } from './sites';
 
 /** The company as its invoices name it, to fill in the withdrawal text. */
 export interface Seller {
   readonly name: string;
   readonly address: string;
 }
+
+/**
+ * A signed contract whose customer may still withdraw (BC79, ADR 0145), as the plan and the
+ * ready-to-start check read it. The browser works out the last day.
+ */
+export interface OpenWithdrawal {
+  readonly quotationId: string;
+  readonly projectLabel: string;
+  /** The sites of its project. */
+  readonly worksiteIds: readonly string[];
+  readonly signedOn: LocalDate;
+  readonly withdrawalInfoOn: LocalDate | null;
+  readonly earlyStartAskedOn: LocalDate | null;
+}
+
+/**
+ * Fourteen days, and the weekend and public holidays the last one may fall in: a contract signed,
+ * or whose information was given, earlier than this has no period left in the plan.
+ */
+export const WITHDRAWAL_LOOKBACK_DAYS = 21;
 
 export interface ContractCheckStore {
   get(quotationId: string): Promise<ContractChecks | null>;
@@ -43,6 +66,8 @@ export interface ContractCheckStore {
     now: string,
   ): Promise<boolean>;
   seller(): Promise<Seller | null>;
+  /** Signed away from the premises or informed since the day, with a right to withdraw. */
+  openWithdrawals(since: LocalDate): Promise<OpenWithdrawal[]>;
 }
 
 export interface ContractCheckDeps {
@@ -160,4 +185,15 @@ export async function saveLiabilityInsurance(
   return (await deps.checks.saveInsurance(allowed.value.userId, next, version, deps.clock.now()))
     ? ok(next)
     : fail({ kind: 'conflict', reason: 'stale-version' });
+}
+
+/** The contracts a customer may still withdraw from, for the notes beside the plan (BC79). */
+export async function listOpenWithdrawals(
+  deps: SiteDeps & Pick<ContractCheckDeps, 'checks'>,
+  actor: Actor | null,
+): Promise<Result<{ readonly contracts: readonly OpenWithdrawal[] }>> {
+  const allowed = office(actor);
+  if (!allowed.ok) return allowed;
+  const since = addDays(await today(deps), -WITHDRAWAL_LOOKBACK_DAYS);
+  return ok({ contracts: await deps.checks.openWithdrawals(since) });
 }

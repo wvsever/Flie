@@ -14,6 +14,8 @@ Daily worksite summary of hours, crew, work, weather, quantities/deliveries and 
 
 **Status:** site diary, first slice, done locally on 6 December 2026 ([ADR 0051](../adr/0051-site-diary.md), accepted by the agent; migration `0084`): a **Site diary** page per site and day, opened from the site page, for administrators and the site's supervisors that day; the browser assembles hours per person and employer, who was assigned without time recorded, the day's work orders, their photos that day and the snags recorded that day from records Flie already keeps, and labels what was not recorded or could not be read; the server stores only the day's weather from a fixed list and a short note, writable for today and the six days before, versioned and audited without the text. The inspection dossier was built in [BC37](bc37.md) on 23 December 2026 ([ADR 0110](../adr/0110-inspection-dossier.md)). Not built: quantities and deliveries, the cold and heat tick list (BC47 in BC37), offline writing.
 
+**Legal review, 24 December 2026:** an AI specialist agent compared the built rules with the official texts and a second one checked its findings; no lawyer did. What was checked, corrected and left open: [first check](../legal-review-2026-12-24/04-safety.md), [second check](../legal-review-2026-12-24/04-second-check.md).
+
 ## Acceptance evidence
 
 Two sites and multiple employers; inspector export excludes unrelated sensitive records and clearly labels missing or unconfirmed evidence.

@@ -147,6 +147,19 @@ export function serviceAdvice(appliance: Appliance, region: SiteRegion | null): 
   };
 }
 
+/**
+ * What the region of the site adds, as a sentence without dates: the Flemish cooling rules, and the
+ * Brussels and Walloon ones Flie does not calculate. Null when there is nothing to add.
+ */
+export function regionNote(
+  kind: Appliance['kind'],
+  region: SiteRegion | null,
+): 'service.brussels' | `leak.${SiteRegion}` | null {
+  if (region === null) return null;
+  if (kind !== 'boiler') return `leak.${region}`;
+  return region === 'brussels' ? 'service.brussels' : null;
+}
+
 /** From here on whoever did the visit reports it (art. 15 § 7, as it reads since 1 July 2024). */
 const REPORTED_FROM = '2024-07-01';
 /**

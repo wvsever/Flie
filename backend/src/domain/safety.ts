@@ -19,6 +19,8 @@ export const SAFETY_KINDS = [
   'first-aid',
   // The training for work with diisocyanates (PU foam, glue, coating), BC49, ADR 0114.
   'diisocyanate-training',
+  // Placing road signs; contracts on SB250 ask proof of at most five years (BC87, ADR 0151).
+  'road-signs',
   'other',
 ] as const;
 export type SafetyKind = (typeof SAFETY_KINDS)[number];
