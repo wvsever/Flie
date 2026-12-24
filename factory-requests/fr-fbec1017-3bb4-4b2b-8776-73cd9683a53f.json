@@ -1,0 +1,1761 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-fbec1017-3bb4-4b2b-8776-73cd9683a53f",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1929,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-2d0f1b31e7ccd8cb84cf6cdc",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "startedAt": "2026-12-24T13:00:07Z",
+      "completedAt": "2026-12-24T13:13:28Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-dabm-decree-1995",
+          "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+        },
+        {
+          "sourceId": "flemish-soil-decree-2006",
+          "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+        },
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        }
+      ],
+      "assigned": [
+        "lk-5c36ca44-d80c-413f-8f4a-8fd254859768",
+        "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+        "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+        "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+        "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+        "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+        "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+        "lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-5c36ca44-d80c-413f-8f4a-8fd254859768",
+          "inputSha256": "6365a115b705c8403fa8a4cc1ee05f640795b1af551bb72dc2620221edad12a8",
+          "outputSha256": "12d2478300e491e8c24f0c36737aa058e807c85eebb83a61334c202600d0092b",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "[final review claude-20261224-lr7-dates-67 f1] The note does not mention the transitional rule of art. 139, \u00a7 2 of the decree of 17 May 2024 on environmental assessment: a project EIA notified, or a screening note given to the competent authority, before 1 December 2025 stays under the old DABM rules. Whether this reaches soil remediation projects is not stated there. The start date itself is right.",
+              "resolution": "BOUNDED",
+              "proposedCorrection": "Mention the transitional rule and that its effect on soil remediation projects is unclear.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e4"
+              ],
+              "id": "f1",
+              "resolutionNote": "Kept as an explicit unknown. The amending decree and its transitional rule are not archived (no archived source contains them), so the content the reviewer reports cannot be verified here and is not stated as law. A limitation now records that the transitional rules are not archived and that whether earlier-begun projects stay under the earlier rules, and whether that reaches soil remediation projects, is unknown. The start date is unchanged.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9ac023e6425904203235d8f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-69ce5045289f876e7699f356",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f94e5b10442cf446831f0690",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1": "64fa2039e462ac5bde21d9d5eae31982f9997c2408912c6a4d628a3e21389fa0"
+          },
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of the cited provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used.",
+            "The amending decree from which the versions of Soil Decree arts. 47bis and 47ter from 1 December 2025 result, including its transitional provisions: not archived."
+          ],
+          "notes": "LR5 improvement 2026-12-24 under IMPROVER claim fence 1929."
+        },
+        {
+          "propositionId": "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+          "inputSha256": "a72cb25f272cc11f646deee6540c29eba9485a88a5baa2932554351ff9edd6b7",
+          "outputSha256": "8cf47f196a72aa09795cdd5bc2994439f6373a5a9ed02ea7d49114aae6d37b35",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/exceptions/0",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 171, \u00a7 3 is a separate power of OVAM staff and soil remediation experts to enter parts or appurtenances of dwellings with prior written authorisation of the president of the court of first instance, rather than an exception to the \u00a7 1 admission duty; art. 171, \u00a7 2 (order to admit designated persons to carry out the investigations or measures, take samples or remove or treat pollutants, soil or buildings) is not mentioned.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e2"
+              ],
+              "proposedCorrection": "Describe \u00a7 3 as the condition for entry into dwellings and add a limitation that the \u00a7 2 order is not covered by this record.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 171, \u00a7 3 lets OVAM-designated staff and soil remediation experts enter parts or appurtenances of dwellings 'mits voorafgaande schriftelijke machtiging door de voorzitter van de rechtbank van eerste aanleg'; exceptions/0 now describes it as a separate entry power, not an exemption from the \u00a7 1 duty, and a limitation states that the \u00a7 2 order is not covered.",
+              "resolutionEvidence": [
+                "e2",
+                "p-ef0051f0d7b850823cc265a5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-838e7792a7b6dce379f67010",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ef0051f0d7b850823cc265a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-46c98ec1337abdfae22706c7",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of the cited provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used."
+          ],
+          "notes": "LR5 improvement 2026-12-24 under IMPROVER claim fence 1929."
+        },
+        {
+          "propositionId": "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+          "inputSha256": "6711936888061bc1975fd597279acedf9305f66a17a65188e62e7d6892d93250",
+          "outputSha256": "d636cf132cec31d034652763130cc8e8f89dc1e1ead6434a0d8b60eb7e2b8c56",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-a f1] The trigger 'a transfer of risk land is planned' leaves 'transfer' undefined. Soil Decree art. 2, 18\u00b0 defines 'overdracht van gronden' far beyond a sale: it includes establishing or ending usufruct, long lease (erfpacht), building rights (opstal) and concessions, transfers on dissolution, mergers and splits of legal persons, contributions of a universality or business branch, and drawing up the basic deed of a co-ownership; and it excludes contributions to a marital community, acts concerning utility lines, rights limited to superstructures not counted as land, and expropriation. Without it the record misstates when the duty arises, notably for building rights and long leases common in construction.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Quote art. 2, 13\u00b0 and 18\u00b0 (version 1505113) as evidence and state the condition as a 'transfer of land' within art. 2, 18\u00b0, first paragraph, of risk land, with the second-paragraph exclusions.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 2, 18\u00b0 (version 1505113) defines 'overdracht van gronden' in points a) to h) and its second paragraph excludes contributions to a marital community, utility lines, rights solely for superstructures not counted as land and expropriation. Both paragraphs and art. 2, 13\u00b0 (risicogrond) are now quoted (e6, e7, e8); the condition states the transfer of land of risk land with the eight cases, and a new exception lists the four exclusions.",
+              "resolutionEvidence": [
+                "e6",
+                "e7",
+                "e8",
+                "p-738557e9295bff3d017b7c6b"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/2",
+              "explanation": "[Opus claude-w25-rev-a f2] Art. 102bis, \u00a7 2 extends the municipal-merger regime to transfers of risk land between the public social welfare centres (OCMW) of merged municipalities and the new OCMW; 'defer' understates that the new municipality must carry out the investigation and report within three years and inventory its risk land within one year (also stated in lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c).",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Mention \u00a7 2 and point to lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c for the subsequent obligations.",
+              "resolutionNote": "Accepted. Art. 102bis, \u00a7 1 requires the new municipality to carry out the exploratory investigation and file the report within three years and to inventory its risk land within one year; \u00a7 2 applies \u00a7 1 to transfers between the OCMWs of the merged municipalities and the new OCMW. Both are now quoted (e11, e12, e13) and stated in exceptions/2, and lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c is named in the limitations.",
+              "resolutionEvidence": [
+                "e5",
+                "e11",
+                "e12",
+                "e13"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f3] Art. 29 names the person directly: the transferor or the mandated person (gemandateerde); art. 30 the transferor or, where applicable, the mandated person.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e4"
+              ],
+              "proposedCorrection": "State the actor as the transferor or the mandated person (arts. 29 and 30).",
+              "resolutionNote": "Accepted. Art. 29 reads 'de overdrager of de gemandateerde' and art. 30 'de overdrager of desgevallend de gemandateerde'; both are now quoted (e9, e10) and the actor names the transferor or the mandated person.",
+              "resolutionEvidence": [
+                "e4",
+                "e9",
+                "e10"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[Opus claude-w25-rev-b f1] applicationFrom 2024-07-20 is the start of the art. 102bis version quoted for one exception; the main art. 102 rule is quoted from version 1451112, from 2022-07-18. The note explains the derivation but the KNOWN value suggests the rule itself applies only from 2024-07-20.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e5"
+              ],
+              "proposedCorrection": "State applicationFrom 2022-07-18 for the art. 102 rule (or note that the 102bis exception applies from 2024-07-20).",
+              "rootCause": "EXTRACTION",
+              "resolutionNote": "Accepted in its second form. The start date stays 2024-07-20 because the record includes the art. 102bis exception, quoted from version 1510478 (from 2024-07-20); the note now says that it dates the record as a whole and names the version of each quoted article, including art. 102 (version 1451112, from 2022-07-18).",
+              "resolutionEvidence": [
+                "e1",
+                "e5",
+                "e11"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions/2",
+              "explanation": "[Opus claude-w25-rev-b f2] The art. 102bis exception omits \u00a7 2 (same regime for transfers between the OCMWs of merged municipalities and the new OCMW) and does not link the separate ACTIVE record lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c; the OVAM site exemption of art. 145, second paragraph, is linked only inbound (lk-c31aa239 EXCEPTION_TO).",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e5"
+              ],
+              "proposedCorrection": "Mention art. 102bis, \u00a7 2 and add relationships to lk-9609c0b7 and lk-c31aa239.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 102bis, \u00a7 2 is now quoted and stated (e11), and the limitations point to lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c (art. 102bis) and lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd (art. 145, second paragraph). No new typed edge was added: relationships are stored once, on the source record; lk-c31aa239 already holds EXCEPTION_TO to this record, and an edge from the unassigned lk-9609c0b7 could not be added here.",
+              "resolutionEvidence": [
+                "e11",
+                "p-a31db5d01b7746f20ac2ad78",
+                "p-d6126be75542f236d9435a1b"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1cc6f670adecf049a59f2ce5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92dd74a43c0e9dfe587778da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a31db5d01b7746f20ac2ad78",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-738557e9295bff3d017b7c6b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-91b257234afbfd0f06fd8b1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1a4a912de91de26c4547b4e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of the cited provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used."
+          ],
+          "notes": "LR5 improvement 2026-12-24 under IMPROVER claim fence 1929."
+        },
+        {
+          "propositionId": "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+          "inputSha256": "9c34b4e7e549046149d01ba2f3824ef7413a9c9c3c9c2b23d0d5270514d32d87",
+          "outputSha256": "ab5aae742f0e6cadced0c729c126335771909d5a0e0469ed04fa46a276f9825f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f1] The action says 'specified articles' without naming them; the exclusion covers the provisions adopted under (krachtens) arts. 48, 51, 58, \u00a7 2 and 66, i.e. Flemish Government implementing rules on notification and completeness of the project, its conformity declaration and notification of works, and applies insofar as the works take place in the strip up to five metres inland from the upper edge of the bank.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name arts. 48, 51, 58, \u00a7 2 and 66 and state that the excluded provisions are those adopted under them.",
+              "resolutionNote": "Accepted. The action now names arts. 48, 51, 58, \u00a7 2 and 66, quoted as e2 to e5, states that the excluded provisions are those adopted under them, and keeps the five-metre strip.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-a f2] 'Person assessing remediation regime for waterbeds' is not an actor in the text; art. 135 is a scope rule for waterbed remediation (Chapter XII, Section III).",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Use the person obliged to carry out waterbed remediation (or no actor, as a scope rule).",
+              "resolutionNote": "Accepted. Art. 135 is a scope rule; the actor now states that there is no addressee and that the person obliged to remediate a waterbed is set by art. 132, not covered here.",
+              "resolutionEvidence": [
+                "e1",
+                "p-b6c694d82076f69c07dc71f9",
+                "p-d9dc8fd43804ca0f0b80fb8f"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f1] 'Person assessing remediation regime for waterbeds' is not a legal addressee; art. 135 is a scope rule addressed to no one, and the person who must remediate a waterbed is designated under art. 132 (current version to 2026-12-05, new version from 2026-12-06) and defined as the 'beheerder van de waterbodem' in art. 2, 40\u00b0.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Use kind/actor wording for a scope rule (no addressee) or name the person obliged to remediate the waterbed, and point to the art. 132 record.",
+              "rootCause": "OTHER",
+              "resolutionNote": "Accepted (same as the rev-a ACTOR finding). Actor reworded as a scope rule with no addressee, pointing to art. 132.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f2] The action does not name the excluded implementing provisions (those adopted under arts. 48, 51, 58, \u00a7 2 and 66: content/notification of the soil remediation project, conformity, limited project, notification of works) nor that Chapters V and VI are those of Title III; it also does not flag that 'voor zover' is read as qualifying the exclusion (the grammatical reading) rather than the corresponding application.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Name the four articles, identify Title III Chapters V (soil remediation) and VI (other measures), and add a limitation on the reading of the 'voor zover' clause.",
+              "rootCause": "OVERGENERALISED",
+              "resolutionNote": "Accepted. The action names the four articles and their subjects and identifies Chapters V (Bodemsanering) and VI (Andere maatregelen) of Title III, the title in which art. 135 sits; a limitation records the grammatical reading of 'voor zover' as qualifying the exclusion and that the alternative reading is not excluded by the text.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-872cf3769468a34dd4deb6a1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d65be883ebcd3d01db3c601e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dc7cfd615ce622bd871e9032",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6c0ebb620835b426f75a4ca",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9c6bb15ae4cf71fe39368198",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b6c694d82076f69c07dc71f9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d9dc8fd43804ca0f0b80fb8f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of the cited provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used.",
+            "Implementing provisions adopted under Soil Decree arts. 48, 51, 58, \u00a7 2 and 66 (VLAREBO and others): not read."
+          ],
+          "notes": "LR5 improvement 2026-12-24 under IMPROVER claim fence 1929."
+        },
+        {
+          "propositionId": "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+          "inputSha256": "0b12cb702b8183756bd787eecf1f02257f916c7a842b746cad5f5d7ad37baa66",
+          "outputSha256": "aa38eb8552c4e5236195d993c28193ab9e2c090072091989d05f7ee69e2e6aa8",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "RELEVANCE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-b f1] The record does not state that the possible beneficiary is only an 'administrative overheid', so it is not relevant to a private construction company, and that the implementing subsidy rules are not read.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation: beneficiaries are administrative authorities only; implementing rules and amounts unknown.",
+              "rootCause": "OTHER",
+              "resolutionNote": "Accepted. Art. 168 names only 'een administratieve overheid' as possible beneficiary; a limitation now states this, that a private construction company is not a beneficiary under the article, and that the implementing rules and amounts are unknown.",
+              "resolutionEvidence": [
+                "e1"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a972ab9258959726d2fe08a8",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of the cited provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used.",
+            "Flemish Government implementing rules under Soil Decree art. 168: not read."
+          ],
+          "notes": "LR5 improvement 2026-12-24 under IMPROVER claim fence 1929."
+        },
+        {
+          "propositionId": "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+          "inputSha256": "69c9efb55a9ecae65f43b33623a284ba7c05cf18b702e095a45dc204c15216e4",
+          "outputSha256": "56f5d15ca6f1279e44d7cb610fd3efdef5704ea1f2b78ca268892aa42253fa24",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-a f1] The record joins the Soil Decree art. 30 co-ownership rule with VLAREBO art. 64, \u00a7 1, a separate implementing rule in another instrument that applies to every transfer under Soil Decree arts. 29, 30 and 102 (when no new investigation is needed, and its four overrides). That rule is already stated in the active record lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad, and its version (from 2025-01-23) now drives this record's applicationFrom instead of the art. 30 version (from 2022-07-18).",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e5",
+                "e6"
+              ],
+              "proposedCorrection": "Remove e5, e6, both VLAREBO exceptions and the last sentence of the action; add a limitation or relationship pointing to lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad; recompute applicationFrom from art. 30 (2022-07-18).",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted. VLAREBO art. 64, \u00a7 1 applies to every transfer of risk land 'vermeld in artikel 29, 30 en 102 van het Bodemdecreet' and is stated in the ACTIVE record lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad. Evidence e5 and e6, both VLAREBO exceptions and the last sentence of the action were removed; a limitation points to lk-9d3a4b54; applicationFrom is now 2022-07-18 from art. 30 (version 1451110).",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "p-7c94da8cc001eb7a90ac2eec"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-a f2] Art. 102, \u00a7 1, second paragraph adds that where art. 30 requires no investigation, arts. 104 to 115 do not apply to that transfer; this consequence (stated in lk-6475a303) is not referenced.",
+              "resolution": "RESOLVED",
+              "proposedCorrection": "Add a limitation pointing to art. 102, \u00a7 1, second paragraph (lk-6475a303-f2db-416e-9f2a-b31601655d25).",
+              "resolutionNote": "Accepted. A limitation now states that under art. 102, \u00a7 1, second paragraph, where art. 30 requires no exploratory investigation, arts. 104 to 115 do not apply to that transfer either, and points to lk-6475a303-f2db-416e-9f2a-b31601655d25.",
+              "resolutionEvidence": [
+                "p-1cc6f670adecf049a59f2ce5"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "[Opus claude-w25-rev-b f1] The record joins the decree rule of Soil Decree art. 30 (when a transfer of a co-owned private part requires an exploratory soil investigation, and who pays) with the separate implementing rule of VLAREBO art. 64, \u00a7 1 (when an existing investigation suffices, with four overrides), restated in full; VLAREBO art. 64, \u00a7 1 already has its own ACTIVE record lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad and applies to all transfers under arts. 29, 30 and 102, not only to art. 30.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e5",
+                "e6"
+              ],
+              "proposedCorrection": "Keep only the art. 30 rule (e1-e4) and replace the two VLAREBO exceptions with a relationship to lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad and a short limitation.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted (same as the rev-a ATOMICITY finding). The record keeps only the art. 30 rule (e1 to e4); the VLAREBO art. 64, \u00a7 1 rule is left to lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad, named in a limitation. No typed edge was added: the natural EXCEPTION_TO edge belongs on the unassigned lk-9d3a4b54.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "p-7070783f5b21753df632941f"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[Opus claude-w25-rev-b f2] Because of the compounding, applicationFrom is 2025-01-23 (VLAREBO art. 64 version) although art. 30 is quoted from version 1451110, from 2022-07-18.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e5"
+              ],
+              "proposedCorrection": "After narrowing, applicationFrom 2022-07-18.",
+              "rootCause": "COMPOUND",
+              "resolutionNote": "Accepted. After narrowing, applicationFrom is 2022-07-18, the start of art. 30 version 1451110, with evidence e1 to e4.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-b f3] The consequence in art. 102, \u00a7 1, second paragraph (where art. 30 requires no investigation, arts. 104 to 115 do not apply to that transfer) is not mentioned.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Add a limitation or relationship pointing to the art. 102 record lk-6475a303-f2db-416e-9f2a-b31601655d25.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Limitation added pointing to art. 102, \u00a7 1, second paragraph and lk-6475a303-f2db-416e-9f2a-b31601655d25.",
+              "resolutionEvidence": [
+                "p-1cc6f670adecf049a59f2ce5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-7c94da8cc001eb7a90ac2eec",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7070783f5b21753df632941f",
+              "outcome": "DUPLICATE"
+            },
+            {
+              "passageId": "p-1cc6f670adecf049a59f2ce5",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of the cited provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used."
+          ],
+          "notes": "LR5 improvement 2026-12-24 under IMPROVER claim fence 1929."
+        },
+        {
+          "propositionId": "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+          "inputSha256": "f230355d4b575ef6926b1dda7b0315fd97fa277907fe54f5f8dc27feddf41e28",
+          "outputSha256": "64fa2039e462ac5bde21d9d5eae31982f9997c2408912c6a4d628a3e21389fa0",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-a f1] The record states OVAM's screening decision as if it were made for every soil remediation project. Art. 47bis, \u00a7 3 decides 'on the basis of the project-m.e.r. screening', which exists only in the case of \u00a7 1: the project includes activities for which a project-m.e.r. screening must be drawn up under DABM art. 4.3.3, \u00a7 1, 2\u00b0, in which case \u00a7 2 requires the screening to be included in the project. The record has no condition.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Quote art. 47bis, \u00a7 1 (p-671db25c4b4906867304aacf) and add the condition that the project includes activities requiring a project-m.e.r. screening under DABM art. 4.3.3, \u00a7 1, 2\u00b0, with the screening included in the project (\u00a7 2).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Art. 47bis, \u00a7 1 limits the regime to a soil remediation project that includes activities for which a project-m.e.r. screening must be drawn up under DABM art. 4.3.3, \u00a7 1, 2\u00b0, and \u00a7 2 requires that screening in the project. Both are now quoted (e3, e4) and stated as the condition.",
+              "resolutionEvidence": [
+                "e3",
+                "e4",
+                "p-671db25c4b4906867304aacf",
+                "p-3e1e67f8a595e9e6ed4652cf"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-a f2] The other sentences of \u00a7 3 (the decision states its main reasons by reference to DABM annex I criteria; OVAM takes account of earlier assessments; no project-MER where the annex I test shows no significant effects) are neither stated nor flagged as outside the record, and 'remediation project applicant' should be the person undertaking soil remediation; 'publishes' renders 'ter beschikking gesteld van het publiek' (made available to the public).",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Add a limitation naming the uncovered sentences and correct the actor and the 'made available to the public' wording.",
+              "resolutionNote": "Accepted. A limitation names the \u00a7 3 paragraphs not stated (reasons with reference to DABM annex I; account of earlier assessments; no project-MER where the annex I test shows no significant effects); the actor is OVAM, as art. 47bis names no applicant; 'publishes' is replaced by 'made available to the public' ('ter beschikking gesteld van het publiek').",
+              "resolutionEvidence": [
+                "e1",
+                "e2"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "explanation": "[Opus claude-w25-rev-b f1] The record has no condition: OVAM's screening decision under art. 47bis, \u00a7 3 arises only in the case of \u00a7 1, where the soil remediation project includes activities for which a project-m.e.r. screening must be drawn up under DABM art. 4.3.3, \u00a7 1, 2\u00b0, and the project then contains that screening (\u00a7 2). Without it the record reads as if OVAM decides on a project-MER for every soil remediation project.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Quote art. 47bis, \u00a7 1 (p-671db25c4b4906867304aacf) and add the condition; mention \u00a7 2.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted (same as the rev-a CONDITIONS finding). Condition added from art. 47bis, \u00a7 1 with \u00a7 2, both quoted.",
+              "resolutionEvidence": [
+                "e3",
+                "e4"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "[Opus claude-w25-rev-b f2] 'Remediation project applicant' is not the decree's term; the person concerned is 'de persoon die tot bodemsanering overgaat'.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "proposedCorrection": "Use the decree's term.",
+              "rootCause": "TRANSLATION",
+              "resolutionNote": "Accepted in substance. 'Remediation project applicant' is removed. Art. 47bis itself names no addressee besides OVAM; the term 'de persoon die tot bodemsanering overgaat' appears in art. 47ter, \u00a7 1, not in art. 47bis, so the actor is now OVAM, with a note that the decision concerns the soil remediation project in the case of \u00a7 1.",
+              "resolutionEvidence": [
+                "e1",
+                "e3"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "[Opus claude-w25-rev-b f3] Not mentioned: \u00a7 3, second to fifth paragraphs (reasons with reference to DABM annex I criteria; no project-MER where the annex I test shows no significant effects), and art. 57 in its version from 2026-12-06, which applies art. 47bis, \u00a7\u00a7 1-3 correspondingly to the limited soil remediation project, where a project-MER decision makes it inadmissible.",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "proposedCorrection": "Add limitations pointing to these provisions.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Accepted. Limitations now name art. 47bis, \u00a7 3, second to fifth paragraphs, and art. 57 in version 1505128 (from 2026-12-06), which applies art. 47bis, \u00a7\u00a7 1, 2 and \u00a7 3, first to fifth paragraphs, correspondingly to the limited soil remediation project, where a project-MER decision makes it inadmissible.",
+              "resolutionEvidence": [
+                "e1",
+                "p-5ff338290e4604382c720c37"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-671db25c4b4906867304aacf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f94e5b10442cf446831f0690",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5ff338290e4604382c720c37",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ae07bcc0e2c05a75a8619519",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of the cited provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used."
+          ],
+          "notes": "LR5 improvement 2026-12-24 under IMPROVER claim fence 1929."
+        },
+        {
+          "propositionId": "lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd",
+          "inputSha256": "42605c3342c424035cbf84a7bd7e9777c5c6488a9223043f760367c5caaf0d55",
+          "outputSha256": "6ab8ffd5b72de13942e7e20d5d2b3245e49df70dc6d22560cfdf1a3eb61ccd1a",
+          "digestVersion": "2",
+          "changeKind": "NON_MATERIAL",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "[final review claude-20261224-lr7-dates-68 f1] The start date is later than necessary; it is not too early and does not hide the rule today. The exemption power (art. 145, second paragraph) applies since 1 January 2015. The 22 June 2024 version of art. 2 changed only point 27\u00b0 and added points 39\u00b0 and 40\u00b0 (decree of 17 May 2024, art. 2), not the quoted points 13\u00b0 and 15\u00b0.",
+              "proposedCorrection": "Use 2015-01-01.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "rootCause": "OTHER",
+              "id": "f1",
+              "resolution": "BOUNDED",
+              "resolutionNote": "Not adopted as a date change. Art. 145 is archived in version 1248672 from 2015-01-01, but the archive holds only art. 2 version 1505113 (from 2024-06-22) and no amending text, so that points 13\u00b0 and 15\u00b0 read the same before 2024-06-22 cannot be shown from the archived text. The later, conservative start date is kept; the applicationFrom note now states the art. 145 version start and why the record is dated from 2024-06-22.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d6126be75542f236d9435a1b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-91b257234afbfd0f06fd8b1a",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-6475a303-f2db-416e-9f2a-b31601655d25": "d636cf132cec31d034652763130cc8e8f89dc1e1ead6434a0d8b60eb7e2b8c56"
+          },
+          "unreadSources": [
+            "Belgian Official Gazette authentic texts of the cited provisions and their amending acts: not read; the archived Codex Vlaanderen consolidations were used.",
+            "Earlier versions of Soil Decree art. 2 and the amending decree of 17 May 2024: not archived (the archive holds only art. 2 version 1505113, from 2024-06-22)."
+          ],
+          "notes": "LR5 improvement 2026-12-24 under IMPROVER claim fence 1929."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9486 propositions, worktree at main fd10de9b41d7 with the eight corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9486 records, 3649 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-c5cbe467-0162-430d-88db-790e4e144406 and validate.history fr-5bef2e3b-1d88-4b83-8590-0a3f41b0e45f",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 8 records at main ba81ddb46241, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-2d0f1b31e7ccd8cb84cf6cdc, fence 1929 (scope improvement:lp-fb5401671e8e26db37f9fea4), routed by improvement.plan fr-41b9c5a1-3763-4261-9920-8ef63a7f4171. Findings handled: the blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b and the final reviews claude-20261224-lr7-dates-67 and -68 named in the plan; all four MAJOR findings resolved; two MINOR timing findings bounded (transitional rules and earlier art. 2 versions not archived); none dismissed. No split or merge. lk-72091937 was narrowed to the art. 30 rule; the VLAREBO art. 64, \u00a7 1 rule stays in the unassigned ACTIVE record lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad. Twin not edited (outside the package): lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c (art. 102bis) quotes only \u00a7 1 and omits the \u00a7 2 OCMW rule."
+    },
+    "propositions": {
+      "lk-5c36ca44-d80c-413f-8f4a-8fd254859768": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-5c36ca44-d80c-413f-8f4a-8fd254859768",
+        "kind": "obligation",
+        "title": "Soil Decree art. 47ter, \u00a7 2, last sentence, with DABM art. 4.4.5, \u00a7 2 (versions from 1 December 2025): where the soil remediation project includes activities that require a project-MER (art. 47ter, \u00a7 1), the soil remediation project must in any case contain the data DABM art. 4.4.5, \u00a7 2 requires of a project-MER",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-9ac023e6425904203235d8f3",
+            "versionId": "1514081",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "\u00a7 1. Als het bodemsaneringsproject activiteiten omvat waarvoor met toepassing van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid of op basis van de beslissing van de OVAM, vermeld in artikel 47bis, \u00a7 3, een project-MER moet worden opgesteld"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-69ce5045289f876e7699f356",
+            "versionId": "1514081",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "In ieder geval worden in het bodemsaneringsproject de gegevens opgenomen, vermeld in artikel 4.4.5, \u00a72, van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-f94e5b10442cf446831f0690",
+            "versionId": "1535204",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "\u00a7 3. Op basis van de project-m.e.r.-screening neemt de OVAM een beslissing of een project-MER moet worden opgesteld. De OVAM neemt die beslissing op het ogenblik van en als onderdeel van de beslissing van de ontvankelijkheid en volledigheid van het bodemsaneringsproject."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-dabm-decree-1995",
+            "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+            "passageId": "p-7fdb0fe928b1eb219d2a4d52",
+            "versionId": "",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "\u00a72. Het project-MER bevat ten minste al de volgende gegevens:\n1\u00b0 een beschrijving van het project met informatie over de locatie, het ontwerp, de omvang en andere relevante kenmerken van het project;\n2\u00b0 de gemotiveerde scoping; hierbij wordt rekening gehouden met de bepalingen van hoofdstuk 2, afdeling 2, van deze titel;\n3\u00b0 een beschrijving van de mogelijk aanzienlijke milieueffecten van het project;\n4\u00b0 een beschrijving van de kenmerken van het project of de geplande maatregelen om de mogelijk aanzienlijke nadelige milieueffecten te vermij-den, te voorkomen of te beperken en, als dat mogelijk is, te compenseren;\n5\u00b0 een beschrijving van de redelijke alternatieven die de initiatiefnemer heeft onderzocht en die, onder meer rekening houdend met het doel en de geogra-fische werkingssfeer van het project, relevant zijn voor het project en de specifieke kenmerken ervan, met opgave van de belangrijkste motieven voor de gekozen optie, in het licht van de milieueffecten van het project;\n6\u00b0 een niet-technische samenvatting van de gegevens, vermeld in punt 1\u00b0 tot en met 5\u00b0;\n7\u00b0 alle aanvullende informatie als vermeld in bijlage II, die bij dit decreet is gevoegd, die van belang is voor de specifieke kenmerken van een bepaald project of projecttype en voor de milieuaspecten die daardoor kunnen worden be\u00efnvloed."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-dabm-decree-1995",
+            "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+            "passageId": "p-7fdb0fe928b1eb219d2a4d52",
+            "versionId": "",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "Het project-MER bevat de informatie die redelijkerwijze mag worden vereist om tot een gemotiveerde conclusie over de aanzienlijke milieueffecten van het voorgenomen project te komen. In het project-MER wordt rekening gehouden met:\n1\u00b0 de bestaande kennis en beoordelingsmethoden;\n2\u00b0 de inhoud en het detailleringsniveau van het project."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-9ac023e6425904203235d8f3",
+            "versionId": "1514081",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "met dien verstande dat \"initiatiefnemer\" gelezen moet worden als \"de persoon die tot bodemsanering overgaat\"."
+          }
+        ],
+        "actor": {
+          "text": "Person undertaking soil remediation who draws up and notifies the soil remediation project. The last sentence of art. 47ter, \u00a7 2 is passive and names no actor; \u00a7 1 reads 'initiatiefnemer' in the applicable DABM provisions as 'the person undertaking soil remediation'.",
+          "evidenceIds": [
+            "e2",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Includes in the soil remediation project at least the data of DABM art. 4.4.5, \u00a7 2: (1) a description of the project with information on its location, design, size and other relevant features; (2) the reasoned scoping; (3) a description of the likely significant environmental effects; (4) a description of the project features or planned measures to avoid, prevent or reduce and, where possible, offset likely significant adverse effects; (5) a description of the reasonable alternatives studied, with the main reasons for the option chosen in the light of the environmental effects; (6) a non-technical summary of (1) to (5); (7) the additional information of DABM annex II relevant to the specific features of the project or project type and the environmental aspects likely to be affected. The information is what may reasonably be required to reach a reasoned conclusion on the significant environmental effects, taking account of existing knowledge and assessment methods and of the content and level of detail of the project.",
+          "evidenceIds": [
+            "e2",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Only in the case of art. 47ter, \u00a7 1: the soil remediation project includes activities for which a project-MER must be drawn up under the DABM decree of 5 April 1995 or on the basis of OVAM's decision under art. 47bis, \u00a7 3 (taken on the project-m.e.r. screening as part of the decision on admissibility and completeness). A screening decision that no project-MER is needed does not trigger this rule.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Versions read: Soil Decree art. 47ter (Codex version 1514081, from 1 December 2025, no future version archived), art. 47bis, \u00a7 3 (version 1535204, from 1 December 2025) and DABM art. 4.4.5, \u00a7 2 (archived consolidated text, heading 'vanaf 2025-12-01'); the publisher dates are not a verified effective period.",
+          "DABM annex II and the further rules the Flemish Government may set on the content of the project-MER (DABM art. 4.4.5, \u00a7 2, last sentence) were not read; their content stays unknown. Under art. 47ter, \u00a7 1 the Soil Decree's own provisions apply instead of DABM arts. 4.4.3, 4.4.5, \u00a7 2, 4.4.7, 4.4.9 and 4.5.1, so the DABM content list reaches the soil remediation project through this sentence, not through DABM art. 4.4.5 itself; who must draw up the data (for example whether an accredited MER coordinator is required) is not settled by this record.",
+          "The amending decree from which the archived versions of arts. 47bis and 47ter (from 1 December 2025) result, and any transitional rule in it, are not archived and were not read; whether a soil remediation project, or an environmental assessment step, begun before 1 December 2025 stays under the earlier rules, and whether such a rule reaches soil remediation projects, is unknown.",
+          "Under art. 47bis, \u00a7 3, OVAM's decision that a project-MER must be drawn up makes the soil remediation project incomplete by operation of law (stated in lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1). The optional pre-notification advice request is stated in lk-ceac734f-80e0-4a0c-9630-9d0556d02e9f.",
+          "LR5 improvement 2026-12-16: split from the compound record lk-0b160003-b110-4e16-8016-000000004dbe (see the reviews named in lk-ceac734f-80e0-4a0c-9630-9d0556d02e9f); this successor states the mandatory content rule with its art. 47ter, \u00a7 1 condition and lists the DABM art. 4.4.5, \u00a7 2 data. Quotations re-checked against the archived texts.",
+          "LR5 improvement 2026-12-24: after the final review claude-20261224-lr7-dates-67 (package lp-a7092bf7c001ab4d56fa0cdc, finding f1), a limitation records that the transitional rules of the amending decree are not archived and their effect on soil remediation projects is unknown.",
+          "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a project, site or person is covered, nor that anyone complies. Empty arrays do not establish the absence of further conditions or exceptions."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-0b160003-b110-4e16-8016-000000004dbe",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Atomic successor: the mandatory project content rule (art. 47ter, \u00a7 2, last sentence, with DABM art. 4.4.5, \u00a7 2)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ],
+            "note": "Art. 47ter, \u00a7 1 makes the rule depend on a project-MER being required under the DABM or by OVAM's screening decision under art. 47bis, \u00a7 3."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2025-12-01",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 47ter, Art. 47bis, Art. 4.4.5, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+        "kind": "obligation",
+        "title": "OVAM access order for soil investigation or remediation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-838e7792a7b6dce379f67010",
+            "versionId": "1083151",
+            "versionStart": "2008-06-01",
+            "versionEnd": "",
+            "quote": "\u00a7 1. De OVAM is bevoegd om de eigenaars en de gebruikers van gronden waar een ori\u00ebnterend bodemonderzoek, site-onderzoek, beschrijvend bodemonderzoek, waterbodemonderzoek, bodemsanering of de andere maatregelen, vermeld in hoofdstuk VI van titel III, moeten worden uitgevoerd, het bevel te geven om de door de OVAM aangewezen personen op deze gronden toe te laten zodat ze ter plaatse de nodige verrichtingen kunnen doen. Bij de uitvoering van hun opdracht kunnen de personeelsleden van de OVAM de bijstand van de lokale en federale politie vorderen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-46c98ec1337abdfae22706c7",
+            "versionId": "1083151",
+            "versionStart": "2008-06-01",
+            "versionEnd": "",
+            "quote": "kunnen de door OVAM aangewezen personeelsleden en de bodemsaneringsdeskundigen of de personen die onder hun leiding of toezicht staan, delen of aanhorigheden van woonge-legenheden betreden mits voorafgaande schriftelijke machtiging door de voorzitter van de rechtbank van eerste aanleg."
+          }
+        ],
+        "actor": {
+          "text": "Owners and users of land subject to specified investigations, remediation or measures",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "When OVAM issues an access order under art. 171 \u00a71, admit the persons designated by OVAM to the land so that they can perform the necessary operations.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The addressee is an owner or user of land where a preliminary, site, descriptive or water-bottom investigation, remediation, or other Title III Chapter VI measures must be carried out, and OVAM has issued the order.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Dwellings (art. 171, \u00a7 3, a separate entry power rather than an exemption from the \u00a7 1 duty): where useful for the investigations, remediation or other Title III Chapter VI measures, OVAM-designated staff, soil remediation experts and persons under their direction or supervision may enter parts or appurtenances of dwellings only with prior written authorization of the president of the court of first instance.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 171. (Codex version 1083151; publisher start 2008-06-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "2026-12-14 targeted correction: distinguishes OVAM's discretionary power from the addressee's conditional access duty. Not a general right to enter homes or a duty for every construction contractor. Separate consequences for non-compliance under arts. 156\u2013157 and 172 require their own linked assessment.",
+          "Art. 171, \u00a7 2 (OVAM may order that the persons it designates be admitted to carry out an exploratory, site, descriptive or waterbed investigation, soil remediation or the other Title III Chapter VI measures, or to take samples or remove or treat polluting substances, part of the soil or buildings) is not covered by this record.",
+          "LR5 improvement 2026-12-24: after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-fb5401671e8e26db37f9fea4), the \u00a7 3 entry rule for dwellings is described as a separate power requiring the court president's prior written authorization, and a limitation names the uncovered \u00a7 2 order. Quotations re-checked against the archived text."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2008-06-01",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 171, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-6475a303-f2db-416e-9f2a-b31601655d25": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+        "kind": "obligation",
+        "title": "Risk land transfer preliminary soil investigation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-1cc6f670adecf049a59f2ce5",
+            "versionId": "1451112",
+            "versionStart": "2022-07-18",
+            "versionEnd": "",
+            "quote": "\u00a7 1. Risicogronden kunnen slechts overgedragen worden als er vooraf een orienterend bodemonderzoek werd uitgevoerd en het verslag ervan aan de OVAM werd bezorgd."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-1cc6f670adecf049a59f2ce5",
+            "versionId": "1451112",
+            "versionStart": "2022-07-18",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid geldt de regeling, vermeld in artikel 30, voor de uitvoering van een ori\u00ebnterend bodemonderzoek in het kader van de overdracht van een privatief deel van een onroerend goed dat valt onder het stelsel van gedwongen mede-eigendom, vermeld in artikel 3.84 van het Burgerlijk Wetboek of dat valt onder de toepassing van artikel 3.78 tot en met 3.83 van het Burgerlijk Wetboek. Als voor de overdracht van een privatief deel met toepassing van artikel 30 geen ori\u00ebnterend bodemonderzoek hoeft te worden uitgevoerd, zijn de bepalingen van artikel 104 tot en met 115 ook niet van toepassing op die overdracht."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-1cc6f670adecf049a59f2ce5",
+            "versionId": "1451112",
+            "versionStart": "2022-07-18",
+            "versionEnd": "",
+            "quote": "De eigenaar van de risicogrond die een vrijstelling van de bodemonderzoeksplicht, vermeld in artikel 31, \u00a7 1, heeft verkregen, is van rechtswege vrijgesteld van de onderzoeksplicht, vermeld in het eerste lid en artikel 29, als sedert de vrijstellingsbeslissing op de risicogrond geen risico-inrichtingen zijn ge\u00ebxploiteerd."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-92dd74a43c0e9dfe587778da",
+            "versionId": "1451112",
+            "versionStart": "2022-07-18",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Het ori\u00ebnterend bodemonderzoek wordt uitgevoerd op initiatief en op kosten van de persoon, vermeld in artikel 29 of 30."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+            "versionId": "1510478",
+            "versionStart": "2024-07-20",
+            "versionEnd": "",
+            "quote": "In het kader van de samenvoeging van gemeenten, ter uitvoering van deel 2, titel 8, van het decreet van 22 december 2017 over het lokaal bestuur, kunnen risicogronden overgedragen worden zonder dat voorafgaandelijk aan de verplichtingen, vermeld in artikel 102 tot en met 115, moet worden voldaan."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-738557e9295bff3d017b7c6b",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "18\u00b0 overdracht van gronden :\na) de overdracht onder levenden van het eigendomsrecht op een grond;\nb) het vestigen onder levenden van een recht van vruchtgebruik, een erfpacht of een opstalrecht op een grond, alsmede het onder de levenden be\u00ebindigen van deze op voormelde wijze gevestigde rechten;\nc) het aangaan of het be\u00ebindigen van een concessie op een grond;\nd) de overdracht van het eigendomsrecht op een grond en de be\u00ebindiging van een recht als vermeld in b) of c), ingevolge de ontbinding van een rechtspersoon;\ne) de overdracht onder levenden van een recht als vermeld in b) of c) ;\nf) de fusie van rechtspersonen, de splitsing van rechtspersonen en de met fusie of splitsing gelijkgestelde verrichtingen waarbij de rechtspersoon of de rechtspersonen waarvan het vermogen zal overgaan eigenaar is van grond of houder is van een recht als vermeld in b) of c) ;\ng) de inbreng of de overdracht van een algemeenheid of een bedrijfstak, voor zover daartoe een recht als vermeld in a), b) of c), behoort;\nh) het opstellen van de basisakte van het gebouw of van de groep van gebouwen, vermeld in artikel 3.85 van het Burgerlijk Wetboek, en het acteren van de instemming van de mede-eigenaars met de afwijking, vermeld in artikel 3.84 van het Burgerlijk Wetboek;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-738557e9295bff3d017b7c6b",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "In afwijking van de voorgaande bepalingen worden niet beschouwd als een overdracht van gronden :\na) de inbreng in een gemeenschappelijk huwelijksvermogen van een recht, als vermeld in het eerste lid, a), b) of c) ;\nb) de rechtshandelingen en rechtsfeiten, vermeld in het eerste lid, met betrekking tot nutsleidingen, en de rechtshandelingen en rechtsfeiten, vermeld in het eerste lid, met betrekking tot aanhorigheden van nutsleidingen, voor zover in die aanhorigheden geen risico-inrichting gevestigd is of was;\nc) de overdracht, het vestigen of het aangaan van een recht als vermeld in het eerste lid, met betrekking tot een grond uitsluitend voor het oprichten of het gebruik van een opstal die voor de toepassing van dit decreet niet beschouwd wordt als grond in de zin van artikel 2, 9\u00b0, en het be\u00ebindigen van een recht als vermeld in het eerste lid, met betrekking tot een grond waarop in het kader van dat recht uitsluitend een opstal gevestigd is of was die voor de toepassing van dit decreet niet beschouwd wordt als grond in de zin van artikel 2, 9\u00b0;\nd) de onteigening van gronden;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-91b257234afbfd0f06fd8b1a",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "13\u00b0 risicogrond : grond waarop een risico-inrichting gevestigd is of was;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-1a4a912de91de26c4547b4e0",
+            "versionId": "1083008",
+            "versionStart": "2008-06-01",
+            "versionEnd": "",
+            "quote": "Een ori\u00ebnterend bodemonderzoek wordt uitgevoerd op initiatief en op kosten van de overdrager of de gemandateerde voor de overdracht van een risico-grond."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-7c94da8cc001eb7a90ac2eec",
+            "versionId": "1451110",
+            "versionStart": "2022-07-18",
+            "versionEnd": "",
+            "quote": "Het ori\u00ebnterend bodemonderzoek wordt uitgevoerd op initiatief en op kosten van de overdrager of desgevallend de gemandateerde."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-a31db5d01b7746f20ac2ad78",
+            "versionId": "1510478",
+            "versionStart": "2024-07-20",
+            "versionEnd": "",
+            "quote": "\u00a72. Paragraaf 1 is van overeenkomstige toepassing op de overdracht van risicogronden van de openbare centra voor maatschappelijk welzijn van de samengevoegde gemeenten aan het nieuwe openbaar centrum voor maatschappelijk welzijn van de nieuwe gemeente."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+            "versionId": "1510478",
+            "versionStart": "2024-07-20",
+            "versionEnd": "",
+            "quote": "De nieuwe gemeente voert de volgende verplichtingen uit na de samenvoeging van de gemeenten:\n1\u00b0 de uitvoering van een ori\u00ebnterend bodemonderzoek op de overgedragen risicogronden en de indiening van het verslag ervan bij de OVAM. Het ori\u00ebnterend bodemonderzoek wordt uitgevoerd en het verslag ervan wordt bij de OVAM ingediend binnen drie jaar na de datum van de samenvoeging van de gemeenten;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+            "versionId": "1510478",
+            "versionStart": "2024-07-20",
+            "versionEnd": "",
+            "quote": "Binnen \u00e9\u00e9n jaar na de samenvoeging van de gemeenten maakt de nieuwe gemeente een inventaris op van al haar risicogronden die vallen onder de respectieve verplichtingen, vermeld in het tweede lid, en bezorgt ze de inventaris aan de OVAM."
+          }
+        ],
+        "actor": {
+          "text": "The transferor or the mandated person (gemandateerde) for the transfer of the risk land (art. 29); for a private part covered by art. 30, the transferor or, where applicable, the mandated person. Art. 102, \u00a7 2 refers to the person mentioned in art. 29 or 30.",
+          "evidenceIds": [
+            "e4",
+            "e9",
+            "e10"
+          ]
+        },
+        "action": {
+          "text": "Ensure that, before the transfer, an exploratory soil investigation (ori\u00ebnterend bodemonderzoek) has been carried out and its report delivered to OVAM; the investigation is carried out on the initiative and at the cost of the person mentioned in art. 29 or 30.",
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e9",
+            "e10"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A transfer of land (overdracht van gronden) within art. 2, 18\u00b0, first paragraph, concerns risk land, that is land on which a risk installation is or was established (art. 2, 13\u00b0). A transfer of land is: (a) the inter vivos transfer of ownership of land; (b) the inter vivos establishment of a usufruct, long lease (erfpacht) or building right (opstalrecht) on land, and the inter vivos ending of rights so established; (c) entering into or ending a concession on land; (d) the transfer of ownership of land and the ending of a right under (b) or (c) following the dissolution of a legal person; (e) the inter vivos transfer of a right under (b) or (c); (f) mergers and splits of legal persons and operations treated as such, where the legal person whose assets pass owns land or holds a right under (b) or (c); (g) the contribution or transfer of a universality or a branch of activity insofar as a right under (a), (b) or (c) belongs to it; (h) drawing up the basic deed of the building or group of buildings under Civil Code art. 3.85, and recording the co-owners' consent to the derogation under Civil Code art. 3.84.",
+            "evidenceIds": [
+              "e1",
+              "e6",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "For the transfer of a private part of immovable property under compulsory co-ownership (Civil Code art. 3.84) or under Civil Code arts. 3.78 to 3.83, the art. 30 regime applies; if art. 30 requires no exploratory investigation for that transfer, arts. 104 to 115 do not apply to it either.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "An owner with an Article 31 paragraph 1 exemption is exempt by operation of law if no risk installations have been operated on the risk land since the exemption decision.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Municipal mergers (art. 102bis, \u00a7 1): in the merger of municipalities implementing Part 2, Title 8 of the Local Government Decree of 22 December 2017, risk land may be transferred without first meeting the obligations of arts. 102 to 115. After the merger the new municipality must carry out the exploratory soil investigation on the transferred risk land and file its report with OVAM within three years of the merger date, must meet the further obligations listed in \u00a7 1, second paragraph, and must within one year of the merger draw up an inventory of its risk land subject to those obligations and send it to OVAM. Art. 102bis, \u00a7 2 applies \u00a7 1 correspondingly to transfers of risk land from the public social welfare centres (OCMW) of the merged municipalities to the new OCMW of the new municipality.",
+            "evidenceIds": [
+              "e5",
+              "e11",
+              "e12",
+              "e13"
+            ]
+          },
+          {
+            "text": "Not a transfer of land (art. 2, 18\u00b0, second paragraph): (a) the contribution of a right under the first paragraph, (a), (b) or (c), to a marital community of property; (b) acts and facts under the first paragraph concerning utility lines, and concerning appurtenances of utility lines insofar as no risk installation is or was established in them; (c) transferring, establishing or entering into a right concerning land solely for erecting or using a superstructure (opstal) that is not land within art. 2, 9\u00b0, and ending such a right concerning land on which, under that right, only such a superstructure is or was established; (d) the expropriation of land.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Unless an applicable exemption or derogation applies, complete investigation and submit the report before transfer.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 102. (Codex version 1451112; publisher start 2022-07-18T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "Determine the exact responsible person under Articles 29 and 30 and check VLAREBO implementing provisions, including when a previous investigation remains usable (VLAREBO art. 64, \u00a7 1, stated in lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad). The art. 102bis municipal-merger regime is also stated in lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c, and OVAM's power to exempt transfers of risk land forming part of a site (art. 145, second paragraph) in lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd. Other special regimes require separate checking.",
+          "LR5 improvement 2026-12-24: after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-fb5401671e8e26db37f9fea4), the condition states the art. 2, 18\u00b0 definition of transfer of land with its second-paragraph exclusions and the art. 2, 13\u00b0 definition of risk land; the actor follows arts. 29 and 30; the art. 102bis exception states the new municipality's subsequent obligations and \u00a7 2 (OCMW transfers); the start-date note names the versions read. Quotations re-checked against the archived text."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2024-07-20",
+            "evidenceIds": [
+              "e5",
+              "e11",
+              "e12",
+              "e13"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version 1510478 of art. 102bis (2024-07-20), the latest version start among the quoted passages; it dates the record as a whole, including the art. 102bis exception. The main art. 102 rule is quoted from version 1451112 (from 2022-07-18), art. 2 from version 1505113 (from 2024-06-22), art. 29 from version 1083008 (from 2008-06-01) and art. 30 from version 1451110 (from 2022-07-18). Earlier versions are not archived, so whether the same wording applied before these dates is unknown."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-69ea22ff-f212-41b0-9474-57b4fab7af36": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+        "kind": "exception",
+        "title": "Waterbed remediation five-metre strip exception",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-872cf3769468a34dd4deb6a1",
+            "versionId": "1248664",
+            "versionStart": "2016-02-01",
+            "versionEnd": "",
+            "quote": "De bepalingen van hoofdstuk V en hoofdstuk VI zijn van overeenkomstige toepassing op de bodemsanering van waterbodems, met uitzondering van de bepalingen vastgesteld krachtens artikelen 48, 51, 58, \u00a7 2, en 66, voor zover de saneringswerken plaatsvinden binnen een strook vanaf de bovenste rand van het talud van het oppervlaktewaterlichaam tot vijf meter landinwaarts."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-d65be883ebcd3d01db3c601e",
+            "versionId": "1083027",
+            "versionStart": "2008-06-01",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering stelt nadere regelen vast betreffende de inhoud, de kennisgeving en de ontvankelijkheid en volledigheid van het bodemsaneringsproject."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-dc7cfd615ce622bd871e9032",
+            "versionId": "1248612",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering stelt nadere regelen vast betreffende de conformverklaring van het bodemsaneringsproject en het opleggen van wijzigingen en aanvullingen op het bodemsaneringsproject, en de kennisgeving van deze beslissingen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-c6c0ebb620835b426f75a4ca",
+            "versionId": "1248617",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "\u00a7 2. De Vlaamse Regering stelt nadere regelen vast betreffende de conformverklaring van het beperkt bodemsaneringsproject en het opleggen van wijzigingen en aanvullingen op het beperkt bodemsaneringsproject, en de kennisgeving van deze beslissingen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-9c6bb15ae4cf71fe39368198",
+            "versionId": "1083045",
+            "versionStart": "2008-06-01",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering stelt nadere regelen vast betreffende de kennisgeving van de uitvoering van de bodemsaneringswerken en de uitvoering van een plaatsbeschrijving voor de aanvang van de bodemsaneringswerken."
+          }
+        ],
+        "actor": {
+          "text": "No addressee: art. 135 is a scope rule stating which Soil Decree provisions apply correspondingly to the soil remediation of waterbeds. Who must remediate a waterbed is set by art. 132, which this record does not cover.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Chapters V (soil remediation) and VI (other measures) of Title III apply correspondingly to the soil remediation of waterbeds, except the provisions adopted under (krachtens) arts. 48, 51, 58, \u00a7 2 and 66, insofar as the remediation works take place within a strip from the upper edge of the bank (talud) of the surface water body to five metres inland. Those articles empower the Flemish Government to set further rules on the content, notification and admissibility and completeness of the soil remediation project (art. 48); on its conformity declaration, on imposing amendments and supplements to it and on notification of those decisions (art. 51); on the same for the limited soil remediation project (art. 58, \u00a7 2); and on the notification of the execution of the remediation works and the site description (plaatsbeschrijving) before the works start (art. 66).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 135. (Codex version 1248664; publisher start 2016-02-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "Chapters V and VI are read as those of Title III (Bodemsanering), in which art. 135 sits (Chapter XII, Section III); art. 135 itself does not name the title.",
+          "The 'voor zover' clause is read as qualifying the exclusion (the grammatical reading): the provisions adopted under arts. 48, 51, 58, \u00a7 2 and 66 are excluded only for remediation works within the five-metre strip, and otherwise apply correspondingly. The text alone does not rule out a reading in which the clause limits the corresponding application as a whole; no case law or guidance was read. The implementing provisions adopted under these articles were not read, so their detailed content stays unknown.",
+          "LR5 improvement 2026-12-24: after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-fb5401671e8e26db37f9fea4), the actor no longer names an invented 'person assessing the remediation regime' (art. 135 is a scope rule); the action names arts. 48, 51, 58, \u00a7 2 and 66, now quoted, and identifies Chapters V and VI of Title III; a limitation records the reading of the 'voor zover' clause. Quotations re-checked against the archived text."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2016-02-01",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 135, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-70c000e7-6727-4f6f-968e-948fd56dbe03": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+        "kind": "financial",
+        "title": "Public authority soil-protection subsidy enabling provision",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-a972ab9258959726d2fe08a8",
+            "versionId": "1083148",
+            "versionStart": "2008-06-01",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering stelt de nadere regelen vast waarbinnen een administratieve overheid aanspraak kan maken op een subsidie ten behoeve van de uitvoering van maatregelen ter bescherming van de bodem. De Vlaamse Regering bepaalt de voorwaarden waaraan de door de administratieve overheid uit te voeren maatregelen moeten beantwoorden om te kunnen worden gesubsidieerd, stelt de nadere procedureregelen inzake de toekenning van de subsidies vast, en bepaalt de tussenkomst van het Vlaamse Gewest in de kostprijs van de bedoelde maatregelen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-a972ab9258959726d2fe08a8",
+            "versionId": "1083148",
+            "versionStart": "2008-06-01",
+            "versionEnd": "",
+            "quote": "De subsidies worden toegekend binnen de perken van de daartoe voorziene kredieten op de begroting van het Vlaamse Gewest."
+          }
+        ],
+        "actor": {
+          "text": "Flemish Government and administrative authority",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Government sets eligible measures, procedure and regional contribution; awards subject to budget credits.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 168. (Codex version 1083148; publisher start 2008-06-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "Only an administrative authority ('administratieve overheid') can claim a subsidy under art. 168; a private construction company is not a possible beneficiary under this article, so its relevance to Flie is indirect at most. The Flemish Government's implementing rules (eligible measures, conditions, procedure and regional contribution) were not read; their content and any amounts stay unknown.",
+          "LR5 improvement 2026-12-24: after the blind Opus initial review claude-w25-rev-b (package lp-fb5401671e8e26db37f9fea4, finding f1), a limitation states that beneficiaries are administrative authorities only and that the implementing rules are unknown."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2008-06-01",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 168, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+        "kind": "exception",
+        "title": "Co-ownership private unit transfer soil investigation",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-7c94da8cc001eb7a90ac2eec",
+            "versionId": "1451110",
+            "versionStart": "2022-07-18",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 29 en 102 moet voor de overdracht van een privatief deel van een onroerend goed dat valt onder het stelsel van gedwongen mede-eigendom vermeld in artikel 3.84 van het Burgerlijk Wetboek of dat valt onder de toepassing van artikel 3.78 tot en met 3.83 van het Burgerlijk Wetboek, alleen in de volgende gevallen een ori\u00ebnterend bodemonderzoek worden uitgevoerd:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-7c94da8cc001eb7a90ac2eec",
+            "versionId": "1451110",
+            "versionStart": "2022-07-18",
+            "versionEnd": "",
+            "quote": "1\u00b0 in dat privatieve deel is of was een risico-inrichting gevestigd;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-7c94da8cc001eb7a90ac2eec",
+            "versionId": "1451110",
+            "versionStart": "2022-07-18",
+            "versionEnd": "",
+            "quote": "2\u00b0 in de gemeenschappelijke delen is of was een risico-inrichting gevestigd, die uitsluitend bestemd is of was voor dat privatieve deel."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-7c94da8cc001eb7a90ac2eec",
+            "versionId": "1451110",
+            "versionStart": "2022-07-18",
+            "versionEnd": "",
+            "quote": "Het ori\u00ebnterend bodemonderzoek wordt uitgevoerd op initiatief en op kosten van de overdrager of desgevallend de gemandateerde."
+          }
+        ],
+        "actor": {
+          "text": "Transferor or, where applicable, the mandated person (gemandateerde) for the transfer of a covered private part",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "By derogation from arts. 29 and 102, for a covered transfer an exploratory soil investigation (ori\u00ebnterend bodemonderzoek) must be carried out only when either risk-installation trigger applies; the transferor or, where applicable, the mandated person initiates and pays for it.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Transfer of a private part of an immovable good subject to compulsory co-ownership under Civil Code art. 3.84 or covered by arts. 3.78\u20133.83.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "A risk installation is or was located in the private unit, OR is or was located in common parts and exclusively intended for that private unit.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 30. (Codex version 1451110; publisher start 2022-07-18T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "2026-12-14 targeted correction: art. 30 determines whether the transfer investigation requirement applies; VLAREBO art. 64 \u00a71 separately determines whether an existing study suffices. Other soil certificate, transfer, investigation and remediation duties are not waived by this provision. Civil Code category applicability and the detailed VLAREBO art. 21 risk classification need case-specific verification.",
+          "Whether an existing exploratory soil investigation can be used instead of a new one is governed by VLAREBO art. 64, \u00a7 1, which applies to every transfer of risk land under Soil Decree arts. 29, 30 and 102 and is stated in lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad; it is not restated in this record.",
+          "Under Soil Decree art. 102, \u00a7 1, second paragraph, where art. 30 requires no exploratory investigation for the transfer of a private part, arts. 104 to 115 do not apply to that transfer either (stated in lk-6475a303-f2db-416e-9f2a-b31601655d25).",
+          "LR5 improvement 2026-12-24: after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-fb5401671e8e26db37f9fea4), which found the record compound, the VLAREBO art. 64, \u00a7 1 rule and its four overrides (former evidence e5 and e6 and both exceptions) were removed because the active record lk-9d3a4b54-0da0-4748-a17d-8c00f8fb72ad states that rule for all transfers under arts. 29, 30 and 102; this record now states only the art. 30 rule, and its start date follows art. 30 (version 1451110, from 2022-07-18). The art. 102, \u00a7 1, second paragraph consequence is referenced. Quotations re-checked against the archived text."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2022-07-18",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version 1451110 of art. 30, the only article quoted. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+        "kind": "reference",
+        "title": "OVAM environmental screening decision and completeness",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-f94e5b10442cf446831f0690",
+            "versionId": "1535204",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "\u00a7 3. Op basis van de project-m.e.r.-screening neemt de OVAM een beslissing of een project-MER moet worden opgesteld. De OVAM neemt die beslissing op het ogenblik van en als onderdeel van de beslissing van de ontvankelijkheid en volledigheid van het bodemsaneringsproject. De beslissing of al dan niet een project-MER moet worden opgesteld, wordt ter beschikking gesteld van het publiek."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-f94e5b10442cf446831f0690",
+            "versionId": "1535204",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "De beslissing dat een project-MER moet worden opgesteld, heeft van rechtswege de onvolledigheid van het bodemsaneringsproject tot gevolg."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-671db25c4b4906867304aacf",
+            "versionId": "1535204",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "\u00a7 1. Als het bodemsaneringsproject activiteiten omvat waarvoor met toepassing van artikel 4.3.3, \u00a71, 2\u00b0, van het decreet van 5 april 1995 houdende algemene bepalingen inzake milieubeleid een project-m.e.r.-screening moet worden opgesteld, gelden in afwijking van artikel 4.3.6, van het voormelde decreet, de bepalingen, vastgesteld bij en krachtens dit decreet."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+            "versionId": "1535204",
+            "versionStart": "2025-12-01",
+            "versionEnd": "",
+            "quote": "\u00a7 2. In het geval, vermeld in paragraaf 1, wordt in het bodemsaneringsproject een project- m.e.r.-screening opgenomen waarin voor de voorgenomen activiteiten, vermeld in paragraaf 1, wordt aangegeven of er al dan niet aanzienlijke effecten voor mens en milieu te verwachten zijn."
+          }
+        ],
+        "actor": {
+          "text": "OVAM (decision). Art. 47bis names no other addressee; the decision concerns the soil remediation project in the case of \u00a7 1.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "On the basis of the project-m.e.r. screening, OVAM decides whether a project-MER must be drawn up; it takes that decision at the time of and as part of the decision on the admissibility and completeness of the soil remediation project, and the decision is made available to the public. A decision that a project-MER must be drawn up makes the soil remediation project incomplete by operation of law.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Only in the case of art. 47bis, \u00a7 1: the soil remediation project includes activities for which a project-m.e.r. screening must be drawn up under art. 4.3.3, \u00a7 1, 2\u00b0, of the decree of 5 April 1995 (DABM); the provisions laid down by and under the Soil Decree then apply by derogation from DABM art. 4.3.6, and the soil remediation project includes a project-m.e.r. screening indicating for those activities whether significant effects on people and the environment are expected (\u00a7 2).",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived Article 47bis. (Codex version 1535204; publisher start 2025-12-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
+          "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+          "Not stated in this record: art. 47bis, \u00a7 3, second to fifth paragraphs (the decision gives its main reasons with reference to the relevant criteria of DABM annex I, and where no project-MER is needed also any project features or planned measures the operator proposed; OVAM takes account, where relevant, of earlier checks or environmental assessments; no project-MER is needed where OVAM considers that a test against the annex I criteria shows that the project cannot have significant effects on the environment and a project-MER can reasonably contain no new or additional data on significant environmental effects). The content of the screening is further regulated in the standard procedure for the soil remediation project (\u00a7 2), which was not read; DABM annex I was not read.",
+          "Art. 57 in its archived version 1505128 (from 2026-12-06) applies art. 47bis, \u00a7\u00a7 1 and 2 and \u00a7 3, first to fifth paragraphs, correspondingly to the limited soil remediation project, where a decision that a project-MER must be drawn up makes the limited project inadmissible by operation of law; that rule is not covered by this record. The project content required where a project-MER must be drawn up is stated in lk-5c36ca44-d80c-413f-8f4a-8fd254859768.",
+          "LR5 improvement 2026-12-24: after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-fb5401671e8e26db37f9fea4), the record states the art. 47bis, \u00a7 1 condition (activities requiring a project-m.e.r. screening under DABM art. 4.3.3, \u00a7 1, 2\u00b0) with \u00a7 2, now quoted; the actor no longer names a 'remediation project applicant', 'publishes' is replaced by 'made available to the public', and the uncovered paragraphs of \u00a7 3 and art. 57 are named. Quotations re-checked against the archived text."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2025-12-01",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of Art. 47bis, the latest version start among the quoted passages. An earlier version may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c31aa239-ad9b-47c5-a35f-594dede5c8dd",
+        "kind": "exception",
+        "title": "OVAM may exempt the transfer of risk land forming part of a site from the preliminary soil investigation duty of Soil Decree arts. 29, 30 and 102 \u00a7 1 (art. 145, second paragraph)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-d6126be75542f236d9435a1b",
+            "versionId": "1248672",
+            "versionStart": "2015-01-01",
+            "versionEnd": "",
+            "quote": "Voor de overdracht van de risicogronden die van de site deel uitmaken, kan de OVAM vrijstelling verlenen van de onderzoeksplicht, vermeld in artikel 29, 30 en 102, \u00a7 1."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-91b257234afbfd0f06fd8b1a",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "13\u00b0 risicogrond : grond waarop een risico-inrichting gevestigd is of was;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-soil-decree-2006",
+            "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+            "passageId": "p-91b257234afbfd0f06fd8b1a",
+            "versionId": "1505113",
+            "versionStart": "2024-06-22",
+            "versionEnd": "",
+            "quote": "15\u00b0 site : verzameling van verontreinigde gronden of potentieel verontreinigde gronden, vastgesteld krachtens dit decreet;"
+          }
+        ],
+        "actor": {
+          "text": "OVAM (discretionary power); benefits the transferor of risk land that forms part of a site established under the Soil Decree.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "May grant an exemption from the duty to carry out a preliminary soil investigation (orienterend bodemonderzoek) set out in arts. 29, 30 and 102 \u00a7 1 for the transfer of risk land forming part of the site.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The land is risk land (land on which a risk installation is or was established, art. 2, 13\u00b0) and forms part of a site established under the decree (art. 2, 15\u00b0).",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Split in LR5 from lk-a6a7c726-645c-43cf-9634-cce1de659fbb; passages: p-d6126be75542f236d9435a1b, p-91b257234afbfd0f06fd8b1a.",
+          "Text read in the archived Codex Vlaanderen consolidation of the Flemish Soil Decree of 27 October 2006 (flemish-soil-decree-2006): art. 145, version 1248672, publisher start 2015-01-01 and no end date, sits in Title III, Chapter XIV (Sites), Section IV 'Site versus grond', which the Codex heading says was replaced by the decree of 28 March 2014, art. 82, in force 1 January 2015. The archive holds no later or future version of art. 145; art. 2 is read in version 1505113 (from 2024-06-22). Force on 16 December 2026 was not verified against the Belgian Official Gazette.",
+          "The exemption is discretionary ('kan'), not automatic; without an OVAM decision the investigation duty of arts. 29, 30 and 102 \u00a7 1 applies. The archived text sets no criteria, form or procedure for the exemption decision; these stay unknown. The other transfer obligations of arts. 103 to 115 are not named in art. 145 and are not covered by this record.",
+          "Relevance to Flie: indirect; a construction company is concerned only where it transfers risk land within an established site.",
+          "LR5 improvement 2026-12-16: split from the compound record lk-a6a7c726-645c-43cf-9634-cce1de659fbb, which two blind Opus initial reviews (run-lr5-opus-w17-8aab-a and -b, package lp-8aabdf49b53481d5791803dd) found joined the non-suspension rule of art. 145, first paragraph, and the OVAM exemption power of its second paragraph, whose wording the original did not quote; this record states the OVAM exemption power of the second paragraph, now quoted. Quotations re-checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+        ],
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-a6a7c726-645c-43cf-9634-cce1de659fbb",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 145, second paragraph (OVAM exemption from the investigation duty for site risk land)."
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Art. 145, second paragraph, lets OVAM exempt transfers of site risk land from the art. 102 \u00a7 1 investigation duty stated in that record."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2024-06-22",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version 1505113 of art. 2 (2024-06-22), the latest version start among the quoted passages. Art. 145, second paragraph, is quoted from version 1248672, from 2015-01-01; the archive holds no earlier version of art. 2, so whether points 13\u00b0 and 15\u00b0 read the same before 2024-06-22 cannot be shown from the archived text, and the record is dated from the later date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      }
+    }
+  },
+  "baseCommit": "ba81ddb462418f36425f6d9206d509839e15198b",
+  "createdAt": "2026-12-24T13:13:44Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
