@@ -1,0 +1,1790 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a5a86dada860676cb7166c97",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-a5a"
+  },
+  "baseCommit": "5c6d7bce0d3a06f4c5e78dd56f4c8ebcbe383e82",
+  "startedAt": "2026-12-24T08:41:21Z",
+  "completedAt": "2026-12-24T08:49:30Z",
+  "assigned": [
+    "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+    "lk-20cffc52-5887-45ff-84c7-ec9fce35f550",
+    "lk-30491791-cb74-4e13-a1c7-a16fa35a6506",
+    "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95",
+    "lk-55446441-3bc1-49aa-aea7-039f6601394a",
+    "lk-5e5dea03-dea9-439e-bda4-7d7273b4def7",
+    "lk-6afcd544-60ba-4302-90b2-77d469514e3b",
+    "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+    "lk-933e74e0-8b43-485b-a879-9b69ce4d5f39",
+    "lk-97ef1089-7ae4-4f10-90ef-001d107603b8",
+    "lk-bce06d57-3c25-4e3b-969a-e6a5c016af1b",
+    "lk-c8bd5893-1177-4075-94ac-944be24cb219",
+    "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+    "lk-cfd33865-c150-446c-87a8-20548505243c",
+    "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+    "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1",
+    "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+    "lk-e6fb65d1-cea3-4e25-b85b-c5ceb66195aa",
+    "lk-e97c56f9-e876-40c1-8b41-72296f86874f",
+    "lk-ffd0e074-058b-4a32-af04-7b59c8050628"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+      "inputSha256": "b447668ac30c7223ef3a241e029f4b5bed63be878589dea3e97e60f22a1b9294",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The record leaves unknown whether the Act of 16 June 1970 was repealed and whether art. 19 now points to Book VIII. The Act of 28 February 2013 introducing the Code of Economic Law (read on the web in an official Walloon consolidated copy, not archived) repeals part of the 1970 Act in its art. 4 and provides in its art. 7 that references in existing acts to that legislation are presumed to refer to the equivalent Code provisions, in force 12 December 2013. The duty itself is unchanged.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the \"stays unknown\" sentence by: \"Art. 4 of the Act of 28 February 2013 repealed parts of the Act of 16 June 1970 and its art. 7 reads references to that legislation as references to the equivalent provisions of the Code of Economic Law (in force 12 December 2013); this Act is not archived.\" Archive that Act before citing it.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ec43794bc4c2929648b4bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2463e37a1f35e143bfa7c2ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18ec40f5ac68970a4e5c5856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5064abaf3bc68fe3275e1cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees under art. 20 of the Wage Protection Act; the Act of 28 February 2013 was read only through a web copy, not in the archive"
+      ],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "b447668ac30c7223ef3a241e029f4b5bed63be878589dea3e97e60f22a1b9294",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction employer pays by measured length, area or volume.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-20cffc52-5887-45ff-84c7-ec9fce35f550",
+      "inputSha256": "7ba75e1f63ff2a7df25e271f729035ff8ce803c0577a0cb29545431502883b62",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 48 excludes from the whole chapter establishments whose staff are under statutory rules that fix their trade-union status and provide consultation on safety and health. Not relevant to a private construction company, but absent.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add exception: \"The chapter does not apply to establishments and institutions whose staff are subject to statutory or regulatory provisions that fix their trade-union status and provide for consultation on safety, health and embellishment of the workplace (art. 48).\"",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Where there is neither a Committee nor a union delegation, art. 53 of the same chapter makes the workers themselves take part directly; the record says this only in a limitation and attributes it to the Code.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the action: \"where there is neither a Committee nor a union delegation, the workers take part directly in dealing with well-being questions (art. 53)\", citing p-caf16be21a8675f3b111cbbd.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9980687cec1f2040c117d7ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ebbb5d030129a22cc5405a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9b5ab0a6dfc922d600c3bd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38800c82a51751affcca50c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69d4f9dff0449e2d535919f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b30a3430e48f925edb56d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caf16be21a8675f3b111cbbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2ae8ef631628a7b1a0b7977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a347347c8f07235fd9b73c56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34dec4539801f05026207b0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ec4dea753830ad44beb6ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f78f250008fe7a10c8500c44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Social elections Act of 4 December 2007 and the royal decrees on the averaging method"
+      ],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "7ba75e1f63ff2a7df25e271f729035ff8ce803c0577a0cb29545431502883b62",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to private construction undertakings with at least 50 workers on average.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-30491791-cb74-4e13-a1c7-a16fa35a6506",
+      "inputSha256": "ae3dfa868b83b31c0ef1f79b63345f5b9a126395576dda0dfac05175c00fd000",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f78b273552aebf88e0222b80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15cabdc4401969fe1d11c126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb6bb5351a200a37b10ff0f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ec43794bc4c2929648b4bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f71a00949df3e8773d7344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcb2e46fb15c55c31980f3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc55ceb9bf0a226d98a5a442",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "ae3dfa868b83b31c0ef1f79b63345f5b9a126395576dda0dfac05175c00fd000",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The prohibitions bind every employer under the Wage Protection Act; practical relevance in construction is low.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95",
+      "inputSha256": "3c5a215ca8bcdc98039c57e9caadb9361531dc608496d1a88c56187b73242b76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa1f56790a630683192bb86e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baca40cafc8fd46cd00d1c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3067a632b80098a1ba8021d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d7c8bc2703d7cb0b12bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef86947d74fde23782eb21a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9ed949bab88deffd214006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a1b3ab0f14bc80c377c9fcc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. The scope record it depends on was read for title and exceptions; it matches art. III.1-1.",
+      "attestation": {
+        "propositionSha256": "3c5a215ca8bcdc98039c57e9caadb9361531dc608496d1a88c56187b73242b76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the offices, workshops and depots of a construction company, not to its temporary or mobile sites.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "4192fbb732bc1bf89e73e2a92649d7c3483c469136943ccd3d63982ad9fcf8a1"
+      }
+    },
+    {
+      "propositionId": "lk-55446441-3bc1-49aa-aea7-039f6601394a",
+      "inputSha256": "f1063b0694864a1312b8af933bb60dadc8e97167d2c553ad8b54d426438586ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The listed disclosures by the adviser stop at art. 32quinquiesdecies, second paragraph, 2° a) to c). Under 2° d) the adviser also gives the requester and the other directly involved person the proposed prevention measures and their justification in writing, in every formal procedure. A reader of the title may think that a requester outside violence or harassment cases receives nothing.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: \"The adviser also gives the requester and the other directly involved person, in writing, the proposed prevention measures for the specific work situation and their justification (2° d); further disclosures are in 2° e), 3° and 4° to 7° and are not listed here.\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0373747d51a8a9d409566d1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805e51fe8380e290232af35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31b294cd6c055ab967ad5b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e77ab4128f3d83f938c894a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a53f6a25e9b7ba56709db55a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17e023384f688c0bcde3f409",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2af3c7ea6c46fcd72dd5ed20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724887f8365fba921e77e149",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b99d6ba2c4c445b99f74fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8415742218e520eda236434b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0c3515befbaf1c2ba7af1f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["GDPR arts. 15 and 23 were not re-read against art. 32septiesdecies"],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "f1063b0694864a1312b8af933bb60dadc8e97167d2c553ad8b54d426438586ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer of workers in Belgium, so also to a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5e5dea03-dea9-439e-bda4-7d7273b4def7",
+      "inputSha256": "ec7577b32d8dcf072a23e28d3e35d09dddb31f0485dc78c9952b9c8c41a6d5a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The record gives the statutory invitation to present an attestation from EUR 7,143 only for the tax part. Art. 30bis, § 4 of the Act of 27 June 1969 has the same invitation for the social part (35% of the invoice amount if debts are higher or no attestation comes within a month). Title and conditions can suggest that the attestation is a tax matter only.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: \"The same invitation applies to the social part under art. 30bis, § 4 of the Act of 27 June 1969 (35% of the invoice amount); see lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94.\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "ec7577b32d8dcf072a23e28d3e35d09dddb31f0485dc78c9952b9c8c41a6d5a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Principals and contractors in construction must check and withhold for tax and social debts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6afcd544-60ba-4302-90b2-77d469514e3b",
+      "inputSha256": "9097b7305ba619576dbaf21352c185ea6d60b970f54164bc200332470d874a37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5847f44b5dd9af406d03742f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24cb3e6af08192803e42b43b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b493694d273dbb5da7430c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a830ae57adb1306a5ce5577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313b5b0c043fce25b63a8ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-972d7ecd33390a2304ec0ce1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9970137737a6eb60099c5dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "9097b7305ba619576dbaf21352c185ea6d60b970f54164bc200332470d874a37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where its risk analysis shows exposure to biological agents, for example work at waste-water installations.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+      "inputSha256": "00f618598e87d3221e428d3600be4a6a904375d8167d34f8b22be2baf85110b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 99 has a third payment term that is not stated: the commission of art. 91 and art. 93, second paragraph is paid within thirty days after acceptance of the order.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: \"the commission of arts. 91 and 93, second paragraph is paid within thirty days after the order is accepted\".",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27c2e51343f7ce75089fcc09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b98830cf8341554c19cd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f71a00949df3e8773d7344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcb2e46fb15c55c31980f3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc55ceb9bf0a226d98a5a442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b96be775c03d3b5544ce68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-747acc2dd3d0f91862af2a50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc44a14c0d29e01167b72927",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "00f618598e87d3221e428d3600be4a6a904375d8167d34f8b22be2baf85110b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer of workers in Belgium, so also to a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-933e74e0-8b43-485b-a879-9b69ce4d5f39",
+      "inputSha256": "25cbd697c47fdb6446b8973142191986680277c0637c280e3c2327fb99977a97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The scope of Title V.4 is not stated: diving work or work in compressed-air caissons in a hyperbaric environment (at least 100 hPa above local atmospheric pressure), excluding diving without breathing apparatus and diving in pressure-resistant equipment without such exposure (arts. V.4-1 and V.4-2). Caisson work is by definition a temporary or mobile construction site.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: \"The employer of workers exposed to a hyperbaric environment in diving work or in compressed-air caissons (arts. V.4-1 and V.4-2).\" Add the two exclusions of art. V.4-1 as an exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae1e8c3ca12d197ca7c4ad45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47f36fc23b1835e765ca1d44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-444a980b5e9180fe44cd4c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60054fd6a397ab82fee7ba0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "25cbd697c47fdb6446b8973142191986680277c0637c280e3c2327fb99977a97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Compressed-air caisson work is a temporary or mobile construction site (art. V.4-2) and diving work occurs in hydraulic construction.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-97ef1089-7ae4-4f10-90ef-001d107603b8",
+      "inputSha256": "81da1071ac5ad61d448a17b6bfb7ba42259d99e9aad493f5a8cdf730bd40cc5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The sanction in the same article is missing: a contractor that does not make the § 8 declaration owes the RSZ 5% of the total amount of the undeclared works excluding VAT, less what the subcontractor paid; a subcontractor that does not notify owes 5% of the works it subcontracted (§ 9).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add quantity: \"Failure to declare: 5% of the total amount of the undeclared works, excluding VAT, less amounts actually paid by the subcontractor under § 9; a subcontractor that breaches § 8, second paragraph owes 5% of the amount of the works it entrusted to its subcontractors (§ 9).\" Cite p-84a7113fb4adee4aa17f1235.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No legal instrument behind the RSZ notice of 23 October 2026 was found in the archive or by web search on 24 December 2026; royal decrees under art. 30quinquies"
+      ],
+      "notes": "PASS. Web check 24 December 2026: UNIZO (secondary) also says the removals start date of 1 January 2027 will not be met and that a new date is still to be set; no act or decree was found. The record states this conflict correctly. The implementing-decree listing passages are unverified in the source registry and are used only as a secondary listing.",
+      "attestation": {
+        "propositionSha256": "81da1071ac5ad61d448a17b6bfb7ba42259d99e9aad493f5a8cdf730bd40cc5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only when it performs or subcontracts removals; from 1 January 2027 at the latest under the instrument.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bce06d57-3c25-4e3b-969a-e6a5c016af1b",
+      "inputSha256": "fc71deb8e289657753e67aebff94b8ce8fe0b96befb08933e94198841d3228b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cec8c37407e9febb72c504eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce48f8bf9c2ce0e0b4b8a437",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f772e8f248f90b23f82edb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing royal decrees on surcharge, interest and fixed fee amounts, not re-read"
+      ],
+      "notes": "PASS. The archived consolidation shows no future version of art. 28; the Act of 30 May 2026 changes arts. 29 and 30.",
+      "attestation": {
+        "propositionSha256": "fc71deb8e289657753e67aebff94b8ce8fe0b96befb08933e94198841d3228b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer of workers in Belgium, so also to a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c8bd5893-1177-4075-94ac-944be24cb219",
+      "inputSha256": "919b171e19838deaf9304d47937a19eeea40f6223942d2db2b3fc14338303d68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing claims date art. 101 but not art. 166/1 itself. The archived consolidated Social Penal Code gives its insertion by art. 80 of the Act of 15 May 2024 as in force on 1 July 2024.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add timing: \"Art. 166/1 applies from 1 July 2024 (footnote in the archived consolidated Social Penal Code: W 2024-05-15/19, art. 80).\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cf1d3c210e7256c773b1650",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d57dc85892447f3059d853f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973ace6a12a1f75abfb7d92e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395fbfc139c38c2a6c2e9791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac77a407bfbb15bc1b8b2e39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cee2da824e3d15a3b196ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d842bef04e5e17bfe606056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cbd76465c29c156a7cc8ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b974c2a2c46cc29a7b78252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b17d2484ae1045d3b5bdad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0edef65b72959877512c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218d4803b037c7e835eeeef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70b20d3fbbe2e189be1bd630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b939e401c34ba675154bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33834809459aa3876bca6877",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Eco-cheque agreements 199088/CO/124 and 181687/CO/124: read only through the records named in the limitation"
+      ],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "919b171e19838deaf9304d47937a19eeea40f6223942d2db2b3fc14338303d68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers that owe eco-cheques under a sector or company agreement.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+      "inputSha256": "a0a4347b5bfe032decb9912344b27e99f78f176ac6120cf020c8e31412efddb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The territorial scope of art. 3 is not mentioned: subject to European regulations and international agreements, the Act applies to employees working in Belgium for an employer established in Belgium or attached to an operating seat established there. This matters for posted workers. The extension to holders of an artwork attestation (art. 1bis) is also absent.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add condition: \"Subject to European regulations and international social-security agreements, the Act applies to employees employed in Belgium by an employer established in Belgium or attached to an operating seat established in Belgium (art. 3). Art. 1bis extends the Act to certain artists without an employment contract.\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6cfced2d1f894c91208feea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe024510a0909936d99ca467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e18fd24956c6c51363b5c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feac0d03323e0caa0d8c9ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cb29c9029b47b6918367b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e83c0dd31932819cba7558be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0aebb1c26b50c28193ee1e49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11574d2149afa86f0c4430f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ec5903e267bdeccab0c18c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-698cba040adab6341618b842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6f8a621b9d2a6b068702a36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dee9fd1eab471f384e1abc6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6f55279e40b70f33866d67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eead89272e228e6c6b0d3644",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ffd6e583844bf4c8371f00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46dd4b219708563ffe8f0b0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3945f685b62929a9bd8a72cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e54550060ba14eee90adb94c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfb0d78a200c88573eedf6fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "a0a4347b5bfe032decb9912344b27e99f78f176ac6120cf020c8e31412efddb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer of workers in Belgium, so also to a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cfd33865-c150-446c-87a8-20548505243c",
+      "inputSha256": "7d73908e428d45fc2bbf9dbbffa12221065e5927a02fc6796391ce9ae6a109ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d56a96736010119e27eedce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9b99c42e724bb6b549b3f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babc0833fd791adb135df614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1776eb58d04b71edb22aa98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1efd229c12c643d038c57ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb015348b19fff40ff78cf77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f3f2c3409dae2115b7b58be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35a2f3118c27d60ca4b06e7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09514c77d1de627eb9e6fb5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cfc2e9b524834d166735e47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8107d617e106002a349e1f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c453b01514b3258112d047c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d46d237964290576e275a53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab1d610b1c04b42cc93ad192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f78b273552aebf88e0222b80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15cabdc4401969fe1d11c126",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "7d73908e428d45fc2bbf9dbbffa12221065e5927a02fc6796391ce9ae6a109ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer of workers in Belgium, so also to a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+      "inputSha256": "0af69d1f7d9fcd37366473db50684d50e407e3bc4d12f0558f341b0df8c920a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions and limits in the same article are not recorded: § 10 excludes a natural-person principal having the works done exclusively for private purposes; § 4 excludes withholding for a contractor-employer not established in Belgium, without social debts in Belgium and whose workers all hold a valid posting certificate; § 4, third paragraph limits the withholding to the debts at the time of payment. The first two do not mislead a construction company that finds a debt in the RSZ database, hence MINOR.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add exceptions: \"Art. 30bis does not apply to a natural-person principal who has the works carried out exclusively for private purposes (§ 10). The withholdings do not apply to a contractor that is an employer not established in Belgium, has no social debts in Belgium and whose workers all hold a valid posting certificate (§ 4).\" Add condition: \"Withholdings are limited, where applicable, to the debts of the contractor or subcontractor at the time of payment (§ 4, third paragraph).\"",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. The current and the future text of art. 30bis were compared in full: § 4 is identical in both.",
+      "attestation": {
+        "propositionSha256": "0af69d1f7d9fcd37366473db50684d50e407e3bc4d12f0558f341b0df8c920a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis covers works in immovable property ordered by or subcontracted within construction.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1",
+      "inputSha256": "519aa0704316309fddef0f1e5f9c4edba27c5c8ca49fd7cb3d6f7331bb46388e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No legal instrument behind the RSZ notice of 23 October 2026 was found in the archive or by web search on 24 December 2026; royal decrees under art. 30quinquies"
+      ],
+      "notes": "PASS. Compared with the archived art. 201 text, paragraph by paragraph. § 3 (chain liability) is outside the title. Same web check on the suspension as for lk-97ef1089.",
+      "attestation": {
+        "propositionSha256": "519aa0704316309fddef0f1e5f9c4edba27c5c8ca49fd7cb3d6f7331bb46388e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that orders removals for a price is a principal under § 1, 2°; from 1 January 2027 at the latest under the instrument.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+      "inputSha256": "24b3405ef4f8dc0c8382c587d42f64a416962a78bf248eaf9d7f0894d93f61c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7666f49430ee2ba2d624a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae8df0f967e47c7af5eac72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4815a8e7abd01dc64bde7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab9259e574e50e6d29c546af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3544c67f2f558086927ae262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b870cd2065df1fdddc351c1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "24b3405ef4f8dc0c8382c587d42f64a416962a78bf248eaf9d7f0894d93f61c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers whose work rules provide for fines.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e6fb65d1-cea3-4e25-b85b-c5ceb66195aa",
+      "inputSha256": "bf6ebbfc868f1157cb5f86a8e84eb9fdc3eb17e755663881c9c5c0a606b66e8d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record says the internal-transfer rule falls away where the change of function \"results from the chapter VI rules on the physician's decisions\". That names the wrong rules. In title 4 of book I of the archived Code, chapter V (arts. I.4-45 to I.4-71) is the chapter on the decision of the prevention adviser-occupational physician; chapter VI (from art. I.4-71/1) is \"Werkhervatting voor arbeidsongeschikte werknemers\", the return to work of workers unfit for work. Art. I.4-25 exempts only a change of function that follows from chapter VI. As written, an employer could skip the prior health assessment for a transfer to a safety function or specific-risk activity because it follows an ordinary decision or recommendation of the physician under chapter V (for example art. I.4-68), which the article does not exempt.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the text of exceptions[0] by: \"The internal-transfer rule (art. I.4-25, § 1, first paragraph, 2°) does not apply where the change of function results from the application of chapter VI of title 4, on the return to work of workers unfit for work (heading 'Werkhervatting voor arbeidsongeschikte werknemers', arts. I.4-71/1 and following, including the reintegration trajectory). A change of function that only follows a decision or recommendation of the occupational physician under chapter V (arts. I.4-45 to I.4-71) is not named in this exemption.\" Keep e4 and e9 and add evidence for the heading of chapter VI.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e4", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e12552061c601bb9ce167ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d60d2d9bd035017904681f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326a95144945babc1fb4d3fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c107c1f71e1ccd68ad25317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d695d723f611a7a35a610896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3a0737f90dc168cbe7e7a5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a265891010b9db39986dbd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-538795181998a6098038782f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "CORRECT. Chapter headings V and VI of title 4, book I, read in the archived consolidation. The other claims match arts. I.4-25, I.4-26 and I.4-28.",
+      "attestation": {
+        "propositionSha256": "bf6ebbfc868f1157cb5f86a8e84eb9fdc3eb17e755663881c9c5c0a606b66e8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer of workers in Belgium, so also to a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e97c56f9-e876-40c1-8b41-72296f86874f",
+      "inputSha256": "bf89775ffa67a4876f71c680bd49dffa1d3e1326e17fcde2fd59fc447dd3de0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exclusion covers only art. 17, § 1, first paragraph, 1° and 3° to 7° of the royal decree of 28 November 1969, not 2° (public broadcasters). The claim names art. 17, § 1 as a whole and leaves the item numbers to the passage.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write: \"persons employed under article 17, § 1, first paragraph, 1° and 3° to 7°, of the royal decree of 28 November 1969 in compliance with all conditions of that article\".",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c847b606b0b0e2a774767360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4895e13181969609dff5a391",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99dc3c419a78aaf744b81134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1701321579b8bfee4dbd8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b766be45c2b4e56bcf23d7ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec874f21bc42eb6baa4901f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e13a2ba62fd61918ac4d298c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-069be02c28ce966915df1223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bd272afcd481055e8b3e118",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-082d03eff04406c129fa0396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b104184fe21b7ce18a03fd18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04461c2a0417b40358d67f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a31665523c48217474816975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0b67bdb5da275e4128b71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3945f685b62929a9bd8a72cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e54550060ba14eee90adb94c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfb0d78a200c88573eedf6fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Constitutional Court judgment 53/2020 (not archived, not read by me)"],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "bf89775ffa67a4876f71c680bd49dffa1d3e1326e17fcde2fd59fc447dd3de0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer of workers in Belgium, so also to a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ffd0e074-058b-4a32-af04-7b59c8050628",
+      "inputSha256": "a5415315c1b968aa91ad6fffc6331b223d85a79f0ad8efac384dd832ed722be9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ab15153e444c56e1c751bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "PASS. Quotes, actor, conditions, exceptions and dates compared with the archived article and its neighbours.",
+      "attestation": {
+        "propositionSha256": "a5415315c1b968aa91ad6fffc6331b223d85a79f0ad8efac384dd832ed722be9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers bound by one of the named collective agreements.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.6,
+      "detail": "run by the remote factory executor at 5c6d7bce0d3a06f4c5e78dd56f4c8ebcbe383e82"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.9,
+      "detail": "run by the remote factory executor at 5c6d7bce0d3a06f4c5e78dd56f4c8ebcbe383e82"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "association-work-act-2020-12-24",
+      "sourceSha256": "a76d1a8b9e4042b58eb91b4f1f2e3da1c17fd089ab0ca08fab53e5b05fc617c1"
+    },
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "criminal-code-book-2-introduction-act-2024-02-29",
+      "sourceSha256": "996f8ffcbbbb2e6903995110156dfc1d0b365a990cb624fff8e3c175273814bc"
+    },
+    {
+      "sourceId": "criminal-surcharges-act-1952-03-05",
+      "sourceSha256": "00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "final-pay-statement-royal-decree-1966-09-27",
+      "sourceSha256": "a8c5355be9cc20460058ea2dc7f1f6b04e504455d5dbbd27afb19b792076e886"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "pay-statement-data-royal-decree-2009-09-20",
+      "sourceSha256": "cf249ddd94c37ab10b26f51021ce332757b4da7c4d3ec999d2c4ca581b253600"
+    },
+    {
+      "sourceId": "privacy-act-2018",
+      "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322"
+    },
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849"
+    },
+    {
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600"
+    },
+    {
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16",
+      "sourceSha256": "de75f37210492bbc6b2c91e949aeb5b545bc41e78b700d35f121ea631df7c1ff"
+    },
+    {
+      "sourceId": "social-criminal-law-amendment-act-2026-03-16-gazette-nl",
+      "sourceSha256": "c8234a14b457fb85e5f96cbeb9a765a2b1ba386478533756c86d77ca326f6bfb"
+    },
+    {
+      "sourceId": "social-documents-royal-decree-5-1978",
+      "sourceSha256": "ebc64b7c59328c07396a5207ec404f6debdcf4ad3834e2e458e458036e421496"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+      "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b"
+    },
+    {
+      "sourceId": "social-penal-code-aggravation-act-2025-12-19",
+      "sourceSha256": "f2137715442320acaa071410bcb8f01643bcc4b9e0f86d43b0c8f44ecdf8c8a5"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "social-security-act-1969-fr",
+      "sourceSha256": "9e288f8505a6b8c31cc9399468791e4c9f52d1e45e30b1170d97e7f6a655883c"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    },
+    {
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    },
+    {
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b"
+    }
+  ]
+}
