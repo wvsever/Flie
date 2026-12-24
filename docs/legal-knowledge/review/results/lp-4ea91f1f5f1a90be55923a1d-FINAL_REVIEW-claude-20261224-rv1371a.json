@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4ea91f1f5f1a90be55923a1d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1371a"
+  },
+  "baseCommit": "25b18636b17fd0faf6ea5077a192d45f03f72695",
+  "startedAt": "2026-12-24T02:46:00Z",
+  "completedAt": "2026-12-24T02:49:11Z",
+  "assigned": [
+    "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+    "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6",
+    "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+    "lk-746483ae-48dd-404b-b05a-cfb626d20046",
+    "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+    "lk-aef883bd-95c8-4e84-b6d4-c111b599fec6",
+    "lk-c336d464-4471-42b8-a5e7-328282b44da8",
+    "lk-f18e0634-1616-4d0c-bbb7-443161b8b85e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+      "inputSha256": "58e25e747e0734416e9a6aca7a59f69ac50d6ff65de22efa6b38df914ed04c1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 6, § 1, 3° (p-c853d16bdc6bb72302deda07) also says what the agency states if the user has no registration number: for a natural person the name, first name and main residence, for a legal person the company name, legal form and registered office, or other identification set by the institution. The record names only the number.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the alternative identification of the user.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1ea77811d44c9e2c62c3f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bc846c9af1845cb1018ac01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ef23566071f98b5a8578c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65ade6229837ffa353b2111d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71dd376c2bb5f7468353ed45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2be6fcbda8be688d4cb848",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "58e25e747e0734416e9a6aca7a59f69ac50d6ff65de22efa6b38df914ed04c1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6",
+      "inputSha256": "b2fc09365623ae237a194e27f4991ebfe82254a6b7fec237b5e0549b1411d1d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b1ea77811d44c9e2c62c3f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bc846c9af1845cb1018ac01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ef23566071f98b5a8578c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ab64161192e2c7cd12e682d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b2fc09365623ae237a194e27f4991ebfe82254a6b7fec237b5e0549b1411d1d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0",
+      "inputSha256": "64a495b8993c12e876b855db3e36bbd931c012952c6fd28dbcd9aab078653f0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c50f0401c45e6bb5d5cf126a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64b3d5dff0545d8db522019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2e14b3ace1749ca47ec82f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13ad20cbb7c05652c4593104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00b1312f1c4f7a20abd4a6a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49cf4f13da92aa58441ca721",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c59d85dabd5d3049e2cd94e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "64a495b8993c12e876b855db3e36bbd931c012952c6fd28dbcd9aab078653f0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-746483ae-48dd-404b-b05a-cfb626d20046",
+      "inputSha256": "849a7286ca47b540de6d214ad9e221ce4aa338c25a075df812e1060a88294d20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7eb190e7f6197759aa74b6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab5f0f7007b6d3d68729500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-270644a46b7c5996a2bad960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401b595ef3b88c025d36ff32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b5f47f5aa1eeaadc206f250",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a0e6be50aaa7ca8abf91a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e6cf0d41614a816a4acd62e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2659566c8b1d5f888d5e6a1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c660e7e7afb3466975fd4d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6b377f42-77a7-401e-ba73-9e498a9c79db": "c9b0963bc7c70a69d7cd42accb3baf2fb213506693356f2f0c94b6f0c9f8f8c3"
+      },
+      "attestation": {
+        "propositionSha256": "849a7286ca47b540de6d214ad9e221ce4aa338c25a075df812e1060a88294d20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+      "inputSha256": "84221540815a7fce8b795f1b336e89e36387f1bdea49c1332bb15bd986972b77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cec99e5b92639e48b193f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab607145f308f01766a85681",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff20c5ac6ad70f6daebdb5d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c52cb02a0ad50d49ef815a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d00bf3583fe2d48b68c72c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "84221540815a7fce8b795f1b336e89e36387f1bdea49c1332bb15bd986972b77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-aef883bd-95c8-4e84-b6d4-c111b599fec6",
+      "inputSha256": "e369c1d4a9af6160c693059e4c426198418bb6b19a7d05964e9ea94c6b0e3855",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-270644a46b7c5996a2bad960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c5e6089e2a9b7d9eb7f2000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cfb19c555473f239bd16bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f3d727ac83799fa19238233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eadff31b9fbc53e2b2e0d518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c660e7e7afb3466975fd4d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef9a74e9026a155273a6102d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-658f675f0604877cbfd5d809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb190e7f6197759aa74b6eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e369c1d4a9af6160c693059e4c426198418bb6b19a7d05964e9ea94c6b0e3855",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c336d464-4471-42b8-a5e7-328282b44da8",
+      "inputSha256": "85842aa38d627e45da3997ad6806f07b208efd7ed1363d9ce5273529da4ee342",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The record dates the revision rules from 19 March 2022, which is right for art. 119, § 1, of the Act. The form requirement in the conditions, as far as it covers applications for revision, comes from art. 4, § 1, of the royal decree as replaced from 2 March 2023 (p-0da2f6f67fb7892c56a8fec4, footnote 5). That date is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the date of 2 March 2023 for the wording of art. 4, § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-658f675f0604877cbfd5d809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eb190e7f6197759aa74b6eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ab5f0f7007b6d3d68729500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f12e5ea84ae8ee23aaef5bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da2f6f67fb7892c56a8fec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d70ec868d7d49651d03dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4863e24a4c32a01bcdae25ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-268019894298f50be906d796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4542984ba5714bc35f6c9053",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6b377f42-77a7-401e-ba73-9e498a9c79db": "c9b0963bc7c70a69d7cd42accb3baf2fb213506693356f2f0c94b6f0c9f8f8c3"
+      },
+      "attestation": {
+        "propositionSha256": "85842aa38d627e45da3997ad6806f07b208efd7ed1363d9ce5273529da4ee342",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f18e0634-1616-4d0c-bbb7-443161b8b85e",
+      "inputSha256": "05493f3bc90f201e684bd2884e55cd56c0dc8bae3d1a8184ba1e417c6fff2c72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7eb190e7f6197759aa74b6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab5f0f7007b6d3d68729500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-270644a46b7c5996a2bad960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4542984ba5714bc35f6c9053",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f3d727ac83799fa19238233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eadff31b9fbc53e2b2e0d518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c660e7e7afb3466975fd4d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6cf0d41614a816a4acd62e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2659566c8b1d5f888d5e6a1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401b595ef3b88c025d36ff32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b5f47f5aa1eeaadc206f250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c5e6089e2a9b7d9eb7f2000",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6b377f42-77a7-401e-ba73-9e498a9c79db": "c9b0963bc7c70a69d7cd42accb3baf2fb213506693356f2f0c94b6f0c9f8f8c3"
+      },
+      "attestation": {
+        "propositionSha256": "05493f3bc90f201e684bd2884e55cd56c0dc8bae3d1a8184ba1e417c6fff2c72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 25b18636b17fd0faf6ea5077a192d45f03f72695",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 25b18636b17fd0faf6ea5077a192d45f03f72695",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.5
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "asbestos-fund-royal-decree-2007-05-11",
+      "sourceSha256": "10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829"
+    },
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27-fr",
+      "sourceSha256": "4050e307e6ebfc96ad712caef5ef8ea208aec95a873ac4701c7b9310e06b1569"
+    }
+  ]
+}
