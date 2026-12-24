@@ -225,6 +225,11 @@ function reasonKey(status: number, reason: string | null): MessageKey {
                 @if (early()) {
                   <p class="notice small" role="note">{{ i18n.t('groundWorks.early') }}</p>
                 }
+                @if (p.workOrder.region === 'flanders') {
+                  <p class="small muted" data-klip-registration>
+                    {{ i18n.t('groundWorks.registration') }}
+                  </p>
+                }
                 <flie-ground-special-fields
                   [value]="special()"
                   (valueChange)="special.set($event)"

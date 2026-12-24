@@ -13,6 +13,7 @@ import type {
   LezRegion,
   LowEmissionZone,
   N1Class,
+  N2Mass,
   VehicleCategory,
   Worksite,
   ZoneAccess,
@@ -26,6 +27,7 @@ import {
   EURO_STANDARDS,
   FUELS,
   N1_CLASSES,
+  N2_MASSES,
   REGIONS,
   VEHICLE_CATEGORIES,
 } from '../shared/low-emission';
@@ -47,6 +49,8 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'sourceTitle:length': 'zones.error.title',
   'sourceCheckedOn:in-the-future': 'zones.error.checkedOn',
   'criteria.minimumEuro:minimum-with-access': 'zones.error.minimum',
+  'criteria.access:access-for-kind': 'zones.error.accessForKind',
+  'criteria.hybridMaxCo2:range': 'zones.error.hybrid',
   'dayPassesPerYear:range': 'zones.error.passes',
   'name:length': 'zones.error.name',
 };
@@ -58,6 +62,12 @@ interface CriterionDraft {
   readonly minimumEuro: EuroStandard;
   /** Used only when the criterion is for vans (N1) alone; all three means no split. */
   readonly n1Classes: readonly N1Class[];
+  /** Used only for N2 lorries alone; both means no split. */
+  readonly n2Masses: readonly N2Mass[];
+  /** Used only for N3 lorries alone: the criterion is about mobile cranes. */
+  readonly crane: boolean;
+  /** The highest CO2 in g/km for a criterion about hybrids; empty for one about every vehicle. */
+  readonly hybridMaxCo2: string;
 }
 
 interface VersionDraft {
@@ -76,13 +86,22 @@ const newCriterion = (): CriterionDraft => ({
   access: 'minimum',
   minimumEuro: 'euro-6',
   n1Classes: N1_CLASSES,
+  n2Masses: N2_MASSES,
+  crane: false,
+  hybridMaxCo2: '',
 });
 
 /** Whether a criterion is for vans alone, so it may name weight classes. */
 const vansOnly = (criterion: CriterionDraft): boolean =>
   criterion.categories.length === 1 && criterion.categories[0] === 'n1';
 
+const only = (criterion: CriterionDraft, category: VehicleCategory): boolean =>
+  criterion.categories.length === 1 && criterion.categories[0] === category;
+const forCranes = (criterion: CriterionDraft): boolean => only(criterion, 'n3') && criterion.crane;
+
 const ACCESS: readonly ZoneAccess[] = ['allowed', 'banned', 'minimum'];
+/** For mobile cranes: they may enter, may not, or only with a derogation. */
+const CRANE_ACCESS: readonly ZoneAccess[] = ['allowed', 'banned', 'derogation'];
 const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
 
 /**
@@ -399,7 +418,7 @@ const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
                             [id]="'crit-access-' + n"
                             (change)="editCriterion(n, { access: $any($event.target).value })"
                           >
-                            @for (option of access; track option) {
+                            @for (option of accessFor(criterion); track option) {
                               <option [value]="option" [selected]="criterion.access === option">
                                 {{ i18n.t(accessKey(option)) }}
                               </option>
@@ -465,6 +484,53 @@ const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
                           }
                         </div>
                       }
+                      @if (only(criterion, 'n2')) {
+                        <div
+                          class="checks"
+                          role="group"
+                          [attr.aria-label]="i18n.t('emissions.n2Mass')"
+                        >
+                          @for (option of masses; track option) {
+                            <label>
+                              <input
+                                type="checkbox"
+                                [checked]="criterion.n2Masses.includes(option)"
+                                (change)="toggleMass(n, option, $any($event.target).checked)"
+                              />
+                              {{ i18n.t(massKey(option)) }}
+                            </label>
+                          }
+                        </div>
+                      }
+                      @if (only(criterion, 'n3')) {
+                        <div class="checks">
+                          <label>
+                            <input
+                              type="checkbox"
+                              [checked]="criterion.crane"
+                              (change)="setCrane(n, $any($event.target).checked)"
+                            />
+                            {{ i18n.t('zones.onlyCranes') }}
+                          </label>
+                        </div>
+                      }
+                      @if (!forCranes(criterion)) {
+                        <div class="field">
+                          <label class="field-label" [for]="'crit-co2-' + n">{{
+                            i18n.t('zones.hybridMaxCo2')
+                          }}</label>
+                          <input
+                            [id]="'crit-co2-' + n"
+                            type="number"
+                            inputmode="numeric"
+                            min="0"
+                            max="999"
+                            step="1"
+                            [value]="criterion.hybridMaxCo2"
+                            (input)="editCriterion(n, { hybridMaxCo2: $any($event.target).value })"
+                          />
+                        </div>
+                      }
                       @if (draft().criteria.length > 1) {
                         <button
                           type="button"
@@ -510,10 +576,15 @@ export class LowEmissionZones implements OnInit {
   protected readonly euros = EURO_STANDARDS;
   protected readonly classes = N1_CLASSES;
   protected readonly regions = REGIONS;
-  protected readonly access = ACCESS;
+  protected readonly accessFor = (criterion: CriterionDraft): readonly ZoneAccess[] =>
+    forCranes(criterion) ? CRANE_ACCESS : ACCESS;
   protected readonly regionKey = regionKey;
   protected readonly n1ClassLabel = n1ClassLabel;
   protected readonly vansOnly = vansOnly;
+  protected readonly only = only;
+  protected readonly forCranes = forCranes;
+  protected readonly masses = N2_MASSES;
+  protected readonly massKey = (mass: N2Mass): MessageKey => `emissions.n2Mass.${mass}`;
   protected readonly fuelKey = fuelKey;
   protected readonly categoryKey = categoryKey;
   protected readonly accessKey = accessKey;
@@ -539,7 +610,9 @@ export class LowEmissionZones implements OnInit {
       draft.criteria.every(
         (criterion) =>
           criterion.categories.length > 0 &&
-          (!vansOnly(criterion) || criterion.n1Classes.length > 0),
+          (!vansOnly(criterion) || criterion.n1Classes.length > 0) &&
+          (!only(criterion, 'n2') || criterion.n2Masses.length > 0) &&
+          /^\d{0,3}$/.test(criterion.hybridMaxCo2),
       ) &&
       (draft.dayPassesPerYear === '' || /^\d{1,3}$/.test(draft.dayPassesPerYear))
     );
@@ -618,12 +691,31 @@ export class LowEmissionZones implements OnInit {
         c === category ? checked : current.includes(c),
       ),
     });
+    // Another category makes it a criterion for every vehicle again.
+    this.setCrane(index, false);
   }
 
   protected toggleClass(index: number, n1Class: N1Class, checked: boolean): void {
     const current = this.draft().criteria[index]?.n1Classes ?? [];
     this.editCriterion(index, {
       n1Classes: N1_CLASSES.filter((c) => (c === n1Class ? checked : current.includes(c))),
+    });
+  }
+
+  protected toggleMass(index: number, mass: N2Mass, checked: boolean): void {
+    const current = this.draft().criteria[index]?.n2Masses ?? [];
+    this.editCriterion(index, {
+      n2Masses: N2_MASSES.filter((m) => (m === mass ? checked : current.includes(m))),
+    });
+  }
+
+  /** Cranes have no Euro minimum and only they a derogation, so the choice moves along. */
+  protected setCrane(index: number, crane: boolean): void {
+    const access = this.draft().criteria[index]?.access ?? 'minimum';
+    const kept = (crane ? CRANE_ACCESS : ACCESS).includes(access);
+    this.editCriterion(index, {
+      crane,
+      access: kept ? access : crane ? 'derogation' : 'minimum',
     });
   }
 
@@ -666,6 +758,14 @@ export class LowEmissionZones implements OnInit {
           ...(vansOnly(criterion) && criterion.n1Classes.length < N1_CLASSES.length
             ? { n1Classes: criterion.n1Classes }
             : {}),
+          ...(only(criterion, 'n2') && criterion.n2Masses.length < N2_MASSES.length
+            ? { n2Masses: criterion.n2Masses }
+            : {}),
+          ...(forCranes(criterion)
+            ? { kind: 'mobile-crane' }
+            : criterion.hybridMaxCo2 === ''
+              ? {}
+              : { hybridMaxCo2: Number(criterion.hybridMaxCo2) }),
         })),
         dayPassesPerYear: draft.dayPassesPerYear === '' ? null : Number(draft.dayPassesPerYear),
       });

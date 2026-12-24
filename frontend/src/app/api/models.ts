@@ -692,6 +692,8 @@ export interface ChainParty {
   readonly instructionsClause: boolean;
   readonly instructionsClauseOn: string | null;
   readonly instructionsClauseReference: string | null;
+  /** The clauses ticked for a subcontractor's contract (BC4); absent from an older server. */
+  readonly contractClauses?: readonly string[];
   /** Days received from a direct contractor on a Flemish project (ADR 0031); absent from an older server. */
   readonly statementReceivedOn?: string | null;
   readonly evidenceAskedOn?: string | null;
@@ -999,10 +1001,14 @@ export type EuroStandard =
   | 'euro-6'
   | 'euro-6d-temp'
   | 'euro-6d'
+  | 'euro-vi-d'
+  | 'euro-vi-e'
   | 'euro-7';
-export type ZoneAccess = 'allowed' | 'banned' | 'minimum';
+export type ZoneAccess = 'allowed' | 'banned' | 'minimum' | 'derogation';
 /** The N1 weight class by reference mass: I up to 1,305 kg, II up to 1,760 kg, III above. */
 export type N1Class = 'i' | 'ii' | 'iii';
+/** An N2 lorry up to or above a reference mass of 2,610 kg. */
+export type N2Mass = 'light' | 'heavy';
 /** The region whose instrument a zone follows; it names the table an estimate is read from. */
 export type LezRegion = 'flanders' | 'brussels' | 'wallonia';
 
@@ -1012,6 +1018,11 @@ export interface EmissionFacts {
   readonly category: VehicleCategory | null;
   readonly euroStandard: EuroStandard | null;
   readonly n1Class: N1Class | null;
+  /** The last three facts are absent from an older server. */
+  readonly n2Mass?: N2Mass | null;
+  readonly mobileCrane?: boolean;
+  /** In g/km; null when the vehicle is no hybrid or it is not recorded. */
+  readonly hybridCo2?: number | null;
   readonly firstRegisteredOn: string | null;
 }
 
@@ -1022,6 +1033,12 @@ export interface ZoneCriterion {
   readonly minimumEuro: EuroStandard | null;
   /** Only on a criterion for vans (N1) alone; absent, it covers every class. */
   readonly n1Classes?: readonly N1Class[];
+  /** Only on a criterion for N2 lorries alone; absent, it covers both masses. */
+  readonly n2Masses?: readonly N2Mass[];
+  /** Only for N3 alone: the criterion is about mobile cranes. */
+  readonly kind?: 'mobile-crane';
+  /** The criterion is about hybrids with at most this CO2 in g/km. */
+  readonly hybridMaxCo2?: number;
 }
 
 export interface ZoneRule {

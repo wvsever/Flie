@@ -260,6 +260,8 @@ import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-s
 import * as handoverShares from '../application/handover-shares';
 import * as quotationExtras from '../application/quotation-extras';
 import * as renovationLoans from '../application/renovation-loans';
+import { getProjectCosts } from '../application/project-costs';
+import { D1ProjectCostStore } from './adapters/d1-project-cost-store';
 import * as projectStops from '../application/project-stops';
 import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
 import * as shortcomings from '../application/shortcomings';
@@ -1117,6 +1119,10 @@ const SITE_HANDLERS = {
   ),
   'me.catchUpRest': siteRead(
     (c) => myCatchUpRest(c.sites, c.actor),
+    (value) => value,
+  ),
+  'me.weatherReturn': siteRead(
+    (c) => weatherStops.myWeatherReturn(c.sites, c.actor),
     (value) => value,
   ),
   'me.timeEvents.create': (context) =>
@@ -3166,6 +3172,10 @@ const HANDED_OVER_HANDLERS = {
   ),
   'project.stopHours.get': siteRead(
     (c) => projectStops.projectStopHours(stopDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.costs.get': siteRead(
+    (c) => getProjectCosts({ ...c.sites, costs: new D1ProjectCostStore(c.env.DB) }, c.actor, id(c)),
     (value) => value,
   ),
   'project.stop.save': siteMutation((c, b) =>

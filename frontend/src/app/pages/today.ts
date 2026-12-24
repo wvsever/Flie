@@ -22,6 +22,7 @@ import { FirstAidCard } from './first-aid-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
 import { MyCatchUpRest } from './my-catch-up-rest';
+import { MyWeatherReturn } from './my-weather-return';
 import { MyProductSheets } from './my-product-sheets';
 import { MySafety } from './my-safety';
 import { MySchedule } from './my-schedule';
@@ -56,6 +57,7 @@ import { MyWorkOrders } from './work-orders';
     MyDuties,
     MySchedule,
     MyCatchUpRest,
+    MyWeatherReturn,
     MyWorkOrders,
     OfficialRegistration,
     Overview,
@@ -289,6 +291,7 @@ import { MyWorkOrders } from './work-orders';
             <div class="col today-plan">
               <flie-my-schedule [compact]="!reviewer()" />
               <flie-my-absences [canAsk]="reviewer() || screens().timeOff" />
+              <flie-my-weather-return />
               <flie-my-catch-up-rest />
               <flie-my-safety />
               <flie-my-product-sheets />

@@ -43,3 +43,7 @@ Accepted by the agent, for parts the project owner accepted with [BC49](../belgi
 - **No extra database call:** the three reads join the same batch.
 
 An e-mail a week can come too late for a tender's date or a letter with fifteen days; the Overview shows them at once. Not built: a reminder for other safety qualifications, and one for supervisors.
+
+## Amendment, 24 December 2026: contracts with private customers
+
+Accepted by the agent within [BC24](../belgian-construction/bc24.md); no migration. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md). The Overview and the weekly e-mail also count dates of contracts with private customers: a Breyne guarantee whose proof was not given, a release that was asked for, during 15 days after the request, and a repayment, during 14 days after a withdrawal. Only the number is given, without a customer's name, and the link opens **Quotations**.

@@ -161,6 +161,7 @@ export type RouteId =
   | 'project.stop.save'
   | 'project.stop.remove'
   | 'project.stopHours.get'
+  | 'project.costs.get'
   | 'shortcomings.list'
   | 'shortcomings.add'
   | 'shortcoming.update'
@@ -359,6 +360,7 @@ export type RouteId =
   | 'siteLabels.list'
   | 'me.time'
   | 'me.catchUpRest'
+  | 'me.weatherReturn'
   | 'me.timeEvents.create'
   | 'me.timeEvent.linkSite'
   | 'timesheets.list'
@@ -995,6 +997,8 @@ const ROUTES: readonly RouteDefinition[] = [
     },
   },
   { path: '/projects/:id/stop-hours', methods: { GET: 'project.stopHours.get' } },
+  // The estimate against what was recorded (BC10, ADR 0191): administrators only.
+  { path: '/projects/:id/costs', methods: { GET: 'project.costs.get' } },
   // A subcontractor or supplier who does not deliver (BC86, ADR 0146).
   { path: '/shortcomings', methods: { GET: 'shortcomings.list', POST: 'shortcomings.add' } },
   {
@@ -1594,6 +1598,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
   { path: '/me/catch-up-rest', methods: { GET: 'me.catchUpRest' } },
+  { path: '/me/weather-return', methods: { GET: 'me.weatherReturn' } },
   { path: '/me/time-events', methods: { POST: 'me.timeEvents.create' } },
   { path: '/me/time-events/:id/site', methods: { POST: 'me.timeEvent.linkSite' } },
   { path: '/timesheets', methods: { GET: 'timesheets.list' } },

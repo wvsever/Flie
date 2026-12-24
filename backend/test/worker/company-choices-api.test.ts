@@ -108,6 +108,7 @@ const DEFAULTS = {
   signalChecklist: false,
   publicSiteEvents: false,
   workerCatchUp: false,
+  weatherReturn: false,
   recoveryYearJuly: false,
 };
 
@@ -183,6 +184,7 @@ describe('company choices (ADR 0045)', () => {
         signalChecklist: null,
         publicSiteEvents: null,
         workerCatchUp: null,
+        weatherReturn: null,
         recoveryYear: null,
         wasteRegister: null,
       },
@@ -413,6 +415,7 @@ describe('company choices (ADR 0045)', () => {
         signalChecklist: 0,
         publicSiteEvents: 0,
         workerCatchUp: 0,
+        weatherReturn: 0,
         recoveryYearJuly: 0,
       },
       {
@@ -516,6 +519,7 @@ describe('company choices (ADR 0045)', () => {
         signalChecklist: 0,
         publicSiteEvents: 0,
         workerCatchUp: 0,
+        weatherReturn: 0,
         recoveryYearJuly: 0,
       },
     ]);

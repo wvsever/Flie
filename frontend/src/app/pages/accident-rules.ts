@@ -66,12 +66,4 @@ export function declareBy(
 export type FormField =
   '8' | '16' | '21' | '22' | '23' | '25' | '28' | '30' | '33' | '34' | '35' | '45' | '46';
 /** What the person fills in on the insurer's own form; most of it does not belong in Flie. */
-export const FORM_ONLY = [
-  'employer',
-  'person',
-  'hours',
-  'injury',
-  'witnesses',
-  'pay',
-  'fund',
-] as const;
+export const FORM_ONLY = ['employer', 'person', 'injury', 'witnesses', 'pay', 'fund'] as const;

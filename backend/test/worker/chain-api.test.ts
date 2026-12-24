@@ -215,6 +215,29 @@ describe('the chain of a project', () => {
     });
   });
 
+  // BC4, ADR 0030 amendment of 24 December 2026.
+  it('keeps the clauses ticked for a subcontractor’s contract, for administrators', async () => {
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    const main = await party(
+      await add({ role: 'main-contractor', parentId: client.id, name: 'Main', ownCompany: true }),
+    );
+    const sub = await party(await add({ role: 'subcontractor', parentId: main.id, name: 'Sub' }));
+    expect(sub).toMatchObject({ contractClauses: [] });
+    const patch = (body: Record<string, unknown>, cookie = admin) =>
+      call(`/api/v1/chain-parties/${sub.id}`, { method: 'PATCH', cookie, body });
+    const contractClauses = ['safety-duties', 'attendance-means'];
+    expect((await patch({ version: 1, contractClauses }, supervisor)).status).toBe(403);
+    expect(await reason(await patch({ version: 1, contractClauses: ['price'] }))).toBe(
+      'unknown-clause',
+    );
+    expect((await patch({ version: 1, contractClauses })).status).toBe(200);
+    await patch({ version: 2, name: 'Sub (renamed)' });
+    const list = await call(`/api/v1/projects/${PROJECT}/chain`, { cookie: admin });
+    expect((await json<{ parties: Party[] }>(list)).parties.at(-1)).toMatchObject({
+      contractClauses,
+    });
+  });
+
   // BC36 with BC4, ADR 0031 amendment of 23 December 2026.
   it('records the days a statement and its documents were received, and audits no day', async () => {
     const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));

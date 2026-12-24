@@ -2429,6 +2429,31 @@ export const pagesFr: PageMessages = {
     'Partout en Belgique, un entrepreneur peut aussi être tenu de payer la rémunération due par son sous-traitant direct, sauf si celui-ci a confirmé par écrit qu’il n’occupe pas et n’occupera pas de ressortissants de pays tiers en séjour illégal. C’est une autre déclaration que celle-ci, et elle ne vous protège plus dès que vous savez qu’elle est fausse (même loi, art. 35/9 à 35/11). Demandez à votre conseiller comment cela s’applique à votre chaîne.',
   'chainWages.source':
     'Loi du 12 avril 1965 concernant la protection de la rémunération, art. 35/6/1 à 35/6/3. Non validé par un spécialiste.',
+  'chainClauses.title':
+    'Clauses des contrats de sous-traitance : {count} contrats sur {total} avec une clause non enregistrée',
+  'chainClauses.intro':
+    'La loi demande ces clauses dans le contrat avec chaque sous-traitant. Cochez ce que vous avez trouvé dans le contrat signé. Flie ne lit ni ne conserve le contrat.',
+  'chainClauses.none': 'aucune clause enregistrée',
+  'chainClauses.all': 'les quatre clauses sont enregistrées',
+  'chainClauses.some': 'non enregistré : {clauses}',
+  'chainClauses.record': 'Enregistrer les clauses',
+  'chainClauses.recordFor': 'Enregistrer les clauses du contrat avec {name}',
+  'chainClauses.safety-duties':
+    'Le sous-traitant s’engage à respecter ses obligations de sécurité et de santé sur le chantier',
+  'chainClauses.safety-own-measures':
+    'À défaut, l’autre partie peut prendre les mesures de sécurité à ses frais, dans les cas prévus par le contrat',
+  'chainClauses.attendance-duty':
+    'Les présences doivent être enregistrées correctement et envoyées à la base de données publique, avec mention des articles 28 et 32 du RGPD, et l’entreprise qui fait appel au sous-traitant s’engage à faire de même',
+  'chainClauses.attendance-means':
+    'Quels moyens d’enregistrement peuvent être utilisés sur le chantier',
+  'chainClauses.short.safety-duties': 'obligations de sécurité',
+  'chainClauses.short.safety-own-measures': 'mesures à ses frais',
+  'chainClauses.short.attendance-duty': 'enregistrement des présences',
+  'chainClauses.short.attendance-means': 'moyens d’enregistrement',
+  'chainClauses.threshold':
+    'Les deux clauses sur les présences ne sont obligatoires que si le chantier est assez important pour l’enregistrement des présences.',
+  'chainClauses.source':
+    'Loi du 4 août 1996 relative au bien-être au travail, art. 29, 2° ; arrêté royal du 11 février 2014, art. 12 et 16. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'chain.request.open': 'Lettre pour les demander',
   'chain.request.openFor': 'Lettre pour demander la déclaration et les documents à {name}',
   'chain.request.language': 'Langue de la lettre',
@@ -3801,7 +3826,7 @@ export const pagesFr: PageMessages = {
   'emissions.summary': 'Émissions : {facts}',
   'emissions.notRecorded': 'non renseignées',
   'emissions.hint':
-    'D’après le certificat d’immatriculation. Encodez un hybride selon son carburant thermique, comme la Flandre et Bruxelles le jugent. Le décret wallon admet un hybride émettant au maximum 50 g de CO2 par km, quel que soit son moteur ; Flie n’enregistre pas le CO2, vérifiez-le vous-même.',
+    'D’après le certificat d’immatriculation. Encodez un hybride selon son carburant thermique, comme la Flandre et Bruxelles le jugent. Le décret wallon admet un hybride émettant au maximum 50 g de CO2 par km, quel que soit son moteur ; indiquez le CO₂ pour cela.',
   'emissions.fuel': 'Carburant',
   'emissions.category': 'Catégorie',
   'emissions.euro': 'Norme Euro',
@@ -3948,6 +3973,29 @@ export const pagesFr: PageMessages = {
   'planZones.dayPassDone': 'Pass journalier enregistré.',
   'planZones.why.n1-class':
     'la règle de {zone} distingue les camionnettes par classe de poids et la classe du véhicule n’est pas renseignée',
+  'planZones.why.n2-mass':
+    'la règle de {zone} distingue les camions N2 à 2 610 kg et la masse de référence du véhicule n’est pas enregistrée',
+  'planZones.why.derogation':
+    'La règle du {date} n’admet une grue mobile qu’avec une dérogation, et aucune n’est enregistrée pour ce jour.',
+  'emissions.n2Mass': 'Masse de référence (camion N2)',
+  'emissions.n2Mass.light': 'jusqu’à 2 610 kg',
+  'emissions.n2Mass.heavy': 'plus de 2 610 kg',
+  'emissions.crane': 'Grue mobile',
+  'emissions.craneHint':
+    'Uniquement un véhicule de catégorie N3 non équipé pour le transport de marchandises et muni d’une grue d’un moment de levage d’au moins 400 kNm. Un camion avec une grue de chargement n’en est pas une.',
+  'emissions.lettersHint':
+    'Sur le certificat de conformité, rubrique 47, l’Euro VI d’un camion porte une lettre. Choisissez Euro VI-D ou VI-E si elle est D ou E, et Euro 6 pour A, B ou C.',
+  'emissions.hybridCo2': 'CO₂ en g/km (hybrides uniquement)',
+  'emissions.hybridShort': 'hybride, {co2} g CO₂/km',
+  'zones.hybridUpTo': 'hybrides jusqu’à {co2} g CO₂/km',
+  'zones.hybridMaxCo2':
+    'Uniquement les hybrides jusqu’à ce CO₂ en g/km (laisser vide pour tous les véhicules)',
+  'zones.onlyCranes': 'Uniquement les grues mobiles',
+  'zones.access.derogation': 'Uniquement avec une dérogation',
+  'zones.rule.derogation': '{fuel} — {categories} : uniquement avec une dérogation',
+  'zones.error.accessForKind':
+    'Une grue mobile peut entrer, ne peut pas entrer, ou uniquement avec une dérogation.',
+  'zones.error.hybrid': 'Saisissez le CO₂ en nombre entier de 0 à 999.',
   'planZones.why.no-estimate':
     'la norme Euro n’est pas renseignée et ne peut pas être estimée pour {zone} d’après la date de première immatriculation ; lisez-la sur le certificat d’immatriculation',
   'planZones.why.estimated':
@@ -4330,6 +4378,8 @@ export const pagesFr: PageMessages = {
     'Flie a reçu ce constat le {date}. Les 24 heures courent à partir de la découverte, que Flie ne connaît pas.',
   'groundWorks.early':
     'Demande faite plus de 40 jours ouvrables avant le jour prévu ; le décret KLIP demande d’introduire la demande au plus tôt 40 jours ouvrables à l’avance (art. 8). Non validé par un spécialiste.',
+  'groundWorks.registration':
+    'Ne pas demander les plans, ou les demander trop tard, peut aussi entraîner la suspension ou la suppression de l’enregistrement KLIP d’un demandeur professionnel (arrêté du Gouvernement flamand du 20 mars 2009, art. 4, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'snags.title': 'Réserves',
   'snags.titleFor': 'Réserves sur {site}',
   'snags.cardTitle': 'Réserves',
@@ -6458,7 +6508,6 @@ export const pagesFr: PageMessages = {
   'accidents.formOnly.employer': 'numéros, adresse et compte bancaire de l’entreprise',
   'accidents.formOnly.person':
     'numéro national, adresse, langue, profession et contrat du travailleur',
-  'accidents.formOnly.hours': 'les heures de travail de ce jour',
   'accidents.formOnly.injury': 'la lésion, les soins et les conséquences',
   'accidents.formOnly.witnesses': 'noms et adresses des témoins et d’un tiers responsable',
   'accidents.formOnly.pay': 'salaire',
@@ -6474,6 +6523,71 @@ export const pagesFr: PageMessages = {
   'accidents.future': 'Choisissez aujourd’hui ou un jour antérieur.',
   'accidents.before': 'Ce jour ne peut pas précéder l’accident.',
   'accidents.stale': 'Quelqu’un a modifié cette ligne entre-temps. Rouvrez-la.',
+  'accidentNext.look': 'Chercher les heures de ce jour',
+  'accidentNext.planned': 'Heures prévues ce jour-là',
+  'accidentNext.recorded': 'Temps enregistré ce jour-là',
+  'accidentNext.committee': 'Commission paritaire',
+  'accidentNext.time.start': 'début',
+  'accidentNext.time.break': 'pause',
+  'accidentNext.time.resume': 'reprise',
+  'accidentNext.time.stop': 'fin',
+  'accidentNext.title': 'Que demande encore la loi ?',
+  'accidentNext.hint':
+    'Vos réponses restent sur cet écran. Flie ne les enregistre pas et ne les envoie pas.',
+  'accidentNext.outcome': 'Ce que l’accident a causé',
+  'accidentNext.outcome.unknown': 'Pas encore connu',
+  'accidentNext.outcome.death': 'Le travailleur est décédé',
+  'accidentNext.outcome.permanent': 'Une lésion permanente',
+  'accidentNext.outcome.listed': 'Une lésion temporaire de la liste ci-dessous',
+  'accidentNext.outcome.other': 'Une autre lésion temporaire, ou aucune',
+  'accidentNext.injuries': 'Lésions temporaires de la liste',
+  'accidentNext.injury.wound': 'une plaie avec perte de tissu et plusieurs jours d’incapacité',
+  'accidentNext.injury.fracture': 'une fracture',
+  'accidentNext.injury.amputation': 'une amputation',
+  'accidentNext.injury.internal':
+    'une commotion ou lésion interne qui peut menacer la vie sans traitement',
+  'accidentNext.injury.electricity':
+    'un effet nocif de l’électricité et plusieurs jours d’incapacité',
+  'accidentNext.injury.burn':
+    'une brûlure avec plusieurs jours d’incapacité, une brûlure chimique ou interne, ou une gelure',
+  'accidentNext.injury.poisoning': 'une intoxication aiguë',
+  'accidentNext.injury.suffocation': 'une asphyxie ou une noyade',
+  'accidentNext.injury.radiation':
+    'un rayonnement autre que la chaleur et plusieurs jours d’incapacité',
+  'accidentNext.onList': 'Ce qui s’est passé, ou un objet concerné, figure-t-il sur la liste ?',
+  'accidentNext.lists': 'Les événements et objets de la liste',
+  'accidentNext.event.electric': 'une panne électrique, une explosion ou un incendie',
+  'accidentNext.event.spill': 'un débordement, un renversement, une fuite ou un dégagement',
+  'accidentNext.event.collapse': 'un objet qui s’est rompu, a glissé, est tombé ou s’est effondré',
+  'accidentNext.event.control':
+    'la perte de contrôle d’une machine, d’un véhicule, d’un outil à main ou d’un objet',
+  'accidentNext.event.height': 'une chute de hauteur',
+  'accidentNext.event.caught': 'le fait d’être happé ou entraîné par un objet',
+  'accidentNext.object.scaffold': 'un échafaudage ou une construction en surface',
+  'accidentNext.object.trench': 'une excavation, une tranchée, un puits ou un tunnel',
+  'accidentNext.object.installation': 'une installation',
+  'accidentNext.object.machine': 'une machine ou un appareil',
+  'accidentNext.object.conveyor': 'un dispositif de convoyage, de transport et de stockage',
+  'accidentNext.object.vehicle': 'un véhicule de transport terrestre',
+  'accidentNext.object.substance': 'une substance chimique, explosive, radioactive ou biologique',
+  'accidentNext.object.safety': 'des dispositifs ou équipements de sécurité',
+  'accidentNext.object.weapon': 'une arme',
+  'accidentNext.object.animal': 'un animal, un micro-organisme ou un virus',
+  'accidentNext.fourDays': 'Le travailleur est ou était en incapacité quatre jours ou plus',
+  'accidentNext.step.inspection-now':
+    'Signalez-le maintenant à l’inspection Contrôle du bien-être au travail : nom et numéro d’entreprise de la société, nom du travailleur, jour et lieu, conséquences probables et, brièvement, ce qui s’est passé (Code, art. I.6-3).',
+  'accidentNext.step.report-ten-days':
+    'Faites-le examiner tout de suite par votre service de prévention. Le rapport circonstancié doit parvenir à l’inspection au plus tard le {date} (loi bien-être, art. 94ter). Cela vaut pour tout accident grave.',
+  'accidentNext.step.inspection-maybe':
+    'Pas encore clair. Appelez votre service de prévention aujourd’hui : un décès, ou une lésion permanente avec un événement ou un objet de la liste, doit être signalé immédiatement à l’inspection.',
+  'accidentNext.step.sheet':
+    'Quatre jours ou plus : le service de prévention établit une fiche d’accident. Un formulaire de l’assureur entièrement rempli peut la remplacer. Conservez-la au moins dix ans au siège d’exploitation concerné (Code, art. I.6-12).',
+  'accidentNext.step.not-serious':
+    'Avec ces réponses, ce n’est pas un accident grave au sens du Code (art. I.6-2). Votre service de prévention peut le confirmer.',
+  'accidentNext.step.commuting':
+    'Les règles sur les accidents graves visent le lieu de travail même, pas le chemin du travail (loi bien-être, art. 94bis). La déclaration à l’assureur reste due.',
+  'accidentNext.source':
+    'Code du bien-être au travail, art. I.6-2, I.6-3 et I.6-12 et annexes I.6-1 à I.6-3. La page de Fedris, qui n’est pas une loi, dit de signaler immédiatement tout accident grave. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.workerFields.title': 'Tickets : fournisseur et numéro de facture par les travailleurs',
   'choices.workerFields.question':
     'Le formulaire de ticket sur le téléphone d’un travailleur demande-t-il le fournisseur et le numéro de facture ?',
@@ -7234,6 +7348,8 @@ export const pagesFr: PageMessages = {
   'inspection.time.partly': 'Un temps de travail qui n’a pas été arrêté',
   'inspection.exempt': 'dispense renseignée',
   'inspection.item.declaration': 'Déclaration de travaux',
+  'inspection.copyOnSite':
+    'Vérifiez qu’une copie se trouve sur le chantier, lisible par tous (CCT de la CP 124 du 4 décembre 2014, art. 4). Flie ne l’enregistre pas.',
   'inspection.item.engagement': 'Employeur',
   'inspection.item.posting': 'Détachement en Belgique ou non',
   'inspection.item.time': 'Temps de travail',
@@ -8510,6 +8626,8 @@ export const pagesFr: PageMessages = {
     'Les secouristes suivent un recyclage chaque année, ou tous les deux ans si votre analyse des risques et votre service de prévention le permettent (Code du bien-être au travail, art. I.5-9). Indiquez le jour où le prochain est dû.',
   'safety.basicSafetyWhere':
     'Sur les chantiers où un coordinateur de sécurité est obligatoire, la sécurité de base signifie un diplôme VCA ou une formation équivalente dans un centre agréé par Constructiv. Ailleurs, au moins huit heures de formation dans l’entreprise peuvent suffire (CCT du 12 mai 2022 de la commission paritaire 124, art. 4 et 5 ; dispenses à l’art. 6).',
+  'safety.mayCount':
+    'Avant de prévoir la formation de huit heures : ce travailleur a-t-il un certificat VCA valable, cinq ans d’expérience dans la construction au cours des dix dernières années, ou une formation comparable suivie dans un autre pays de l’UE ? Cela peut en tenir lieu (CCT CP 124, art. 6 et 7). Cochez alors la dispense et gardez la preuve.',
   'ready.code.diisocyanate-training':
     '{products} sur {site} contient des diisocyanates et aucune formation aux diisocyanates valable n’est enregistrée. La personne qui l’utilise ou qui surveille ce travail a besoin de la formation : vérifiez avant le travail ou confiez la tâche à une personne formée. Lecture de la règle par Flie, non vérifiée par un spécialiste.',
   'ready.code.diisocyanates-unknown':
@@ -10488,7 +10606,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les lettres sur des amendes de véhicules et les visites d’inspection. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, les délais dépassés donnés à un sous-traitant ou fournisseur, les produits dangereux et formations aux diisocyanates à vérifier, les échéances d’offres pour des marchés publics, les dates des contrats avec des clients particuliers, les lettres sur des amendes de véhicules et les visites d’inspection. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
@@ -10763,6 +10881,20 @@ export const pagesFr: PageMessages = {
   'choices.workerCatchUp.law':
     'Un jour de repos dans les six jours après un travail du dimanche, et dans les six semaines après un travail un jour férié ; une demi-journée pour quatre heures ou moins (loi sur le travail, art. 16 ; loi sur les jours fériés, art. 11). Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.workerCatchUp.link': 'Ouvrir la liste des repos compensatoires',
+  'choices.weatherReturn.title': 'Carte de contrôle sur la page Aujourd’hui du travailleur',
+  'choices.weatherReturn.question':
+    'Après un jour non travaillé à cause du temps, les travailleurs peuvent-ils lire une fois sur Aujourd’hui qu’ils doivent remplir leur carte de contrôle ?',
+  'choices.weatherReturn.on': 'Oui, une fois après chaque période de ce type',
+  'choices.weatherReturn.what':
+    'Rien. La note utilise les jours non travaillés que l’entreprise enregistre sur la page météo du chantier ; sans ce choix, rien ne s’affiche. Le fait qu’un travailleur l’a lue reste sur son appareil.',
+  'choices.weatherReturn.law':
+    'Les ouvriers de la construction tiennent une carte de contrôle chaque mois, même sans chômage temporaire, et uniquement par voie électronique depuis le 1er janvier 2025 (arrêté royal du 25 novembre 1991, art. 71 et 71ter). L’ONEM dit d’indiquer chaque jour de travail avant le début du travail. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.weatherReturn.link': 'Ouvrir la liste météo',
+  'weatherReturn.title': 'Votre carte de contrôle',
+  'weatherReturn.text':
+    'Votre dernier jour non travaillé à cause du temps était le {date}. Quand vous retravaillez, indiquez « Travail » pour ce jour sur votre carte de contrôle électronique (eC3.2) avant de commencer. Le pointage dans Flie ne le fait pas.',
+  'weatherReturn.link': 'La page de l’ONEM sur la carte de contrôle (en néerlandais)',
+  'weatherReturn.read': 'Compris',
   'myCatchUp.planned': 'Jour de repos prévu le {date}.',
   'myCatchUp.hint': 'Calculé à partir de vos heures enregistrées. Une erreur ? Demandez au bureau.',
   'choices.trainingRecords.title': 'Formations',
@@ -11169,6 +11301,31 @@ export const pagesFr: PageMessages = {
   'shortcoming.source':
     'Règles lues dans le Code civil, livre 5 (en vigueur depuis le 1er janvier 2023) ; les contrats plus anciens peuvent suivre l’ancien Code. Non vérifié par un spécialiste. Flie n’envoie rien et ne dit pas qui est en faute.',
   'stop.title': 'Travaux arrêtés',
+  'costs.title': 'Estimation et coûts',
+  'costs.back': 'Retour aux chantiers',
+  'costs.noEstimate':
+    'Aucun devis de ce projet n’est accepté ; il n’y a donc pas d’estimation à comparer.',
+  'costs.bought': 'Biens et travaux achetés',
+  'costs.planned.material': 'Estimé : matériel',
+  'costs.planned.machine': 'Estimé : machines',
+  'costs.planned.other': 'Estimé : autres',
+  'costs.plannedTotal': 'Estimé hors main-d’œuvre',
+  'costs.invoices': 'Factures de fournisseurs, hors TVA ({count})',
+  'costs.receipts': 'Reçus approuvés, TVA comprise ({count})',
+  'costs.recordedTotal': 'Enregistré jusqu’ici',
+  'costs.over': '{amount} de plus que l’estimation',
+  'costs.left': 'Il reste {amount} de l’estimation',
+  'costs.withoutCost': 'Lignes de devis sans coût, exclues de l’estimation : {count}',
+  'costs.orders':
+    'Commandes sur les chantiers du projet sans facture associée, absentes de ces chiffres : {count}',
+  'costs.boughtHint':
+    'L’estimation est le coût unitaire des devis acceptés. Seules les factures liées à ce projet comptent, y compris celles d’un sous-traitant, même si le devis reprend ce travail comme main-d’œuvre.',
+  'costs.hours': 'Heures',
+  'costs.plannedHours': 'Main-d’œuvre estimée en heures',
+  'costs.approvedHours': 'Heures approuvées sur les chantiers du projet',
+  'costs.hoursPart': 'Le chantier est long : seules les heures à partir du {date} comptent ici.',
+  'costs.hoursHint':
+    'La main-d’œuvre en jours ou au forfait n’est pas dans les heures estimées. Flie ne conserve aucun coût salarial ; les heures ne sont donc pas converties en euros.',
   'stop.hint':
     'Quand un client arrête les travaux : ce qui a été fait et acheté, ce qui est encore prévu, et une feuille pour le décompte.',
   'stop.stopped': 'Les travaux ont été arrêtés le {date}.',
@@ -12012,6 +12169,10 @@ export const pagesFr: PageMessages = {
     'Des paramètres ont changé depuis votre projet de documents de confidentialité',
   'officeReminder.term': '{count} délais donnés à un sous-traitant ou fournisseur sont dépassés',
   'officeReminder.term.one': '1 délai donné à un sous-traitant ou fournisseur est dépassé',
+  'officeReminder.contract':
+    '{count} contrats avec des clients particuliers ont un dernier jour à respecter',
+  'officeReminder.contract.one':
+    '1 contrat avec un client particulier a un dernier jour à respecter',
   'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
   'officeReminder.training':
     '{count} travailleurs dont la formation aux diisocyanates se termine bientôt ou est expirée',

@@ -89,6 +89,30 @@ describe('the chain of companies on a project', () => {
     expect(chainProblem({ ...sub, parentId: 't' }, [...chain, lower])).toBe('cycle');
   });
 
+  // BC4, ADR 0030 amendment of 24 December 2026.
+  it('reads the contract clauses of a subcontractor, in their fixed order, and nobody else’s', () => {
+    const base = { role: 'subcontractor', name: 'Plastering (synthetic)', parentId: 'p1' };
+    expect(read(base)).toMatchObject({ ok: true, fields: { contractClauses: [] } });
+    const ticked = read({
+      ...base,
+      contractClauses: ['attendance-duty', 'safety-duties', 'safety-duties'],
+    });
+    if (!ticked.ok) throw new Error('expected the clauses to be read');
+    expect(ticked.fields.contractClauses).toEqual(['safety-duties', 'attendance-duty']);
+    // Another change keeps them; a contract that becomes the main contractor's has none.
+    expect(read({ name: 'Renamed' }, ticked.fields)).toMatchObject({
+      fields: { contractClauses: ['safety-duties', 'attendance-duty'] },
+    });
+    expect(read({ role: 'main-contractor' }, ticked.fields)).toMatchObject({
+      fields: { contractClauses: [] },
+    });
+    for (const contractClauses of [['price'], 'safety-duties', null])
+      expect(read({ ...base, contractClauses })).toMatchObject({
+        ok: false,
+        field: 'contractClauses',
+      });
+  });
+
   // BC26, ADR 0047 amendment of 7 December 2026: the art. 31 instructions clause per contract.
   it('reads the instructions clause of a contract, never the client', () => {
     const base = { role: 'subcontractor', name: 'Plastering (synthetic)', parentId: 'p1' };

@@ -142,3 +142,4 @@
 | [EV-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3](evidence/ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3.md#ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3) | Reminders for safety, tenders, vehicle fines and inspections (BC49, BC58, BC60, BC92) |
 | [EV-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156](evidence/ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156.md#ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156) | Interest on late payment, bank files and payment files (BC66, BC68, BC70) |
 | [EV-407a92f2-e62a-4ccc-8429-87ca700998d6](evidence/ev-407a92f2-e62a-4ccc-8429-87ca700998d6.md#ev-407a92f2-e62a-4ccc-8429-87ca700998d6) | Handing an invoice to a Peppol provider, mock only (BC38) |
+| [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md#ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a) | Open parts of BC2 to BC30 |

@@ -2192,6 +2192,7 @@ async function lowEmissionZone(): Promise<number> {
       { fuel: 'diesel', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-6' },
       { fuel: 'petrol', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-2' },
       { fuel: 'electric', categories: ['m1', 'n1', 'n2', 'n3'], access: 'allowed' },
+      { fuel: 'diesel', categories: ['n3'], kind: 'mobile-crane', access: 'derogation' },
     ],
     dayPassesPerYear: 12,
   });
@@ -2738,6 +2739,8 @@ async function projectChain(): Promise<number> {
     instructionsClause: true,
     instructionsClauseOn: weeks[0],
     instructionsClauseReference: 'SYN-EL-2026-01',
+    // The attendance clauses are still to be checked (BC4).
+    contractClauses: ['safety-duties', 'safety-own-measures'],
   });
   return 4;
 }
@@ -3091,6 +3094,8 @@ async function companyChoices(): Promise<{
     publicSiteEvents: true,
     // A worker's own catch-up rest on Today; on in the demo only (ADR 0044).
     workerCatchUp: true,
+    // The note on the control card after bad weather; on in the demo only (ADR 0091).
+    weatherReturn: true,
     // On in the demo only (ADR 0128).
     vehicleLetters: true,
     // Customers' payments and bankruptcy files; also on here only (ADRs 0133, 0136).

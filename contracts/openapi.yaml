@@ -5898,6 +5898,11 @@ paths:
                 euroStandard:
                   { oneOf: [{ $ref: '#/components/schemas/EuroStandard' }, { type: 'null' }] }
                 n1Class: { oneOf: [{ $ref: '#/components/schemas/N1Class' }, { type: 'null' }] }
+                n2Mass: { oneOf: [{ $ref: '#/components/schemas/N2Mass' }, { type: 'null' }] }
+                mobileCrane: { type: boolean }
+                hybridCo2:
+                  description: A hybrid's CO2 in g/km from the papers; null when it is none or not recorded.
+                  oneOf: [{ type: integer, minimum: 0, maximum: 999 }, { type: 'null' }]
                 firstRegisteredOn:
                   description: From 1900 to today (422 in-the-future); lets the browser estimate a Euro standard.
                   oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
@@ -5934,6 +5939,11 @@ paths:
                 euroStandard:
                   { oneOf: [{ $ref: '#/components/schemas/EuroStandard' }, { type: 'null' }] }
                 n1Class: { oneOf: [{ $ref: '#/components/schemas/N1Class' }, { type: 'null' }] }
+                n2Mass: { oneOf: [{ $ref: '#/components/schemas/N2Mass' }, { type: 'null' }] }
+                mobileCrane: { type: boolean }
+                hybridCo2:
+                  description: A hybrid's CO2 in g/km from the papers; null when it is none or not recorded.
+                  oneOf: [{ type: integer, minimum: 0, maximum: 999 }, { type: 'null' }]
                 firstRegisteredOn:
                   description: From 1900 to today (422 in-the-future); lets the browser estimate a Euro standard.
                   oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
@@ -6685,6 +6695,25 @@ paths:
                           type: array
                           items: { type: string, format: date }
                           description: The dates its origin names; the origin itself is left out.
+        '401': { $ref: '#/components/responses/Problem' }
+  /me/weather-return:
+    get:
+      operationId: getMyWeatherReturn
+      summary: The member's own last whole day not worked because of the weather, before going back to work (BC6, ADR 0091).
+      description: >-
+        The day is null while the company choice weatherReturn or weatherAbsences is off, without a worker record,
+        without such a day in the 31 days before today, for other staff, and once time was recorded on a later day
+        before today.
+      responses:
+        '200':
+          description: The day, or null.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [lastDay]
+                properties:
+                  lastDay: { type: [string, 'null'], format: date }
         '401': { $ref: '#/components/responses/Problem' }
   /me/time-events:
     post:
@@ -10350,6 +10379,60 @@ paths:
                   minutes: { type: integer, minimum: 0 }
                   from: { type: [string, 'null'], format: date }
                   complete: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/costs:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getProjectCosts
+      summary: The estimate of a job against what was recorded for it (administrators, BC10, ADR 0191).
+      description: >-
+        Sums only. The estimate is the cost per unit on the current accepted version of the project's quotations. Flie
+        holds no wage cost; the approved hours come from /projects/{id}/stop-hours. The browser works out the difference.
+      responses:
+        '200':
+          description: The sums.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projectLabel, estimated, invoices, receipts, ordersWithoutInvoice]
+                properties:
+                  projectLabel: { type: string }
+                  estimated:
+                    type: array
+                    items:
+                      type: object
+                      required: [kind, lines, withoutCost, costCents, hoursThousandths]
+                      properties:
+                        kind: { type: string, enum: [labour, material, machine, other] }
+                        lines: { type: integer, minimum: 1 }
+                        withoutCost:
+                          description: Lines without a cost per unit, which costCents leaves out.
+                          type: integer
+                          minimum: 0
+                        costCents: { type: integer, minimum: 0 }
+                        hoursThousandths:
+                          description: The quantity of the lines counted in hours.
+                          type: integer
+                          minimum: 0
+                  invoices:
+                    type: object
+                    description: Suppliers' invoices linked to the project less credit notes, without VAT.
+                    required: [count, netCents]
+                    properties:
+                      count: { type: integer, minimum: 0 }
+                      netCents: { type: integer }
+                  receipts:
+                    type: object
+                    description: Approved receipts at the project's sites, as paid, with VAT.
+                    required: [count, amountCents]
+                    properties:
+                      count: { type: integer, minimum: 0 }
+                      amountCents: { type: integer, minimum: 0 }
+                  ordersWithoutInvoice: { type: integer, minimum: 0 }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -14044,6 +14127,7 @@ paths:
                     privacyIncidents,
                     privacySettingsChanged,
                     termsPassed,
+                    contractDates,
                     productsToComplete,
                     trainingsEnding,
                   ]
@@ -14095,6 +14179,12 @@ paths:
                     type: integer
                     minimum: 0
                     description: Open files whose notice was sent and whose term passed (BC86, ADR 0146).
+                  contractDates:
+                    type: integer
+                    minimum: 0
+                    description: >-
+                      Quotations whose recorded contract with a private customer has a last day to meet: the proof of the
+                      Breyne guarantee, a release that was asked for, or a repayment after a withdrawal (BC24, ADR 0087).
                   productsToComplete:
                     type: integer
                     minimum: 0
@@ -15266,7 +15356,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, publicSiteEvents, workerCatchUp, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, publicSiteEvents, workerCatchUp, weatherReturn, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -15351,6 +15441,7 @@ paths:
                 signalChecklist: { type: boolean }
                 publicSiteEvents: { type: boolean }
                 workerCatchUp: { type: boolean }
+                weatherReturn: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
@@ -19423,6 +19514,17 @@ components:
         instructionsClauseOn:
           { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         instructionsClauseReference: { type: [string, 'null'], maxLength: 40 }
+        contractClauses:
+          type: array
+          items:
+            {
+              type: string,
+              enum: [safety-duties, safety-own-measures, attendance-duty, attendance-means],
+            }
+          description: >-
+            The clauses an administrator ticked for a subcontractor's written contract (Act of 4 August 1996, art.
+            29, 2°; royal decree of 11 February 2014, arts. 12 and 16; ADR 0030 amendment of 24 December 2026).
+            Kept empty for the client and the main contractor.
         statementReceivedOn:
           oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
           description: >-
@@ -22123,6 +22225,7 @@ components:
           instructionsClause,
           instructionsClauseOn,
           instructionsClauseReference,
+          contractClauses,
           statementReceivedOn,
           evidenceAskedOn,
           evidenceCompleteOn,
@@ -22154,6 +22257,14 @@ components:
           description: What an administrator recorded (art. 31); false for the client. Flie reads no contract.
         instructionsClauseOn: { type: [string, 'null'] }
         instructionsClauseReference: { type: [string, 'null'] }
+        contractClauses:
+          type: array
+          items:
+            {
+              type: string,
+              enum: [safety-duties, safety-own-measures, attendance-duty, attendance-means],
+            }
+          description: What an administrator ticked. A clause left out is not recorded; Flie reads no contract.
         statementReceivedOn: { type: [string, 'null'] }
         evidenceAskedOn: { type: [string, 'null'] }
         evidenceCompleteOn: { type: [string, 'null'] }
@@ -22288,6 +22399,7 @@ components:
           signalChecklist,
           publicSiteEvents,
           workerCatchUp,
+          weatherReturn,
           recoveryYearJuly,
           weatherListActivity,
           limosaSeen,
@@ -22522,6 +22634,9 @@ components:
         workerCatchUp:
           type: boolean
           description: Whether workers see their own catch-up rest on Today (BC22, ADR 0044); off by default.
+        weatherReturn:
+          type: boolean
+          description: Whether workers read on Today to fill in the control card after a day not worked because of the weather (BC6, ADR 0091); off by default.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -22775,6 +22890,7 @@ components:
               signalChecklist,
               publicSiteEvents,
               workerCatchUp,
+              weatherReturn,
               recoveryYear,
               weatherList,
               limosaSeen,
@@ -22866,6 +22982,7 @@ components:
             signalChecklist: { $ref: '#/components/schemas/CompanyChoiceChange' }
             publicSiteEvents: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerCatchUp: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            weatherReturn: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
@@ -24554,6 +24671,9 @@ components:
           category,
           euroStandard,
           n1Class,
+          n2Mass,
+          mobileCrane,
+          hybridCo2,
           firstRegisteredOn,
         ]
       properties:
@@ -24567,11 +24687,20 @@ components:
         category: { oneOf: [{ $ref: '#/components/schemas/VehicleCategory' }, { type: 'null' }] }
         euroStandard: { oneOf: [{ $ref: '#/components/schemas/EuroStandard' }, { type: 'null' }] }
         n1Class: { oneOf: [{ $ref: '#/components/schemas/N1Class' }, { type: 'null' }] }
+        n2Mass: { oneOf: [{ $ref: '#/components/schemas/N2Mass' }, { type: 'null' }] }
+        mobileCrane: { type: boolean }
+        hybridCo2:
+          description: A hybrid's CO2 in g/km from the papers; null when it is none or not recorded.
+          oneOf: [{ type: integer, minimum: 0, maximum: 999 }, { type: 'null' }]
         firstRegisteredOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     N1Class:
       type: string
       description: The N1 weight class by reference mass (I up to 1,305 kg, II up to 1,760 kg, III above), from the papers.
       enum: [i, ii, iii]
+    N2Mass:
+      type: string
+      description: An N2 lorry up to (light) or above (heavy) a reference mass of 2,610 kg, from the papers.
+      enum: [light, heavy]
     LezRegion:
       type: string
       description: The region whose instrument a zone follows; it names the table an estimated Euro standard is read from.
@@ -24586,8 +24715,24 @@ components:
       enum: [m1, n1, n2, n3]
     EuroStandard:
       type: string
-      description: In order from least to most clean.
-      enum: [euro-0, euro-1, euro-2, euro-3, euro-4, euro-5, euro-6, euro-6d-temp, euro-6d, euro-7]
+      description: >-
+        From least to most clean; euro-vi-d and euro-vi-e are a heavy vehicle's Euro VI with that letter
+        (Regulation (EU) 582/2011).
+      enum:
+        [
+          euro-0,
+          euro-1,
+          euro-2,
+          euro-3,
+          euro-4,
+          euro-5,
+          euro-6,
+          euro-6d-temp,
+          euro-6d,
+          euro-vi-d,
+          euro-vi-e,
+          euro-7,
+        ]
     LowEmissionZone:
       type: object
       required: [id, name, state, region, version]
@@ -24606,7 +24751,10 @@ components:
           type: array
           minItems: 1
           items: { $ref: '#/components/schemas/VehicleCategory' }
-        access: { type: string, enum: [allowed, banned, minimum] }
+        access:
+          description: derogation only for a kind, minimum never for one (422 access-for-kind).
+          type: string
+          enum: [allowed, banned, minimum, derogation]
         minimumEuro:
           description: Set exactly when access is minimum.
           oneOf: [{ $ref: '#/components/schemas/EuroStandard' }, { type: 'null' }]
@@ -24617,6 +24765,20 @@ components:
           type: array
           minItems: 1
           items: { $ref: '#/components/schemas/N1Class' }
+        n2Masses:
+          description: Only on a criterion whose one category is n2 (422 only-for-n2). Absent, it covers both.
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/N2Mass' }
+        kind:
+          description: The criterion is about mobile cranes; only with n3 as its one category (422 only-for-n3).
+          type: string
+          enum: [mobile-crane]
+        hybridMaxCo2:
+          description: The criterion is about hybrids with at most this CO2 in g/km; not with a kind.
+          type: integer
+          minimum: 0
+          maximum: 999
     ZoneRule:
       type: object
       description: One version of a zone's criteria as the company recorded it, with the published source it read.

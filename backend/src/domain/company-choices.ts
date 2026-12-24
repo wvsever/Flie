@@ -355,6 +355,8 @@ export interface CompanyChoiceValues {
   readonly publicSiteEvents: boolean;
   /** Whether workers see their own catch-up rest on Today (BC22, ADR 0044). */
   readonly workerCatchUp: boolean;
+  /** Whether workers read on Today, once, to fill in the control card after bad weather (BC6, ADR 0091). */
+  readonly weatherReturn: boolean;
   /**
    * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
@@ -480,6 +482,7 @@ export type ChoiceCard =
   | 'signalChecklist'
   | 'publicSiteEvents'
   | 'workerCatchUp'
+  | 'weatherReturn'
   | 'recoveryYear';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
@@ -534,6 +537,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'signalChecklist',
   'publicSiteEvents',
   'workerCatchUp',
+  'weatherReturn',
   'recoveryYear',
 ];
 
@@ -651,6 +655,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   signalChecklist: false,
   publicSiteEvents: false,
   workerCatchUp: false,
+  weatherReturn: false,
   recoveryYearJuly: false,
 };
 
@@ -709,6 +714,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     signalChecklist: null,
     publicSiteEvents: null,
     workerCatchUp: null,
+    weatherReturn: null,
     recoveryYear: null,
   },
   version: 0,
@@ -772,6 +778,7 @@ type Added = Pick<
   | 'signalChecklist'
   | 'publicSiteEvents'
   | 'workerCatchUp'
+  | 'weatherReturn'
   | 'recoveryYearJuly'
 >;
 
@@ -863,6 +870,8 @@ function readAddedChoices(
   if (typeof publicSiteEvents !== 'boolean') return { field: 'publicSiteEvents' };
   const workerCatchUp = sent('workerCatchUp');
   if (typeof workerCatchUp !== 'boolean') return { field: 'workerCatchUp' };
+  const weatherReturn = sent('weatherReturn');
+  if (typeof weatherReturn !== 'boolean') return { field: 'weatherReturn' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   return {
@@ -898,6 +907,7 @@ function readAddedChoices(
       signalChecklist,
       publicSiteEvents,
       workerCatchUp,
+      weatherReturn,
       recoveryYearJuly,
     },
   };
@@ -1273,6 +1283,7 @@ export function changedCards(
   if (differs('signalChecklist')) changed.push('signalChecklist');
   if (differs('publicSiteEvents')) changed.push('publicSiteEvents');
   if (differs('workerCatchUp')) changed.push('workerCatchUp');
+  if (differs('weatherReturn')) changed.push('weatherReturn');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   return changed;
 }

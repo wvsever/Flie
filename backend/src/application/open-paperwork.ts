@@ -2,7 +2,7 @@
  * Paperwork that is still open (ADR 0171), for the Overview and the weekly office e-mail: waste
  * removals without a receipt (BC52), privacy requests and data incidents to answer and settings
  * that changed since the draft privacy papers (BC63), terms given to another party that passed
- * (BC86), and hazardous products and diisocyanate trainings to look at (BC49). What belongs to a company choice that is off is left out. The callers check who asks.
+ * (BC86), last days in a private customer's contract (BC24), and hazardous products and diisocyanate trainings to look at (BC49). What belongs to a company choice that is off is left out. The callers check who asks.
  */
 import type { CompanyChoiceValues } from '../domain/company-choices';
 import type { LocalDate } from '../domain/dates';
@@ -37,6 +37,8 @@ export interface PaperworkFound {
   readonly privacyIncidents: readonly string[];
   /** Notices sent to a party whose term passed, on files still open. */
   readonly termsPassed: number;
+  /** Quotations whose recorded private-customer contract has a last day to meet (BC24). */
+  readonly contractDates: number;
   /** Products in use on a site without a sheet, or without an answer about diisocyanates. */
   readonly productsToComplete: number;
   /** Active workers whose last diisocyanate training ends within 30 days or has ended. */
@@ -69,6 +71,7 @@ export async function openPaperwork(
     privacyRequests: choices.privacyLog ? open.privacyRequests : [],
     privacyIncidents: choices.privacyLog ? open.privacyIncidents : [],
     termsPassed: open.termsPassed,
+    contractDates: open.contractDates,
     productsToComplete: open.productsToComplete,
     trainingsEnding: open.trainingsEnding,
     privacySettingsChanged:

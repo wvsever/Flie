@@ -183,6 +183,12 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                   <div class="row-main">
                     <span class="row-title">{{ name(line) }}</span>
                     <span class="row-meta">{{ details(line) }}</span>
+                    @if (line.item === 'declaration') {
+                      <!-- PC 124 agreement of 4 December 2014, art. 4 (ADR 0030, ADR 0110). -->
+                      <span class="row-meta" data-copy-on-site>{{
+                        i18n.t('inspection.copyOnSite')
+                      }}</span>
+                    }
                   </div>
                 </li>
               } @empty {

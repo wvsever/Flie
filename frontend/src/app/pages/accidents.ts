@@ -13,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
+import { AccidentFollowUp } from './accident-follow-up';
 import {
   declareBy,
   FORM_ONLY,
@@ -63,7 +64,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-accidents',
-  imports: [RouterLink],
+  imports: [RouterLink, AccidentFollowUp],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     fieldset {
@@ -418,6 +419,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                         <dd>{{ fact.value }}</dd>
                       }
                     </dl>
+                    <flie-accident-follow-up [accident]="accident" />
                     <p class="small">{{ i18n.t('accidents.formOnly') }}</p>
                     <ul class="small">
                       @for (item of formOnly; track item) {

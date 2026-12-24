@@ -295,6 +295,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
         @if (kind() === 'basic-safety' && !exempt()) {
           <p class="small muted">{{ i18n.t('safety.attestationDate') }}</p>
         }
+        @if (mayCount()) {
+          <p class="notice small" role="note" data-may-count>{{ i18n.t('safety.mayCount') }}</p>
+        }
         @if (kind() === 'basic-safety' && profile()?.pc124BlueCollar === true) {
           <p class="small muted">{{ i18n.t('safety.basicSafetyWhere') }}</p>
           <p class="small muted">{{ i18n.t('safety.refresher.newVca') }}</p>
@@ -354,6 +357,14 @@ export class SafetyQualifications {
   );
   protected readonly fixedValidity = computed(() => hasFixedValidity(this.kind()));
   protected readonly ground = signal<ExemptionGround | null>(null);
+  /** A first basic safety training of a PC 124 worker, when an earlier one may count instead. */
+  protected readonly mayCount = computed(
+    () =>
+      this.kind() === 'basic-safety' &&
+      !this.exempt() &&
+      this.profile()?.pc124BlueCollar === true &&
+      !this.records().some((record) => record.kind === 'basic-safety'),
+  );
   protected readonly refresher = computed(() =>
     pc124Refresher(this.records(), this.profile(), this.today()),
   );

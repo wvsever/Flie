@@ -146,6 +146,7 @@ export const PRIVACY_CHOICES = {
   signalChecklist: false,
   publicSiteEvents: false,
   workerCatchUp: false,
+  weatherReturn: false,
   recoveryYearJuly: false,
 } as const satisfies Readonly<Record<keyof CompanyChoiceValues, boolean>>;
 

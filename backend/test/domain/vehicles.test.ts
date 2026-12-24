@@ -26,6 +26,9 @@ const van: Vehicle = {
   category: null,
   euroStandard: null,
   n1Class: null,
+  n2Mass: null,
+  mobileCrane: false,
+  hybridCo2: null,
   firstRegisteredOn: null,
 };
 
