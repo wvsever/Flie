@@ -1,6 +1,6 @@
-# LR7-G: first scenario audit, 23 December 2026
+# LR7-G: scenario audits, 23 and 24 December 2026
 
-Status: first audit run on 23 December 2026 against `main` at `a6e52ca9`. LR7-G stays open: the sample is too small to show the target of less than 1% defects, and four coverage scenarios fail. [Quality contract](quality-dimensions.md) · [Retrieval modes](lr7-e-retrieval.md) · [Remediation and AUDIT-05](lr7-d-remediation.md).
+Status: LR7-G stays open. The [second audit](#second-audit-24-december-2026) of 24 December 2026 (400 P0 records, `main` at `1d035a24`) found 5.3% to 7.3% material defects, well above the target of less than 1%. The first audit of 23 December 2026 (40 records, `main` at `a6e52ca9`) was too small to show this; four of its coverage scenarios failed. The sections before the second audit describe the first one. [Quality contract](quality-dimensions.md) · [Retrieval modes](lr7-e-retrieval.md) · [Remediation and AUDIT-05](lr7-d-remediation.md).
 
 This is a diagnostic. It is not a Factory review, attestation, finding closure or legal validation, and it changes no proposition. No Factory claim was taken for it.
 
@@ -41,19 +41,42 @@ Two defects are candidates, because earlier reviewers rated the same points MINO
 
 Seven other records have non-material omissions, listed as `minorNote` in the audit file.
 
+## Second audit, 24 December 2026
+
+The population is the 970 P0 records that were active, factory-ready and not rejected on `main` at `1d035a24`. It is smaller than on 23 December, because records that received a start date were waiting for a new review. All 970 were read against their cited articles and the neighbouring provisions. The rates below come from a random sample of 400, seed `lr7-g-2026-12-24`, recorded in the [audit file](lr7-g/audit-2026-12-24.json).
+
+| Question | Result |
+| --- | --- |
+| Confirmed material defects in the sample | 21 of 400: 5.3% (95% interval 3.5% to 7.9%) |
+| The same, counting eight that the first reader passed and a later session rated material | 29 of 400: 7.3% (95% interval 5.1% to 10.2%) |
+| Records with only a smaller mistake (`minorNote`) | 90 of 400 |
+| First reading of all 970 records | 683 without a finding, 244 with a smaller mistake, 43 with a possibly material one |
+
+A second session checked each reported defect against the archived source before anything was corrected. Material means that following the record could give an employer the wrong duty, person, amount or date.
+
+Recurring causes:
+
+- An exception in a neighbouring article is missing, above all arts. 3 to 3quater of the Labour Act and the cleaning exclusion of art. 47 of the Programme Act of 26 December 2022.
+- A remark says that a royal decree making an agreement generally binding is not archived, although it now is, so the date of general binding force is missing.
+- A rule that has ended is described as current, because the consolidated text still prints it (association work, the mobility allowance of 2018).
+
+Corrections go through Factory improver claims and need two independent blind reviews each. The first 363 corrected records are on `main` (PRs 1453, 1462 and 1464). They include records outside the sample that shared a mistake. This page does not claim a new defect rate after the corrections: that needs a fresh sample, drawn after the reviews of the corrected records.
+
 ## Limits
 
-- One Opus session read the sample. Most earlier reviews used the same model family, so shared blind spots are likely.
+- One Opus session read the first sample, and 48 Opus sessions read the records of the second. Most earlier reviews used the same model family, so shared blind spots are likely.
 - Earlier review results were opened only after the first reading, but record limitations that mention earlier corrections were visible. The reading is not attested as blind.
 - The second candidate shows that a first reading misses defects, so the true rate may be higher than reported.
 - Even with no defects at all, about 400 records would be needed before the upper bound falls below 1%.
-- The sample covers P0 only and excludes records that are not factory-ready. The scenarios were chosen by hand and give no rate.
+- In the second audit the first reader missed eight material defects that were found only because other records had the same mistake. The true rate may therefore be higher.
+- Both samples cover P0 only and exclude records that are not factory-ready. The scenarios were chosen by hand and give no rate.
 
 ## Run it again
 
 ```bash
 python3 scripts/legal-factory.py scenario-audit --as-of 2026-12-23
 python3 scripts/legal-factory.py scenario-audit --as-of 2026-12-23 --sample 40 --seed lr7-g-2026-12-23
+python3 scripts/legal-factory.py scenario-audit --as-of 2026-12-24 --audit audit-2026-12-24.json
 ```
 
-The first command checks the [scenarios](lr7-g/scenarios.json) and safety rules and reports the [audit judgments](lr7-g/audit-2026-12-23.json); it fails when a safety scenario or rule fails, not on a coverage gap. It also names sampled records that changed after the audit. The second draws a sample. `scripts/test-legal-scenario-audit.py` tests the tool on synthetic records in CI; CI does not run the audit on the corpus.
+The first command checks the [scenarios](lr7-g/scenarios.json) and safety rules and reports the [audit judgments](lr7-g/audit-2026-12-23.json); it fails when a safety scenario or rule fails, not on a coverage gap. It also names sampled records that changed after the audit. The second draws a sample. The third reports the second audit. `scripts/test-legal-scenario-audit.py` tests the tool on synthetic records in CI; CI does not run the audit on the corpus.

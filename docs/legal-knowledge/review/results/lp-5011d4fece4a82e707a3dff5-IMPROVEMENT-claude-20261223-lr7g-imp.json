@@ -1,0 +1,881 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5011d4fece4a82e707a3dff5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "4df862de4c3eb383058526999d55a375ffe99871",
+  "startedAt": "2026-12-24T10:48:46Z",
+  "completedAt": "2026-12-24T10:48:46Z",
+  "assigned": [
+    "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+    "lk-17591583-30b3-45b8-9824-bdbf0c74d172",
+    "lk-23f17391-9753-4f84-b299-dcb9abe06448",
+    "lk-2806ae47-9e9f-4b92-9496-76f35b0217ea",
+    "lk-2dc94770-8b07-43a6-ae27-e8f03239941e",
+    "lk-2f33f0a0-e7cb-49ff-8169-52aef548c277",
+    "lk-3e2b0f32-dd03-400d-9cc5-bb71e986e2ff",
+    "lk-42f4a2af-009f-456c-91d1-776784daf316",
+    "lk-6fc5fae8-b5e7-45e8-af87-c1b9d86b8a94",
+    "lk-7e293d99-5592-4fee-b8ea-f24ea75483a6",
+    "lk-86541588-24e4-4a89-8af1-bf61d911611e",
+    "lk-954eea35-8731-4c13-9971-9549ea222c8f",
+    "lk-9712fb75-c4c4-4342-86ac-2ef2135376a4",
+    "lk-9defba0b-5db0-40a4-b834-0633209690c4",
+    "lk-a4b22e9a-3809-4d73-8ef9-d658e546e175",
+    "lk-ac3fabb5-fdee-4f2c-b0e9-cd1d858f80b6",
+    "lk-b18f1288-1abf-4994-9411-b8616a268719",
+    "lk-c57b1226-2002-431e-b058-16c0da28ef1b",
+    "lk-d885f416-3b43-4c83-b5b8-b0ec1affc278",
+    "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
+    "lk-e3c8e4c3-1536-46e1-974e-659fd9499265",
+    "lk-ead865ae-4144-42bb-9548-0e029e1a46fd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+      "inputSha256": "b8c304d9678ef0484faf24e128a90276a414d49012df79bd06d3afbe41f8353f",
+      "outputSha256": "3e38174f9c19a0b6b9488280041f1151be5df85ff7e6ac2f30a5c7b0e07d6807",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "Later than necessary. Footnote 7 (KB 2022-01-26/02, 1 January 2022) only added a payment term for provincial and local administrations, which the record does not state. The latest marker on stated wording is footnote 5 (KB 2016-02-22/08, 1 April 2016).",
+          "resolutionNote": "Start date set to 1 April 2016 on marker (5), already cited as e14; e15 removed; the note explains the later changes.",
+          "resolutionEvidence": ["p-b92b94c3677ea3007097cfe9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-17591583-30b3-45b8-9824-bdbf0c74d172",
+      "inputSha256": "8993d3457fb786482c726396c26776f66810b8d762b1968bcc0eac59fc39d8ff",
+      "outputSha256": "bed31b87dafccfa266159b412cfef3538aaa727fa6dfcd60da9edf168205c8a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date the agreement sets for itself (art. 17), so the field is supported as the agreement's own start. But the title calls the rule binding, and the general binding force cannot start then: under art. 32 of the Act of 5 December 1968 (archived as collective-agreements-act-1968) the royal decree takes effect from the agreement's start but never more than one year before its publication, which was 24 November 2015. General binding force therefore starts at the earliest on 24 November 2014. The record says that this date was not verified, and nothing changes today.",
+          "resolutionNote": "The note and the limitation now separate the start of the CAO (1 October 2014) from the start of its general binding force (24 November 2014 at the earliest), with two new quotations. The date stays.",
+          "resolutionEvidence": [
+            "p-f5954f81477001ba9dd045d4",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-3dc95ee99b1598d91ac941d2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date set by art. 17 of the agreement. The royal decree of 26 October 2015 was published on 24 November 2015, and under art. 32 of the Act of 5 December 1968 it reaches back at most one year before publication. General binding force therefore starts on 24 November 2014. The note does not make this distinction.",
+          "resolutionNote": "The note and the limitation now separate the start of the CAO (1 October 2014) from the start of its general binding force (24 November 2014 at the earliest), with two new quotations. The date stays.",
+          "resolutionEvidence": [
+            "p-f5954f81477001ba9dd045d4",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-3dc95ee99b1598d91ac941d2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-23f17391-9753-4f84-b299-dcb9abe06448",
+      "inputSha256": "930d544cd00a41715d580b2e14669698876ba11fc96966cd5bc4a063db081eb7",
+      "outputSha256": "9a611bde6afff8cdfbcc06e9b2c885f714788c3e0b0a65a64af9be2982da80a7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/10",
+          "resolution": "RESOLVED",
+          "explanation": "e11 quotes the marker 'KB 2025-12-19/29, art. 39', which belongs to the headings of title 4, chapter I in the same passage, not to art. VI.3-73. The marker of art. VI.3-73 is art. 33 of the same decree, also in force 22 December 2025, so the date itself is right.",
+          "resolutionNote": "e11 now quotes the marker of art. VI.3-73 (art. 33 of the royal decree of 19 December 2025).",
+          "resolutionEvidence": ["p-2e13fc2b194c1e38eafd1c97"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e13fc2b194c1e38eafd1c97",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2806ae47-9e9f-4b92-9496-76f35b0217ea",
+      "inputSha256": "27bf619307a7de415101f75a3f520c8003cb7f8509ae15c6f26d1ead885d022f",
+      "outputSha256": "8f97daf59a23ea054cd9b95c19aead7707d57b1644a6ef097fb871d4e8d55e17",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note names art. VIII.1-6 as a quoted article. The record quotes art. VIII.2-1 (scope of the display-screen title), which stands in the passage labelled VIII.1-6. Art. VIII.1-6 itself (musculoskeletal health surveillance) only applies from 25 May 2024 and is not quoted. The date 21 June 2019 is right for arts. VIII.2-1 and VIII.2-5.",
+          "resolutionNote": "The note now names art. VIII.2-1 instead of art. VIII.1-6.",
+          "resolutionEvidence": ["p-89e860f50072edaff5d037cc"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note names art. VIII.1-6. The quoted scope and exclusions are art. VIII.2-1, which shares a passage with art. VIII.1-6; the record states nothing from art. VIII.1-6. The date itself is right.",
+          "resolutionNote": "The note now names art. VIII.2-1 instead of art. VIII.1-6.",
+          "resolutionEvidence": ["p-89e860f50072edaff5d037cc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89e860f50072edaff5d037cc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2dc94770-8b07-43a6-ae27-e8f03239941e",
+      "inputSha256": "4aa36ed000df3fa10099cd298a245d3e93e7a40c10c56f2b4566e73b3e9ca6e2",
+      "outputSha256": "1529c55e3648d7a0df2afd3ac96234c6cba3b81bcd9d0ef7e1af10a77840c5ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "resolution": "RESOLVED",
+          "explanation": "The timing says that the simple-operations derogation was inserted by the royal decree of 19 December 2025. Art. 26 of that decree replaces an existing second paragraph of art. VI.3-50. The start date of the current wording, 22 December 2025, is right.",
+          "resolutionNote": "The timing now says that the current wording replaced an earlier second paragraph, with a quote of art. 26 of the decree.",
+          "resolutionEvidence": ["p-06773ebbd131cb37189739e6", "p-16f8037e5e50330c83281713"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06773ebbd131cb37189739e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2f33f0a0-e7cb-49ff-8169-52aef548c277",
+      "inputSha256": "b3fedf6347c62e0913a8182142e485847b86820571f82f31f31f9f0b56b22212",
+      "outputSha256": "89fe08eef5f855c37a9d0518e252bdeafd48a6689ffca1b1383894325a522f8b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note says the source shows no later amendment for art. 38, and it rests partly on the 1971 start of the Labour Act (e15). Art. 38 as archived comes from the Act of 17 February 1997 (section in force 8 April 1998) and its §§ 1 and 2 were replaced on 1 June 2026. The quoted § 3 text is unchanged and 1998-04-09 is right for this record. \"Art. 5\" is also a wrong label for the quoted preamble.",
+          "resolutionNote": "The date stays. The note now rests on art. 4 of the royal decree and explains the history of art. 38. The start date of the Labour Act of 1971 was removed as evidence.",
+          "resolutionEvidence": [
+            "p-b13f3efea3312362de601f3b",
+            "p-bd70385da941a05e63650178",
+            "p-a6d7aa774c8c5d647972f888"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b13f3efea3312362de601f3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd70385da941a05e63650178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3e2b0f32-dd03-400d-9cc5-bb71e986e2ff",
+      "inputSha256": "d4993b6dc992931b16610f38512e05d583a5b0391fa2f2af74bc82cb6a0abbe5",
+      "outputSha256": "c9e8e8ee46531f64494c4b52e4c07acd505108f0e78e8e30daf7173e27776e89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note lists 'Art. 4' as a quoted article of the Code. The text quoted from that passage (e4, e10) is the continuation of art. II.3-20, whose second paragraph happens to begin with 'Artikel 4 van dezelfde wet'. The date itself is right.",
+          "resolutionNote": "The note now names art. II.3-20 instead of art. 4.",
+          "resolutionEvidence": ["p-06fad1d9b98f1f8943e2126a", "p-ed3a2f92096baed1c8e8220e"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note lists 'Art. 4'. That is a mention of article 4 of another act inside the text of art. II.3-20 of the Code; the quoted index rule is art. II.3-20. The date is right.",
+          "resolutionNote": "The note now names art. II.3-20 instead of art. 4.",
+          "resolutionEvidence": ["p-06fad1d9b98f1f8943e2126a", "p-ed3a2f92096baed1c8e8220e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06fad1d9b98f1f8943e2126a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed3a2f92096baed1c8e8220e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-42f4a2af-009f-456c-91d1-776784daf316",
+      "inputSha256": "26d7cd5e69efc2816d55ac5e06cafe9d0f1d0df4a77df1f3e412386eb24946b9",
+      "outputSha256": "8e75e7186622e8e56adcc36f4e16669c5cdb4993f2097487fbfcbdc46cac0d5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Point 5 of annex IX.1-2 is not stated: except for welded, riveted or screwed metal elements, guardrails, intermediate rails, toe boards and panels are fixed on the inner side of the supporting element. The record otherwise covers points 1 to 4 and 6 to 8. The start date is right.",
+          "resolutionNote": "The action now states point 5, with its exception for welded, riveted or screwed metal elements, and quotes it.",
+          "resolutionEvidence": ["p-c857e00fa159099fc8fd3f76"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c857e00fa159099fc8fd3f76",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6fc5fae8-b5e7-45e8-af87-c1b9d86b8a94",
+      "inputSha256": "f88cbc6084bb9dc990bf4a63a2d7c5c7b0ce9e272c443142ef7e5ab53d51d7f0",
+      "outputSha256": "0e553ec921df308e67116743d66d6c2f697e74b6d1fde417e298785bf14ac047",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The cited source is an amending act as published, not a consolidation, so it cannot show later amendments or an end date; the notes ('it shows no later amendment', 'No end date in the archived consolidation') overstate what was checked. The archived consolidated Act of 3 July 1978 (text to 15 June 2026) confirms art. 31/2 unchanged, in force 1 January 2024.",
+          "resolutionNote": "The notes now say that the source is the amending act as published, which cannot show later amendments or an end date. The date stays.",
+          "resolutionEvidence": ["p-422a4e9c2d6aad2ddaeefb01", "p-d9f49dd33ecdedb93741bc29"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-422a4e9c2d6aad2ddaeefb01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7e293d99-5592-4fee-b8ea-f24ea75483a6",
+      "inputSha256": "f68106fb5fa2b3e2bb64c5ba42b0f618e8619eab3201aa057a554b43497ed62c",
+      "outputSha256": "9dc89193458d9c5e3d0d1828b0b240ebd7eed1b063fdfb719d43f58e7c4e0e10",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The cited source is an amending act as published, not a consolidation, so it cannot show later amendments or an end date; the notes ('it shows no later amendment', 'No end date in the archived consolidation') overstate what was checked. The archived consolidated Act of 3 July 1978 (text to 15 June 2026) confirms art. 31/2 unchanged, in force 1 January 2024. The archived Work Rules Act shows art. 6, § 1, 10°, c) unchanged since 1 January 2024.",
+          "resolutionNote": "The notes now say that the source is the amending act as published, which cannot show later amendments or an end date. The date stays.",
+          "resolutionEvidence": ["p-422a4e9c2d6aad2ddaeefb01", "p-d9f49dd33ecdedb93741bc29"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-422a4e9c2d6aad2ddaeefb01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-86541588-24e4-4a89-8af1-bf61d911611e",
+      "inputSha256": "15e64a59fcfd64a098c26ef753e816790fb8d4dce0362bb45d6885d59b25ce4a",
+      "outputSha256": "bd0b6520f2d288f2f20d28d1da013ce31fd82e41c53e435db32b2c1bcae0fdb9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The cited source is an amending act as published, not a consolidation, so it cannot show later amendments or an end date; the notes ('it shows no later amendment', 'No end date in the archived consolidation') overstate what was checked. The archived consolidated Act of 3 July 1978 (text to 15 June 2026) confirms art. 31/2 unchanged, in force 1 January 2024.",
+          "resolutionNote": "The notes now say that the source is the amending act as published, which cannot show later amendments or an end date. The date stays.",
+          "resolutionEvidence": ["p-422a4e9c2d6aad2ddaeefb01", "p-d9f49dd33ecdedb93741bc29"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-422a4e9c2d6aad2ddaeefb01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-954eea35-8731-4c13-9971-9549ea222c8f",
+      "inputSha256": "9fafeb1501b8bd574fae02bccafbdab0019e88ca3c685c8792d2a2d71744dd96",
+      "outputSha256": "d951f626db83d64a0ff7cd2528cd905de953c5c78f8d5a53ccfefbbf30af0e37",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation 'its original date of entry into force was not verified' contradicts the known start date of 12 June 2017 now recorded with evidence.",
+          "resolutionNote": "The limitation now says that the start date is the one that Justel shows for the whole Code.",
+          "resolutionEvidence": ["p-bb19f0c489db9f3087b57d4d", "p-d70f5c9d11185ed71d61ddcd"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation still says that the original date of entry into force was not verified, while the record now states 12 June 2017 as KNOWN. The date is right.",
+          "resolutionNote": "The limitation now says that the start date is the one that Justel shows for the whole Code.",
+          "resolutionEvidence": ["p-bb19f0c489db9f3087b57d4d", "p-d70f5c9d11185ed71d61ddcd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d70f5c9d11185ed71d61ddcd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9712fb75-c4c4-4342-86ac-2ef2135376a4",
+      "inputSha256": "c5840345f402d880a90b41177b8f6d5de83775a200803bfacbe4a49ed11f6c93",
+      "outputSha256": "b699cd48450d089e2307afe88f8cc14898b24108010eed759ded5488f834c11d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "resolution": "RESOLVED",
+          "explanation": "e23 is the Justel note under the heading of section 3 of title VI.4 (art. 39 of the royal decree of 19 December 2025), not the note of art. VI.4-4, which the date note names. Condition 12° of art. VI.4-4 comes from art. 43 of that decree. The date, 22 December 2025, is the same and is correct.",
+          "resolutionNote": "e23 now quotes the marker of art. VI.4-4 (art. 43 of the royal decree of 19 December 2025).",
+          "resolutionEvidence": ["p-255f3e3cc540e047213b6c92"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/22",
+          "resolution": "RESOLVED",
+          "explanation": "e23 is offered as the start marker of art. VI.4-4 but quotes the art. 39 marker of the heading of title 4, chapter I, section 3. Point 12 of art. VI.4-4 comes from art. 43 of the same decree, also in force 22 December 2025, so the date itself is right.",
+          "resolutionNote": "e23 now quotes the marker of art. VI.4-4 (art. 43 of the royal decree of 19 December 2025).",
+          "resolutionEvidence": ["p-255f3e3cc540e047213b6c92"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-255f3e3cc540e047213b6c92",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9defba0b-5db0-40a4-b834-0633209690c4",
+      "inputSha256": "3c034e1a454e36aa2651fceb2198399198a636803bb8cddaf96091e2404cd6c7",
+      "outputSha256": "f52dc85d3faef49efd631d1443d408ac901bdae68153de01cb104d02532b3fa9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "Art. VI.1-28 applies without prejudice to the derogations provided in Regulation (EC) No 1272/2008 ('onverminderd de afwijkingen die in bovengenoemde wetgeving zijn voorzien'). The record states no exception or reservation for them. The start date is right.",
+          "resolutionNote": "An exception now states the reservation for the derogations of Regulation (EC) No 1272/2008.",
+          "resolutionEvidence": ["p-bab7fd6afb7948387b197b1b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bab7fd6afb7948387b197b1b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a4b22e9a-3809-4d73-8ef9-d658e546e175",
+      "inputSha256": "246a70d3eaf7bc6302f456008964e71137d326480f5d3528efd1183b4edb342e",
+      "outputSha256": "56828817908638dacfd35de67ca5d113654fea68ba1196e071eb18911536194a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date that art. 17 of the agreement sets. The cited source is the royal decree of 26 October 2015, published on 24 November 2015. Under art. 32 of the Act of 5 December 1968 such a decree cannot work back more than one year before its publication, so the general binding force starts on 24 November 2014 at the earliest. The note does not make this distinction. It has no effect on a present or future duty.",
+          "resolutionNote": "The note now separates the start under the agreement itself (1 October 2014, art. 19 of the Act) from the earliest general binding force (24 November 2014, art. 32), with quotations for both and for the publication date.",
+          "resolutionEvidence": [
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date set by art. 17 of the agreement. The royal decree of 26 October 2015 was published on 24 November 2015, and under art. 32 of the Act of 5 December 1968 it reaches back at most one year before publication. General binding force therefore starts on 24 November 2014. The note does not make this distinction.",
+          "resolutionNote": "The note now separates the start under the agreement itself (1 October 2014, art. 19 of the Act) from the earliest general binding force (24 November 2014, art. 32), with quotations for both and for the publication date.",
+          "resolutionEvidence": [
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ac3fabb5-fdee-4f2c-b0e9-cd1d858f80b6",
+      "inputSha256": "a27a82a313cbc003beda4821ab0d5ad23257b03943165f91568273f4b5b99eb9",
+      "outputSha256": "78e2886755bc4d5b8f40c3548cf11f4d12d44503bbf9521af244d52509290b9b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date that art. 17 of the agreement sets. The cited source is the royal decree of 26 October 2015, published on 24 November 2015. Under art. 32 of the Act of 5 December 1968 such a decree cannot work back more than one year before its publication, so the general binding force starts on 24 November 2014 at the earliest. The note does not make this distinction. It has no effect on a present or future duty.",
+          "resolutionNote": "The note now separates the start under the agreement itself (1 October 2014, art. 19 of the Act) from the earliest general binding force (24 November 2014, art. 32), with quotations for both and for the publication date.",
+          "resolutionEvidence": [
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date set by art. 17 of the agreement. The royal decree of 26 October 2015 was published on 24 November 2015, and under art. 32 of the Act of 5 December 1968 it reaches back at most one year before publication. General binding force therefore starts on 24 November 2014. The note does not make this distinction.",
+          "resolutionNote": "The note now separates the start under the agreement itself (1 October 2014, art. 19 of the Act) from the earliest general binding force (24 November 2014, art. 32), with quotations for both and for the publication date.",
+          "resolutionEvidence": [
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+      "inputSha256": "8045cd0a2f31f3e6f2bdad9ec4bc1731cacc3ed8c4238199985e98c6f6f7cd28",
+      "outputSha256": "fcaa659aa3659a90a5d5ea75902b08ab539c130600d989a2221458077be87e6d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation says the royal decree of 24 September 2006 was not read. It is now archived as pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24 and makes the agreement generally binding; under art. 32 of the Act of 5 December 1968 that takes effect on 1 January 2006, which supports the recorded date.",
+          "resolutionNote": "The limitation now states the royal decree and its effect; three quotations support the date. The remark on earlier reviews was removed from that limitation.",
+          "resolutionEvidence": [
+            "p-9d7b8f1f72cfec6d4f68f80c",
+            "p-cfa653571ac8d1b9138c018e",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d7b8f1f72cfec6d4f68f80c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfa653571ac8d1b9138c018e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c57b1226-2002-431e-b058-16c0da28ef1b",
+      "inputSha256": "248f43ec38f991e0c82ee8aceb457df78d8353e5a0ee74dd439e2b640656bcfc",
+      "outputSha256": "dc42b094389bda7bf349af074d9c484f2d9edcdda709f8550cc9580db36c59fe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date that art. 17 of the agreement sets. The cited source is the royal decree of 26 October 2015, published on 24 November 2015. Under art. 32 of the Act of 5 December 1968 such a decree cannot work back more than one year before its publication, so the general binding force starts on 24 November 2014 at the earliest. The note does not make this distinction. It has no effect on a present or future duty.",
+          "resolutionNote": "The note now separates the start under the agreement itself (1 October 2014, art. 19 of the Act) from the earliest general binding force (24 November 2014, art. 32), with quotations for both and for the publication date.",
+          "resolutionEvidence": [
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date set by art. 17 of the agreement. The royal decree of 26 October 2015 was published on 24 November 2015, and under art. 32 of the Act of 5 December 1968 it reaches back at most one year before publication. General binding force therefore starts on 24 November 2014. The note does not make this distinction.",
+          "resolutionNote": "The note now separates the start under the agreement itself (1 October 2014, art. 19 of the Act) from the earliest general binding force (24 November 2014, art. 32), with quotations for both and for the publication date.",
+          "resolutionEvidence": [
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d885f416-3b43-4c83-b5b8-b0ec1affc278",
+      "inputSha256": "cf2bcf215ca2884ca8155c8f49b748d3a90f30646a805cebe3d8cb11e51e17c1",
+      "outputSha256": "96cbf3246787dfebdcef40bdfe2648755a9ef8798cd3adefc9290784a4491af6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title says that the official 'may extend this once by at most thirty days'. Art. 29 § 2 says 'kan indien noodzakelijk de termijn ... met maximaal dertig dagen verlengen': the word 'once' is not in the text and the condition 'if necessary' is left out. The start date is correct.",
+          "resolutionNote": "Title corrected: \"once\" removed and \"if necessary\" added; the timing text now also says \"if necessary\". The remark on an earlier reviewer was removed from the limitations.",
+          "resolutionEvidence": ["p-bec3f23ff7c74fa209f2f831"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bec3f23ff7c74fa209f2f831",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
+      "inputSha256": "027ca96eb55ac9c7a9baae9815248fd6acef6739062eef6b0a4630e6d95c243d",
+      "outputSha256": "a7ef9bd0eb708b0b8d57d4c01b57293a08dc35ad4463aca7111c161646c6d710",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "2010-05-20 comes only from arts. 8 and 10, side provisions here. The ban of art. 9 has no amendment since 9 April 1971 and the quoted definition of young worker (art. 2) runs from 1 February 1993, so the main rule is older than the date suggests. The rule in force today is not hidden.",
+          "resolutionNote": "Start date set to 1993-02-01, the start of the quoted definition of young worker. The two amendment notes of arts. 8 and 10 were removed, because only the date cited them; the note explains them.",
+          "resolutionEvidence": [
+            "p-9b2d06475906bdde298fe879",
+            "p-d0b525ae0915dfbbda2ec0e4",
+            "p-ba68551f3619e2bbedddbe16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date follows arts. 8 and 10 as amended on 20 May 2010, but the record states only the ban of art. 9. Art. 9 shows no amendment, and the definition of young worker that the record uses (art. 2) runs from 1 February 1993. Arts. 8 and 10 are cited only as a scope limit and an open reference. The date is therefore later than this rule needs; it does not hide the rule today.",
+          "resolutionNote": "Start date set to 1993-02-01, the start of the quoted definition of young worker. The two amendment notes of arts. 8 and 10 were removed, because only the date cited them; the note explains them.",
+          "resolutionEvidence": [
+            "p-9b2d06475906bdde298fe879",
+            "p-d0b525ae0915dfbbda2ec0e4",
+            "p-ba68551f3619e2bbedddbe16"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b2d06475906bdde298fe879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba68551f3619e2bbedddbe16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e3c8e4c3-1536-46e1-974e-659fd9499265",
+      "inputSha256": "a02162189f9fbc2e33f21daf95d0eb2c04c9a455b1dca698e0d9368093e3dd3c",
+      "outputSha256": "6dd1e71ae7342d7a7c0d99b44f97a5895c8ea8a18d7eaf3c6d3746a7a37baf79",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The mapping is a one-time rule tied to the entry into force of VLAREL on 1 January 2011 (art. 105, e4). The recorded 30 September 2017 is only the start of the consolidated version of art. 103 as a whole; the archive does not show that §§ 5 to 7 changed then. As the start of the legal effect the date is later than the source indicates. The earlier wording is not archived.",
+          "resolutionNote": "The date stays. The note now says that the mapping is tied to recognitions held on 1 January 2011 and that the wording before 30 September 2017 is not archived.",
+          "resolutionEvidence": ["p-740f522dd82d6aab540b7dca", "p-8addb2e4b3ce6dbcfaf589e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 103, §§ 5 to 7 equate recognitions held on the date VLAREL entered into force, which art. 105 (e4) sets at 1 January 2011. 30 September 2017 is only the start of the archived version of art. 103 as a whole. The title and note disclose this, but the field alone would suggest that the mapping did not work between 2011 and 2017. The earlier wording of §§ 5 to 7 is not archived, so whether 2011 holds for this exact wording cannot be confirmed here. It does not hide the rule today.",
+          "resolutionNote": "The date stays. The note now says that the mapping is tied to recognitions held on 1 January 2011 and that the wording before 30 September 2017 is not archived.",
+          "resolutionEvidence": ["p-740f522dd82d6aab540b7dca", "p-8addb2e4b3ce6dbcfaf589e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-740f522dd82d6aab540b7dca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8addb2e4b3ce6dbcfaf589e7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ead865ae-4144-42bb-9548-0e029e1a46fd",
+      "inputSha256": "c7867767b582b50e173c44dc5009ef67a07f2f52180e8ff0d09ce8bd4c61afc7",
+      "outputSha256": "637b83f5adfe49e9ee4b6ba0d340952755e179a1ec88c51c188c6bb286b3f0f2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date that art. 17 of the agreement sets. The cited source is the royal decree of 26 October 2015, published on 24 November 2015. Under art. 32 of the Act of 5 December 1968 such a decree cannot work back more than one year before its publication, so the general binding force starts on 24 November 2014 at the earliest. The note does not make this distinction. It has no effect on a present or future duty.",
+          "resolutionNote": "The note now separates the start under the agreement itself (1 October 2014, art. 19 of the Act) from the earliest general binding force (24 November 2014, art. 32), with quotations for both and for the publication date.",
+          "resolutionEvidence": [
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "1 October 2014 is the date set by art. 17 of the agreement. The royal decree of 26 October 2015 was published on 24 November 2015, and under art. 32 of the Act of 5 December 1968 it reaches back at most one year before publication. General binding force therefore starts on 24 November 2014. The note does not make this distinction.",
+          "resolutionNote": "The note now separates the start under the agreement itself (1 October 2014, art. 19 of the Act) from the earliest general binding force (24 November 2014, art. 32), with quotations for both and for the publication date.",
+          "resolutionEvidence": [
+            "p-3dc95ee99b1598d91ac941d2",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3dc95ee99b1598d91ac941d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-160aefcb-f551-4081-8c5d-062f41984b34 and validate.history fr-1ecb4020-af2b-44b2-b7a4-7b7cc1cdcef7",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects the mistakes that independent reviewers reported on these records. Agents working for this improver session checked each finding against the archived legal text; findings without archived support were left alone and are not in this package. Changed text needs independent review."
+}
