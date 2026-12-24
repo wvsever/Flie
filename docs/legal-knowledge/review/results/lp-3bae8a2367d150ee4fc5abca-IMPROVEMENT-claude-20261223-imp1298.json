@@ -1,0 +1,714 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3bae8a2367d150ee4fc5abca",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-imp1298"
+  },
+  "baseCommit": "0b8db12a844891b0e88dffe35bb0c263818d4ca8",
+  "startedAt": "2026-12-23T17:04:00Z",
+  "completedAt": "2026-12-24T00:21:23Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "sourceSha256": "3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072"
+    },
+    {
+      "sourceId": "fps-employment-posting-sheet-pc124-nl",
+      "sourceSha256": "0897cd0d1e54745b0cefb45c1b55591b1a0489f0197637b73b021b850b4cd61c"
+    },
+    {
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "sourceSha256": "ae1b5c72407e9764c715ef6fe0dbcd22a87a844a045e3a28b308795af77d21ae"
+    },
+    {
+      "sourceId": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+      "sourceSha256": "598d89a78f8225fff18af06de86842857aac290af3289f8d7585d82dadbbbc08"
+    },
+    {
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24"
+    },
+    {
+      "sourceId": "pc124-worker-categories-cao-binding-2015-04-10",
+      "sourceSha256": "a88a5472a73252b56714843162f191e2cae0ed5b151fb302b795abb8b55641ca"
+    }
+  ],
+  "assigned": [
+    "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+    "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+    "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0",
+    "lk-e6c17041-c675-454d-a202-c4d5122f36b8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+      "inputSha256": "fff17ae6c50e2cba45ba829e5a9abf51739642a113bf2d0bb46dc5d009ffa092",
+      "outputSha256": "661f8bd7a7f9d48ab0d47bafc90bbd177984bbb38112e4aa547b7d2ff7cc243b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[claude-20261223-fr1298b f1] The 2026-12-08 and 2026-12-09 notes still say that the replacing text was not compared and that no binding decree is archived; later notes contradict them.",
+          "proposedCorrection": "Remove the superseded sentences.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Superseded notes were removed and the start of the 2011 text was added to the timing.",
+          "resolutionEvidence": [
+            "p-9c80802500f02a3c75c49c3c",
+            "p-b7fa779292bd989a25679cc1",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[claude-20261223-sr1298c f1] The start of the 2011 agreement (1 January 2011) and its general-binding date (Gazette of 11 October 2012) are not in the timing entries; they appear only in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the period 1 January 2011 to 30 June 2014 and the publication of the binding decree in the timing.",
+          "resolutionNote": "Superseded notes were removed and the start of the 2011 text was added to the timing.",
+          "resolutionEvidence": [
+            "p-9c80802500f02a3c75c49c3c",
+            "p-b7fa779292bd989a25679cc1",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85809bdb7d406f58fe05f6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17104f53c206fbaf2713a53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13d771029f473ad6c454af37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d7d1d9797b3e0ed7cefedb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc211e347dba439be36ab2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e003066a128ab2a4de4261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a63ae6a49cbc3c1df1ce297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22999a4469bac289f2390aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad5c41d5de691f84b0cb7a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76bfce169f3edcfbba54941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7fa779292bd989a25679cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. The second final review (session claude-20261223-sr1298c, submission fr-9ce323b5-6803-4ee5-9fd2-54b50a5b797f) was accepted, but the Factory withheld its file from main because another record in it had changed. Its findings on this record were still checked and handled here."
+    },
+    {
+      "propositionId": "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+      "inputSha256": "bb28407e43250c81b118901d8cc3b5ad19b920a142d5d8d80e26b58cfc86bd54",
+      "outputSha256": "27f48d0bfd93da3d15a1eaba62ca1a3a86b59f53c69f22f08ce6bb42266929a3",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1451bf3bdfa57e2783cc87ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5eb778782f9f6537dd20f24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96761786145ddd590996d53a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ecfcfdbc0f61a3e6a642827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5949c77240f8785fc55561c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cee29776f0a9f979466860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58984f4370748d1aac169c9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfae0d117c38193d269bd3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcf32a6264ab20ddcd18d31a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e32b843d513904262b4b26ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cb2c3db9302475c07b874e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bf62a76edab3db64df4fe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Only wording about earlier reviews was removed or shortened; the legal content did not change. The second final review (session claude-20261223-sr1298c, submission fr-9ce323b5-6803-4ee5-9fd2-54b50a5b797f) was accepted, but the Factory withheld its file from main because another record in it had changed. Its findings on this record were still checked and handled here."
+    },
+    {
+      "propositionId": "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0",
+      "inputSha256": "0357cd21312fef69fdabd0552d6ce56bbf874c4be60ebd248a5af7a382531fc2",
+      "outputSha256": "eeb22fc5f3613ddf2a836376cbf327bd1646be78633ced6bb9a39148c12f0e38",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[claude-20261223-sr1298c f1] The start of the 2011 agreement (1 January 2011) and its general-binding date (Gazette of 11 October 2012) are not in the timing entries; they appear only in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the period 1 January 2011 to 30 June 2014 and the publication of the binding decree in the timing.",
+          "resolutionNote": "The start of the 2011 text and the date of its general binding effect were added to the timing.",
+          "resolutionEvidence": [
+            "p-9c80802500f02a3c75c49c3c",
+            "p-b7fa779292bd989a25679cc1",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-176325024dd1390703c07732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54b25dbd55c9d19a80c164ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b510aee7af0fca0ca9be736f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66567acab60cdc8a8565a3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae9af0b546140dc8994fe9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cde40cb009c8bfec8c7e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e003066a128ab2a4de4261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a63ae6a49cbc3c1df1ce297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17104f53c206fbaf2713a53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22999a4469bac289f2390aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13d771029f473ad6c454af37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5c41d5de691f84b0cb7a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76bfce169f3edcfbba54941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da39344a29de0f7ba4b84e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7fa779292bd989a25679cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. The second final review (session claude-20261223-sr1298c, submission fr-9ce323b5-6803-4ee5-9fd2-54b50a5b797f) was accepted, but the Factory withheld its file from main because another record in it had changed. Its findings on this record were still checked and handled here."
+    },
+    {
+      "propositionId": "lk-e6c17041-c675-454d-a202-c4d5122f36b8",
+      "inputSha256": "27f72adedf359a2de7d544ef983dd174cac19072072e2d7d411b6b6bfdf58eb8",
+      "outputSha256": "0abd8d6c1ac3c2d10ed3c939b5d64b7d86cf545a8d41ec074caaeae052be6bd4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[claude-20261223-sr1298c f1] The start of the 2011 agreement (1 January 2011) and its general-binding date (Gazette of 11 October 2012) are not in the timing entries; they appear only in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the period 1 January 2011 to 30 June 2014 and the publication of the binding decree in the timing.",
+          "resolutionNote": "The start of the 2011 text and the date of its general binding effect were added to the timing.",
+          "resolutionEvidence": [
+            "p-9c80802500f02a3c75c49c3c",
+            "p-b7fa779292bd989a25679cc1",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57a3981b8a3fa0ab127feb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f873fcda1d69ae500b49e940",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-176325024dd1390703c07732",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e32635c48d9dbfaa44adcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f1d17a2c7c0ae515dcf59c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0d4151a0fc2f7ae704f606d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e003066a128ab2a4de4261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a63ae6a49cbc3c1df1ce297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17104f53c206fbaf2713a53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22999a4469bac289f2390aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13d771029f473ad6c454af37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5c41d5de691f84b0cb7a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76bfce169f3edcfbba54941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54b25dbd55c9d19a80c164ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b256d3d1dc83811d2733949d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66567acab60cdc8a8565a3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae9af0b546140dc8994fe9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7fa779292bd989a25679cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text and later amendments beyond the archived sources: not checked."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. The second final review (session claude-20261223-sr1298c, submission fr-9ce323b5-6803-4ee5-9fd2-54b50a5b797f) was accepted, but the Factory withheld its file from main because another record in it had changed. Its findings on this record were still checked and handled here."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-fc4da0db-d588-47e0-ac56-a7863cd26ded"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-fc4da0db-d588-47e0-ac56-a7863cd26ded"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-629f4a1f-4c18-485c-9b05-218909de4852"
+    }
+  ],
+  "notes": "Corrections after the independent final reviews of the repaired quotations (PRs 1298 and 1299). This session wrote these revisions and new records and may not review them."
+}
