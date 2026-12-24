@@ -1,0 +1,894 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d01efc5faf946f27dfa456bb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-fr-c"
+  },
+  "baseCommit": "8e369441a1a46ea2048906f3d846a9a766d900eb",
+  "startedAt": "2026-12-23T15:41:46Z",
+  "completedAt": "2026-12-23T15:51:29Z",
+  "assigned": [
+    "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+    "lk-47f4364c-db3f-4846-b262-8988321a843c",
+    "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+    "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+    "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+      "inputSha256": "cc772120f9a002900bf432ab0044f505d6ccacd5580eeb68e2e224e1636a3dc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Welfare Act art. 31bis § 1, last paragraph, equates the contractor that must make the art. 30bis declaration of works with the project supervision in charge of the execution for this whole section. That contractor therefore bears this device duty as first link. The record does not say so; a main contractor engaged directly by the client may not recognise itself. The term used is legally correct and the rule is recorded in lk-35dba91e-200a-4627-ae4d-00bff61477f4.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor: including the contractor that must make the art. 30bis declaration of works, who is equated with that project supervision (art. 31bis § 1, last paragraph), with a quotation from p-d03fc06e3dd6188a0260f476.",
+          "evidenceIds": ["e7", "e8"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 31quater § 1 lets the persons in the chain apply the equivalent registration method of art. 31ter § 1, first paragraph, 2°, instead of the registration system. The record rightly says the new § 2 no longer carries the on-site-device condition and leaves the online-application case open, but does not mention that the same question arises for the equivalent method.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend the limitation on the online application to the equivalent registration method of art. 31ter § 1, first paragraph, 2°.",
+          "evidenceIds": ["e1", "e10"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d48060660ea96eb7bf9df23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be6a3e9112b235e881d88834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c12e24d6e0c8322a89a29c04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57fe24a02968b59a674e9171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a2801dc268be09cbf4422a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel consolidations of the Welfare Act, the Programme Act of 30 May 2026 and the royal decree of 11 February 2014: ejustice.just.fgov.be returned a bot check on 23 December 2026; the archived copies were read instead.",
+        "The Belgian Official Gazette from 26 September to 23 December 2026 was not read issue by issue; absence of a later postponement rests on the archive and web searches."
+      ],
+      "notes": "Art. 125 is correctly restated against the 2013 wording. No later instrument moving 1 January 2027 was found in the archive or in web searches of 23 December 2026 (Partena, 23 September 2026, attributes 1 April 2027 to an RSZ announcement only; Council of Ministers press release of 18 July 2026 names no such date).",
+      "attestation": {
+        "propositionSha256": "cc772120f9a002900bf432ab0044f505d6ccacd5580eeb68e2e224e1636a3dc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and subcontractors in the chain of art. 31quater § 1 on sites of art. 31bis § 2 bear the duty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+      "inputSha256": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor text names all eight categories of art. 31bis § 1, first paragraph, correctly, but the quotations cover only 1°, 2°, 3° and 8°. The project supervision (4° to 6°) and the design-stage coordinator (7°) are in the same cited passage (p-d03fc06e3dd6188a0260f476) without a quotation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add quotations of 4° to 7° from the same passage.",
+          "evidenceIds": ["e9", "e10", "e11", "e12"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The scope condition gives the EUR 500,000 threshold but not the definition in art. 31bis § 2, second paragraph: for this section a site is each place where works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 are carried out. The definition appears only inside a limitation line.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the site definition as a condition, quoted from the same passage.",
+          "evidenceIds": ["e13"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8f1e7afa149161d40947d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be6a3e9112b235e881d88834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c12e24d6e0c8322a89a29c04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel consolidations of the Welfare Act, the Programme Act of 30 May 2026 and the royal decree of 11 February 2014: ejustice.just.fgov.be returned a bot check on 23 December 2026; the archived copies were read instead.",
+        "The Belgian Official Gazette from 26 September to 23 December 2026 was not read issue by issue; absence of a later postponement rests on the archive and web searches."
+      ],
+      "notes": "Arts. 127, 129 and royal decree art. 8 support the claims; the derogation, the deleted words and the repeal of § 3 are correctly stated. No later instrument moving 1 January 2027 was found in the archive or in web searches of 23 December 2026 (Partena, 23 September 2026, attributes 1 April 2027 to an RSZ announcement only; Council of Ministers press release of 18 July 2026 names no such date).",
+      "attestation": {
+        "propositionSha256": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works in immovable property of at least EUR 500,000 excluding VAT are construction-company sites; art. 31bis § 1 names contractors, subcontractors, workers and self-employed persons.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+      "inputSha256": "640c61188242d55bbe989b50cb6bb3f61553fb4cba1b6c347d1cc05a7fdc763f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-25f371e1113041ed758bc460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be6a3e9112b235e881d88834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c12e24d6e0c8322a89a29c04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e18ba031018c4a426eeaef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel consolidations of the Welfare Act, the Programme Act of 30 May 2026 and the royal decree of 11 February 2014: ejustice.just.fgov.be returned a bot check on 23 December 2026; the archived copies were read instead.",
+        "The Belgian Official Gazette from 26 September to 23 December 2026 was not read issue by issue; absence of a later postponement rests on the archive and web searches."
+      ],
+      "notes": "Art. 124 is correctly restated; items 1° to 4° are unchanged and pointed to in the limitations. No later instrument moving 1 January 2027 was found in the archive or in web searches of 23 December 2026 (Partena, 23 September 2026, attributes 1 April 2027 to an RSZ announcement only; Council of Ministers press release of 18 July 2026 names no such date).",
+      "attestation": {
+        "propositionSha256": "640c61188242d55bbe989b50cb6bb3f61553fb4cba1b6c347d1cc05a7fdc763f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The data list applies to every registration on construction sites of art. 31bis § 2 of the Welfare Act.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+      "inputSha256": "a58466b02274895f06fedf3e2e9ab423308a24fd52e2af63e1424ef6583957e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record restates the first and third paragraphs of art. 31quinquies but not that the second paragraph continues unamended: a contractor or subcontractor that engages a subcontractor takes measures so that its co-contractor actually and correctly registers all data and sends them to the database. The title limits the record to art. 126, so this does not misstate the amended duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in a limitation that the second paragraph is not amended and continues to apply alongside art. 126.",
+          "evidenceIds": ["e4", "e5"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-759e811ed8ffedaf490a8bdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be6a3e9112b235e881d88834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c12e24d6e0c8322a89a29c04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel consolidations of the Welfare Act, the Programme Act of 30 May 2026 and the royal decree of 11 February 2014: ejustice.just.fgov.be returned a bot check on 23 December 2026; the archived copies were read instead.",
+        "The Belgian Official Gazette from 26 September to 23 December 2026 was not read issue by issue; absence of a later postponement rests on the archive and web searches."
+      ],
+      "notes": "Arts. 126 and 129, art. 31octies and royal decree art. 8 support the claims. No later instrument moving 1 January 2027 was found in the archive or in web searches of 23 December 2026 (Partena, 23 September 2026, attributes 1 April 2027 to an RSZ announcement only; Council of Ministers press release of 18 July 2026 names no such date).",
+      "attestation": {
+        "propositionSha256": "a58466b02274895f06fedf3e2e9ab423308a24fd52e2af63e1424ef6583957e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on every contractor and subcontractor on sites of art. 31bis § 2 of the Welfare Act.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+      "inputSha256": "137a7527c114e8d9ffb108911ae7b50402788d723bbd9a4d7ffe0d00c5377ad2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor text presents as enacted law that 'the employer stays responsible for giving its workers a registration means (art. 31sexies § 2, first paragraph)', without qualification, directly after the case of the social security online application. The paragraph added by Programme Act art. 127, 3° applies 'in afwijking van de voorgaande leden' (by derogation from the preceding paragraphs), and the first paragraph of § 2 is one of those. Where the online application is the registration means used on the site, the employer's delivery duty therefore gives way and each person must have a means himself. The record omits the derogation, so it overstates the employer's enacted duty on the very question it exists to answer; it also contradicts its dependency lk-47f4364c-db3f-4846-b262-8988321a843c, which states the derogation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the last clause by: 'the employer stays responsible for giving its workers a registration means compatible with the device used on the site (art. 31sexies § 2, first paragraph), except where the means used on the site is the social security online application: then, by derogation from the preceding paragraphs of § 2, each person must have a registration means himself'.",
+          "evidenceIds": ["e2", "e21"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The memorandum also says, on art. 31quater (bill art. 117), that the sanctions for the employer, its agent or representative stay unchanged and that breaches of the Welfare Act duties can be punished at level 3 or 4 (Social Penal Code art. 132) (passages p-b44acee27e44d941da2e6c1a and p-5a2801dc268be09cbf4422a3). Without this the summary of the memorandum leans towards the worker alone.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that statement of the memorandum, marked as preparatory, with its quotation.",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eec6baacefd0a3f7f8bf0aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cc57040869f2d6e6edf55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd595d3102647f417149f456",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f023fc84b0818ad77c1bd57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01b3160d1def5dbaedfc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58e4d2110def396fa7989b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a3770dc547214198422e5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee04b3b8141936e8c30f75e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4285dc389eb540e669b39235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d037e9c12335499c2a8986ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c7b10b1ca25d1f0689c960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c14bf57f398e5839c4c493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be6a3e9112b235e881d88834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d2cc7ea641ddd3ef34418a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c12e24d6e0c8322a89a29c04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57fe24a02968b59a674e9171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a2801dc268be09cbf4422a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Justel consolidations of the Welfare Act, the Programme Act of 30 May 2026 and the royal decree of 11 February 2014: ejustice.just.fgov.be returned a bot check on 23 December 2026; the archived copies were read instead.",
+        "The Belgian Official Gazette from 26 September to 23 December 2026 was not read issue by issue; absence of a later postponement rests on the archive and web searches."
+      ],
+      "notes": "The memorandum, National Labour Council, RSZ and Liantis readings match their sources and are marked as not law. The Factory reports PASSAGE_UNVERIFIED for e8 to e17, e19 and e20 because those sources have registry status SECONDARY_SOURCE; the quotations themselves were read and match. No later instrument moving 1 January 2027 was found in the archive or in web searches of 23 December 2026 (Partena, 23 September 2026, attributes 1 April 2027 to an RSZ announcement only; Council of Ministers press release of 18 July 2026 names no such date).",
+      "attestation": {
+        "propositionSha256": "137a7527c114e8d9ffb108911ae7b50402788d723bbd9a4d7ffe0d00c5377ad2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The readings concern who answers for registration by construction workers on sites of art. 31bis § 2 of the Welfare Act.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-47f4364c-db3f-4846-b262-8988321a843c": "00d8ab1134de3f8b2aa76cf561749b540228ce048669a32d5f1455c5b607cdea"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run by the remote factory executor at 8e369441a1a46ea2048906f3d846a9a766d900eb"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.9,
+      "detail": "run by the remote factory executor at 8e369441a1a46ea2048906f3d846a9a766d900eb"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "sourceSha256": "2e40852b69f8cd1faf0b91100ace71667e1f24a6175f00c1171b094e4c97600b"
+    },
+    {
+      "sourceId": "chamber-doc-56-1378-024-report-social-affairs-arts-116-129",
+      "sourceSha256": "518455ad8e3786f20e456346fa7100f63461ab3d08182a15137d3a8cb502f8f7"
+    },
+    {
+      "sourceId": "council-of-state-advice-79084-checkinatwork-2026-04-15",
+      "sourceSha256": "d1fa20a17af826c465236c213b622efa0750c52715bfe6d11cbc168880736e35"
+    },
+    {
+      "sourceId": "liantis-checkinatwork-postponement-2026-09-11",
+      "sourceSha256": "04fdfcd8f74411e5784e799027b9bea5c7803e3d3a2fd41fac19ee7bec3f0bd7"
+    },
+    {
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "sourceSha256": "7e2f88f747051ae8a9c4305a39c23df7db767a4020584c117fecd97b1462d956"
+    },
+    {
+      "sourceId": "presence-registration-act-2013-12-08",
+      "sourceSha256": "16af5bc9785fe0429514606a3279cb95a7756fb80593e658bc7a3ede55a54c8e"
+    },
+    {
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd"
+    },
+    {
+      "sourceId": "programme-act-2026-05-30-justel",
+      "sourceSha256": "3e4502a6891edf56c6fe046e69185e075169e8dfa37a80f2ef561cb474b8244c"
+    },
+    {
+      "sourceId": "programme-act-2026-erratum-gazette-2026-06-19",
+      "sourceSha256": "299be4c2defa70c295d1e5cdd0f0850aca7f0efe3d2f75820250faf0da747640"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2014-02-11",
+      "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c"
+    },
+    {
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35"
+    },
+    {
+      "sourceId": "rsz-ciao-employer-page",
+      "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283"
+    },
+    {
+      "sourceId": "rsz-ciao-who",
+      "sourceSha256": "8fa165604a80d66cd2a6a30d686f729a64e047c8ce77892175d184c323a605df"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+    }
+  ]
+}

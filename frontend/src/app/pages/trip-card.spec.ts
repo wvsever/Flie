@@ -68,6 +68,29 @@ describe('TripCard', () => {
     fixture.destroy();
   });
 
+  // BC45, ADR 0049 amendment of 23 December 2026: only what the company choice lets through.
+  it('shows the inspection certificate’s last day only when the answer carries one', async () => {
+    const [van] = VAN.vehicles;
+    if (van === undefined) throw new Error('no van');
+    const notes = (): string[] =>
+      [...root.querySelectorAll('[data-inspection]')].map((line) => line.textContent.trim());
+    await render({
+      ...VAN,
+      vehicles: [
+        { ...van, inspectionValidUntil: '2026-11-30' },
+        { ...van, id: 'v2', label: 'Van 2 (demo)', inspectionValidUntil: '2026-11-29' },
+        { ...van, id: 'v3', label: 'Van 3 (demo)', inspectionValidUntil: null },
+        { ...van, id: 'v4', label: 'Van 4 (demo)' },
+      ],
+    });
+    expect(notes()).toEqual([
+      'Van 1 (demo): inspection certificate valid until 30 Nov 2026.',
+      'Van 2 (demo): inspection certificate ended on 29 Nov 2026. Ask the office.',
+    ]);
+    // A trip can be entered either way.
+    expect(root.querySelector<HTMLButtonElement>('#trip-open')?.disabled).toBe(false);
+  });
+
   it('shows nothing to a worker without a vehicle today', async () => {
     await render({ ...VAN, vehicles: [] });
     expect(root.querySelector('section')).toBeNull();

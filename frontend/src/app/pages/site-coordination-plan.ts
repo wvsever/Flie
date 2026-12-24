@@ -3,6 +3,7 @@ import { Api, ApiError } from '../api/api';
 import type { ChainParty } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import { readPlanShifts } from '../shared/plan-reads';
 import { localToday } from '../shared/today';
 import {
   chainContractors,
@@ -99,11 +100,9 @@ export class SiteCoordinationPlan {
     const from = this.startsOn() ?? localToday(this.profile.timeZone());
     const projectId = this.projectId();
     try {
-      const [plans, chain] = await Promise.all([
-        Promise.all(
-          planRanges(from).map((range) =>
-            this.api.get<{ shifts: SiteShift[] }>(`/plan?from=${range.from}&to=${range.to}`),
-          ),
+      const [shifts, chain] = await Promise.all([
+        readPlanShifts(planRanges(from), (range) =>
+          this.api.get<{ shifts: SiteShift[] }>(`/plan?from=${range.from}&to=${range.to}`),
         ),
         projectId === null
           ? { parties: [] }
@@ -111,10 +110,7 @@ export class SiteCoordinationPlan {
       ]);
       this.counted.set({
         from,
-        size: plannedSize(
-          plans.flatMap((plan) => plan.shifts),
-          this.siteId(),
-        ),
+        size: plannedSize(shifts, this.siteId()),
         contractors: chainContractors(chain.parties),
       });
     } catch (error: unknown) {

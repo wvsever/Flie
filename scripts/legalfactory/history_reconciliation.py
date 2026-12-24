@@ -182,8 +182,11 @@ def validate_shape(record):
                 "incomplete current dependency or source bindings")
 
 
-def validate_records(root, snap, records, as_of):
-    """Revalidate exact history and evidence on the pinned checkout. No legal inference."""
+def validate_records(root, snap, records, as_of, *, index=None):
+    """Revalidate exact history and evidence on the pinned checkout. No legal inference.
+
+    index: passage rows already read from this same checkout (see passage_rows), or None to read them.
+    """
     from . import quality
     root = pathlib.Path(root)
     for r in records:
@@ -194,7 +197,7 @@ def validate_records(root, snap, records, as_of):
     indexed = [r for _, r in snap["results"]]
     evidence = [e for r in records for e in r["evidence"]]
     bindings = evidence_bindings(root, [dict(passageId=e["passageId"], provision=e["provision"])
-                                       for e in evidence]) if evidence else {}
+                                       for e in evidence], index=index) if evidence else {}
     for r in records:
         t = r["target"]
         pid, digest = t["propositionId"], t["propositionDigest"]
@@ -213,7 +216,16 @@ def validate_records(root, snap, records, as_of):
             require(relevant, "verified reconciliation must cite at least one bound proposition/dependency source")
 
 
-def evidence_bindings(root, requested):
+def passage_rows(root, records):
+    """Read the cited passages of many records in one pass over the passage files."""
+    from . import quality
+    rows = {e["passageId"]: None for r in records for e in r["evidence"]}
+    if rows:
+        quality.index_passages(pathlib.Path(root), rows)
+    return rows
+
+
+def evidence_bindings(root, requested, *, index=None):
     """Prepare exact authoritative passage/byte bindings, not a legal conclusion.
 
     A caller still reads the actual passage/context and independently reasons
@@ -225,7 +237,10 @@ def evidence_bindings(root, requested):
     if not passages:
         return {}
     registry = queue.read_sources(root)
-    quality.index_passages(root, passages)
+    if index is None:
+        quality.index_passages(root, passages)
+    else:
+        passages = {pid: index.get(pid) for pid in passages}
     sources = {}
     for line in (root / queue.SOURCES).read_text(encoding="utf-8").splitlines():
         if line.strip():
@@ -262,7 +277,7 @@ def report(root, snap, as_of, authenticate=None):
 
     Offline reports retain structural inventory but do not claim verified closure.
     """
-    entries, invalid = [], []
+    entries, invalid, authenticated = [], [], []
     groups = {}
     for path in sorted((pathlib.Path(root) / DIRECTORY).glob("*.json")):
         try:
@@ -279,8 +294,15 @@ def report(root, snap, as_of, authenticate=None):
         if authenticate is None or not authenticate(path, r):
             continue
         row["authenticated"] = True
+        authenticated.append((row, r))
+    try:
+        # Every record cites passages of this one checkout; reading all passage files per record takes seconds.
+        index = passage_rows(root, [r for _, r in authenticated])
+    except (ValueError, KeyError, TypeError, OSError):
+        index = None  # let each record report its own blocker
+    for row, r in authenticated:
         try:
-            validate_records(root, snap, [r], as_of)
+            validate_records(root, snap, [r], as_of, index=index)
         except (ValueError, KeyError, TypeError, OSError) as exc:
             row["blocker"] = str(exc)
             continue

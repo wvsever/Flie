@@ -21,6 +21,11 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatCompanyNumber } from './chain';
 import {
+  instructionProjects,
+  plannedInstructions,
+  type PlannedInstructions,
+} from './instructions-note';
+import {
   lendingQuestions,
   notesFor,
   projectsToRead,
@@ -51,6 +56,10 @@ interface Draft {
  * lending note for the worker (the borrowing company, the days and the permission's or notice's
  * reference); a note covering the planned days answers the question for them. It never blocks
  * the plan or publishing, and decides and files nothing (Act of 24 July 1987, art. 32).
+ *
+ * The other way round (amendment of 23 December 2026): another company's workers planned at a
+ * site whose chain records no instructions clause, with what art. 31 of the same Act asks. The
+ * office reads it before publishing; the plan publishes either way.
  */
 @Component({
   selector: 'flie-plan-lending',
@@ -274,6 +283,20 @@ interface Draft {
         </p>
       </section>
     }
+    @if (instructions().length > 0) {
+      <section class="card" aria-labelledby="plan-instructions-heading">
+        <h2 id="plan-instructions-heading">{{ i18n.t('planInstructions.title') }}</h2>
+        <ul class="small">
+          @for (line of instructions(); track line.key) {
+            <li>{{ instructionsText(line) }}</li>
+          }
+        </ul>
+        <p class="small">{{ i18n.t('planInstructions.rule') }}</p>
+        <p class="small">
+          <a routerLink="/sites">{{ i18n.t('planLending.openChain') }}</a>
+        </p>
+      </section>
+    }
   `,
 })
 export class PlanLending {
@@ -298,6 +321,15 @@ export class PlanLending {
       this.sites(),
       this.chains(),
       this.notes(),
+    ),
+  );
+  protected readonly instructions = computed(() =>
+    plannedInstructions(
+      this.shifts(),
+      this.workers(),
+      this.employers(),
+      this.sites(),
+      this.chains(),
     ),
   );
   /** Other companies the office recorded, which a worker can be lent to. */
@@ -332,13 +364,9 @@ export class PlanLending {
         // Unknown: the plan works without it, and no question is shown.
       });
     effect(() => {
-      const projects = projectsToRead(
-        this.shifts(),
-        this.workers(),
-        this.employers(),
-        this.sites(),
-      );
-      for (const projectId of projects) void this.readChain(projectId);
+      const plan = [this.shifts(), this.workers(), this.employers(), this.sites()] as const;
+      for (const projectId of [...projectsToRead(...plan), ...instructionProjects(...plan)])
+        void this.readChain(projectId);
     });
     void this.readNotes();
   }
@@ -378,6 +406,16 @@ export class PlanLending {
           from: date(question.from),
           to: date(question.to),
         });
+  }
+
+  protected instructionsText(line: PlannedInstructions): string {
+    return this.i18n.t('planInstructions.item', {
+      site: line.worksiteLabel,
+      employer: line.employerName,
+      count: line.workers,
+      from: this.i18n.formatLocalDate(line.from),
+      to: this.i18n.formatLocalDate(line.to),
+    });
   }
 
   protected notesOf(question: LendingQuestion): LendingNote[] {

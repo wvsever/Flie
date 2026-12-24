@@ -6,6 +6,7 @@ import type {
   GroundWorksStore,
   GroundWorksWrite,
   NewGroundFinding,
+  PipelineWorks,
 } from '../../application/ground-works-ports';
 import type { Installation, Situation } from '../../domain/ground-works';
 import type { PhotoType } from '../../domain/photos';
@@ -22,6 +23,12 @@ interface RecordRow {
   klip_reference: string | null;
   requested_on: string | null;
   plans_received_on: string | null;
+  near_pipeline: number;
+  operators_notified_on: string | null;
+  operators_answered_on: string | null;
+  start_confirmed_on: string | null;
+  findings_signed_on: string | null;
+  near_gas: number;
   version: number;
   updated_by_name: string;
   updated_at: string;
@@ -33,6 +40,12 @@ const toRecord = (r: RecordRow): GroundWorks => ({
   klipReference: r.klip_reference,
   requestedOn: r.requested_on,
   plansReceivedOn: r.plans_received_on,
+  nearPipeline: r.near_pipeline === 1,
+  operatorsNotifiedOn: r.operators_notified_on,
+  operatorsAnsweredOn: r.operators_answered_on,
+  startConfirmedOn: r.start_confirmed_on,
+  findingsSignedOn: r.findings_signed_on,
+  nearGas: r.near_gas === 1,
   version: r.version,
   updatedByName: r.updated_by_name,
   updatedAt: r.updated_at,
@@ -136,6 +149,12 @@ export class D1GroundWorksStore implements GroundWorksStore {
       record.klipReference,
       record.requestedOn,
       record.plansReceivedOn,
+      record.nearPipeline ? 1 : 0,
+      record.operatorsNotifiedOn,
+      record.operatorsAnsweredOn,
+      record.startConfirmedOn,
+      record.findingsSignedOn,
+      record.nearGas ? 1 : 0,
       record.version,
       record.updatedBy,
       record.updatedAt,
@@ -145,14 +164,17 @@ export class D1GroundWorksStore implements GroundWorksStore {
         ? this.db
             .prepare(
               `INSERT INTO work_order_ground_works (work_order_id, flagged, klip_reference, requested_on,
-                 plans_received_on, version, updated_by, updated_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (work_order_id) DO NOTHING`,
+                 plans_received_on, near_pipeline, operators_notified_on, operators_answered_on,
+                 start_confirmed_on, findings_signed_on, near_gas, version, updated_by, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (work_order_id) DO NOTHING`,
             )
             .bind(record.workOrderId, ...values)
         : this.db
             .prepare(
               `UPDATE work_order_ground_works SET flagged = ?, klip_reference = ?, requested_on = ?,
-                 plans_received_on = ?, version = ?, updated_by = ?, updated_at = ?
+                 plans_received_on = ?, near_pipeline = ?, operators_notified_on = ?,
+                 operators_answered_on = ?, start_confirmed_on = ?, findings_signed_on = ?,
+                 near_gas = ?, version = ?, updated_by = ?, updated_at = ?
                WHERE work_order_id = ? AND version = ?`,
             )
             .bind(...values, record.workOrderId, expectedVersion);
@@ -163,7 +185,9 @@ export class D1GroundWorksStore implements GroundWorksStore {
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'ground-works.save', 'work-order', ?, ?,
-             json_object('version', ?, 'flagged', ?, 'reference', ?, 'requested', ?, 'plansReceived', ?)
+             json_object('version', ?, 'flagged', ?, 'reference', ?, 'requested', ?, 'plansReceived', ?,
+               'nearPipeline', ?, 'operatorsNotified', ?, 'operatorsAnswered', ?, 'startConfirmed', ?,
+               'findingsSigned', ?, 'nearGas', ?)
            WHERE changes() = 1`,
         )
         .bind(
@@ -176,9 +200,54 @@ export class D1GroundWorksStore implements GroundWorksStore {
           record.klipReference === null ? 0 : 1,
           record.requestedOn === null ? 0 : 1,
           record.plansReceivedOn === null ? 0 : 1,
+          record.nearPipeline ? 1 : 0,
+          record.operatorsNotifiedOn === null ? 0 : 1,
+          record.operatorsAnsweredOn === null ? 0 : 1,
+          record.startConfirmedOn === null ? 0 : 1,
+          record.findingsSignedOn === null ? 0 : 1,
+          record.nearGas ? 1 : 0,
         ),
     ]);
     return (result?.meta.changes ?? 0) === 1 ? 'saved' : 'stale';
+  }
+
+  async pipelineWorks(from: string, to: string): Promise<PipelineWorks[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT o.id, o.title, o.worksite_id, s.label, s.country, o.planned_on,
+           g.operators_answered_on IS NOT NULL AS answered,
+           g.start_confirmed_on IS NOT NULL AS confirmed,
+           g.findings_signed_on IS NOT NULL AS signed
+         FROM work_order_ground_works g
+         JOIN work_orders o ON o.id = g.work_order_id
+         JOIN worksites s ON s.id = o.worksite_id
+         WHERE g.flagged = 1 AND g.near_pipeline = 1 AND o.state <> 'accepted'
+           AND o.planned_on BETWEEN ? AND ?
+         ORDER BY o.planned_on, o.created_at, o.id LIMIT 500`,
+      )
+      .bind(from, to)
+      .all<{
+        id: string;
+        title: string;
+        worksite_id: string;
+        label: string;
+        country: string;
+        planned_on: string;
+        answered: number;
+        confirmed: number;
+        signed: number;
+      }>();
+    return rows.results.map((r) => ({
+      workOrderId: r.id,
+      title: r.title,
+      worksiteId: r.worksite_id,
+      worksiteLabel: r.label,
+      country: r.country,
+      plannedOn: r.planned_on,
+      answered: r.answered === 1,
+      startConfirmed: r.confirmed === 1,
+      findingsSigned: r.signed === 1,
+    }));
   }
 
   async getFinding(id: string): Promise<GroundFinding | null> {
