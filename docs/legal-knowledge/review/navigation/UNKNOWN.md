@@ -2,9 +2,9 @@
 
 [Back to the proposition index](../../propositions/README.md)
 
-## UNKNOWN (195)
+## UNKNOWN (203)
 
-### No register link (195)
+### No register link (203)
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
@@ -19,7 +19,6 @@
 | [lk-c219461b-29b9-4faf-9f63-2e5488f16231](../../propositions/lk-c219461b-29b9-4faf-9f63-2e5488f16231.json) | Administrative investigation is secret; access request answered within sixty days, appeal… | PROPOSED | ACTIVE |
 | [lk-ad211fc2-a6b4-4f4b-b70a-0a309448f87d](../../propositions/lk-ad211fc2-a6b4-4f4b-b70a-0a309448f87d.json) | Administrative restoration procedure: notice by secured dispatch, thirty days for defence… | PROPOSED | ACTIVE |
 | [lk-de435268-4c6b-456c-b1cb-b5b45d35e8d8](../../propositions/lk-de435268-4c6b-456c-b1cb-b5b45d35e8d8.json) | Administrative sanction register holds identity and decision data, deleted after ten… | PROPOSED | ACTIVE |
-| [lk-2c646927-3d97-4588-bb72-4c4d832e8508](../../propositions/lk-2c646927-3d97-4588-bb72-4c4d832e8508.json) | Alternative administrative fine for offences (version before 8 September 2026): up to EUR… | PROPOSED | ACTIVE |
 | [lk-75196dff-6918-45a3-8d9f-dcc8cfd81037](../../propositions/lk-75196dff-6918-45a3-8d9f-dcc8cfd81037.json) | Alternative administrative fine for offences from 8 September 2026: half the criminal… | PROPOSED | ACTIVE |
 | [lk-7ca013f2-cf35-4a20-9e32-bd6de5c9f66d](../../propositions/lk-7ca013f2-cf35-4a20-9e32-bd6de5c9f66d.json) | Appeal against administrative seizure to the president of the court of first instance in… | PROPOSED | ACTIVE |
 | [lk-c9d1660e-b82c-4df5-8607-a93484c6fab9](../../propositions/lk-c9d1660e-b82c-4df5-8607-a93484c6fab9.json) | Appeal against refusal or withdrawal of a Flemish work permit or card: within one month… | PROPOSED | ACTIVE |
@@ -60,11 +59,21 @@
 | [lk-0bea9f61-feeb-4b9b-9993-56e926693db3](../../propositions/lk-0bea9f61-feeb-4b9b-9993-56e926693db3.json) | Enforcement decisions executed only after service of the enforceable title; terms run… | PROPOSED | ACTIVE |
 | [lk-e20dc300-d250-4af5-a823-ba43df539275](../../propositions/lk-e20dc300-d250-4af5-a823-ba43df539275.json) | Enforcement proceeds go to the collecting authority and are earmarked for enforcement or… | PROPOSED | ACTIVE |
 | [lk-e02ecdab-4e06-4f26-92eb-dcc458767edc](../../propositions/lk-e02ecdab-4e06-4f26-92eb-dcc458767edc.json) | Everyone must tolerate execution of restoration and security measures; legal mortgage… | PROPOSED | ACTIVE |
-| [lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9](../../propositions/lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9.json) | Final restoration measures changed only if ineffective, outdated or circumstances… | PROPOSED | ACTIVE |
+| [lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9](../../propositions/lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9.json) | Final restoration measures changed only if ineffective, outdated or circumstances… | PROPOSED | SPLIT |
 | [lk-c665e799-5a6b-4af5-bf73-86690e1351ed](../../propositions/lk-c665e799-5a6b-4af5-bf73-86690e1351ed.json) | Fining authority decides within 180 days of notifying prosecution; payment term in the… | PROPOSED | ACTIVE |
 | [lk-aa5d44a5-ac9e-489c-85bc-5367ac801ff1](../../propositions/lk-aa5d44a5-ac9e-489c-85bc-5367ac801ff1.json) | Fining authority independent of the minister and may not sanction facts it investigated… | PROPOSED | ACTIVE |
 | [lk-fd37d9d1-637b-4ab7-9126-85a0f4c76337](../../propositions/lk-fd37d9d1-637b-4ab7-9126-85a0f4c76337.json) | Fixed-duration work authorisation from 1 January 2026: labour-market test with… | PROPOSED | ACTIVE |
 | [lk-def20d5d-a469-4ad2-bf0d-3bf8b7baa1f5](../../propositions/lk-def20d5d-a469-4ad2-bf0d-3bf8b7baa1f5.json) | Flemish code of conduct for temporary work agencies: clear distinction of activities… | PROPOSED | ACTIVE |
+| [lk-6142f52c-9acf-487e-9a35-3f3a34b086ee](../../propositions/lk-6142f52c-9acf-487e-9a35-3f3a34b086ee.json) | Flemish enforcement decree art. 103: persons who obtain information through their powers… | PROPOSED | ACTIVE |
+| [lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18](../../propositions/lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18.json) | Flemish enforcement decree art. 104, first paragraph: preventing supervisors from… | PROPOSED | ACTIVE |
+| [lk-2c646927-3d97-4588-bb72-4c4d832e8508](../../propositions/lk-2c646927-3d97-4588-bb72-4c4d832e8508.json) | Flemish enforcement decree art. 28 (version before 8 September 2026): range of the… | PROPOSED | ACTIVE |
+| [lk-19c45514-4f95-44f9-9623-12566348beed](../../propositions/lk-19c45514-4f95-44f9-9623-12566348beed.json) | Flemish enforcement decree art. 51: administratively imposed public restoration measures… | PROPOSED | ACTIVE |
+| [lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0](../../propositions/lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0.json) | Flemish enforcement decree art. 59 § 1: where a claim to restore private damage is… | PROPOSED | ACTIVE |
+| [lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12](../../propositions/lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12.json) | Flemish enforcement decree art. 59 § 2: a public restoration measure in a final decision… | PROPOSED | ACTIVE |
+| [lk-db838fb0-2e22-4568-9299-9f87b45c3612](../../propositions/lk-db838fb0-2e22-4568-9299-9f87b45c3612.json) | Flemish enforcement decree art. 85 § 1: summonses seeking public restoration measures… | PROPOSED | ACTIVE |
+| [lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37](../../propositions/lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37.json) | Flemish enforcement decree art. 85 § 4: on a transfer of a real right the notary records… | PROPOSED | ACTIVE |
+| [lk-b15bcd95-535b-48bd-ac98-e3e40787157f](../../propositions/lk-b15bcd95-535b-48bd-ac98-e3e40787157f.json) | Flemish enforcement decree arts. 18 and 19: supervisors may enter any place day or night… | PROPOSED | ACTIVE |
+| [lk-c615dc04-f69a-4b37-bee7-8ee3d2a69988](../../propositions/lk-c615dc04-f69a-4b37-bee7-8ee3d2a69988.json) | Flemish enforcement decree arts. 65 § 4 and 104, third paragraph: disregarding an… | PROPOSED | ACTIVE |
 | [lk-09282ccc-7808-48e1-ba61-06e4f3a1f61f](../../propositions/lk-09282ccc-7808-48e1-ba61-06e4f3a1f61f.json) | Flemish enforcement documents made only electronically with qualified e-signature, kept… | PROPOSED | ACTIVE |
 | [lk-c4d3f2fb-6464-4c41-9dc6-cdd8c2ac6947](../../propositions/lk-c4d3f2fb-6464-4c41-9dc6-cdd8c2ac6947.json) | Flemish enforcement framework art. 28: default alternative administrative fine is half… | PROPOSED | ACTIVE |
 | [lk-7738c1bc-ba8a-48e8-b288-e8bfab5a883e](../../propositions/lk-7738c1bc-ba8a-48e8-b288-e8bfab5a883e.json) | Flemish enforcement framework arts. 103 and 104: penalty ranges replaced by level 2… | PROPOSED | ACTIVE |
@@ -101,7 +110,7 @@
 | [lk-e5ff0a6d-2ede-4f55-a65b-a6f5fc89d632](../../propositions/lk-e5ff0a6d-2ede-4f55-a65b-a6f5fc89d632.json) | Movable cultural heritage decree art. 24: offences become level 2 (EUR 800,000 maximum)… | PROPOSED | ACTIVE |
 | [lk-70c30019-1f4d-4324-a0a7-2bdc52999b50](../../propositions/lk-70c30019-1f4d-4324-a0a7-2bdc52999b50.json) | No premiums or subsidies for restoring public damage one is liable for; paid support may… | PROPOSED | ACTIVE |
 | [lk-a0ce1f03-a664-4254-b8e1-29f54c81d0d7](../../propositions/lk-a0ce1f03-a664-4254-b8e1-29f54c81d0d7.json) | Notice of administrative prosecution by secured dispatch: thirty days for written defence… | PROPOSED | ACTIVE |
-| [lk-346b55f3-7e10-4449-9834-6ef55c25bb11](../../propositions/lk-346b55f3-7e10-4449-9834-6ef55c25bb11.json) | Obstructing supervisors and breaching enforcement confidentiality are punishable… | PROPOSED | ACTIVE |
+| [lk-346b55f3-7e10-4449-9834-6ef55c25bb11](../../propositions/lk-346b55f3-7e10-4449-9834-6ef55c25bb11.json) | Obstructing supervisors and breaching enforcement confidentiality are punishable… | PROPOSED | SPLIT |
 | [lk-f8a1e099-a184-455e-a6ac-10dcbe2654f3](../../propositions/lk-f8a1e099-a184-455e-a6ac-10dcbe2654f3.json) | Offender without Belgian residence or seat must consign the administrative fine or have… | PROPOSED | ACTIVE |
 | [lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f](../../propositions/lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f.json) | Offenders jointly and severally liable to restore public damage in full, in kind or by… | PROPOSED | ACTIVE |
 | [lk-1bf78be8-78d0-4610-a7ff-e7d58809e6e4](../../propositions/lk-1bf78be8-78d0-4610-a7ff-e7d58809e6e4.json) | Operational police staff are supervisors under the decree by operation of law | PROPOSED | ACTIVE |
@@ -118,7 +127,7 @@
 | [lk-bd3d8983-6617-4d0a-a4d8-91190be86b56](../../propositions/lk-bd3d8983-6617-4d0a-a4d8-91190be86b56.json) | Renewal or modification of a work authorisation: apply at least two months before expiry… | PROPOSED | ACTIVE |
 | [lk-ac315892-9e8e-406e-a92d-c57f3a969635](../../propositions/lk-ac315892-9e8e-406e-a92d-c57f3a969635.json) | Researchers and postdoctoral researchers: hosting agreement conditions and documents the… | PROPOSED | ACTIVE |
 | [lk-a9ecc0de-6601-4f89-b54a-c6af79113d43](../../propositions/lk-a9ecc0de-6601-4f89-b54a-c6af79113d43.json) | Restoration authority may first summon an offender to regularise within a set term; the… | PROPOSED | ACTIVE |
-| [lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f](../../propositions/lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f.json) | Restoration claims affecting real estate must be transcribed in the mortgage register… | PROPOSED | ACTIVE |
+| [lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f](../../propositions/lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f.json) | Restoration claims affecting real estate must be transcribed in the mortgage register… | PROPOSED | SPLIT |
 | [lk-689dbf5e-1db4-4953-bec8-ad4d5f257c41](../../propositions/lk-689dbf5e-1db4-4953-bec8-ad4d5f257c41.json) | Restoration settlement (herstelschikking): conditions, up to 50% discount on… | PROPOSED | ACTIVE |
 | [lk-2ad6b17c-5804-448a-9e69-3363f7b84e33](../../propositions/lk-2ad6b17c-5804-448a-9e69-3363f7b84e33.json) | Retention periods for personal data processed under the enforcement decree set in… | PROPOSED | ACTIVE |
 | [lk-d08d8035-8b0d-407c-83f9-fdc3155c5ddb](../../propositions/lk-d08d8035-8b0d-407c-83f9-fdc3155c5ddb.json) | Right to impose public restoration measures prescribes five years after the authority… | PROPOSED | ACTIVE |
@@ -185,7 +194,6 @@
 | [lk-4715eb9e-85de-4b88-b8b4-b65a408a056c](../../propositions/lk-4715eb9e-85de-4b88-b8b4-b65a408a056c.json) | Supervisors (toezichthouders): who may be appointed, judicial police status, training… | PROPOSED | ACTIVE |
 | [lk-135869ca-8725-4822-a46c-ca9c96366458](../../propositions/lk-135869ca-8725-4822-a46c-ca9c96366458.json) | Supervisors may check goods and works, take samples and require the holder's technical… | PROPOSED | ACTIVE |
 | [lk-c6d7afb8-e732-4c0c-88b3-7192ef0f294b](../../propositions/lk-c6d7afb8-e732-4c0c-88b3-7192ef0f294b.json) | Supervisors may demand immediate production of documents and data without warning, take… | PROPOSED | ACTIVE |
-| [lk-b15bcd95-535b-48bd-ac98-e3e40787157f](../../propositions/lk-b15bcd95-535b-48bd-ac98-e3e40787157f.json) | Supervisors may enter any place day or night, but inhabited spaces and IT systems need… | PROPOSED | ACTIVE |
 | [lk-f0d48652-4746-4452-b14e-03bde36e3f4a](../../propositions/lk-f0d48652-4746-4452-b14e-03bde36e3f4a.json) | Supervisors may record findings audiovisually; those present are informed unless… | PROPOSED | ACTIVE |
 | [lk-78a2daf9-fe94-4cc2-a977-91b88fc2759d](../../propositions/lk-78a2daf9-fe94-4cc2-a977-91b88fc2759d.json) | Supervisors' vehicle powers; a legal-person registration holder must name the usual… | PROPOSED | ACTIVE |
 | [lk-44b5b3d0-265e-4798-a231-f0f9134975a7](../../propositions/lk-44b5b3d0-265e-4798-a231-f0f9134975a7.json) | Third-country national authorised for at most 90 days must apply under chapter 9 to… | PROPOSED | ACTIVE |

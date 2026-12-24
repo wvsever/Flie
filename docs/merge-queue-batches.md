@@ -75,6 +75,9 @@ source PRs manually. No candidate code executes in the privileged queue worker.
 
 If main advances, a member changes, CI fails or a conflict is found, the integration PR is closed and the source
 PRs remain in the ordinary queue. The deterministic closed group prevents retrying an identical failed batch.
+Until 24 December 2026, the worker's local Git fetch of record contents could fail because GitHub omitted files that the
+already fetched commits reach; ready PRs then merged singly. That fetch no longer announces commits, and the log
+states why the creation of a group was refused.
 A refused or unavailable group cannot authorize a merge. Existing in-flight groups should be resolved before
 disabling the feature. Start conservatively and measure combined CI, actual source PR closures and throughput
 before broadening the eligibility rules.

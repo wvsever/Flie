@@ -1,0 +1,885 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-266199c87cdc00fae60d27ea",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:56:26Z",
+  "completedAt": "2026-12-23T20:05:24Z",
+  "assigned": [
+    "lk-04df1663-0249-4eb2-82e1-7fe0f1dbad36",
+    "lk-08ae4a2a-71f4-408e-ab23-19e8bc70fd9c",
+    "lk-22f89633-660f-4684-ac77-139c33896d7d",
+    "lk-244cdb32-86ef-4e82-9ea9-ab0ee7ccec02",
+    "lk-3c767358-1a79-458a-9888-d8c49faa0269",
+    "lk-3d6f574b-bb6d-4582-bcf9-f174026bc25a",
+    "lk-5810ea80-dd8b-4706-9f5c-aefabad0bcca",
+    "lk-5c6717c2-2d8b-43bd-b718-02fd799f6f03",
+    "lk-6d258f4b-b7e6-4925-95f5-657e17456385",
+    "lk-7497da47-b87d-4150-995d-8a3154d90e76",
+    "lk-8ce55791-65c4-4ce2-883a-cf9347aef064",
+    "lk-9d4b55a7-4c04-4500-bd1a-1c8a07f63f96"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04df1663-0249-4eb2-82e1-7fe0f1dbad36",
+      "inputSha256": "daac72db0145449028b3eac87e5c25c7bca3ff5f4982d1de900ede81fc408356",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. 1.1.2 'DEFINITIES GELUID (Hoofdstukken 2.2., 4.5., 5.32 en 6.7)' in the archived flemish-vlarem-ii-art-1-1-2-2026-12-12 defines 'specifiek geluid' to include noise from transport, loading and unloading, traffic, warming up and running engines on the site and incoming and outgoing traffic, defines 'oorspronkelijk omgevingsgeluid' as ambient noise before the installation is operated or changed, and sets the assessment periods (day 7-19 h, evening 19-22 h, night 22-7 h). The record says the periods were not read and does not state the specific-noise definition, which matters for a depot or workshop with truck and machine movements. Not misstated, so MINOR.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition or limitation citing art. 1.1.2 (noise definitions): specific noise includes on-site transport, loading/unloading, engine running and in- and outgoing traffic; assessment periods day 07-19, evening 19-22, night 22-07; replace the 'not read' wording.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f413e0598b86dc694f12ed4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-89adb266b24b90d8eaf084f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-344d2acc6424eb3f1c86cf79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f3df8fa4033bb7f3af6812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0852d0c945efa0be7ca642f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbf8cc3216ae0602702e5d5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63760dffdb558c0babdaa1c1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ff4b6a4e009c3c82c3d3037f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be6e023e597e4fd96d7edcff",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)",
+        "flemish-vlarem-ii-annex-4-5-4-2014-10-04 and annex 4.5.5 guide values: not read; the record states the limit only by reference to them"
+      ],
+      "attestation": {
+        "propositionSha256": "daac72db0145449028b3eac87e5c25c7bca3ff5f4982d1de900ede81fc408356",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's depot, workshop or crushing plant may be a class 1 or 2 installation under chapter 4.5; on-site building, demolition and road works themselves are excluded by art. 4.5.1.1 § 2.",
+        "blind": true
+      },
+      "notes": "Art. 4.5.3.1 § 4, art. 4.5.1.1 § 2 and annex 2.2.2 checked word for word in flemish-vlarem-ii-1995-codex-2026-12-13 (versions 2014-10-04 / 2022-11-26, open-ended); values 30/25/25, 36/31/31, 33/28/28 correct; one rule; no other active record states § 4."
+    },
+    {
+      "propositionId": "lk-08ae4a2a-71f4-408e-ab23-19e8bc70fd9c",
+      "inputSha256": "f4082240de6f872216da84bc2b5758a3e65f6767c502cdb966c6bcc371ddecb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation sends art. 4.2.1.3 §§ 4-5 to lk-bd62db85-b202-47f2-be85-d3ba2b67c161, which is now in lifecycle state SPLIT; the active successors are lk-61c469c7-4add-43a6-9ff7-74614e32ea17 (§ 4) and lk-fd96c781-7bc4-477f-a652-a438652404d0 (§ 5).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point the §§ 4-5 cross-reference to lk-61c469c7-4add-43a6-9ff7-74614e32ea17 and lk-fd96c781-7bc4-477f-a652-a438652404d0.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2c17a683d18253824b0bf2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e10f44d8d991926264bdb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ec46674464ef73449fedb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "f4082240de6f872216da84bc2b5758a3e65f6767c502cdb966c6bcc371ddecb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's classified depot or activity can discharge industrial, cooling or domestic wastewater within chapter 4.2.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.1.3 § 1 (2019-10-01) and art. 4.2.1.1 (2025-04-08) verified in the 13 December 2026 Codex; prohibition and permit exception correctly read; dewatering-water caveat appropriate; no active duplicate."
+    },
+    {
+      "propositionId": "lk-22f89633-660f-4684-ac77-139c33896d7d",
+      "inputSha256": "893f15169c07ed12ac314af138f9fe4d017a240e534ba36178d013f1f495c64b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79d652f0e63ca83410c6a23e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968c4f301acbc7ed3dced8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7effc43565faaf2df9cda26a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c277a5d3b6437fbc31e032ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b3b020f55841c39f8fa13a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f5e9aff12824bf6d02c9a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6efa5e2e392e4905e18222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4ead5ad16b8014282764032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "893f15169c07ed12ac314af138f9fe4d017a240e534ba36178d013f1f495c64b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate classified fuel and dangerous-liquid tanks at depots and remove tanks in demolition and renovation work.",
+        "blind": false
+      },
+      "notes": "Historical compound original in lifecycle SPLIT; content matches arts. 5.6.1.3.19 §§ 2-3 and 5.17.4.3.21 § 3 (2025-01-01) in the 13 December 2026 Codex; successor edges complete (four successors each carry SPLIT_FROM). Atomicity is handled by the recorded split; no further action. Attested non-blind because its lifecycle reason reports earlier reviewers' conclusions on this record."
+    },
+    {
+      "propositionId": "lk-244cdb32-86ef-4e82-9ea9-ab0ee7ccec02",
+      "inputSha256": "450518037dd197aa10074c0ef2d59b3c0e68ed450a7913f945703b35966a4c30",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Art. 1.1.2 'DEFINITIES GELUID (Hoofdstukken 2.2., 4.5., 5.32 en 6.7)' in the archived flemish-vlarem-ii-art-1-1-2-2026-12-12 defines 'specifiek geluid' to include noise from transport, loading and unloading, traffic, warming up and running engines on the site and incoming and outgoing traffic, defines 'oorspronkelijk omgevingsgeluid' as ambient noise before the installation is operated or changed, and sets the assessment periods (day 7-19 h, evening 19-22 h, night 22-7 h). The record says the periods were not read and does not state the specific-noise definition, which matters for a depot or workshop with truck and machine movements. Not misstated, so MINOR.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition or limitation citing art. 1.1.2 (noise definitions): specific noise includes on-site transport, loading/unloading, engine running and in- and outgoing traffic; assessment periods day 07-19, evening 19-22, night 22-07; replace the 'not read' wording.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89adb266b24b90d8eaf084f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-344d2acc6424eb3f1c86cf79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae2463e9880941c278caabf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36f3df8fa4033bb7f3af6812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0852d0c945efa0be7ca642f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f413e0598b86dc694f12ed4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b95b1a92e573493492d2bc08",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-65acd787428e85290efed60b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80dd5837db061cfd140ad471",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-dbf8cc3216ae0602702e5d5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0d1f93bc57422230b0fa66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)",
+        "flemish-vlarem-ii-annex-4-5-4-2014-10-04 and annex 4.5.5 guide values: not read; the record states the limit only by reference to them"
+      ],
+      "attestation": {
+        "propositionSha256": "450518037dd197aa10074c0ef2d59b3c0e68ed450a7913f945703b35966a4c30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's depot, workshop or crushing plant may be a class 1 or 2 installation under chapter 4.5; on-site building, demolition and road works themselves are excluded by art. 4.5.1.1 § 2.",
+        "blind": true
+      },
+      "notes": "Art. 4.5.3.1 §§ 1-3 and 5, art. 4.5.1.1 § 2 and annex 2.2.1 checked in the 13 December 2026 Codex; area lists of §§ 2-3 and the quoted annex rows correct; § 6 (decision schemes) only illustrative; annex 4.5.4 values left to other records; no active duplicate."
+    },
+    {
+      "propositionId": "lk-3c767358-1a79-458a-9888-d8c49faa0269",
+      "inputSha256": "2494d5c999b4ac0a07ef19a81377e6617feb6e6375f2c0451a635e2681eab490",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The scope article art. 5.17.4.1.2 § 2 (version from 1 June 2015, archived and listed in the bundle) excludes short-term storage linked to road, rail, inland or sea waterway or air transport, including loading, unloading and transfer in ports, on quays or in railway yards, except stores there meant for regular short-term storage. The record states the scope § 1 but not this exclusion, unlike its sibling records. Rarely relevant to a construction depot, so MINOR.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing art. 5.17.4.1.2 § 2 (p-87ff9921f54b4ffc71c6d2eb) as in lk-6d258f4b / lk-8ce55791.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f5e9aff12824bf6d02c9a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6efa5e2e392e4905e18222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4ead5ad16b8014282764032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "2494d5c999b4ac0a07ef19a81377e6617feb6e6375f2c0451a635e2681eab490",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate classified fuel and dangerous-liquid tanks at depots and remove tanks in demolition and renovation work.",
+        "blind": true
+      },
+      "notes": "Art. 5.17.4.3.21 § 2 and art. 5.17.4.1.1 verified in the 13 December 2026 Codex; group-2 heating limitation and 'blijkt' wording correct; no active duplicate."
+    },
+    {
+      "propositionId": "lk-3d6f574b-bb6d-4582-bcf9-f174026bc25a",
+      "inputSha256": "4bdaf027ec6ddc880e27180cbc0433df143b1a2b88607d178dab5a9268769dda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The scope article art. 5.6.1.1.1 § 2 (version from 1 June 2015, archived and listed in the bundle) excludes short-term storage linked to road, rail, inland or sea waterway or air transport, including loading, unloading and transfer in ports, on quays or in railway yards, except stores there meant for regular short-term storage. The record states the scope § 1 but not this exclusion, unlike its sibling records. Rarely relevant to a construction depot, so MINOR.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing art. 5.6.1.1.1 § 2 (p-deeabd71f8da32adc8be24fc) as in lk-6d258f4b / lk-8ce55791.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79d652f0e63ca83410c6a23e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968c4f301acbc7ed3dced8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7effc43565faaf2df9cda26a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c277a5d3b6437fbc31e032ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "4bdaf027ec6ddc880e27180cbc0433df143b1a2b88607d178dab5a9268769dda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate classified fuel and dangerous-liquid tanks at depots and remove tanks in demolition and renovation work.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.3.19 § 2 and art. 5.6.1.1.1 § 1 verified in the 13 December 2026 Codex; no active duplicate."
+    },
+    {
+      "propositionId": "lk-5810ea80-dd8b-4706-9f5c-aefabad0bcca",
+      "inputSha256": "c1cdb92a35a9956986f2c061712f21717e71f86d4126270e4da7633379baae7c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation sends art. 4.2.1.3 §§ 4-5 to lk-bd62db85-b202-47f2-be85-d3ba2b67c161, which is now in lifecycle state SPLIT; the active successors are lk-61c469c7-4add-43a6-9ff7-74614e32ea17 (§ 4) and lk-fd96c781-7bc4-477f-a652-a438652404d0 (§ 5).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point the §§ 4-5 cross-reference to lk-61c469c7-4add-43a6-9ff7-74614e32ea17 and lk-fd96c781-7bc4-477f-a652-a438652404d0.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9ec46674464ef73449fedb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d5ecdb1b1193f4e9643fb90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a4c4b4a236960aa177e98a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "c1cdb92a35a9956986f2c061712f21717e71f86d4126270e4da7633379baae7c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's classified depot or activity can discharge industrial, cooling or domestic wastewater within chapter 4.2.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.1.3 § 3 verified; the two-limb exception (express permit provision and subsection 4.2.8.1 conditions) correctly cumulative; art. 4.2.8.1.2 correctly kept as a related rule (separate record lk-df66a17f is not a duplicate)."
+    },
+    {
+      "propositionId": "lk-5c6717c2-2d8b-43bd-b718-02fd799f6f03",
+      "inputSha256": "dd21fc3c4c5adc9a42d3dd7bc1d7b940a82d4a8d770ac4dfa6aa879785c91988",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation sends art. 4.2.1.3 §§ 4-5 to lk-bd62db85-b202-47f2-be85-d3ba2b67c161, which is now in lifecycle state SPLIT; the active successors are lk-61c469c7-4add-43a6-9ff7-74614e32ea17 (§ 4) and lk-fd96c781-7bc4-477f-a652-a438652404d0 (§ 5).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point the §§ 4-5 cross-reference to lk-61c469c7-4add-43a6-9ff7-74614e32ea17 and lk-fd96c781-7bc4-477f-a652-a438652404d0.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0e10f44d8d991926264bdb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ec46674464ef73449fedb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d5ecdb1b1193f4e9643fb90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e592a5d08a38b4a0855c069",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c26d8e280186c83daef79937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345a438ed7400b87dc66780e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "dd21fc3c4c5adc9a42d3dd7bc1d7b940a82d4a8d770ac4dfa6aa879785c91988",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's classified depot or activity can discharge industrial, cooling or domestic wastewater within chapter 4.2.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.1.3 § 2 verified in the 13 December 2026 Codex; no active duplicate."
+    },
+    {
+      "propositionId": "lk-6d258f4b-b7e6-4925-95f5-657e17456385",
+      "inputSha256": "27aa6977c40c9dd1a76ca6cf66cdedf0ad37b69d2c6e21d7ee99cc2ab5d723c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says annex 5.17.3 was not re-read, yet states its transition. The archived Codex consolidation of 13 December 2026 holds annex 5.17.3 (version from 1 January 2025), point 6 'Overgangsbepalingen en uitzonderingen': the annex applies to leak-detection systems built from 1 January 2025; systems built earlier follow the annex as applicable before 1 January 2025, except the signal rules; earlier systems giving only an acoustic or only a visual signal may be used until 31 December 2027 and are replaced by 1 January 2028. The record's summary is consistent but unevidenced and omits the 2027/2028 signal transition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite annex 5.17.3 point 6 as evidence for the transition (systems built from 1 January 2025; earlier systems under the pre-2025 annex except the signal rules; single-signal systems until 31 December 2027, replaced by 1 January 2028), or keep it as a limitation pointing to the annex 5.17.3 record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2ff500f71fd29374388142db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34c43b57ae46c4c0caa471a7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "27aa6977c40c9dd1a76ca6cf66cdedf0ad37b69d2c6e21d7ee99cc2ab5d723c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate classified fuel and dangerous-liquid tanks at depots and remove tanks in demolition and renovation work.",
+        "blind": true
+      },
+      "notes": "Art. 5.17.4.1.21 (2025-01-01) and arts. 5.17.4.1.1-5.17.4.1.2 verified in the 13 December 2026 Codex and against the inserting decree of 6 September 2024 (art. 31); one rule; no active duplicate."
+    },
+    {
+      "propositionId": "lk-7497da47-b87d-4150-995d-8a3154d90e76",
+      "inputSha256": "2a1d10ee158f077a3718d21aff8c3b547fd52604fdabf136ab0e24394f8b57fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The scope article art. 5.17.4.1.2 § 2 (version from 1 June 2015, archived and listed in the bundle) excludes short-term storage linked to road, rail, inland or sea waterway or air transport, including loading, unloading and transfer in ports, on quays or in railway yards, except stores there meant for regular short-term storage. The record states the scope § 1 but not this exclusion, unlike its sibling records. Rarely relevant to a construction depot, so MINOR.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing art. 5.17.4.1.2 § 2 (p-87ff9921f54b4ffc71c6d2eb) as in lk-6d258f4b / lk-8ce55791.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f5e9aff12824bf6d02c9a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6efa5e2e392e4905e18222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4ead5ad16b8014282764032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "2a1d10ee158f077a3718d21aff8c3b547fd52604fdabf136ab0e24394f8b57fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate classified fuel and dangerous-liquid tanks at depots and remove tanks in demolition and renovation work.",
+        "blind": true
+      },
+      "notes": "Art. 5.17.4.3.21 § 3 verified word for word, including the minister's power and the 'moet blijken' wording; no active duplicate."
+    },
+    {
+      "propositionId": "lk-8ce55791-65c4-4ce2-883a-cf9347aef064",
+      "inputSha256": "575906ecdf800ba0193067ac4cc237168ed5bb631db838b41ca736bf9177f947",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0757740560e4a7619726e12c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c80de41d10af3293dd2dcbae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aeaca627ce4744b4b4277bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "575906ecdf800ba0193067ac4cc237168ed5bb631db838b41ca736bf9177f947",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate classified fuel and dangerous-liquid tanks at depots and remove tanks in demolition and renovation work.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.1.12 and art. 5.6.1.1.1 (2015-06-01) verified in the 13 December 2026 Codex; brandbare-vloeistoffen definition and rubric 17 liquid-fuel note quoted correctly and the heading caveat is stated; no active duplicate."
+    },
+    {
+      "propositionId": "lk-9d4b55a7-4c04-4500-bd1a-1c8a07f63f96",
+      "inputSha256": "606eb1879e3cec735e7b164b17c839e7f854b32eae0930c262d49f4eac062c6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The scope article art. 5.6.1.1.1 § 2 (version from 1 June 2015, archived and listed in the bundle) excludes short-term storage linked to road, rail, inland or sea waterway or air transport, including loading, unloading and transfer in ports, on quays or in railway yards, except stores there meant for regular short-term storage. The record states the scope § 1 but not this exclusion, unlike its sibling records. Rarely relevant to a construction depot, so MINOR.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing art. 5.6.1.1.1 § 2 (p-deeabd71f8da32adc8be24fc) as in lk-6d258f4b / lk-8ce55791.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79d652f0e63ca83410c6a23e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968c4f301acbc7ed3dced8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7effc43565faaf2df9cda26a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c277a5d3b6437fbc31e032ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b3b020f55841c39f8fa13a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees (relied on the archived Codex Vlaanderen consolidations flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)"
+      ],
+      "attestation": {
+        "propositionSha256": "606eb1879e3cec735e7b164b17c839e7f854b32eae0930c262d49f4eac062c6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operate classified fuel and dangerous-liquid tanks at depots and remove tanks in demolition and renovation work.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.3.19 § 3 verified word for word in the 13 December 2026 Codex; no active duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.0
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW from prepared bundle fr-114cd1c7-9cd5-478b-9c38-73d3c1434111; all members verified against the archived Codex consolidation of 13 December 2026 and the art. 1.1.2 (2026-12-12) and amending-decree (2024-09-06) files in legal-sources; duplicates searched in propositions on origin/main by article number. Only MINOR findings."
+}
