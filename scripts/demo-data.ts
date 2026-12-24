@@ -5195,10 +5195,8 @@ const DATE_COLUMNS = new Set([
   'spent_on',
   // Purchases (BC13): when material is needed, ordered, expected and delivered.
   'needed_on',
-  'ordered_on',
   'expected_on',
   'delivered_on',
-  'paid_on',
   'first_date',
   'last_date',
   'day_date',
@@ -5239,7 +5237,6 @@ const DATE_COLUMNS = new Set([
   'happened_on',
   'told_on',
   'worsened_on',
-  'declared_on',
   'stop_date',
   // Letters on weekend work (BC22): the day of work and the day of the letter.
   'work_date',
@@ -5305,15 +5302,12 @@ const DATE_COLUMNS = new Set([
   'in_service_on',
   'sent_on',
   // Street photos, access notices and vehicle fine letters (BC54, BC60).
-  'answered_on',
   'closed_on',
   'facts_on',
   'from_on',
   'invited_on',
   'link_ended_on',
   'restored_on',
-  'sent_on',
-  'signed_on',
   'taken_on',
   'until_on',
 ]);

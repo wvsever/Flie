@@ -240,11 +240,11 @@ describe('CompanyChoicesPage', () => {
       'Energy performance: what the contractor hands over',
       'Belgium: asbestos before and during works',
       'Belgium: check of an electrical installation before use',
+      'Also allow photos inside a neighbour’s home, when the neighbour agrees',
       'Hours of special, unhealthy or heavy work',
       'Hours in shifts, at night or with the tide',
       'Whether the worker uses their own tools',
       'Yes, keep the log',
-      'Also allow photos inside a neighbour’s home, when the neighbour agrees',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(

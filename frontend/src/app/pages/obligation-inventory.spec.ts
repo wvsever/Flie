@@ -82,7 +82,7 @@ describe('ObligationInventoryPage (BC32, ADR 0072)', () => {
 
   it('shows unknown where nothing is recorded, and not covered without a ticket', async () => {
     await render();
-    const title = 'Keep safety data sheets';
+    const title = 'Use machinery with a declaration of conf';
     for (const name of [
       'instrument',
       'from',
