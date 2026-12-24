@@ -704,6 +704,21 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM shared_photos WHERE project_id IN (
      SELECT p.id FROM projects p WHERE p.state = 'archived' AND p.updated_at < ?2 LIMIT ?3)`,
   },
+  // What was declared in Catena goes just before the chain it names (BC33, ADR 0187).
+  {
+    sql: `DELETE FROM catena_submissions WHERE project_id IN (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
+     LIMIT ?3)`,
+  },
   // The chain of an archived project goes with it (BC2, ADR 0030), only when the project itself
   // goes in this run: nothing else still names it.
   {

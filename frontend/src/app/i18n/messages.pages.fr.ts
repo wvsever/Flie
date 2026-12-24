@@ -1368,7 +1368,7 @@ export const pagesFr: PageMessages = {
   'copy.error.unavailable': 'Le service de messagerie est injoignable ; réessayez plus tard.',
   'catena.title': 'Comparer avec Catena (ONSS)',
   'catena.hint':
-    'Lit les déclarations de votre entreprise auprès de l’ONSS et les compare avec la chaîne ci-dessus. Rien n’est conservé, et rien n’est déclaré ni modifié auprès de l’ONSS.',
+    'Récupère les déclarations de votre entreprise auprès de l’ONSS et les compare avec la chaîne ci-dessus. Cela ne conserve rien et ne modifie rien auprès de l’ONSS.',
   'catena.mock': 'Données de test : rien ne vient de l’ONSS',
   'catena.simulation': 'Simulation de l’ONSS',
   'catena.fetch': 'Récupérer de Catena',
@@ -1407,6 +1407,64 @@ export const pagesFr: PageMessages = {
     '{flie} hors TVA dans Flie, {catena} dans Catena, qui ne dit pas si la TVA est comprise.',
   'catena.differs.hiredBy':
     'Engagée par {flie} dans Flie, par le numéro d’entreprise {catena} dans Catena.',
+  'catenaDeclare.sent': 'Envoyé à Catena',
+  'catenaDeclare.title': 'Déclarer comme sous-traitant dans Catena',
+  'catenaDeclare.start': 'Déclarer dans Catena',
+  'catenaDeclare.startFor': 'Déclarer {name} dans Catena',
+  'catenaDeclare.hirerFirst':
+    'l’entreprise qui l’a engagée n’est pas dans cette déclaration ; déclarez-la d’abord.',
+  'catenaDeclare.notContractor':
+    'Seul l’entrepreneur qui a déclaré ces travaux peut ajouter des sous-traitants. Signalez-lui les vôtres avant qu’ils commencent.',
+  'catenaDeclare.under': 'Engagée par {hirer} sous',
+  'catenaDeclare.startsOn': 'Premier jour de son travail',
+  'catenaDeclare.endsOn': 'Dernier jour de son travail (obligatoire si les travaux ont une fin)',
+  'catenaDeclare.activities': 'Ce qu’elle fait (au moins une activité, de la liste de l’ONSS)',
+  'catenaDeclare.risks': 'Risques de son travail (de la liste de l’ONSS)',
+  'catenaDeclare.check': 'Vérifier avant l’envoi',
+  'catenaDeclare.period': 'du {from} au {to}',
+  'catenaDeclare.confirm':
+    'Signaler à l’ONSS que {hirer} a engagé {name} ({number}) pour les travaux déclarés sous {reference} ?',
+  'catenaDeclare.noUndo':
+    'Flie l’envoie une seule fois et ne peut pas le reprendre. Vous le modifiez ou le supprimez dans le service de l’ONSS.',
+  'catenaDeclare.yes': 'Oui, déclarer',
+  'catenaDeclare.change': 'Modifier',
+  'catenaDeclare.state.declared': 'déclarée, contrat {reference}.',
+  'catenaDeclare.state.unconfirmed':
+    'pas de réponse claire de l’ONSS : elle est peut-être déclarée, peut-être pas. Recherchez-la avant toute autre chose.',
+  'catenaDeclare.state.refused': 'l’ONSS l’a refusée ({code}). Rien n’a été déclaré.',
+  'catenaDeclare.state.noToken': 'l’ONSS n’a pas donné accès : rien n’a été envoyé.',
+  'catenaDeclare.state.absent': 'vous l’avez recherchée et Catena ne l’avait pas.',
+  'catenaDeclare.lookUp': 'Rechercher',
+  'catenaDeclare.lookUpFor': 'Rechercher {name} dans Catena',
+  'catenaDeclare.foundLine': 'Catena a cette entreprise, {period}.',
+  'catenaDeclare.thisOne': 'C’est celle-ci',
+  'catenaDeclare.notFound':
+    'Catena ne la montre pas maintenant. Une demande peut arriver en retard : ne confirmez qu’après dix minutes.',
+  'catenaDeclare.absent': 'Elle n’y est pas',
+  'catenaDeclare.error.notInCatena': 'Catena ne montre plus cela. Récupérez-le à nouveau.',
+  'catenaDeclare.error.hirer':
+    'Dans Catena, une autre entreprise est à la place de celle qui l’a engagée. Récupérez la déclaration et corrigez d’abord la chaîne.',
+  'catenaDeclare.error.alreadyThere':
+    'Catena a déjà cette entreprise ici. Récupérez la déclaration à nouveau.',
+  'catenaDeclare.error.alreadySent':
+    'Cette entreprise a déjà été envoyée. Recherchez d’abord cet envoi.',
+  'catenaDeclare.error.otherReference':
+    'Selon la chaîne, cette entreprise est déclarée sous une autre référence. Corrigez cela d’abord.',
+  'catenaDeclare.error.delivery':
+    'Flie ne déclare pas les livraisons de béton. Utilisez le service de l’ONSS.',
+  'catenaDeclare.error.tooSoon':
+    'L’envoi date de moins de dix minutes. Regardez à nouveau plus tard.',
+  'catenaDeclare.error.outside':
+    'Ces jours sont hors de la période que Catena a pour l’entreprise qui l’a engagée.',
+  'catenaDeclare.error.start': 'Indiquez le premier jour.',
+  'catenaDeclare.error.end': 'Ces travaux ont une fin : l’ONSS demande le dernier jour.',
+  'catenaDeclare.error.order': 'Le dernier jour précède le premier.',
+  'catenaDeclare.error.activity': 'Choisissez au moins une activité.',
+  'catenaDeclare.error.refused': 'L’ONSS a refusé la demande ({code}). Rien n’a été envoyé.',
+  'catenaDeclare.error.unavailable':
+    'Catena n’a pas pu être lue : rien n’a été envoyé. Vous pouvez réessayer.',
+  'catenaDeclare.error.unread':
+    'Les envois précédents à Catena n’ont pas pu être lus. Rechargez la page.',
   'handover.back': 'Projets & chantiers',
   'handover.title': 'Dossier de réception',
   'handover.loading': 'Lecture des listes du projet…',
