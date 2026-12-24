@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8b67e6b2891af649f3fdb77f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+  "startedAt": "2026-12-24T11:14:23Z",
+  "completedAt": "2026-12-24T11:18:52Z",
+  "assigned": [
+    "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+    "lk-47cfa132-54e2-4510-8a22-6715b4219c8b",
+    "lk-c0f5a1e9-08ae-4acd-bb5e-870239f3f739",
+    "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+    "lk-dcdaabfd-a186-4f24-8838-e01288f25b68"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+      "inputSha256": "973086a9929ffdb30164ca922d08228d44a2a2446869db2373ec67059bd4bdfb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e4"
+          ],
+          "explanation": "Art. 2.5.2.4.2, § 2 makes the consideration of measures for transport, construction works and the other listed activities depend on the share of the main pollution sources in the exceedances to be tackled ('afhankelijk van het aandeel van de belangrijkste bronnen van verontreiniging'), and also requires the plans to take account of the list in annex 2.5.3.9; quote e4 starts after that clause and the action only says 'where appropriate'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the full § 2 second sentence and state that measures for construction works are considered depending on the share of the main sources in the exceedances, where appropriate."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3188d8af2700ae4c754c7990",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be648d51382738f745eb011e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05137fec9946590a6bb4d997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3e94a84b605a7d2f53a362",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§§ 3-5 consultation, publication, reporting"
+        },
+        {
+          "passageId": "p-39540b031a1c8e32448c9ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77e3acc6ab7d98fb1a54c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856a70c54385dbc6e5cdc06f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "information thresholds, same PM values"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36dbc07950e690083be5c090",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-110626bfcf463d37c64188e0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 2.5.2.1.3 roles: VMM proposes, minister submits, Government adopts"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the decree of 1 October 2026 (only the Codex copy is archived)",
+        "Any adopted short-term action plan (none archived), so whether and how a suspension of construction works is ordered stays unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "973086a9929ffdb30164ca922d08228d44a2a2446869db2373ec67059bd4bdfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works are expressly named in art. 2.5.2.4.2, § 2 and annex 2.5.3.9, 3°, so a Belgian construction company in Flanders can be affected by a short-term action plan; the duty itself binds the Flemish authorities.",
+        "blind": false
+      },
+      "notes": "Checked against the archived decree text (arts. 5, 16, 22, 36, 42, annexes 1 and 9), the old art. 2.5.2.4.2 in flemish-vlarem-ii-1995 and the Codex consolidation flemish-vlarem-ii-1995-codex-2026-12-13, which lists arts. 2.5.2.3.4 and 2.5.2.4.2 and annexes 2.5.3.1 and 2.5.3.9 in force from 11/12/2026 with the same wording and no later version. Ozone opt-out, PM limited-plan alternative, PM/ozone measurement rules, thresholds and art. 2.5.2.3.4 third paragraph quoted correctly. No other ACTIVE record states this rule (searched propositions on main for art. 2.5.2.4.2, kortetermijnactieplan, alarmdrempel). Not blind: listed in knownReviewExposure; law verified independently."
+    },
+    {
+      "propositionId": "lk-47cfa132-54e2-4510-8a22-6715b4219c8b",
+      "inputSha256": "475c81fca3439e7faf7f8b0d07a6805367447ea976d8d330db1c0b970c493f75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says rubric 2.2.2 d), 2° is an express deviation from the title exception 'for vehicle wrecks only'. That is what the archived parts of annex 1 show (rubrics 1 to 3.7 and the other archived ranges; rubric 2.4.5 only repeats an exclusion for temporary storage at the place of production), but rubrics 8-9, 19-20 and 37-45 are not archived, so 'only' is wider than the evidence read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'in the archived parts of annex 1, rubric 2.2.2 d), 2° is the only express deviation found' and name the unarchived rubric ranges."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "read in full from the archived Codex JSON (version 1553161, from 2026-11-03, no end date), rubric 2 title and title exceptions 1-9"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 2.1 to 2.2.2 rows, including the rubric 2.2.2 d) 2° deviation for vehicle wrecks"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 1 rubrics 8-9, 19-20 and 37-45 (Codex article versions not archived): not searched for a further deviation ('tenzij anders bepaald in deze bijlage') from the rubric 2 title exceptions"
+      ],
+      "attestation": {
+        "propositionSha256": "475c81fca3439e7faf7f8b0d07a6805367447ea976d8d330db1c0b970c493f75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor works at external locations, so the deemed place of production at its operating seat or head office directly concerns its yard or depot.",
+        "blind": true
+      },
+      "notes": "Title exception 2 and the external-location rule quoted verbatim and correctly confined to exception 2 ('voor toepassing van deze bepaling'); one rule per record; 'unless the annex provides otherwise' kept. Annex 1 version 1553161 from 3 November 2026 has no end date. No duplicate ACTIVE record found (only the SPLIT original lk-d6c12e1c and the parallel successors)."
+    },
+    {
+      "propositionId": "lk-c0f5a1e9-08ae-4acd-bb5e-870239f3f739",
+      "inputSha256": "b94d105943eaa47712ab7f0b9553ffabf95b30b26afcac5a13c3a7598310a572",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says rubric 2.2.2 d), 2° is an express deviation from the title exception 'for vehicle wrecks only'. That is what the archived parts of annex 1 show (rubrics 1 to 3.7 and the other archived ranges; rubric 2.4.5 only repeats an exclusion for temporary storage at the place of production), but rubrics 8-9, 19-20 and 37-45 are not archived, so 'only' is wider than the evidence read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'in the archived parts of annex 1, rubric 2.2.2 d), 2° is the only express deviation found' and name the unarchived rubric ranges."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "read in full from the archived Codex JSON (version 1553161, from 2026-11-03, no end date), rubric 2 title and title exceptions 1-9"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 2.1 to 2.2.2 rows, including the rubric 2.2.2 d) 2° deviation for vehicle wrecks"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 1 rubrics 8-9, 19-20 and 37-45 (Codex article versions not archived): not searched for a further deviation ('tenzij anders bepaald in deze bijlage') from the rubric 2 title exceptions"
+      ],
+      "attestation": {
+        "propositionSha256": "b94d105943eaa47712ab7f0b9553ffabf95b30b26afcac5a13c3a7598310a572",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cutting, sawing or pressing of demolition and construction waste where it arises before collection is a common construction-site activity in Flanders.",
+        "blind": true
+      },
+      "notes": "Title exception 1 quoted verbatim; the record correctly does not extend the external-location rule of exception 2 to it, and the vehicle-wreck deviation of rubric 2.2.2 d) 2° is noted. Atomic. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+      "inputSha256": "f48f53d8d3b47d24103396af5242237bcad1add762d507c0fca40cfbf6e30830",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "read in full from the archived Codex JSON (version 1553161, from 2026-11-03, no end date), rubric 2 title and title exceptions 1-9"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 2.1 to 2.2.2 rows, including the rubric 2.2.2 d) 2° deviation for vehicle wrecks"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 1 rubrics 8-9, 19-20 and 37-45 (Codex article versions not archived): not searched for a further deviation ('tenzij anders bepaald in deze bijlage') from the rubric 2 title exceptions"
+      ],
+      "attestation": {
+        "propositionSha256": "f48f53d8d3b47d24103396af5242237bcad1add762d507c0fca40cfbf6e30830",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT record of rubric 2 title exceptions 1 to 3 that concern a contractor's yard; kept as history only.",
+        "blind": false
+      },
+      "notes": "Reviewed as a SPLIT original kept as history: quotes e1-e7 and e10 match the archived text; lifecycle state SPLIT names the three successors, which together restate title exceptions 1, 2 and 3 with their conditions and carve-outs, and the limitation explains the original's compound structure. No current-statement claim remains. Not blind: listed in knownReviewExposure; text verified independently."
+    },
+    {
+      "propositionId": "lk-dcdaabfd-a186-4f24-8838-e01288f25b68",
+      "inputSha256": "e2d617c6162ea1567980c65d8f9e0647f7258f1b295048196b6b04afffb9b869",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says rubric 2.2.2 d), 2° is an express deviation from the title exception 'for vehicle wrecks only'. That is what the archived parts of annex 1 show (rubrics 1 to 3.7 and the other archived ranges; rubric 2.4.5 only repeats an exclusion for temporary storage at the place of production), but rubrics 8-9, 19-20 and 37-45 are not archived, so 'only' is wider than the evidence read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'in the archived parts of annex 1, rubric 2.2.2 d), 2° is the only express deviation found' and name the unarchived rubric ranges."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "read in full from the archived Codex JSON (version 1553161, from 2026-11-03, no end date), rubric 2 title and title exceptions 1-9"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubric 2.1 to 2.2.2 rows, including the rubric 2.2.2 d) 2° deviation for vehicle wrecks"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 1 rubrics 8-9, 19-20 and 37-45 (Codex article versions not archived): not searched for a further deviation ('tenzij anders bepaald in deze bijlage') from the rubric 2 title exceptions"
+      ],
+      "attestation": {
+        "propositionSha256": "e2d617c6162ea1567980c65d8f9e0647f7258f1b295048196b6b04afffb9b869",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with several operating seats may store and sort business waste from them at one central yard.",
+        "blind": true
+      },
+      "notes": "Title exception 3 and both carve-outs (waste processors, collectors, dealers, brokers; processors of animal by-products, with the counter-exception for ABP collectors, dealers and brokers) quoted verbatim and placed in exception 3 only. Atomic. No duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.8
+    }
+  ],
+  "notes": "Final review of improved and split-successor revisions; digests recomputed on origin/main 220400b8f71d5c35511112c2c36055dfb1392805 and equal to the prepared member digests. Legal sources read locally in /home/user/Flie/legal-sources."
+}
