@@ -1,0 +1,366 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T14:31:15Z",
+  "executorCommit": "aae41979032e7bbaab5a462742204d98f0868ecc",
+  "requestCommit": "1de32c7a4be92da82db9f319da169beac4f59afc",
+  "resourceUsage": {
+   "processCpuNanoseconds": 137729604,
+   "processPeakRssBytes": 869494784,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 137729407,
+   "waitedChildCpuNanoseconds": 2855000,
+   "waitedChildPeakRssBytes": 869494784
+  },
+  "runAttempt": "1",
+  "runId": "51605010019",
+  "startedAt": "2026-12-24T14:31:15Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-500f8335-973a-42ff-93cc-76d2c622b374",
+ "requestSha256": "5df11fb0af6c3015108381bfa6003b303c3f0e393a3ebd7d500f85e5e160c6cc",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "e9f5ec871fb23e24f5de9450752b3d3b94b7f99f590ce637629d4ea2a55ea09c",
+   "digestVersion": "2",
+   "executorCommit": "aae41979032e7bbaab5a462742204d98f0868ecc",
+   "mainCommit": "aae41979032e7bbaab5a462742204d98f0868ecc",
+   "propositionDigests": {
+    "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc": "8cf47f196a72aa09795cdd5bc2994439f6373a5a9ed02ea7d49114aae6d37b35",
+    "lk-6475a303-f2db-416e-9f2a-b31601655d25": "d636cf132cec31d034652763130cc8e8f89dc1e1ead6434a0d8b60eb7e2b8c56",
+    "lk-69ea22ff-f212-41b0-9474-57b4fab7af36": "ab5aae742f0e6cadced0c729c126335771909d5a0e0469ed04fa46a276f9825f",
+    "lk-70c000e7-6727-4f6f-968e-948fd56dbe03": "aa38eb8552c4e5236195d993c28193ab9e2c090072091989d05f7ee69e2e6aa8",
+    "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8": "56f5d15ca6f1279e44d7cb610fd3efdef5704ea1f2b78ca268892aa42253fa24",
+    "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1": "64fa2039e462ac5bde21d9d5eae31982f9997c2408912c6a4d628a3e21389fa0"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "526c93be81140d36c7e8bc1a6a29170451b3eca7090e52bda28a457c0b3e76ef",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "a72cb25f272cc11f646deee6540c29eba9485a88a5baa2932554351ff9edd6b7",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a72cb25f272c; this record has 8cf47f196a72",
+      "propositionId": "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8cf47f196a72aa09795cdd5bc2994439f6373a5a9ed02ea7d49114aae6d37b35",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-838e7792a7b6dce379f67010",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-46c98ec1337abdfae22706c7",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5cb88882-2df7-42b3-8e1d-ce7047ed7bcc",
+    "valid": true
+   },
+   {
+    "currentDigest": "6711936888061bc1975fd597279acedf9305f66a17a65188e62e7d6892d93250",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 671193688806; this record has d636cf132cec",
+      "propositionId": "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d636cf132cec31d034652763130cc8e8f89dc1e1ead6434a0d8b60eb7e2b8c56",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1cc6f670adecf049a59f2ce5",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1cc6f670adecf049a59f2ce5",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1cc6f670adecf049a59f2ce5",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-92dd74a43c0e9dfe587778da",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-738557e9295bff3d017b7c6b",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-738557e9295bff3d017b7c6b",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-91b257234afbfd0f06fd8b1a",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1a4a912de91de26c4547b4e0",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7c94da8cc001eb7a90ac2eec",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a31db5d01b7746f20ac2ad78",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+    "valid": true
+   },
+   {
+    "currentDigest": "9c34b4e7e549046149d01ba2f3824ef7413a9c9c3c9c2b23d0d5270514d32d87",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9c34b4e7e549; this record has ab5aae742f0e",
+      "propositionId": "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ab5aae742f0e6cadced0c729c126335771909d5a0e0469ed04fa46a276f9825f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-872cf3769468a34dd4deb6a1",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d65be883ebcd3d01db3c601e",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dc7cfd615ce622bd871e9032",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c6c0ebb620835b426f75a4ca",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9c6bb15ae4cf71fe39368198",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+    "valid": true
+   },
+   {
+    "currentDigest": "0b12cb702b8183756bd787eecf1f02257f916c7a842b746cad5f5d7ad37baa66",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0b12cb702b81; this record has aa38eb8552c4",
+      "propositionId": "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "aa38eb8552c4e5236195d993c28193ab9e2c090072091989d05f7ee69e2e6aa8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a972ab9258959726d2fe08a8",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a972ab9258959726d2fe08a8",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+    "valid": true
+   },
+   {
+    "currentDigest": "69c9efb55a9ecae65f43b33623a284ba7c05cf18b702e095a45dc204c15216e4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 69c9efb55a9e; this record has 56f5d15ca6f1",
+      "propositionId": "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "56f5d15ca6f1279e44d7cb610fd3efdef5704ea1f2b78ca268892aa42253fa24",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7c94da8cc001eb7a90ac2eec",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7c94da8cc001eb7a90ac2eec",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7c94da8cc001eb7a90ac2eec",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7c94da8cc001eb7a90ac2eec",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+    "valid": true
+   },
+   {
+    "currentDigest": "f230355d4b575ef6926b1dda7b0315fd97fa277907fe54f5f8dc27feddf41e28",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f230355d4b57; this record has 64fa2039e462",
+      "propositionId": "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "64fa2039e462ac5bde21d9d5eae31982f9997c2408912c6a4d628a3e21389fa0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f94e5b10442cf446831f0690",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f94e5b10442cf446831f0690",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-671db25c4b4906867304aacf",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 6
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 6,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 6,
+   "valid": 6
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
