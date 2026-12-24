@@ -1,0 +1,66 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T12:01:16Z",
+  "executorCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "requestCommit": "5d66825998e9b11af4570d88d80a654920cdfcb3",
+  "resourceUsage": {
+   "processCpuNanoseconds": 244358922,
+   "processPeakRssBytes": 688431104,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 244358527,
+   "waitedChildCpuNanoseconds": 817626000,
+   "waitedChildPeakRssBytes": 688431104
+  },
+  "runAttempt": "1",
+  "runId": "51580297929",
+  "startedAt": "2026-12-24T12:01:12Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-97ab5814-e89d-41b5-8355-c75427391d39",
+ "requestSha256": "8800553f7941e3ff6f6859d7136bc83c93503dcd2ecce0b852524d4b0cc6cb65",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-24T15:01:13Z",
+   "fence": 1902,
+   "members": [
+    {
+     "digest": "2cdf863b06282f622ebcfc2e903d38a748ea9bcbbb48d127bbedc30ce3e5602e",
+     "id": "lk-8b617e5a-8d15-47ab-a983-d8c44e6b6240"
+    },
+    {
+     "digest": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+     "id": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2"
+    },
+    {
+     "digest": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+     "id": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92"
+    }
+   ],
+   "packageId": "lp-d7f9a18a862e602cb2c7f703",
+   "role": "REVIEWER",
+   "session": "claude-20261224-rv1500",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [],
+  "fence": 1902,
+  "leaseUsable": true,
+  "preparedReview": {
+   "baseCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+   "bundleSha256": "237b9c027cad968a07ad5e09d66c489459b2feac09f402e256ccef1dfce98a0b",
+   "packageId": "lp-d7f9a18a862e602cb2c7f703",
+   "requestId": "fr-be559da3-c456-4cf0-adbc-155326ce4e43",
+   "states": [
+    "CONTEXT_INCOMPLETE"
+   ]
+  },
+  "replayed": false,
+  "revision": 3458
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-rv1500",
+ "status": "OK"
+}
