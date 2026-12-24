@@ -1,0 +1,894 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6e63447a7da152d9e1ef5771",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr630b"
+  },
+  "baseCommit": "93144df364f6a36e607574c63f2a08f2025e53d6",
+  "startedAt": "2026-12-24T04:14:30Z",
+  "completedAt": "2026-12-24T04:19:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a"
+    },
+    {
+      "sourceId": "brugel-decision-305-2024-electricity-technical-regulation-amendment",
+      "sourceSha256": "527f167f026d640f180a0ae5cbb9d6e1d63205e7bf9ca8598062d5495dd3576c"
+    },
+    {
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "sourceSha256": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89"
+    },
+    {
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "sourceSha256": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc"
+    }
+  ],
+  "assigned": [
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "lk-37b06ff4-9670-4afe-a6dc-a6dd64046e00",
+    "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+    "lk-6edb38a2-4a41-4257-8752-e3d75a985c11",
+    "lk-79ef2d3c-b5ac-4f94-b794-1dd29f028f18",
+    "lk-94d8a8fa-22be-439f-99d1-666411ab366c",
+    "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+    "lk-fd571624-b450-4939-9b82-6c8aed44d77b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+      "inputSha256": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The record says that art. 3.21 applies to every connection, but the approval of the route (art. 3.64) is given without its limit: that article stands in section 3.3, on low-voltage connections. The parallel rule for works on high-voltage connections (art. 3.53, passage p-8939da567914d7203f643b48) is not mentioned, although it says the same about who does the works and who may do preparatory works.",
+          "proposedCorrection": "State that art. 3.64 stands in the low-voltage section, and add art. 3.53 for high-voltage connections.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "Only art. 3.80, § 3 is given for renewal of an older low-voltage connection. Paragraph 4 of the same article (passage p-bbe9cebee81a9dd43305ae03) puts the extra cost of renewing a part longer than the limit of art. 3.13, § 4 on the owner of the building or site, under the applicable tariffs. It is tied to art. 3.13, § 4, not to art. 3.21, but it bears on old cables of more than ten metres.",
+          "proposedCorrection": "Add art. 3.80, § 4 as a separate, related rule and keep UNKNOWN whether an existing cable must be adapted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b3509103fe2b07922847f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7402626a7aa1de16f546537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059d551a609cfba46cab18a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-668a9bec97d7aebe5889a1f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-491d0a61edc1aa56c616d441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0cfc72c09579b04eb5fc045",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-758583baa56148ed99e9b32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5669cfa28896a5375251861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d8d4ecfcf449e5011831da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7af11e3bf430f7667f239dc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-837960fe770916d51f5345b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8939da567914d7203f643b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbe9cebee81a9dd43305ae03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd75fe52685602278ee619c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c7a7061c9765f6b3fd62ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the Brussels electricity market: not archived. Its definitions and any stricter or protective rules could not be read."
+      ],
+      "attestation": {
+        "propositionSha256": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brugel decision 259, arts. 2-3: the regulation replaces all earlier versions from 1 April 2024. The coordinated text at 1 April 2026 shows no bracket in art. 3.21. The page images of the Gazette of 18 March 2024 give the same rule in Dutch and French.",
+        "blind": true
+      },
+      "notes": "All 16 quotations were compared with their archived passages and match. Art. 3.21 was read in full in Dutch and French in the coordinated texts and in the page images of the Gazette of 18 March 2024. The open findings are minor: they ask for added context and do not make the statement wrong."
+    },
+    {
+      "propositionId": "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+      "inputSha256": "80e3e502e1bcb939ffad97e9776f4afe94fcb67517b17e25eaa37c79fb0b94d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "Arts. 3.63 and 3.64 stand in section 3.3, on low-voltage connections. The actor field says so for art. 3.63, but the conditions on art. 3.64 and art. 3.63 do not. Art. 3.53 (passage p-8939da567914d7203f643b48) is the parallel rule on works for high voltage. Art. 3.21 itself applies to every connection.",
+          "proposedCorrection": "Say in the conditions that arts. 3.63 and 3.64 concern low voltage, and add art. 3.53.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0f3233b674a809c4c41f155",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b3509103fe2b07922847f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7402626a7aa1de16f546537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059d551a609cfba46cab18a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-668a9bec97d7aebe5889a1f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8939da567914d7203f643b48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the Brussels electricity market: not archived. Its definitions and any stricter or protective rules could not be read."
+      ],
+      "attestation": {
+        "propositionSha256": "80e3e502e1bcb939ffad97e9776f4afe94fcb67517b17e25eaa37c79fb0b94d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brugel decision 259, arts. 2-3: the regulation replaces all earlier versions from 1 April 2024. The coordinated text at 1 April 2026 shows no bracket in art. 3.21. The page images of the Gazette of 18 March 2024 give the same rule in Dutch and French.",
+        "blind": true
+      },
+      "notes": "All 12 quotations were compared with their archived passages and match. Art. 3.21 was read in full in Dutch and French in the coordinated texts and in the page images of the Gazette of 18 March 2024. The open findings are minor: they ask for added context and do not make the statement wrong.",
+      "dependencyDigests": {
+        "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27"
+      }
+    },
+    {
+      "propositionId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+      "inputSha256": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/5/text",
+          "explanation": "The sentence that the supplier of last resort takes over in the winter period rests, for art. 1.24, § 4, on a Dutch quotation that names only the injection point as taken over. The French text (passage p-58987bf2bdb5ac26f5ec5a07) says that the primary service point and, where there is one, the injection point are taken over. The Dutch text of art. 1.23, § 4 (passage p-b754e23c0388be142d2d57e9) supports the takeover for the other case, but the quotation e21 leaves that sentence out. The statement follows the French text and is sound; the language difference is not disclosed.",
+          "proposedCorrection": "Quote the French text of art. 1.24, § 4 and the takeover sentence of art. 1.23, § 4, and record the difference between the Dutch and French text of art. 1.24, § 4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21", "e22"],
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/5/text",
+          "explanation": "For use without a contract only the notice at each visit (art. 1.13, § 6) is given. Paragraphs 3 to 5 of that article come first: where the meter was found closed or disconnected less than 13 months ago, the operator sends a letter or e-mail that invites the user and the owner to regularise, and a visit is planned if this is not done within six weeks; with an older finding a visit is planned at once (passages p-e5c6db4945d6db205ed3fff9, p-a55ab35a0347c7633ea7067c and p-7f98a4657249c5d0d65fdcd2).",
+          "proposedCorrection": "Add the letter, the six weeks and the 13-month distinction of art. 1.13, §§ 3-5.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e23"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/4/text",
+          "explanation": "The storage-unit case (art. 3.27bis, § 3) is listed beside cases in force since 1 April 2024. A limitation says only that the article was added later. The coordinated text puts chapter 2bis between single brackets, the mark of decision 305 (passage p-8b4d02075a508394a7b5a68d), and that decision takes effect on 1 January 2025 (passage p-5100716cfce116a0b0c9a1e9). The same date applies to the last-day rule of art. 1.3 in the timing field.",
+          "proposedCorrection": "Give 1 January 2025 as the start for art. 3.27bis and for the added sentence of art. 1.3, with decision 305 as evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e19"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8688991247104a5562272cc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fa28c2cdbeb5b1f24cb8afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8714923eeb7fe3e8235e738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2743edb3471169a60331f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14ae60a0b577b62eb0310830",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27f851ca13b2bdae66479ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05639a93bbf67c18e4862ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b785308fd11902e4caabb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-995414996e8594a7807fa888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7402626a7aa1de16f546537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ca8e0c16f6ae8db955bd0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2244b1b20a8e54bf0e4d66b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ad7c5599df4f7128ac5a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd182b63ae6ebadb33831636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b754e23c0388be142d2d57e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f84b118090f826187c80666f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ff2ec654909d3dc6ca2c029",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c53c6dfcc1507550003e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594b11149fd19a4bbf2dc666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fbf1eacbff89a8e9d23b414",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58987bf2bdb5ac26f5ec5a07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0ac73775bdfa969aab2870a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a55ab35a0347c7633ea7067c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f98a4657249c5d0d65fdcd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5c6db4945d6db205ed3fff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b4d02075a508394a7b5a68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5100716cfce116a0b0c9a1e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a0a233ccd56d4c6e280eafd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the Brussels electricity market: not archived. Its definitions and any stricter or protective rules could not be read."
+      ],
+      "attestation": {
+        "propositionSha256": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brugel decision 259, arts. 2-3: the regulation replaces all earlier versions from 1 April 2024. The coordinated text at 1 April 2026 shows no bracket in art. 4.34. The page images of the Gazette of 18 March 2024 give the same rule in Dutch and French.",
+        "blind": true
+      },
+      "notes": "All 27 quotations were compared with their archived passages and match. Art. 4.34 was read in full in Dutch and French in the coordinated texts and in the page images of the Gazette of 18 March 2024. The open findings are minor: they ask for added context and do not make the statement wrong."
+    },
+    {
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "inputSha256": "0fad82db6c6018ae0f9ee2481fac9edd34b0a0ef6f6b3910f708aef48b4f240b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The exception for bulk mail is broader here than in the text. Art. 1.15, § 1 allows general contact details only for correspondence of the same kind to more than one hundred addressees that is sent as general information or generated automatically by the systems in a market process. Without those two cases a reader could apply it to any large mailing.",
+          "proposedCorrection": "Add that the exception covers only general information and mail generated automatically in a market process.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fb4899c868f6f723f0ec967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cd1869105c230f328b28dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb29e0697dc669c84c7fa919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b730bd2b45adf17a70dba392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27faa47ca825737e6586d874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594b11149fd19a4bbf2dc666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b01b04d8242a70966e60da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c53c6dfcc1507550003e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e10bf337516a175e86fbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac666f150086ab76689b4a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the Brussels electricity market: not archived. Its definitions and any stricter or protective rules could not be read.",
+        "Ordinance of 13 February 2014 on electronic communication with Brussels public authorities: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "0fad82db6c6018ae0f9ee2481fac9edd34b0a0ef6f6b3910f708aef48b4f240b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brugel decision 259, arts. 2-3: the regulation replaces all earlier versions from 1 April 2024. The coordinated text at 1 April 2026 shows no bracket in art. 4.34. The page images of the Gazette of 18 March 2024 give the same rule in Dutch and French.",
+        "blind": true
+      },
+      "notes": "All 14 quotations were compared with their archived passages and match. Art. 4.34 was read in full in Dutch and French in the coordinated texts and in the page images of the Gazette of 18 March 2024. The open findings are minor: they ask for added context and do not make the statement wrong.",
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51"
+      }
+    },
+    {
+      "propositionId": "lk-6edb38a2-4a41-4257-8752-e3d75a985c11",
+      "inputSha256": "4d7cba0a59025b357c5ed91708e4f42c158b45ede73f82f69d7d93f2f9239155",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The cabinet is part of the connection, and art. 3.61 (passage p-8540ae00df4c94410f382e6d) says that the costs of making a low-voltage connection are invoiced to the applicant under the applicable tariffs, or to the owner of the installations if the applicant is the access holder. The record names only the network user as the one who bears the cost and does not mention that the invoice may go to another person. How the two rules fit together is not stated in the text.",
+          "proposedCorrection": "Add art. 3.61 as a separate rule on invoicing for low voltage and keep its relation to art. 3.21 UNKNOWN.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8540ae00df4c94410f382e6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the Brussels electricity market: not archived. Its definitions and any stricter or protective rules could not be read.",
+        "Tariffs of the distribution network operator: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "4d7cba0a59025b357c5ed91708e4f42c158b45ede73f82f69d7d93f2f9239155",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brugel decision 259, arts. 2-3: the regulation replaces all earlier versions from 1 April 2024. The coordinated text at 1 April 2026 shows no bracket in art. 3.21. The page images of the Gazette of 18 March 2024 give the same rule in Dutch and French.",
+        "blind": true
+      },
+      "notes": "All 6 quotations were compared with their archived passages and match. Art. 3.21 was read in full in Dutch and French in the coordinated texts and in the page images of the Gazette of 18 March 2024. The open findings are minor: they ask for added context and do not make the statement wrong.",
+      "dependencyDigests": {
+        "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27"
+      }
+    },
+    {
+      "propositionId": "lk-79ef2d3c-b5ac-4f94-b794-1dd29f028f18",
+      "inputSha256": "28addedea4f099d7ad4b96d8e5a2365bf0ad3dfb67b357e87d5a812e5f29c37f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ee74868837fda991d3f1c80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac28e485b553b6978a2f544a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f428d6e384cf5264dbc48680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57c2e76f1ba76f534d1c3b7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the Brussels electricity market: not archived. Its definitions and any stricter or protective rules could not be read.",
+        "Tariffs of the distribution network operator: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "28addedea4f099d7ad4b96d8e5a2365bf0ad3dfb67b357e87d5a812e5f29c37f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brugel decision 259, arts. 2-3: the regulation replaces all earlier versions from 1 April 2024. The coordinated text at 1 April 2026 shows no bracket in art. 4.34. The page images of the Gazette of 18 March 2024 give the same rule in Dutch and French.",
+        "blind": true
+      },
+      "notes": "All 7 quotations were compared with their archived passages and match. Art. 4.34 was read in full in Dutch and French in the coordinated texts and in the page images of the Gazette of 18 March 2024.",
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51"
+      }
+    },
+    {
+      "propositionId": "lk-94d8a8fa-22be-439f-99d1-666411ab366c",
+      "inputSha256": "cf6623e8f74f4973814c1c1fddd7c36c998f2de627f7e1e053491991b103e6dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says rightly that § 5 gives no right of entry, but does not point to art. 1.40, which governs it: the operator may enter to reach its own equipment, with the consent of the user or owner if it is in a dwelling, and refusal can lead to liability and, in case of danger, damage or nuisance, to interruption of supply (§§ 2 and 5, passages p-90eace1a8fe1786c4b04075e and p-4a0a233ccd56d4c6e280eafd).",
+          "proposedCorrection": "Refer to art. 1.40, §§ 2 and 5 in the limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b3f448c48805de03f0e45d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbf026c99493ccca4e4f592d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90eace1a8fe1786c4b04075e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a0a233ccd56d4c6e280eafd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57f0b885ff4053f7d2683cef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the Brussels electricity market: not archived. Its definitions and any stricter or protective rules could not be read."
+      ],
+      "attestation": {
+        "propositionSha256": "cf6623e8f74f4973814c1c1fddd7c36c998f2de627f7e1e053491991b103e6dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brugel decision 259, arts. 2-3: the regulation replaces all earlier versions from 1 April 2024. The coordinated text at 1 April 2026 shows no bracket in art. 4.34. The page images of the Gazette of 18 March 2024 give the same rule in Dutch and French.",
+        "blind": true
+      },
+      "notes": "All 6 quotations were compared with their archived passages and match. Art. 4.34 was read in full in Dutch and French in the coordinated texts and in the page images of the Gazette of 18 March 2024. The open findings are minor: they ask for added context and do not make the statement wrong.",
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51"
+      }
+    },
+    {
+      "propositionId": "lk-fd571624-b450-4939-9b82-6c8aed44d77b",
+      "inputSha256": "08aa7f6d776c3992cb55814886e4a9b4d90ccbf80b8d13d4b574a37e3ab967d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The text of art. 26decies is not archived, so its conditions stay UNKNOWN. But the archived Brugel decision 305 (section 3, passage p-84f9ae189592704799ca5953) describes the article: the operator may open and close a smart meter remotely, and the Government determines the other remote acts and the cases in which they are allowed. The record says only that the content is unknown.",
+          "proposedCorrection": "Add this description, marked as Brugel's explanation and not as the text of the Ordinance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8449faa37da8f4b1bfd87fb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b67d9dca12ccd6c16614325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f9ae189592704799ca5953",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac666f150086ab76689b4a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3c53c6dfcc1507550003e08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the Brussels electricity market: not archived. Its definitions and any stricter or protective rules could not be read.",
+        "Art. 26decies of the Ordinance of 19 July 2001: not archived; only the description in Brugel decision 305 was read."
+      ],
+      "attestation": {
+        "propositionSha256": "08aa7f6d776c3992cb55814886e4a9b4d90ccbf80b8d13d4b574a37e3ab967d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brugel decision 259, arts. 2-3: the regulation replaces all earlier versions from 1 April 2024. The coordinated text at 1 April 2026 shows no bracket in art. 4.34. The page images of the Gazette of 18 March 2024 give the same rule in Dutch and French.",
+        "blind": true
+      },
+      "notes": "All 6 quotations were compared with their archived passages and match. Art. 4.34 was read in full in Dutch and French in the coordinated texts and in the page images of the Gazette of 18 March 2024. The open findings are minor: they ask for added context and do not make the statement wrong.",
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51"
+      }
+    },
+    {
+      "propositionId": "lk-37b06ff4-9670-4afe-a6dc-a6dd64046e00",
+      "inputSha256": "4bf04349449517ae7482ddc32edd310e29826af7f92b21146ae2f6cb1e952d48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The regulation itself contains a rule that points elsewhere, and the record says that such provisions were not researched. Art. 1.22, § 4, last paragraph (passage p-57c2e76f1ba76f534d1c3b7a): when a professional contract ends, the access holder bears the cost of putting the access point out of service, unless provided otherwise, and passes it on to the network user where appropriate. Both rules yield to other provisions, so their relation is not settled. The statement in the record remains correct, because it keeps the reservation.",
+          "proposedCorrection": "Add art. 1.22, § 4 as an example of a different rule and keep its relation to § 6 UNKNOWN.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f428d6e384cf5264dbc48680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfe583f39da86aa4e6c7f8b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57c2e76f1ba76f534d1c3b7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26bcb0d09c67d357b8577c11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d22a2b5e8029a9bab6e95621",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the Brussels electricity market: not archived. Its definitions and any stricter or protective rules could not be read.",
+        "Tariffs of the distribution network operator: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "4bf04349449517ae7482ddc32edd310e29826af7f92b21146ae2f6cb1e952d48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brugel decision 259, arts. 2-3: the regulation replaces all earlier versions from 1 April 2024. The coordinated text at 1 April 2026 shows no bracket in art. 4.34. The page images of the Gazette of 18 March 2024 give the same rule in Dutch and French.",
+        "blind": true
+      },
+      "notes": "All 5 quotations were compared with their archived passages and match. Art. 4.34 was read in full in Dutch and French in the coordinated texts and in the page images of the Gazette of 18 March 2024. The open findings are minor: they ask for added context and do not make the statement wrong."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 93144df364f6a36e607574c63f2a08f2025e53d6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 93144df364f6a36e607574c63f2a08f2025e53d6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.5
+    }
+  ],
+  "notes": "Independent review by a session that wrote none of these records and saw no earlier conclusions on them. The Gazette PDF has no usable text layer; its page images were read by eye."
+}

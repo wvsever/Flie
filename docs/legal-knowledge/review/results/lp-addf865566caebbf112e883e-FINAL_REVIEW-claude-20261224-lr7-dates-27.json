@@ -1,0 +1,1321 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-addf865566caebbf112e883e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-27"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T03:52:50Z",
+  "completedAt": "2026-12-24T04:01:19Z",
+  "assigned": [
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000e",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a72000f",
+    "lk-c8e81afb-a02a-4aed-ba8d-9f7eec77a488",
+    "lk-e523f5ba-d876-4a45-8664-0a33e3c20bae",
+    "lk-e5847c6e-4c02-4fb3-ad0b-2eeca2d0accd",
+    "lk-e6e17ae8-9482-4c63-80e8-0e61a460d88e",
+    "lk-ed1c9b85-b13e-49f1-bfdc-9b9409afd755",
+    "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+    "lk-f77164ce-01a4-4c8a-b8c7-1229f386296f",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441ba",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441bb",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441bc",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441bd",
+    "lk-f9d8ee39-e608-4512-9bfe-f4fab9f8ee22",
+    "lk-f9ecfc32-820f-4c1c-9d68-bd4a3992f22f",
+    "lk-fafd84eb-d939-435e-84af-d1551e2fb517",
+    "lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000e",
+      "inputSha256": "cac0cafdaca0ce78ec3010a98cc963ba41d5144a36a9e4f6230800ef689708d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The cited footnote (Royal Decree of 7 December 2016, art. 93) belongs to annex 7, not to this text. The reference to Table II stands in annex 5/1, inserted by the Royal Decree of 12 July 2012, art. 23, in force 1 December 2012 (footnote in passage p-a1371e72711b3bb31589b2f5), without a later marker on this sentence. The official coordinated versions of 2016 and 2022 show it unchanged. The date is later than necessary; the rule applies today either way.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Set applicationFrom to 2012-12-01 and cite the annex 5/1 insertion footnote in p-a1371e72711b3bb31589b2f5.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50a340a5aef43ad3a94c07a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3998bfda8b1fc6a75578d037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2017-04-01 is later than necessary; see f1. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cac0cafdaca0ce78ec3010a98cc963ba41d5144a36a9e4f6230800ef689708d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building fire-safety rule for buildings within the decree's scope, which construction companies design, build or alter.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a72000f",
+      "inputSha256": "825d59960d1fe45233bf17b3977b43476a94868e725db90b89ed45812fea4df9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date is right, but the footnote cited for it (Royal Decree of 20 May 2022, art. 49) belongs to another part of the decree. The matching footnote is Royal Decree of 20 May 2022, art. 27, for annex 5/1, with the same entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22"],
+          "proposedCorrection": "Cite Royal Decree of 20 May 2022, art. 27, for annex 5/1 instead.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b7525834def6a781f70a824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2022-07-01 checked and right for the quoted wording. Not blind: the record's own limitations report an earlier review of this record. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "825d59960d1fe45233bf17b3977b43476a94868e725db90b89ed45812fea4df9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building fire-safety rule for buildings within the decree's scope, which construction companies design, build or alter.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c8e81afb-a02a-4aed-ba8d-9f7eec77a488",
+      "inputSha256": "0bf00a0297455467e00a145e0196056047d3b44e52098086410da7d94d7ff892",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2022-07-01 checked and right for the quoted wording. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0bf00a0297455467e00a145e0196056047d3b44e52098086410da7d94d7ff892",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building fire-safety rule for buildings within the decree's scope, which construction companies design, build or alter.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e523f5ba-d876-4a45-8664-0a33e3c20bae",
+      "inputSha256": "7f6f55c19c36885a2a955ea3e1efd5a0f7be20181a802ca1c5e53534c09dbde4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "9 September 2024 is the start of marker 5 of art. 8 (Act of 16 May 2024), which only concerns §§ 6/1 and 6/2 on the intelligence services; this record states nothing from those paragraphs. The paragraphs it quotes carry marker 1 (Act of 25 November 2018, art. 14), in force 23 December 2018. The date is later than necessary and the note's \"latest start date for the quoted parts\" is wrong on this point. The rule applies today either way.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Set applicationFrom to 2018-12-23 with evidence e6.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82254d01597b7b72bd945013",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ba614e5fb72acf6a03e0022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-454c1ec471d505503a300a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7abdda0a01e8590ba4d95d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Own entry-into-force clauses of the Acts of 25 April 2007, 25 November 2018 and 16 May 2024 (not archived); dates rest on the Justel markers."
+      ],
+      "notes": "Start date 2024-09-09 is later than necessary; see f1. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7f6f55c19c36885a2a955ea3e1efd5a0f7be20181a802ca1c5e53534c09dbde4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addresses recognised electronic-identification providers, not construction companies. Kept as context for sign-in services that a company may use.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e5847c6e-4c02-4fb3-ad0b-2eeca2d0accd",
+      "inputSha256": "391ec9608724d0df7f0cdc2ac0594df2e353b3e312a2d1cd87954743039e793e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date is right, but the footnote cited for it (Royal Decree of 20 May 2022, art. 53, for annex 7 chapter 5) belongs to another part of the decree. The matching footnote is Royal Decree of 20 May 2022, art. 51, for annex 7 chapter 3, with the same entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Cite Royal Decree of 20 May 2022, art. 51, for annex 7 chapter 3 instead.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50da9d75fd857cc05738c05e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f34daf29b79eeea15044877",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0fa5eed8ce0646df3db43c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db365f71a2b12d78682f68e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2022-07-01 checked and right for the quoted wording. Not blind: the record's own limitations report an earlier review of this record. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "391ec9608724d0df7f0cdc2ac0594df2e353b3e312a2d1cd87954743039e793e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building fire-safety rule for buildings within the decree's scope, which construction companies design, build or alter.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e6e17ae8-9482-4c63-80e8-0e61a460d88e",
+      "inputSha256": "6e260c65054a16fc0a858b6093a5004a6833d78678b59aeb6ded58aa7fd818d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2022-07-01 checked and right for the quoted wording. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6e260c65054a16fc0a858b6093a5004a6833d78678b59aeb6ded58aa7fd818d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building fire-safety rule for buildings within the decree's scope, which construction companies design, build or alter.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ed1c9b85-b13e-49f1-bfdc-9b9409afd755",
+      "inputSha256": "d7a0f28503650aaa4d180f7cb5484eb503633bfecb75f8e23c3e76cc9dd01247",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f924bced091e0bb5ced1ae54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a32ba4b89e327101300a253",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Own entry-into-force clauses of the Acts of 11 December 2016, 12 June 2020 and 19 June 2022 (not archived); dates rest on the Justel markers and publication dates."
+      ],
+      "notes": "Start date 2022-07-11 checked and right for the quoted wording. A pwclegal.be article also gives 11 July 2022 as publication and entry into force of the Act of 19 June 2022. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {
+        "lk-09e45f38-5ec7-4b2d-b7a2-6bb945fb2a10": "aec8a89b07d14b99b3e8573bf8af7b1d450df504fc3e518e821c29c92f178e77"
+      },
+      "attestation": {
+        "propositionSha256": "d7a0f28503650aaa4d180f7cb5484eb503633bfecb75f8e23c3e76cc9dd01247",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limited: concerns only employers established abroad that post drivers for third-party road transport in Belgium. It matters to construction companies that hire such hauliers or belong to such a group; own-account transport is outside the definition of art. 2, 5°.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+      "inputSha256": "f6297eb00237e301cd6de271bb124a4b849aa8ed0e94e784a9c323dd0621ad9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date is right, but the footnote cited for it (Royal Decree of 7 December 2016, art. 93, for annex 7) belongs to another part of the decree. The matching footnote is Royal Decree of 7 December 2016, art. 91, for annex 6 (p-d49c680e04eff7146a085b71), with the same entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Cite Royal Decree of 7 December 2016, art. 91, for annex 6 (p-d49c680e04eff7146a085b71) instead.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2017-04-01 checked and right for the quoted wording. The timing says that points 1.2 to 8.3 of annex 6 were replaced in 2017; the archived marker shows this with certainty only for point 1.2, because a stray closing bracket follows point 8.3. Not blind: the record's own limitations report an earlier review of this record. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f6297eb00237e301cd6de271bb124a4b849aa8ed0e94e784a9c323dd0621ad9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limited: addresses the operator of an industrial building within annex 6, which can be a construction company with its own hall or workshop.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f77164ce-01a4-4c8a-b8c7-1229f386296f",
+      "inputSha256": "100c8673b51f9548351ed2138e659bbb80fdab1c71a498dbd9462f8873c42fd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-023be845464bc5a72615278a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0ee9b76d7ce79af5da1b7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e0a93c2735a945a8df770a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 21 December 2018 (own entry-into-force clause, not archived)."
+      ],
+      "notes": "Start date 2019-01-01 checked and right for the quoted wording. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "100c8673b51f9548351ed2138e659bbb80fdab1c71a498dbd9462f8873c42fd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3 names construction activities as a risk sector for posted self-employed persons.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441ba",
+      "inputSha256": "e5535d20c51206692a54d493480a75a4b0cee473ce93f580b2cb40057dcc4cd1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date is right, but the footnote cited for it (Royal Decree of 20 May 2022, art. 49) belongs to another part of the decree. The matching footnote is Royal Decree of 20 May 2022, art. 27, for annex 5/1, with the same entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Cite Royal Decree of 20 May 2022, art. 27, for annex 5/1 instead.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d947975155735b1b0def7a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f002fb0ff14e78f12f87843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7525834def6a781f70a824",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9ccac870a2f02cfa3aa0b3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2022-07-01 checked and right for the quoted wording. Not blind: the record's own limitations report an earlier review of this record. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e5535d20c51206692a54d493480a75a4b0cee473ce93f580b2cb40057dcc4cd1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building fire-safety rule for buildings within the decree's scope, which construction companies design, build or alter.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441bb",
+      "inputSha256": "01c151a77d91bc466eac52758f4309d101d765c87062b6dc2067584e8cce89c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date is right, but the footnote cited for it (Royal Decree of 7 December 2016, art. 93, for annex 7) belongs to another part of the decree. The matching footnote is Royal Decree of 7 December 2016, art. 91, for annex 6 (p-d49c680e04eff7146a085b71), with the same entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Cite Royal Decree of 7 December 2016, art. 91, for annex 6 (p-d49c680e04eff7146a085b71) instead.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb932ad25165e09fe3d178f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2017-04-01 checked and right for the quoted wording. Not blind: the record's own limitations report an earlier review of this record. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "01c151a77d91bc466eac52758f4309d101d765c87062b6dc2067584e8cce89c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building fire-safety rule for buildings within the decree's scope, which construction companies design, build or alter.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441bc",
+      "inputSha256": "edac576185474d5b65af14ecb24653b3074de737d15878c290a4597408e636c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date is right, but the footnote cited for it (Royal Decree of 7 December 2016, art. 93, for annex 7) belongs to another part of the decree. The matching footnote is Royal Decree of 7 December 2016, art. 91, for annex 6 (p-d49c680e04eff7146a085b71), with the same entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Cite Royal Decree of 7 December 2016, art. 91, for annex 6 (p-d49c680e04eff7146a085b71) instead.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2017-04-01 checked and right for the quoted wording. Not blind: the record's own limitations report an earlier review of this record. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "edac576185474d5b65af14ecb24653b3074de737d15878c290a4597408e636c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building fire-safety rule for buildings within the decree's scope, which construction companies design, build or alter.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441bd",
+      "inputSha256": "de6690fd3df3009c57744e3d3784117f22767bacfe164f312d44d9181d922298",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date is right, but the footnote cited for it (Royal Decree of 7 December 2016, art. 93, for annex 7) belongs to another part of the decree. The matching footnote is Royal Decree of 7 December 2016, art. 91, for annex 6 (p-d49c680e04eff7146a085b71), with the same entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Cite Royal Decree of 7 December 2016, art. 91, for annex 6 (p-d49c680e04eff7146a085b71) instead.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2017-04-01 checked and right for the quoted wording. Not blind: the record's own limitations report an earlier review of this record. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "de6690fd3df3009c57744e3d3784117f22767bacfe164f312d44d9181d922298",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building fire-safety rule for buildings within the decree's scope, which construction companies design, build or alter.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f9d8ee39-e608-4512-9bfe-f4fab9f8ee22",
+      "inputSha256": "c751f717edfc1413e35b6318d973b7bcae538958254ddb2f191685054ddc24a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a32ba4b89e327101300a253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f924bced091e0bb5ced1ae54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c695a281b5785ca6d174432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a16b264f5dc946b5dc2e8a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f249017e6f302403c854b228",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-963fa7e66d09dced1b8bf5f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Own entry-into-force clauses of the Acts of 11 December 2016, 12 June 2020 and 19 June 2022 (not archived); dates rest on the Justel markers and publication dates."
+      ],
+      "notes": "Start date 2022-07-11 checked and right for the quoted wording. A pwclegal.be article also gives 11 July 2022 as publication and entry into force of the Act of 19 June 2022. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {
+        "lk-09e45f38-5ec7-4b2d-b7a2-6bb945fb2a10": "aec8a89b07d14b99b3e8573bf8af7b1d450df504fc3e518e821c29c92f178e77"
+      },
+      "attestation": {
+        "propositionSha256": "c751f717edfc1413e35b6318d973b7bcae538958254ddb2f191685054ddc24a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limited: concerns only employers established abroad that post drivers for third-party road transport in Belgium. It matters to construction companies that hire such hauliers or belong to such a group; own-account transport is outside the definition of art. 2, 5°.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f9ecfc32-820f-4c1c-9d68-bd4a3992f22f",
+      "inputSha256": "d8c09d455f31ea2fe616a051e02dc9e7e13936c7eb9b87420c6fb64b9edba839",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dda0818effcc4db74f98263e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a84f88bcc03e22ab6639b672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcbe3bad8953a363be502f44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Own entry-into-force clauses of the Acts of 25 April 2007, 25 November 2018 and 16 May 2024 (not archived); dates rest on the Justel markers."
+      ],
+      "notes": "Start date 2007-05-18 checked and right for the quoted wording. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d8c09d455f31ea2fe616a051e02dc9e7e13936c7eb9b87420c6fb64b9edba839",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limited and indirect: a general rule on National Register data, not specific to construction. It matters only where a company handles changes to or proof of a person's register data.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fafd84eb-d939-435e-84af-d1551e2fb517",
+      "inputSha256": "cdd6ad7fa5c06cdd386357a2c96053c6de16950f00e73f437322cfe6c6138440",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says that the archived copy has no royal decree making the CAO generally binding and that this was not verified. The Royal Decree of 25 December 2023 (Belgian Official Gazette 23 January 2024) is now archived as pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25. The start date is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the stale limitation with a reference to the archived royal decree of 25 December 2023.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a3a71b513e730ef08f43759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ddbc5d0e4d0221750d8750",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2023-07-01 checked and right for the quoted wording. Not blind: the record's own limitations report an earlier review of this record. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cdd6ad7fa5c06cdd386357a2c96053c6de16950f00e73f437322cfe6c6138440",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Collective agreement of Joint Committee 124 (construction), declared generally binding by the Royal Decree of 25 December 2023; for employers of students working on Saturday.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-fc0e8306-6b5a-489c-b8ba-42a417f410fa",
+      "inputSha256": "5a236640fce233cd47b24a79b308fae244cd47ba86fe5be226a3d7a5ef0b65b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "explanation": "The date is right, but the footnote cited for it (Royal Decree of 20 May 2022, art. 53, for annex 7 chapter 5) belongs to another part of the decree. The matching footnote is Royal Decree of 20 May 2022, art. 52, for annex 7 chapter 4, with the same entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Cite Royal Decree of 20 May 2022, art. 52, for annex 7 chapter 4 instead.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text and transitional clauses of the amending Royal Decrees of 12 July 2012, 7 December 2016 and 20 May 2022 (not archived); only the archived consolidated text and the official coordinated versions of 2016 and 2022 (buildwise.be) were checked."
+      ],
+      "notes": "Start date 2022-07-01 checked and right for the quoted wording. Live Justel pages could not be read (automated-access check), so amendments after the archive date are unchecked. OPEN_ENDED is fair on the archived text.",
+      "dependencyDigests": {
+        "lk-0d3844cb-7bf3-4bf3-8789-aab06356aa06": "44a45c3615c014e8a02ff1f663c6c0f863a6dbe931796e291a96b99a6f90666a"
+      },
+      "attestation": {
+        "propositionSha256": "5a236640fce233cd47b24a79b308fae244cd47ba86fe5be226a3d7a5ef0b65b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limited: addresses the manager of a building without workplaces, so it matters to a construction company only as manager or when handing over such a building.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.6,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    },
+    {
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "sourceSha256": "583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa"
+    },
+    {
+      "sourceId": "national-register-act-1983",
+      "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-working-time-organisation",
+      "sourceSha256": "f1c249e2604b10a84b2b43a38c0c4c4ccbb23239ebc1b899b98749da3f5765d6"
+    },
+    {
+      "sourceId": "pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25",
+      "sourceSha256": "7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80"
+    },
+    {
+      "sourceId": "posting-act-2002",
+      "sourceSha256": "9666986e4942dc6b37413d7a2aa4fd0564f64fe41406fd324f300218125840f5"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ]
+}
