@@ -2774,6 +2774,111 @@ export const pagesFr: PageMessages = {
   'workers.eraseConfirm': 'Effacer définitivement',
   'workers.erased': 'Effacé',
   'workers.eraseDone': 'Effacé. La fiche s’appelle maintenant {label}.',
+  'ninePoints.title': 'Indépendant dans votre équipe : les neuf critères',
+  'ninePoints.link': 'Indépendant ? Les neuf critères',
+  'ninePoints.linkFor': 'Indépendant ? Les neuf critères pour {name}',
+  'ninePoints.notFound':
+    'Cette page concerne uniquement une personne enregistrée auprès d’une autre entreprise, pas vos propres travailleurs ni les intérimaires.',
+  'ninePoints.intro':
+    'Dans la construction, la loi présume un contrat de travail lorsqu’au moins cinq critères sur neuf sont remplis. Répondez-y avec la personne, puis adaptez la collaboration ou demandez conseil.',
+  'ninePoints.notStored':
+    'Flie n’enregistre pas les réponses. Elles disparaissent quand vous quittez cette page : imprimez d’abord la fiche.',
+  'ninePoints.first': 'D’abord quatre questions',
+  'ninePoints.through': 'Comment cette personne travaille-t-elle pour {company} ?',
+  'ninePoints.through.self': 'Comme indépendant, en son nom propre',
+  'ninePoints.through.company': 'Comme indépendant, via sa propre société',
+  'ninePoints.through.employee': 'Comme salarié de cette entreprise',
+  'ninePoints.first.ownEmployee':
+    'La personne est-elle aussi votre salariée, pour un travail similaire ?',
+  'ninePoints.first.family':
+    'La personne est-elle parente ou alliée jusqu’au troisième degré, ou cohabitante légale, avec vous ou avec qui détient plus de la moitié des parts ?',
+  'ninePoints.first.sector':
+    'S’agit-il de travaux à un bâtiment ou un terrain relevant de la commission paritaire 124, 126, 111 ou 149.01 ?',
+  'ninePoints.start': 'Collaboration depuis le',
+  'ninePoints.startHint': 'Repris de Flie. Modifiez-le si la collaboration a commencé plus tôt.',
+  'ninePoints.points': 'Les neuf critères',
+  'ninePoints.pointsHint':
+    '« Oui » indique toujours un contrat de travail. Les critères a, b et c sont posés deux fois, car la commission officielle les a lus des deux façons. Choisissez « inconnu » plutôt que de deviner.',
+  'ninePoints.answer.yes': 'oui',
+  'ninePoints.answer.no': 'non',
+  'ninePoints.answer.unknown': 'inconnu',
+  'ninePoints.q.aCompany':
+    'Dans votre entreprise : la personne ne supporte-t-elle aucun risque financier ou économique, par exemple pas d’investissement substantiel propre ou pas de participation aux bénéfices et pertes ?',
+  'ninePoints.q.aPerson':
+    'Dans la propre affaire de la personne : ne supporte-t-elle aucun risque de ce type, par exemple aucune responsabilité pour le travail livré ?',
+  'ninePoints.q.bCompany':
+    'Dans votre entreprise : la personne n’a-t-elle aucun pouvoir de décision sur les moyens financiers ?',
+  'ninePoints.q.bPerson':
+    'Dans la propre affaire de la personne : n’a-t-elle aucun pouvoir de décision sur les moyens financiers ?',
+  'ninePoints.q.cCompany':
+    'Dans votre entreprise : la personne n’a-t-elle aucun pouvoir de décision sur les achats et les prix, ou aucune liberté de chercher des clients et de conclure des contrats ?',
+  'ninePoints.q.cPerson':
+    'Dans la propre affaire de la personne : n’a-t-elle aucun pouvoir de décision sur les achats et les prix, ou aucune liberté de chercher des clients et de conclure des contrats ?',
+  'ninePoints.q.d':
+    'Une rémunération fixe est-elle garantie, quels que soient les résultats ou l’ampleur du travail ? Ne comptez pas les avances fixes pour les matériaux.',
+  'ninePoints.q.e':
+    'La personne ne peut-elle ni engager du personnel ni se faire remplacer pour ce travail ?',
+  'ninePoints.q.f':
+    'La personne ne se présente-t-elle pas comme une entreprise, par exemple sans logo, lettrage sur une camionnette ou publicité ?',
+  'ninePoints.q.gFact': 'La moitié ou plus des chantiers de la personne viennent-ils de vous ?',
+  'ninePoints.q.gFreedom': 'La personne n’est-elle pas libre de travailler pour d’autres ?',
+  'ninePoints.q.h':
+    'La personne travaille-t-elle avec des véhicules, du matériel ou des outils dont elle n’est ni propriétaire ni locataire, ou dans un entrepôt ou atelier de ce type ?',
+  'ninePoints.q.i': 'La personne ne travaille-t-elle pas de façon indépendante de vos équipes ?',
+  'ninePoints.rentedLegend':
+    'Cochez ce que la personne vous loue. Le reste est indiqué comme prêté.',
+  'ninePoints.sheet': 'Les neuf critères de l’arrêté royal du 7 juin 2013',
+  'ninePoints.filledIn': 'Complété le {date}',
+  'ninePoints.notTheQuestion': 'Les neuf critères ne sont pas la question ici.',
+  'ninePoints.reason.employee':
+    'Cette personne est salariée d’une autre entreprise : il n’y a donc pas de fiche à compléter. La mise à disposition de travailleurs a ses propres règles : demandez conseil.',
+  'ninePoints.reason.ownEmployee':
+    'Un travail complémentaire similaire pour le même employeur est réputé effectué sous contrat de travail, sans preuve contraire possible (loi relative aux contrats de travail, art. 5bis).',
+  'ninePoints.reason.family':
+    'La présomption ne vise pas la famille (loi-programme (I) du 27 décembre 2006, art. 337/1, § 3). Les critères généraux restent d’application : ce qui a été convenu, la liberté d’organiser le temps et le travail, et la possibilité d’un contrôle hiérarchique (art. 333).',
+  'ninePoints.reason.sector':
+    'Ces neuf critères ne valent que pour les travaux immobiliers relevant de ces quatre commissions paritaires. Pour d’autres travaux immobiliers, la loi-programme (I) du 27 décembre 2006 prévoit neuf critères généraux (art. 337/2) ; pour le reste, ses critères généraux s’appliquent (art. 333). Demandez conseil.',
+  'ninePoints.firstOpen':
+    'Les quatre premières questions n’ont pas toutes une réponse. Les neuf critères ne s’appliquent peut-être pas.',
+  'ninePoints.throughCompany':
+    'Entre deux sociétés, il n’y a en principe pas de contrat de travail, mais la commission regarde au-delà de la société s’il s’agit en réalité du travail de cette seule personne. Une société unipersonnelle ne protège pas.',
+  'ninePoints.point': 'Critère',
+  'ninePoints.answer': 'Réponse',
+  'ninePoints.count': 'Le décompte',
+  'ninePoints.readCompany': 'a, b et c pour votre entreprise',
+  'ninePoints.readPerson': 'a, b et c pour sa propre affaire',
+  'ninePoints.read.gFact': 'g comme part des chantiers',
+  'ninePoints.read.gFreedom': 'g comme liberté de travailler pour d’autres',
+  'ninePoints.counted': 'oui {yes}, non {no}, inconnu {open}.',
+  'ninePoints.presumption.employment': 'Cinq oui ou plus : la loi présume un contrat de travail.',
+  'ninePoints.presumption.selfEmployed':
+    'Cinq non ou plus : la loi présume un contrat d’indépendant.',
+  'ninePoints.presumption.neither':
+    'Moins de cinq de chaque côté : aucune des deux présomptions n’est établie.',
+  'ninePoints.differs':
+    'Les façons de lire donnent des résultats différents. On ne sait pas laquelle un tribunal suivrait.',
+  'ninePoints.rebut':
+    'Chaque présomption peut être renversée par la façon dont le travail se déroule réellement. Ce décompte n’est pas une constatation.',
+  'ninePoints.facts': 'Ce que Flie sait pour les critères g, h et i',
+  'ninePoints.factDays': 'g) Jours planifiés chez vous du {from} au {to} : {count}.',
+  'ninePoints.factDaysLimit': 'Flie ne connaît pas les autres travaux de la personne.',
+  'ninePoints.factLent': 'h) Prêté par vous : {name}.',
+  'ninePoints.factRented': 'h) Loué chez vous : {name}.',
+  'ninePoints.factNothingLent':
+    'h) Flie n’a aucun véhicule ni objet à vous chez cette personne pour cette période.',
+  'ninePoints.factItemsOff':
+    'h) La liste des objets remis est désactivée : Flie n’a regardé que les véhicules.',
+  'ninePoints.factCrew':
+    'i) Jours planifiés sur le même chantier que vos propres travailleurs : {count} sur {total}.',
+  'ninePoints.unread': 'N’a pas pu être lu : {parts}.',
+  'ninePoints.commission': 'Demander à la commission officielle',
+  'ninePoints.commissionUntil': 'Commission : jusqu’au {date} inclus.',
+  'ninePoints.commissionPassed': 'Commission : l’année suivant le début s’est terminée le {date}.',
+  'ninePoints.commissionText':
+    'Vous ou la personne pouvez saisir la commission des relations de travail avant le début, dans l’année qui suit, ou dans l’année d’un nouvel élément justifiant un réexamen. La loi ne dit pas comment compter le dernier jour : Flie indique le plus tôt. Ce n’est pas possible tant qu’une enquête est ouverte, ni dès qu’un tribunal du travail est saisi.',
+  'ninePoints.inspector': 'Un inspecteur peut demander cette fiche, même sur papier.',
+  'ninePoints.source':
+    'Loi-programme (I) du 27 décembre 2006, art. 333 à 338, et arrêté royal du 7 juin 2013. Pas un avis juridique ; aucun juriste n’a vérifié cette fiche.',
   'leaving.title': 'Quand un travailleur part',
   'leaving.link': 'Départ : dates et points ouverts',
   'leaving.linkFor': 'Départ : dates et points ouverts pour {name}',

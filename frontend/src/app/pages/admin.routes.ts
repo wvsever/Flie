@@ -15,6 +15,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'workers/leaving/:id',
     loadComponent: () => import('./worker-leaving').then((m) => m.WorkerLeaving),
   },
+  // The nine points for a self-employed person in the crew (BC85, ADR 0160).
+  {
+    path: 'workers/nine-points/:id',
+    loadComponent: () => import('./nine-points').then((m) => m.NinePoints),
+  },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
   // Part-time workers: notice and deviations, a company choice (BC55, ADR 0124).

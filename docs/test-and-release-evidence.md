@@ -125,3 +125,4 @@
 | [EV-bd882264-a956-4a69-be4f-8a5f755a39c0](evidence/ev-bd882264-a956-4a69-be4f-8a5f755a39c0.md#ev-bd882264-a956-4a69-be4f-8a5f755a39c0) | Leave, trainings, apprentices and the sick-pay list (BC71, BC74, BC75, BC50) |
 | [EV-4f425e9f-982b-41b8-bf48-15cf6ebc1193](evidence/ev-4f425e9f-982b-41b8-bf48-15cf6ebc1193.md#ev-4f425e9f-982b-41b8-bf48-15cf6ebc1193) | Encrypted lists about flexi-jobs, students and written requests (BC89, BC90, BC91) |
 | [EV-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980](evidence/ev-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980.md#ev-5d0c7f3a-6a41-4f0e-9c55-2b7e84d1a980) | Facilities, pollution, signs and pumping on a site (BC80, BC84, BC87, BC88) |
+| [EV-883223f4-18fc-4ac1-843e-b81e50b34797](evidence/ev-883223f4-18fc-4ac1-843e-b81e50b34797.md#ev-883223f4-18fc-4ac1-843e-b81e50b34797) | The nine points for a self-employed person (BC85) |

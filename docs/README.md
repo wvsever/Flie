@@ -160,6 +160,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Advance on a public contract decision | [docs/adr/0157-public-contract-advance.md](adr/0157-public-contract-advance.md) |
 | Claims on a payment decision | [docs/adr/0158-claims-on-a-payment.md](adr/0158-claims-on-a-payment.md) |
 | Visits by an inspectorate decision | [docs/adr/0159-inspection-visits.md](adr/0159-inspection-visits.md) |
+| Nine points for a self-employed person decision | [docs/adr/0160-nine-points-sheet.md](adr/0160-nine-points-sheet.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

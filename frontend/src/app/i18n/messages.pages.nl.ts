@@ -2747,6 +2747,111 @@ export const pagesNl: PageMessages = {
   'workers.eraseConfirm': 'Definitief wissen',
   'workers.erased': 'Gewist',
   'workers.eraseDone': 'Gewist. Het record heet nu {label}.',
+  'ninePoints.title': 'Zelfstandige in je ploeg: de negen punten',
+  'ninePoints.link': 'Zelfstandige? De negen punten',
+  'ninePoints.linkFor': 'Zelfstandige? De negen punten voor {name}',
+  'ninePoints.notFound':
+    'Deze pagina is alleen voor iemand die bij een ander bedrijf geregistreerd staat, niet voor werknemers van jezelf of van een uitzendkantoor.',
+  'ninePoints.intro':
+    'In de bouw vermoedt de wet een arbeidsovereenkomst zodra minstens vijf van negen punten vervuld zijn. Beantwoord ze samen met de persoon, en pas daarna de samenwerking aan of vraag raad aan je adviseur.',
+  'ninePoints.notStored':
+    'Flie bewaart de antwoorden niet. Ze verdwijnen als je deze pagina verlaat, dus druk het blad eerst af.',
+  'ninePoints.first': 'Eerst vier vragen',
+  'ninePoints.through': 'Hoe werkt deze persoon voor {company}?',
+  'ninePoints.through.self': 'Als zelfstandige, in eigen naam',
+  'ninePoints.through.company': 'Als zelfstandige, via een eigen vennootschap',
+  'ninePoints.through.employee': 'Als werknemer van dat bedrijf',
+  'ninePoints.first.ownEmployee': 'Is de persoon ook je werknemer, voor gelijkaardig werk?',
+  'ninePoints.first.family':
+    'Is de persoon bloed- of aanverwant tot de derde graad, of wettelijk samenwonend, met jou of met wie meer dan de helft van de aandelen heeft?',
+  'ninePoints.first.sector':
+    'Gaat het om werk aan een gebouw of aan grond dat onder paritair comité 124, 126, 111 of 149.01 valt?',
+  'ninePoints.start': 'Samenwerking sinds',
+  'ninePoints.startHint':
+    'Overgenomen uit Flie. Pas dit aan als jullie vroeger begonnen samen te werken.',
+  'ninePoints.points': 'De negen punten',
+  'ninePoints.pointsHint':
+    '‘Ja’ wijst altijd naar een arbeidsovereenkomst. Punten a, b en c worden twee keer gevraagd, omdat de officiële commissie ze op beide manieren gelezen heeft. Kies liever ‘niet bekend’ dan te gokken.',
+  'ninePoints.answer.yes': 'ja',
+  'ninePoints.answer.no': 'nee',
+  'ninePoints.answer.unknown': 'niet bekend',
+  'ninePoints.q.aCompany':
+    'In jouw bedrijf: draagt de persoon geen financieel of economisch risico, bijvoorbeeld geen substantiële eigen investering of geen deelname in winst en verlies?',
+  'ninePoints.q.aPerson':
+    'In de eigen zaak van de persoon: draagt die geen zulk risico, bijvoorbeeld geen aansprakelijkheid voor het geleverde werk?',
+  'ninePoints.q.bCompany':
+    'In jouw bedrijf: heeft de persoon geen beslissingsmacht over de financiële middelen?',
+  'ninePoints.q.bPerson':
+    'In de eigen zaak van de persoon: heeft die geen beslissingsmacht over de financiële middelen?',
+  'ninePoints.q.cCompany':
+    'In jouw bedrijf: heeft de persoon geen beslissingsmacht over aankopen en prijzen, of geen vrijheid om klanten te zoeken en contracten te sluiten?',
+  'ninePoints.q.cPerson':
+    'In de eigen zaak van de persoon: heeft die geen beslissingsmacht over aankopen en prijzen, of geen vrijheid om klanten te zoeken en contracten te sluiten?',
+  'ninePoints.q.d':
+    'Is een vaste vergoeding gegarandeerd, los van de resultaten of de omvang van het werk? Vaste voorschotten voor materiaal tellen niet mee.',
+  'ninePoints.q.e':
+    'Kan de persoon voor dit werk geen personeel aanwerven of zich niet laten vervangen?',
+  'ninePoints.q.f':
+    'Treedt de persoon niet naar buiten als onderneming, bijvoorbeeld zonder logo, belettering op een bestelwagen of reclame?',
+  'ninePoints.q.gFact': 'Komt de helft of meer van de opdrachten van de persoon van jou?',
+  'ninePoints.q.gFreedom': 'Mag de persoon niet vrij voor anderen werken?',
+  'ninePoints.q.h':
+    'Werkt de persoon met voertuigen, materieel of gereedschap die niet van hem of haar zijn en ook niet gehuurd, of in zo’n opslag- of werkplaats?',
+  'ninePoints.q.i': 'Werkt de persoon niet onafhankelijk van je ploegen?',
+  'ninePoints.rentedLegend':
+    'Vink aan wat de persoon van je huurt. De rest staat op het blad als uitgeleend.',
+  'ninePoints.sheet': 'De negen punten van het koninklijk besluit van 7 juni 2013',
+  'ninePoints.filledIn': 'Ingevuld op {date}',
+  'ninePoints.notTheQuestion': 'De negen punten zijn hier niet de vraag.',
+  'ninePoints.reason.employee':
+    'Deze persoon is werknemer van een ander bedrijf, dus er is geen blad om in te vullen. Voor het uitlenen van werknemers gelden andere regels: vraag raad aan je adviseur.',
+  'ninePoints.reason.ownEmployee':
+    'Gelijkaardig bijkomend werk voor dezelfde werkgever geldt als werk onder een arbeidsovereenkomst, en tegenbewijs is niet mogelijk (Arbeidsovereenkomstenwet, art. 5bis).',
+  'ninePoints.reason.family':
+    'Het vermoeden geldt niet voor familie (Programmawet (I) van 27 december 2006, art. 337/1, § 3). De algemene criteria blijven gelden: wat is afgesproken, de vrijheid om de tijd en het werk te organiseren, en of je controle hebt zoals een werkgever (art. 333).',
+  'ninePoints.reason.sector':
+    'Deze negen punten gelden alleen voor werk aan gebouwen en grond onder die vier paritaire comités. Voor ander werk aan gebouwen en grond staan negen algemene punten in de Programmawet (I) van 27 december 2006 (art. 337/2); voor de rest tellen de algemene criteria (art. 333). Vraag raad aan je adviseur.',
+  'ninePoints.firstOpen':
+    'Niet alle vier de eerste vragen zijn beantwoord. Misschien gelden de negen punten niet.',
+  'ninePoints.throughCompany':
+    'Tussen twee vennootschappen is er in principe geen arbeidsovereenkomst, maar de commissie kijkt door de vennootschap heen als het eigenlijk om het werk van deze ene persoon gaat. Een eenpersoonsvennootschap beschermt niet.',
+  'ninePoints.point': 'Punt',
+  'ninePoints.answer': 'Antwoord',
+  'ninePoints.count': 'De telling',
+  'ninePoints.readCompany': 'a, b en c voor jouw bedrijf',
+  'ninePoints.readPerson': 'a, b en c voor de eigen zaak',
+  'ninePoints.read.gFact': 'g als aandeel van de opdrachten',
+  'ninePoints.read.gFreedom': 'g als vrijheid om voor anderen te werken',
+  'ninePoints.counted': 'ja {yes}, nee {no}, niet bekend {open}.',
+  'ninePoints.presumption.employment': 'Vijf of meer ja: de wet vermoedt een arbeidsovereenkomst.',
+  'ninePoints.presumption.selfEmployed':
+    'Vijf of meer nee: de wet vermoedt een zelfstandigenovereenkomst.',
+  'ninePoints.presumption.neither':
+    'Minder dan vijf aan elke kant: geen van beide vermoedens is aangetoond.',
+  'ninePoints.differs':
+    'De leeswijzen geven een verschillend resultaat. Welke een rechter volgt, is niet bekend.',
+  'ninePoints.rebut':
+    'Elk vermoeden kan weerlegd worden door hoe er echt gewerkt wordt. Deze telling is geen vaststelling.',
+  'ninePoints.facts': 'Wat Flie weet bij punten g, h en i',
+  'ninePoints.factDays': 'g) Dagen bij jou gepland van {from} tot en met {to}: {count}.',
+  'ninePoints.factDaysLimit': 'Flie kent het andere werk van de persoon niet.',
+  'ninePoints.factLent': 'h) Door jou uitgeleend: {name}.',
+  'ninePoints.factRented': 'h) Van jou gehuurd: {name}.',
+  'ninePoints.factNothingLent':
+    'h) Flie kent geen voertuig of materiaal van jou bij deze persoon in die periode.',
+  'ninePoints.factItemsOff':
+    'h) De lijst met uitgereikt materiaal staat uit, dus Flie keek alleen naar voertuigen.',
+  'ninePoints.factCrew':
+    'i) Dagen gepland op dezelfde werf als je eigen werknemers: {count} van {total}.',
+  'ninePoints.unread': 'Kon niet gelezen worden: {parts}.',
+  'ninePoints.commission': 'Vraag aan de officiële commissie',
+  'ninePoints.commissionUntil': 'Commissie: tot en met {date}.',
+  'ninePoints.commissionPassed': 'Commissie: het jaar na de start eindigde op {date}.',
+  'ninePoints.commissionText':
+    'Jij of de persoon kan de commissie voor de arbeidsrelaties iets vragen vóór de start, binnen een jaar erna, of binnen een jaar na een nieuw element dat reden geeft om opnieuw te kijken. De wet zegt niet hoe de laatste dag geteld wordt, dus toont Flie de vroegste. Het kan niet zolang een onderzoek loopt, of zodra de zaak bij een arbeidsrechtbank ligt.',
+  'ninePoints.inspector': 'Een inspecteur mag dit blad opvragen, ook op papier.',
+  'ninePoints.source':
+    'Programmawet (I) van 27 december 2006, art. 333 tot 338, en koninklijk besluit van 7 juni 2013. Geen juridisch advies; geen jurist heeft dit blad nagekeken.',
   'leaving.title': 'Als een werknemer vertrekt',
   'leaving.link': 'Vertrek: data en open punten',
   'leaving.linkFor': 'Vertrek: data en open punten voor {name}',

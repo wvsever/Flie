@@ -2693,6 +2693,105 @@ export const pagesEn = {
   'workers.eraseConfirm': 'Erase permanently',
   'workers.erased': 'Erased',
   'workers.eraseDone': 'Erased. The record is now {label}.',
+  'ninePoints.title': 'Self-employed in your crew: the nine points',
+  'ninePoints.link': 'Self-employed? The nine points',
+  'ninePoints.linkFor': 'Self-employed? The nine points for {name}',
+  'ninePoints.notFound':
+    'This page is only for someone recorded with another company, not for your own or an agency’s workers.',
+  'ninePoints.intro':
+    'In construction the law presumes an employment contract when at least five of nine points are met. Answer them together with the person, then change how you work together or ask your adviser.',
+  'ninePoints.notStored':
+    'Flie does not store the answers. They are gone when you leave this page, so print the sheet first.',
+  'ninePoints.first': 'First four questions',
+  'ninePoints.through': 'How does this person work for {company}?',
+  'ninePoints.through.self': 'As self-employed, in their own name',
+  'ninePoints.through.company': 'Self-employed, through their own company',
+  'ninePoints.through.employee': 'As an employee of that company',
+  'ninePoints.first.ownEmployee': 'Is the person also your employee, for similar work?',
+  'ninePoints.first.family':
+    'Is the person family up to the third degree, by blood or marriage, or a legal cohabitant, of you or of whoever holds more than half of the shares?',
+  'ninePoints.first.sector':
+    'Is it work on a building or on land that falls under joint committee 124, 126, 111 or 149.01?',
+  'ninePoints.start': 'Working together since',
+  'ninePoints.startHint': 'Taken from Flie. Change it if you started working together earlier.',
+  'ninePoints.points': 'The nine points',
+  'ninePoints.pointsHint':
+    '“Yes” always points to an employment contract. Points a, b and c are asked twice, because the official commission has read them both ways. Choose “not known” rather than guessing.',
+  'ninePoints.answer.yes': 'yes',
+  'ninePoints.answer.no': 'no',
+  'ninePoints.answer.unknown': 'not known',
+  'ninePoints.q.aCompany':
+    'In your company: does the person carry no financial or economic risk, such as no substantial investment of their own or no share in profit and loss?',
+  'ninePoints.q.aPerson':
+    'In the person’s own business: do they carry no such risk, for example no liability for the work they deliver?',
+  'ninePoints.q.bCompany': 'In your company: does the person have no say over the money?',
+  'ninePoints.q.bPerson': 'In the person’s own business: do they have no say over the money?',
+  'ninePoints.q.cCompany':
+    'In your company: does the person have no say over purchases and prices, or no freedom to find customers and agree contracts?',
+  'ninePoints.q.cPerson':
+    'In the person’s own business: do they have no say over purchases and prices, or no freedom to find customers and agree contracts?',
+  'ninePoints.q.d':
+    'Is a fixed payment guaranteed, whatever the results or the amount of work done? Leave out fixed advances for materials.',
+  'ninePoints.q.e': 'Can the person not hire staff or send a replacement for this work?',
+  'ninePoints.q.f':
+    'Does the person not present themselves as a business, for example no logo, lettering on a van or advertising?',
+  'ninePoints.q.gFact': 'Do half or more of the person’s jobs come from you?',
+  'ninePoints.q.gFreedom': 'Is the person not free to work for others?',
+  'ninePoints.q.h':
+    'Does the person work with vehicles, equipment or tools they do not own or rent, or in a store or workshop they do not own or rent?',
+  'ninePoints.q.i': 'Does the person not work independently of your crews?',
+  'ninePoints.rentedLegend': 'Tick what the person rents from you. The rest is shown as lent.',
+  'ninePoints.sheet': 'The nine points of the royal decree of 7 June 2013',
+  'ninePoints.filledIn': 'Filled in on {date}',
+  'ninePoints.notTheQuestion': 'The nine points are not the question here.',
+  'ninePoints.reason.employee':
+    'This person is an employee of another company, so there is no sheet to fill in. Lending workers has its own rules: ask your adviser.',
+  'ninePoints.reason.ownEmployee':
+    'Similar extra work for the same employer counts as work under an employment contract, and no proof to the contrary is allowed (Employment Contracts Act, art. 5bis).',
+  'ninePoints.reason.family':
+    'The presumption does not cover family (Programme Act (I) of 27 December 2006, art. 337/1, § 3). The general criteria still apply: what was agreed, the freedom to organise the time and the work, and whether you can control it as an employer does (art. 333).',
+  'ninePoints.reason.sector':
+    'These nine points are only for work on buildings and land under those four joint committees. Other work on buildings and land has nine general points in the Programme Act (I) of 27 December 2006 (art. 337/2); for the rest its general criteria count (art. 333). Ask your adviser.',
+  'ninePoints.firstOpen':
+    'Not all four first questions are answered. The nine points may not apply.',
+  'ninePoints.throughCompany':
+    'Between two companies there is in principle no employment contract, but the commission looks through the company when it is really this one person’s work. A one-person company is no protection.',
+  'ninePoints.point': 'Point',
+  'ninePoints.answer': 'Answer',
+  'ninePoints.count': 'The count',
+  'ninePoints.readCompany': 'a, b and c for your company',
+  'ninePoints.readPerson': 'a, b and c for their own business',
+  'ninePoints.read.gFact': 'g as a share of the jobs',
+  'ninePoints.read.gFreedom': 'g as freedom to work for others',
+  'ninePoints.counted': 'yes {yes}, no {no}, not known {open}.',
+  'ninePoints.presumption.employment': 'Five or more yes: the law presumes an employment contract.',
+  'ninePoints.presumption.selfEmployed':
+    'Five or more no: the law presumes a self-employed agreement.',
+  'ninePoints.presumption.neither': 'Fewer than five on either side: neither presumption is shown.',
+  'ninePoints.differs':
+    'The ways of reading give different results. Which one a court follows is not known.',
+  'ninePoints.rebut':
+    'Either presumption can be overturned by how the work is really done. This count is not a finding.',
+  'ninePoints.facts': 'What Flie knows beside points g, h and i',
+  'ninePoints.factDays': 'g) Days planned with you from {from} to {to}: {count}.',
+  'ninePoints.factDaysLimit': 'Flie does not know the person’s other work.',
+  'ninePoints.factLent': 'h) Lent by you: {name}.',
+  'ninePoints.factRented': 'h) Rented from you: {name}.',
+  'ninePoints.factNothingLent':
+    'h) Flie holds no vehicle or item of yours with this person in that period.',
+  'ninePoints.factItemsOff':
+    'h) The list of things handed to workers is off, so Flie only looked at vehicles.',
+  'ninePoints.factCrew':
+    'i) Days planned at the same site as your own workers: {count} of {total}.',
+  'ninePoints.unread': 'Could not be read: {parts}.',
+  'ninePoints.commission': 'Asking the official commission',
+  'ninePoints.commissionUntil': 'Commission: until {date}.',
+  'ninePoints.commissionPassed': 'Commission: the year after the start ended on {date}.',
+  'ninePoints.commissionText':
+    'You or the person can ask the commission on labour relations before the start, within one year of it, or within one year of a new element that is a reason to look again. The law does not say how the last day is counted, so Flie shows the earlier one. It cannot be asked while an inquiry is open, or once a labour court has the case.',
+  'ninePoints.inspector': 'An inspector may ask to see this sheet, also on paper.',
+  'ninePoints.source':
+    'Programme Act (I) of 27 December 2006, arts. 333 to 338, and royal decree of 7 June 2013. Not legal advice; no lawyer has checked this sheet.',
   'leaving.title': 'When a worker leaves',
   'leaving.link': 'Leaving: dates and loose ends',
   'leaving.linkFor': 'Leaving: dates and loose ends for {name}',
