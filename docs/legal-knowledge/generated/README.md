@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1411. Passage ranges: 174260.
+Sources: 1413. Passage ranges: 174303.
 
 ## Extraction status
 
-- EXTRACTED: 1380
+- EXTRACTED: 1382
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -1242,6 +1242,7 @@ Sources: 1411. Passage ranges: 174260.
 | [Road Traffic Act of 16 March 1968, consolidated](sources/road-traffic-act-1968.md) | VERIFIED | EXTRACTED | 224 |
 | [Ministerial decree of 7 May 1999 on signalling works and obstacles on the public road, consolidated](sources/road-works-signalling-ministerial-decree-1999.md) | VERIFIED | EXTRACTED | 39 |
 | [Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays)](sources/royal-decree-1974-04-18.md) | VERIFIED | EXTRACTED | 31 |
+| [Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays), new copy with readable characters](sources/royal-decree-1974-04-18-recopy-2026-12.md) | VERIFIED | EXTRACTED | 31 |
 | [Royal decree of 25 January 2001 on temporary or mobile construction sites, consolidated to amendments published by 14 April 2023 (prior notice, arts. 44 to 47)](sources/royal-decree-2001-01-25.md) | VERIFIED | EXTRACTED | 251 |
 | [Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the Act of 27 June 1969 (title since 2020), consolidated](sources/royal-decree-2007-12-27.md) | VERIFIED | EXTRACTED | 81 |
 | [Belgian Official Gazette of 31 December 2007, fourth edition, with the royal decree of 27 December 2007 as first published](sources/royal-decree-2007-12-27-gazette.md) | VERIFIED | EXTRACTED | 239 |
@@ -1250,6 +1251,7 @@ Sources: 1411. Passage ranges: 174260.
 | [Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel consolidated text](sources/royal-decree-2023-04-07.md) | VERIFIED | EXTRACTED | 19 |
 | [Royal decree of 17 July 2024 on paying, assigning and refunding the RSVZ withholding (arts. 53bis/1-53bis/5 RD 19 December 1967)](sources/royal-decree-2024-07-17.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025](sources/royal-decree-2025-01-07.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025, new copy with readable characters](sources/royal-decree-2025-01-07-recopy-2026-12.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014, as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 37 and 38)](sources/royal-decree-2026-09-16.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree no. 213 of 26 September 1983 on working time in companies under the Joint Committee for Construction, Justel consolidated text](sources/royal-decree-213-1983.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree no. 38 of 27 July 1967 on the social status of the self-employed, consolidated to amendments published by 1 June 2026 (arts. 15/1 and 17bis)](sources/royal-decree-38-1967.md) | VERIFIED | EXTRACTED | 272 |

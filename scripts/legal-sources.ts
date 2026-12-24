@@ -13413,6 +13413,30 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '23a7c9fdc26d3f9132b4077659c66bb58b3d1051ec4b0bceed1ab7c59b693da7',
   },
+  {
+    id: 'royal-decree-1974-04-18-recopy-2026-12',
+    title:
+      'Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays), new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1974/04/18/1974041801/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2558cf8476e0f90a74a0e55433a0134021b7842e9a88e16061d3e3f51a3971b6',
+    recopyOf: 'royal-decree-1974-04-18',
+  },
+  {
+    id: 'royal-decree-2025-01-07-recopy-2026-12',
+    title:
+      'Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025, new copy with readable characters',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/01/07/2024206073/justel',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '96dfd42772e413ab73462fd61bafec87420215df829d5719601f78e288dc6a33',
+    recopyOf: 'royal-decree-2025-01-07',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
