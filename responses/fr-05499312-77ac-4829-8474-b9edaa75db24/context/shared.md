@@ -1,0 +1,1695 @@
+# Shared legal context (navigation view)
+
+Read every proposition section and each referenced shared excerpt. Only exactly identical rendered quotations from the same source and passage IDs are shared. Original context files remain canonical; their line numbers are one-based. Excerpts and omissions are not proof of completeness. Retrieve full authoritative passages before deciding or attesting.
+
+---
+
+Canonical context: context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md
+
+# Legal context: lk-09c76cb5-897d-4e43-b1ba-32f89facfa42
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex and rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### pipelines-works-royal-decree-1988 · Art. 1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-e306bcb22b1291ec6570a257. Existing records: lk-0895bfb1-95ea-4389-a4e8-e1e1b1d957ec (definition); lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (obligation); lk-09c76cb5-897d-4e43-b1ba-32f89facfa42 (obligation); lk-414514ef-d478-4eef-a966-7e743739c36b (obligation); lk-608832f4-cb9a-47e7-88b2-d4505472b646 (prohibition); lk-7957585d-cc46-443f-9d41-b69adf656824 (prohibition).
+
+Shared excerpt S1 (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:11):
+
+> Artikel 1.[1 Voor de toepassing van dit besluit wordt verstaan onder: 1° de werken: alle werken die onder, op of boven openbaar domein of particuliere eigendommen worden uitgevoerd en vervoerinstallaties kunnen schaden, onder meer het bouwen, het afbreken, het aanleggen van draineerbuizen, het diepploegen en diepwoelen, uitgraven of uitvoeren van grondwerk op een diepte van meer dan vijftig centimeter, het aanaarden, het boren, het persen, het inheien van palen of schuttingsplanken, het opstapelen op de grond van zware voorwerpen, het wijzigen van het grondprofiel, het aanplanten of verwijderen van diepwortelende planten, mijn-, graverij- of groefwerken, het verkeer met zware werktuigen buiten de hiervoor aangelegde wegen, het gebruik van springstoffen, het ruimen van grachten; 2° de bouwheer: elke natuurlijke of rechtspersoon die beslist werken te verwezenlijken, ongeacht of die voor het ontwerp of de uitvoering van de werken een beroep doet op derden; 3° de ontwerper: elke natuurlijke persoon of rechtspersoon belast met de studie van de uit te voeren werken en het opstellen van een ontwerp; 4° de aannemer: elke natuurlijke persoon of rechtspersoon die werken uitvoert, hetzij voor eigen rekening, hetzij voor rekening van een bouwheer doch buiten een arbeidsovereenkomst; 5° de vervoerder: de houder van een vervoersvergunning; 6° de beschermde zone: de zone die de vervoerinstallaties inkadert op 15 meter aan weerszijden van hun inplanting, in voorkomend geval uitgebreid tot de zone waar de uitvoering van de werken de stabiliteit van de voormelde zone of de integriteit van de vervoerinstallaties kan schaden, uitgezonderd voor de toepassing van hoofdstuk III waar de beschermde zone 15 meter aan weerszijden van de vervoerinstallaties bedraagt, of kleinere breedte zoals overeengekomen tussen de vervoerder en de uitbater van ondergrondse bouwwerken van openbaar nut; 7° de uitbater van ondergrondse bouwwerken van openbaar nut: de uitbater van ondergrondse bouwwerken aangewend als openbare nutsvoorzieningen, die regelmatige en veelvuldige ingrepen vergen, te weten de netten van de distributiediensten van water, elektriciteit, gas, stoom, warmte en warmwater, de netten van stadsverwarming, de netten van teledistributie en telecommunicatie, de rioleringsnetten, en de netten voor vervoer van elektriciteit door middel van ondergrondse kabels; 8° het centraal meldpunt: de internettoepassing die als doel heeft iedereen die werken plant de mogelijkheid te geven zich te informeren over de aanwezigheid van vervoersinstallaties in de nabijheid van de bedoelde werken; deze toepassing mag enkel worden geëxploiteerd door rechtspersonen die hiervoor zijn aangesteld door de minister bevoegd voor Energie. Met "centraal meldpunt" wordt ook bedoeld een met het centraal meldpunt verbonden en door een bevoegde gewestelijke overheid erkende internettoepassing met gelijkaardige doelstelling; 9° de kleine geplande werken: de werken zoals die van aansluiting, onderhoud, controle, bescherming en opzoeking, waarvoor enkel uitgravingen van geringe omvang nodig zijn. Het diepwoelen, diepploegen en het ruimen van grachten zijn eveneens kleine geplande werken; 10° de herstellingswerken die spoed eisen: elke interventie als reactie op een incident dat de veiligheid van personen of goederen in het gedrang brengt, of voor het behoud van de openbare dienstverlening. Worden onder andere beschouwd als herstellingswerken die spoed eisen: het lek op een water- of gasleiding, de onderbreking van een netwerk, een elektrisch incident, het dreigend risico van een incident op een kabel of leiding, de verzakking van de wegenis; 11° het manueel werken: het werken zonder hulpmiddelen die aangedreven zijn door een externe energiebron. Het werken met een zuigwagen met een zachte kop wordt gelijkgesteld met manueel werken; 12° de technische code voor de bedrijfsvoering, het toezicht, het onderhoud en de inspecties van installaties voor het vervoer door middel van leidingen: de code zoals goedgekeurd door het ministerieel besluit van 7 juni 2017 tot goedkeuring van de Technische Code voor de bedrijfsvoering, het toezicht, het onderhoud en de inspecties van installaties voor het vervoer door middel van leidingen.]1 ---------- (1)<KB 2019-04-22/17, art. 1, 004; Inwerkingtreding : 01-07-2019> HOOFDSTUK II. - Uitvoering van werken in een beschermde zone in het algemeen.
+
+### pipelines-works-royal-decree-1988 · Art. 2 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-d706e4d2bb6c0e5462a4b30c. Existing records: lk-09c76cb5-897d-4e43-b1ba-32f89facfa42 (obligation); lk-e2500539-d84e-43a5-a6c4-f592766650ca (obligation).
+
+> Art. 2.[1 De bepalingen van dit hoofdstuk zijn van toepassing wanneer de werken niet onder hoofdstuk III vallen.]1 ---------- (1)<KB 2019-04-22/17, art. 2, 004; Inwerkingtreding : 01-07-2019>
+
+### pipelines-works-royal-decree-1988 · Art. 4 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-37dda205312d282f0a8f92b1. Existing records: lk-09c76cb5-897d-4e43-b1ba-32f89facfa42 (obligation).
+
+> Art. 4.[1 De bepalingen van dit artikel zijn van toepassing op alle werken uitgezonderd de in artikel 5/1 bedoelde herstellingswerken die spoed eisen. Vooraleer met de uitvoering van de werken te beginnen, raadpleegt de aannemer het centraal meldpunt om navraag te doen over de aanwezigheid van vervoerinstallaties. De aannemer laat de vervoerders de plaats, de planning en de aard van de uit te voeren werken weten door de verzending van een kennisgeving in de vorm van een elektronisch bericht via het centraal meldpunt. Binnen vijftien werkdagen na ontvangst van de kennisgeving, delen deze vervoerders aan de aannemer de nuttige beschikbare inlichtingen mee over het bestaan en de ligging van de vervoerinstallaties, met inbegrip van de nieuwe of de gewijzigde installaties, en stellen hem in kennis van de algemene en specifieke veiligheidsmaatregelen die moeten nageleefd worden. Na ontvangst van die inlichtingen pleegt de aannemer overleg met de vervoerders en voorziet in de beschermde zone de bijkomende maatregelen die moeten genomen worden ten einde de veiligheid en de goede instandhouding van de vervoerinstallaties te verzekeren. De aannemer bevestigt telefonisch aan de betrokken vervoerders de effectieve start van de werken en dit ten minste drie werkdagen voorafgaand aan de aanvang van de werken.]1 ---------- (1)<KB 2019-04-22/17, art. 2, 004; Inwerkingtreding : 01-07-2019>
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### pipelines-works-royal-decree-1988 · Art. 3 · LEGISLATION
+
+Why: refers to art. 2 of this instrument. Passages: p-47a0b23ea1202b2d0795436a. Existing records: lk-e2500539-d84e-43a5-a6c4-f592766650ca (obligation).
+
+> …pleegt de bouwheer of, namens deze, de ontwerper met de vervoerders overleg over de omvang van de beschermde zone en over de maatregelen die moeten worden genomen ter beveiliging en instandhouding van de vervoerinstallaties. Bij dit overleg wordt nagegaan welke algemene en gebeurlijk bijzondere richtlijnen eigen aan iedere vervoerinstallatie bij het uitvoeren van werken in hun nabijheid moeten worden nageleefd, alsook de methoden van plaatsbepaling die vereist zijn in het geval van de ontworpen werken. De bouwheer of, namens deze, de ontwerper deelt aan de aannemer de ingewonnen inlichtingen en de te nemen maatregelen mee.]1 ---------- (1)<KB 2019-04-22/17, art. 2, 004; Inwerkingtreding : 01-07-2019>
+
+### pipelines-works-royal-decree-1988 · Art. 5 · LEGISLATION
+
+Why: refers to art. 2 of this instrument. Passages: p-c218bbbc97c7ee129e09cb22. Existing records: lk-608832f4-cb9a-47e7-88b2-d4505472b646 (prohibition).
+
+> … waarin de veiligheids- en instandhoudingsmaatregelen, en de vaststellingen worden opgenomen. Dit document wordt door de aannemer en vervoerder ondertekend en is te allen tijde raadpleegbaar op de plaats van de uitvoering van de werken. Als de vervoerder zich niet op de plaats van de uitvoering van de werken begeeft, maakt hij een document op waarin zijn beoordeling is opgenomen en maakt hij het over aan de aannemer. De aannemer is verantwoordelijk voor het instandhouden van de markering van het tracé van de vervoerinstallaties op de werf zoals zij werd vastgelegd in het document van vaststelling bedoeld in het vierde lid.]1 ---------- (1)<KB 2019-04-22/17, art. 2, 004; Inwerkingtreding : 01-07-2019>
+
+### pipelines-works-royal-decree-1988 · Art. 5/1 · LEGISLATION
+
+Why: refers to art. 4 of this instrument. Passages: p-e2cbbd99ccae0ae2383355a6.
+
+> …rokken locatie de leiding op tegensprekelijke wijze tussen de vervoerder en de aannemer uit te zetten. Desgevallend worden bijkomende maatregelen opgelegd om hem, indien mogelijk, de toestemming tot verderzetting van de werken te verstrekken. Dit wordt ter plaatse tegensprekelijk opgetekend tussen de vervoerder en de aannemer. Dit document is te allen tijde raadpleegbaar op de plaats van de uitvoering van de werken.]1 ---------- (1)<Ingevoegd bij KB 2019-04-22/17, art. 3, 004; Inwerkingtreding : 01-07-2019> HOOFDSTUK III. [1 - Uitvoering van werken door vervoerders of uitbaters van ondergrondse bouwwerken van openbaar nut.]1 ---------- (1)<KB 2019-04-22/17, art. 4, 004; Inwerkingtreding : 01-07-2019>
+
+### pipelines-works-royal-decree-1988 · Art. 8 · LEGISLATION
+
+Why: refers to art. 1 of this instrument. Passages: p-cfa2db442a03726a42c2d2b1, p-23a10ca2bb29e9230b5493b4, p-23be97f8ecf0ecb2ea793b70, p-5f6619d8b75a3ec5724fe1d2, p-f24e47ecb94a066265d12138. Existing records: lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb (financial); lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed (financial); lk-a37fed2c-3073-4429-8cbd-089bfa93da3f (reference).
+
+Shared excerpt S4 (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:53):
+
+> …elast met de uitvoering van dit besluit.]1 ---------- (1)<KB 2019-04-22/17, art. 8, 004; Inwerkingtreding : 01-07-2019> Aanhef Gelet op de wet van 12 april 1965 betreffende het vervoer van gasachtige produkten en andere door middel van leidingen, inzonderheid op artikel 16, eerste lid, 8°, gewijzigd door de wet van 28 juli 1987; Overwegende dat de bepalingen opgenomen in artikel 2, 2°, alsook in de hoofdstukken III, IV, V, VI en VII van de voormelde wet van 12 april 1965, werden uitgebreid door het koninklijk besluit van 15 juni 1967 tot het vervoer door middel van leidingen van vloeibare en/of vloeibaar gemaakte koolwaterstoffen andere dan deze beoogd door artikel 1, littera a, van deze wet, door het koninklijk besluit van 15 juni 1967 tot dit van pekel, natronloog en afvalvloeistoffen en door het koninklijk besluit van 14 maart 1969 tot dit van zuurstof in gasvormige toestand; Overwegende dat de bepalingen van de artikelen 3, tweede lid, 6 tot en met 13, 15, eerste lid, 16 en 21 van de voormelde wet van 12 april 1965 door het koninklijk besluit van 19 februari 1971 van toepassing werden verklaard op het vervoer van nijverheidsafvalwaters door middel van collectoren langs het Albertkanaal; Overwegende dat de uitbaters van ondergrondse installaties van openbaar nut een bijzondere kennis bezitten van de ondergrond, en dat zij veelvuldig en snel moeten kunnen tussenkomen; Gelet op het advies van de Raad van State; Op de voordracht van Onze Vice-Eerste Minister, Minister van Economische Zaken en het Plan en van Onze Staatssecretaris voor Energie, ..... Wijziging(en) Koninklijk Besluit van 22-04-2019 gepubliceerd op 09-05-2019 Gewijzigde artikelen : 1; 2-5; 5/1; 6; 6/1-6/4; 7; 8 Koninklijk Besluit van 20-06-2007 gepubliceerd op 10-07-2007 Gewijzigde artikelen : 2; 3 Koninklijk Besluit van 18-01-2006 gepubliceerd op 31-01-2006 Gewijzigde artikelen : 1; 2; 3 Links https://www.ejustice.just.fgov.be/eli/besluit/1988/09/21/1988011271/justel Link kopiëren Beeld van de officië…
+
+## Other archived texts that cite the target article
+
+### flemish-klip-government-decree-2009 · Art. 1 · LEGISLATION
+
+Why: cites art. 1 of this instrument. Passages: p-d775ea5c69ed929cd6dd468c.
+
+Shared excerpt S7 (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:61):
+
+> In dit besluit wordt verstaan onder : 1° het decreet van 14 maart 2008 : het decreet van 14 maart 2008 houdende de ontsluiting en de uitwisseling van informatie over ondergrondse kabels en leidingen; 2° centraal meldpunt : het meldpunt, vermeld in artikel 1, 9°, van het koninklijk besluit van 21 september 1988 betreffende de voorschriften en de verplichtingen van raadpleging en informatie bij het uitvoeren van werken in de nabijheid van installaties van vervoer van gasachtige en andere producten door middel van leidingen. De definities genoemd in artikel 2 van het decreet van 14 maart 2008 zijn eveneens van toepassing in dit besluit.
+
+### flemish-natural-gas-distribution-safety-decree-2026-05-29 · Art. 2 · LEGISLATION
+
+Why: cites art. 1 of this instrument. Passages: p-63b97ce200a8237d7528ffbd, p-b18340795e56ad625a163684. Existing records: lk-0895bfb1-95ea-4389-a4e8-e1e1b1d957ec (definition); lk-a8539c88-0403-4b8d-96f3-27dda8cd2ef5 (obligation); lk-acd4e6bf-bab3-43d1-b0a2-28b8e2521140 (prohibition); lk-cbed727d-16b8-4096-800b-7daaf46c9c05 (prohibition).
+
+Shared excerpt S10 (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:67):
+
+> …fsdruk is; 4° bestaande distributie-installatie: het geheel of een deel van een distributie-installatie dat in gebruik genomen of ontworpen is vóór de inwerkingtreding van deze veiligheidscode; 5° bijzondere technische bepalingen: de bijzondere technische bepalingen, vermeld in artikel 75 van dit besluit; 6° binneninstallatie: de leiding met toebehoren na de meter; 7° componenten: constructie-elementen van een distributie-installatie; 8° derde: elke persoon die in de hoedanigheid van ontwerper, bouwheer of aannemer, vermeld in artikel 1, 2° tot en met 4°, van het koninklijk besluit van 21 september 1988 betreffende de voorschriften en de verplichtingen van raadpleging en informatie bij het uitvoeren van werken in de nabijheid van installaties van vervoer van gasachtige en andere produkten door middel van leidingen, een ontwerp van bouwplaats opmaakt, het doet uitvoeren of zelf uitvoert in de nabijheid van leidingen; 9° dienstleiding: de leiding die de verbinding vormt tussen de distributieleiding, vanaf het aansluitingspunt, en de meter; 10° distributie-installatie: de leidingen, de stations, de opslagmiddelen, de gebouwen, de machines, en in het algemeen, alle toestellen en elementen die nodig zijn voor de aardgasdistributie; 11° distributieleiding: de leiding gelegen tussen de stations en de dienstleiding; 12° distributienetbeheerder: de aardgasdistributienetbeheerder, vermeld in artikel 1.1.3, 7°, van het Energiedecreet van 8 mei 2009; 13° distributienetgebruiker: de netgebruiker, vermeld in artikel 1.1.3, 91° /1, van het Energiedecreet van 8 mei 2009, die aardgas inject…
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+### pipelines-works-royal-decree-1988 · Art. 6/3 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-37fd8d60cfa27614b9b7c4be. Existing records: lk-414514ef-d478-4eef-a966-7e743739c36b (obligation); lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5 (obligation).
+
+> Art. 6/3. [1 Kleine geplande werken § 1. De bepalingen van deze paragraaf en paragraaf 2 zijn van toepassing op kleine geplande werken, andere dan manuele werken. Vooraleer met de uitvoering van de werken te beginnen, raadpleegt de aannemer het centraal meldpunt om navraag te doen over de aanwezigheid van vervoerinstallaties. De aannemer laat de vervoerders de plaats, de planning en de aard van de uit te voeren werken weten door de verzending van een kennisgeving in de vorm van een elektronisch bericht via het centraal meldpunt. Binnen vijftien werkdagen na ontvangst van de kennisgeving, delen de vervoerders aan de aannemer de nuttige beschikbare inlichtingen mee over het bestaan en de ligging van de vervoerinstallaties, met inbegrip van de nieuwe of de gewijzigde installaties, en stellen hem in kennis van de algemene en specifieke veiligheidsmaatregelen die moeten nageleefd worden. De aannemer bevestigt telefonisch aan de betrokken vervoerders de effectieve start van de werken en dit ten minste drie werkdagen voorafgaand aan de aanvang van de werken. Er kan niet tot de uitvoering van de werken in een beschermde zone worden overgegaan dan nadat de aannemer in antwoord op zijn in derde lid bedoelde kennisgeving, van alle betrokken vervoerders de nuttige beschikbare inlichtingen, zoals in hetzelfde lid bepaald, ontvangen heeft. Onverminderd de verplichtingen van de vervoerder zoals bepaald in de technische code voor de bedrijfsvoering, het toezicht, het onderhoud en de inspecties van installaties voor het vervoer door middel van leidingen, mogen de werken door de aannemer slechts uitgevoerd worden nadat hij, in aanwezigheid van de vervoerder, door proefsleuven de ligging van de vervoerinstallaties op de plaats van de uit te voeren werken heeft bepaald en alle maatregelen ter beveiliging en instandhouding van die vervoerinstallaties heeft genomen. De vervoerder kan beslissen af te wijken van het zesde lid door niet te laten overgaan tot het uitvoeren van proefsleuven of niet aanwezig te hoeven zijn bij het graven van de proefsleuven. In voorkomend geval wordt de keuze van afwijking in het document van vaststelling bedoeld in het zevende lid opgenomen. De betrokken vervoerder(s) maakt/maken ter plaatse een document van vaststelling op waarin de veiligheids- en instandhoudingsmaatregelen, en de vaststellingen worden opgenomen. Dit document wordt door de aannemer en vervoerder ondertekend en is te allen tijde worden raadpleegbaar op de plaats van de uitvoering v …[cut; read the original]
+
+## Neighbouring articles
+
+### pipelines-works-royal-decree-1988 · Art. 7-8 · LEGISLATION
+
+Why: neighbouring article. Passages: p-6894002f61d65fc9a92f7831, p-0d7bd2b5b1c5ac751ee5298f.
+
+> Art. 7-8 Tekst HOOFDSTUK I. - Begripsbepalingen.
+
+## Acts that amended the target text (Justel markers)
+
+- 2019-04-22 (Art. 1): `<KB 2019-04-22/17, art. 1, 004; Inwerkingtreding : 01-07-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): federal-grid-code-royal-decree-2019-04-22-gazette
+- 2019-04-22 (Art. 2): `<KB 2019-04-22/17, art. 2, 004; Inwerkingtreding : 01-07-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): federal-grid-code-royal-decree-2019-04-22-gazette
+- 2019-04-22 (Art. 4): `<KB 2019-04-22/17, art. 2, 004; Inwerkingtreding : 01-07-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): federal-grid-code-royal-decree-2019-04-22-gazette
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- pipelines-act-1965-implementing-decrees-list (SECONDARY): Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other . Cited by target 0, by this instrument 3; cites it 3.
+- pipelines-act-1965 (LEGISLATION): Act of 12 April 1965 on the transport of gaseous and other products by pipeline, consolidated. Cited by target 0, by this instrument 3; cites it 1.
+- wage-protection-act-1965 (LEGISLATION): Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- flemish-klip-government-decree-2009 (LEGISLATION): Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-permit-free-acts-amendment-decree-2016-07-15 (LEGISLATION): Flemish government decree of 15 July 2016 amending the decree of 16 July 2010 on acts that need no urban plann. Cited by target 0, by this instrument 0; cites it 1.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Not available
+
+- pipelines-works-royal-decree-1988: cited art. 004 not resolved in the extracted text
+
+---
+
+Canonical context: context/lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780.md
+
+# Legal context: lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex and rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### pipelines-works-royal-decree-1988 · Art. 1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-e306bcb22b1291ec6570a257. Existing records: lk-0895bfb1-95ea-4389-a4e8-e1e1b1d957ec (definition); lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (obligation); lk-09c76cb5-897d-4e43-b1ba-32f89facfa42 (obligation); lk-414514ef-d478-4eef-a966-7e743739c36b (obligation); lk-608832f4-cb9a-47e7-88b2-d4505472b646 (prohibition); lk-7957585d-cc46-443f-9d41-b69adf656824 (prohibition).
+
+Read identical shared excerpt S1 above (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:11).
+
+### pipelines-works-royal-decree-1988 · Art. 6 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-d005a8d707b3a97f83022a68. Existing records: lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (obligation); lk-414514ef-d478-4eef-a966-7e743739c36b (obligation); lk-7957585d-cc46-443f-9d41-b69adf656824 (prohibition); lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5 (obligation); lk-844199d1-7605-4c77-a0ce-bb46e1da04e5 (obligation); lk-dfe85876-249f-403e-974d-230971cfc041 (exception).
+
+Shared excerpt S13 (canonical context/lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780.md:17):
+
+> Art. 6.[1 De bepalingen van dit hoofdstuk zijn van toepassing wanneer de bouwheer een vervoerder is of een uitbater van ondergrondse bouwwerken van openbaar nut erkend door de minister bevoegd voor Energie, of door zijn afgevaardigde.]1 ---------- (1)<KB 2019-04-22/17, art. 5, 004; Inwerkingtreding : 01-07-2019>
+
+### pipelines-works-royal-decree-1988 · Art. 6/1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-c5b3530fa4aa01619f09f5fb. Existing records: lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (obligation); lk-414514ef-d478-4eef-a966-7e743739c36b (obligation).
+
+Shared excerpt S15 (canonical context/lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780.md:23):
+
+> Art. 6/1. [1 Algemene informatieverstrekking. De vervoerders stellen jaarlijks voor het einde van de maand januari een digitale versie van de meest recente gegevens betreffende de aanwezigheid van de vervoersinstallaties alsook van hun geplande nieuwe vervoersinstallaties in het exploitatiegebied van elke betrokken uitbater van ondergrondse bouwwerken van openbaar nut gratis ter beschikking van deze laatsten. Deze informatie bestaat minstens uit de geografische coördinaten in Lambert 72, op schaal 1/10.000e, van de beschermde zones en uit de contactgegevens van elke betrokken vervoerder, met inbegrip van het telefoonnummer van een centrale dispatching of gelijkwaardig die 24/24h en 7/7d bereikbaar is. Elke relevante wijziging aan die informatie wordt aan de uitbaters van ondergrondse bouwwerken van openbaar nut meegedeeld via een nieuwe digitale versie. De uitbater van ondergrondse bouwwerken van openbaar nut of de vervoerder die werken wenst uit te voeren deelt aan de aannemer de informatie bedoeld in het eerste en tweede lid, die hij van de vervoerders heeft ontvangen en die nuttig is voor de uitvoering van de werken in het kader van de specifieke opdracht mee en wijst hem op de verplichtingen opgelegd door dit besluit. Deze overdracht van informatie ontheft de aannemer niet van zijn verplichtingen om via de voorziene procedure melding te doen en informatie aan te vragen.]1 ---------- (1)<Ingevoegd bij KB 2019-04-22/17, art. 6, 004; Inwerkingtreding : 01-07-2019>
+
+### pipelines-works-royal-decree-1988 · Art. 6/2 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-42fe6b048470d71868897e48. Existing records: lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (obligation); lk-7957585d-cc46-443f-9d41-b69adf656824 (prohibition); lk-844199d1-7605-4c77-a0ce-bb46e1da04e5 (obligation).
+
+> Art. 6/2. [1 Werken andere dan deze bepaald in de artikelen 6/3 en 6/4. § 1. Vanaf het ontwerpen van werken wint de bouwheer of, in zijn naam, de ontwerper, inlichtingen in, ten einde te weten of de ontworpen werken zich in een beschermde zone bevinden. Daartoe raadpleegt hij het centraal meldpunt om te weten of de ontworpen werken zich in een beschermde zone bevinden. De bouwheer of, namens deze, de ontwerper verwittigt onmiddellijk de vervoerders van de aard, de planning en de plaats van de ontworpen werken door de verzending van een kennisgeving in de vorm van een elektronisch bericht via het centraal meldpunt. Binnen vijftien werkdagen na ontvangst van deze kennisgeving, geven de vervoerders de nuttige beschikbare inlichtingen over de bestaande vervoerinstallaties, waaronder de situatieplannen van de bestaande en, in voorkomend geval, van de in ontwerp zijnde vervoerinstallaties en de veiligheidsvoorschriften die voor en na de start van de werken moeten worden nageleefd. Indien de vervoerder meer inlichtingen nodig heeft van de bouwheer of ontwerper over de ontworpen werken om hem de passende veiligheidsvoorschriften te kunnen bezorgen en/of indien hij meent dat bijzondere richtlijnen vereist zijn die eigen zijn aan de bestaande vervoersinstallaties en die de gangbare zorgvuldigheid en werkmethoden van de uitbater van ondergrondse bouwwerken van openbaar nut en zijn aannemers overschrijden, nodigt hij telefonisch, zo snel mogelijk na ontvangst van de kennisgeving bedoeld in het eerste lid, de bouwheer of de ontwerper uit voor overleg. Dit overleg vindt plaats binnen de vijftien werkdagen na ontvangst van deze kennisgeving. Indien dit door omstandigheden niet haalbaar is, kan in onderling overleg een datum binnen een redelijke termijn afgesproken worden. Voor werken waarbij de uitbater van ondergrondse bouwwerken van openbaar nut gebonden is aan een bindende termijn, vindt het overleg plaats binnen de termijn van vijftien werkdagen vanaf ontvangst van de kennisgeving bedoeld in het eerste lid of indien een langere termijn wordt overeengekomen, binnen de termijn zoals meegedeeld in het telefonisch contact. De bouwheer of, namens deze, de ontwerper deelt aan de aannemer de ingewonnen inlichtingen en de te nemen maatregelen mee. § 2. Vooraleer met de uitvoering van de werken te beginnen, raadpleegt de aannemer het centraal meldpunt om navraag te doen over de aanwezigheid van vervoerinstallaties. De aannemer laat de vervoerders de plaats, de planning en de aard van de uit te voeren werken weten door de verzending van een kennisgeving in de vorm van een elektronisch bericht via het centraal meldpunt. Binnen vijftien werkdagen na ontvangst van de kennisgeving, delen de vervoerders aan de aannemer de nuttige beschikbare inlichtingen mee over het bestaan en de ligging van de vervoerinstallaties, met inbegrip van de nieuwe of de gewijzigde installaties, en stellen hem in kennis van de algemene en specifieke veiligheidsmaatregelen die moeten nageleefd worden. Indien de vervoerder meer inlichtingen nodig heeft van de aannemer over de ontworpen werken om hem de passende veiligheidsvoorschriften te kunnen bezorgen en/of indien hij meent dat bijzondere richtlijnen vereist zijn die eigen zijn aan de bestaande vervoersinstallaties en die de gangbare zorgvuldigheid en werkmethoden van de uitbater van ondergrondse bouwwerken van openbaar nut en zijn aannemers overschrijden, nodigt hij telefonisch, zo snel mogelijk na ontvangst van de kennisgeving bedoeld in het tweede lid, de aannemer uit voor overleg. Dit overleg vindt plaats binnen de vijftien werkdagen vanaf ontvangst van deze kennisgeving. Indien dit door omstandigheden niet haalbaar is, kan in onderling overleg een datum binnen een redelijke termijn afgesproken worden. Voor werken waarbij de uitbater van ondergrondse bouwwerken van openbaar nut gebonden is aan een bindende termijn, vindt het overleg plaats binnen de termijn van vijftien werkdagen vanaf ontvangst van dat bericht of indien een langere termijn wordt overeengekomen, binnen de termijn zoals meegedeeld in het telefonisch contact. De aannemer bevestigt telefonisch aan de betrokken vervoerders de effectieve start van de werken en dit ten minste drie werkdagen voorafgaand aan de aanvang van de werken. § 3. Er kan niet tot de uitvoering van werken in een beschermde zone worden overgegaan dan nadat de aannemer in antwoord op zijn in paragraaf 2, tweede lid, bedoelde kennisgeving, van alle betrokken vervoerders de nuttige beschikbare inlichtingen, zoals bepaald in hetzelfde lid, ontvangen heeft. Onverminderd de verplichtingen van de vervoerder zoals bepaald in de technische code voor de bedrijfsvoering, het toezicht, het onderhoud en de inspecties van installaties voor het vervoer door middel van leidingen, mogen de werken door de aannemer slechts uitgevoerd worden nadat hij, in aanwezigheid van de vervoerder, door proefsleuven de ligging van de vervoerinstallaties op de plaats van de uit te voeren werken heeft bepaald en alle maatregelen ter beveiliging en instandhouding van die vervoerinstallaties heeft genomen. De vervoerder kan beslissen af te wijken van het tweede lid door niet te laten overgaan tot het uitvoeren van proefsleuven of niet aanwezig te hoeven zijn bij het graven van de proefsleuven. In voorkomend geval wordt de keuze van afwijking in het document van vaststelling bedoeld in het vierde lid opgenomen. De betrokken vervoerder(s) maakt/maken ter plaatse een document van vaststelling op waarin de veiligheids- en instandhoudingsmaatregelen, en de vaststellingen worden opgenomen. Dit document wordt door de aannemer en vervoerder ondertekend en is te allen tijde raadpleegbaar op de plaats van de uitvoering van de werken. Als de vervoerder zich niet op de plaats van de uitvoering van de werken begeeft, maakt hij een document op waarin zijn beoordeling is opgenomen en maakt hij het over aan de aannemer. De aannemer is verantwoordelijk voor het instandhouden van de markering van het tracé van de vervoerinstallaties op de werf zoals zij werd vastgesteld in het document van vaststelling bedoeld in het vierde lid.]1 ---------- (1)<Ingevoegd bij KB 2019-04-22/17, art. 6, 004; Inwerkingtreding : 01-07-2019>
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### pipelines-works-royal-decree-1988 · Art. 6 · LEGISLATION
+
+Why: refers to art. 6/1 of this instrument. Passages: p-8fac3b515acc70e5b5587033.
+
+> Art. 6, 6/1, 6/2, 6/3, 6/4 HOOFDSTUK IV. [1 - Slotbepalingen.]1
+
+### pipelines-works-royal-decree-1988 · Art. 6/3 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-37fd8d60cfa27614b9b7c4be. Existing records: lk-414514ef-d478-4eef-a966-7e743739c36b (obligation); lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5 (obligation).
+
+> …, desgevallend bijkomende maatregelen opleggen, om, indien mogelijk, een toestemming tot verderzetting te verstrekken. Dit wordt ter plaatse tegensprekelijk opgetekend tussen de vervoerder en de aannemer. Dit document is te allen tijde raadpleegbaar op de plaats van de uitvoering van de werken. Tevens is het gebruik van mechanische middelen toegelaten zodra de vervoerder via telefoon, e-mail of fax meedeelt dat, rekening houdende met de ligging en de aard van de werken, de ligging van de vervoersinstallaties, en desgevallend bijkomende maatregelen, deze werken met mechanische middelen mogen worden uitgevoerd.]1 ---------- (1)<Ingevoegd bij KB 2019-04-22/17, art. 6, 004; Inwerkingtreding : 01-07-2019>
+
+### pipelines-works-royal-decree-1988 · Art. 6/4 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-7cd03c10ae62bc1d5673e42f. Existing records: lk-dfe85876-249f-403e-974d-230971cfc041 (exception).
+
+Shared excerpt S17 (canonical context/lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780.md:53):
+
+> …e leiding op tegensprekelijke wijze tussen de vervoerder en de aannemer uit te zetten. Desgevallend worden bijkomende maatregelen opgelegd om hem, indien mogelijk, de toestemming tot verderzetting van de werken te verstrekken. Dit wordt ter plaatse tegensprekelijk opgetekend tussen de vervoerder en de aannemer. Dit document is te allen tijde raadpleegbaar op de plaats van de uitvoering van de werken. De kennisstelling bedoeld in het eerste lid wordt binnen acht dagen door de vervoerder die werken wenst uit te voeren of de uitbater van ondergrondse bouwwerken van openbaar nut per brief of per e-mail bevestigd.]1 ---------- (1)<Ingevoegd bij KB 2019-04-22/17, art. 6, 004; Inwerkingtreding : 01-07-2019> HOOFDSTUK IV. [1 - Slotbepalingen.]1 ---------- (1)<Ingevoegd bij KB 2019-04-22/17, art. 7, 004; Inwerkingtreding : 01-07-2019>
+
+### pipelines-works-royal-decree-1988 · Art. 8 · LEGISLATION
+
+Why: refers to art. 1 of this instrument. Passages: p-cfa2db442a03726a42c2d2b1, p-23a10ca2bb29e9230b5493b4, p-23be97f8ecf0ecb2ea793b70, p-5f6619d8b75a3ec5724fe1d2, p-f24e47ecb94a066265d12138. Existing records: lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb (financial); lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed (financial); lk-a37fed2c-3073-4429-8cbd-089bfa93da3f (reference).
+
+Read identical shared excerpt S4 above (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:53).
+
+## Other archived texts that cite the target article
+
+### flemish-klip-government-decree-2009 · Art. 1 · LEGISLATION
+
+Why: cites art. 1 of this instrument. Passages: p-d775ea5c69ed929cd6dd468c.
+
+Read identical shared excerpt S7 above (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:61).
+
+### flemish-natural-gas-distribution-safety-decree-2026-05-29 · Art. 2 · LEGISLATION
+
+Why: cites art. 1 of this instrument. Passages: p-63b97ce200a8237d7528ffbd, p-b18340795e56ad625a163684. Existing records: lk-0895bfb1-95ea-4389-a4e8-e1e1b1d957ec (definition); lk-a8539c88-0403-4b8d-96f3-27dda8cd2ef5 (obligation); lk-acd4e6bf-bab3-43d1-b0a2-28b8e2521140 (prohibition); lk-cbed727d-16b8-4096-800b-7daaf46c9c05 (prohibition).
+
+Read identical shared excerpt S10 above (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:67).
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### pipelines-works-royal-decree-1988 · Art. 5 · LEGISLATION
+
+Why: article cited by the target (art. 5). Passages: p-c218bbbc97c7ee129e09cb22. Existing records: lk-608832f4-cb9a-47e7-88b2-d4505472b646 (prohibition).
+
+Shared excerpt S19 (canonical context/lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780.md:85):
+
+> Art. 5.[1 Behoudens bij de in artikel 5/1 bedoelde herstellingswerken die spoed eisen, kan tot de uitvoering van de werken in een beschermde zone niet worden overgegaan dan nadat de aannemer in antwoord op zijn, in de artikelen 3, derde lid, en 4, derde lid, bedoelde, kennisgeving, van alle betrokken vervoerders de nuttige beschikbare inlichtingen, zoals bepaald in de artikelen 3, derde lid, en 4, derde lid, ontvangen heeft. Onverminderd de verplichtingen van de vervoerder zoals bepaald in de technische code voor de bedrijfsvoering, het toezicht, het onderhoud en de inspecties van installaties voor het vervoer door middel van leidingen, mogen de werken door de aannemer slechts uitgevoerd worden nadat hij, in aanwezigheid van de vervoerder, door proefsleuven de ligging van de vervoerinstallaties op de plaats van de uit te voeren werken heeft bepaald en alle maatregelen ter beveiliging en instandhouding van die vervoerinstallaties heeft genomen. De vervoerder kan beslissen af te wijken van het tweede lid door niet te laten overgaan tot het uitvoeren van proefsleuven of niet aanwezig te hoeven zijn bij het graven van de proefsleuven. In voorkomend geval wordt de keuze van afwijking in het document van vaststelling bedoeld in het vierde lid opgenomen. De betrokken vervoerder(s) maakt/maken ter plaatse een document van vaststelling op waarin de veiligheids- en instandhoudingsmaatregelen, en de vaststellingen worden opgenomen. Dit document wordt door de aannemer en vervoerder ondertekend en is te allen tijde raadpleegbaar op de plaats van de uitvoering van de werken. Als de vervoerder zich niet op de plaats van de uitvoering van de werken begeeft, maakt hij een document op waarin zijn beoordeling is opgenomen en maakt hij het over aan de aannemer. De aannemer is verantwoordelijk voor het instandhouden van de markering van het tracé van de vervoerinstallaties op de werf zoals zij werd vastgelegd in het document van vaststelling bedoeld in het vierde lid.]1 ---------- (1)<KB 2019-04-22/17, art. 2, 004; Inwerkingtreding : 01-07-2019>
+
+## Scope and definition articles
+
+- pipelines-works-royal-decree-1988 Art. 3 (p-47a0b23ea1202b2d0795436a): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 4 (p-37dda205312d282f0a8f92b1): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- pipelines-works-royal-decree-1988 Art. 7-8 (p-6894002f61d65fc9a92f7831, p-0d7bd2b5b1c5ac751ee5298f): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 2 (p-d706e4d2bb6c0e5462a4b30c): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 5/1 (p-e2cbbd99ccae0ae2383355a6): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+- 2019-04-22 (Art. 1): `<KB 2019-04-22/17, art. 1, 004; Inwerkingtreding : 01-07-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): federal-grid-code-royal-decree-2019-04-22-gazette
+- 2019-04-22 (Art. 6): `<KB 2019-04-22/17, art. 5, 004; Inwerkingtreding : 01-07-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): federal-grid-code-royal-decree-2019-04-22-gazette
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- pipelines-act-1965-implementing-decrees-list (SECONDARY): Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other . Cited by target 0, by this instrument 3; cites it 3.
+- pipelines-act-1965 (LEGISLATION): Act of 12 April 1965 on the transport of gaseous and other products by pipeline, consolidated. Cited by target 0, by this instrument 3; cites it 1.
+- wage-protection-act-1965 (LEGISLATION): Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- flemish-klip-government-decree-2009 (LEGISLATION): Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-permit-free-acts-amendment-decree-2016-07-15 (LEGISLATION): Flemish government decree of 15 July 2016 amending the decree of 16 July 2010 on acts that need no urban plann. Cited by target 0, by this instrument 0; cites it 1.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Not available
+
+- pipelines-works-royal-decree-1988: cited art. 004 not resolved in the extracted text
+
+---
+
+Canonical context: context/lk-414514ef-d478-4eef-a966-7e743739c36b.md
+
+# Legal context: lk-414514ef-d478-4eef-a966-7e743739c36b
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex and rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### pipelines-works-royal-decree-1988 · Art. 1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-e306bcb22b1291ec6570a257. Existing records: lk-0895bfb1-95ea-4389-a4e8-e1e1b1d957ec (definition); lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (obligation); lk-09c76cb5-897d-4e43-b1ba-32f89facfa42 (obligation); lk-414514ef-d478-4eef-a966-7e743739c36b (obligation); lk-608832f4-cb9a-47e7-88b2-d4505472b646 (prohibition); lk-7957585d-cc46-443f-9d41-b69adf656824 (prohibition).
+
+Read identical shared excerpt S1 above (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:11).
+
+### pipelines-works-royal-decree-1988 · Art. 6 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-d005a8d707b3a97f83022a68. Existing records: lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (obligation); lk-414514ef-d478-4eef-a966-7e743739c36b (obligation); lk-7957585d-cc46-443f-9d41-b69adf656824 (prohibition); lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5 (obligation); lk-844199d1-7605-4c77-a0ce-bb46e1da04e5 (obligation); lk-dfe85876-249f-403e-974d-230971cfc041 (exception).
+
+Read identical shared excerpt S13 above (canonical context/lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780.md:17).
+
+### pipelines-works-royal-decree-1988 · Art. 6/1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-c5b3530fa4aa01619f09f5fb. Existing records: lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (obligation); lk-414514ef-d478-4eef-a966-7e743739c36b (obligation).
+
+Read identical shared excerpt S15 above (canonical context/lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780.md:23).
+
+### pipelines-works-royal-decree-1988 · Art. 6/3 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-37fd8d60cfa27614b9b7c4be. Existing records: lk-414514ef-d478-4eef-a966-7e743739c36b (obligation); lk-80ae8983-85a3-49e9-ba57-fddd2b38ada5 (obligation).
+
+> Art. 6/3. [1 Kleine geplande werken § 1. De bepalingen van deze paragraaf en paragraaf 2 zijn van toepassing op kleine geplande werken, andere dan manuele werken. Vooraleer met de uitvoering van de werken te beginnen, raadpleegt de aannemer het centraal meldpunt om navraag te doen over de aanwezigheid van vervoerinstallaties. De aannemer laat de vervoerders de plaats, de planning en de aard van de uit te voeren werken weten door de verzending van een kennisgeving in de vorm van een elektronisch bericht via het centraal meldpunt. Binnen vijftien werkdagen na ontvangst van de kennisgeving, delen de vervoerders aan de aannemer de nuttige beschikbare inlichtingen mee over het bestaan en de ligging van de vervoerinstallaties, met inbegrip van de nieuwe of de gewijzigde installaties, en stellen hem in kennis van de algemene en specifieke veiligheidsmaatregelen die moeten nageleefd worden. De aannemer bevestigt telefonisch aan de betrokken vervoerders de effectieve start van de werken en dit ten minste drie werkdagen voorafgaand aan de aanvang van de werken. Er kan niet tot de uitvoering van de werken in een beschermde zone worden overgegaan dan nadat de aannemer in antwoord op zijn in derde lid bedoelde kennisgeving, van alle betrokken vervoerders de nuttige beschikbare inlichtingen, zoals in hetzelfde lid bepaald, ontvangen heeft. Onverminderd de verplichtingen van de vervoerder zoals bepaald in de technische code voor de bedrijfsvoering, het toezicht, het onderhoud en de inspecties van installaties voor het vervoer door middel van leidingen, mogen de werken door de aannemer slechts uitgevoerd worden nadat hij, in aanwezigheid van de vervoerder, door proefsleuven de ligging van de vervoerinstallaties op de plaats van de uit te voeren werken heeft bepaald en alle maatregelen ter beveiliging en instandhouding van die vervoerinstallaties heeft genomen. De vervoerder kan beslissen af te wijken van het zesde lid door niet te laten overgaan tot het uitvoeren van proefsleuven of niet aanwezig te hoeven zijn bij het graven van de proefsleuven. In voorkomend geval wordt de keuze van afwijking in het document van vaststelling bedoeld in het zevende lid opgenomen. De betrokken vervoerder(s) maakt/maken ter plaatse een document van vaststelling op waarin de veiligheids- en instandhoudingsmaatregelen, en de vaststellingen worden opgenomen. Dit document wordt door de aannemer en vervoerder ondertekend en is te allen tijde worden raadpleegbaar op de plaats van de uitvoering van de werken. Als de vervoerder zich niet op de plaats van de uitvoering van de werken begeeft, maakt hij een document op waarin zijn beoordeling is opgenomen en maakt hij het over aan de aannemer. De aannemer is verantwoordelijk voor het instandhouden van de markering van het tracé van de vervoerinstallaties op de werf zoals zij werd vastgesteld in het document van vaststelling bedoeld in het zevende lid. § 2. Kleine geplande werken die manueel worden uitgevoerd mogen in een beschermde zone worden aangevat, mits de bouwheer de betrokken vervoerders middels elektronische kennisgeving via het centraal meldpunt hiervan in kennis stelt. Deze kennisgeving gebeurt minstens drie werkdagen voorafgaand aan de aanvang van de werken. De betrokken vervoerders zijn niet verplicht te antwoorden op de kennisgeving. De aannemer zal minstens drie werkdagen voorafgaand aan de aanvang van de werken telefonisch de start van de werken bevestigen aan de betrokken vervoerders. Tijdens deze telefonische melding kan de vervoerder aangeven aanwezig te willen zijn bij de aanvang van de werken. Als manueel werken niet mogelijk is, is het toegelaten om, volgens de voorschriften van de vervoerder die voorafgaand werden meegedeeld, de bovenste toplaag over een maximale dikte van 25 cm met mechanische middelen te verwijderen. Als bij de uitvoering van de werken blijkt dat de bovenste harde toplaag dikker is dan 25 cm, dan zal (zullen) de betrokken vervoerder(s) onmiddellijk telefonisch worden ingelicht hetzij door de vervoerder die werken wenst uit te voeren of de uitbater van ondergrondse bouwwerken van openbaar nut, hetzij door de aannemer. De werken met gebruik van mechanische middelen worden in de beschermde zone stopgezet totdat een van de vervoerder(s) zijn/hun toestemming tot verderzetting heeft/hebben gegeven en eventueel bijkomende maatregelen heeft/hebben opgelegd om veilig verder te werken. Deze vervoerder(s) zal/zullen ten laatste twee werkdagen na de melding van stopzetting van de werken na afspraak met de betrokken aannemer op de betrokken locatie de leiding op tegensprekelijke wijze tussen de vervoerder en de aannemer uitzetten, desgevallend bijkomende maatregelen opleggen, om, indien mogelijk, een toestemming tot verderzetting te verstrekken. Dit wordt ter plaatse tegensprekelijk opgetekend tussen de vervoerder en de aannemer. Dit document is te allen tijde raadpleegbaar op de plaats van de uitvoering van de werken. Tevens is het gebruik van mechanische middelen toegelaten zodra de vervoerder via telefoon, e-mail of fax meedeelt dat, rekening houdende met de ligging en de aard van de werken, de ligging van de vervoersinstallaties, en desgevallend bijkomende maatregelen, deze werken met mechanische middelen mogen worden uitgevoerd.]1 ---------- (1)<Ingevoegd bij KB 2019-04-22/17, art. 6, 004; Inwerkingtreding : 01-07-2019>
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### pipelines-works-royal-decree-1988 · Art. 6 · LEGISLATION
+
+Why: refers to art. 6/1 of this instrument. Passages: p-8fac3b515acc70e5b5587033.
+
+> Art. 6, 6/1, 6/2, 6/3, 6/4 HOOFDSTUK IV. [1 - Slotbepalingen.]1
+
+### pipelines-works-royal-decree-1988 · Art. 6/2 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-42fe6b048470d71868897e48. Existing records: lk-098a2972-34f1-4c76-8a13-7cae8ace3b12 (obligation); lk-7957585d-cc46-443f-9d41-b69adf656824 (prohibition); lk-844199d1-7605-4c77-a0ce-bb46e1da04e5 (obligation).
+
+> …igheids- en instandhoudingsmaatregelen, en de vaststellingen worden opgenomen. Dit document wordt door de aannemer en vervoerder ondertekend en is te allen tijde raadpleegbaar op de plaats van de uitvoering van de werken. Als de vervoerder zich niet op de plaats van de uitvoering van de werken begeeft, maakt hij een document op waarin zijn beoordeling is opgenomen en maakt hij het over aan de aannemer. De aannemer is verantwoordelijk voor het instandhouden van de markering van het tracé van de vervoerinstallaties op de werf zoals zij werd vastgesteld in het document van vaststelling bedoeld in het vierde lid.]1 ---------- (1)<Ingevoegd bij KB 2019-04-22/17, art. 6, 004; Inwerkingtreding : 01-07-2019>
+
+### pipelines-works-royal-decree-1988 · Art. 6/4 · LEGISLATION
+
+Why: refers to art. 6 of this instrument. Passages: p-7cd03c10ae62bc1d5673e42f. Existing records: lk-dfe85876-249f-403e-974d-230971cfc041 (exception).
+
+Read identical shared excerpt S17 above (canonical context/lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780.md:53).
+
+### pipelines-works-royal-decree-1988 · Art. 8 · LEGISLATION
+
+Why: refers to art. 1 of this instrument. Passages: p-cfa2db442a03726a42c2d2b1, p-23a10ca2bb29e9230b5493b4, p-23be97f8ecf0ecb2ea793b70, p-5f6619d8b75a3ec5724fe1d2, p-f24e47ecb94a066265d12138. Existing records: lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb (financial); lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed (financial); lk-a37fed2c-3073-4429-8cbd-089bfa93da3f (reference).
+
+Read identical shared excerpt S4 above (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:53).
+
+## Other archived texts that cite the target article
+
+### flemish-klip-government-decree-2009 · Art. 1 · LEGISLATION
+
+Why: cites art. 1 of this instrument. Passages: p-d775ea5c69ed929cd6dd468c.
+
+Read identical shared excerpt S7 above (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:61).
+
+### flemish-natural-gas-distribution-safety-decree-2026-05-29 · Art. 2 · LEGISLATION
+
+Why: cites art. 1 of this instrument. Passages: p-63b97ce200a8237d7528ffbd, p-b18340795e56ad625a163684. Existing records: lk-0895bfb1-95ea-4389-a4e8-e1e1b1d957ec (definition); lk-a8539c88-0403-4b8d-96f3-27dda8cd2ef5 (obligation); lk-acd4e6bf-bab3-43d1-b0a2-28b8e2521140 (prohibition); lk-cbed727d-16b8-4096-800b-7daaf46c9c05 (prohibition).
+
+Read identical shared excerpt S10 above (canonical context/lk-09c76cb5-897d-4e43-b1ba-32f89facfa42.md:67).
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+### pipelines-works-royal-decree-1988 · Art. 5 · LEGISLATION
+
+Why: article cited by the target (art. 5). Passages: p-c218bbbc97c7ee129e09cb22. Existing records: lk-608832f4-cb9a-47e7-88b2-d4505472b646 (prohibition).
+
+Read identical shared excerpt S19 above (canonical context/lk-304408ba-4dc4-4bfa-9e2c-4cf564d9b780.md:85).
+
+## Scope and definition articles
+
+### pipelines-works-royal-decree-1988 · Art. 3 · LEGISLATION
+
+Why: scope or definitions of the instrument. Passages: p-47a0b23ea1202b2d0795436a. Existing records: lk-e2500539-d84e-43a5-a6c4-f592766650ca (obligation).
+
+> Art. 3.[1 De bepalingen van dit artikel zijn van toepassing op de werken die geen kleine geplande werken zijn, noch herstellingswerken die spoed eisen. Vanaf het ontwerpen van werken wint de bouwheer of, in zijn naam, de ontwerper, inlichtingen in, ten einde te weten of de ontworpen werken zich in een beschermde zone bevinden. Daartoe raadpleegt hij het centraal meldpunt om te weten of de ontworpen werken zich in een beschermde zone bevinden. De bouwheer of, namens deze, de ontwerper verwittigt onmiddellijk de vervoerders van de aard, de planning en de plaats van de ontworpen werken door de verzending van een kennisgeving in de vorm van een elektronisch bericht via het centraal meldpunt. Binnen vijftien werkdagen na de ontvangst van deze kennisgeving, geven de vervoerders de nuttige beschikbare inlichtingen over de bestaande vervoerinstallaties, waaronder de situatieplannen van de bestaande en, in voorkomend geval, de in ontwerp zijnde vervoerinstallaties alsook de veiligheidsvoorschriften die voor en na de start van de werken moeten worden nageleefd. Na ontvangst van die inlichtingen pleegt de bouwheer of, namens deze, de ontwerper met de vervoerders overleg over de omvang van de beschermde zone en over de maatregelen die moeten worden genomen ter beveiliging en instandhouding van de vervoerinstallaties. Bij dit overleg wordt nagegaan welke algemene en gebeurlijk bijzondere richtlijnen eigen aan iedere vervoerinstallatie bij het uitvoeren van werken in hun nabijheid moeten worden nageleefd, alsook de methoden van plaatsbepaling die vereist zijn in het geval van de ontworpen werken. De bouwheer of, namens deze, de ontwerper deelt aan de aannemer de ingewonnen inlichtingen en de te nemen maatregelen mee.]1 ---------- (1)<KB 2019-04-22/17, art. 2, 004; Inwerkingtreding : 01-07-2019>
+
+- pipelines-works-royal-decree-1988 Art. 4 (p-37dda205312d282f0a8f92b1): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- pipelines-works-royal-decree-1988 Art. 7-8 (p-6894002f61d65fc9a92f7831, p-0d7bd2b5b1c5ac751ee5298f): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 2 (p-d706e4d2bb6c0e5462a4b30c): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 5/1 (p-e2cbbd99ccae0ae2383355a6): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+- 2019-04-22 (Art. 1): `<KB 2019-04-22/17, art. 1, 004; Inwerkingtreding : 01-07-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): federal-grid-code-royal-decree-2019-04-22-gazette
+- 2019-04-22 (Art. 6): `<KB 2019-04-22/17, art. 5, 004; Inwerkingtreding : 01-07-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): federal-grid-code-royal-decree-2019-04-22-gazette
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- pipelines-act-1965-implementing-decrees-list (SECONDARY): Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other . Cited by target 0, by this instrument 3; cites it 3.
+- pipelines-act-1965 (LEGISLATION): Act of 12 April 1965 on the transport of gaseous and other products by pipeline, consolidated. Cited by target 0, by this instrument 3; cites it 1.
+- wage-protection-act-1965 (LEGISLATION): Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text. Cited by target 0, by this instrument 3; cites it 0.
+- flemish-klip-government-decree-2009 (LEGISLATION): Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-natural-gas-distribution-safety-decree-2026-05-29 (LEGISLATION): Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and wor. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-permit-free-acts-amendment-decree-2016-07-15 (LEGISLATION): Flemish government decree of 15 July 2016 amending the decree of 16 July 2010 on acts that need no urban plann. Cited by target 0, by this instrument 0; cites it 1.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Not available
+
+- pipelines-works-royal-decree-1988: cited art. 004 not resolved in the extracted text
+
+---
+
+Canonical context: context/lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31.md
+
+# Legal context: lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex and rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### pipelines-act-1965 · Art. 1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-c495281ed1ac2455cbf240e1, p-dc8ebf23455b5dc4159d4a96, p-75fad07a9abd0eac9cb84303, p-7455b749b1eef3b69a114769, p-949b442a216388765b8a7ec6, p-f833bfac94260ffd2dc02151, p-5602acb4b04c73924e25b6e3, p-c324d6adbeee8748d07ae09c, p-5c1a13b74777173fe2397170, p-263c1809f781e5d300b2a932, p-48f8f86c494b05b0e1fb2aa4, p-466684c6e69d7b1790178791, p-c60d0cc7d3588e19239b6764, p-f6c2b17e6745f9a833369df0. Existing records: lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31 (deadline).
+
+> Artikel 1.<W 1999-04-29/43, art. 2, 003; Inwerkingtreding : 24-10-2000> Voor de toepassing van deze wet moet worden verstaan onder : 1° " gas " : elke brandstof die gasvormig is bij een temperatuur van 15 graden Celsius en onder een (absloute druk van 1,01325 bar); <W 2001-07-16/30, art. 2, 005; Inwerkingtreding : 30-07-2001> 2° [12 "aardgas": elke gasvormige brandstof die hoofdzakelijk bestaat uit methaan [16 ...]16, met inbegrip van vloeibaar aardgas, afgekort "LNG";]12 3° " m3 " : genormaliseerde kubieke meter, zijnde de hoeveelheid droog rijk gas die, tegen een temperatuur van nul graden Celsius en onder absolute druk van 1,01325 bar, een volume van één kubieke meter inneemt; 4° (...) <W 2005-06-01/33, art. 2, 3°, 011; Inwerkingtreding : 24-06-2005> 5° " gasonderneming " : elke natuurlijke of rechtspersoon die gas produceert, vervoert, verdeelt, levert, aankoopt of opslaat of meerdere van deze werkzaamheden uitoefent, behalve eindafnemers; 5°bis. [2 " aardgasonderneming " : natuurlijke persoon of rechtspersoon die ten minste een van de volgende functies vervult : productie, transmissie, distributie, telling, levering, aankoop of opslag van aardgas, met inbegrip van LNG, en die verantwoordelijk is voor de met deze functies verband houdende commerciële, technische en/of onderhoudswerkzaamheden, maar die geen eindafnemer is;]2 [9 5° ter. "tussenpersoon": elke andere natuurlijke of rechtspersoon dan een producent of een distributienetbeheerder die gas koopt met het oog op de doorverkoop ervan; 5° quater. "tussenpersoon inzake groepsaankopen": elke andere natuurlijke of rechtspersoon dan een leveringsonderneming die rechtstreeks of onrechtstreeks betrokken is bij het analyseren van contracten, bij het uitvoeren van prijsvergelijkingen waarbij al dan niet van contract kan worden veranderd, bij het samenbrengen van leveranciers en eindafnemers, bij het organiseren van groepsaankopen, bij het toewijzen van energieleveringen aan leveranciers en/of bij het sluiten van energiecontracten voor eindafnemers;]9 6° " upstream-installaties " : alle leidingen en andere installaties gebouwd of geëxploiteerd als onderdeel van een olie- of aardgasproductieproject, of gebruikt om aardgas afkomstig van één of meer olie- of aardgasproductieplaatsen te vervoeren naar een verwerkingsinstallatie of - terminal of aanlandingsterminal; 7° [2 " vervoer " : vervoer van aardgas alsook van biogas en gas voortkomend uit biomassa en andere types van gas in de zin van de bepalingen van artikel 2, § 4, door een net dat vooral bestaat uit hogedrukpijpleidingen, anders dan een upstreampijpleidingnet en dan het gedeelte van hogedrukpijpleidingen dat in de eerste plaats voor lokale aardgasdistributie wordt gebruikt, met het oog op de belevering van afnemers, de levering zelf niet inbegrepen;]2 7°bis [2 ...]2; 8° " vervoerinstallaties " : alle leidingen, met inbegrip van de directe leidingen en de upstream-installaties, en alle opslagmiddelen, LNG- installaties, gebouwen, machines en accessoire inrichtingen die bestemd zijn of gebruikt worden voor een van de in artikel 2, § 1, vermelde doeleinden; 9° " vervoeronderneming " : elke natuurlijke of rechtspersoon die gasvervoer verricht; 10° (" vervoersnet " : elk geheel van vervoersinstallaties dat geëxploiteerd wordt door één van de beheerders of door eenzelfde vervoersonderneming, met uitsluiting van de upstreaminstallaties en directe leidingen;) <W 2005-06-01/33, art. 2, 4°, 011; Inwerkingtreding : 24-06-2005> (10°bis " aardgasvervoersnet " : eenvervoersinstallatie uitsluitend voor het vervoer van aardgas [2 alsook van biogas en gas voortkomend uit biomassa of andere types van gas in de zin van de bepalingen van artikel 2, § 4,]2 en die geëxploiteerd wordt door de met het vervoer van aardgas belaste beheerder, met uitsluiting van de upstream-installaties;) <W 2005-06-01/33, art. 2, 5°, 011; Inwerkingtreding : 24-06-2005> 11° " vervoervergunning " : de vergunning bedoeld in artikel 3; 12° " gasdistributie " : de werkzaamheid die erin bestaat gas via plaatselijke pijpleidingnetten te leveren aan afnemers gevestigd op het grondgebied van één of meer bepaalde gemeenten (, de levering zelf niet inbegrepen); <W 2005-06-01/33, art. 2, 2°, 011; Inwerkingtreding : 24-06-2005> (12°bis " gasdistributie-installaties " : de leidingen, [2 de distributienetten,]2 de opslagmiddelen, de gebouwen, de machines en, in het algemeen, alle toestellen die nodig zijn voor de aardgasdistributie.) <W 2001-07-16/30, art. 2, 005; Inwerkingtreding : 30-07-2001> 13° [2 distributienetbeheerder" : een natuurlijke of rechtspersoon die, overeenkomstig de gewestelijke wetgevingen, de distributie verricht van en verantwoordelijk is voor de exploitatie, het onderhoud en, indien nodig, de ontwikkeling van een distributienet in een gegeven zone en, desgevallend, van de interconnecties met andere netten, en die belast is met het waarborgen van het netvermogen op lange termijn om aan een redelijke vraag naar gasdistributie te voldoen;]2 14° (" aardgaslevering " : de verkoop, wederverkoop daaronder inbegrepen, aan klanten van aardgas, met inbegrip van LNG;) <W 2005-06-01/33, art. 2, 6°, 011; Inwerkingtreding : 24-06-2005> 15° (" leveringsonderneming " : elke natuurlijke of rechtspersoon die de aardgaslevering verricht;) <W 2005-06-01/33, art. 2, 7°, 011; Inwerkingtreding : 24-06-2005> 16° " leveringsvergunning " : de vergunning bedoeld in artikel 15/3; 17° (" geïnterconnecteerd net " : elk samenstel van met elkaar verbonden vervoersnetten;) <W 2005-06-01/33, art. 2, 8°, 011; Inwerkingtreding : 24-06-2005> 18° " directe leiding " : elke leiding voor gasvervoer die fysisch geen deel uitmaakt van het geïnterconnecteerd net; 19° (" verwante onderneming " : een verbonden of geassocieerde onderneming in de zin van het Wetboek van vennootschappen [2 en/of een bedrijf dat aan dezelfde aandeelhouders toebehoort]2;) <W 2005-06-01/33, art. 2, 9°, 011; Inwerkingtreding : 24-06-2005> 20° [3 "verbruikslocatie" : verbruiksinstallaties op een topografisch geïdentificeerde plaats, waarvan het aardgas dat dient voor hun bevoorrading wordt afgenomen van een aardgasvervoersnet, en/of van een distributienet en/of van een directe leiding door eenzelfde netgebruiker;]3 21° " netgebruiker " : elke natuurlijke of rechtspersoon die levert aan of afneemt van het betrokken net; 22° " afnemer " : elke eindafnemer, elke [2 distributienetbeheerder]2 en elke leveringsonderneming; 23° " eindafnemer " : elke natuurlijke of rechtspersoon die gas koopt voor eigen gebruik [2 Elke eindafnemer is een in aanmerking komende afnemer]2; 24° [4 "Verordening (EU) nr. 1227/2011" : de Verordening (EU) nr. 1227/2011 van het Europees Parlement en de Raad van 25 oktober 2011 betreffende de integriteit en transparantie van de groothandelsmarkt voor energie, alsmede de gedelegeerde en uitvoeringshandelingen die de Europese Commissie op grond van deze verordening vaststelt;]4 25° [2 Richtlijn 2009/73/EG " : de Richtlijn 2009/73/EG van het Europees Parlement en de Raad van 13 juli 2009 betreffende gemeenschappelijke regels voor de interne markt voor aardgas en tot intrekking van Richtlijn 2003/55/EG;]2 [1 25°bis " Verordening (EG) nr. 715/2009 " : Verordening (EG) nr. 715/2009 van het Europees Parlement en de Raad van 13 juli 2009 betreffende de voorwaarden voor de toegang tot aardgastransmissienetten en tot intrekking van Verordening (EG) nr. 1775/2005; 25°ter " Verordening (EU) nr. 994/2010 " : Verordening (EU) nr. 994/2010 van het Europees Parlement en de Raad van 20 oktober 2010 betreffende maatregelen tot veiligstelling van de gaslevering en houdende intrekking van Richtlijn 2004/67/EG;]1 [2 25° bis " Verordening (EG) nr. 715/2009 " : Verordening (EG) nr. 715/2009 van het Europees Parlement en de Raad van 13 juli 2009 betreffende de voorwaarden voor de toegang tot aardgastransmissienetten en tot intrekking van Verordening (EG) nr. 1775/2005; 25° ter " Verordening (EG) nr. 713/2009 " : Verordening (EG) nr. 713/2009 van het Europees Parlement en de Raad van 13 juli 2009 tot oprichting van een Agentschap voor de samenwerking tussen energieregulators; " 25° quater " ACER " : Agentschap voor de samenwerking tussen energieregulators, ingesteld door Verordening (EG) nr. 713/2009; 25° quinquies " Verordening (EU) nr. 994/2010" : de Verordening (EU) nr. 994/2010 van 20 oktober 2010 van het Europees Parlement en van de Raad betreffende maatregelen tot veiligstelling van de gaslevering en houdende intrekking van Richtlijn 2004/67/EG van de Raad;]2 [5 25° sexies : "Verordening (EU) nr. 312/2014" : de Verordening (EU) nr. 312/2014 van de Commissie van 26 maart 2014 tot vaststelling van een netcode inzake gasbalancering van transmissienetten;]5 26° " wet van 29 april 1999 " : de wet van 29 april 1999 betreffende de organisatie van de elektriciteitsmarkt; (26bis " wet van 18 juli 1975 " : de wet van 18 juli 1975 betreffende het opsporen en exploiteren van ondergrondse bergruimten in situ bestemd voor het opslaan van gas; ";) <W 2005-06-01/33, art. 2, 11°, 011; Inwerkingtreding : 24-06-2005> 27° " minister " : de federale minister bevoegd voor Energie; (27°bis " Bestuur Energie " : de Algemene Directie Energie van de Federale Overheidsdienst Economie, K.M.O., Middenstand en Energie;) <W 2005-06-01/33, art. 2, 12°, 011; Inwerkingtreding : 24-06-2005> 28° " Commissie " : de Commissie voor de regulering van de elektriciteit en het gas, bedoeld in artikel 15/14; 29° [4 "FSMA" : Autoriteit voor financiële diensten en markten opgericht door de wet van 2 augustus 2002 betreffende het toezicht op de financiële sector en de financiële diensten;]4 [4 29° bis "Administratie Kwaliteit en Veiligheid" : de Algemene Directie Kwaliteit en Veiligheid van de Federale Overheidsdienst - Economie, K.M.O., Middenstand en Energie;]4 30° " gedragscode " : de code vastgesteld in uitvoering van (artikel 15/5undecies); <W 2005-06-01/33, art. 2, 13°, 011; Inwerkingtreding : 24-06-2005> [4 30° bis "Technische Codes voor vervoerinstallaties" : de codes bedoeld in artikel 17, § 2, van deze wet;]4 31° (beheerder van het aardgasvervoersnet " : de beheerder van het aardgasvervoersnet die werd aangewezen conform artikel 8 of artikel 8/1;) <W 2005-06-01/33, art. 2, 14°, 011; Inwerkingtreding : 24-06-2005> (32° " opslaginstallatie voor aardgas " : de installaties eigendom van en/of geëxploiteerd door een beheerder van de opslaginstallatie voor aardgas, gebruikt voor de opslag van aardgas, met inbegrip van de LNG-installaties specifiek gebruikt voor de opslag van aardgas; met uitsluiting van de opslaginstallaties gebruikt voor de productieactiviteiten, alsook de opslaginstallaties die uitsluitend voorbehouden zijn voor de beheerder van het aardgasvervoersnet voor de voltooiing van zijn taken; 33° [2 beheerder van de opslag " : een natuurlijke of rechtspersoon die de opslag verzorgt en verantwoordelijk is voor de exploitatie van de opslaginstallatie;]2 34° " LNG-installatie " : een terminal, eigendom van en/of geëxploiteerd door een beheerder van LNG-installatie, die voor het vloeibaar maken van aardgas, de invoer of de verlading, en de hervergassing van LNG gebruikt wordt, met inbegrip van ondersteunende diensten en de tijdelijke opslag van aardgas die nodig zijn voor het hervergassingsproces van LNG en de daaropvolgende doorlevering aan het aardgasvervoersnet met uitsluiting van de LNG-installaties specifiek gebruikt voor de opslag van aardgas; 35° [2 " beheerder van de LNG-installatie " : iedere natuurlijke of rechtspersoon die aardgas vloeibaar maakt of de invoer, verlading of hervergassing van LNG verricht en die verantwoordelijk is voor het beheer van een LNG-installatie;]2 36° " ondersteunende diensten " : alle diensten die nodig zijn voor de toegang tot de aardgasvervoers- en/of distributienetten en/of LNG-installaties en/of opslaginstallaties en voor de exploitatie ervan, met inbegrip van het opvangen van fluctuaties in systeembelasting en menging, maar uitgezonderd installaties die uitsluitend …[cut; read the original]
+
+### pipelines-act-1965 · Art. 12 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-a3a03e43e7e0f39852745745. Existing records: lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31 (deadline).
+
+> Art. 12.[1 De eigenaar van het private erf dat met de erfdienstbaarheid zoals voorzien in artikel 11 is bezwaard, kan binnen de termijn door de Koning bepaald, aan de minister laten weten dat hij aan de gerechtigde van die erfdienstbaarheid vraagt het bezette gedeelte van het terrein aan te kopen. Wanneer tussen de eigenaar van het bezwaarde erf en de houder van een vervoervergunning geen overeenstemming wordt bereikt over een verkoop in der minne, is het hiernavolgende artikel 14 van toepassing. De vervoerinstallaties moeten worden verplaatst of, zo nodig, weggenomen op verzoek van de eigenaar van het bezwaarde erf of van degene die het recht heeft om er bouwwerken op uit te voeren of om het te omsluiten met een ondoordringbare muur of omheining. Indien de betrokkenen waarvan sprake in het derde lid dit recht uitoefenen zonder de verplaatsing of het wegnemen van de vervoerinstallaties te eisen, behoudt de gerechtigde op de erfdienstbaarheid het recht om het toezicht op deze installaties uit te oefenen en om de werken uit te voeren die nodig zijn voor hun werking, hun onderhoud en hun herstelling. De kosten veroorzaakt door het verplaatsen of wegnemen van de vervoerinstallaties komen ten laste van de gerechtigde op de erfdienstbaarheid; echter, de in het derde lid vermelde personen moeten minstens zes maanden voor zij de voorgenomen werken aanvangen, de gerechtigde op de erfdienstbaarheid hiervan schriftelijk verwittigen.]1 ---------- (1)<W 2014-05-08/23, art. 26, 035; Inwerkingtreding : 01-03-2017 (KB 2016-12-01/37, art. 31, 1°)>
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### pipelines-act-1965 · Art. 3 · LEGISLATION
+
+Why: derogates from or limits art. 1 of this instrument. Passages: p-61c182e8c811c2877a14afbd.
+
+> Art. 3.<W 1999-04-29/43, art. 5, 003; Inwerkingtreding : 05-06-2002> Onverminderd de bepalingen van de wet van 18 juli 1975 betreffende het opsporen en exploiteren van ondergrondse bergruimten in situ bestemd voor het opslaan van gas en de bepalingen van [1 hoofdstuk IV ]1 van deze wet, zijn de bouw en de exploitatie van elke vervoerinstallatie onderworpen aan de voorafgaande toekenning van een individuele vergunning door de minister. Wat de directe leidingen betreft, wordt, onverminderd de andere criteria bepaald met toepassing van artikel 4, 1°, de toekenning van een vervoervergunning onderworpen aan het ontbreken van een aanbod tot gebruik van het geïnterconnecteerd net tegen redelijke economische en technische voorwaarden [1 na raadpleging van de aardgasvervoersnetbeheerder]1. [2 Met de vervoersvergunningen toegekend voor het vervoer van aardgas mogen ook biogas, gas uit biomassa of andere gassoorten, evenals mengelingen van deze gassen met aardgas, worden geïnjecteerd in en vervoerd via het aardgasvervoersnet, in de mate dat deze injectie technisch mogelijk is, dat deze gassen veilig kunnen worden vervoerd over dit net en dat deze gassen of de bekomen mengelingen verenigbaar zijn met de kwaliteitsnormen die op het vermelde net vereist worden.]2 ---------- (1)<W 2012-01-08/02, art. 57, 029; Inwerkingtreding : 21-01-2012> (2)<W 2021-05-18/04, art. 4, 048; Inwerkingtreding : 06-06-2021>
+
+### pipelines-act-1965 · Art. 8/3 · LEGISLATION
+
+Why: derogates from or limits art. 12 of this instrument. Passages: p-bf52dbd6974365992c4f06a7, p-2ccb87c91ca2f48181108f4d, p-7d76ad75293ff76f4316ba4a.
+
+> Art. 8/3.<Ingevoegd bij W 2005-06-01/33, art. 12; Inwerkingtreding : 24-06-2005> § 1. [2 De raad van bestuur is uitsluitend samengesteld uit niet-uitvoerende bestuurders, met uitzondering van de gedelegeerd bestuurder, en minstens voor een derde uit onafhankelijke bestuurders. Deze laatsten worden gekozen ten dele om hun kennis inzake financieel beheer en ten dele om hun nuttige technische kennis en in het bijzonder, om hun relevante kennis van de energiesector. De commissie geeft een eensluidend advies betreffende de onafhankelijkheid van de onafhankelijke bestuurders, en wel ten laatste binnen dertig dagen na de ontvangst van de kennisgeving van de benoeming van deze onafhankelijke bestuurders door het bevoegd orgaan van de beheerder. De raad van bestuur is minstens voor een derde samengesteld uit leden van een ander geslacht dan dat van de overige leden. De beheerders mogen, rechtstreeks of onrechtstreeks, geen vennootsrechten hebben, onder welke vorm dan ook, in een onderneming die gas of elektriciteit levert of produceert. De aardgasvervoersnetbeheerder kan een deelname voor zijn rekening nemen in een onderneming die een buitenlands aardgasvervoersnet beheert van een andere lidstaat van de Europese Gemeenschap voor zover deze onderneming overeenstemt met een van de juridische vormen die bepaald is bij Richtlijn 2009/73/EG en een dergelijke participatie dezelfde waarborgen verschaft als de waarborgen die aanwezig zijn bij de netbeheerder voor aardgas krachtens deze wet. De vervoersnetbeheerder deelt zulke participatie mee aan de commissie alsook iedere ermee verband houdende wijziging.]2 [1 § 1/1. [2 De ondernemingen die aardgas leveren, ondernemingen die aardgas produceren, producenten van elektriciteit, leveranciers van elektriciteit of de tussenpersonen mogen, alleen of gezamenlijk, rechtstreeks of onrechtstreeks, geen deel van het kapitaal van de maatschappij en geen aandelen van de maatschappij aanhouden. Aan de aandelen van deze ondernemingen kan geen stem…
+
+### pipelines-act-1965 · Art. 15/10bis · LEGISLATION
+
+Why: derogates from or limits art. 12 of this instrument. Passages: p-f6b4db6a5fdfbffe4e9f610d, p-bb84ab74e491c3bdaf97ba2a, p-4427515270d4338acf4b496a, p-95b6b3b7d92b120b76555e75, p-b616d54093c1ca962fe96682.
+
+> …asis van de monitoring en het jaarverslag van de commissie en de Nationale Bank bedoeld in het eerste lid, kan de Koning, bij een besluit vastgesteld na overleg in de Ministerraad, op voorstel van de minister, op elk moment besluiten om aan het mechanisme van dit artikel een eind te maken in aanwezigheid van belangrijke marktverstorende effect.]1 ---------- (1)<Ingevoegd bij W 2012-01-08/02, art. 82, 029; Inwerkingtreding : 01-04-2012, in wat betreft § 1 en §§ 5 tot en met 7 ; Inwerkingtreding : 01-01-2013, in wat betreft §§ 2 tot en met 4 (zie W 2012-03-29/01, art. 29)>> (2)<W 2012-03-29/01, art. 28, 030; Inwerkingtreding : 01-04-2012> (3)<W 2012-08-25/04, art. 12, 031; Inwerkingtreding : 13-09-2012> Art. 15/10bis TOEKOMSTIG RECHT. [1 § 1. Onverminderd de mogelijkheid om prijzen te differentiëren naar uren of volume en onverminderd de mogelijkheid om nettarieven, taksen en heffingen door te rekenen, bestaan alle afname- en injectieprijzen aan huishoudelijke afnemers uitsluitend uit de volgende elementen: 1° vaste energieprijzen: Aeuro + Dceuro/kWh; 2° variabele energieprijzen: een indexeringsformule met de samenstelling Aeuro + (B * Index + C) ceuro/kWh, waarbij: a) A: de vaste vergoeding in euro per jaar; b) B: de vermenigvuldigingscoëfficiënt bij de indexeringsparameter; c) Index: de indexeringsparameter, waarbij de waarde wordt uitgedrukt in ceuro/kWh; d) C: de markup in ceuro/kWh; e) D: de vaste prijs in ceuro/kWh. De vaste vergoeding bedoeld in het eerste lid, 1° en 2°, a), kan slechts aangerekend worden naar rato van het aantal dagen van de overeenkomst voor de levering van aardgas tot de opzegging. § 2. Onverminderd de mogelijkheid om prijzen te differentiëren naar uren of volume en onverminderd de mogelijkheid van prijswijzigingsbedingen overeenkomstig artikel VI.83, 2° en 3°, van het Wetboek van Economisch Recht, kunnen contracten met huishoudelijke afnemers, met inbegrip van contracten van onbepaalde duur, niet voorzien in toekomstige prijswijzigingen bin…
+
+### pipelines-act-1965 · Art. 4 · LEGISLATION
+
+Why: refers to art. 1 of this instrument. Passages: p-a03ad3b851c2ea5cc0d8f627.
+
+> Art. 4.<W 1999-04-29/43, art. 6, 003; Inwerkingtreding : 24-10-2000> Na advies van de Commissie bepaalt de Koning : 1° de criteria voor de toekenning van de vervoervergunningen, die inzonderheid betrekking kunnen hebben op : a) de veiligheid en de bedrijfszekerheid van het geïnterconnecteerd net en de directe leidingen; b) de professionele betrouwbaarheid en ervaring van de aanvrager, zijn technische en financiële capaciteit en de kwaliteit van zijn organisatie; c) de interconnectie van het net, alsook het onderhoud en de verbetering van de interoperabiliteit van netten; d) de openbare dienstverplichtingen bedoeld in artikel 15/11, 1°; 2° de procedure voor de toekenning van de vervoervergunningen, inzonderheid de vorm van de aanvraag, het onderzoek van het dossier en de vergoeding die hiervoor moet worden betaald, [1 , de redenen waarom een vergunning kan worden geweigerd]1 en de termijnen waarbinnen de minister moet beslissen en zijn beslissing aan de aanvrager moet meedelen; 3° de gevallen waarin de minister de vervoervergunning kan herzien of intrekken en de toepasselijke procedures; 4° wat er met de vervoervergunning gebeurt in geval van overdracht van de vervoerinstallatie of in geval van controlewijziging, fusie of splitsing van de houder en, in voorkomend geval, de te vervullen voorwaarden en de te volgen procedures voor het behoud of de hernieuwing van de vervoervergunning in deze gevallen. [2 5° de handelingen en werken van minimaal belang die vrijgesteld zijn van een vervoervergunning of onderworpen zijn aan een verplichting tot verklaring.]2 (De voorwaarden van de vervoersvergunningen, bedoeld in het eerste lid kunnen een onderscheid voorzien tussen de bouw en de exploitatie wanneer het gaat om aardgasvervoersinstallaties.) <W 2005-06-01/33, art. 5, 011; Inwerkingtreding : 24-06-2005> [1 De toekenningsprocedure van de in het eerste lid bedoelde vervoervergunningen houdt, in voorkomend geval, rekening met het belang van het project voor de interne aardgasm…
+
+### pipelines-act-1965 · Art. 8/6 · LEGISLATION
+
+Why: refers to art. 1 of this instrument. Passages: p-bafd928d58b10ccbaa485c1f.
+
+Shared excerpt S21 (canonical context/lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31.md:53):
+
+> Art. 8/6.[1 De artikel en 8, 8/1, 8/2, 8/3, 8/4, 8/5 en 8/5bis zijn van toepassing op de gecombineerde netbeheerder.]1 ---------- (1)<W 2012-01-08/02, art. 64, 029; Inwerkingtreding : 21-01-2012> HOOFDSTUK IV. - (Rechten en verplichtingen van de houder van een vervoersvergunning en van de beheerders) <W 2005-06-01/33, art. 16, 011; Inwerkingtreding : 24-06-2005> Afdeling I. [1 Rechten en verplichtingen ingevolge de vervoervergunning, verklaring van openbaar nut en wijziging van het tracé]1 ---------- (1)<W 2014-05-08/23, art. 21, 035; Inwerkingtreding : 01-03-2017 (KB 2016-12-01/37, art. 31, 1°)>
+
+### pipelines-act-1965 · Art. 10 · LEGISLATION
+
+Why: refers to art. 1 of this instrument. Passages: p-d8a992b53d90a8d0e00b9176.
+
+> … het recht gasvervoerinstallaties op te richten onder, op of boven deze private gronden, het toezicht op deze installaties te houden en de werken uit te voeren die nodig zijn voor de werking en het onderhoud ervan, onder de voorwaarden welke in die verklaring zijn genoemd. <W 1999-04-29/43, art. 8, 003; Inwerkingtreding : 05-06-2002> [1 met de uitvoering van de werken van aanleg van de vervoerinstallatie mag slechts een aanvang worden genomen]1 twee maanden nadat de belanghebbende eigenaars en huurders op de hoogte zijn gebracht bij ter post aangetekend schrijven. ---------- (1)<W 2014-05-08/23, art. 24, 035; Inwerkingtreding : 01-03-2017 (KB 2016-12-01/37, art. 31, 1°)>
+
+- pipelines-act-1965 Art. 11 (p-d8a999ae06461bc0ec502cde): refers to art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/1 (p-1e92a402f60f2295e42d33f5, p-54bba9ebf9607118d6a6dd16, p-73c047069a23e24e95a957f4): refers to art. 12 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/4quater (p-0028109b7a7843bb5b08a1cf): refers to art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/5bis (p-85712fc199b6b57bc7e68201, p-5649c5eb23c400e8900bca24, p-5f37aef0902b37c882c8598a, p-0a694491da7a6ed3fc8dfba2, p-4410f0ba22d9fbaa0a10b0cb, p-8f8adebd5aa5c5a7f196c4ea, p-b171daefbc538b09768f7b6c, p-ec6c3899ecf4218829e4594b, p-4f515f9b305319f11f04ccb3, p-7f4f3c5a9bcd74f8606a96c7, p-417304c0fb7457b6c7923266, p-9b85a138bf2f438f29d1e64d, p-3edcdad5778b6e948d2fcdb7, p-eb00d898ed679e7f969f37dc, p-6763c92c61802d7fc72ad63e, p-37572d476394f1c98bd4aa5b, p-a8e0dc303f004c5989fbdcd6, p-2f6ff68029463d228473bfa4, p-92ebbd807a573e28786e7610): refers to art. 12 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/7 (p-d97fd14e8db53569499308e7, p-ed5b67885a2254e01b3293dc): refers to art. 12 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/9 (p-b243c098f67bbf8978e4c204): refers to art. 12 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Other archived texts that cite the target article
+
+- flemish-permit-free-acts-amendment-decree-2016-07-15 Unnumbered Codex item (p-f5e1dfb8ffe3504d59ace167, p-b64ca42d38b6b67f6895f3df, p-cc44b9d31c668224be67d042, p-044113100ee910bad2bc57c0, p-51813bfc7031a709f9e7c41b, p-22b37a1df4f0d2e14e4ff233, p-db4d30acb8f30036398ba010, p-4cea1bd3b73be409ee957ab0, p-7d2c215b436db65e14ab0b1c, p-b6113a13833a86ea542a227f, p-4970c079a908f52bbff73ce2, p-5caec63220d212e651bde425, p-35bc2f346bc50f03346b65f1, p-b8b712bb045bb41bf9e56f17, p-8cb766acad7e48796fe69216, p-6d17fbb405b62412b0d82932, p-8ac4a2ffd298da06ed181ae3, p-0f968935ad59730877e20b56): derogates from, amends or limits art. 12 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- rsz-royal-decree-1969 Art. 19 (p-52573a8ddf3aefc1ef19bf42, p-4df1edfe35f129b667a03ebb, p-7c6c2126877ad1e46e68d0f9, p-bc2c13f68cc4a54755c32192, p-507ce632e278c8bd3e3a9d41, p-8363fba96cb38cd32bd592c3, p-99e3eef37f1c437e07ceb8fe): derogates from, amends or limits art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- cash-wage-payment-royal-decree-2015-12-26 Art. 1 (p-c9377d0c3df0ab2ba98e7426): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- diverse-provisions-act-2006-12-27-i Art. 63 (p-936c1e0033c9960b27a837b4): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- diverse-provisions-act-2006-12-27-i Art. 68 (p-50001e327b26e66b4996b2ca): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- economic-law-code-2013 Art. XX.183 (p-d767108e2b0b0f0e70c0dca4): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- employment-contracts-act-1978 Art. 124 (p-5ad197333388febbdcc13622, p-b5b566e37a26b625bfd37818): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- final-pay-statement-royal-decree-1966-09-27 Art. 1 (p-f1efd229c12c643d038c57ac): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-housing-codex-decree-2020-07-17 Art. 1.3 (p-6a3f74c7219f3763d2869dc4, p-e7de958e7cd661cd4ff3e8a1, p-7d427da19297bd4cbfcc73ab, p-f110c8f904ca6e4031fb093a, p-186049326a737de0845b5f41, p-aa5c6e125742df4b1a68103a, p-c6b3de1aea68a81ae666bc24, p-8add31f4fbbfb38d57eba10e, p-100ccd5ffab4a5f08df8ea4b, p-92a43e65f4b4c02efe6ea520, p-8d7e211233a0d481eeb7fbab): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-vlarem-chemical-waste-gas-decree-2025-09-12 Art. 2 (p-8aa2bdcdc04441458190df81, p-b14032bba5833f5325c3890d, p-5c567b20abe45fa3246271cb, p-77785aa307e797dcf484a36c, p-5eb940277176fba533ae1fed, p-5d9bc07970b91058d90f389a): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-vlarem-ii-1995-codex-2026-12-10 Art. 1.1.2 (p-640b5f1a53a7d3f9c7548df5, p-2fe45225a5a7ab72ecf5c9c3, p-d5b93722bf112bf5997401f6, p-22372e821d8bd2416e58e987, p-bbf277dc3dd5f04425977fbc, p-9f4657917077dc475d5f9452, p-68b767b36cde4fb694d033e9, p-f3e6abaeb671ca100f62d8ce, p-c2654b0ac34f2c1a9f1ebc07, p-bb141bdf2792f2f9fd96577e, p-b25b384567766be938f44269, p-94c12bc43452ef4be2627097, p-d7e7459249cfbe87a7b22f22, p-53db771d2165adb470bc612a, p-9c1318b76a031e0b5824d767, p-650de672109f25a82394e17c, p-e0df97af2f6c5cfaba0c3471, p-5f951914c5d9ab4f1e78da4a, p-9aae7acc503234c902d39c7e, p-5f0a327bd9525aa76f61426b, p-5871b4d1a7e7beffa1d2226c, p-8645376d5fb54c70c5ee159a, p-24a98ee92f1982f8da76b9ae, p-1d424477ffdcc15103559dfd, p-1319e46afd02d0ff2f88e8a5, p-c591833844d02d2da99c3554, p-4869bf2c6cd67eb1aa62e488, p-88262b29e3a22ef089414c7d, p-5e1117d3946a84fa66cc3306, p-0c1e189be38bde038dbe3c8e, p-9ad01a74298d41c4f1cd0698, p-50389fb6810911bdab601b92, p-9eff871de52c02c1582bb488, p-c14093368fe3a4a879bb54bb, p-26f36fd268873b96efe95de6, p-c8f4878a0110e88be1fa7101, p-fc9c71367aeb636ef566d914, p-eb636fc6afa6612124d5b24d, p-273d46e70c63e883a419a445, p-b92fb99b3853d3f92c5d5b85, p-efa5ed473778bedfaccd8514, p-f0289cf3942b3e8a6a79eddf, p-af2f6873f6a9f7ff971aa952, p-1851611e817aa26a770d38dc, p-6a017c8cbb980bc95d7ed7b3, p-14bbf3fa5dbd3307f36e1e5b, p-5e05057b5e02ea587c9e8832, p-040f0c8c9d256c8d1cd26749, p-1f013da095776f599a07ce64, p-5f63c4ae7201f7e71fdc1c08, p-167cd90411a9b80cf51c5870, p-7408de769d82f3406d10e536, p-c73543e38a72fc14f616c82a, p-7f11bd14b96bc012fb41234f, p-4bd7f9e5548f14e9d33c803a, p-a644369ba2aabadc46e7a3f7, p-2b393d96802ed004f85c3d37): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-vlarem-ii-1995-codex-2026-12-13 Art. 1.1.2 (p-60c08c22d6f7ea1d47f31e3d, p-9cc7bd580decffd86f33ddef, p-7c8c3e4088f66bbb9c889cb8, p-5bc786d2a6a49d8e08f51174, p-cd8809d6ece6341821f83a76, p-275e49bd8df7f0ca815c6177, p-51acf0fc829fcd2e009b5f13, p-44df85eeb306fe6a877bf2c2, p-80b387df831c6b424da133d3, p-cd6601a53e231a4e6047da7c, p-1c767f880e483183be49cc0f, p-e9ce584ab38ebd8b05c81a6c, p-6e2ce7b76bd8a461dacf1ea1, p-250105fbd372b82b61d3b7f1, p-2d8611463e548640f87050fb, p-2c8828b4eef2965779fa72f3, p-d5e59bf2a03207531bb665cd, p-bd9af1cbf3fc370db79d4971, p-901b41f6b84edeb491439480, p-08ee9521111939c02fff47fd, p-8dd02c58ac57eecd7cca569b, p-1d27ccae67f1f686191e8bf7, p-3757e3b862142e467e659227, p-17802722a247788bd8962bfb, p-bfc6b34121f9bd152787bbb4, p-6dbc0735765cb904efd3772a, p-6a4b54a66d9e265033677127, p-d61bf950d32e1e584cb2b8be, p-32ab89813443395a383e7820, p-0db7436bf40f7df0c91cd094, p-a8171535e27954e5ed87c8df, p-c48a6a51a250af28aa7031b9, p-50ec823bc7e662429ebbc67a, p-024cedf2b732dca91d963280, p-5c0a93437e89d97b886fd685, p-2f1349c8decea60e6d855f44, p-8275c61cd1a4017006be9746, p-2aafb731e5349f8b5424edea, p-c405b5bbe2091de542d5b089, p-dd125486a7d3556d02415b21, p-82eff6ac6394d0cc9800c120, p-45e150e0af7865538fb95983, p-b61f07b612fa0232bde48369, p-afe94554740506215eb05403, p-fb56bb7c5379e444668e092b, p-c6549c8c2ed67261c6ed719c, p-5dd044014968a7964b762a41, p-35d2dd8f1baac0efb0cecdaf, p-a9b1b84a986279284a4f02ac, p-dabe782de5ab4b831a2af6a2, p-61eeb5e75d87d3b243cea81d, p-50931ced183a3ab6f344557a, p-9bc3cc93b68dd128eee8270e, p-e904bdeb38a7290ea67dbaa0, p-493a675bc0a4f693cca326f9, p-6632b2d777587565a46886e1, p-b3f0f555532d0a49cc23fe8c): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-vlarem-ii-art-1-1-2-2026-12-12 Art. 1.1.2 (p-58d80095f69d3ade95b76b0f, p-318b775b2aa503d04fa0bc85, p-c5f5f5ee1f4b0f3f5f81eb28, p-ce98c46226452f96cc7aafb7, p-eabc25d3e1fbb31d3464472f, p-768b93a23df1679a7815870d, p-7cecbd5679aef46285dea741, p-97ad954ef01bfd461d07cb05, p-159c6f8b2c506a1ff14ea4d7, p-cfef7a8f2323413e87bfb5a1, p-10f8f76dfc275523d7cd707a, p-624daf98c9489a69537fac4b, p-e3d742ec1ab40b8a78082527, p-25bd5f1ab72953fddfa80498, p-105f514aa24d65b32d548027, p-ecb62ddf86593d0364024106, p-61371e13016bacd8fedfe83b, p-4ca230b1b45025fe312cb2ee, p-c58a930106ad01ecd8b01e38, p-d9af159dbf64c5bca7fe961a, p-cdefb7dbb639907064b423b7, p-432deb3289d9f7977a22b3e8, p-7b65af48da4eb66b8d6bf2f2, p-ee0fe76b5c0553a5cfea86c9, p-7fe55cd0474f3b2d6fe48c65, p-4eedb8a127291e7d94c33c59, p-4bf4b06b5480e65b89710d1e, p-13f7484cf3f6215e8987e104, p-cd775e2d40ac5f12f7873719, p-46e180c89b1d6fbb864d8c42, p-7f2f7b75fa3ebebea1ca1d3c, p-24af24ea8e367922a0aa6647, p-850b2a928ebcea2c96d9a6ae, p-2116fe1b55741ced553bbc78, p-0b9961b55d50a8cd7d9752a5, p-a83c70ba1da00867e769ec68, p-2b211a1c24fe77fe1ca8e353, p-fd04dca2c0b1e71653676c50, p-4b1ad2f235ecee5f845fb190, p-1d3508299b3281f11d303abd, p-29d2d7beb1c19ebd1607500f, p-1fa3e0a0ec8802f8a57443a8, p-50dc06c0a5bf03a117b989af, p-7be03127296c1644f1ffc541, p-80da04585688284044519090, p-705231e4a976aa2f5933f509, p-cfd8e4908670ce6c48c3340e, p-7e186caedaec0d90ab39e59d, p-e594bbb9230df60956055559, p-e4b6c69a61005ebaf7cf5bcd, p-e3ec22599a82b0bfb452cda0, p-a23d16957d5beab920473c7c, p-e23acefef6b0abf3e16b354d, p-b1fa58b2d038ae411fded3e0, p-ef6d55702522f2226d2921d8, p-3a2b1959e99c4326ddbe1127, p-5954bbb08d4f162920d32ad0): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12 Art. 2 (p-38063aaba5350e2b993fd58b, p-c7d80904f337a9ba9dcbcfe0, p-1ebe0114477b848cebec94ed, p-81a312d04db0ced5b50e7b1d, p-0ad5e9e0f901c8699fa248e3, p-fde83086caf5302fc2299a5f): cites art. 1 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+- pipelines-act-1965 Art. 2 (p-430631e9d11ecd9422ac8e63): article cited by the target (art. 2). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 2 (p-4cbd1e477b77cb159f0f21bb, p-e7a45e71836b8e18e62d674b): article cited by the target (art. 2). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 5 (p-554f8bab44d9deaabffba2c6): article cited by the target (art. 5). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 6 (p-592f16ee202bb201596634bd): article cited by the target (art. 6). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 7 (p-c8480b61822baa8013ead873): article cited by the target (art. 7). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/3 (p-063a1f51d0015008a8ddfff5): article cited by the target (art. 15/3). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/3 (p-405f26e94f8da6e4b3966087): article cited by the target (art. 15/3). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 8 (p-b042ae19f40882675b2deb2b): article cited by the target (art. 8). Not shown: budget reached; retrieve all listed passages with source.passages.
+## Scope and definition articles
+
+- pipelines-act-1965 Art. 15/5bis (p-95653b48f0b4e40dc6c9f062): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 18/5 (p-22237da7d1bc970b4bad9082): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- pipelines-act-1965 Art. 21-25 (p-3658b20ebea3a667ba04421a, p-a152dccf3435f2ab6a483dc7): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 13 (p-501d06a2775a9bbc231b24fe): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+- 1999-04-29 (Art. 1): `<W 1999-04-29/43, art. 2, 003; Inwerkingtreding : 24-10-2000>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2001-07-16 (Art. 1): `<W 2001-07-16/30, art. 2, 005; Inwerkingtreding : 30-07-2001>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 3°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 4°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 5°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 2°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2001-07-16 (Art. 1): `<W 2001-07-16/30, art. 2, 005; Inwerkingtreding : 30-07-2001>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 6°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 7°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 8°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 9°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 11°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 12°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 13°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 14°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2006-12-27 (Art. 1): `<W 2006-12-27/32, art. 63, 016; Inwerkingtreding : 07-01-2007>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): chamber-doc-51-2773-001, diverse-provisions-act-2006-12-27-i, programme-act-2006-12-27, programme-act-2006-12-27-fr, programme-act-2006-12-27-gazette, programme-act-2006-12-27-gazette-fr, programme-act-2006-errata-2007-01-24, programme-act-2006-errata-2007-02-23, programme-act-2006-limosa
+- 2011-06-11 (Art. 1): `<W 2011-06-11/13, art. 2, 028; Inwerkingtreding : 11-07-2011>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2012-01-08 (Art. 1): `<W 2012-01-08/02, art. 55, 029; Inwerkingtreding : 21-01-2012>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2014-03-26 (Art. 1): `<W 2014-03-26/06, art. 2, 034; Inwerkingtreding : 01-04-2014>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2014-05-08 (Art. 1): `<W 2014-05-08/23, art. 19, 035; Inwerkingtreding : 14-06-2014>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2015-07-08 (Art. 1): `<W 2015-07-08/01, art. 2, 037; Inwerkingtreding : 26-07-2015>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2016-12-25 (Art. 1): `<W 2016-12-25/03, art. 3, 039; Inwerkingtreding : 08-01-2017>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2017-07-31 (Art. 1): `<W 2017-07-31/04, art. 2, 041; Inwerkingtreding : 19-08-2017>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2017-07-31 (Art. 1): `<W 2017-07-31/04, art. 2, 041; Inwerkingtreding : 01-06-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2019-05-09 (Art. 1): `<W 2019-05-09/10, art. 2, 042; Inwerkingtreding : 24-06-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): construction-liability-insurance-act-2019
+- 2019-05-02 (Art. 1): `<W 2019-05-02/30, art. 1, 043; Inwerkingtreding : 01-01-2020>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): various-tax-provisions-act-2019-05-02, various-tax-provisions-act-2019-05-02-gazette
+- 2020-06-12 (Art. 1): `<W 2020-06-12/10, art. 2, 047; Inwerkingtreding : 01-09-2021>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2021-05-18 (Art. 1): `<W 2021-05-18/04, art. 3, 048; Inwerkingtreding : 06-06-2021>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2021-06-04 (Art. 1): `<W 2021-06-04/21, art. 2, 053; Inwerkingtreding : 01-01-2022>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2022-02-14 (Art. 1): `<W 2022-02-14/04, art. 7, 054; Inwerkingtreding : 16-02-2022>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2022-02-28 (Art. 1): `<W 2022-02-28/03, art. 2, 055; Inwerkingtreding : 18-03-2022>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2023-05-21 (Art. 1): `<W 2023-05-21/02, art. 13, 060; Inwerkingtreding : 17-06-2023>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2026-03-11 (Art. 1): `<W 2026-03-11/08, art. 3, 067; Inwerkingtreding : 12-05-2026>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 1): `<W 1999-04-29/43, art. 2, 003; Inwerkingtreding : 24-10-2000>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2001-07-16 (Art. 1): `<W 2001-07-16/30, art. 2, 005; Inwerkingtreding : 30-07-2001>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 3°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 4°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 5°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 2°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2001-07-16 (Art. 1): `<W 2001-07-16/30, art. 2, 005; Inwerkingtreding : 30-07-2001>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 6°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 7°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 8°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 9°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 11°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 12°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 13°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2005-06-01 (Art. 1): `<W 2005-06-01/33, art. 2, 14°, 011; Inwerkingtreding : 24-06-2005>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2006-12-27 (Art. 1): `<W 2006-12-27/32, art. 63, 016; Inwerkingtreding : 07-01-2007>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): chamber-doc-51-2773-001, diverse-provisions-act-2006-12-27-i, programme-act-2006-12-27, programme-act-2006-12-27-fr, programme-act-2006-12-27-gazette, programme-act-2006-12-27-gazette-fr, programme-act-2006-errata-2007-01-24, programme-act-2006-errata-2007-02-23, programme-act-2006-limosa
+- 2011-06-11 (Art. 1): `<W 2011-06-11/13, art. 2, 028; Inwerkingtreding : 11-07-2011>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2012-01-08 (Art. 1): `<W 2012-01-08/02, art. 55, 029; Inwerkingtreding : 21-01-2012>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2014-03-26 (Art. 1): `<W 2014-03-26/06, art. 2, 034; Inwerkingtreding : 01-04-2014>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2014-05-08 (Art. 1): `<W 2014-05-08/23, art. 19, 035; Inwerkingtreding : 14-06-2014>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2015-07-08 (Art. 1): `<W 2015-07-08/01, art. 2, 037; Inwerkingtreding : 26-07-2015>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2016-12-25 (Art. 1): `<W 2016-12-25/03, art. 3, 039; Inwerkingtreding : 08-01-2017>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2017-07-31 (Art. 1): `<W 2017-07-31/04, art. 2, 041; Inwerkingtreding : 19-08-2017>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2017-07-31 (Art. 1): `<W 2017-07-31/04, art. 2, 041; Inwerkingtreding : 01-06-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2019-05-09 (Art. 1): `<W 2019-05-09/10, art. 2, 042; Inwerkingtreding : 24-06-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): construction-liability-insurance-act-2019
+- 2019-05-02 (Art. 1): `<W 2019-05-02/30, art. 1, 043; Inwerkingtreding : 01-01-2020>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): various-tax-provisions-act-2019-05-02, various-tax-provisions-act-2019-05-02-gazette
+- 2020-06-12 (Art. 1): `<W 2020-06-12/10, art. 2, 047; Inwerkingtreding : 01-09-2021>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2021-05-18 (Art. 1): `<W 2021-05-18/04, art. 3, 048; Inwerkingtreding : 06-06-2021>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2021-06-04 (Art. 1): `<W 2021-06-04/21, art. 2, 053; Inwerkingtreding : 01-01-2022>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2022-02-14 (Art. 1): `<W 2022-02-14/04, art. 7, 054; Inwerkingtreding : 16-02-2022>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2022-02-28 (Art. 1): `<W 2022-02-28/03, art. 2, 055; Inwerkingtreding : 18-03-2022>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2023-05-21 (Art. 1): `<W 2023-05-21/02, art. 13, 060; Inwerkingtreding : 17-06-2023>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2026-03-11 (Art. 1): `<W 2026-03-11/08, art. 3, 067; Inwerkingtreding : 12-05-2026>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2026-07-12 (Art. 1): `<W 2026-07-12/05, art. 10, 068; Inwerkingtreding : 01-01-2027>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): pc124-cao-2025-12-11-older-workers-constructiv-allowance-binding-royal-decree-2026-07-12
+- 2014-05-08 (Art. 12): `<W 2014-05-08/23, art. 26, 035; Inwerkingtreding : 01-03-2017 (KB 2016-12-01/37, art. 31, 1°)>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- fps-finance-late-payment-rate-page (INSTRUCTION): FOD Financiën (Treasury) page on the statutory interest rate for late payment in commercial transactions (Act . Cited by target 2, by this instrument 3; cites it 0.
+- late-payment-act-2002 (LEGISLATION): Act of 2 August 2002 on late payment in commercial transactions. Cited by target 2, by this instrument 3; cites it 0.
+- pipelines-act-1965-implementing-decrees-list (SECONDARY): Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other . Cited by target 0, by this instrument 14; cites it 16.
+- social-penal-code-2010 (LEGISLATION): Social Penal Code, consolidated PDF (sanction levels, arts. 132 and 132/1 on worksite registration, art. 184/1. Cited by target 0, by this instrument 0; cites it 23.
+- subcontracting-act-2024-05-15 (LEGISLATION): Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontrac. Cited by target 0, by this instrument 0; cites it 17.
+- wage-protection-act-1965 (LEGISLATION): Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text. Cited by target 0, by this instrument 14; cites it 2.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 0; cites it 11.
+- programme-act-2021-12-27 (LEGISLATION): Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92. Cited by target 0, by this instrument 0; cites it 11.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 0; cites it 8.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 0, by this instrument 0; cites it 7.
+- chamber-doc-56-1373-001-social-penal-code-bill (SECONDARY): Chamber dossier 56K1373: bill amending the Social Penal Code (document 001). Cited by target 0, by this instrument 0; cites it 6.
+- economic-law-code-2013 (LEGISLATION): Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records). Cited by target 0, by this instrument 0; cites it 6.
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 0; cites it 6.
+- programme-act-2004-12-27 (LEGISLATION): Programme Act of 27 December 2004, Justel consolidated text, with the hiring-linked reductions. Cited by target 0, by this instrument 5; cites it 1.
+- brussels-lez-gazette-2022-07-11 (LEGISLATION): Belgian Official Gazette of 11 July 2022 with the Brussels government decree of 30 June 2022 amending the LEZ . Cited by target 0, by this instrument 0; cites it 5.
+- joint-liability-construction-royal-decree-2013-08-17 (LEGISLATION): Royal decree of 17 August 2013 implementing arts. 35/1 and 35/3 of the Wage Protection Act for construction. Cited by target 0, by this instrument 0; cites it 5.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 1; cites it 4.
+- holiday-royal-decree-2023-09-28 (LEGISLATION): Royal decree of 28 September 2023 amending arts. 46, 48 and 49 of the royal decree of 30 March 1967 on annual . Cited by target 0, by this instrument 0; cites it 4.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 0; cites it 4.
+- posting-act-royal-decree-2007-04-01 (LEGISLATION): Royal decree of 1 April 2007 with various implementing measures on the posting of workers to Belgium, Justel c. Cited by target 0, by this instrument 0; cites it 4.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 0; cites it 4.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 0; cites it 4.
+- programme-act-2022-12-26 (LEGISLATION): Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning a. Cited by target 0, by this instrument 0; cites it 4.
+- chamber-doc-51-2773-031 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/031 of 20 December 2006, Programme Act (I) bill, text adopted in plena. Cited by target 0, by this instrument 0; cites it 3.
+- civil-code-book-5-act-2022-04-28 (LEGISLATION): Act of 28 April 2022 introducing Book 5 "Obligations" into the Civil Code, Justel text of the act (amending pr. Cited by target 0, by this instrument 0; cites it 3.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 3.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 0; cites it 3.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-1980 (LEGISLATION): Royal decree of 8 August 1980 on keeping social documents (individual account, personnel register rules), Just. Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-1980-justel-2026-12-09 (LEGISLATION): Royal decree of 8 August 1980 on keeping social documents, Justel consolidated page as retrieved on 9 December. Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 0; cites it 3.
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 0, by this instrument 2; cites it 1.
+- various-labour-provisions-act-2018-01-15 (LEGISLATION): Act of 15 January 2018 on various labour provisions, Justel. Cited by target 0, by this instrument 0; cites it 3.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 0; cites it 3.
+- various-provisions-act-i-2008-12-22 (LEGISLATION): Act of 22 December 2008 on various provisions (I), Justel consolidated text. Cited by target 0, by this instrument 0; cites it 3.
+- annual-holidays-royal-decree-1967 (LEGISLATION): Royal decree of 30 March 1967 on the general implementing rules of the annual holidays laws, Justel consolidat. Cited by target 0, by this instrument 0; cites it 2.
+- cash-wage-payment-royal-decree-2015-12-26 (LEGISLATION): Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or practice on p. Cited by target 0, by this instrument 0; cites it 2.
+- chamber-doc-56-1378-001-programme-act-bill (SECONDARY): Chamber dossier 56K1378: bill of the programme act (document 001). Cited by target 0, by this instrument 0; cites it 2.
+- council-of-state-advice-74803-programme-act-2023 (SECONDARY): Council of State advice 74.803/1-2-3-4 of 10 November 2023 on the preliminary draft Programme Act (2023). Cited by target 0, by this instrument 0; cites it 2.
+- 59 additional instrument locators: employment-contracts-act-1978, final-pay-statement-royal-decree-1966-09-27, flemish-lez-annex-gazette-2017-05-09, flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12, gas-safety-act-1970, judicial-code-part-3-competence-1967, pay-statement-data-royal-decree-2009-09-20, performance-statement-royal-decree-1984-01-18, pipelines-works-royal-decree-1988, programme-act-2006-limosa, public-procurement-award-royal-decree-2017-04-18, public-procurement-placement-special-royal-decree-2017, scriptural-wage-payment-royal-decree-1986-03-05, social-security-principles-act-1981, special-act-institutional-reform-1980-08-08, walloon-environmental-permit-decree-1999, welfare-act-1996, association-work-act-2020-12-24, brugel-decision-414-2026-gas-technical-regulation, brugel-decision-80-2018-technical-regulations, chamber-doc-56-1378-019-amendments-social-affairs, chamber-doc-56-1378-028-programme-act, chamber-doc-56-1378-037-programme-act, civil-code-book-5-obligations-2022, civil-code-book-6-extracontractual-liability-2024, criminal-surcharges-act-1952-03-05, decree-law-1944-12-28-social-security-workers-fr, eu-uk-trade-cooperation-agreement-consolidated-2025-01-04, flemish-energy-decree-2009, flemish-housing-codex-decree-2020-07-17, flemish-klip-government-decree-2009, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-vlarem-chemical-waste-gas-decree-2025-09-12, flemish-vlarem-ii-1995-codex-2026-12-10, flemish-vlarem-ii-1995-codex-2026-12-13, flemish-vlarem-ii-art-1-1-2-2026-12-12, flemish-vlarema-2012, foreign-workers-act-1999, foreign-workers-act-1999-recopy-2026-12, judicial-code-part-5-seizure-1967, labour-act-1971, mobility-greening-act-2021-11-25, paid-sportsperson-employment-act-1978-02-24, pc124-cao-2011-10-13-conditions, pc124-cao-2013-06-13-dredging-seafarers, pc124-cao-2013-06-13-dredging-seafarers-binding-royal-decree-2014-02-21, pc124-cao-2014-06-12-wage-scales, pc124-cao-2026-03-19-landing-job-supplementary-allowance, pc124-conditions-cao-2011-binding-2012-09-20-a, pc124-conditions-cao-2011-binding-2012-09-20-b, pc124-wage-scales-cao-binding-2015-04-10, procurement-execution-rules-2013, programme-act-2026, programme-act-2026-05-30-justel, royal-decree-213-1983, social-security-act-1969, various-provisions-act-2009-12-30, vat-rates-royal-decree-20-coordinated, vat-royal-decrees-fisconet-collection-2026-02
+
+## Further archived texts citing the target article (not shown)
+
+- brugel-decision-414-2026-gas-technical-regulation: 1 more passage(s)
+- brugel-decision-80-2018-technical-regulations: 1 more passage(s)
+- gas-safety-act-1970: 1 more passage(s)
+- joint-liability-construction-royal-decree-2013-08-17: 1 more passage(s)
+- judicial-code-part-5-seizure-1967: 1 more passage(s)
+- pay-statement-data-royal-decree-2009-09-20: 1 more passage(s)
+- pipelines-act-1965-implementing-decrees-list: 3 more passage(s)
+- programme-act-i-2002-12-24: 1 more passage(s)
+- social-documents-royal-decree-5-1978: 1 more passage(s)
+- social-documents-royal-decree-5-1978-justel-2026-12-09: 1 more passage(s)
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: external: brugel-decision-414-2026-gas-technical-regulation Art. 1.2 (p-975cb36fced49943e2ffcad1, p-22594a79f09f22e95e8f6158, p-07530063390c2a01cb506c65, p-0f4f2310be184871b8b11cbb, p-9dd242c622cfa265d8f16fab, p-898987424591c7b0b576d7a3, p-11fea4c3c713d35be8df5617, p-7014f6cede406bc125847ce1, p-0f07e9e5dc0cb6c1c28731d9, p-06c4aef4aa73fdda574d99e4, p-f6c010c6e7154bf650162f0a, p-a2dddfbedbc8ca7e21febc71): cites art. 1 of this instrument (guidance, not law).
+- Context omitted: external: brugel-decision-80-2018-technical-regulations Art. 2 (p-eb623ba115e2aa79d20845c7, p-f13ed31e563bdf98835be692, p-eb33e0816109416e937a0340, p-89c194e3d0566aa1f50ee7f8, p-e83d7af180d2ea28ffea27a5, p-778c791d4d126a4f8f1c2787, p-f5aa9faef98bccd34f70c626, p-0352518271515298835fd479, p-0e59d34a84586ec0e5d0ed29, p-e4a238977295263a47a17208, p-b8c78fd06175a28a2625b13a): cites art. 1 of this instrument (guidance, not law).
+- Context omitted: external: gas-safety-act-1970 Art. 1 (p-b455c6046a9b968feaedff07): cites art. 1 of this instrument.
+- Context omitted: external: joint-liability-construction-royal-decree-2013-08-17 Art. 1 (p-120f6559aab1deded16c9559): cites art. 1 of this instrument.
+- Context omitted: external: judicial-code-part-5-seizure-1967 Art. 1390ter (p-8a94f39a63ae75863a8beb2d): cites art. 1 of this instrument.
+- Context omitted: external: pay-statement-data-royal-decree-2009-09-20 Art. 1 (p-69087da9a0914eb7e7312852, p-8cfc2e9b524834d166735e47, p-a8107d617e106002a349e1f7): cites art. 1 of this instrument.
+- Context omitted: outbound: pipelines-act-1965 Art. 8/1 (p-83f0bde1847f209143f7bd2c): article cited by the target (art. 8/1).
+- Context omitted: outbound: pipelines-act-1965 Art. 15/5 (p-a6dcc47bcdcca3f26d189d0d): article cited by the target (art. 15/5).
+- Context omitted: outbound: pipelines-act-1965 Art. 15/10 (p-12d4f8414ee5497e686f1ce5): article cited by the target (art. 15/10).
+- Context omitted: outbound: pipelines-act-1965 Art. 15/14 (p-1456f3579ff2a478632dc92c): article cited by the target (art. 15/14).
+- Context omitted: outbound: pipelines-act-1965 Art. 17 (p-bdb7c371bbdd85b71909a12d): article cited by the target (art. 17).
+- Context omitted: outbound: pipelines-act-1965 Art. 8 (p-c68072bce38b92443ccff306, p-166cc204e0899e5717534e28, p-d261a0ce400ccb335a1e9e39, p-f167c94b36d14016fa35734f): article cited by the target (art. 8).
+- Context omitted: outbound: pipelines-act-1965 Art. 8/1 (p-fe361496923140017df5fa8b): article cited by the target (art. 8/1).
+- Context omitted: outbound: pipelines-act-1965 Art. 9 (p-cc91632bf9e2dcbf906b81a5): article cited by the target (art. 9).
+- Context omitted: outbound: pipelines-act-1965 Art. 14 (p-94a41c1fbecaefd095892fac): article cited by the target (art. 14).
+- Context omitted: outbound: pipelines-act-1965 Art. 15/5 (p-1e2c30b76c919bcae641eb3a): article cited by the target (art. 15/5).
+- Context omitted: inbound: pipelines-act-1965 Art. 15/9bis (p-601349ad31c63f4e8906790d, p-46f57b333313a44a238acc9f, p-84f6f9b2bd05d46d80ea64da): refers to art. 1 of this instrument.
+- Context omitted: outbound: pipelines-act-1965 Art. 15/10 (p-bd7456205e0cfa5b1e72aeb8, p-cdba05d67f87575205d3a20b, p-3e1942244337f8108ea764b3): article cited by the target (art. 15/10).
+- Context omitted: inbound: pipelines-act-1965 Art. 15/11 (p-82efffc790c007ef8be69180, p-9e9a7577ba3cc80b045d68e9, p-12b85c86e43d65acc96d6c9c, p-b4d5a117540266e31704cfc6): refers to art. 1 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 15/14 (p-6907589b0f9c5c5c83951f1d, p-4bd326b7bd4885eccf215b91, p-c38ba6044d6a8d9435e0a009, p-c07faa0462ff50617be59246, p-9aee78095940200355c2c701): refers to art. 1 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 15/14bis (p-43b6b5530a09c8dae6e62266): refers to art. 1 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 15/14ter (p-a7db1d979721ba67f8db1cf7): refers to art. 1 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 15/14quater (p-62bea19661abcae246b43c6e): refers to art. 12 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 15/20 (p-a215de51ec6543fdc3492a08): refers to art. 1 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 15/20bis (p-e804d3e4733a7f871a44c5a1): refers to art. 1 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 15/22 (p-6a568dc04b9b366a4d1bd524): refers to art. 1 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 16 (p-21ff3b2bb7fa13d8b42af425, p-d97d61ab7b28f7dd6632fde3): refers to art. 1 of this instrument.
+- Context omitted: outbound: pipelines-act-1965 Art. 17 (p-9bb98087ea784b85274e7680, p-10ffbbab1c1f6c49001eecea): article cited by the target (art. 17).
+- Context omitted: outbound: pipelines-act-1965 Art. 19 (p-60d3ca0162820a8fb22442f2): article cited by the target (art. 19).
+- Context omitted: inbound: pipelines-act-1965 Art. 20/1 (p-2f7609c7d50a594ee00b7c08): refers to art. 1 of this instrument.
+- Context omitted: external: pipelines-act-1965-implementing-decrees-list  (p-b66361b086d3ed04fef446f1): cites art. 1 of this instrument (guidance, not law).
+- Context omitted: external: pipelines-act-1965-implementing-decrees-list  (p-333a54f6be51f41773f1a290): cites art. 1 of this instrument (guidance, not law).
+- Context omitted: external: pipelines-act-1965-implementing-decrees-list  (p-e7b3b58e3fbcec469a6c4f74): cites art. 1 of this instrument (guidance, not law).
+- Context omitted: external: programme-act-i-2002-12-24 Art. 433 (p-8e2537973aa216f94516f119): cites art. 12 of this instrument.
+- Context omitted: external: social-documents-royal-decree-5-1978 Art. 11 (p-9ad183b7f2ffcd6f68f57589): cites art. 12 of this instrument.
+- Context omitted: external: social-documents-royal-decree-5-1978-justel-2026-12-09 Art. 11 (p-e4a9b8d83841ec63316ae5cd): cites art. 12 of this instrument.
+
+## Not available
+
+- pipelines-act-1965: cited art. 003 not resolved in the extracted text
+- pipelines-act-1965: cited art. 005 not resolved in the extracted text
+- pipelines-act-1965: cited art. 016 not resolved in the extracted text
+- pipelines-act-1965: cited art. 028 not resolved in the extracted text
+- pipelines-act-1965: cited art. 029 not resolved in the extracted text
+- pipelines-act-1965: cited art. 034 not resolved in the extracted text
+- pipelines-act-1965: cited art. 035 not resolved in the extracted text
+- pipelines-act-1965: cited art. 037 not resolved in the extracted text
+- pipelines-act-1965: cited art. 039 not resolved in the extracted text
+- pipelines-act-1965: cited art. 041 not resolved in the extracted text
+- pipelines-act-1965: cited art. 042 not resolved in the extracted text
+- pipelines-act-1965: cited art. 043 not resolved in the extracted text
+- pipelines-act-1965: cited art. 047 not resolved in the extracted text
+- pipelines-act-1965: cited art. 048 not resolved in the extracted text
+- pipelines-act-1965: cited art. 053 not resolved in the extracted text
+- pipelines-act-1965: cited art. 054 not resolved in the extracted text
+- pipelines-act-1965: cited art. 055 not resolved in the extracted text
+- pipelines-act-1965: cited art. 060 not resolved in the extracted text
+- pipelines-act-1965: cited art. 067 not resolved in the extracted text
+- pipelines-act-1965: cited art. 068 not resolved in the extracted text
+- pipelines-act-1965: cited art. 13/1 not resolved in the extracted text
+- pipelines-act-1965: cited art. 26 not resolved in the extracted text
+- pipelines-act-1965: cited art. 30ter of instrument dated 2003-10-13 not resolved
+- pipelines-act-1965: cited art. 31 not resolved in the extracted text
+- pipelines-act-1965: cited art. 524 not resolved in the extracted text
+- pipelines-act-1965: cited art. 55 not resolved in the extracted text
+- pipelines-act-1965: cited art. 56 not resolved in the extracted text
+- pipelines-act-1965: cited art. 57 not resolved in the extracted text
+- pipelines-act-1965: cited art. 63 not resolved in the extracted text
+
+---
+
+Canonical context: context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md
+
+# Legal context: lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex and rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### pipelines-act-1965 · unlabelled passage · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-87b9a7e1ae44ef51c2ebc0cc. Existing records: lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281 (financial).
+
+> Titel 1965041214 12 APRIL 1965. - Wet betreffende het vervoer van gasachtige produkten en andere door middel van leidingen. (NOTA : opgeheven voor het Waalse Gewest, wat betreft de milieubescherming voor de in het decreet van 11 maart 1999 betreffende de milieuvergunning bedoelde inrichtingen, bij DWG 1999-03-11/39, art. 175; Inwerkingtreding : 01-10-2002) (NOTA : Art. 9 ; 13 ; 15/1 gewijzigd met ingang op een onbepaalde datum bij W 2014-05-08/23, art. 23; 27; 28, 035; Inwerkingtreding : onbepaald ) (NOTA : Raadpleging van vroegere versies vanaf 23-09-1987 en tekstbijwerking tot 20-07-2026) Publicatie: 7 mei 1965 Nummer: 1965041214 bladzijde: 5260 Dossiernummer: 1965-04-12/30 Inwerkingtreding : 17 juni 1965 67 gearchiveerde versies 185 uitvoeringbesluiten
+
+### pipelines-act-1965 · Art. 9 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-cc91632bf9e2dcbf906b81a5. Existing records: lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281 (financial).
+
+> Art. 9.De (houder van een vervoervergunning) heeft het recht alle werken uit te voeren, onder, op of boven het openbaar domein, die nodig zijn voor de oprichting, de werking en het onderhoud in goede staat van de gasvervoerinstallaties. Deze werken moeten worden uitgevoerd overeenkomstig (de voorwaarden die in de vervoervergunning zijn vermeld), en met inachtneming van alle ter zake geldende wets- en verordeningsbepalingen. <W 1999-04-29/43, art. 8, 003; Inwerkingtreding : 05-06-2002> Wanneer 's lands belang het vereist, heeft de Koning het recht de ligging of het tracé van de gasvervoerinstallatie en de desbetreffende werken te doen wijzigen. De kosten van deze wijzigingen komen ten laste van degene die de gasvervoerinstallatie exploiteert. Ditzelfde recht bezitten ook de Staat, de provincie en de gemeente ten aanzien van de gasvervoerinstallaties op hun openbaar domein opgericht. De aldus verrichte wijzigingen geschieden op kosten van degene die de gasvervoerinstallatie exploiteert, indien zij zijn opgelegd hetzij terwille van de openbare veiligheid, hetzij terwille van de vrijwaring van het landschapsschoon, hetzij in het belang van een openbare dienst of van de waterlopen, kanalen en openbare wegen, hetzij wegens verandering in de toegangen tot de eigendommen gelegen langs de openbare weg. In de andere gevallen komen de kosten ten laste van de Staat, de provincie of de gemeente; deze laatste kunnen dan een voorafgaande prijsberekening vragen; als er onenigheid is over de prijs van de uit te voeren werken, kunnen zij ze zelf uitvoeren. (NOTA : bij arrest nr 08/2016 van 21-01-2016 (B.St. 17-03-2016, p. 18178), heeft het Grondwettelijk Hof het achtste tot elfde lid van artikel 9 vernietigd, ingevoegd bij artikel 23 van W 2014-05-08/23, in zoverre zij van toepassing zijn op het openbaar domein bedoeld in artikel 6, § 1, X, eerste lid, 1° tot 5°, van de bijzondere wet van 8 augustus 1980 tot hervorming der instellingen)
+
+### pipelines-act-1965 · Art. 16 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-21ff3b2bb7fa13d8b42af425, p-d97d61ab7b28f7dd6632fde3. Existing records: lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281 (financial); lk-a37fed2c-3073-4429-8cbd-089bfa93da3f (reference).
+
+Shared excerpt S24 (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:23):
+
+> Art. 16.Voor de uitvoering van deze wet bepaalt de Koning onder meer : 1° [1 ...]1; 2° welke overheden of diensten, behalve provincies en gemeenten, moeten worden geraadpleegd en binnen welke termijn zij hun advies moeten geven; 3° de procedure en de formaliteiten die in acht moeten worden genomen bij elk in artikel 9 bedoeld gebruik van het openbaar domein, of wanneer de centrale, provinciale of gemeentelijke overheden, overeenkomstig hetzelfde artikel, de op hun openbaar domein aangelegde vervoerinstallaties willen doen wijzigen; 4° de procedure die moet worden gevolgd voor de verklaring van openbaar nut bedoeld in artikel 10, en binnen welke termijn gevolg moet worden gegeven aan een aanvraag tot verklaring van openbaar nut; 5° (...); <W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002> 6° (...); <W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002> 7° de [2 schadebedingen]2 die mogen worden gesteld in geval van niet-nakoming van de verbintenissen inzake gasvervoer; (8° de voorschriften die moeten worden in acht genomen door eenieder die, in de nabijheid van vervoerinstallaties door middel van leidingen, werken uitvoert, doet uitvoeren of beoogt uit te voeren.) [1 Deze voorschriften kunnen veiligheidsverplichtingen voorzien ten laste van de natuurlijke en rechtspersonen die werken uitvoeren in de nabijheid van leidingen, zonder afbreuk te doen aan de bepalingen van hoofdstuk V van de wet van 4 augustus 1996 betreffende het welzijn van de werknemers bij de uitvoering van hun werk en haar uitvoeringsbesluiten.]1 <W 1987-07-28/34, art. 1, 002; Inwerkingtreding : 1987-10-03> De Koning bepaalt ook de schaal van de maximumretributies die de Staat, de provincie of de gemeente, overeenkomstig artikel 13, als vergoeding voor de bezetting van zijn openbaar of privaat domein mag heffen, alsmede de schaal van de minimumuitkeringen die krachtens hetzelfde artikel aan private personen verschuldigd zijn. ---------- (1)<W 2014-05-08/23, art. 34, 035; Inwerkingtreding : 14-05-2016> (2)<W 2022-04-28/25, art. 32, 057; Inwerkingtreding : 01-01-2023> Art. 16_BRUSSELS_HOOFDSTEDELIJK_GEWEST. Voor de uitvoering van deze wet bepaalt de Koning onder meer : 1° [1 ...]1; 2° welke overheden of diensten, behalve provincies en gemeenten, moeten worden geraadpleegd en binnen welke termijn zij hun advies moeten geven; 3° (NOTA : punt 3° opgeheven voor her Brussels Hoofdstedelijk Gewest voor zover het op de bouwplaatsen betrekking heeft. <ORD 2008-07-03/43, art. 91, 021; Inwerkingtreding : 01-11-2013>) de procedure en de formaliteiten die in acht moeten worden genomen bij elk in artikel 9 bedoeld gebruik van het openbaar domein, of wanneer de centrale, provinciale of gemeentelijke overheden, overeenkomstig hetzelfde artikel, de op hun openbaar domein aangelegde vervoerinstallaties willen doen wijzigen; 4° de procedure die moet worden gevolgd voor de verklaring van openbaar nut bedoeld in artikel 10, en binnen welke termijn gevolg moet worden gegeven aan een aanvraag tot verklaring van openbaar nut; 5° (...); <W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002, voorzover art. 15/3 invoegt in deze wet> 6° (...); <W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002, voorzover art. 15/3 invoegt in deze wet> 7° de [2 schadebedingen]2 die mogen worden gesteld in geval van niet-nakoming van de verbintenissen inzake gasvervoer; (8° de voorschriften die moeten worden in acht genomen door eenieder die, in de nabijheid van vervoerinstallaties door middel van leidingen, werken uitvoert, doet uitvoeren of beoogt uit te voeren.) [1 Deze voorschriften kunnen veiligheidsverplichtingen voorzien ten laste van de natuurlijke en rechtspersonen die werken uitvoeren in de nabijheid van leidingen, zonder afbreuk te doen aan de bepalingen van hoofdstuk V van de wet van 4 augustus 1996 betreffende het welzijn van de werknemers bij de uitvoering van hun werk en haar uitvoeringsbesluiten.]1 <W 1987-07-28/34, art. 1, 002; Inwerkingtreding : 1987-10-03> De Koning bepaalt ook de schaal van de maximumretributies die de Staat, de provincie of de gemeente, overeenkomstig artikel 13, als vergoeding voor de bezetting van zijn openbaar of privaat domein mag heffen, alsmede de schaal van de minimumuitkeringen die krachtens hetzelfde artikel aan private personen verschuldigd zijn. ---------- (1)<W 2014-05-08/23, art. 34, 035; Inwerkingtreding : 14-05-2016> (2)<W 2022-04-28/25, art. 32, 057; Inwerkingtreding : 01-01-2023>
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### pipelines-act-1965 · Art. 8/1 · LEGISLATION
+
+Why: derogates from or limits art. 9 of this instrument. Passages: p-fe361496923140017df5fa8b.
+
+> Art. 8/1. <Ingevoegd bij W 2005-06-01/33, art. 9; Inwerkingtreding : 23-03-2006> § 1. In afwijking van artikel 8 wordt de aardgasonderneming die op 1 juli 2004 houder is van één of meer aardgasvervoersvergunningen met toepassing van deze wet en de uitvoeringsbesluiten ervan, of van vergunningen voor de aardgasopslag, met inbegrip van de vergunningen afgeleverd met toepassing van de wet van 18 juli 1975 en de uitvoeringsbesluiten ervan, van rechtswege benoemd vanaf de datum van inwerkingtreding van dit artikel, tot, naargelang van het geval : 1° beheerder van het aardgasvervoersnet; 2° beheerder van de opslaginstallatie voor aardgas; 3° beheerder van de LNG-installatie. Elk van deze drie benoemingen geldt tot de definitieve aanwijzing van de betrokken beheerder, overeenkomstig artikel 8, of tot de weigering van de minister deze benoeming te aanvaarden. § 2. Elke in § 1 bedoelde beheerder kan de functie van gecombineerd netbeheerder vervullen.
+
+### pipelines-act-1965 · Art. 25 · LEGISLATION
+
+Why: derogates from or limits art. 9 of this instrument. Passages: p-01e759c02e6871208df7f984.
+
+> Art. 25. <Ingevoegd bij W 2005-06-01/33, art. 40; Inwerkingtreding : 24-06-2005> De hoofdstukken IVter en IVquater van deze wet zijn niet van toepassing op [1 ...]1 de Zeepipe-installaties op Belgisch grondgebied. ---------- (1)<W 2016-12-25/03, art. 9, 039; Inwerkingtreding : 08-01-2017>
+
+### pipelines-act-1965 · Art. 8/2 · LEGISLATION
+
+Why: refers to art. 16 of this instrument. Passages: p-412caf39088d5510b393717c.
+
+Shared excerpt S26 (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:47):
+
+> Art. 8/2, 8/3, 8/4, 8/5, 8/5bis, 8/6 HOOFDSTUK IV. - (Rechten en verplichtingen van de houder van een vervoersvergunning en van de beheerders) <W 2005-06-01/33, art. 16, 011; Inwerkingtreding : 24-06-2005> Afdeling I. [1 Rechten en verplichtingen ingevolge de vervoervergunning, verklaring van openbaar nut en wijziging van het tracé]1
+
+### pipelines-act-1965 · Art. 1 · LEGISLATION
+
+Why: refers to art. 9 of this instrument. Passages: p-c495281ed1ac2455cbf240e1, p-dc8ebf23455b5dc4159d4a96, p-75fad07a9abd0eac9cb84303, p-7455b749b1eef3b69a114769, p-949b442a216388765b8a7ec6, p-f833bfac94260ffd2dc02151, p-5602acb4b04c73924e25b6e3, p-c324d6adbeee8748d07ae09c, p-5c1a13b74777173fe2397170, p-263c1809f781e5d300b2a932, p-48f8f86c494b05b0e1fb2aa4, p-466684c6e69d7b1790178791, p-c60d0cc7d3588e19239b6764, p-f6c2b17e6745f9a833369df0. Existing records: lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31 (deadline).
+
+> …f rechtspersoon die de aardgaslevering verricht;) <W 2005-06-01/33, art. 2, 7°, 011; Inwerkingtreding : 24-06-2005> 16° " leveringsvergunning " : de vergunning bedoeld in artikel 15/3; 17° (" geïnterconnecteerd net " : elk samenstel van met elkaar verbonden vervoersnetten;) <W 2005-06-01/33, art. 2, 8°, 011; Inwerkingtreding : 24-06-2005> 18° " directe leiding " : elke leiding voor gasvervoer die fysisch geen deel uitmaakt van het geïnterconnecteerd net; 19° (" verwante onderneming " : een verbonden of geassocieerde onderneming in de zin van het Wetboek van vennootschappen [2 en/of een bedrijf dat aan dezelfde aandeelhouders toebehoort]2;) <W 2005-06-01/33, art. 2, 9°, 011; Inwerkingtreding : 24-06-2005> 20° [3 "verbruikslocatie" : verbruiksinstallaties op een topografisch geïdentificeerde plaats, waarvan het aardgas dat dient voor hun bevoorrading wordt afgenomen van een aardgasvervoersnet, en/of van een distributienet en/of van een directe leiding door eenzelfde netgebruiker;]3 21° " netgebruiker " : elke natuurlijke of rechtspersoon die levert aan of afneemt van het betrokken net; 22° " afnemer " : elke eindafnemer, elke [2 distributienetbeheerder]2 en elke leveringsonderneming; 23° " eindafnemer " : elke natuurlijke of rechtspersoon die gas koopt voor eigen gebruik [2 Elke eindafnemer is een in aanmerking komende afnemer]2; 24° [4 "Verordening (EU) nr. 1227/2011" : de Verordening (EU) nr. 1227/2011 van het Europees Parlement en de Raad van 25 oktober 2011 betreffende de integriteit en transparantie van de groothandelsmarkt voor energie, alsmede de gedelegeerde en uitvoeringshandelingen die de Europese Commissie op grond van deze verordening vaststelt;]4 25° [2 Richtlijn 2009/73/EG " : de Richtlijn 2009/73/EG van het Europees Parlement en de Raad van 13 juli 2009 betreffende gemeenschappelijke regels voor de interne markt voor aardgas en tot intrekking van Richtlijn 2003/55/EG;]2 [1 25°bis " Verordening (EG) nr. 715/2009 " : Verordening (EG) nr. 715/2009 van het …
+
+### pipelines-act-1965 · Art. 8 · LEGISLATION
+
+Why: refers to art. 9 of this instrument. Passages: p-c68072bce38b92443ccff306, p-166cc204e0899e5717534e28, p-d261a0ce400ccb335a1e9e39, p-f167c94b36d14016fa35734f.
+
+> …d en, in het geval van de beheerder van het aardgasvervoersnet, in voorkomend geval, heeft geleid tot de afwezigheid van de certificering met toepassing van de procedure bedoeld in § § 4bis, 4ter en 4quater ; 3° de onafhankelijkheid van deze beheerder door fusie, splitsing of significante wijzigingen in het aandeelhouderschap in het gedrang zou kunnen komen en, in voorkomend geval, heeft geleid tot de weigering van de certificering met toepassing, van § § 4bis en 4ter.]1 § 8. Elke in § 1 bedoelde beheerder kan de functie van gecombineerd netbeheerder vervullen. ---------- (1)<W 2012-01-08/02, art. 61, 029; Inwerkingtreding : 21-01-2012> (2)<W 2012-08-25/04, art. 9, 031; Inwerkingtreding : 13-09-2012> (3)<W 2013-12-26/14, art. 15, 033; Inwerkingtreding : 31-12-2013> (4)<W 2021-07-21/11, art. 14, 050; Inwerkingtreding : 03-09-2021> Onderafdeling 2. - Niet-definitief stelsel <Ingevoegd bij W 2005-06-01/33, art. 8; Inwerkingtreding : 24-06-2005>
+
+### pipelines-act-1965 · Art. 8/6 · LEGISLATION
+
+Why: refers to art. 16 of this instrument. Passages: p-bafd928d58b10ccbaa485c1f.
+
+Read identical shared excerpt S21 above (canonical context/lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31.md:53).
+
+### pipelines-act-1965 · Art. 15/1 · LEGISLATION
+
+Why: refers to art. 16 of this instrument. Passages: p-1e92a402f60f2295e42d33f5, p-54bba9ebf9607118d6a6dd16, p-73c047069a23e24e95a957f4.
+
+Shared excerpt S28 (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:71):
+
+> … bepaald door artikel 12, § 3 van Verordening (EG) nr. 715/2009. § 8. De beheerders van het vervoersnet voor aardgas, van de opslaginstallatie van aardgas en van een LNG installatie zenden aan de Algemene Directie Energie een afschrift over met het geheel van de informatie die zij gehouden zijn aan de commissie over te zenden in het kader van de gedragscode bedoeld bij artikel 15/5undecies.]1 (NOTA : bij arrest nr 117/2013 van 07-08-2013, heeft het Grondwettelijk Hof de woorden « in overleg met de Algemene Directie Energie » in artikel 15/1, § 3, 7° vernietigd) ---------- (1)<W 2012-01-08/02, art. 65, 029; Inwerkingtreding : 21-01-2012> (2)<W 2013-12-26/14, art. 16, 033; Inwerkingtreding : 31-12-2013> (3)<W 2014-05-08/23, art. 28, 035; Inwerkingtreding : onbepaald > (4)<W 2023-07-31/11, art. 16, 063; Inwerkingtreding : 01-01-2024>
+
+### pipelines-act-1965 · Art. 15/5undecies · LEGISLATION
+
+Why: refers to art. 16 of this instrument. Passages: p-88015637fd65ab8b35f30c25, p-3bbb1525d480a860ef95e137.
+
+Shared excerpt S30 (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:77):
+
+> … transportcontract door de beheerder van een interconnector bij de commissie ingediend voor goedkeuring. De commissie is bevoegd om zo nodig van de beheerder van een interconnector te verlangen dat hij de voorwaarden van het transportcontract wijzigt om ervoor te zorgen dat deze evenredig zijn en op niet-discriminerende wijze worden toegepast. Iedere wijziging van het transportcontract, op initiatief van de beheerder van een interconnector of op vraag van de commissie, kan pas in werking treden na raadpleging van de markt en mits goedkeuring door de commissie.]1 ---------- (1)<W 2016-12-25/03, art. 6, 039; Inwerkingtreding : 08-01-2017> (2)<W 2021-07-21/11, art. 16, 050; Inwerkingtreding : 01-09-2022> (3)<W 2023-07-31/11, art. 17, 063; Inwerkingtreding : 01-01-2024>
+
+### pipelines-act-1965 · Art. 15/11 · LEGISLATION
+
+Why: refers to art. 9 of this instrument. Passages: p-82efffc790c007ef8be69180, p-9e9a7577ba3cc80b045d68e9, p-12b85c86e43d65acc96d6c9c, p-b4d5a117540266e31704cfc6.
+
+> …heid die is gebruikt in de noodsituatie.]1 ---------- (1)<W 2011-06-11/13, art. 3, 028; Inwerkingtreding : 11-07-2011> (2)<W 2012-01-08/02, art. 84, 029; Inwerkingtreding : 01-04-2012> (3)<W 2013-12-26/14, art. 19, 033; Inwerkingtreding : 31-12-2013> (4)<W 2014-03-26/06, art. 4, 034; Inwerkingtreding : 01-04-2014> (5)<W 2019-05-02/30, art. 4, 043; Inwerkingtreding : 01-01-2020> (6)<W 2020-12-20/09, art. 72, 045; Inwerkingtreding : 01-02-2021> (7)<W 2021-12-15/04, art. 2, 051; Inwerkingtreding : 24-12-2021> (8)<W 2021-12-27/01, art. 89, 052; Inwerkingtreding : 01-01-2022> (9)<W 2021-12-27/01, art. 95, 052; Inwerkingtreding : 01-01-2022> (10)<W 2022-02-14/04, art. 9, 054; Inwerkingtreding : 16-02-2022> (11)<W 2022-02-14/04, art. 10, 054; Inwerkingtreding : 16-02-2022> (12)<W 2022-02-14/04, art. 11, 054; Inwerkingtreding : 16-02-2022> (13)<W 2022-02-14/04, art. 12, 054; Inwerkingtreding : 16-02-2022> (14)<W 2022-10-30/01, art. 56, 056; Inwerkingtreding : 03-11-2022> (15)<W 2023-03-15/09, art. 3, 059; Inwerkingtreding : 31-03-2023>
+
+### pipelines-act-1965 · Art. 15/13 · LEGISLATION
+
+Why: refers to art. 9 of this instrument. Passages: p-22eaa93e8b215381b47ec738, p-8a9610f89c3cbd73b3fc0c4d.
+
+> …ng inzake aardgas bij in de uitvoering van haar opdrachten als bevoegde overheid. Ten behoeve van de Federale overheid kan de commissie mogelijke maatregelen voorstellen die kunnen genomen worden in geval van een noodsituatie op de gasmarkt. Zij kan ook de nodige voorbereidingen treffen voor de uitwerking van de noodmaatregelen en deze maatregelen analyseren en evalueren, en kan, op vraag van de Algemene Directie Energie, elementen aanreiken die als basis kunnen dienen voor een preventief actieplan en een noodplan. De federale instantie voor de bevoorradingszekerheid inzake gas wordt met de volgende opdrachten belast : a) de risico-evaluatie, overeenkomstig artikel 9 van Verordening (EU) nr. 994/2010; b) op basis van deze evaluatie, de implementatie van een preventief actieplan en een noodplan, overeenkomstig onder andere de artikel en 4, 5, 9 en 10 van Verordening (EU) nr. 994/2010; c) de regelmatige controle op de bevoorradingszekerheid inzake gas op nationaal niveau, overeenkomstig artikel 3 van Verordening (EU) nr. 994/2010. De Federale overheid voor de bevoorradingszekerheid inzake gas kan in het raam van de evaluatie van de risico's evenals de implementatie van een preventief actieplan en een noodplan, elke representatieve speler van de gasmarkt raadplegen, en werkt in overleg met de commissie en met inachtneming van de bevoegdheden van elkeen. [3 Bovenvermeld noodplan wordt vastgesteld door de minister bevoegd voor Energie, op voorstel van de Federale instantie voor de bevoorradingszekerheid inzake gas. Het noodplan wordt in het Belgisch Staatsblad gepubliceerd.]3 Desgevallend kan de Koning de werkingsmodaliteiten van de in deze paragraaf bedoelde instantie preciseren.]2 ---------- (1)<W 2009-05-06/03, art. 171, 025; Inwerkingtreding : 29-05-2009> (2)<W 2012-01-08/02, art. 86, 029; Inwerkingtreding : 21-01-2012> (3)<W 2013-12-26/14, art. 20, 033; Inwerkingtreding : 31-12-2013> HOOFDSTUK IVsexies. - (Reguleringsinstantie, geschillenregeling). <Ingevoegd bij W …
+
+### pipelines-act-1965 · Art. 15/14 · LEGISLATION
+
+Why: refers to art. 9 of this instrument. Passages: p-6907589b0f9c5c5c83951f1d, p-4bd326b7bd4885eccf215b91, p-c38ba6044d6a8d9435e0a009, p-c07faa0462ff50617be59246, p-9aee78095940200355c2c701.
+
+> …en zorgen voor de garantie op bescherming van de eindafnemers; 8° bijdragen tot het bereiken van een hoog niveau van openbare dienstverlening voor aardgas, en bijdragen tot de bescherming van kwetsbare afnemers en tot de compatibiliteit van de nodige gegevensuitwisselingmechanismen om de afnemers die op het vervoersnet zijn aangesloten, toe te laten om van leverancier te veranderen.]2 § 2. De Commissie is belast met een raadgevende taak ten behoeve van de overheid inzake de organisatie en werking van de (aardgasmarkt), enerzijds, en met een taak van toezicht en controle op de toepassing van de betreffende wetten en reglementen, anderzijds. <W 2001-07-16/30, art. 9, 005; Inwerkingtreding : 30-07-2001> Te dien einde zal de Commissie : 1° gemotiveerde adviezen geven en voorstellen voorleggen in de gevallen bepaald door deze wet of de uitvoeringsbesluiten ervan; 2° op eigen initiatief of op verzoek van de minister of van een gewestregering onderzoeken en studies uitvoeren in verband met de gasmarkt. [2 In het kader hiervan waakt de commissie over het vrijwaren van de vertrouwelijkheid van de commercieel gevoelige gegevens en/of persoonsgegevens en onthoudt zij zich ervan deze openbaar te maken;]2; 3° (toezicht houden op de transparantie en de mededinging op de aardgasmarkt overeenkomstig artikel 15/14bis;) <W 2008-06-08/31, art. 89, 1°, 020; Inwerkingtreding : 26-06-2008> 3°bis (de objectief verantwoorde verhouding beoordelen tussen de prijzen en de kosten van een bedrijf, bedoeld in artikel 15/14ter;) <W 2008-06-08/31, art. 89, 2°, 020; Inwerkingtreding : 26-06-2008> 4° (advies geven aan het Bestuur Energie over de aanvragen tot het bekomen van leveringsvergunningen krachtens artikel 15/3 en controle uitoefenen op de naleving van de voorwaarden van deze vergunningen; een advies verstrekken aan dit bestuur over de aanvragen tot het bekomen van de vervoersvergunningen krachtens artikel 3;) <W 2005-06-01/33, art. 35, 2°, 011; Inwerkingtreding : 24-06-2005> 5° [2 5° toezic…
+
+### pipelines-act-1965 · Art. 17/1 · LEGISLATION
+
+Why: refers to art. 16 of this instrument. Passages: p-b5ffa2b7f18fd23bd3d7e4b3.
+
+Shared excerpt S32 (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:101):
+
+> Art. 17/1. [1 § 1. De vervoerinstallaties moeten worden ontworpen, gebouwd, geëxploiteerd en buiten gebruik gesteld overeenkomstig de regels voorzien in artikelen 16 en 17. De houder van een vervoervergunning bouwt, exploiteert, onderhoudt, ontwikkelt en stelt een vervoerinstallatie buiten gebruik op een economische en veilige wijze en zet de redelijke middelen in om de veiligheid van goederen en personen te verzekeren, met respect voor het milieu. § 2. De verplichtingen voorzien in § 1 van dit artikel worden in hoofde van de houder van een vervoervergunning als voldaan beschouwd wanneer deze laatste deze wet en de uitvoeringsbesluiten voorzien in artikelen 16 en 17 van de wet alsook de vervoervergunning(en) naleeft. Zonder afbreuk te doen aan de verplichtingen in hoofde van de betrokkenen bij de uitvoering van werken in de nabijheid van vervoerinstallaties bedoeld in het koninklijk besluit van 21 september 1988, moeten de vervoerinstallaties aan de interne en externe belastingen kunnen weerstaan waaraan zij kunnen worden onderworpen in normale bedrijfsomstandigheden zoals beschreven in de Technische Codes. Deze verplichting van de houder van de vervoervergunning is een middelenverbintenis.]1 ---------- (1)<Ingevoegd bij W 2014-05-08/23, art. 36, 035; Inwerkingtreding : 14-05-2016>
+
+## Other archived texts that cite the target article
+
+- royal-decree-213-1983 Art. 7 (p-20dca576856104e5d0c74265): derogates from, amends or limits art. 9 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- civil-code-book-5-act-2022-04-28 Art. 32 (p-49c75ffe6ed8d8f4547611b8): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- diverse-provisions-act-2006-12-27-i Art. 68 (p-50001e327b26e66b4996b2ca): cites art. 9 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-integral-water-policy-decree-2018-codified Art. 2.2.3 (p-c8b0eb453a15babc719b7295): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-integral-water-policy-decree-2018-codified Art. 2.6.1.1.1 (p-0fb34d6ec0af58817a0564da, p-bec6312f3f7556ff1bb524a3, p-8dda621f278292e9c7ec1a01, p-cadf44cd2a1c0081cfa25b65, p-f9d3eb17ba76353f41f3660a): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-integral-water-policy-decree-2018-codified Art. 2.6.1.3.4 (p-8cb96aa59abcf704a563a86e): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- foreign-workers-act-1999 Art. 12 (p-b3187ceea5465f99c66eb51f, p-c4241f98c545c711df590188, p-66ac7d49da23267eabb7c862, p-572192016d78b82a09153180, p-a1fd2f9dda44f223e287c4cb, p-9e275a8584fc15f557e39f99, p-086ec861b24246a8bd8064a6, p-ac4635f9c9cf11d58d29efa7, p-8c702c801b37e52b62548619, p-17de30dafa592b7fe1c5fd10, p-5a3b1dfa4c688a1d5462a504, p-12afb5703a0a07ad3e6dbc2d): cites art. 9 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- foreign-workers-act-1999-recopy-2026-12 Art. 12 (p-8f2b641ec1a17d694867de27, p-ebf497603a6cd8f44afff39e, p-ede3dbbbe203290b12f48f77, p-a5dbcd0c8a5d9c5ce7dc15e8, p-a8838de8ea287504881aafcc, p-9e76b93edec94ee440358e3d, p-171dfe97c465ce2b81781add, p-641e02ebc1b9fee0abafb6a3, p-aa6658824a85dd3ab06c5467, p-ba817bd23ce901aabde72907, p-4013ee0ce472ff1674aa093f, p-ddca5a38a182151699948a37): cites art. 9 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 8 (p-cfa2db442a03726a42c2d2b1, p-23a10ca2bb29e9230b5493b4, p-23be97f8ecf0ecb2ea793b70, p-5f6619d8b75a3ec5724fe1d2, p-f24e47ecb94a066265d12138): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- programme-act-2022-12-26 Art. 16 (p-17272e34d033eea532e88234): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- rsz-royal-decree-1969 Art. 23 (p-b4052f233f16758b1d6c0ecc): cites art. 9 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- social-documents-royal-decree-1980 Art. 19 (p-2ec3415978652db79d9a1eee): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- social-documents-royal-decree-1980-justel-2026-12-09 Art. 19 (p-0ed3daca79922aabd35902f5): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- subcontracting-act-2024-05-15 Art. 152 (p-54e582109b981e4c1ed91ad2, p-3d8208a517e8d0226602b717): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+- pipelines-act-1965 Art. 23 (p-2d6feb0d51161fa632f0fc52): article cited by the target (art. 23). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 8 (p-b042ae19f40882675b2deb2b): article cited by the target (art. 8). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 6 (p-592f16ee202bb201596634bd): article cited by the target (art. 6). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 10 (p-d8a992b53d90a8d0e00b9176): article cited by the target (art. 10). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 1 (p-2af6dfa72d5c78456cd02a1e): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 13 (p-501d06a2775a9bbc231b24fe): article cited by the target (art. 13). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/3 (p-063a1f51d0015008a8ddfff5): article cited by the target (art. 15/3). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/3 (p-405f26e94f8da6e4b3966087): article cited by the target (art. 15/3). Not shown: budget reached; retrieve all listed passages with source.passages.
+## Scope and definition articles
+
+- pipelines-act-1965 Art. 15/5bis (p-95653b48f0b4e40dc6c9f062): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 18/5 (p-22237da7d1bc970b4bad9082): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- pipelines-act-1965  (p-c47fc768b94e8c3962c1ae22): neighbouring passage. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965  (p-7aecb89bbd5086c5ac79e779): neighbouring passage. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 8/7 (p-819c7dab541423cbc8eb333a): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/28 (p-12e29a511cc5fc53a9f5da48): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 17 (p-9bb98087ea784b85274e7680, p-10ffbbab1c1f6c49001eecea): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+- 1999-04-29 (Art. 9): `<W 1999-04-29/43, art. 8, 003; Inwerkingtreding : 05-06-2002>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 16): `<W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 16): `<W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1987-07-28 (Art. 16): `<W 1987-07-28/34, art. 1, 002; Inwerkingtreding : 1987-10-03>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2014-05-08 (Art. 16): `<W 2014-05-08/23, art. 34, 035; Inwerkingtreding : 14-05-2016>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2022-04-28 (Art. 16): `<W 2022-04-28/25, art. 32, 057; Inwerkingtreding : 01-01-2023>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): civil-code-book-1-act-2022-04-28, civil-code-book-1-general-provisions-2022, civil-code-book-5-act-2022-04-28, civil-code-book-5-obligations-2022
+- 2008-07-03 (Art. 16): `<ORD 2008-07-03/43, art. 91, 021; Inwerkingtreding : 01-11-2013>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 16): `<W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002, voorzover art. 15/3 invoegt in deze wet>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 16): `<W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002, voorzover art. 15/3 invoegt in deze wet>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1987-07-28 (Art. 16): `<W 1987-07-28/34, art. 1, 002; Inwerkingtreding : 1987-10-03>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2014-05-08 (Art. 16): `<W 2014-05-08/23, art. 34, 035; Inwerkingtreding : 14-05-2016>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2022-04-28 (Art. 16): `<W 2022-04-28/25, art. 32, 057; Inwerkingtreding : 01-01-2023>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): civil-code-book-1-act-2022-04-28, civil-code-book-1-general-provisions-2022, civil-code-book-5-act-2022-04-28, civil-code-book-5-obligations-2022
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 2, by this instrument 2; cites it 0.
+- special-act-institutional-reform-1980-08-08 (LEGISLATION): Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX). Cited by target 1, by this instrument 2; cites it 0.
+- walloon-environmental-permit-decree-1999 (LEGISLATION): Walloon decree of 11 March 1999 on environmental permits, Wallex consolidation. Cited by target 1, by this instrument 1; cites it 1.
+- pipelines-act-1965-implementing-decrees-list (SECONDARY): Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other . Cited by target 0, by this instrument 14; cites it 16.
+- social-penal-code-2010 (LEGISLATION): Social Penal Code, consolidated PDF (sanction levels, arts. 132 and 132/1 on worksite registration, art. 184/1. Cited by target 0, by this instrument 0; cites it 23.
+- subcontracting-act-2024-05-15 (LEGISLATION): Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontrac. Cited by target 0, by this instrument 0; cites it 17.
+- wage-protection-act-1965 (LEGISLATION): Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text. Cited by target 0, by this instrument 14; cites it 2.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 0; cites it 11.
+- programme-act-2021-12-27 (LEGISLATION): Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92. Cited by target 0, by this instrument 0; cites it 11.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 0; cites it 8.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 0, by this instrument 0; cites it 7.
+- chamber-doc-56-1373-001-social-penal-code-bill (SECONDARY): Chamber dossier 56K1373: bill amending the Social Penal Code (document 001). Cited by target 0, by this instrument 0; cites it 6.
+- economic-law-code-2013 (LEGISLATION): Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records). Cited by target 0, by this instrument 0; cites it 6.
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 0; cites it 6.
+- programme-act-2004-12-27 (LEGISLATION): Programme Act of 27 December 2004, Justel consolidated text, with the hiring-linked reductions. Cited by target 0, by this instrument 5; cites it 1.
+- brussels-lez-gazette-2022-07-11 (LEGISLATION): Belgian Official Gazette of 11 July 2022 with the Brussels government decree of 30 June 2022 amending the LEZ . Cited by target 0, by this instrument 0; cites it 5.
+- joint-liability-construction-royal-decree-2013-08-17 (LEGISLATION): Royal decree of 17 August 2013 implementing arts. 35/1 and 35/3 of the Wage Protection Act for construction. Cited by target 0, by this instrument 0; cites it 5.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 1; cites it 4.
+- holiday-royal-decree-2023-09-28 (LEGISLATION): Royal decree of 28 September 2023 amending arts. 46, 48 and 49 of the royal decree of 30 March 1967 on annual . Cited by target 0, by this instrument 0; cites it 4.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 0; cites it 4.
+- posting-act-royal-decree-2007-04-01 (LEGISLATION): Royal decree of 1 April 2007 with various implementing measures on the posting of workers to Belgium, Justel c. Cited by target 0, by this instrument 0; cites it 4.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 0; cites it 4.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 0; cites it 4.
+- programme-act-2022-12-26 (LEGISLATION): Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning a. Cited by target 0, by this instrument 0; cites it 4.
+- chamber-doc-51-2773-031 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/031 of 20 December 2006, Programme Act (I) bill, text adopted in plena. Cited by target 0, by this instrument 0; cites it 3.
+- civil-code-book-5-act-2022-04-28 (LEGISLATION): Act of 28 April 2022 introducing Book 5 "Obligations" into the Civil Code, Justel text of the act (amending pr. Cited by target 0, by this instrument 0; cites it 3.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 3.
+- fps-finance-late-payment-rate-page (INSTRUCTION): FOD Financiën (Treasury) page on the statutory interest rate for late payment in commercial transactions (Act . Cited by target 0, by this instrument 3; cites it 0.
+- late-payment-act-2002 (LEGISLATION): Act of 2 August 2002 on late payment in commercial transactions. Cited by target 0, by this instrument 3; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 0; cites it 3.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-1980 (LEGISLATION): Royal decree of 8 August 1980 on keeping social documents (individual account, personnel register rules), Just. Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-1980-justel-2026-12-09 (LEGISLATION): Royal decree of 8 August 1980 on keeping social documents, Justel consolidated page as retrieved on 9 December. Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 0; cites it 3.
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 0, by this instrument 2; cites it 1.
+- various-labour-provisions-act-2018-01-15 (LEGISLATION): Act of 15 January 2018 on various labour provisions, Justel. Cited by target 0, by this instrument 0; cites it 3.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 0; cites it 3.
+- various-provisions-act-i-2008-12-22 (LEGISLATION): Act of 22 December 2008 on various provisions (I), Justel consolidated text. Cited by target 0, by this instrument 0; cites it 3.
+- annual-holidays-royal-decree-1967 (LEGISLATION): Royal decree of 30 March 1967 on the general implementing rules of the annual holidays laws, Justel consolidat. Cited by target 0, by this instrument 0; cites it 2.
+- 59 additional instrument locators: cash-wage-payment-royal-decree-2015-12-26, chamber-doc-56-1378-001-programme-act-bill, council-of-state-advice-74803-programme-act-2023, employment-contracts-act-1978, final-pay-statement-royal-decree-1966-09-27, flemish-lez-annex-gazette-2017-05-09, flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12, gas-safety-act-1970, judicial-code-part-3-competence-1967, pay-statement-data-royal-decree-2009-09-20, performance-statement-royal-decree-1984-01-18, pipelines-works-royal-decree-1988, programme-act-2006-limosa, public-procurement-award-royal-decree-2017-04-18, public-procurement-placement-special-royal-decree-2017, scriptural-wage-payment-royal-decree-1986-03-05, social-security-principles-act-1981, association-work-act-2020-12-24, brugel-decision-414-2026-gas-technical-regulation, brugel-decision-80-2018-technical-regulations, chamber-doc-56-1378-019-amendments-social-affairs, chamber-doc-56-1378-028-programme-act, chamber-doc-56-1378-037-programme-act, civil-code-book-5-obligations-2022, civil-code-book-6-extracontractual-liability-2024, criminal-surcharges-act-1952-03-05, decree-law-1944-12-28-social-security-workers-fr, eu-uk-trade-cooperation-agreement-consolidated-2025-01-04, flemish-energy-decree-2009, flemish-housing-codex-decree-2020-07-17, flemish-klip-government-decree-2009, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-vlarem-chemical-waste-gas-decree-2025-09-12, flemish-vlarem-ii-1995-codex-2026-12-10, flemish-vlarem-ii-1995-codex-2026-12-13, flemish-vlarem-ii-art-1-1-2-2026-12-12, flemish-vlarema-2012, foreign-workers-act-1999, foreign-workers-act-1999-recopy-2026-12, judicial-code-part-5-seizure-1967, labour-act-1971, mobility-greening-act-2021-11-25, paid-sportsperson-employment-act-1978-02-24, pc124-cao-2011-10-13-conditions, pc124-cao-2013-06-13-dredging-seafarers, pc124-cao-2013-06-13-dredging-seafarers-binding-royal-decree-2014-02-21, pc124-cao-2014-06-12-wage-scales, pc124-cao-2026-03-19-landing-job-supplementary-allowance, pc124-conditions-cao-2011-binding-2012-09-20-a, pc124-conditions-cao-2011-binding-2012-09-20-b, pc124-wage-scales-cao-binding-2015-04-10, procurement-execution-rules-2013, programme-act-2026, programme-act-2026-05-30-justel, royal-decree-213-1983, social-security-act-1969, various-provisions-act-2009-12-30, vat-rates-royal-decree-20-coordinated, vat-royal-decrees-fisconet-collection-2026-02
+
+## Further archived texts citing the target article (not shown)
+
+- wage-protection-act-1965: 1 more passage(s)
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: inbound: pipelines-act-1965 Art. 17/2 (p-2f9ca5aeefd788a3ff215383): refers to art. 16 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 20/2 (p-626510ee3f7c746e19c44416, p-1557e1dccb4ef43b4d93daf5): refers to art. 16 of this instrument.
+- Context omitted: external: wage-protection-act-1965 Art. 35/6/8 (p-a5fba820a0b29a2be5a4385d, p-e628128c617d74346879ad0d): cites art. 16 of this instrument.
+
+## Not available
+
+- pipelines-act-1965: cited art. 002 not resolved in the extracted text
+- pipelines-act-1965: cited art. 003 not resolved in the extracted text
+- pipelines-act-1965: cited art. 021 not resolved in the extracted text
+- pipelines-act-1965: cited art. 035 not resolved in the extracted text
+- pipelines-act-1965: cited art. 057 not resolved in the extracted text
+- pipelines-act-1965: cited art. 175 not resolved in the extracted text
+- pipelines-act-1965: cited art. 32 not resolved in the extracted text
+- pipelines-act-1965: cited art. 34 not resolved in the extracted text
+- pipelines-act-1965: cited art. 91 not resolved in the extracted text
+
+---
+
+Canonical context: context/lk-aa0e49a5-3bda-4bc5-b708-c844a6b02ed4.md
+
+# Legal context: lk-aa0e49a5-3bda-4bc5-b708-c844a6b02ed4
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex and rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### pipelines-act-1965 · Art. 16 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-21ff3b2bb7fa13d8b42af425, p-d97d61ab7b28f7dd6632fde3. Existing records: lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281 (financial); lk-a37fed2c-3073-4429-8cbd-089bfa93da3f (reference).
+
+Read identical shared excerpt S24 above (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:23).
+
+### pipelines-act-1965 · Art. 17/1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-b5ffa2b7f18fd23bd3d7e4b3.
+
+Read identical shared excerpt S32 above (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:101).
+
+### pipelines-act-1965 · Art. 17/2 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-2f9ca5aeefd788a3ff215383. Existing records: lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed (financial).
+
+> Art. 17/2.[1 § 1. De volgende personen worden bestraft met een administratieve geldboete van 50 tot 20.000 euro : 1° zij die zich verzetten tegen de onderzoeken en naspeuringen die krachtens deze wet plaatsvinden, zij die weigeren de informatie te verstrekken die zij krachtens deze wet verplicht zijn aan te leveren of zij die hen opzettelijk onjuiste of onvolledige informatie geven; 2° zij die de bepalingen van deze wet of een van de uitvoeringsbesluiten ervan die genomen zijn op basis van de artikelen 16 en 17 overtreden. In geval van samenloop van inbreuken worden de bedragen van de administratieve boetes bij elkaar opgeteld, zonder dat hun totaal het vierdubbele van het maximum voorzien in het eerste lid kan overschrijden. De ondernemingen zijn burgerlijk aansprakelijk voor de geldboetes waartoe hun beheerders, zaakvoerders of mandatarissen voor dergelijke inbreuken veroordeeld worden. § 2. Onverminderd de bevoegdheden van de officieren van gerechtelijke politie wijst de Koning de ambtenaren van de Overheidsdienst Economie, K.MO., Middenstand en Energie aan die bevoegd zijn om de inbreuken op deze wet en op de besluiten die in uitvoering ervan genomen zijn op te sporen en vast te stellen. Hun processen-verbaal zijn rechtsgeldig tot bewijs van het tegendeel. [2 § 2/1. Wanneer is vastgesteld dat een handeling een inbreuk op deze wet of één van haar uitvoeringsbesluiten vormt, kunnen de ambtenaren bedoeld in paragraaf 2, een waarschuwing richten tot de overtreder waarbij die tot stopzetting van de handeling wordt aangemaand, overeenkomstig artikel XV.31 van het Wetboek van economisch recht.]2 § 3. De daartoe gemachtigde agenten kunnen na inzage van de processen-verbaal waarin een inbreuk op de bepalingen van deze wet zijn vastgesteld en die zijn opgesteld door de agenten bedoeld in § 2, de overtreders voorstellen een som te betalen die bepaald wordt met toepassing van § 1, waardoor de openbare vordering teniet wordt gedaan. De betalings- en inningsmodaliteiten worden door de Koning bepaald. § 4. De natuurlijke of rechtspersoon aan wie een administratieve geldboete wordt opgelegd kan binnen de door de Koning bepaalde termijn voor betaling van de geldboete, bij de rechtbank van eerste aanleg van Brussel beroep aantekenen tegen de beslissing om een geldboete op te leggen. Het beroep wordt ingediend via verzoekschrift op tegenspraak op basis van de artikelen 1034bis en volgens van het Gerechtelijk Wetboek. Het beroep schorst de uitvoering van de beslissing. De voorschriften van het eerste boek van het Strafwetboek zijn van toepassing, met inbegrip van Hoofdstuk VII en artikel 85.]1 ---------- (1)<Ingevoegd bij W 2014-05-08/23, art. 37, 035; Inwerkingtreding : 14-06-2014> (2)<W 2023-11-05/07, art. 64, 062; Inwerkingtreding : 21-12-2023> HOOFDSTUK VI. - (Sancties). <W 1999-04-29/43, art. 18; Inwerkingtreding : 24-10-2000>
+
+### pipelines-act-1965 · Art. 19 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-60d3ca0162820a8fb22442f2. Existing records: lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb (financial).
+
+> Art. 19. Overtreding (van artikel 22) van deze wet en van de besluiten gesteld tot uitvoering van deze wet wordt gestraft met gevangenisstraf van acht dagen tot een maand en met geldboete van [1 2,48 euro tot 2.478,94 euro ]1, of met één van die straffen alleen. In geval van herhaling wordt de geldboete verdubbeld en wordt de overtreder gestraft met gevangenisstraf van vijftien dagen tot drie jaar. <W 1999-04-29/43, art. 20, 003; Inwerkingtreding : 05-06-2002> De bepalingen van het Eerste Boek van het Strafwetboek met inbegrip van hoofdstuk VII en artikel 85 zijn toepasselijk op de in het eerste lid bedoelde overtredingen. De artikelen 523 en 525 van het Strafwetboek zijn toepasselijk op de opzettelijke beschadiging of vernieling van eender welke gasvervoerinstallatie. ---------- (1)<W 2012-01-08/02, art. 98, 029; Inwerkingtreding : 21-01-2012>
+
+### pipelines-act-1965 · Art. 20/1 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-2f7609c7d50a594ee00b7c08.
+
+> Art. 20/1.<Ingevoegd bij W 1999-04-29/43, art. 21; Inwerkingtreding : onbepaald , Inwerkingtreding : 22-09-2001, dat artikel 20/1, § 1, 2° van deze wet invoegt, wat betreft de inbreuken op de bepalingen genomen in uitvoering van de artikelen 15/3 en 15/5 § 4 en Inwerkingtreding : 05-06-2002, betreffende de inbreuken op artikel 3 van deze wet > § 1. Worden gestraft met gevangenisstraf van één maand tot één jaar en met geldboete van [1 1,24 tot 495,79 euro]1 of met één van deze straffen alleen : 1° zij die de verificaties en onderzoeken van de Commissie (...) krachtens deze wet hinderen, weigeren hun informatie te verstrekken die zij gehouden zijn mee te delen krachtens deze wet, of hun bewust verkeerde of onvolledige informatie verstrekken; <W 2007-03-16/32, art. 8, 018; Inwerkingtreding : 05-04-2007> 2° zij die de bepalingen van de artikelen 3, 15/3 en 15/5, § 4 overtreden. § 2. De Koning kan strafsancties bepalen voor inbreuken op de bepalingen van de uitvoeringsbesluiten van deze wet die Hij aanduidt. Deze strafsancties mogen een gevangenisstraf van zes maanden en een geldboete van [1 495,79 euro]1 niet overschrijden. § 3. De bepalingen van het eerste boek van het Strafwetboek zijn van toepassing op de inbreuken bepaald in §§ 1 en 2. De vennootschappen zijn burgerlijk aansprakelijk voor de geldboeten waarvoor hun bestuurders, zaakvoerders of lasthebbers wegens dergelijke inbreuken worden veroordeeld. (NOTA : Inwerkingtreding van § 1, 1°, en §§ 2 en 3 vastgesteld op 24-10-2000 door KB 2000-09-21/34, art. 2, 1°) ---------- (1)<W 2012-01-08/02, art. 101, 029; Inwerkingtreding : 21-01-2012>
+
+### pipelines-works-royal-decree-1988 · Art. 8 · LEGISLATION
+
+Why: assigned passage, whole article. Passages: p-cfa2db442a03726a42c2d2b1, p-23a10ca2bb29e9230b5493b4, p-23be97f8ecf0ecb2ea793b70, p-5f6619d8b75a3ec5724fe1d2, p-f24e47ecb94a066265d12138. Existing records: lk-206e938b-fc9b-448e-a8d6-f7c1d3b08feb (financial); lk-792ffef5-bf3c-4d2d-8cce-5dfa7c3e1fed (financial); lk-a37fed2c-3073-4429-8cbd-089bfa93da3f (reference).
+
+> Art. 8.[1 De minister bevoegd voor Energie is belast met de uitvoering van dit besluit.]1 ---------- (1)<KB 2019-04-22/17, art. 8, 004; Inwerkingtreding : 01-07-2019> Aanhef Gelet op de wet van 12 april 1965 betreffende het vervoer van gasachtige produkten en andere door middel van leidingen, inzonderheid op artikel 16, eerste lid, 8°, gewijzigd door de wet van 28 juli 1987; Overwegende dat de bepalingen opgenomen in artikel 2, 2°, alsook in de hoofdstukken III, IV, V, VI en VII van de voormelde wet van 12 april 1965, werden uitgebreid door het koninklijk besluit van 15 juni 1967 tot het vervoer door middel van leidingen van vloeibare en/of vloeibaar gemaakte koolwaterstoffen andere dan deze beoogd door artikel 1, littera a, van deze wet, door het koninklijk besluit van 15 juni 1967 tot dit van pekel, natronloog en afvalvloeistoffen en door het koninklijk besluit van 14 maart 1969 tot dit van zuurstof in gasvormige toestand; Overwegende dat de bepalingen van de artikelen 3, tweede lid, 6 tot en met 13, 15, eerste lid, 16 en 21 van de voormelde wet van 12 april 1965 door het koninklijk besluit van 19 februari 1971 van toepassing werden verklaard op het vervoer van nijverheidsafvalwaters door middel van collectoren langs het Albertkanaal; Overwegende dat de uitbaters van ondergrondse installaties van openbaar nut een bijzondere kennis bezitten van de ondergrond, en dat zij veelvuldig en snel moeten kunnen tussenkomen; Gelet op het advies van de Raad van State; Op de voordracht van Onze Vice-Eerste Minister, Minister van Economische Zaken en het Plan en van Onze Staatssecretaris voor Energie, ..... Wijziging(en) Koninklijk Besluit van 22-04-2019 gepubliceerd op 09-05-2019 Gewijzigde artikelen : 1; 2-5; 5/1; 6; 6/1-6/4; 7; 8 Koninklijk Besluit van 20-06-2007 gepubliceerd op 10-07-2007 Gewijzigde artikelen : 2; 3 Koninklijk Besluit van 18-01-2006 gepubliceerd op 31-01-2006 Gewijzigde artikelen : 1; 2; 3 Links https://www.ejustice.just.fgov.be/eli/besluit/1988/09/21/1988011271/justel Link kopiëren Beeld van de officiële publicatie Externe link Raad van State Algemene informatie Gebruiksvoorwaarden Nuttige links FOD Justitie Openbaar Ministerie Rechtbanken en Hoven Hof van Cassatie Copyright © 2024 Belgische Federale Overheidsdiensten
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+### pipelines-act-1965 · Art. 8/2 · LEGISLATION
+
+Why: refers to art. 16 of this instrument. Passages: p-412caf39088d5510b393717c.
+
+Read identical shared excerpt S26 above (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:47).
+
+### pipelines-act-1965 · Art. 8/7 · LEGISLATION
+
+Why: refers to art. 19 of this instrument. Passages: p-27fdeb832547885613d9f098.
+
+> Art. 8/7, 9-15 Afdeling II. - Beheerder van het aardgasvervoersnet, beheerder van de opslaginstallatie voor aardgas en beheerder van de LNG-installatie <Ingevoegd bij W 2005-06-01/33, art. 19; Inwerkingtreding : 24-06-2005>
+
+### pipelines-act-1965 · Art. 17 · LEGISLATION
+
+Why: refers to art. 17/1 of this instrument. Passages: p-bdb7c371bbdd85b71909a12d.
+
+> Art. 17, 17/1, 17/2 HOOFDSTUK VI. - (Sancties). <W 1999-04-29/43, art. 18; Inwerkingtreding : 24-10-2000>
+
+### pipelines-act-1965 · Art. 18/1 · LEGISLATION
+
+Why: refers to art. 19 of this instrument. Passages: p-a5a4cfa9f3e82e6336d89c46.
+
+> Art. 18/1, 18/2, 18/3, 18/4, 18/5, 18/6, 19, 19bis, 20, 20/1, 20/1bis, 20/2 Art. 20/2_TOEKOMSTIG_RECHT
+
+### pipelines-act-1965 · Art. 1 · LEGISLATION
+
+Why: refers to art. 19 of this instrument. Passages: p-c495281ed1ac2455cbf240e1, p-dc8ebf23455b5dc4159d4a96, p-75fad07a9abd0eac9cb84303, p-7455b749b1eef3b69a114769, p-949b442a216388765b8a7ec6, p-f833bfac94260ffd2dc02151, p-5602acb4b04c73924e25b6e3, p-c324d6adbeee8748d07ae09c, p-5c1a13b74777173fe2397170, p-263c1809f781e5d300b2a932, p-48f8f86c494b05b0e1fb2aa4, p-466684c6e69d7b1790178791, p-c60d0cc7d3588e19239b6764, p-f6c2b17e6745f9a833369df0. Existing records: lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31 (deadline).
+
+> …rekenen aan eindafnemers; 85° "warmtebedrijf": elke natuurlijke of rechtspersoon die via netten voor warmtevoorziening op afstand warmte levert.]15 (NOTA : bij arrest nr 117/2013 van 07-08-2013 (B.S. 27-09-2013, eerste editie, p. 68336-68380), heeft het Grondwettelijk Hof de woorden « in de eerste plaats » en « , dat geen huishoudelijke afnemers bevoorraadt » in artikel 1, 56° vernietigd en de tweede zin in artikel 1, 57° vernietigd) ---------- (1)<W 2011-06-11/13, art. 2, 028; Inwerkingtreding : 11-07-2011> (2)<W 2012-01-08/02, art. 55, 029; Inwerkingtreding : 21-01-2012> (3)<W 2014-03-26/06, art. 2, 034; Inwerkingtreding : 01-04-2014> (4)<W 2014-05-08/23, art. 19, 035; Inwerkingtreding : 14-06-2014> (5)<W 2015-07-08/01, art. 2, 037; Inwerkingtreding : 26-07-2015> (6)<W 2016-12-25/03, art. 3, 039; Inwerkingtreding : 08-01-2017> (7)<W 2017-07-31/04, art. 2, 041; Inwerkingtreding : 19-08-2017> (8)<W 2017-07-31/04, art. 2, 041; Inwerkingtreding : 01-06-2019> (9)<W 2019-05-09/10, art. 2, 042; Inwerkingtreding : 24-06-2019> (10)<W 2019-05-02/30, art. 1, 043; Inwerkingtreding : 01-01-2020> (11)<W 2020-06-12/10, art. 2, 047; Inwerkingtreding : 01-09-2021> (12)<W 2021-05-18/04, art. 3, 048; Inwerkingtreding : 06-06-2021> (13)<W 2021-06-04/21, art. 2, 053; Inwerkingtreding : 01-01-2022> (14)<W 2022-02-14/04, art. 7, 054; Inwerkingtreding : 16-02-2022> (15)<W 2022-02-28/03, art. 2, 055; Inwerkingtreding : 18-03-2022> (16)<W 2023-05-21/02, art. 13, 060; Inwerkingtreding : 17-06-2023> (17)<W 2026-03-11/08, art. 3, 067; Inwerkingtreding : 12-05-2026> Art. 1 TOEKOMSTIG RECHT. <W 1999-04-29/43, art. 2, 003; Inwerkingtreding : 24-10-2000> Voor de toepassing van deze wet moet worden verstaan onder : 1° " gas " : elke brandstof die gasvormig is bij een temperatuur van 15 graden Celsius en onder een (absloute druk van 1,01325 bar); <W 2001-07-16/30, art. 2, 005; Inwerkingtreding : 30-07-2001> 2° [12 "aardgas": elke gasvormige brandstof die hoofdzakelijk bestaat uit methaan [16 ...]16…
+
+### pipelines-act-1965 · Art. 8/6 · LEGISLATION
+
+Why: refers to art. 16 of this instrument. Passages: p-bafd928d58b10ccbaa485c1f.
+
+Read identical shared excerpt S21 above (canonical context/lk-52fd9287-2776-4a49-8e1d-2a1bf65c4c31.md:53).
+
+### pipelines-act-1965 · Art. 15 · LEGISLATION
+
+Why: refers to art. 19 of this instrument. Passages: p-634674689852163939d6c4e7.
+
+> …ing van de gasvervoerinstallaties. De bevelen van de Minister worden uitgevoerd op kosten en risico van de betrokken (vervoeronderneming). <W 1999-04-29/43, art. 8, 003; Inwerkingtreding : 05-06-2002> (De houder van een vervoersvergunning met betrekking tot andere producten dan aardgas dient zijn vervoerinstallaties te onderhouden en te ontwikkelen tegen economisch aanvaardbare voorwaarden en met eerbiediging van het leefmilieu.) <W 2005-06-01/33, art. 18, 011; Inwerkingtreding : 24-06-2005> Afdeling II. - Beheerder van het aardgasvervoersnet, beheerder van de opslaginstallatie voor aardgas en beheerder van de LNG-installatie <Ingevoegd bij W 2005-06-01/33, art. 19; Inwerkingtreding : 24-06-2005>
+
+### pipelines-act-1965 · Art. 15/1 · LEGISLATION
+
+Why: refers to art. 16 of this instrument. Passages: p-1e92a402f60f2295e42d33f5, p-54bba9ebf9607118d6a6dd16, p-73c047069a23e24e95a957f4.
+
+Read identical shared excerpt S28 above (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:71).
+
+### pipelines-act-1965 · Art. 15/5undecies · LEGISLATION
+
+Why: refers to art. 16 of this instrument. Passages: p-88015637fd65ab8b35f30c25, p-3bbb1525d480a860ef95e137.
+
+Read identical shared excerpt S30 above (canonical context/lk-5a80efe5-45e2-46c8-a4ea-e8ff50fe7281.md:77).
+
+### pipelines-act-1965 · Art. 15/11 · LEGISLATION
+
+Why: refers to art. 19 of this instrument. Passages: p-82efffc790c007ef8be69180, p-9e9a7577ba3cc80b045d68e9, p-12b85c86e43d65acc96d6c9c, p-b4d5a117540266e31704cfc6.
+
+> …l 15/5undecies, en die van toepassing zijn voor de toewijzing op korte, middellange en lange termijn van de opslagcapaciteiten. [11 In het geval van een toewijzing van de opslagcapaciteiten door middel van openbare veilingen, kan de reserveprijs lager liggen dan de tarieven bedoeld in de artikelen 15/5 en 15/5bis.]11 Het opgezette tariefmechanisme moet elke vorm van speculatie voorkomen. De derdetoegangsdiensten worden door de beheerder van de opslaginstallatie aan de opslaggebruiker aangeboden overeenkomstig artikel 15 van de Verordening (EG) nr. 715/2009. De beheerder van de opslaginstallatie respecteert eveneens de transparantievereisten zoals bepaald in artikel 19 van de Verordening (EG) nr. 715/2009. De mechanismen inzake capaciteitsallocatie en de procedures inzake congestiebeheer geschieden in respect van artikel 17 van de Verordening (EG) nr. 715/2009. De commissie keurt de toegangsvoorwaarden voor opslag goed en houdt toezicht op de toepassing ervan.]1 § 3. [1 In uitvoering van [12 artikel 6]12 van [12 Verordening (EU) 2017/1938]12, kan de Bevoegde Instantie in uitvoering van dit reglement de gasondernemingen die beschermde klanten in de zin van deze [12 Verordening (EU) 2017/1938]12 bevoorraden, de verplichting opleggen om aan te tonen dat zij over voldoende en snel beschikbare volumes aardgas, waaronder aardgas opgeslagen in opslaginstallaties, beschikken om bovenvermelde klanten te bevoorraden;]1 [1 § 4. De gebruiker van een opslaginstallatie, die opslagcapaciteit gereserveerd heeft, dient capaciteiten en opgeslagen gasvolumes onmiddellijk en tijdelijk ter beschikking te stellen van de beheerder van de opslaginstallatie voor aardgas, in geval van onderbreking of verslechtering van de aardgaslevering op de Belgische markt hetgeen overeenkomt met een noodsituatie in de zin van [13 artikel 11, lid 1, c), van Verordening (EU) 2017/1938 voor beschermde afnemers in de zin van voornoemde verordening]13. In dergelijke noodsituaties, zijn de beheerder van de opsl…
+
+- pipelines-act-1965 Art. 15/14ter (p-a7db1d979721ba67f8db1cf7): refers to art. 19 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/27 (p-6634216a1975339a5a57674c): refers to art. 19 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Other archived texts that cite the target article
+
+- rsz-royal-decree-1969 Art. 19 (p-52573a8ddf3aefc1ef19bf42, p-4df1edfe35f129b667a03ebb, p-7c6c2126877ad1e46e68d0f9, p-bc2c13f68cc4a54755c32192, p-507ce632e278c8bd3e3a9d41, p-8363fba96cb38cd32bd592c3, p-99e3eef37f1c437e07ceb8fe): derogates from, amends or limits art. 19 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- civil-code-book-5-act-2022-04-28 Art. 32 (p-49c75ffe6ed8d8f4547611b8): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-integral-water-policy-decree-2018-codified Art. 2.2.3 (p-c8b0eb453a15babc719b7295): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-integral-water-policy-decree-2018-codified Art. 2.6.1.1.1 (p-0fb34d6ec0af58817a0564da, p-bec6312f3f7556ff1bb524a3, p-8dda621f278292e9c7ec1a01, p-cadf44cd2a1c0081cfa25b65, p-f9d3eb17ba76353f41f3660a): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- flemish-integral-water-policy-decree-2018-codified Art. 2.6.1.3.4 (p-8cb96aa59abcf704a563a86e): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- programme-act-2022-12-26 Art. 16 (p-17272e34d033eea532e88234): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- social-documents-royal-decree-1980 Art. 19 (p-2ec3415978652db79d9a1eee): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- social-documents-royal-decree-1980-justel-2026-12-09 Art. 19 (p-0ed3daca79922aabd35902f5): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- subcontracting-act-2024-05-15 Art. 152 (p-54e582109b981e4c1ed91ad2, p-3d8208a517e8d0226602b717): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- wage-protection-act-1965 Art. 35/6/8 (p-a5fba820a0b29a2be5a4385d, p-e628128c617d74346879ad0d): cites art. 16 of this instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+- pipelines-act-1965 Art. 9 (p-cc91632bf9e2dcbf906b81a5): article cited by the target (art. 9). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 10 (p-d8a992b53d90a8d0e00b9176): article cited by the target (art. 10). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 1 (p-2af6dfa72d5c78456cd02a1e): article cited by the target (art. 1). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 13 (p-501d06a2775a9bbc231b24fe): article cited by the target (art. 13). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/3 (p-063a1f51d0015008a8ddfff5): article cited by the target (art. 15/3). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 15/3 (p-405f26e94f8da6e4b3966087): article cited by the target (art. 15/3). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 17 (p-9bb98087ea784b85274e7680, p-10ffbbab1c1f6c49001eecea): article cited by the target (art. 17). Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 18 (p-67a55d4d5b21edd59278263a): article cited by the target (art. 18). Not shown: budget reached; retrieve all listed passages with source.passages.
+## Scope and definition articles
+
+- pipelines-act-1965 Art. 15/5bis (p-95653b48f0b4e40dc6c9f062): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 18/5 (p-22237da7d1bc970b4bad9082): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 1 (p-e306bcb22b1291ec6570a257): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 3 (p-47a0b23ea1202b2d0795436a): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 4 (p-37dda205312d282f0a8f92b1): scope or definitions of the instrument. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Neighbouring articles
+
+- pipelines-act-1965 Art. 15/28 (p-12e29a511cc5fc53a9f5da48): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 18 (p-dfbde299ea804137a1d591a7, p-642eba4d57bf9c1d8f2cd621, p-decd56ecf62ad1ef214b7aeb, p-d38080f62bbd429fb3a29525): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 18/6 (p-3e56931c129aa21cdc0b316e): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 19bis (p-ba6a0cbb4b4516e1cb61d956): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 20 (p-c77c30827c443fddf28b42cf): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-act-1965 Art. 20/1bis (p-b8614dc5b71d595161424522): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+- pipelines-works-royal-decree-1988 Art. 7 (p-ed7f1e4b79e16e1e720b2187): neighbouring article. Not shown: budget reached; retrieve all listed passages with source.passages.
+## Acts that amended the target text (Justel markers)
+
+- 1999-04-29 (Art. 16): `<W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 16): `<W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1987-07-28 (Art. 16): `<W 1987-07-28/34, art. 1, 002; Inwerkingtreding : 1987-10-03>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2014-05-08 (Art. 16): `<W 2014-05-08/23, art. 34, 035; Inwerkingtreding : 14-05-2016>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2022-04-28 (Art. 16): `<W 2022-04-28/25, art. 32, 057; Inwerkingtreding : 01-01-2023>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): civil-code-book-1-act-2022-04-28, civil-code-book-1-general-provisions-2022, civil-code-book-5-act-2022-04-28, civil-code-book-5-obligations-2022
+- 2008-07-03 (Art. 16): `<ORD 2008-07-03/43, art. 91, 021; Inwerkingtreding : 01-11-2013>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 16): `<W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002, voorzover art. 15/3 invoegt in deze wet>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 16): `<W 1999-04-29/43, art. 16, 003; Inwerkingtreding : 05-06-2002, voorzover art. 15/3 invoegt in deze wet>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1987-07-28 (Art. 16): `<W 1987-07-28/34, art. 1, 002; Inwerkingtreding : 1987-10-03>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2014-05-08 (Art. 16): `<W 2014-05-08/23, art. 34, 035; Inwerkingtreding : 14-05-2016>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2022-04-28 (Art. 16): `<W 2022-04-28/25, art. 32, 057; Inwerkingtreding : 01-01-2023>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): civil-code-book-1-act-2022-04-28, civil-code-book-1-general-provisions-2022, civil-code-book-5-act-2022-04-28, civil-code-book-5-obligations-2022
+- 2023-11-05 (Art. 17/2): `<W 2023-11-05/07, art. 64, 062; Inwerkingtreding : 21-12-2023>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 17/2): `<W 1999-04-29/43, art. 18; Inwerkingtreding : 24-10-2000>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 1999-04-29 (Art. 19): `<W 1999-04-29/43, art. 20, 003; Inwerkingtreding : 05-06-2002>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2012-01-08 (Art. 19): `<W 2012-01-08/02, art. 98, 029; Inwerkingtreding : 21-01-2012>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2007-03-16 (Art. 20/1): `<W 2007-03-16/32, art. 8, 018; Inwerkingtreding : 05-04-2007>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2012-01-08 (Art. 20/1): `<W 2012-01-08/02, art. 101, 029; Inwerkingtreding : 21-01-2012>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+- 2019-04-22 (Art. 8): `<KB 2019-04-22/17, art. 8, 004; Inwerkingtreding : 01-07-2019>`
+  - Authoritative amendment identity not resolved; retrieve the original.
+  - Unverified date-only candidates (not confirmed amendments): federal-grid-code-royal-decree-2019-04-22-gazette
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- pipelines-act-1965-implementing-decrees-list (SECONDARY): Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other . Cited by target 3, by this instrument 3; cites it 3.
+- pipelines-act-1965 (LEGISLATION): Act of 12 April 1965 on the transport of gaseous and other products by pipeline, consolidated. Cited by target 3, by this instrument 3; cites it 1.
+- wage-protection-act-1965 (LEGISLATION): Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text. Cited by target 3, by this instrument 3; cites it 0.
+- welfare-act-1996 (LEGISLATION): Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octi. Cited by target 2, by this instrument 2; cites it 0.
+- pipelines-works-royal-decree-1988 (LEGISLATION): Royal decree of 21 September 1988 on consultation and information duties for works near transport installation. Cited by target 1, by this instrument 1; cites it 1.
+- pipelines-act-1965-implementing-decrees-list (SECONDARY): Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other . Cited by target 0, by this instrument 14; cites it 16.
+- social-penal-code-2010 (LEGISLATION): Social Penal Code, consolidated PDF (sanction levels, arts. 132 and 132/1 on worksite registration, art. 184/1. Cited by target 0, by this instrument 0; cites it 23.
+- subcontracting-act-2024-05-15 (LEGISLATION): Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontrac. Cited by target 0, by this instrument 0; cites it 17.
+- wage-protection-act-1965 (LEGISLATION): Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text. Cited by target 0, by this instrument 14; cites it 2.
+- chamber-doc-51-2773-001 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/001, bill for the Programme Act (I) (part I) with explanatory memorand. Cited by target 0, by this instrument 0; cites it 11.
+- programme-act-2021-12-27 (LEGISLATION): Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92. Cited by target 0, by this instrument 0; cites it 11.
+- diverse-provisions-act-2006-12-27-i (LEGISLATION): Act of 27 December 2006 containing various provisions (I), Justel consolidated. Cited by target 0, by this instrument 0; cites it 8.
+- rsz-royal-decree-1969 (LEGISLATION): Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, co. Cited by target 0, by this instrument 0; cites it 7.
+- chamber-doc-56-1373-001-social-penal-code-bill (SECONDARY): Chamber dossier 56K1373: bill amending the Social Penal Code (document 001). Cited by target 0, by this instrument 0; cites it 6.
+- economic-law-code-2013 (LEGISLATION): Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records). Cited by target 0, by this instrument 0; cites it 6.
+- flemish-energy-decree-2010 (LEGISLATION): Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energ. Cited by target 0, by this instrument 0; cites it 6.
+- programme-act-2004-12-27 (LEGISLATION): Programme Act of 27 December 2004, Justel consolidated text, with the hiring-linked reductions. Cited by target 0, by this instrument 5; cites it 1.
+- brussels-lez-gazette-2022-07-11 (LEGISLATION): Belgian Official Gazette of 11 July 2022 with the Brussels government decree of 30 June 2022 amending the LEZ . Cited by target 0, by this instrument 0; cites it 5.
+- joint-liability-construction-royal-decree-2013-08-17 (LEGISLATION): Royal decree of 17 August 2013 implementing arts. 35/1 and 35/3 of the Wage Protection Act for construction. Cited by target 0, by this instrument 0; cites it 5.
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 1; cites it 4.
+- holiday-royal-decree-2023-09-28 (LEGISLATION): Royal decree of 28 September 2023 amending arts. 46, 48 and 49 of the royal decree of 30 March 1967 on annual . Cited by target 0, by this instrument 0; cites it 4.
+- posting-act-2002 (LEGISLATION): Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolida. Cited by target 0, by this instrument 0; cites it 4.
+- posting-act-royal-decree-2007-04-01 (LEGISLATION): Royal decree of 1 April 2007 with various implementing measures on the posting of workers to Belgium, Justel c. Cited by target 0, by this instrument 0; cites it 4.
+- programme-act-2006-12-27 (LEGISLATION): Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting. Cited by target 0, by this instrument 0; cites it 4.
+- programme-act-2006-12-27-fr (LEGISLATION): Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French. Cited by target 0, by this instrument 0; cites it 4.
+- programme-act-2022-12-26 (LEGISLATION): Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning a. Cited by target 0, by this instrument 0; cites it 4.
+- chamber-doc-51-2773-031 (PARLIAMENTARY): Chamber of Representatives, DOC 51 2773/031 of 20 December 2006, Programme Act (I) bill, text adopted in plena. Cited by target 0, by this instrument 0; cites it 3.
+- civil-code-book-5-act-2022-04-28 (LEGISLATION): Act of 28 April 2022 introducing Book 5 "Obligations" into the Civil Code, Justel text of the act (amending pr. Cited by target 0, by this instrument 0; cites it 3.
+- flemish-integral-water-policy-decree-2018-codified (LEGISLATION): Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratifie. Cited by target 0, by this instrument 0; cites it 3.
+- fps-finance-late-payment-rate-page (INSTRUCTION): FOD Financiën (Treasury) page on the statutory interest rate for late payment in commercial transactions (Act . Cited by target 0, by this instrument 3; cites it 0.
+- late-payment-act-2002 (LEGISLATION): Act of 2 August 2002 on late payment in commercial transactions. Cited by target 0, by this instrument 3; cites it 0.
+- programme-act-2006-12-27-gazette (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 0; cites it 3.
+- programme-act-2006-12-27-gazette-fr (LEGISLATION): Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac . Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-1980 (LEGISLATION): Royal decree of 8 August 1980 on keeping social documents (individual account, personnel register rules), Just. Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-1980-justel-2026-12-09 (LEGISLATION): Royal decree of 8 August 1980 on keeping social documents, Justel consolidated page as retrieved on 9 December. Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-5-1978 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text. Cited by target 0, by this instrument 0; cites it 3.
+- social-documents-royal-decree-5-1978-justel-2026-12-09 (LEGISLATION): Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 . Cited by target 0, by this instrument 0; cites it 3.
+- social-security-act-1969-fr (LEGISLATION): Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs,. Cited by target 0, by this instrument 2; cites it 1.
+- various-labour-provisions-act-2018-01-15 (LEGISLATION): Act of 15 January 2018 on various labour provisions, Justel. Cited by target 0, by this instrument 0; cites it 3.
+- various-provisions-act-2007-12-21-i (LEGISLATION): Act of 21 December 2007 on various provisions (I), Justel text. Cited by target 0, by this instrument 0; cites it 3.
+- 65 additional instrument locators: various-provisions-act-i-2008-12-22, annual-holidays-royal-decree-1967, cash-wage-payment-royal-decree-2015-12-26, chamber-doc-56-1378-001-programme-act-bill, council-of-state-advice-74803-programme-act-2023, employment-contracts-act-1978, final-pay-statement-royal-decree-1966-09-27, flemish-lez-annex-gazette-2017-05-09, flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12, gas-safety-act-1970, judicial-code-part-3-competence-1967, pay-statement-data-royal-decree-2009-09-20, performance-statement-royal-decree-1984-01-18, programme-act-2006-limosa, public-procurement-award-royal-decree-2017-04-18, public-procurement-placement-special-royal-decree-2017, scriptural-wage-payment-royal-decree-1986-03-05, social-security-principles-act-1981, special-act-institutional-reform-1980-08-08, walloon-environmental-permit-decree-1999, association-work-act-2020-12-24, brugel-decision-414-2026-gas-technical-regulation, brugel-decision-80-2018-technical-regulations, chamber-doc-56-1378-019-amendments-social-affairs, chamber-doc-56-1378-028-programme-act, chamber-doc-56-1378-037-programme-act, civil-code-book-5-obligations-2022, civil-code-book-6-extracontractual-liability-2024, criminal-surcharges-act-1952-03-05, decree-law-1944-12-28-social-security-workers-fr, eu-uk-trade-cooperation-agreement-consolidated-2025-01-04, flemish-energy-decree-2009, flemish-housing-codex-decree-2020-07-17, flemish-klip-government-decree-2009, flemish-klip-government-decree-2009, flemish-natural-gas-distribution-safety-decree-2026-05-29, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-permit-free-acts-amendment-decree-2016-07-15, flemish-vlarem-chemical-waste-gas-decree-2025-09-12, flemish-vlarem-ii-1995-codex-2026-12-10, flemish-vlarem-ii-1995-codex-2026-12-13, flemish-vlarem-ii-art-1-1-2-2026-12-12, flemish-vlarema-2012, foreign-workers-act-1999, foreign-workers-act-1999-recopy-2026-12, judicial-code-part-5-seizure-1967, labour-act-1971, mobility-greening-act-2021-11-25, paid-sportsperson-employment-act-1978-02-24, pc124-cao-2011-10-13-conditions, pc124-cao-2013-06-13-dredging-seafarers, pc124-cao-2013-06-13-dredging-seafarers-binding-royal-decree-2014-02-21, pc124-cao-2014-06-12-wage-scales, pc124-cao-2026-03-19-landing-job-supplementary-allowance, pc124-conditions-cao-2011-binding-2012-09-20-a, pc124-conditions-cao-2011-binding-2012-09-20-b, pc124-wage-scales-cao-binding-2015-04-10, procurement-execution-rules-2013, programme-act-2026, programme-act-2026-05-30-justel, royal-decree-213-1983, social-security-act-1969, various-provisions-act-2009-12-30, vat-rates-royal-decree-20-coordinated, vat-royal-decrees-fisconet-collection-2026-02
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Additional context omitted by collection limits
+
+Retrieve every material passage with source.passages before concluding that context is complete.
+- Context omitted: outbound: pipelines-act-1965 Art. 2 (p-430631e9d11ecd9422ac8e63): article cited by the target (art. 2).
+- Context omitted: outbound: pipelines-act-1965 Art. 8 (p-b042ae19f40882675b2deb2b): article cited by the target (art. 8).
+- Context omitted: outbound: pipelines-act-1965 Art. 15/5 (p-a6dcc47bcdcca3f26d189d0d): article cited by the target (art. 15/5).
+- Context omitted: outbound: pipelines-act-1965 Art. 2 (p-4cbd1e477b77cb159f0f21bb, p-e7a45e71836b8e18e62d674b): article cited by the target (art. 2).
+- Context omitted: outbound: pipelines-act-1965 Art. 3 (p-61c182e8c811c2877a14afbd): article cited by the target (art. 3).
+- Context omitted: outbound: pipelines-act-1965 Art. 8 (p-c68072bce38b92443ccff306, p-166cc204e0899e5717534e28, p-d261a0ce400ccb335a1e9e39, p-f167c94b36d14016fa35734f): article cited by the target (art. 8).
+- Context omitted: outbound: pipelines-act-1965 Art. 15/5 (p-1e2c30b76c919bcae641eb3a): article cited by the target (art. 15/5).
+- Context omitted: inbound: pipelines-act-1965 Art. 18/1 (p-9dac1ca6e37b366ea7f21bfa): refers to art. 17/2 of this instrument.
+- Context omitted: inbound: pipelines-act-1965 Art. 20/2 (p-626510ee3f7c746e19c44416, p-1557e1dccb4ef43b4d93daf5): refers to art. 16 of this instrument.
+- Context omitted: outbound: pipelines-act-1965 Art. 21 (p-d00f7f60e86b39af7ed08870): article cited by the target (art. 21).
+- Context omitted: outbound: pipelines-act-1965 Art. 22 (p-fd32b0f37d9a7c4abd467506): article cited by the target (art. 22).
+- Context omitted: outbound: pipelines-works-royal-decree-1988 Art. 1 (p-ccc3ecc76d9df12a177faa6a): article cited by the target (art. 1).
+- Context omitted: outbound: pipelines-works-royal-decree-1988 Art. 2 (p-d706e4d2bb6c0e5462a4b30c): article cited by the target (art. 2).
+- Context omitted: scope: pipelines-works-royal-decree-1988 Art. 6/3 (p-37fd8d60cfa27614b9b7c4be): scope or definitions of the instrument.
+
+## Not available
+
+- pipelines-act-1965: cited art. 002 not resolved in the extracted text
+- pipelines-act-1965: cited art. 003 not resolved in the extracted text
+- pipelines-act-1965: cited art. 018 not resolved in the extracted text
+- pipelines-act-1965: cited art. 021 not resolved in the extracted text
+- pipelines-act-1965: cited art. 029 not resolved in the extracted text
+- pipelines-act-1965: cited art. 035 not resolved in the extracted text
+- pipelines-act-1965: cited art. 057 not resolved in the extracted text
+- pipelines-act-1965: cited art. 062 not resolved in the extracted text
+- pipelines-act-1965: cited art. 101 not resolved in the extracted text
+- pipelines-act-1965: cited art. 1034bis not resolved in the extracted text
+- pipelines-act-1965: cited art. 32 not resolved in the extracted text
+- pipelines-act-1965: cited art. 34 not resolved in the extracted text
+- pipelines-act-1965: cited art. 36 not resolved in the extracted text
+- pipelines-act-1965: cited art. 37 not resolved in the extracted text
+- pipelines-act-1965: cited art. 523 not resolved in the extracted text
+- pipelines-act-1965: cited art. 525 not resolved in the extracted text
+- pipelines-act-1965: cited art. 64 not resolved in the extracted text
+- pipelines-act-1965: cited art. 85 not resolved in the extracted text
+- pipelines-act-1965: cited art. 91 not resolved in the extracted text
+- pipelines-act-1965: cited art. 98 not resolved in the extracted text
+- pipelines-act-1965: cited art. xv.31 not resolved in the extracted text
+- pipelines-works-royal-decree-1988: cited art. 004 not resolved in the extracted text
+- pipelines-works-royal-decree-1988: cited art. 16 not resolved in the extracted text
+
+---
+
+Canonical context: context/lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474.md
+
+# Legal context: lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex and rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-98082d1ca5e5346e73a17eb1. Existing records: lk-51de679f-8645-4cf4-8f31-4feee2474d03 (obligation); lk-fb37e62b-41c6-4357-9562-c5294e17f131 (obligation).
+
+Shared excerpt S34 (canonical context/lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474.md:11):
+
+> En cas de sinistre de l'immeuble, il incombe à l’URD ou le cas échéant au propriétaire de l’immeuble concerné de signaler à sa compagnie d'assurance les détériorations survenues au raccordement. IV.g. Dommages résultant des travaux de raccordement Conformément à l’article 25sexies du Décret, le GRD est tenu à réparation des dommages causés par les travaux auxquels il a procédé lors de l'établissement ou de l'exploitation de ses installations, ainsi qu'à l'indemnisation des dommages causés à des tiers, soit du fait de ces travaux, soit de l'utilisation du fonds grevé de la servitude; les indemnités du chef des dommages causés sont entièrement à charge de ce gestionnaire; elles sont dues aux personnes qui subissent ces dommages; leur montant est déterminé soit à l'amiable, soit par les tribunaux IV.h. Enlèvement du raccordement Tout raccordement peut être enlevé par le GRD sur demande écrite par lettre recommandée du propriétaire du bien immeuble et après vérification par le GRD que plus aucun utilisateur du réseau de distribution n’en fasse encore usage. Seul le GRD ou un entrepreneur mandaté par ce dernier peut enlever la partie du raccordement et des équipements qui sont sa propriété. Avant l’enlèvement il vérifiera que plus aucun URD n’en fasse encore l’usage. Le GRD a le droit, pour des raisons de sécurité ou de fraude, ou si le raccordement n’a plus été utilisé depuis plus d’un an, d'enlever ou de déconnecter, aux frais de l’URD, tout raccordement, après en avoir averti le propriétaire de l'immeuble Les frais et les coûts d’enlèvement d’un raccordement exécuté soit à la demande écrite de l’URD, à la
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-1477f30d22ccc14c50cab5a0. Existing records: lk-51de679f-8645-4cf4-8f31-4feee2474d03 (obligation); lk-a53b319d-0932-4b4d-ae05-f7ae4f165555 (obligation); lk-fb37e62b-41c6-4357-9562-c5294e17f131 (obligation).
+
+Shared excerpt S36 (canonical context/lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474.md:17):
+
+> demande écrite du propriétaire de l’immeuble concerné si aucun URD ne fait usage du raccordement, soit conformément à une notification faite par le GRD au propriétaire au cas où l’URD ne fait plus usage du raccordement depuis plus d’un an, sont à charge du propriétaire de l’immeuble concerné. Lorsque l’enlèvement est effectué à la demande de l’URD, les frais de déconnexion d’un raccordement, ainsi que les frais de remise en état initial des locaux, des voies d’accès et des terrains situés dans la propriété de l’URD ou du propriétaire de l’immeuble concerné après cet enlèvement sont à la charge de l’URD. Le GRD est également tenu de réaliser les travaux susvisés avec la prudence requise afin de limiter les risques de dégâts à concurrence de ceux strictement nécessaires à la réalisation des travaux. IV.i. Modification des caractéristiques du raccordement ou des installations intérieures L’URD prend contact avec le GRD avant de réaliser d’éventuelles adaptations de ses installations et l’informe des modifications qui peuvent avoir une influence sur le raccordement ou le cas échéant sur les conditions de prélèvement. A défaut de communiquer une telle information, la responsabilité du GRD ne pourra pas être engagée pour les défectuosités et les dommages qui ont pour origine ces modifications techniques. L’URD s'engage à informer le GRD dans les plus brefs délais de toute modification des caractéristiques de prélèvement ou d’injection de ses installations ou de tout autre fait pertinent. En cas de modification des caractéristiques de prélèvement, ou en cas de modifications imputables à l’URD des conditions qui prévalaient lors de la demande de raccordement, le GRD modifie le raccordement aux frais de l’URD afin de préserver la sécurité, les possibilités de surveillance et
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+None found mechanically.
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+None found mechanically.
+
+## Neighbouring articles
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: neighbouring passage. Passages: p-2659f5d527a56564ad27c875. Existing records: lk-4ffc43d8-9545-4bbb-899e-02e1027b2342 (obligation); lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c (obligation); lk-ca24060f-521f-4f10-bdb7-4c192fedf94d (obligation); lk-e91caf59-3e3b-4341-8828-ca27d28e84f3 (obligation).
+
+Shared excerpt S38 (canonical context/lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474.md:49):
+
+> du raccordement, aux frais du propriétaire de l’immeuble. Il incombe à l’URD ou le cas échéant au propriétaire de l'immeuble concerné d'informer immédiatement le GRD de toute avarie, dommage, altération ou inadaptation aux prescriptions légales qu'il est raisonnablement en mesure de constater. A défaut d’une telle notification par l’URD ou le cas échéant le propriétaire de l'immeuble concerné, ou en cas de notification tardive pour remédier efficacement à toute avarie, dommage, altération ou inadaptation constatée, la responsabilité du GRD ne peut être engagée sans préjudice des actions et constatations auxquelles le GRD est légalement tenu. Les installations de l’URD ou le cas échéant du propriétaire de l’immeuble concerné ne peuvent occasionner aucun dommage de quelque nature que ce soit au GRD ou à des tiers. L’URD ou le cas échéant le propriétaire de l’immeuble concerné est tenu de réaliser, à ses frais, l’ensemble des travaux requis pour assurer la mise en conformité de ses installations au regard des exigences en matière de protection des personnes et des biens. Sans préjudice des dispositions légales et/ou réglementaires en la matière, l’URD ou le cas échéant le propriétaire de l’immeuble concerné est tenu de se concerter avec le GRD si le réseau de distribution risque d’être endommagé à l’occasion de travaux qu’il envisage à proximité du raccordement. L’URD ou le cas échéant le propriétaire de l’immeuble est tenu d’informer les tiers de l’existence des installations de raccordement que ce soit à l’occasion de travaux ou de la modification des droits réels sur l’immeuble comme par exemple une cession immobilière.
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: neighbouring passage. Passages: p-8a744600f7d05cd998042faa. Existing records: lk-a53b319d-0932-4b4d-ae05-f7ae4f165555 (obligation); lk-d0cbbc94-2397-445c-b3b8-9ac36f5e5092 (obligation).
+
+> d’entretien aisé du raccordement, le fonctionnement correct des appareils et accessoires du raccordement et le relevé aisé des dispositifs de comptage. Le renouvellement de l’ensemble des équipements de raccordement en raison de modifications des installations de l'URD ou du propriétaire de l’immeuble est à charge de ces derniers. Les frais qui résultent de ces modifications, y compris le cas échéant ceux relatifs au renouvellement de l’ensemble des équipements, sont à charge de l’URD ou du propriétaire de l'immeuble. IV.j. Inspections et essais L’URD qui souhaite procéder à des essais sur ses installations ou faire procéder par le GRD à des essais sur le dispositif de comptage faisant partie de son raccordement doit obtenir l’accord préalable et écrit du GRD si ces essais peuvent vraisemblablement avoir une incidence non négligeable sur le réseau, sur le raccordement ou sur les installations d’un autre URD. Toute demande émanant d’un URD qui vise à procéder à des essais sur ses propres installations doit être motivée et mentionner les données techniques relatives aux essais demandés, leur nature, la procédure envisagée, la planification et les installations sur lesquelles les essais devront être effectués. Toute demande émanant d’un URD qui vise à faire procéder par le GRD à des essais sur des installations du raccordement doit être motivée et mentionner les données techniques relatives aux essais demandés ainsi que les installations sur lesquelles les essais devraient être effectués. Dès réception d’une telle demande, le GRD apprécie, sur la base des données qu’elle contient, son opportunité. Il autorise, le cas échéant, les essais demandés et approuve la procédure (e.a. quant à
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 0; cites it 6.
+- late-payment-act-2002 (LEGISLATION): Act of 2 August 2002 on late payment in commercial transactions. Cited by target 0, by this instrument 2; cites it 1.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 0; cites it 3.
+- flemish-programme-decree-2026-budget-2025-12-19 (LEGISLATION): Flemish programme decree of 19 December 2025 accompanying the 2026 budget (Gazette 30 December 2025, numac 202. Cited by target 0, by this instrument 0; cites it 2.
+- fps-finance-late-payment-rate-page (INSTRUCTION): FOD Financiën (Treasury) page on the statutory interest rate for late payment in commercial transactions (Act . Cited by target 0, by this instrument 2; cites it 0.
+- social-maribel-royal-decree-2002-07-18 (LEGISLATION): Royal decree of 18 July 2002 on measures to promote employment in the non-profit sector (social maribel), Just. Cited by target 0, by this instrument 0; cites it 2.
+- walloon-gas-distribution-technical-regulation-2007 (LEGISLATION): Walloon government decree of 12 July 2007 on the technical regulation for gas distribution networks and access. Cited by target 0, by this instrument 2; cites it 0.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 1.
+- brussels-phytolicence-training-decree-2017-03-31 (LEGISLATION): Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training. Cited by target 0, by this instrument 0; cites it 1.
+- chamber-doc-56-1378-001-programme-act-bill (SECONDARY): Chamber dossier 56K1378: bill of the programme act (document 001). Cited by target 0, by this instrument 0; cites it 1.
+- chamber-doc-56-1378-037-programme-act (SECONDARY): Chamber dossier 56K1378: articles adopted by the plenary under art. 95, third paragraph, of the Rules, 13 May . Cited by target 0, by this instrument 0; cites it 1.
+- collective-agreements-act-1968 (LEGISLATION): Act of 5 December 1968 on collective labour agreements and joint committees, consolidated. Cited by target 0, by this instrument 0; cites it 1.
+- contribution-reductions-royal-decree-2003-05-16 (LEGISLATION): Royal decree of 16 May 2003 implementing title IV, chapter 7 of the Programme Act (I) of 24 December 2002 on h. Cited by target 0, by this instrument 0; cites it 1.
+- cwape-regulations-and-contracts-register (INSTRUCTION): CWaPE, register of approved connection regulations and contracts of the Walloon network operators (not law). Cited by target 0, by this instrument 0; cites it 1.
+- eu-uk-trade-cooperation-agreement-consolidated-2025-01-04 (LEGISLATION): EU-UK Trade and Cooperation Agreement, consolidated to 4 January 2025, Dutch text, whole (11 MB), including th. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 1.
+- fps-finance-legal-interest-rates-note-2026-h2 (INSTRUCTION): FOD Financiën (Treasury) information note on the statutory interest rates, second half of 2026; guidance, not . Cited by target 0, by this instrument 0; cites it 1.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 1.
+- nar-cao-103-4-time-credit-2018 (CAO): National Labour Council agreement no. 103/4 of 29 January 2018 amending agreement no. 103. Cited by target 0, by this instrument 0; cites it 1.
+- nar-cao-98quinquies-binding-royal-decree (LEGISLATION): Royal decree of 2 November 2017 making binding National Labour Council agreement no. 98quinquies of 23 May 201. Cited by target 0, by this instrument 0; cites it 1.
+- programme-act-2026 (LEGISLATION): Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131). Cited by target 0, by this instrument 0; cites it 1.
+- programme-act-2026-05-30-justel (LEGISLATION): Programme Act of 30 May 2026, whole Justel text (arts. 132 and following included). Cited by target 0, by this instrument 0; cites it 1.
+- surveyors-experts-act-2023-03-27 (LEGISLATION): Act of 27 March 2023 protecting the profession and title of surveyor-expert and setting up an Order of surveyo. Cited by target 0, by this instrument 0; cites it 1.
+- various-labour-provisions-act-2018-01-15 (LEGISLATION): Act of 15 January 2018 on various labour provisions, Justel. Cited by target 0, by this instrument 0; cites it 1.
+- walloon-soil-traceability-decree-2018 (LEGISLATION): Walloon government decree of 5 July 2018 on the management and traceability of excavated soil (Walterre), cons. Cited by target 0, by this instrument 0; cites it 1.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Not available
+
+- ores-gas-connection-regulation-2014: cited art. 25sexies not resolved in the extracted text
+
+---
+
+Canonical context: context/lk-df80d045-18eb-4208-b816-cbbd10fe8a13.md
+
+# Legal context: lk-df80d045-18eb-4208-b816-cbbd10fe8a13
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex and rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-c97651b46759f330a4fc97fa. Existing records: lk-bd3fb364-fd9b-4d29-a2b1-b7217177db14 (obligation); lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a (prohibition).
+
+> consommations entre les fournisseurs du point d’accès. Cette disposition n'est applicable que lorsque le débit est mesuré. La désignation du ou des fournisseurs doit avoir une durée minimale de 3 mois. III.c.7. Dispositions particulières L’établissement d’un réseau privé, d’une conduite directe ou la revente de gaz à un tiers ne peut avoir lieu qu’en respectant les conditions prévues par le Décret. Les conditions et modalités éventuelles y afférentes figurent sur le site internet du GRD concerné ou peuvent être obtenues après simple demande écrite. IV. DISPOSITIONS RELATIVES A L’OUVRAGE DE RACCORDEMENT IV.a. Contenu et propriété de l’ouvrage de raccordement L’ouvrage de raccordement comporte l'ensemble des installations situées entre le réseau de distribution existant et le Point d'accès. Il comprend la tuyauterie et ses accessoires ainsi que le cas échéant le système de détente. L’éventuelle cabine de détente comprend tous les appareils nécessaires à la détente, à la régulation, à la sécurité du poste et au comptage du gaz. Le dispositif de comptage fait partie de l’ouvrage de raccordement, lui-même faisant partie du réseau de distribution. Sauf dérogation contractuelle, le GRD est exclusivement propriétaire du raccordement jusqu’au et y compris le dispositif de comptage. Sans préjudice de la situation existante et sauf dérogation contractuelle, le GRD est le propriétaire de l’installation de détente, de régulation et de comptage. Tout URD qui renonce à l’utilisation de son point d’accès (déménagement, cessation d’activités,...)
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-388df628274d6eee5a393b92. Existing records: lk-75d178c5-2899-409e-91f3-bbc8498bd678 (prohibition); lk-9f3f0afc-f492-4280-b5d8-b7dfaa26ccad (obligation); lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a (prohibition).
+
+> Le propriétaire de l’immeuble ou l’URD assume seul la responsabilité des accidents ou dommages pouvant survenir en raison de l’existence ou de l’usage des installations intérieures du raccordement qui sont leur propriété (ou, dans le cas de l’URD qui n’est pas propriétaire de l’immeuble, des installations dont il a la jouissance en accord avec le propriétaire). Le GRD est seul habilité à réaliser l’entretien de la partie du raccordement qui est sa propriété. Seul le GRD ou un entrepreneur mandaté par ce dernier, peut placer, modifier, renforcer, déplacer ou enlever la partie du raccordement et des équipements qui sont sa propriété. Pour ce faire, le GRD agira conformément aux dispositions légales ou règlementaires en vigueur et conformément aux prescriptions qui lui sont propres. En ce qui concerne l’ouvrage de raccordement et des câbles et conduites éventuels sis sur son terrain et leur tracé, l’URD ou le propriétaire du fonds est tenu d’assurer le maintien utile des installations concernées et veille à ne pas poser ou ne pas autoriser d’acte susceptible d’endommager l’ouvrage de raccordement ou / d’en rendre l’accès techniquement ou économiquement sensiblement plus difficile. IV.c. Remplacement ou adaptation des installations de raccordement Le GRD assure le remplacement des ouvrages de raccordement qui sont sa propriété si tel remplacement est nécessaire pour l’exécution de ses obligations en matière d’entretien et de réparation de ces installations ainsi que ses obligations de service public et de métrologie. L’URD adaptera les installations à ses frais en vue de les rendre conformes aux prescriptions décrites à l’article. III.C.1.ci-dessus. A défaut pour l’URD de procéder aux adaptations requises endéans les
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-949e43d6201a99e054e98adb. Existing records: lk-79756110-dc6d-4aab-846e-63a91da8e25e (prohibition); lk-9f3f0afc-f492-4280-b5d8-b7dfaa26ccad (obligation).
+
+Shared excerpt S41 (canonical context/lk-df80d045-18eb-4208-b816-cbbd10fe8a13.md:23):
+
+> deux mois qui suivent sa prise de connaissance de la situation, le GRD peut, dans les quatorze (14) jours ouvrables qui suivent l’envoi d’une mise en demeure par voie recommandée, mettre le raccordement hors service. Cette mise hors service peut être accomplie immédiatement, sans délai préalable, lorsque la situation présente un danger pour les personnes ou les biens ou lorsque cette situation entraîne des perturbations au réseau de distribution. Le renouvellement de l’ensemble des équipements de raccordement rendu nécessaire en raison de modification des installations de l'URD ou du propriétaire de l’immeuble est à charge de ces derniers. Le renouvellement de l’ensemble des équipements de raccordement d’un URD non-résidentiel rendu nécessaire en raison de la vétusté de ces installations est à charge du GRD, sauf dommages causés par l’URD, demande d’augmentation de capacité ou modification des installations de l’URD. IV.d. Manœuvres Seul le GRD est autorisé à effectuer des interventions et/ou manœuvres sur l’ouvrage de raccordement. Les manœuvres de connexion au réseau et d’exploitation des appareils constitutifs du raccordement relèvent de la compétence exclusive du GRD. Les vannes extérieures éventuelles ne peuvent être manœuvrées que par le GRD. Le coût des interventions d’exploitation normales réalisées sur le réseau à l'initiative du GRD n'est pas facturé directement à l’URD mais fait partie du tarif d’utilisation du réseau. Par contre les manœuvres réalisées par le GRD à la demande de l’URD ou à la suite d’un incident dont l’origine se trouve dans les installations de celui-ci sont à charge de ce dernier.
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-a32d53d3926363ec8b9cebb5. Existing records: lk-79756110-dc6d-4aab-846e-63a91da8e25e (prohibition); lk-ca24060f-521f-4f10-bdb7-4c192fedf94d (obligation).
+
+Shared excerpt S43 (canonical context/lk-df80d045-18eb-4208-b816-cbbd10fe8a13.md:29):
+
+> L’URD ou la personne déléguée à cette fin par lui, peut en respectant toutes les mesures de précaution requises relatives à la sécurité, actionner la vanne, située dans le dispositif de comptage en aval du compteur à l’exception cependant du cas où des scellés ont été posés ou en cas de contre-indication émanant du GRD. IV.e. Travaux aux installations en exploitation Pendant l’exploitation des installations (à savoir le réseau et les installations des utilisateurs du réseau) et durant l’exécution de travaux sur les installations ou à proximité de celles-ci, le GRD et l’URD respecteront les dispositions légales et réglementaires en matière de protection des personnes et des biens. Le GRD qui effectue, fait effectuer ou assiste à des essais ou à des travaux sur ou dans les environs des installations d’un URD, se conformera aux prescriptions de sécurité éventuelles de cet URD applicables aux personnes et aux biens. Avant l’exécution de travaux ou avant l’accomplissement d’essais sur ses installations, l’URD est tenu de communiquer ses prescriptions de sécurité éventuellement applicables aux personnes et aux biens, aux préposés du GRD qui effectuent ou assistent auxdits travaux ou essais. A défaut pour l’URD de communiquer lesdites prescriptions en temps utile, le GRD utilisera ses propres prescriptions de sécurité applicables aux personnes et aux biens. Sans préjudice des dispositions légales et/ou règlementaires en la matière, lorsque des travaux à exécuter à proximité du raccordement par ou pour le compte de l’URD ou du propriétaire de l’immeuble, risquent d’endommager ou d’influencer le raccordement ou d’autres parties du réseau de
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-cdeeb8fae935f7906e796052. Existing records: lk-4ffc43d8-9545-4bbb-899e-02e1027b2342 (obligation); lk-75d178c5-2899-409e-91f3-bbc8498bd678 (prohibition); lk-ca24060f-521f-4f10-bdb7-4c192fedf94d (obligation); lk-e91caf59-3e3b-4341-8828-ca27d28e84f3 (obligation).
+
+Shared excerpt S45 (canonical context/lk-df80d045-18eb-4208-b816-cbbd10fe8a13.md:35):
+
+> distribution l’URD ou le propriétaire de l’immeuble doit se concerter au préalable avec le GRD. L’URD (ou le propriétaire de l’immeuble) est tenu d’informer les tiers de l’existence des installations de raccordement ou du réseau que ce soit à l’occasion de travaux ou d’une modification des droits réels sur l’immeuble comme par exemple une cession immobilière. IV.f. Dommages aux installations de raccordement L’URD ou le GRD, assume pour la partie d’installation qui les concerne respectivement la responsabilité des accidents ou dommages pouvant survenir en raison de l’existence ou de l’usage de l’installation qui est sa propriété ou dont il a la garde jusqu’à la limite de propriété sans préjudice des actions et constatations auxquelles le GRD est légalement tenu. L’URD ou le cas échéant le propriétaire de l’immeuble concerné, gardien du raccordement, veille jusqu’à la limite de propriété foncière au bon fonctionnement et au bon état des installations sous sa garde, en ce compris la partie du raccordement qui est sous sa garde ou sur laquelle il dispose d’un droit de jouissance en accord avec le propriétaire de l’immeuble ou qui est sa propriété, sans préjudice des actions et constatations auxquelles le GRD est légalement tenu. En particulier, l’’URD ou le cas échéant le propriétaire de l’immeuble concerné s’interdit tout déplacement/modification de position des équipements du GRD, qu’il s’agisse du raccordement ou du dispositif de comptage. L’URD ou le cas échéant le propriétaire de l’immeuble concerné a l’obligation de prendre toutes les précautions nécessaires et utiles pour éviter tout dommage au raccordement. Le cas échéant, en particulier en vue de la démolition de l’immeuble, il demandera préalablement au GRD l’enlèvement
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+None found mechanically.
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+None found mechanically.
+
+## Neighbouring articles
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: neighbouring passage. Passages: p-58a6bc8b1d19e2083b736af4. Existing records: lk-a22e6ca1-4775-4ee9-96bf-81eb9bc1ef27 (obligation); lk-bd3fb364-fd9b-4d29-a2b1-b7217177db14 (obligation); lk-de1412bd-0bdf-41b9-88a5-440a164eca17 (obligation); lk-f153d0db-b2f8-4ee4-945d-3de284759e13 (obligation).
+
+> La percée du mur de l'immeuble peut être confiée aux soins de l’URD ou du propriétaire de l'immeuble selon les dispositions du R.T. GAZ, et le cas échéant les indications du GRD. La percée dans le mur doit être obturée soit par l’URD soit par le propriétaire de l'immeuble, de manière à la rendre étanche à l’eau et au gaz, sauf dans le cas où le GRD offre cette prestation. En dehors des immeubles bâtis en domaine privé et jusqu’ y compris 1 mètre de la percée du mur, le GRD peut demander à l’URD la pose de la conduite de raccordement suivant les prescriptions du GRD ou la pose d’une gaine en attente pour placer la future conduite de raccordement. L'orifice de passage du branchement ne peut être utilisé pour d'autres canalisations. III.c.6. Contrat de fourniture, code EAN Avant la mise en service du raccordement, l’URD a l’obligation de conclure un contrat de fourniture avec un Fournisseur titulaire d’une licence en Région wallonne. Le Fournisseur l’enregistre informatiquement dans le registre d’accès du GRD (Move-in). Sous réserve des dispositions reprises notamment sous le présent article III. et sous l’article VIII, un raccordement n’est mis en service qu’après l’enregistrement du Fournisseur de l’URD dans le registre d’accès tenu par le GRD. Le GRD attribue un code EAN au point d’accès. Un point d’accès ne peut concerner qu’un seul URD. Le GRD veille à l’existence pour chaque raccordement d’un Fournisseur et d’un affréteur. Le client final peut avoir pour un point d'accès plusieurs fournisseurs titulaires d'une licence de fourniture valable. Pour ce faire, il doit passer un contrat avec un des fournisseurs pour qu’il assume toutes les obligations imposées par le R.T. Gaz. La responsabilité du gestionnaire du réseau de distribution se limite à la mesure globale, le fournisseur principal se chargeant lui-même de répartir les
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: neighbouring passage. Passages: p-ff3a578d47db1e14c5b70071.
+
+> avertit son fournisseur au plus tôt, et si possible un mois à l’avance. Ce dernier informe le GRD en vue de lui permettre la clôture des index et la mise hors service éventuelle du point d’accès. En cas de déménagement vers un autre point d’accès, le fournisseur prévient également le gestionnaire du réseau de distribution de la nouvelle adresse (index et mise en service du point d’accès). Un formulaire permettant de transcrire ces informations et d’acter un relevé d’index contradictoire est mis à disposition des URD par le fournisseur. IV.b. Entretien et maintenance Le GRD veille à la qualité et à la sécurité de fonctionnement des équipements du raccordement, pour autant que les moyens, nécessaires et proportionnés à la bonne exécution de ses missions, dont il doit se doter ou qui sont mis à sa disposition, ainsi que les informations qu’il reçoit, notamment de l’URD, du fournisseur, du GRT (Gestionnaire du réseau de transport) et d’autres GRD le lui permettent, et ce conformément au R.T.GAZ. Chacune des Parties supporte la responsabilité et les coûts et charges pour le bon fonctionnement et le maintien en état (entretien et réparation) des installations du raccordement qui sont leur propriété (ou, dans le cas de l’URD qui n’est pas propriétaire de l’immeuble, des installations dont il a la jouissance en accord avec le propriétaire). L’URD ou le propriétaire de l'immeuble veille au bon état de fonctionnement et d'entretien des installations en domaine privé, en ce compris la partie du raccordement qui est sa propriété ou sur laquelle il dispose du contrôle effectif ou d’un droit de jouissance en accord avec le propriétaire de l’immeuble et/ou le détenteur de droits réels.
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: neighbouring passage. Passages: p-13cc891a98fd29f5359b73ee. Existing records: lk-75d178c5-2899-409e-91f3-bbc8498bd678 (prohibition).
+
+> L’URD ou le propriétaire du bien concerné et/ou le détenteur de droits réels a l’obligation de prendre toutes les précautions nécessaires et utiles pour éviter tout dommage au raccordement en domaine privé et assume seul la responsabilité des accidents ou dommages pouvant survenir en raison de l’ existence ou de l’usage des dites installations, qu’elles soient ou non en service. L’URD se porte fort pour le propriétaire du bien concerné et/ou le détenteur de droits réels. L’URD informera ainsi le propriétaire du bien concerné et/ou le détenteur de droits réels de l’existence et/ou du tracé d’un nouveau raccordement. Si nécessaire, il les mettra immédiatement en demeure de prendre les précautions nécessaires pour éviter tout dommage. L’URD veille au bon état du dispositif de comptage sous sa garde et à ce que celui-ci ne puisse être soumis à des influences extérieures pouvant provoquer des dégradations du matériel ou des altérations des mesures. L’URD ne peut, en aucune façon, modifier la position du dispositif de comptage de sa propre initiative. L’URD ou le propriétaire de l'immeuble a également la garde des scellés placés par le GRD sur le dispositif de comptage ou tout équipement de raccordement en général. Sans préjudice des dispositions régionales en matière d’indemnisation, les frais et les coûts d’une mise hors service, d’une remise en service ou de l’enlèvement d’un raccordement - à la demande écrite du propriétaire du bien concerné (si aucun URD n’en fait usage) ou après notification par le GRD au propriétaire (si l’URD n’en fait plus usage depuis plus d’un an) - sont à charge de l’URD ou du propriétaire selon les cas. Les coûts de remise en état initial des locaux, des voies d’accès et des terrains situés dans la propriété de l’URD (ou du propriétaire de l’immeuble) sont à charge du propriétaire ou de l’URD
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: neighbouring passage. Passages: p-2659f5d527a56564ad27c875. Existing records: lk-4ffc43d8-9545-4bbb-899e-02e1027b2342 (obligation); lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c (obligation); lk-ca24060f-521f-4f10-bdb7-4c192fedf94d (obligation); lk-e91caf59-3e3b-4341-8828-ca27d28e84f3 (obligation).
+
+Read identical shared excerpt S38 above (canonical context/lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474.md:49).
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 0; cites it 6.
+- late-payment-act-2002 (LEGISLATION): Act of 2 August 2002 on late payment in commercial transactions. Cited by target 0, by this instrument 2; cites it 1.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 0; cites it 3.
+- flemish-programme-decree-2026-budget-2025-12-19 (LEGISLATION): Flemish programme decree of 19 December 2025 accompanying the 2026 budget (Gazette 30 December 2025, numac 202. Cited by target 0, by this instrument 0; cites it 2.
+- fps-finance-late-payment-rate-page (INSTRUCTION): FOD Financiën (Treasury) page on the statutory interest rate for late payment in commercial transactions (Act . Cited by target 0, by this instrument 2; cites it 0.
+- social-maribel-royal-decree-2002-07-18 (LEGISLATION): Royal decree of 18 July 2002 on measures to promote employment in the non-profit sector (social maribel), Just. Cited by target 0, by this instrument 0; cites it 2.
+- walloon-gas-distribution-technical-regulation-2007 (LEGISLATION): Walloon government decree of 12 July 2007 on the technical regulation for gas distribution networks and access. Cited by target 0, by this instrument 2; cites it 0.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 1.
+- brussels-phytolicence-training-decree-2017-03-31 (LEGISLATION): Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training. Cited by target 0, by this instrument 0; cites it 1.
+- chamber-doc-56-1378-001-programme-act-bill (SECONDARY): Chamber dossier 56K1378: bill of the programme act (document 001). Cited by target 0, by this instrument 0; cites it 1.
+- chamber-doc-56-1378-037-programme-act (SECONDARY): Chamber dossier 56K1378: articles adopted by the plenary under art. 95, third paragraph, of the Rules, 13 May . Cited by target 0, by this instrument 0; cites it 1.
+- collective-agreements-act-1968 (LEGISLATION): Act of 5 December 1968 on collective labour agreements and joint committees, consolidated. Cited by target 0, by this instrument 0; cites it 1.
+- contribution-reductions-royal-decree-2003-05-16 (LEGISLATION): Royal decree of 16 May 2003 implementing title IV, chapter 7 of the Programme Act (I) of 24 December 2002 on h. Cited by target 0, by this instrument 0; cites it 1.
+- cwape-regulations-and-contracts-register (INSTRUCTION): CWaPE, register of approved connection regulations and contracts of the Walloon network operators (not law). Cited by target 0, by this instrument 0; cites it 1.
+- eu-uk-trade-cooperation-agreement-consolidated-2025-01-04 (LEGISLATION): EU-UK Trade and Cooperation Agreement, consolidated to 4 January 2025, Dutch text, whole (11 MB), including th. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 1.
+- fps-finance-legal-interest-rates-note-2026-h2 (INSTRUCTION): FOD Financiën (Treasury) information note on the statutory interest rates, second half of 2026; guidance, not . Cited by target 0, by this instrument 0; cites it 1.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 1.
+- nar-cao-103-4-time-credit-2018 (CAO): National Labour Council agreement no. 103/4 of 29 January 2018 amending agreement no. 103. Cited by target 0, by this instrument 0; cites it 1.
+- nar-cao-98quinquies-binding-royal-decree (LEGISLATION): Royal decree of 2 November 2017 making binding National Labour Council agreement no. 98quinquies of 23 May 201. Cited by target 0, by this instrument 0; cites it 1.
+- programme-act-2026 (LEGISLATION): Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131). Cited by target 0, by this instrument 0; cites it 1.
+- programme-act-2026-05-30-justel (LEGISLATION): Programme Act of 30 May 2026, whole Justel text (arts. 132 and following included). Cited by target 0, by this instrument 0; cites it 1.
+- surveyors-experts-act-2023-03-27 (LEGISLATION): Act of 27 March 2023 protecting the profession and title of surveyor-expert and setting up an Order of surveyo. Cited by target 0, by this instrument 0; cites it 1.
+- various-labour-provisions-act-2018-01-15 (LEGISLATION): Act of 15 January 2018 on various labour provisions, Justel. Cited by target 0, by this instrument 0; cites it 1.
+- walloon-soil-traceability-decree-2018 (LEGISLATION): Walloon government decree of 5 July 2018 on the management and traceability of excavated soil (Walterre), cons. Cited by target 0, by this instrument 0; cites it 1.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+---
+
+Canonical context: context/lk-e8a45c5b-e92e-4329-9570-c2836e548b95.md
+
+# Legal context: lk-e8a45c5b-e92e-4329-9570-c2836e548b95
+
+Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part that is not listed may still exist: an empty section does not prove that no exception, amendment or derogation exists. Quote only from the original versions, and record what you could not read in limitations. Retrieve full passages with source.passages; use source.context or source.search for additional scope, exceptions, amendments and cross-references. Budget omissions are reading locators, not permission to skip material evidence. Annex and rubric navigation may split a canonical passage across multiple locators; retrieve the unchanged original passage ID before quoting.
+
+## Target articles (whole article or marked excerpt)
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-a32d53d3926363ec8b9cebb5. Existing records: lk-79756110-dc6d-4aab-846e-63a91da8e25e (prohibition); lk-ca24060f-521f-4f10-bdb7-4c192fedf94d (obligation).
+
+Read identical shared excerpt S43 above (canonical context/lk-df80d045-18eb-4208-b816-cbbd10fe8a13.md:29).
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-cdeeb8fae935f7906e796052. Existing records: lk-4ffc43d8-9545-4bbb-899e-02e1027b2342 (obligation); lk-75d178c5-2899-409e-91f3-bbc8498bd678 (prohibition); lk-ca24060f-521f-4f10-bdb7-4c192fedf94d (obligation); lk-e91caf59-3e3b-4341-8828-ca27d28e84f3 (obligation).
+
+Read identical shared excerpt S45 above (canonical context/lk-df80d045-18eb-4208-b816-cbbd10fe8a13.md:35).
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-2659f5d527a56564ad27c875. Existing records: lk-4ffc43d8-9545-4bbb-899e-02e1027b2342 (obligation); lk-a3e12789-1b99-4cda-bb7e-1d2d9b893d7c (obligation); lk-ca24060f-521f-4f10-bdb7-4c192fedf94d (obligation); lk-e91caf59-3e3b-4341-8828-ca27d28e84f3 (obligation).
+
+Read identical shared excerpt S38 above (canonical context/lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474.md:49).
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: assigned passage, whole article. Passages: p-98082d1ca5e5346e73a17eb1. Existing records: lk-51de679f-8645-4cf4-8f31-4feee2474d03 (obligation); lk-fb37e62b-41c6-4357-9562-c5294e17f131 (obligation).
+
+Read identical shared excerpt S34 above (canonical context/lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474.md:11).
+
+## Other instruments: articles the target cites
+
+None found mechanically.
+
+## Same instrument: articles that refer to the target
+
+None found mechanically.
+
+## Other archived texts that cite the target article
+
+None found mechanically.
+
+## Other archived versions or copies of this instrument
+
+None found mechanically.
+
+## Same instrument: articles the target cites
+
+None found mechanically.
+
+## Scope and definition articles
+
+None found mechanically.
+
+## Neighbouring articles
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: neighbouring passage. Passages: p-949e43d6201a99e054e98adb. Existing records: lk-79756110-dc6d-4aab-846e-63a91da8e25e (prohibition); lk-9f3f0afc-f492-4280-b5d8-b7dfaa26ccad (obligation).
+
+Read identical shared excerpt S41 above (canonical context/lk-df80d045-18eb-4208-b816-cbbd10fe8a13.md:23).
+
+### ores-gas-connection-regulation-2014 · unlabelled passage · TECHNICAL_SPEC
+
+Why: neighbouring passage. Passages: p-1477f30d22ccc14c50cab5a0. Existing records: lk-51de679f-8645-4cf4-8f31-4feee2474d03 (obligation); lk-a53b319d-0932-4b4d-ae05-f7ae4f165555 (obligation); lk-fb37e62b-41c6-4357-9562-c5294e17f131 (obligation).
+
+Read identical shared excerpt S36 above (canonical context/lk-ae5b90a3-8dde-4fcd-b23b-16412aac8474.md:17).
+
+## Acts that amended the target text (Justel markers)
+
+None found mechanically.
+
+## Linked archived instruments (check each for exceptions, derogations and later versions)
+
+Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical date-and-type matches, not verified links.
+
+- programme-act-i-2002-12-24 (LEGISLATION): Programme Act (I) of 24 December 2002 (title IV, chapter 7: harmonised reductions of social-security contribut. Cited by target 0, by this instrument 0; cites it 6.
+- late-payment-act-2002 (LEGISLATION): Act of 2 August 2002 on late payment in commercial transactions. Cited by target 0, by this instrument 2; cites it 1.
+- social-security-principles-act-1981 (LEGISLATION): Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated . Cited by target 0, by this instrument 0; cites it 3.
+- flemish-programme-decree-2026-budget-2025-12-19 (LEGISLATION): Flemish programme decree of 19 December 2025 accompanying the 2026 budget (Gazette 30 December 2025, numac 202. Cited by target 0, by this instrument 0; cites it 2.
+- fps-finance-late-payment-rate-page (INSTRUCTION): FOD Financiën (Treasury) page on the statutory interest rate for late payment in commercial transactions (Act . Cited by target 0, by this instrument 2; cites it 0.
+- social-maribel-royal-decree-2002-07-18 (LEGISLATION): Royal decree of 18 July 2002 on measures to promote employment in the non-profit sector (social maribel), Just. Cited by target 0, by this instrument 0; cites it 2.
+- walloon-gas-distribution-technical-regulation-2007 (LEGISLATION): Walloon government decree of 12 July 2007 on the technical regulation for gas distribution networks and access. Cited by target 0, by this instrument 2; cites it 0.
+- be-2017011332-gazette-article (LEGISLATION): Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUM. Cited by target 0, by this instrument 0; cites it 1.
+- brussels-phytolicence-training-decree-2017-03-31 (LEGISLATION): Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training. Cited by target 0, by this instrument 0; cites it 1.
+- chamber-doc-56-1378-001-programme-act-bill (SECONDARY): Chamber dossier 56K1378: bill of the programme act (document 001). Cited by target 0, by this instrument 0; cites it 1.
+- chamber-doc-56-1378-037-programme-act (SECONDARY): Chamber dossier 56K1378: articles adopted by the plenary under art. 95, third paragraph, of the Rules, 13 May . Cited by target 0, by this instrument 0; cites it 1.
+- collective-agreements-act-1968 (LEGISLATION): Act of 5 December 1968 on collective labour agreements and joint committees, consolidated. Cited by target 0, by this instrument 0; cites it 1.
+- contribution-reductions-royal-decree-2003-05-16 (LEGISLATION): Royal decree of 16 May 2003 implementing title IV, chapter 7 of the Programme Act (I) of 24 December 2002 on h. Cited by target 0, by this instrument 0; cites it 1.
+- cwape-regulations-and-contracts-register (INSTRUCTION): CWaPE, register of approved connection regulations and contracts of the Walloon network operators (not law). Cited by target 0, by this instrument 0; cites it 1.
+- eu-uk-trade-cooperation-agreement-consolidated-2025-01-04 (LEGISLATION): EU-UK Trade and Cooperation Agreement, consolidated to 4 January 2025, Dutch text, whole (11 MB), including th. Cited by target 0, by this instrument 0; cites it 1.
+- flemish-lez-annex-gazette-2017-05-09 (LEGISLATION): Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decr. Cited by target 0, by this instrument 0; cites it 1.
+- fps-finance-legal-interest-rates-note-2026-h2 (INSTRUCTION): FOD Financiën (Treasury) information note on the statutory interest rates, second half of 2026; guidance, not . Cited by target 0, by this instrument 0; cites it 1.
+- judicial-code-part-3-competence-1967 (LEGISLATION): Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), J. Cited by target 0, by this instrument 0; cites it 1.
+- nar-cao-103-4-time-credit-2018 (CAO): National Labour Council agreement no. 103/4 of 29 January 2018 amending agreement no. 103. Cited by target 0, by this instrument 0; cites it 1.
+- nar-cao-98quinquies-binding-royal-decree (LEGISLATION): Royal decree of 2 November 2017 making binding National Labour Council agreement no. 98quinquies of 23 May 201. Cited by target 0, by this instrument 0; cites it 1.
+- programme-act-2026 (LEGISLATION): Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131). Cited by target 0, by this instrument 0; cites it 1.
+- programme-act-2026-05-30-justel (LEGISLATION): Programme Act of 30 May 2026, whole Justel text (arts. 132 and following included). Cited by target 0, by this instrument 0; cites it 1.
+- surveyors-experts-act-2023-03-27 (LEGISLATION): Act of 27 March 2023 protecting the profession and title of surveyor-expert and setting up an Order of surveyo. Cited by target 0, by this instrument 0; cites it 1.
+- various-labour-provisions-act-2018-01-15 (LEGISLATION): Act of 15 January 2018 on various labour provisions, Justel. Cited by target 0, by this instrument 0; cites it 1.
+- walloon-soil-traceability-decree-2018 (LEGISLATION): Walloon government decree of 5 July 2018 on the management and traceability of excavated soil (Walterre), cons. Cited by target 0, by this instrument 0; cites it 1.
+
+## Further archived texts citing the target article (not shown)
+
+None.
+
+## Not available
+
+- ores-gas-connection-regulation-2014: cited art. 25sexies not resolved in the extracted text
