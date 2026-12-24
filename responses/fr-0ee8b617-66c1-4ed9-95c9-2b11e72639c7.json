@@ -1,0 +1,700 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T00:31:17Z",
+  "executorCommit": "998796909882ec5698edeb161bcc020234751c1d",
+  "requestCommit": "3c9ed7b70f22dbd70664223fa1c86acb1d4c57d6",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5954750314,
+   "processPeakRssBytes": 720146432,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5954750194,
+   "waitedChildCpuNanoseconds": 1512590000,
+   "waitedChildPeakRssBytes": 720146432
+  },
+  "runAttempt": "1",
+  "runId": "51473556604",
+  "startedAt": "2026-12-24T00:31:09Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-0ee8b617-66c1-4ed9-95c9-2b11e72639c7",
+ "requestSha256": "54e545aa4e31ca1f87d2b65501d04d66560ad3b1fcab419aade14b9c90515046",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "d2c32c8449aca6f681e50beabdd2f5d8071df4d76696c45331a49c5bf55fe298",
+   "digestVersion": "2",
+   "executorCommit": "998796909882ec5698edeb161bcc020234751c1d",
+   "mainCommit": "998796909882ec5698edeb161bcc020234751c1d",
+   "propositionDigests": {
+    "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43": "a281154ff21f3660812bd3479edc1f629f23511e2c3380d2890913d817843d90",
+    "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0": "c1022608a8317a352a4c536084765c1d0deb86c630b6d98f2ecd88a62dd1aefa",
+    "lk-89086708-f962-42dd-ad41-f5640f4891e1": "0140730e1da10040052d6ca01a7501955a2eb74fc4f7a6f59438024b986a8344",
+    "lk-a05aabf4-fae8-46f0-bb33-38899d9405c4": "47d314359b4ca69e42f2b1a8c7e7eb60d3560aba45c31ff608fdd12093b69608",
+    "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14": "2547460bb99edc74930d45c2ea1da85226945b8d91ac1c56ad70ad4c876d8f20",
+    "lk-bd45fcae-a818-4a8a-9c71-895ba921368c": "1e674a7083488956fedc4583abb9f893440d08fd2f829a955958b2041e66a2c6",
+    "lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8": "59c8cef73a4a38516b2a558b30289688b1ca3c0525631b2d7c63b1f628cae60b",
+    "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728": "30519c7c1311f1271b3911e16c89fe7bc5d692109f3925f75fc0fd1bd58567f7",
+    "lk-e5a82fcf-b442-4590-aa33-4793d119ba12": "867b34e51884323f8128a9bce539e4ae48012420f04eb4ccfcc20186dff29004",
+    "lk-ed2734d3-221d-4e7d-acb5-d4229fc4d207": "d20fe21f5080f22be0530393b749866e642a26fa397f24c69db329ac5ebb8f17",
+    "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41": "92d37dd2d501597e14fcf42eb2e0d18758d564701eb7074c143e4e3b28b34199"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "a436bb90e65d37aa6538c6d6ce0a32468a7a44424c986ab9c890bee2bc5981bc",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "eb21d9218592ef9d657f3eaadfce8a978950d6869b15e5c9fce10fec9a198d53"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "15d99d767da8acf3b238cb65c3df8db062c9cf59fcf5755143986c46e914984e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 15d99d767da8; this record has a281154ff21f",
+      "propositionId": "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a281154ff21f3660812bd3479edc1f629f23511e2c3380d2890913d817843d90",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0d221035e1c5fdc54647b372",
+      "sourceId": "annual-holidays-laws-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0d221035e1c5fdc54647b372",
+      "sourceId": "annual-holidays-laws-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0d221035e1c5fdc54647b372",
+      "sourceId": "annual-holidays-laws-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+    "valid": true
+   },
+   {
+    "currentDigest": "94eb8c6fc3db861ebc3351db77cc434d02e24711750e48760966c641326ce8aa",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 94eb8c6fc3db; this record has c1022608a831",
+      "propositionId": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c1022608a8317a352a4c536084765c1d0deb86c630b6d98f2ecd88a62dd1aefa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0404465a7ac9a9661b7e265c",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0404465a7ac9a9661b7e265c",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bd1f6f19fab35994cfa9c27f",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9b4ebe04115c3db58f1b9e17",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bfcf92a98e2e2a957f464807",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+    "valid": true
+   },
+   {
+    "currentDigest": "348946a6c7c20e9a1ad10f9ff9836cb55f90d69e15d330a970a536bc7c48823f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 348946a6c7c2; this record has 0140730e1da1",
+      "propositionId": "lk-89086708-f962-42dd-ad41-f5640f4891e1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0140730e1da10040052d6ca01a7501955a2eb74fc4f7a6f59438024b986a8344",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0404465a7ac9a9661b7e265c",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6820c2ee390f9b19f28d8d95",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bfcf92a98e2e2a957f464807",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-89086708-f962-42dd-ad41-f5640f4891e1",
+    "valid": true
+   },
+   {
+    "currentDigest": "5bca1d168fa5c35c09dde295c0bcf33b111c08b304ef16fdb36abffd921238c5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5bca1d168fa5; this record has 47d314359b4c",
+      "propositionId": "lk-a05aabf4-fae8-46f0-bb33-38899d9405c4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "47d314359b4ca69e42f2b1a8c7e7eb60d3560aba45c31ff608fdd12093b69608",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e7792b33dde848ab2afa314a",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e7792b33dde848ab2afa314a",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-51c37268078c24d8468082ce",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-51c37268078c24d8468082ce",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a05aabf4-fae8-46f0-bb33-38899d9405c4",
+    "valid": true
+   },
+   {
+    "currentDigest": "14379283d61e25c72745df9af89e6b5e1fffbdc69adc30a8de165d590225ef4f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 14379283d61e; this record has 2547460bb99e",
+      "propositionId": "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2547460bb99edc74930d45c2ea1da85226945b8d91ac1c56ad70ad4c876d8f20",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-56987bf24b6df849c53404e2",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-56987bf24b6df849c53404e2",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-56987bf24b6df849c53404e2",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-56987bf24b6df849c53404e2",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-56987bf24b6df849c53404e2",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-56987bf24b6df849c53404e2",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-56987bf24b6df849c53404e2",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bfcf92a98e2e2a957f464807",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+    "valid": true
+   },
+   {
+    "currentDigest": "6628465791145b71f4e89f5d69cefd3ffb3ba296bc70759702648455337587d4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 662846579114; this record has 1e674a708348",
+      "propositionId": "lk-bd45fcae-a818-4a8a-9c71-895ba921368c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1e674a7083488956fedc4583abb9f893440d08fd2f829a955958b2041e66a2c6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eb7fcbc704b29d2f528c793a",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eb7fcbc704b29d2f528c793a",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-eb7fcbc704b29d2f528c793a",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-eb7fcbc704b29d2f528c793a",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-eb7fcbc704b29d2f528c793a",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-eb7fcbc704b29d2f528c793a",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-eb7fcbc704b29d2f528c793a",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bd45fcae-a818-4a8a-9c71-895ba921368c",
+    "valid": true
+   },
+   {
+    "currentDigest": "6929a55b2f4d25b11030deb28ca14bba6242db21bd6322849dc10ceef769dfc3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6929a55b2f4d; this record has 59c8cef73a4a",
+      "propositionId": "lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "59c8cef73a4a38516b2a558b30289688b1ca3c0525631b2d7c63b1f628cae60b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c63f90f97839e0e02b7b7316",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-26112325693922c2284629b5",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-bfcf92a98e2e2a957f464807",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8",
+    "valid": true
+   },
+   {
+    "currentDigest": "4eddb6516ff4a88461fff3a7676cb61586bf81b95b282b4b65cddf437d491db4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4eddb6516ff4; this record has 30519c7c1311",
+      "propositionId": "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "30519c7c1311f1271b3911e16c89fe7bc5d692109f3925f75fc0fd1bd58567f7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c38cbd5dfab7430dd23601f9",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c38cbd5dfab7430dd23601f9",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c38cbd5dfab7430dd23601f9",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c38cbd5dfab7430dd23601f9",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c38cbd5dfab7430dd23601f9",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e97480c933a72d5f696f1967",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e97480c933a72d5f696f1967",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728",
+    "valid": true
+   },
+   {
+    "currentDigest": "ec3630644813e9401f6dfd3697bc45a087b39271b37f674837727894a87973aa",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ec3630644813; this record has 867b34e51884",
+      "propositionId": "lk-e5a82fcf-b442-4590-aa33-4793d119ba12",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "867b34e51884323f8128a9bce539e4ae48012420f04eb4ccfcc20186dff29004",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1a6b6819cf7134e8e15dd991",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1a6b6819cf7134e8e15dd991",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1a6b6819cf7134e8e15dd991",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1a6b6819cf7134e8e15dd991",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1a6b6819cf7134e8e15dd991",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e5a82fcf-b442-4590-aa33-4793d119ba12",
+    "valid": true
+   },
+   {
+    "currentDigest": "8642d4413ee5b536892135860d90aad4a97522513b5c5640aa5f38b65653fa87",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8642d4413ee5; this record has d20fe21f5080",
+      "propositionId": "lk-ed2734d3-221d-4e7d-acb5-d4229fc4d207",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d20fe21f5080f22be0530393b749866e642a26fa397f24c69db329ac5ebb8f17",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1aa2abd54b719ffb28e93e40",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0f4fde06ab12dc2d087da695",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0f4fde06ab12dc2d087da695",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c7f5498825f7d8b505997501",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-886dfd97b29824576ad18c24",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d4edf0dc2274eff73ac02eb7",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ed2734d3-221d-4e7d-acb5-d4229fc4d207",
+    "valid": true
+   },
+   {
+    "currentDigest": "6ae9afe15f5914bfbc0578054099bae56224a26cd1263ad91710c3fb1697149f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6ae9afe15f59; this record has 92d37dd2d501",
+      "propositionId": "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "92d37dd2d501597e14fcf42eb2e0d18758d564701eb7074c143e4e3b28b34199",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fd9a290e39acb66cf66f57fe",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-fd9a290e39acb66cf66f57fe",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fd9a290e39acb66cf66f57fe",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-fd9a290e39acb66cf66f57fe",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fd9a290e39acb66cf66f57fe",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fd9a290e39acb66cf66f57fe",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bfcf92a98e2e2a957f464807",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 11
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 11,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 11,
+   "valid": 11
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
