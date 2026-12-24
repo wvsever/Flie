@@ -134,7 +134,7 @@ test('a worker reads no vehicle papers', async ({ page }) => {
 
 // ADR 0049 amendment of 7 December 2026: the Walloon on-board line as help text on an
 // exceptional-transport authorisation; nothing is checked or blocked.
-test('an exceptional-transport authorisation carries the Walloon on-board help text', async ({
+test('an exceptional-transport authorisation carries the on-board help text', async ({
   page,
 }) => {
   const label = `On-board van ${String(Date.now()).slice(-6)} (demo)`;
@@ -147,7 +147,7 @@ test('an exceptional-transport authorisation carries the Walloon on-board help t
   await expect(row.getByText(/must be on board the exceptional vehicle/)).toHaveCount(0);
   await row.getByLabel('Paper', { exact: true }).selectOption('exceptional-transport');
   await expect(row.getByText(/must be on board the exceptional vehicle/)).toContainText(
-    'Walloon decree of 4 April 2019, art. 8, § 2',
+    'decree of 4 April 2019 applies (art. 8, § 2)',
   );
   await expectNoAxeViolations(page);
   await send(page, 'PATCH', `/api/v1/vehicles/${record(van.body).id}`, {
