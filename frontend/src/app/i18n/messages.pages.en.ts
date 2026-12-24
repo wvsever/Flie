@@ -4290,13 +4290,13 @@ export const pagesEn = {
     'Advice from the royal decree of 25 January 2001 on temporary or mobile construction sites, worked out from the facts recorded here. Days are calendar days. Flie files nothing, decides nothing and blocks nothing, and no specialist has checked this reading.',
   'coordination.notice.title': 'Prior notice to the labour inspection',
   'coordination.notice.likelyRisk':
-    'A prior notice appears to be needed: a risk activity on a site of more than five working days (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+    'A prior notice appears to be needed: a risk activity on a site of more than five working days (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46). The contractor in charge of execution sends it; with several, each one that starts work first (art. 45).',
   'coordination.notice.likelyRiskDays':
-    'A prior notice appears to be needed: the risk activities take {days} working days together, more than five (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+    'A prior notice appears to be needed: the risk activities take {days} working days together, more than five (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46). The contractor in charge of execution sends it; with several, each one that starts work first (art. 45).',
   'coordination.notice.readings':
     'The recorded risk activities take {days} working days together, not more than five, but the site takes longer. Art. 45, 1° can be read as either duration, so check with your prevention adviser or the labour inspection.',
   'coordination.notice.likelySize':
-    'A prior notice appears to be needed: the expected size of art. 26, § 2 (art. 45, 2°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+    'A prior notice appears to be needed: the expected size of art. 26, § 2 (art. 45, 2°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46). The contractor in charge of execution sends it; with several, each one that starts work first (art. 45).',
   'coordination.notice.notIndicated':
     'From the facts recorded, the site meets neither ground of art. 45 for a prior notice.',
   'coordination.notice.unknown':
@@ -4597,10 +4597,10 @@ export const pagesEn = {
     'Tell the customer at once. Stop work wherever more of it may be and in every zone that may be contaminated.',
   'siteAsbestos.close': 'Mark and fence off those zones and keep unauthorised people out.',
   'siteAsbestos.resume':
-    'Don’t restart until the material has been analysed, the inventory is up to date and your workers are protected.',
+    'Don’t restart until the material has been analysed, the inventory and the management programme are up to date, the work plan is adapted where needed and your workers are protected.',
   'siteAsbestos.works': 'If the works themselves involve asbestos',
   'siteAsbestos.who':
-    'Only recognised firms may demolish or remove asbestos. A firm on the federal employment service’s list may also do the “simple operations” of annex VI.3-2.',
+    'Only recognised firms may demolish or remove asbestos. A firm on the federal employment service’s list may also do the “simple operations” of annex VI.3-2. That list names the materials or uses the firm may work on: check that yours is there.',
   'siteAsbestos.notify':
     'Notify the local labour inspection for well-being at work (TWW/CBE) and your occupational doctor before the works start; for demolition and removal, at least 15 calendar days before. Also send the notice to the employer where you’ll work. Urgent works need the inspection’s written agreement.',
   'siteAsbestos.plan':
@@ -4671,15 +4671,15 @@ export const pagesEn = {
   'asbestos.notice.stopped':
     'Work must stop wherever more of it may be and in every zone that may be contaminated. Those zones must be marked and fenced off, and unauthorised people kept out.',
   'asbestos.notice.ask':
-    'Please tell us who has the material analysed and who updates the inventory. Work there can’t resume before that is done and the workers are protected.',
+    'Please tell us who has the material analysed and who updates the inventory and the management programme. Work there can’t resume before that is done, the work plan is adapted where needed and the workers are protected.',
   'asbestos.notice.law': 'Code of well-being at work, art. VI.3-10, § 2.',
   'asbestos.source':
     'Code of well-being at work, art. VI.3-10, as in force since 22 December 2025. Whether it binds a self-employed person without staff in the same way is not known. The regions have their own rules, which are not included here. Not validated by a specialist. Flie sends nothing and stops no work.',
   'quoteAsbestos.title': 'Asbestos on the roof or facade?',
   'quoteAsbestos.question':
-    'Before you offer work on a roof or facade in Flanders, ask whether the cladding contains asbestos.',
+    'Before you offer work on a roof or facade in Flanders, ask whether the cladding, or a layer under it, contains asbestos.',
   'quoteAsbestos.fix':
-    'Fixing something on or over asbestos cladding is prohibited, for example solar panels, an over-roof or a sign (Materials Decree, art. 33/1).',
+    'Fixing something on or over asbestos cladding is prohibited, for example solar panels, an over-roof or a sign. So is fixing it on other cladding if that damages asbestos underneath, and enclosing or covering asbestos roof or facade cladding (Materials Decree, art. 33/1).',
   'quoteAsbestos.clean':
     'Cleaning or removing moss from asbestos cement cladding is prohibited (art. 33/2).',
   'quoteAsbestos.source':
@@ -5240,7 +5240,7 @@ export const pagesEn = {
   'welcome.stale': 'Someone changed this meanwhile. Open the check again and try once more.',
   'welcome.notAgency': 'This engagement is not with a temporary work agency.',
   'ready.code.prior-notice-missing':
-    'the facts recorded for this site make a prior notice to the labour inspection appear to be needed (royal decree of 25 January 2001, art. 45), and none is recorded. Check the facts on the site page, send the notice if it applies and record its day. Where 15 days were not possible, art. 47 asks for a communication with the same data at the latest on the first day.',
+    'the facts recorded for this site make a prior notice to the labour inspection appear to be needed (royal decree of 25 January 2001, art. 45), and none is recorded. Check the facts on the site page and, if it applies, send it at least 15 calendar days before the start (art. 46) and record its day. Where 15 days were not possible, art. 47 asks for a communication with the same data at the latest on the first day.',
   'ready.code.coordinator-missing':
     'two or more contractors are recorded for this site, so an execution safety coordinator appears to be needed before works start (arts. 4undecies and 16), and no appointment is recorded. Record the appointment on the site page.',
   'ready.abroad':
@@ -5886,6 +5886,8 @@ export const pagesEn = {
   'equipment.inspectedOn': 'Inspected on',
   'equipment.nextOn': 'Next inspection by (optional)',
   'equipment.nextHint': 'The day the report names. Flie works out none.',
+  'equipment.liftingHint':
+    'Lifting equipment: a complete check by a recognised body at least every 12 months. Cables, chains, hooks and similar gear at least every three months, unless that body agrees to a longer period for goods equipment that is rarely used (ARAB, arts. 280 and 281).',
   'equipment.inspectedBy': 'Inspected by',
   'equipment.inspectedByHint': 'The company or service, not a person’s name.',
   'equipment.result': 'What the report says',
@@ -5942,7 +5944,7 @@ export const pagesEn = {
     'The facts the office needs to declare an accident to the insurer. Flie declares nothing and keeps no injury, care, incapacity or pay.',
   'accidents.off': 'The company does not keep this log in Flie. An administrator can switch it on.',
   'accidents.serious':
-    'After a serious accident, ask your prevention service at once: some must be reported to the labour inspectorate immediately. Flie does not judge how serious an accident is.',
+    'After a serious accident, ask your prevention service at once: some must be reported to the labour inspectorate immediately. Flie does not judge how serious an accident is. A detailed report on a serious accident must reach the inspectorate within ten days after it (Welfare Act, art. 94ter).',
   'accidents.add': 'Record an accident or first aid',
   'accidents.change': 'Change this line',
   'accidents.worker': 'Worker',
@@ -5988,7 +5990,12 @@ export const pagesEn = {
   'accidents.handling.declare': 'Declare to the insurer',
   'accidents.handlingHint':
     'A light accident in the first-aid register is not declared: no lost wages, no incapacity, and care only at the workplace without a doctor (royal decree of 12 March 2003, arts. 1 and 2).',
-  'accidents.worsened': 'Learned later that it must be declared, on (optional)',
+  'accidents.firstAidRegister':
+    'Also write it in your first-aid register (Code of well-being at work, art. I.5-6, § 3). This log is not that register.',
+  'accidents.worsened':
+    'Light accident from the first-aid register that got worse: learned on (optional)',
+  'accidents.worsenedHint':
+    'Only for an accident first written down as light. In every other case the eight days run from the accident, also when you heard of it later (same decree, art. 2).',
   'accidents.declaredOn': 'Declared on (optional)',
   'accidents.reference': 'The insurer’s reference (optional)',
   'accidents.save': 'Record',
@@ -6843,9 +6850,11 @@ export const pagesEn = {
     'Heaters at outdoor workplaces, from 1 November to 31 March (art. V.1-6)',
   'diary.measure.cold.heating-on': 'Heaters switched on (art. V.1-6)',
   'diary.measure.cold.clothing': 'Clothing that protects against the cold (art. V.1-4)',
-  'diary.measure.cold.warm-drinks': 'Warm drinks, free of charge (art. V.1-4)',
+  'diary.measure.cold.warm-drinks':
+    'Warm drinks, free of charge (art. V.1-4; agreement of 10 March 2016 of joint committee 124, art. 32)',
   'diary.measure.cold.less-exposure': 'Shorter exposure or other working methods (art. V.1-4)',
-  'diary.measure.hot.cool-drinks': 'Cool drinks, free of charge (art. V.1-11)',
+  'diary.measure.hot.cool-drinks':
+    'Cool drinks, free of charge (art. V.1-11; agreement of 10 March 2016 of joint committee 124, art. 32)',
   'diary.measure.hot.rest': 'Work alternated with rest periods (art. V.1-11)',
   'diary.measure.hot.sun-shelter': 'Shelter from the sun or adapted work (art. V.1-12)',
   'diary.measure.hot.sun-gear': 'Protective equipment against direct sun (art. V.1-12)',
@@ -7759,8 +7768,12 @@ export const pagesEn = {
   'safety.level.advanced': 'Advanced training',
   'safety.fiveYears':
     'This training is renewed at least every five years, so Flie fills in the last day of five years. Change it if the certificate says otherwise. Which level a task needs is for your prevention adviser. Flie’s reading of the rule, not checked by a specialist.',
+  'safety.firstAidYear':
+    'First-aiders take a refresher every year, or every two years if your risk assessment and your prevention service allow it (Code of well-being at work, art. I.5-9). Fill in the day the next one is due.',
+  'safety.basicSafetyWhere':
+    'On sites where a safety coordinator is required, basic safety means a VCA diploma or an equal training at a centre recognised by Constructiv. Elsewhere at least eight hours of training in the company may do (agreement of 12 May 2022 of joint committee 124, arts. 4 and 5; exemptions in art. 6).',
   'ready.code.diisocyanate-training':
-    '{products} on {site} contains diisocyanates and no valid diisocyanate training is recorded. Only someone who works with it needs the training: check before the work, or give the task to someone trained. Flie’s reading of the rule, not checked by a specialist.',
+    '{products} on {site} contains diisocyanates and no valid diisocyanate training is recorded. Whoever works with it or supervises that work needs the training: check before the work, or give the task to someone trained. Flie’s reading of the rule, not checked by a specialist.',
   'ready.code.diisocyanates-unknown':
     'nobody recorded whether {products} contains diisocyanates. Check the label or the safety data sheet, and record the answer.',
   'inspection.item.product-sheet': 'Safety data sheet',
@@ -7776,7 +7789,7 @@ export const pagesEn = {
   'products.diisocyanates.no': 'No',
   'products.diisocyanates.unknown': 'Not known yet',
   'products.diisocyanatesHint':
-    'Common in PU foam, two-part glues and coatings. Read it on the label or in section 3 of the sheet; Flie guesses nothing from the name.',
+    'Common in PU foam, two-part glues and coatings. Read it on the label or in section 3 of the sheet; Flie guesses nothing from the name. The training rule applies from 0.1% by weight (REACH, annex XVII, entry 74).',
   'products.url': 'Link to the supplier’s sheet (optional)',
   'products.dated': 'Date on the sheet (optional)',
   'products.language': 'Language of the sheet',
@@ -7809,7 +7822,7 @@ export const pagesEn = {
   'products.note.noSheet': 'No safety data sheet recorded.',
   'products.note.unknown': 'Check the label for diisocyanates and record the answer.',
   'products.note.training':
-    'Whoever works with it needs a diisocyanate training, recorded in the Dossier.',
+    'Whoever works with it or supervises that work needs a diisocyanate training, recorded in the Dossier.',
   'products.unchecked':
     'Flie checks no sheet and gives no safety advice. What it says about training is its own reading of the rule, not checked by a specialist.',
   'products.refused.https':
@@ -10541,6 +10554,8 @@ export const pagesEn = {
   'visitsBy.day.appeal': 'Appeal at the latest {day} (estimate)',
   'visitsBy.day.typed': 'Last day in the letter: {day}',
   'visitsBy.day.unknown': 'Flie knows no last day for this letter: read it in the letter.',
+  'visitsBy.day.suspended':
+    'If you sent an appeal to the labour court, it suspends the payment (Act of 2 June 2010, art. 3). If it was another answer, pay within the three months.',
   'visitsBy.day.answered': 'Defence or appeal sent on {day}',
   'visitsBy.day.paid': 'Paid on {day}',
   'visitsBy.stopLine.oral': 'Work stopped by a spoken order on {day}: {part}',
@@ -10549,6 +10564,8 @@ export const pagesEn = {
   'visitsBy.stopLine.confirm': 'A confirmation on paper is expected by {day} (estimate).',
   'visitsBy.stopLine.missing':
     'Nothing recorded by {day}: ask your adviser. Do not resume the work on your own.',
+  'visitsBy.stopLine.ratify':
+    'An order by a supervisor usually also needs ratification within 14 days (decree of 14 July 2023, art. 67, § 2), and the 45 days to appeal can then run from the letter about it (art. 102/2). Ask your adviser whether it came. Do not resume the work on your own.',
   'visitsBy.stopLine.noDate': 'Flie knows no day for a confirmation here: ask the inspectorate.',
   'visitsBy.stopLine.paper': 'Paper received on {day}.',
   'visitsBy.stopLine.lifted': 'Lifted on {day}, as you noted.',
@@ -10777,17 +10794,20 @@ export const pagesEn = {
   'facilities.othersMissing':
     'People of other companies are not counted yet. Type their number below.',
   'facilities.small':
-    'With 5 people or fewer, or very short works, another arrangement may be possible: ask the occupational physician first. The numbers stay until then.',
+    'Very exceptionally another arrangement is possible for very short works and small sites (5 workers), when the time is short and the normal one materially impossible. Ask the occupational physician first (art. 30). The numbers stay until then.',
   'facilities.urinals': 'Toilets may replace urinals.',
   'facilities.washbasins': 'One washbasin per 4 toilets or urinals (art. 27).',
-  'facilities.chemical': 'Chemical toilets: one per 10 people (art. 31).',
+  'facilities.chemical':
+    'Chemical toilets: only in addition, on road works and large sites where normal toilets cannot be placed near the work, one per 10 people (art. 31).',
   'facilities.showersFor': 'Showers are counted because you answered that the work needs them.',
   'facilities.showersUnknown':
     'Showers are asked only for the kinds of work art. 24 lists. Answer that below.',
   'facilities.moving':
-    'On a moving site a small combined unit may do, but toilets and showers stay required (art. 30bis).',
+    'Exceptionally, on moving or widely spread sites, a small combined unit with a changing room and canteen may do, after advice from the occupational physician. Toilets and showers stay required, nearby or at a central place (art. 30bis).',
+  'facilities.changing':
+    'Changing rooms are required too, separate for men and women, with lockers (arts. 2, 14 and 15). Flie does not record who provides them: write it on the agreement.',
   'facilities.law':
-    'Sources: agreement of 10 March 2016 of joint committee 124 (arts. 3, 17, 23, 24, 27, 30 and 31), amended on 9 November 2017, and the royal decree of 25 January 2001. No specialist checked this reading.',
+    'Sources: agreement of 10 March 2016 of joint committee 124 (arts. 2, 3, 14, 15, 17, 23, 24, 27, 30 and 31), amended on 9 November 2017, and the royal decree of 25 January 2001. No specialist checked this reading.',
   'facilities.who': 'Who provides what',
   'facilities.copy': 'Copy from {site}',
   'facilities.others': 'People of other companies there at the same time',
@@ -10820,10 +10840,11 @@ export const pagesEn = {
   'facilities.doc.cleaning': '(cleaned by: {name})',
   'facilities.doc.terms':
     'Both may use the facilities, keep them clean and in good order, and tell each other when something is missing or broken. If the subcontractor does not provide what is agreed, the contractor does so at the subcontractor’s cost.',
+  'facilities.doc.changing': 'Changing rooms',
   'facilities.doc.signMain': 'Date, name and signature for the contractor:',
   'facilities.doc.signSub': 'Date, name and signature for the subcontractor:',
   'ready.code.first-aid-open':
-    '{site}: who gives first aid here? Nobody planned has a valid first-aid record. If another company does, say so on the page about toilets, canteen and first aid.',
+    '{site}: who gives first aid here? Nobody planned has a first-aid record that is still valid, or, without an end date, is from the past year (a refresher is asked every year as a rule: Code of well-being at work, art. I.5-9). If another company does, say so on the page about toilets, canteen and first aid.',
   'officeReminder.pumping':
     '{count} pumping jobs of last year: check who files the return before 15 March',
   'officeReminder.pumping.one':

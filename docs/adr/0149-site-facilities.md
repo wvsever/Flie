@@ -9,11 +9,11 @@ The sector agreement of joint committee 124 sets numbers of toilets, urinals, ta
 ## Decision
 
 - **Numbers are worked out in the browser** from the own people planned per day in the draft and the number of others the office typed. A step is a day with more people than on any planned day before it; a quieter week takes nothing away. With 9 planned and 6 others that is 15: 1 toilet and 2 urinals. One more from 3 March gives 2 toilets from that day.
-- **Never a lower number.** With five people or fewer the numbers stay and the page says to ask the occupational physician first (art. 30). It also says that toilets may replace urinals, one washbasin per four toilets or urinals (art. 27), one chemical toilet per ten people (art. 31), and what a moving site may do (art. 30bis).
+- **Never a lower number.** With five people or fewer the numbers stay and the page says that another arrangement is very exceptional and to ask the occupational physician first (art. 30). It also says that toilets may replace urinals, one washbasin per four toilets or urinals (art. 27), one chemical toilet per ten people, only in addition on road works and large sites (art. 31), what a moving site may do (art. 30bis), and that changing rooms are required too (arts. 2, 14 and 15).
 - **Showers** count only once the office answers that the work is of a kind art. 24 lists. Until then they stand there as a question.
 - **No plan is "not counted"**, not zero. A company recorded under another committee sees that the royal decree of 25 January 2001 gives no numbers.
 - **One card per site**: per item who provides it, from which day, and where the written agreement is kept. It can be copied from the site saved last. The agreement with a subcontractor is printed in the browser; the name typed for it is not stored.
-- **First aid** joins the ready-to-start check as a question, `first-aid-open`, never a gap: on a Belgian site recorded as temporary or mobile where nobody planned that day holds a valid first-aid record. A provider other than the company itself answers it, from its day.
+- **First aid** joins the ready-to-start check as a question, `first-aid-open`, never a gap: on a Belgian site recorded as temporary or mobile where nobody planned that day holds a valid first-aid record; one without an end date answers for a year (Codex, art. I.5-9). A provider other than the company itself answers it, from its day.
 - **Administrators only**, on every Belgian site and without a company choice: the card holds no personal data.
 - **Retention:** the card goes with its site.
 
