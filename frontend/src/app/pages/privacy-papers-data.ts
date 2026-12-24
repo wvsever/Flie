@@ -19,6 +19,8 @@ export interface Period {
   readonly setting: string;
   readonly unit: 'years' | 'days';
   readonly from: Text;
+  /** Named only while this setting is on. */
+  readonly when?: string;
 }
 
 export interface KindInfo {
@@ -71,10 +73,13 @@ export const KIND_IDS = [
   'pay-records',
   'safety',
   'accidents',
+  'sick-pay',
   'dossier',
   'attendance',
   'customers',
+  'customer-payments',
   'counterparties',
+  'bankruptcies',
   'messages',
   'agents',
   'privacy-log',
@@ -131,6 +136,22 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'de dag waarop het bedrijf het Limosa-bewijs zag',
           fr: 'le jour où l’entreprise a vu l’accusé Limosa',
           en: 'the day the company saw the Limosa receipt',
+        },
+      },
+      {
+        when: 'choice.workerItems',
+        data: {
+          nl: 'wat het bedrijf meegaf, zoals beschermingsmiddelen en sleutels, en wat terugkwam',
+          fr: 'ce que l’entreprise a remis, comme des équipements de protection et des clés, et ce qui est revenu',
+          en: 'what the company handed over, such as protective equipment and keys, and what came back',
+        },
+      },
+      {
+        when: 'choice.apprentices',
+        data: {
+          nl: 'leerlingen, studenten en jonge werknemers: begeleider, schooldagen, duur van de overeenkomst en de achttiende verjaardag zolang die nog moet komen',
+          fr: 'apprentis, étudiants et jeunes travailleurs : tuteur, jours d’école, durée du contrat et dix-huitième anniversaire tant qu’il est à venir',
+          en: 'apprentices, students and young workers: mentor, school days, length of the agreement and the eighteenth birthday while it is ahead',
         },
       },
     ],
@@ -210,6 +231,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'deeltijds contract, uren en afwijkingen van het rooster',
           fr: 'contrat à temps partiel, heures et dérogations à l’horaire',
           en: 'part-time contract, hours and deviations from the schedule',
+        },
+      },
+      {
+        when: 'choice.leaveBalance',
+        data: {
+          nl: 'het aantal verlofdagen van een jaar en een correctie',
+          fr: 'le nombre de jours de congé d’une année et une correction',
+          en: 'the number of holiday days of a year and a correction',
         },
       },
       {
@@ -495,8 +524,18 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Checking that someone is trained and welcomed for the work',
     },
     groups: WORKERS,
-    when: ['holds.safety'],
+    when: ['holds.safety', 'choice.trainingRecords', 'holds.trainings'],
     periods: [ENDED],
+    extra: [
+      {
+        when: 'choice.trainingRecords',
+        data: {
+          nl: 'gevolgde opleidingen met dag en uren',
+          fr: 'formations suivies avec le jour et les heures',
+          en: 'trainings followed, with the day and the hours',
+        },
+      },
+    ],
   },
   accidents: {
     name: {
@@ -524,6 +563,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'na het jaar van het ongeval',
           fr: 'après l’année de l’accident',
           en: 'after the year of the accident',
+        },
+      },
+    ],
+  },
+  'sick-pay': {
+    name: {
+      nl: 'Ziektebriefjes voor de terugbetaling (gezondheidsgegevens)',
+      fr: 'Certificats de maladie pour le remboursement (données de santé)',
+      en: 'Sick notes for the refund (health data)',
+    },
+    data: {
+      nl: 'Dat een werknemer ziek was vanaf een dag, wanneer het briefje is verstuurd en hoe de vraag om terugbetaling afliep; geen ziekte, duur, arts of bedrag gevraagd',
+      fr: 'Qu’un travailleur a été malade à partir d’un jour, quand le certificat a été envoyé et l’issue de la demande de remboursement ; ni maladie, ni durée, ni médecin, ni montant demandés',
+      en: 'That a worker was ill from a day, when the certificate was sent and how the refund request ended; no illness, length, doctor or amount is asked',
+    },
+    purpose: {
+      nl: 'Het gewaarborgd loon op tijd terugvragen bij de compensatiekas',
+      fr: 'Demander à temps le remboursement du salaire garanti à la caisse de compensation',
+      en: 'Asking the compensation office in time to refund the guaranteed wage',
+    },
+    groups: ['own'],
+    when: ['choice.sickPayList', 'holds.sickPay'],
+    periods: [
+      {
+        setting: 'choice.sickPayListYears',
+        unit: 'years',
+        from: {
+          nl: 'na het jaar van de eerste ziektedag',
+          fr: 'après l’année du premier jour de maladie',
+          en: 'after the year of the first sick day',
         },
       },
     ],
@@ -583,7 +652,7 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Letting the customer follow their own project',
     },
     groups: ['customers'],
-    when: ['holds.customers'],
+    when: ['holds.customers', 'choice.afterSales'],
     periods: [
       years(
         'ended',
@@ -591,6 +660,64 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         'après la fin de l’accès',
         'after access was closed',
       ),
+      {
+        setting: 'choice.afterSalesYears',
+        unit: 'years',
+        from: {
+          nl: 'na het sluiten van een klacht over een oplevering',
+          fr: 'après la clôture d’une plainte après réception',
+          en: 'after a complaint about handed-over work was closed',
+        },
+        when: 'choice.afterSales',
+      },
+    ],
+    extra: [
+      {
+        when: 'choice.afterSales',
+        data: {
+          nl: 'klachten na oplevering, met wie ze meldde, foto’s en de afspraken over de herstelling',
+          fr: 'plaintes après réception, avec la personne qui les a signalées, photos et suivi de la réparation',
+          en: 'complaints after handover, with who reported them, photos and how the repair was followed',
+        },
+      },
+      {
+        when: 'choice.maintenanceRegister',
+        data: {
+          nl: 'naam op een onderhoudscontract, looptijd en opzegdagen',
+          fr: 'nom sur un contrat d’entretien, durée et jours de résiliation',
+          en: 'name on a maintenance contract, its term and the days to object',
+        },
+      },
+    ],
+  },
+  'customer-payments': {
+    name: {
+      nl: 'Betalingen van klanten',
+      fr: 'Paiements des clients',
+      en: 'Payments by customers',
+    },
+    data: {
+      nl: 'Per factuur de dag en het bedrag van elke betaling, verstuurde herinneringen, particulier of niet, en of de klant de factuur betwist',
+      fr: 'Par facture, le jour et le montant de chaque paiement, les rappels envoyés, particulier ou non, et une éventuelle contestation',
+      en: 'Per invoice the day and amount of each payment, reminders sent, private person or not, and whether the customer disputes it',
+    },
+    purpose: {
+      nl: 'Opvolgen welke facturen betaald of te laat zijn',
+      fr: 'Suivre les factures payées ou en retard',
+      en: 'Following which invoices are paid or late',
+    },
+    groups: ['customers'],
+    when: ['choice.customerPayments'],
+    periods: [
+      {
+        setting: 'choice.paymentYears',
+        unit: 'years',
+        from: {
+          nl: 'na de factuur en de laatste notitie',
+          fr: 'après la facture et la dernière note',
+          en: 'after the invoice and its last entry',
+        },
+      },
     ],
   },
   counterparties: {
@@ -628,6 +755,36 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'na het jaar van de betaling of factuur',
           fr: 'après l’année du paiement ou de la facture',
           en: 'after the year of the payment or invoice',
+        },
+      },
+    ],
+  },
+  bankruptcies: {
+    name: {
+      nl: 'Dossiers bij een faillissement',
+      fr: 'Dossiers en cas de faillite',
+      en: 'Files for a bankruptcy',
+    },
+    data: {
+      nl: 'Naam en ondernemingsnummer van de failliete klant of onderaannemer, dagen uit het vonnis, naam en adres van de curator, wat nog openstaat',
+      fr: 'Nom et numéro d’entreprise du client ou sous-traitant en faillite, dates du jugement, nom et adresse du curateur, ce qui reste dû',
+      en: 'Name and company number of the bankrupt customer or subcontractor, days in the judgment, name and address of the trustee, what is still owed',
+    },
+    purpose: {
+      nl: 'Een schuldvordering op tijd voorbereiden',
+      fr: 'Préparer une déclaration de créance à temps',
+      en: 'Preparing a claim in time',
+    },
+    groups: ['customers', 'traders'],
+    when: ['choice.bankruptcyFiles'],
+    periods: [
+      {
+        setting: 'choice.paymentYears',
+        unit: 'years',
+        from: {
+          nl: 'na het afsluiten van het dossier',
+          fr: 'après la clôture du dossier',
+          en: 'after the file was closed',
         },
       },
     ],
@@ -853,6 +1010,31 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Conservation des accidents',
     en: 'How long accidents are kept',
   },
+  'choice.sickPayList': {
+    nl: 'Lijst van ziektebriefjes',
+    fr: 'Liste des certificats de maladie',
+    en: 'List of sick notes',
+  },
+  'choice.sickPayListYears': {
+    nl: 'Bewaartermijn van ziektebriefjes',
+    fr: 'Conservation des certificats de maladie',
+    en: 'How long sick notes are kept',
+  },
+  'choice.leaveBalance': {
+    nl: 'Verlofdagen per jaar',
+    fr: 'Jours de congé par année',
+    en: 'Holiday days per year',
+  },
+  'choice.trainingRecords': {
+    nl: 'Opleidingen',
+    fr: 'Formations',
+    en: 'Trainings',
+  },
+  'choice.apprentices': {
+    nl: 'Leerlingen en jonge werknemers',
+    fr: 'Apprentis et jeunes travailleurs',
+    en: 'Apprentices and young workers',
+  },
   'choice.limosaSeen': {
     nl: 'Dag waarop het Limosa-bewijs is gezien',
     fr: 'Jour où l’accusé Limosa a été vu',
@@ -914,10 +1096,35 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     fr: 'Conservation des lettres sur les amendes',
     en: 'How long letters about fines are kept',
   },
+  'choice.workerItems': {
+    nl: 'Materiaal aan werknemers',
+    fr: 'Matériel remis aux travailleurs',
+    en: 'Things handed to workers',
+  },
   'choice.maintenanceRegister': {
     nl: 'Onderhoud van ketels en koeling, met wie het deed',
     fr: 'Entretien des chaudières et du froid, avec qui l’a fait',
     en: 'Maintenance of boilers and cooling, with who did it',
+  },
+  'choice.customerPayments': {
+    nl: 'Betalingen van klanten en herinneringen',
+    fr: 'Paiements des clients et rappels',
+    en: 'Payments by customers and reminders',
+  },
+  'choice.bankruptcyFiles': {
+    nl: 'Dossiers bij een faillissement',
+    fr: 'Dossiers en cas de faillite',
+    en: 'Files for a bankruptcy',
+  },
+  'choice.afterSales': {
+    nl: 'Klachten en herstellingen na oplevering',
+    fr: 'Plaintes et réparations après réception',
+    en: 'Complaints and repairs after handover',
+  },
+  'choice.afterSalesYears': {
+    nl: 'Bewaartermijn van gesloten klachten na oplevering',
+    fr: 'Conservation des plaintes clôturées après réception',
+    en: 'How long closed complaints after handover are kept',
   },
   'choice.workerEnergyPhoto': {
     nl: 'Foto van de isolatie op de telefoon',

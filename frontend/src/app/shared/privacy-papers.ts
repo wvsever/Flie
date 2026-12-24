@@ -64,10 +64,13 @@ function groupsPresent(settings: PrivacySettings): Set<Group> {
   if (
     settings['holds.customers'] === true ||
     settings['holds.signatures'] === true ||
+    settings['choice.customerPayments'] === true ||
+    settings['choice.bankruptcyFiles'] === true ||
     settings['choice.workerSignature'] === true
   )
     present.add('customers');
-  if (settings['holds.counterparties'] === true) present.add('traders');
+  if (settings['holds.counterparties'] === true || settings['choice.bankruptcyFiles'] === true)
+    present.add('traders');
   return present;
 }
 
@@ -86,7 +89,8 @@ function kept(id: KindId, settings: PrivacySettings, language: PaperLanguage): s
   const { periods, fixed } = KINDS[id];
   return [
     ...(fixed === undefined ? [] : [fixed[language]]),
-    ...periods.map(({ setting, unit, from }) => {
+    ...periods.flatMap(({ setting, unit, from, when }) => {
+      if (when !== undefined && settings[when] !== true) return [];
       const value = settings[setting];
       return typeof value === 'number'
         ? `${unit === 'years' ? text.years(value) : text.days(value)} ${from[language]}`

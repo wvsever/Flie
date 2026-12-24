@@ -230,6 +230,13 @@ export const AUDIT_RECORD_TYPES = [
   'site-permit',
   'site-safety-record',
   'equipment-inspection',
+  'company-paper',
+  'office-task',
+  'office-tick',
+  'tool',
+  'worker-item',
+  'damage-file',
+  'vehicle-load',
   // Hazardous products (BC49) and waste removals (BC52): their events go once the row is gone.
   'hazardous-product',
   'waste-removal',
@@ -241,6 +248,17 @@ export const AUDIT_RECORD_TYPES = [
   'access-notice',
   // Letters about a vehicle's fines (BC60, ADR 0128).
   'vehicle-letter',
+  // Files for a claim in a bankruptcy (BC77, ADR 0136).
+  'bankruptcy-file',
+  // Complaints after handover (BC64), money held back (BC68) and maintenance contracts (BC76).
+  'after-sales-file',
+  'held-amount',
+  'maintenance-contract',
+  // The office's registers about workers (ADRs 0141 to 0144).
+  'sick-pay-claim',
+  'leave-allowance',
+  'training',
+  'apprentice',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',

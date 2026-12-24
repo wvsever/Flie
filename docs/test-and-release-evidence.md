@@ -98,6 +98,9 @@
 | [EV-4b1f965f-95e6-4eef-8a29-83b806f5f626](evidence/ev-4b1f965f-95e6-4eef-8a29-83b806f5f626.md#ev-4b1f965f-95e6-4eef-8a29-83b806f5f626) | Joint liability down a project's chain, and the two-driver rule (BC2, BC5) |
 | [EV-460daf7a-89f3-457a-831c-5d265df4135c](evidence/ev-460daf7a-89f3-457a-831c-5d265df4135c.md#ev-460daf7a-89f3-457a-831c-5d265df4135c) | Bad-weather days since 1 October, and a check suggested in the chain (BC6, BC3) |
 | [EV-52968a2a-a254-474a-afaf-addbc8507390](evidence/ev-52968a2a-a254-474a-afaf-addbc8507390.md#ev-52968a2a-a254-474a-afaf-addbc8507390) | Dates and loose ends when a worker leaves (BC53) |
+| [EV-f326b55c-66c5-4fbf-9fd6-f62e205320a3](evidence/ev-f326b55c-66c5-4fbf-9fd6-f62e205320a3.md#ev-f326b55c-66c5-4fbf-9fd6-f62e205320a3) | Notices about unpaid wages in the chain (BC46) |
+| [EV-43b31661-a40a-413e-ba19-238697119ba7](evidence/ev-43b31661-a40a-413e-ba19-238697119ba7.md#ev-43b31661-a40a-413e-ba19-238697119ba7) | Events on public works and their deadlines (BC43) |
+| [EV-1de46626-b2a4-4763-87f2-dd3c5107b787](evidence/ev-1de46626-b2a4-4763-87f2-dd3c5107b787.md#ev-1de46626-b2a4-4763-87f2-dd3c5107b787) | The statement on wages due, per direct contract (BC36) |
 | [EV-13218045-afc8-42d4-9221-da121c64a174](evidence/ev-13218045-afc8-42d4-9221-da121c64a174.md#ev-13218045-afc8-42d4-9221-da121c64a174) | The contractor's asbestos check on a work order (BC48) |
 | [EV-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9](evidence/ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9.md#ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9) | Hours with a supplement and own tools per worker (BC35) |
 | [EV-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03](evidence/ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03.md#ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03) | Draft privacy papers and the log of requests and incidents (BC63) |
@@ -109,5 +112,12 @@
 | [EV-4b9310f0-69f1-470c-ad70-da33b461c6a6](evidence/ev-4b9310f0-69f1-470c-ad70-da33b461c6a6.md#ev-4b9310f0-69f1-470c-ad70-da33b461c6a6) | Fire permission in a customer's business (BC61) |
 | [EV-7d8e443e-c9a9-4398-b8c4-7b393e769a05](evidence/ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05.md#ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05) | Installed equipment and the installer's notices (BC56) |
 | [EV-da502441-a1f2-4d35-a3fc-49b8545aeb34](evidence/ev-da502441-a1f2-4d35-a3fc-49b8545aeb34.md#ev-da502441-a1f2-4d35-a3fc-49b8545aeb34) | Letters about traffic fines on company vehicles (BC60) |
+| [EV-3b8c73e5-5196-40e8-a453-a0a9187e0555](evidence/ev-3b8c73e5-5196-40e8-a453-a0a9187e0555.md#ev-3b8c73e5-5196-40e8-a453-a0a9187e0555) | Money in and out: payments, quotations, supplier invoices and bankruptcies (BC66, BC69, BC70, BC77) |
+| [EV-47680c1b-57a3-4b67-ba66-96d103125e33](evidence/ev-47680c1b-57a3-4b67-ba66-96d103125e33.md#ev-47680c1b-57a3-4b67-ba66-96d103125e33) | The office's registers (BC67, BC72, BC73, BC78) |
 | [EV-85494e08-c2fe-423b-bbd7-9f910f6c8f58](evidence/ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58.md#ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58) | Photos of the street and the neighbours, and access notices (BC54) |
 | [EV-60ef5106-e5b7-459d-b1ad-7aec2fec9c39](evidence/ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39.md#ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39) | Dates of a public tender on its quotation (BC58) |
+| [EV-d033f2ae-c285-4b33-b663-5a82982aaacb](evidence/ev-d033f2ae-c285-4b33-b663-5a82982aaacb.md#ev-d033f2ae-c285-4b33-b663-5a82982aaacb) | Acceptance and guarantee dates (BC65) |
+| [EV-7c43f621-36a2-419e-a729-6508987d836f](evidence/ev-7c43f621-36a2-419e-a729-6508987d836f.md#ev-7c43f621-36a2-419e-a729-6508987d836f) | Complaints and repairs after handover (BC64) |
+| [EV-b3871fb5-c1ba-4a38-bcca-0026baf6c511](evidence/ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511.md#ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511) | Money held back and guarantees (BC68) |
+| [EV-171bd4c7-a348-4160-bde6-037e586b011d](evidence/ev-171bd4c7-a348-4160-bde6-037e586b011d.md#ev-171bd4c7-a348-4160-bde6-037e586b011d) | Maintenance contracts and their renewal (BC76) |
+| [EV-bd882264-a956-4a69-be4f-8a5f755a39c0](evidence/ev-bd882264-a956-4a69-be4f-8a5f755a39c0.md#ev-bd882264-a956-4a69-be4f-8a5f755a39c0) | Leave, trainings, apprentices and the sick-pay list (BC71, BC74, BC75, BC50) |

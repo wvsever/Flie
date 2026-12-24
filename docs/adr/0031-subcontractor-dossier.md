@@ -192,3 +192,13 @@ Accepted by the project owner on 23 December 2026 ([D-c2b7f0d4-5e19-4a86-b3f1-8d
 ## Amendment, 24 December 2026: work permits warn earlier
 
 A work permit counts as ending from 120 days before its last day, instead of 30. The dossier then names the day two months before the end: Flanders asks for the renewal at the latest two months before (one month for seasonal work, Flemish Government decree of 7 December 2018), and so does Wallonia (decree of 16 May 2019, art. 45, one month for one group in art. 74; read online on 24 December 2026, not saved). No time limit for Brussels was found, and the page says so. The office's choice of region is not recorded, so Flie shows one day for all and refuses nothing. Accepted by the agent; not validated by a specialist.
+
+## Amendment, 24 December 2026: the statement on wages due, per direct contract
+
+Accepted by the agent and built locally for [BC36](../belgian-construction-plan.md#ticket-bc36) (migration `0156`). An AI reading, not validated by a specialist.
+
+- **Why.** For activities in construction, whoever entrusts works to a contractor is jointly liable for the wages that contractor owes its workers for those works, unless both signed a written statement (Wage Protection Act of 12 April 1965, art. 35/6/3, §§ 1 and 2). The statement gives the address of the federal employment service's website on wages due, and the contractor confirms that it pays and will pay them.
+- **Where.** A block under **Chain of companies** names each company the own company hired itself, in every region, and counts those with no signed statement recorded. Companies further down are left out: art. 35/6/3 reaches the direct contract only.
+- **The text** is printed in Dutch, French or English for both to sign. It names `www.minimumlonen.be`, the site the federal employment service gives for this statement (read on 24 December 2026). Flie sends and stores no text. A clause in the contract may do the same; the office can record its day here too.
+- **Data.** The day both signed, never in the future, and where the statement is kept (40 characters). No worker, wage or copy. Administrators only. The audit trail says that a day is recorded, never the day.
+- **What it says about its limits.** Liability returns for work done from 14 working days after the company learns that wages are not fully paid. Flie does not decide whether works fall under art. 35/6/1, and knows of no unpaid wage. No text read says whether Saturday counts, so no date is worked out here.

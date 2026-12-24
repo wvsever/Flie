@@ -35,6 +35,7 @@ const SOURCES: DossierSources = {
       reference: 'SYNTH-1',
       issuer: null,
       issuedOn: '2026-05-04',
+      endsOn: null,
     },
     {
       id: 'c2',
@@ -45,6 +46,7 @@ const SOURCES: DossierSources = {
       reference: null,
       issuer: null,
       issuedOn: null,
+      endsOn: null,
     },
   ],
   listed: ['electrical-inspection', 'asbestos'],

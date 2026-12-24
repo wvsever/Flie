@@ -15,6 +15,7 @@ const line = (overrides: Record<string, unknown> = {}) => ({
   reference: 'SYNTH-EL-1',
   issuer: 'Inspection body (demo)',
   issuedOn: '2026-05-04',
+  endsOn: null,
   ...overrides,
 });
 

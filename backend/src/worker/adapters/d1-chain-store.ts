@@ -23,6 +23,8 @@ interface Row {
   evidence_asked_on: string | null;
   evidence_complete_on: string | null;
   evidence_reported_on: string | null;
+  wage_statement_signed_on: string | null;
+  wage_statement_reference: string | null;
   version: number;
 }
 
@@ -48,6 +50,8 @@ const toParty = (r: Row): ChainParty => ({
   evidenceAskedOn: r.evidence_asked_on,
   evidenceCompleteOn: r.evidence_complete_on,
   evidenceReportedOn: r.evidence_reported_on,
+  wageStatementSignedOn: r.wage_statement_signed_on,
+  wageStatementReference: r.wage_statement_reference,
   version: r.version,
 });
 
@@ -71,6 +75,8 @@ const COLUMNS = [
   'evidence_asked_on',
   'evidence_complete_on',
   'evidence_reported_on',
+  'wage_statement_signed_on',
+  'wage_statement_reference',
 ];
 const values = (p: ChainParty): unknown[] => [
   p.parentId,
@@ -92,6 +98,8 @@ const values = (p: ChainParty): unknown[] => [
   p.evidenceAskedOn,
   p.evidenceCompleteOn,
   p.evidenceReportedOn,
+  p.wageStatementSignedOn,
+  p.wageStatementReference,
 ];
 
 /** The chain of companies on a project (BC2, ADR 0030); every change writes an audit event. */
@@ -164,6 +172,7 @@ export class D1ChainStore implements ChainStore {
           asked: party.evidenceAskedOn !== null,
           complete: party.evidenceCompleteOn !== null,
           reported: party.evidenceReportedOn !== null,
+          wages: party.wageStatementSignedOn !== null,
         }),
         party.version,
       );

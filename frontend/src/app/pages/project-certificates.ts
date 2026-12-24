@@ -40,6 +40,8 @@ export interface ProjectCertificate {
   readonly reference: string | null;
   readonly issuer: string | null;
   readonly issuedOn: string | null;
+  /** The last day of a warranty; null for every other kind (BC65). */
+  readonly endsOn: string | null;
 }
 
 /** One line of the checklist; `stored` is null while nothing is recorded for a listed kind. */
@@ -223,6 +225,18 @@ interface Line {
                 (input)="issuedOn.set(value($event))"
               />
             </label>
+            @if (kind === 'warranty') {
+              <label>
+                <span class="small">{{ i18n.t('certificates.endsOn') }}</span>
+                <input
+                  type="date"
+                  name="endsOn"
+                  [min]="issuedOn()"
+                  [value]="endsOn()"
+                  (input)="endsOn.set(value($event))"
+                />
+              </label>
+            }
             <p>
               <button type="submit" class="btn btn-primary" [disabled]="busy()">
                 {{ i18n.t('certificates.save') }}
@@ -288,6 +302,7 @@ export class ProjectCertificates {
   protected readonly reference = signal('');
   protected readonly issuer = signal('');
   protected readonly issuedOn = signal('');
+  protected readonly endsOn = signal('');
   private loaded = false;
 
   protected readonly lines = computed((): Line[] => {
@@ -357,6 +372,9 @@ export class ProjectCertificates {
       stored.reference,
       stored.issuer,
       stored.issuedOn === null ? null : this.i18n.formatLocalDate(stored.issuedOn),
+      stored.endsOn === null
+        ? null
+        : this.i18n.t('acceptance.until', { date: this.i18n.formatLocalDate(stored.endsOn) }),
     ].filter((detail) => detail !== null);
     return [this.i18n.t('certificates.present'), ...details].join(' · ');
   }
@@ -374,6 +392,7 @@ export class ProjectCertificates {
     this.reference.set('');
     this.issuer.set('');
     this.issuedOn.set('');
+    this.endsOn.set('');
     this.editing.set(kind);
     // The form opens below the list, so the keyboard goes there too.
     afterPaint(() => this.find('form input')?.focus());
@@ -390,6 +409,7 @@ export class ProjectCertificates {
       reference: text(this.reference()),
       issuer: text(this.issuer()),
       issuedOn: text(this.issuedOn()),
+      endsOn: kind === 'warranty' ? text(this.endsOn()) : null,
     });
     if (saved) this.editing.set(null);
   }
@@ -402,6 +422,7 @@ export class ProjectCertificates {
       reference: null,
       issuer: null,
       issuedOn: null,
+      endsOn: null,
     });
   }
 

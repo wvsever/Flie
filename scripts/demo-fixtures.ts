@@ -207,6 +207,19 @@ export interface DemoText {
   readonly sickPayOffice: string;
   /** What the two at the house did together (BC51). */
   readonly teamTask: string;
+  readonly publicEvents: {
+    readonly pipe: string;
+    readonly pipeEffect: string;
+    readonly order: string;
+    readonly record: string;
+  };
+  /** Two trainings: one followed, with its refund asked, and one to come (BC74). */
+  readonly trainings: {
+    readonly formwork: string;
+    readonly formworkBy: string;
+    readonly proof: string;
+    readonly ladders: string;
+  };
   readonly claimLines: {
     readonly gutter: string;
     readonly scaffold: string;
@@ -401,6 +414,32 @@ export interface DemoText {
     readonly heatPump: string;
     readonly product: string;
   };
+  /** A house handed over, a leak reported later and a contract that renews (BC64, 65, 68, 76). */
+  readonly afterHandover: {
+    readonly reservation: string;
+    readonly buyer: string;
+    readonly customer: string;
+    readonly leak: string;
+    readonly nextStep: string;
+    readonly contract: string;
+  };
+  /** Lines in the office's registers (ADRs 0137 to 0140); every company named is invented. */
+  readonly office: {
+    readonly policy: string;
+    readonly insurer: string;
+    readonly lease: string;
+    readonly lessor: string;
+    readonly binder: string;
+    readonly task: string;
+    readonly digger: string;
+    readonly hirer: string;
+    readonly drill: string;
+    readonly harness: string;
+    readonly key: string;
+    readonly place: string;
+    readonly theft: string;
+    readonly transportLine: string;
+  };
   /** Two invented hazardous products (BC49, ADR 0114). */
   readonly products: {
     readonly foam: string;
@@ -578,6 +617,19 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Eigen cao over het gereedschap van arbeiders (demo)',
     sickPayOffice: 'Vereveningsdienst Voorbeeld (demo)',
     teamTask: 'Samen de dakgoot vernieuwd',
+    publicEvents: {
+      pipe: 'Onder de gevel ligt een niet getekende leiding (demo)',
+      pipeEffect: 'De steiger kan drie dagen later geplaatst worden',
+      order: 'Extra regenafvoer aan de achtergevel (demo)',
+      record:
+        'Volgens het proces-verbaal ontbrak een veiligheidsnet; het hing er sinds de ochtend (demo)',
+    },
+    trainings: {
+      formwork: 'Veilig bekisten (demo)',
+      formworkBy: 'Opleidingscentrum Voorbeeld (demo)',
+      proof: 'Map opleidingen, tabblad 3 (demo)',
+      ladders: 'Werken op ladders en steigers (demo)',
+    },
     claimLines: {
       gutter: 'Zinken dakgoot plaatsen',
       scaffold: 'Steiger plaatsen en verwijderen',
@@ -702,6 +754,30 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       boiler: 'Gasketel stookplaats (demo)',
       heatPump: 'Warmtepomp dak (demo)',
       product: 'Isolatieplaat Voorbeeld 100 (demo)',
+    },
+    afterHandover: {
+      reservation: 'Voegwerk aan de achtergevel nog af te werken (demo)',
+      buyer: 'Koper woning (demo)',
+      customer: 'Klant Voorbeeld (demo)',
+      leak: 'Water aan het dakraam na hevige regen (demo)',
+      nextStep: 'Dakwerker laten kijken',
+      contract: 'Jaarlijks onderhoud gasketel (demo)',
+    },
+    office: {
+      policy: 'Polis materiaal op de werf (demo)',
+      insurer: 'Voorbeeld Verzekeringen (demo)',
+      lease: 'Huur van de loods (demo)',
+      lessor: 'Voorbeeld Vastgoed (demo)',
+      binder: 'Groene map op kantoor',
+      task: 'Jaarrekening klaarmaken',
+      digger: 'Minigraver (demo)',
+      hirer: 'Voorbeeld Verhuur (demo)',
+      drill: 'Kernboor (demo)',
+      harness: 'Valharnas (demo)',
+      key: 'Sleutel van de loods (demo)',
+      place: 'Werfkeet in Mechelen (demo)',
+      theft: 'Twee boormachines weg uit de werfkeet. Het slot was geforceerd.',
+      transportLine: 'UN 1950, spuitbussen, klasse 2.1 (demo)',
     },
     products: {
       foam: 'PU-schuim Voorbeeld (demo)',
@@ -872,6 +948,19 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Convention d’entreprise sur l’outillage des ouvriers (démo)',
     sickPayOffice: 'Service de péréquation Exemple (démo)',
     teamTask: 'Remplacé ensemble la gouttière',
+    publicEvents: {
+      pipe: 'Une conduite non dessinée passe sous la façade (démo)',
+      pipeEffect: 'L’échafaudage peut être monté trois jours plus tard',
+      order: 'Descente d’eau supplémentaire à l’arrière (démo)',
+      record:
+        'Selon le procès-verbal, un filet de sécurité manquait ; il était en place depuis le matin (démo)',
+    },
+    trainings: {
+      formwork: 'Coffrage en sécurité (démo)',
+      formworkBy: 'Centre de formation Exemple (démo)',
+      proof: 'Dossier formations, onglet 3 (démo)',
+      ladders: 'Travail sur échelles et échafaudages (démo)',
+    },
     claimLines: {
       gutter: 'Pose de gouttières en zinc',
       scaffold: 'Montage et démontage de l’échafaudage',
@@ -998,6 +1087,30 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       boiler: 'Chaudière gaz, chaufferie (démo)',
       heatPump: 'Pompe à chaleur, toit (démo)',
       product: 'Panneau isolant Exemple 100 (démo)',
+    },
+    afterHandover: {
+      reservation: 'Joints de la façade arrière à terminer (démo)',
+      buyer: 'Acquéreur de la maison (démo)',
+      customer: 'Client Exemple (démo)',
+      leak: 'Infiltration au châssis de toit après de fortes pluies (démo)',
+      nextStep: 'Faire venir le couvreur',
+      contract: 'Entretien annuel de la chaudière gaz (démo)',
+    },
+    office: {
+      policy: 'Police matériel de chantier (demo)',
+      insurer: 'Exemple Assurances (demo)',
+      lease: 'Bail du hangar (demo)',
+      lessor: 'Exemple Immobilier (demo)',
+      binder: 'Classeur vert au bureau',
+      task: 'Préparer les comptes annuels',
+      digger: 'Mini-pelle (demo)',
+      hirer: 'Exemple Location (demo)',
+      drill: 'Carotteuse (demo)',
+      harness: 'Harnais antichute (demo)',
+      key: 'Clé du hangar (demo)',
+      place: 'Baraque de chantier à Malines (demo)',
+      theft: 'Deux foreuses disparues de la baraque. La serrure était forcée.',
+      transportLine: 'UN 1950, aérosols, classe 2.1 (demo)',
     },
     products: {
       foam: 'Mousse PU Exemple (démo)',
@@ -1322,6 +1435,11 @@ export const INVOICE_TEXT: Record<
     /** The insulated wall of the renovation premium sheet, and an invented brand (BC17). */
     readonly wallInsulation: string;
     readonly insulationBrand: string;
+    /** An invented bankrupt customer and what they still owe (BC77). */
+    readonly bankruptCustomer: string;
+    readonly trustee: string;
+    readonly bankruptWork: string;
+    readonly bankruptMaterial: string;
   }
 > = {
   nl: {
@@ -1336,6 +1454,10 @@ export const INVOICE_TEXT: Record<
     creditNote: 'Vorderingsstaat 2 te hoog ingediend; vervangen door een nieuwe staat.',
     wallInsulation: 'Buitenmuur langs buiten geïsoleerd, minerale wol 14 cm',
     insulationBrand: 'Voorbeeldwol (demo)',
+    bankruptCustomer: 'Voorbeeldwinkel (demo)',
+    trustee: 'Curator Voorbeeld, Rechtsstraat 3, 9999 Voorbeeldstad (demo)',
+    bankruptWork: 'Vloer gelegd, nog geen factuur',
+    bankruptMaterial: 'Stelling, 12 m, staat nog op de werf',
   },
   fr: {
     sellerAddress: 'Rue Exemple 1\n9999 Villexemple (démo)',
@@ -1349,5 +1471,9 @@ export const INVOICE_TEXT: Record<
     creditNote: 'État d’avancement 2 trop élevé ; remplacé par un nouvel état.',
     wallInsulation: 'Mur extérieur isolé par l’extérieur, laine minérale 14 cm',
     insulationBrand: 'Laine Exemple (démo)',
+    bankruptCustomer: 'Magasin Exemple (démo)',
+    trustee: 'Curateur Exemple, rue du Droit 3, 9999 Villexemple (démo)',
+    bankruptWork: 'Sol posé, pas encore facturé',
+    bankruptMaterial: 'Échafaudage, 12 m, encore sur le chantier',
   },
 };

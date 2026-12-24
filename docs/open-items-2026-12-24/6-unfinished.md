@@ -23,7 +23,7 @@ Checked on 24 December 2026 against the code at `f645009c` by text search. I ran
 | 1 | **Customer payments and reminders** (BC10) | List of open invoices by age; record a payment, part payment, credit or dispute; print a reminder letter | Not reached. No blocker for the list and a neutral letter. Interest and costs come later | M |
 | 2 | **Wage statement per direct subcontractor** (new; belongs in BC36) | Print the two-party statement, record "signed on", show who has none | Never noticed. Text is saved | S |
 | 3 | **Public-works events and letters** (BC43) | Record an event on site; show the last day to write; fill in the letter; record the sending day | Gate: lawyer. Mostly lifted, see below | L |
-| 4 | **Payroll file: time facts** (BC5, BC35) | Extra columns: minutes above 8/9 a day and 40 a week, Saturday, Sunday, public holiday, night; the month's travel in the same download | Not reached. The file has `kind`, `minutes` and `day_off` only (`shared/payroll.ts:586`). Facts, never pay | M |
+| 4 | **Payroll file: time facts** (BC5, BC35) | Extra columns: minutes above 8/9 a day and 40 a week, Saturday, Sunday, public holiday, night; the month's travel in the same download | Partly built on 24 December 2026: the columns except night; the travel download is still apart. Facts, never pay | M |
 | 5 | **Extra works approved by the customer** (BC10, BC18) | Send a priced extra to the customer's area; approval with day and version; then an invoice line | Not reached. Customer access and quotation versions exist; the customer side has no approval route | L |
 | 6 | **VAT treatment per line** (BC10) | Ask the few facts, suggest rate and statement, office confirms | Not reached; rules read. Today the company types its own tax codes and statement. Unknown stays unknown and keeps the normal rate as the suggestion | M |
 | 7 | **Accident entry on site** (BC8, BC37) | Foreman records the facts once, offline; office gets the insurer worksheet pre-filled | Kept to administrators because of health data. Company setting: supervisor writes facts, no injury field, cannot read back. The absence link stays out, see D | M |
@@ -32,11 +32,11 @@ Checked on 24 December 2026 against the code at `f645009c` by text search. I ran
 | 10 | **An inspector's unpaid-wages notice** (BC46) | Two dates, projects involved, hours of that employer's workers on your sites, poster reminder | Gate: a decree and a lawyer. The decree is saved. Rare, but saves days when it happens | M |
 | 11 | **Upload the permit or paper itself** (BC16) | Office and supervisor open it on site instead of phoning | Deferred: "needs file storage". Storage now exists for receipts and photos. PDF support must be added. Permits only; not workers' papers | M |
 | 12 | **Bad-weather notice number** (BC6) | Type the RVA number per worker and month; the list shows what has none | Not reached. The economic-unemployment page already has this field (`rvaNumber`) | S |
-| 13 | **Expense money back** (BC14) | Mark receipts as repaid; list per worker and period for payroll or bank | Not reached | S |
+| 13 | **Expense money back** (BC14) | Mark receipts as repaid; list per worker and period for payroll or bank | Built on 24 December 2026 without a bank file | S |
 | 14 | **Posting past 12 or 18 months** (BC36) | Date per posting and a question to the posting employer; adds up a replacement when the office links it | Not reached. Rule is saved | S |
 | 15 | **Acceptance dates on every project** (BC9) | Provisional and final day, printed minutes with the snag list, warranty end | Only Breyne contracts and public works have them. No legal effect stated | S |
 | 16 | **Overtime counters** (BC22) | Voluntary hours against 360; PC 124 recovery year from 1 April | Flie says it does not count them. It cannot know which extra hours were voluntary, so the office ticks them. The clock-in never asks | M |
-| 17 | **Wage-category reminder dates** (BC29, BC35) | "Evaluation due after 9 months", "II A within 24 months" | Text is shown on the page, but no dates are worked out | S |
+| 17 | **Wage-category reminder dates** (BC29, BC35) | "Evaluation due after 9 months", "II A within 24 months" | Built on 24 December 2026: the page shows the dates | S |
 | 18 | **Claims from recorded quantities** (BC25) | Propose claim lines from work orders and booked material | Not reached. Hours alone give no quantity, so the office confirms each line | M |
 | 19 | **Premium sheet from the quotation line** (BC17) | Fills brand, type, m² and Rd once; adds the certificate number | Not reached; now typed per sheet | S/M |
 | 20 | **Regional rules left over** (BC39, BC16, BC27) | Discharge of pumped water, Brussels road-works notices, Ghent help text, signal-person checklist | One rule at a time by the owner's method. Each needs its text read first | S each |
@@ -112,7 +112,7 @@ No saved text answers: the new Walloon premium regime (BC17), the deposited trav
 - **BC42:** the 6 December "nothing built" paragraph contradicts the later built slices.
 - **BC27:** the fifth reading calls the gas lines "not built"; they are built (`groundWorks.gas.*`).
 - **BC4:** the "not built" notes on the Flemish statement are out of date (migrations 0142, 0146, 0148).
-- **BC29:** the wage category is called "not built"; it is built (migration 0129).
+- **BC29:** the wage category is called "not built"; it is built (migration 0129). *Corrected on 24 December 2026.*
 - **Obligation list (BC32):** add the wage liability of arts. 35/1 to 35/6/5; no row exists.
 
 ## Order I recommend

@@ -51,6 +51,9 @@ export type RouteId =
   | 'project.publicContract.save'
   | 'project.publicContract.remove'
   | 'worksite.publicContract.get'
+  | 'project.publicEvents.list'
+  | 'publicEvent.save'
+  | 'publicEvent.remove'
   | 'publicClaim.save'
   | 'publicClaim.remove'
   | 'project.claimStatements.get'
@@ -76,6 +79,15 @@ export type RouteId =
   | 'agencyInvoiceLine.decide'
   | 'invoices.list'
   | 'invoices.create'
+  | 'customerPayments.list'
+  | 'customerPayments.addEntry'
+  | 'customerPayments.saveCollection'
+  | 'customerPaymentEntry.remove'
+  | 'bankruptcyFiles.list'
+  | 'bankruptcyFiles.add'
+  | 'bankruptcyFile.update'
+  | 'bankruptcyFile.remove'
+  | 'officeReminders.read'
   | 'invoice.premiumSheet.get'
   | 'invoice.premiumSheet.save'
   | 'invoice.premiumStatements.issue'
@@ -114,6 +126,61 @@ export type RouteId =
   | 'equipmentInspections.list'
   | 'equipmentInspections.add'
   | 'equipmentInspection.remove'
+  | 'project.acceptance.get'
+  | 'project.acceptance.save'
+  | 'project.acceptance.remove'
+  | 'afterSales.list'
+  | 'afterSales.add'
+  | 'afterSalesFile.update'
+  | 'afterSalesFile.remove'
+  | 'afterSalesPhoto.get'
+  | 'afterSalesPhoto.put'
+  | 'afterSalesPhoto.remove'
+  | 'heldAmounts.list'
+  | 'heldAmounts.add'
+  | 'heldAmount.update'
+  | 'heldAmount.remove'
+  | 'heldAmount.releases.add'
+  | 'heldRelease.update'
+  | 'heldRelease.remove'
+  | 'maintenanceContracts.list'
+  | 'maintenanceContracts.add'
+  | 'maintenanceContract.update'
+  | 'maintenanceContract.remove'
+  | 'handoverReminders.get'
+  | 'companyPapers.list'
+  | 'companyPapers.add'
+  | 'companyPaper.update'
+  | 'companyPaper.remove'
+  | 'officeTasks.list'
+  | 'officeTasks.add'
+  | 'officeTask.update'
+  | 'officeTask.remove'
+  | 'officeTicks.list'
+  | 'officeTicks.add'
+  | 'officeTick.update'
+  | 'officeTick.remove'
+  | 'tools.list'
+  | 'tools.add'
+  | 'tool.update'
+  | 'tool.remove'
+  | 'workerItems.list'
+  | 'workerItems.add'
+  | 'workerItem.update'
+  | 'workerItem.remove'
+  | 'damageFiles.list'
+  | 'damageFiles.add'
+  | 'damageFile.update'
+  | 'damageFile.remove'
+  | 'vehicleLoads.list'
+  | 'vehicleLoads.add'
+  | 'vehicleLoad.update'
+  | 'vehicleLoad.remove'
+  | 'damageFile.photos'
+  | 'damageFile.photo.get'
+  | 'damageFile.photo.put'
+  | 'damageFile.photo.remove'
+  | 'officeDue.get'
   | 'maintainedAppliances.list'
   | 'maintainedAppliances.add'
   | 'maintainedAppliance.update'
@@ -146,6 +213,23 @@ export type RouteId =
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
+  | 'sickPayClaims.list'
+  | 'sickPayClaims.due'
+  | 'sickPayClaims.add'
+  | 'sickPayClaim.update'
+  | 'sickPayClaim.remove'
+  | 'leaveYear.get'
+  | 'leaveAllowances.add'
+  | 'leaveAllowance.update'
+  | 'leaveAllowance.remove'
+  | 'trainings.list'
+  | 'trainings.add'
+  | 'training.update'
+  | 'training.remove'
+  | 'apprentices.list'
+  | 'apprentices.add'
+  | 'apprentice.update'
+  | 'apprentice.remove'
   | 'vehicleLetters.list'
   | 'vehicleLetters.due'
   | 'vehicleLetters.add'
@@ -299,6 +383,10 @@ export type RouteId =
   | 'privacyLog.add'
   | 'privacyLog.update'
   | 'privacyLog.remove'
+  | 'wageNotices.list'
+  | 'wageNotices.hours'
+  | 'wageNotice.save'
+  | 'wageNotice.remove'
   | 'teamWork.read'
   | 'teamWork.add'
   | 'teamWork.remove'
@@ -420,6 +508,8 @@ export type RouteId =
   | 'quotation.revisions.create'
   // Private-customer contract checks and the ten-year insurance (BC24, ADR 0087).
   | 'tenders.list'
+  | 'quotationFollowUps.list'
+  | 'quotationRevision.followUp'
   | 'quotation.tender.get'
   | 'quotation.tender.save'
   | 'quotation.tender.remove'
@@ -454,6 +544,9 @@ export type RouteId =
   // Invoices received from suppliers (BC38, ADR 0080).
   | 'supplierInvoices.list'
   | 'supplierInvoices.record'
+  | 'supplierInvoices.toPay'
+  | 'supplierInvoice.settle'
+  | 'supplierInvoiceSettlement.remove'
   | 'supplierInvoice.link'
   | 'supplierInvoice.remove'
   | 'supplierInvoice.order'
@@ -466,6 +559,7 @@ export type RouteId =
   | 'expenseReceipts.mine'
   | 'expenseReceipts.sites'
   | 'expenseReceipts.invoices'
+  | 'expenseReceipts.repay'
   | 'expenseReceipt.resubmit'
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide'
@@ -665,6 +759,25 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
   { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },
   { path: '/invoice-settings', methods: { PUT: 'invoiceSettings.save' } },
+  // What customers paid and the reminders sent, a company choice (BC66, ADR 0133).
+  { path: '/customer-payments', methods: { GET: 'customerPayments.list' } },
+  {
+    path: '/invoices/:id/payment-entries',
+    methods: { POST: 'customerPayments.addEntry' },
+  },
+  { path: '/invoices/:id/collection', methods: { PUT: 'customerPayments.saveCollection' } },
+  { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
+  // Files for a claim in a bankruptcy, a company choice (BC77, ADR 0136).
+  {
+    path: '/bankruptcy-files',
+    methods: { GET: 'bankruptcyFiles.list', POST: 'bankruptcyFiles.add' },
+  },
+  {
+    path: '/bankruptcy-files/:id',
+    methods: { PUT: 'bankruptcyFile.update', DELETE: 'bankruptcyFile.remove' },
+  },
+  // Counts for the Overview about invoices, quotations and claims (ADRs 0133 to 0136).
+  { path: '/office-reminders', methods: { GET: 'officeReminders.read' } },
   { path: '/safety', methods: { GET: 'safety.get' } },
   { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
   { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },
@@ -693,6 +806,79 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
   },
   { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  // Acceptance and guarantee dates (BC65), complaints after handover (BC64), money held back
+  // (BC68), maintenance contracts (BC76), and what the overview shows of them.
+  {
+    path: '/projects/:id/acceptance',
+    methods: {
+      GET: 'project.acceptance.get',
+      PUT: 'project.acceptance.save',
+      DELETE: 'project.acceptance.remove',
+    },
+  },
+  { path: '/after-sales', methods: { GET: 'afterSales.list', POST: 'afterSales.add' } },
+  {
+    path: '/after-sales/:id',
+    methods: { PUT: 'afterSalesFile.update', DELETE: 'afterSalesFile.remove' },
+  },
+  {
+    path: '/after-sales/:id/photos/:photoId',
+    methods: {
+      GET: 'afterSalesPhoto.get',
+      PUT: 'afterSalesPhoto.put',
+      DELETE: 'afterSalesPhoto.remove',
+    },
+  },
+  { path: '/held-amounts', methods: { GET: 'heldAmounts.list', POST: 'heldAmounts.add' } },
+  {
+    path: '/held-amounts/:id',
+    methods: { PUT: 'heldAmount.update', DELETE: 'heldAmount.remove' },
+  },
+  { path: '/held-amounts/:id/releases', methods: { POST: 'heldAmount.releases.add' } },
+  {
+    path: '/held-releases/:id',
+    methods: { PUT: 'heldRelease.update', DELETE: 'heldRelease.remove' },
+  },
+  {
+    path: '/maintenance-contracts',
+    methods: { GET: 'maintenanceContracts.list', POST: 'maintenanceContracts.add' },
+  },
+  {
+    path: '/maintenance-contracts/:id',
+    methods: { PUT: 'maintenanceContract.update', DELETE: 'maintenanceContract.remove' },
+  },
+  { path: '/handover-reminders', methods: { GET: 'handoverReminders.get' } },
+  // The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140).
+  { path: '/office-due', methods: { GET: 'officeDue.get' } },
+  { path: '/company-papers', methods: { GET: 'companyPapers.list', POST: 'companyPapers.add' } },
+  {
+    path: '/company-papers/:id',
+    methods: { PUT: 'companyPaper.update', DELETE: 'companyPaper.remove' },
+  },
+  { path: '/office-tasks', methods: { GET: 'officeTasks.list', POST: 'officeTasks.add' } },
+  { path: '/office-tasks/:id', methods: { PUT: 'officeTask.update', DELETE: 'officeTask.remove' } },
+  { path: '/office-ticks', methods: { GET: 'officeTicks.list', POST: 'officeTicks.add' } },
+  { path: '/office-ticks/:id', methods: { PUT: 'officeTick.update', DELETE: 'officeTick.remove' } },
+  { path: '/tools', methods: { GET: 'tools.list', POST: 'tools.add' } },
+  { path: '/tools/:id', methods: { PUT: 'tool.update', DELETE: 'tool.remove' } },
+  { path: '/worker-items', methods: { GET: 'workerItems.list', POST: 'workerItems.add' } },
+  { path: '/worker-items/:id', methods: { PUT: 'workerItem.update', DELETE: 'workerItem.remove' } },
+  { path: '/damage-files', methods: { GET: 'damageFiles.list', POST: 'damageFiles.add' } },
+  { path: '/damage-files/:id', methods: { PUT: 'damageFile.update', DELETE: 'damageFile.remove' } },
+  { path: '/vehicle-loads', methods: { GET: 'vehicleLoads.list', POST: 'vehicleLoads.add' } },
+  {
+    path: '/vehicle-loads/:id',
+    methods: { PUT: 'vehicleLoad.update', DELETE: 'vehicleLoad.remove' },
+  },
+  { path: '/damage-files/:id/photos', methods: { GET: 'damageFile.photos' } },
+  {
+    path: '/damage-files/:id/photos/:photoId',
+    methods: {
+      GET: 'damageFile.photo.get',
+      PUT: 'damageFile.photo.put',
+      DELETE: 'damageFile.photo.remove',
+    },
+  },
   {
     path: '/maintained-appliances',
     methods: { GET: 'maintainedAppliances.list', POST: 'maintainedAppliances.add' },
@@ -775,6 +961,33 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'accessNotice.update', DELETE: 'accessNotice.remove' },
   },
   // Letters about a vehicle's traffic fines, a company choice (BC60, ADR 0128): alleged offences.
+  {
+    path: '/sick-pay-claims',
+    methods: { GET: 'sickPayClaims.list', POST: 'sickPayClaims.add' },
+  },
+  { path: '/sick-pay-claims/due', methods: { GET: 'sickPayClaims.due' } },
+  {
+    path: '/sick-pay-claims/:id',
+    methods: { PUT: 'sickPayClaim.update', DELETE: 'sickPayClaim.remove' },
+  },
+  {
+    path: '/leave-allowances',
+    methods: { GET: 'leaveYear.get', POST: 'leaveAllowances.add' },
+  },
+  {
+    path: '/leave-allowances/:id',
+    methods: { PUT: 'leaveAllowance.update', DELETE: 'leaveAllowance.remove' },
+  },
+  { path: '/trainings', methods: { GET: 'trainings.list', POST: 'trainings.add' } },
+  {
+    path: '/trainings/:id',
+    methods: { PUT: 'training.update', DELETE: 'training.remove' },
+  },
+  { path: '/apprentices', methods: { GET: 'apprentices.list', POST: 'apprentices.add' } },
+  {
+    path: '/apprentices/:id',
+    methods: { PUT: 'apprentice.update', DELETE: 'apprentice.remove' },
+  },
   { path: '/vehicle-letters', methods: { GET: 'vehicleLetters.list', POST: 'vehicleLetters.add' } },
   { path: '/vehicle-letters/due', methods: { GET: 'vehicleLetters.due' } },
   {
@@ -826,6 +1039,12 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/company-agreements/:id', methods: { DELETE: 'companyAgreement.remove' } },
   { path: '/company-recognitions/:id', methods: { DELETE: 'companyRecognition.remove' } },
+  // What happened on a public contract (BC43, ADR 0097).
+  { path: '/projects/:id/public-events', methods: { GET: 'project.publicEvents.list' } },
+  {
+    path: '/public-events/:id',
+    methods: { PUT: 'publicEvent.save', DELETE: 'publicEvent.remove' },
+  },
   { path: '/projects/:id/claim-statements', methods: { GET: 'project.claimStatements.get' } },
   { path: '/public-claims/:id/statement', methods: { PUT: 'publicClaim.statement.save' } },
   {
@@ -991,6 +1210,9 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/quotation-revisions/:id', methods: { PUT: 'quotationRevision.save' } },
   { path: '/quotation-revisions/:id/state', methods: { PUT: 'quotationRevision.move' } },
+  // Following up a quotation without an answer (BC69, ADR 0134).
+  { path: '/quotation-follow-ups', methods: { GET: 'quotationFollowUps.list' } },
+  { path: '/quotation-revisions/:id/follow-up', methods: { PUT: 'quotationRevision.followUp' } },
   // Lending notes (BC26, ADR 0047 amendment): administrators only.
   { path: '/lending-notes', methods: { GET: 'lendingNotes.list', POST: 'lendingNotes.create' } },
   {
@@ -1150,6 +1372,12 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/privacy-log/:id',
     methods: { PUT: 'privacyLog.update', DELETE: 'privacyLog.remove' },
   },
+  { path: '/wage-notices', methods: { GET: 'wageNotices.list' } },
+  { path: '/wage-notices/hours', methods: { GET: 'wageNotices.hours' } },
+  {
+    path: '/wage-notices/:id',
+    methods: { PUT: 'wageNotice.save', DELETE: 'wageNotice.remove' },
+  },
   { path: '/payroll/team-work', methods: { GET: 'teamWork.read', POST: 'teamWork.add' } },
   { path: '/payroll/team-work/:id', methods: { DELETE: 'teamWork.remove' } },
   { path: '/part-time', methods: { GET: 'partTime.read' } },
@@ -1238,6 +1466,13 @@ const ROUTES: readonly RouteDefinition[] = [
     },
   },
   { path: '/supplier-invoices/:id/approval', methods: { POST: 'supplierInvoice.decide' } },
+  // What is still to pay, and which payment settled which document (BC70, ADR 0135).
+  { path: '/supplier-invoices-to-pay', methods: { GET: 'supplierInvoices.toPay' } },
+  { path: '/supplier-invoices/:id/settlements', methods: { POST: 'supplierInvoice.settle' } },
+  {
+    path: '/supplier-invoice-settlements/:id',
+    methods: { DELETE: 'supplierInvoiceSettlement.remove' },
+  },
   // Expense receipts by photo (BC14, ADR 0037).
   {
     path: '/expense-receipts',
@@ -1246,6 +1481,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
   { path: '/expense-receipts/sites', methods: { GET: 'expenseReceipts.sites' } },
   // The invoices Flie holds for a period, for an inspector's request (ADR 0045 amendment).
+  { path: '/expense-receipts/repayment', methods: { POST: 'expenseReceipts.repay' } },
   { path: '/expense-receipts/invoices', methods: { GET: 'expenseReceipts.invoices' } },
   { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
   { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },

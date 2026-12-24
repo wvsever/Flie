@@ -8,6 +8,8 @@
  * the company's access point runs, decides.
  */
 import type { InvoiceDetail, InvoiceLine } from '../api/models';
+import type { Language } from '../i18n/messages';
+import { vatPaybackStatement } from './credit-note-statement';
 import { lineNet, plainAmount, plainQuantity, taxOn } from './invoice-rules';
 import { readCompanyNumber } from './withholding-check-rules';
 
@@ -283,7 +285,11 @@ const reference = (number: string, issuedOn: string | null): string =>
  * The file of an issued invoice or credit note, or null while anything is missing. Credit notes
  * carry positive amounts in this format, while Flie keeps their lines negated.
  */
-export function eInvoiceXml(detail: InvoiceDetail, choices: EInvoiceChoices): string | null {
+export function eInvoiceXml(
+  detail: InvoiceDetail,
+  choices: EInvoiceChoices,
+  language: Language,
+): string | null {
   const { invoice, lines } = detail;
   const seller = readCompanyNumber(invoice.sellerVatNumber ?? '');
   const customer = readCompanyNumber(invoice.billToVatNumber ?? '');
@@ -304,6 +310,7 @@ export function eInvoiceXml(detail: InvoiceDetail, choices: EInvoiceChoices): st
   // The format takes one note, and no statement on a rate above 0% anywhere else (R002, BR-S-10).
   const note = [
     invoice.note ?? '',
+    vatPaybackStatement(detail, language) ?? '',
     ...groups.filter((each) => each.category === 'S').flatMap((each) => each.statements),
   ]
     .map((text) => text.trim())

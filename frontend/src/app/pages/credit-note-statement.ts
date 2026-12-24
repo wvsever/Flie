@@ -1,0 +1,27 @@
+/**
+ * The statement a credit note carries when it gives VAT back (BC10, ADR 0068): royal decree no. 4,
+ * art. 4, § 1, 3°. The French words are the decree's, as saved in
+ * `vat-royal-decrees-fisconet-collection-2026-02`. The Dutch text of the decree is not saved: its
+ * words are those UNIZO and several accountants print, read on 24 December 2026.
+ */
+import type { InvoiceDetail } from '../api/models';
+import type { Language } from '../i18n/messages';
+
+const DUTCH =
+  'Btw terug te storten aan de Staat in de mate waarin ze oorspronkelijk in aftrek werd gebracht';
+const FRENCH = "T.V.A. à reverser à l'Etat dans la mesure où elle a été initialement déduite";
+
+/**
+ * Null for an invoice, and for a credit note without VAT. The decree gives no English words, so an
+ * office that works in English gets both. Whether the customer deducted the VAT is not known to
+ * Flie; the statement itself says "in so far as".
+ */
+export function vatPaybackStatement(
+  detail: Pick<InvoiceDetail, 'invoice' | 'lines'>,
+  language: Language,
+): string | null {
+  if (detail.invoice.kind !== 'credit-note') return null;
+  if (!detail.lines.some((line) => line.taxRateBasisPoints !== 0 && line.netCents !== 0))
+    return null;
+  return language === 'nl' ? DUTCH : language === 'fr' ? FRENCH : `${DUTCH} / ${FRENCH}`;
+}

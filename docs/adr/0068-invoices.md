@@ -163,3 +163,15 @@ Accepted by the agent on 24 December 2026, from the calculator proposed in the [
 - **Flie holds no index values** and does not say whether a contract allows a revision. For public works the page cites art. 38/7 of the royal decree of 14 January 2013. For private contracts it says that art. 57 of the Act of 30 March 1976 has its own rules and that Flie has not read them: that text is not saved; its name comes from art. 10 of the public procurement act of 17 June 2016, which sets it aside for public contracts.
 - **Not built:** other formulas, the switch from the old index I to I-2021 during a contract, a revision line added to an invoice or claim, and stored contract weights.
 - **Not validated** by a specialist; the Dutch and French texts need a native speaker's review.
+
+## Amendment: the VAT payback statement on a credit note (24 December 2026)
+
+A credit note that gives VAT back did not carry the statement the law asks for. It now does, on the printed document and in the note of the structured file ([ADR 0092](0092-structured-invoice-file.md)).
+
+- **Text.** Royal decree no. 4, art. 4, § 1, 3° (`vat-royal-decrees-fisconet-collection-2026-02`; record `lk-fcfaffc0-65ac-4044-bf27-5381cf811a6f`): to get the VAT back, a business sends its customer a copy of the correcting document "revêtu de la mention : \"T.V.A. à reverser à l'Etat dans la mesure où elle a été initialement déduite\"". Art. 13 refuses a refund when the decree's formalities are not met, unless the tax administration waives this.
+- **When.** On every credit note with a line above 0% VAT, whoever the customer is: Flie does not know whether the customer deducted the VAT, and the statement says "in so far as". Not on an invoice, nor on a credit note at 0% only.
+- **Language.** Dutch or French, as the office uses Flie; both when it uses English, for which the decree has no words. The Dutch text of the decree is not saved: the Dutch words are those [UNIZO](https://www.unizo.be/ondernemersgids/financieel/factuur/correct-factureren) and several accountants give, read on 24 December 2026.
+- **Credit notes issued before this change** show the statement too when they are printed or exported again. A copy sent earlier does not have it, so the company may want to send those again; its accountant can say.
+- **Not built:** the register of correcting documents (art. 4, § 1, 2° and § 2) as such.
+
+An AI reading, not validated by a specialist; no migration.

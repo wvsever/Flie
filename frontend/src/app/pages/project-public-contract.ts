@@ -24,6 +24,7 @@ import {
   type PublicClaim,
   type PublicContract,
 } from './public-contract-rules';
+import { PublicEvents } from './public-events';
 import { tenderFor, type ListedTender } from './tender-rules';
 import { acceptanceLines, claimLines } from './public-contract-text';
 import { CATEGORY_CODES } from './recognition-rules';
@@ -42,7 +43,7 @@ interface Editing {
  */
 @Component({
   selector: 'flie-project-public-contract',
-  imports: [ProjectRecognition, RouterLink],
+  imports: [ProjectRecognition, PublicEvents, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -141,6 +142,7 @@ interface Editing {
             <p class="small">{{ i18n.t('publicContract.noClaims') }}</p>
           }
           <p class="muted small">{{ i18n.t('publicContract.source') }}</p>
+          <flie-public-events [contract]="contract" [project]="project().label" />
           <flie-project-recognition [project]="project()" [contract]="contract" />
         }
         @if (editing(); as editing) {
@@ -521,7 +523,12 @@ export class ProjectPublicContract {
   private fail(error: unknown): void {
     let key: MessageKey = 'error.generic';
     if (error instanceof ApiError)
-      key = error.reason === 'order' ? 'publicContract.badOrder' : error.messageKey();
+      key =
+        error.reason === 'order'
+          ? 'publicContract.badOrder'
+          : error.reason === 'has-claims'
+            ? 'publicEvents.keepsMarking'
+            : error.messageKey();
     this.notice.set({ text: this.i18n.t(key), error: true });
   }
 }

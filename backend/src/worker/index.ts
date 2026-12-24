@@ -219,9 +219,28 @@ import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as siteSafetyRecords from '../application/site-safety-records';
 import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
 import * as equipmentInspections from '../application/equipment-inspections';
+import * as damagePhotos from '../application/damage-photos';
+import { sendOfficeMail } from '../application/office-mail';
+import * as officeRegisters from '../application/office-registers';
+import { REGISTERS, type RegisterSpec } from '../domain/office-registers';
+import { D1DamagePhotoStore } from './adapters/d1-damage-photo-store';
+import { D1OfficeMailLog } from './adapters/d1-office-mail-log';
+import { D1OfficeRegisterStore } from './adapters/d1-office-register-store';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
+import * as afterSales from '../application/after-sales';
+import { D1AfterSalesStore } from './adapters/d1-after-sales-store';
+import { handoverReminders } from '../application/handover-reminders';
+import * as heldAmounts from '../application/held-amounts';
+import { D1HeldAmountStore } from './adapters/d1-held-amount-store';
+import * as maintenanceContracts from '../application/maintenance-contracts';
+import { D1MaintenanceContractStore } from './adapters/d1-maintenance-contract-store';
+import * as projectAcceptances from '../application/project-acceptances';
+import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
+import type { Apprentice } from '../domain/apprentices';
+import type { SickPayClaim } from '../domain/sick-pay-claims';
+import type { Training } from '../domain/trainings';
 import * as energyEvidence from '../application/energy-evidence';
 import { D1EnergyEvidenceStore } from './adapters/d1-energy-evidence-store';
 import * as hazardousProducts from '../application/hazardous-products';
@@ -234,7 +253,15 @@ import * as installedDevices from '../application/installed-devices';
 import { D1AccidentStore } from './adapters/d1-accident-store';
 import * as siteCondition from '../application/site-condition';
 import { D1SiteConditionStore } from './adapters/d1-site-condition-store';
+import * as officeRecords from '../application/office-records';
 import * as vehicleLetters from '../application/vehicle-letters';
+import {
+  apprenticeStore,
+  D1TrainingStore,
+  leaveAllowanceStore,
+  ownEngagements,
+  sickPayClaimStore,
+} from './adapters/d1-office-record-store';
 import { D1VehicleLetterStore } from './adapters/d1-vehicle-letter-store';
 import * as inspectionDossier from '../application/inspection-dossier';
 import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
@@ -244,6 +271,16 @@ import { billRetainmentReader } from './bill-retainment-reader';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as purchaseInvoices from '../application/purchase-invoices';
 import * as supplierInvoices from '../application/supplier-invoices';
+import * as supplierSettlements from '../application/supplier-settlements';
+import { D1SettlementStore } from './adapters/d1-settlement-store';
+import * as customerPayments from '../application/customer-payments';
+import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
+import * as quotationFollowUps from '../application/quotation-follow-ups';
+import { D1FollowUpStore } from './adapters/d1-follow-up-store';
+import * as bankruptcyFiles from '../application/bankruptcy-files';
+import { D1BankruptcyStore } from './adapters/d1-bankruptcy-store';
+import { readOfficeReminders } from '../application/office-reminders';
+import { D1OfficeReminderStore } from './adapters/d1-office-reminder-store';
 import { D1SupplierInvoiceStore } from './adapters/d1-supplier-invoice-store';
 import * as counterpartyPayments from '../application/counterparty-payments';
 import { D1CounterpartyPaymentStore } from './adapters/d1-counterparty-payment-store';
@@ -251,6 +288,7 @@ import * as workingTimeArrangements from '../application/working-time-arrangemen
 import * as wageCategories from '../application/wage-categories';
 import { D1WageCategoryStore } from './adapters/d1-wage-category-store';
 import * as partTime from '../application/part-time';
+import * as wageNotices from '../application/wage-notices';
 import * as teamWork from '../application/team-work';
 import * as travelDays from '../application/travel-days';
 import * as payRecords from '../application/pay-records';
@@ -267,6 +305,7 @@ import { D1CompanyAgreementStore } from './adapters/d1-company-agreement-store';
 import { D1RecognitionStore } from './adapters/d1-recognition-store';
 import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
 import { D1PartTimeStore } from './adapters/d1-part-time-store';
+import { D1WageNoticeStore } from './adapters/d1-wage-notice-store';
 import { D1TeamWorkStore } from './adapters/d1-team-work-store';
 import { D1TravelDayStore } from './adapters/d1-travel-day-store';
 import { D1PayRecordStore } from './adapters/d1-pay-record-store';
@@ -2071,6 +2110,120 @@ function equipmentDeps(c: Context): equipmentInspections.EquipmentInspectionDeps
   };
 }
 
+/** The routes of one office register: list, add, change and remove. */
+const registerRoutes = (
+  spec: RegisterSpec,
+): Readonly<Record<'list' | 'add' | 'update' | 'remove', Handler>> => ({
+  list: siteRead(
+    (c) => officeRegisters.listRegister(officeDeps(c), c.actor, spec),
+    (value) => value,
+  ),
+  add: ((c) =>
+    withJson(c, async (body) => {
+      const result = await officeRegisters.addToRegister(officeDeps(c), c.actor, spec, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    })) satisfies Handler,
+  update: siteMutation((c, b) =>
+    officeRegisters.changeInRegister(officeDeps(c), c.actor, spec, id(c), b),
+  ),
+  remove: siteRead(
+    (c) => officeRegisters.removeFromRegister(officeDeps(c), c.actor, spec, id(c)),
+    (value) => value,
+  ),
+});
+
+function officeDeps(c: Context): officeRegisters.OfficeRegisterDeps {
+  return { ...c.sites, registers: new D1OfficeRegisterStore(c.env.DB) };
+}
+const damageDeps = (c: Context): damagePhotos.DamagePhotoDeps => ({
+  ...officeDeps(c),
+  ...c.sites,
+  damage: new D1DamagePhotoStore(c.env.DB),
+});
+
+const companyPapersRoutes = registerRoutes(REGISTERS.companyPapers);
+const officeTasksRoutes = registerRoutes(REGISTERS.officeTasks);
+const officeTicksRoutes = registerRoutes(REGISTERS.officeTicks);
+const toolsRoutes = registerRoutes(REGISTERS.tools);
+const workerItemsRoutes = registerRoutes(REGISTERS.workerItems);
+const damageFilesRoutes = registerRoutes(REGISTERS.damageFiles);
+const vehicleLoadsRoutes = registerRoutes(REGISTERS.vehicleLoads);
+
+/** The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140). */
+const OFFICE_HANDLERS = {
+  'companyPapers.list': companyPapersRoutes.list,
+  'companyPapers.add': companyPapersRoutes.add,
+  'companyPaper.update': companyPapersRoutes.update,
+  'companyPaper.remove': companyPapersRoutes.remove,
+  'officeTasks.list': officeTasksRoutes.list,
+  'officeTasks.add': officeTasksRoutes.add,
+  'officeTask.update': officeTasksRoutes.update,
+  'officeTask.remove': officeTasksRoutes.remove,
+  'officeTicks.list': officeTicksRoutes.list,
+  'officeTicks.add': officeTicksRoutes.add,
+  'officeTick.update': officeTicksRoutes.update,
+  'officeTick.remove': officeTicksRoutes.remove,
+  'tools.list': toolsRoutes.list,
+  'tools.add': toolsRoutes.add,
+  'tool.update': toolsRoutes.update,
+  'tool.remove': toolsRoutes.remove,
+  'workerItems.list': workerItemsRoutes.list,
+  'workerItems.add': workerItemsRoutes.add,
+  'workerItem.update': workerItemsRoutes.update,
+  'workerItem.remove': workerItemsRoutes.remove,
+  'damageFiles.list': damageFilesRoutes.list,
+  'damageFiles.add': damageFilesRoutes.add,
+  'damageFile.update': damageFilesRoutes.update,
+  'vehicleLoads.list': vehicleLoadsRoutes.list,
+  'vehicleLoads.add': vehicleLoadsRoutes.add,
+  'vehicleLoad.update': vehicleLoadsRoutes.update,
+  'vehicleLoad.remove': vehicleLoadsRoutes.remove,
+  // Its photos go first.
+  'damageFile.remove': siteRead(
+    (c) => damagePhotos.removeDamageFile(damageDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'damageFile.photos': siteRead(
+    (c) => damagePhotos.listDamagePhotos(damageDeps(c), c.actor, id(c)),
+    (photos) => ({ photos }),
+  ),
+  'damageFile.photo.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await uploadedBytes(c, PHOTO_MAX_BYTES);
+    if (bytes instanceof Response) return bytes;
+    const contentType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+    const result = await damagePhotos.storeDamagePhoto(
+      damageDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+      contentType,
+      bytes,
+    );
+    return respond(c, result, (value) => value);
+  },
+  'damageFile.photo.get': async (c) => {
+    const result = await damagePhotos.readDamagePhoto(
+      damageDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const { photo, object } = result.value;
+    return photoResponse(c, photo.contentType, photo.sizeBytes, object.body);
+  },
+  'damageFile.photo.remove': siteRead(
+    (c) => damagePhotos.removeDamagePhoto(damageDeps(c), c.actor, id(c), c.params['photoId'] ?? ''),
+    (value) => value,
+  ),
+  'officeDue.get': siteRead(
+    (c) => officeRegisters.officeDue(officeDeps(c), c.actor),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 function accidentDeps(c: Context): accidentLog.AccidentDeps {
   return {
     ...c.sites,
@@ -2131,6 +2284,121 @@ const INSTALLED_DEVICE_HANDLERS = {
   ),
   'installerNotices.markSent': siteMutation((c, b) =>
     installedDevices.markDevicesSent(deviceDeps(c), c.actor, b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Most attendance lines of one training are about 120 bytes each. */
+const MAX_TRAINING_BYTES = 80_000;
+
+const sickPayDeps = (c: Context): officeRecords.OfficeRecordDeps<SickPayClaim> => ({
+  ...c.sites,
+  records: sickPayClaimStore(c.env.DB),
+});
+const leaveDeps = (c: Context): officeRecords.LeaveYearDeps => ({
+  ...c.sites,
+  records: leaveAllowanceStore(c.env.DB),
+  engagements: ownEngagements(c.env.DB),
+});
+const trainingDeps = (c: Context): officeRecords.OfficeRecordDeps<Training> => ({
+  ...c.sites,
+  records: new D1TrainingStore(c.env.DB),
+});
+const apprenticeDeps = (c: Context): officeRecords.OfficeRecordDeps<Apprentice> => ({
+  ...c.sites,
+  records: apprenticeStore(c.env.DB),
+});
+
+/** Adds a record of a register: 201 the first time, 200 when the same request comes again. */
+const registerAdd =
+  <F extends object>(
+    register: officeRecords.Register<F>,
+    deps: (c: Context) => officeRecords.OfficeRecordDeps<F>,
+    maxBytes?: number,
+  ): Handler =>
+  (c) =>
+    withJson(
+      c,
+      async (body) => {
+        const result = await officeRecords.addOfficeRecord(register, deps(c), c.actor, body);
+        const status = result.ok && !result.value.replayed ? 201 : 200;
+        return respond(c, result, ({ record }) => record, status);
+      },
+      maxBytes,
+    );
+const registerUpdate =
+  <F extends object>(
+    register: officeRecords.Register<F>,
+    deps: (c: Context) => officeRecords.OfficeRecordDeps<F>,
+    maxBytes?: number,
+  ): Handler =>
+  (c) =>
+    withJson(
+      c,
+      async (body) =>
+        respond(
+          c,
+          await officeRecords.updateOfficeRecord(register, deps(c), c.actor, id(c), body),
+          (value) => value,
+        ),
+      maxBytes,
+    );
+
+/** The office's registers about workers, each a company choice (ADRs 0141 to 0144). */
+const OFFICE_RECORD_HANDLERS = {
+  'sickPayClaims.list': siteRead(
+    (c) =>
+      officeRecords.listOfficeRecords(officeRecords.SICK_PAY_REGISTER, sickPayDeps(c), c.actor),
+    (value) => value,
+  ),
+  'sickPayClaims.due': siteRead(
+    (c) => officeRecords.dueCertificates(sickPayDeps(c), c.actor),
+    (certificates) => ({ certificates }),
+  ),
+  'sickPayClaims.add': registerAdd(officeRecords.SICK_PAY_REGISTER, sickPayDeps),
+  'sickPayClaim.update': registerUpdate(officeRecords.SICK_PAY_REGISTER, sickPayDeps),
+  'sickPayClaim.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(sickPayDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'leaveYear.get': siteRead(
+    (c) => officeRecords.readLeaveYear(leaveDeps(c), c.actor, c.url.searchParams.get('year')),
+    (value) => value,
+  ),
+  'leaveAllowances.add': registerAdd(officeRecords.LEAVE_REGISTER, leaveDeps),
+  'leaveAllowance.update': registerUpdate(officeRecords.LEAVE_REGISTER, leaveDeps),
+  'leaveAllowance.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(leaveDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'trainings.list': siteRead(
+    (c) =>
+      officeRecords.listOfficeRecords(officeRecords.TRAINING_REGISTER, trainingDeps(c), c.actor),
+    (value) => value,
+  ),
+  'trainings.add': registerAdd(officeRecords.TRAINING_REGISTER, trainingDeps, MAX_TRAINING_BYTES),
+  'training.update': registerUpdate(
+    officeRecords.TRAINING_REGISTER,
+    trainingDeps,
+    MAX_TRAINING_BYTES,
+  ),
+  'training.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(trainingDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'apprentices.list': siteRead(
+    (c) =>
+      officeRecords.listOfficeRecords(
+        officeRecords.APPRENTICE_REGISTER,
+        apprenticeDeps(c),
+        c.actor,
+      ),
+    (value) => value,
+  ),
+  'apprentices.add': registerAdd(officeRecords.APPRENTICE_REGISTER, apprenticeDeps),
+  'apprentice.update': registerUpdate(officeRecords.APPRENTICE_REGISTER, apprenticeDeps),
+  'apprentice.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(apprenticeDeps(c), c.actor, id(c)),
+    (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -2328,6 +2596,145 @@ const SITE_SAFETY_RECORD_HANDLERS = {
     }),
   'equipmentInspection.remove': siteRead(
     (c) => equipmentInspections.removeEquipmentInspection(equipmentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+const acceptanceDeps = (c: Context): projectAcceptances.ProjectAcceptanceDeps => ({
+  ...c.sites,
+  acceptances: new D1ProjectAcceptanceStore(c.env.DB),
+});
+const afterSalesDeps = (c: Context): afterSales.AfterSalesDeps => ({
+  ...c.sites,
+  afterSales: new D1AfterSalesStore(c.env.DB),
+});
+const heldDeps = (c: Context): heldAmounts.HeldAmountDeps => ({
+  ...c.sites,
+  held: new D1HeldAmountStore(c.env.DB),
+});
+const contractDeps = (c: Context): maintenanceContracts.MaintenanceContractDeps => ({
+  ...c.sites,
+  contracts: new D1MaintenanceContractStore(c.env.DB),
+});
+
+/** An added record: 201, or 200 with what is stored when the same request came before. */
+const added =
+  <T extends { readonly replayed: boolean }>(
+    run: (c: Context, body: unknown) => Promise<Result<T>>,
+  ): Handler =>
+  (c) =>
+    withJson(c, async (body) => {
+      const result = await run(c, body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    });
+
+/** Work after handover: dates, complaints, money held back and contracts (BC64, 65, 68, 76). */
+const HANDED_OVER_HANDLERS = {
+  'project.acceptance.get': siteRead(
+    (c) => projectAcceptances.getAcceptance(acceptanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.acceptance.save': siteMutation((c, b) =>
+    projectAcceptances.saveAcceptance(acceptanceDeps(c), c.actor, id(c), b),
+  ),
+  'project.acceptance.remove': siteRead(
+    (c) => projectAcceptances.removeAcceptance(acceptanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'afterSales.list': siteRead(
+    (c) => afterSales.listAfterSales(afterSalesDeps(c), c.actor),
+    (value) => value,
+  ),
+  'afterSales.add': added((c, b) => afterSales.addAfterSales(afterSalesDeps(c), c.actor, b)),
+  'afterSalesFile.update': siteMutation((c, b) =>
+    afterSales.updateAfterSales(afterSalesDeps(c), c.actor, id(c), b),
+  ),
+  'afterSalesFile.remove': siteRead(
+    (c) => afterSales.removeAfterSales(afterSalesDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'afterSalesPhoto.get': async (c) => {
+    const result = await afterSales.readAfterSalesPhoto(
+      afterSalesDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const { photo, object } = result.value;
+    return photoResponse(c, photo.contentType, photo.sizeBytes, object.body);
+  },
+  'afterSalesPhoto.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const result = await afterSales.uploadAfterSalesPhoto(afterSalesDeps(c), c.actor, {
+      fileId: id(c),
+      photoId: c.params['photoId'] ?? '',
+      declaredType: (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null,
+      bytes,
+    });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'afterSalesPhoto.remove': siteRead(
+    (c) =>
+      afterSales.removeAfterSalesPhoto(
+        afterSalesDeps(c),
+        c.actor,
+        id(c),
+        c.params['photoId'] ?? '',
+      ),
+    (value) => value,
+  ),
+  'heldAmounts.list': siteRead(
+    (c) => heldAmounts.listHeld(heldDeps(c), c.actor),
+    (value) => value,
+  ),
+  'heldAmounts.add': added((c, b) => heldAmounts.addHeld(heldDeps(c), c.actor, b)),
+  'heldAmount.update': siteMutation((c, b) =>
+    heldAmounts.updateHeld(heldDeps(c), c.actor, id(c), b),
+  ),
+  'heldAmount.remove': siteRead(
+    (c) => heldAmounts.removeHeld(heldDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'heldAmount.releases.add': added((c, b) =>
+    heldAmounts.addRelease(heldDeps(c), c.actor, id(c), b),
+  ),
+  'heldRelease.update': siteMutation((c, b) =>
+    heldAmounts.updateRelease(heldDeps(c), c.actor, id(c), b),
+  ),
+  'heldRelease.remove': siteRead(
+    (c) => heldAmounts.removeRelease(heldDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'maintenanceContracts.list': siteRead(
+    (c) => maintenanceContracts.listContracts(contractDeps(c), c.actor),
+    (value) => value,
+  ),
+  'maintenanceContracts.add': added((c, b) =>
+    maintenanceContracts.addContract(contractDeps(c), c.actor, b),
+  ),
+  'maintenanceContract.update': siteMutation((c, b) =>
+    maintenanceContracts.updateContract(contractDeps(c), c.actor, id(c), b),
+  ),
+  'maintenanceContract.remove': siteRead(
+    (c) => maintenanceContracts.removeContract(contractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'handoverReminders.get': siteRead(
+    (c) =>
+      handoverReminders(
+        { ...afterSalesDeps(c), ...acceptanceDeps(c), ...heldDeps(c), ...contractDeps(c) },
+        c.actor,
+      ),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -2695,6 +3102,98 @@ const SUPPLIER_INVOICE_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** What settled a supplier's invoice (BC70, ADR 0135). */
+function settlementDeps(c: Context): supplierSettlements.SettlementDeps {
+  return {
+    settlements: new D1SettlementStore(c.env.DB),
+    supplierInvoices: new D1SupplierInvoiceStore(c.env.DB),
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+  };
+}
+
+function customerPaymentDeps(c: Context): customerPayments.CustomerPaymentDeps {
+  return { ...c.sites, customerPayments: new D1CustomerPaymentStore(c.env.DB) };
+}
+
+function followUpDeps(c: Context): quotationFollowUps.FollowUpDeps {
+  return {
+    followUps: new D1FollowUpStore(c.env.DB),
+    quotations: new D1QuotationStore(c.env.DB),
+    clock: c.sites.clock,
+  };
+}
+
+function bankruptcyDeps(c: Context): bankruptcyFiles.BankruptcyDeps {
+  return { ...c.sites, bankruptcies: new D1BankruptcyStore(c.env.DB) };
+}
+
+/** Money in and out: BC66, BC69, BC70 and BC77 (ADRs 0133 to 0136); administrators only. */
+const OFFICE_MONEY_HANDLERS = {
+  'customerPayments.list': siteRead(
+    (c) => customerPayments.listCustomerPayments(customerPaymentDeps(c), c.actor),
+    (value) => value,
+  ),
+  'customerPayments.addEntry': (c) =>
+    withJson(c, async (body) => {
+      const deps = customerPaymentDeps(c);
+      const result = await customerPayments.addPaymentEntry(deps, c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'customerPayments.saveCollection': siteMutation((c, b) =>
+    customerPayments.saveCollection(customerPaymentDeps(c), c.actor, id(c), b),
+  ),
+  'customerPaymentEntry.remove': siteRead(
+    (c) => customerPayments.removePaymentEntry(customerPaymentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotationFollowUps.list': siteRead(
+    (c) => quotationFollowUps.listFollowUps(followUpDeps(c), c.actor),
+    (value) => value,
+  ),
+  'quotationRevision.followUp': siteMutation((c, b) =>
+    quotationFollowUps.saveFollowUp(followUpDeps(c), c.actor, id(c), b),
+  ),
+  'supplierInvoices.toPay': siteRead(
+    (c) => supplierSettlements.listToPay(settlementDeps(c), c.actor),
+    (value) => value,
+  ),
+  'supplierInvoice.settle': (c) =>
+    withJson(c, async (body) => {
+      const deps = settlementDeps(c);
+      const result = await supplierSettlements.addSettlement(deps, c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'supplierInvoiceSettlement.remove': siteRead(
+    (c) => supplierSettlements.removeSettlement(settlementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'bankruptcyFiles.list': siteRead(
+    (c) => bankruptcyFiles.listBankruptcyFiles(bankruptcyDeps(c), c.actor),
+    (value) => value,
+  ),
+  'bankruptcyFiles.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await bankruptcyFiles.addBankruptcyFile(bankruptcyDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'bankruptcyFile.update': siteMutation((c, b) =>
+    bankruptcyFiles.updateBankruptcyFile(bankruptcyDeps(c), c.actor, id(c), b),
+  ),
+  'bankruptcyFile.remove': siteRead(
+    (c) => bankruptcyFiles.removeBankruptcyFile(bankruptcyDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'officeReminders.read': siteRead(
+    (c) =>
+      readOfficeReminders(
+        { ...c.sites, officeReminders: new D1OfficeReminderStore(c.env.DB) },
+        c.actor,
+      ),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Working-time arrangements (BC22, ADR 0044 amendment of 6 December 2026). */
 function arrangementDeps(c: Context): workingTimeArrangements.ArrangementDeps {
   return {
@@ -2815,6 +3314,17 @@ const PUBLIC_CONTRACT_HANDLERS = {
     (c, b) => publicContracts.saveClaimStatement(publicContractDeps(c), c.actor, id(c), b),
     200,
     MAX_LINES_JSON_BYTES,
+  ),
+  'project.publicEvents.list': siteRead(
+    (c) => publicContracts.getPublicEvents(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'publicEvent.save': siteMutation((c, b) =>
+    publicContracts.savePublicEvent(publicContractDeps(c), c.actor, id(c), b),
+  ),
+  'publicEvent.remove': siteRead(
+    (c) => publicContracts.removePublicEvent(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
   ),
   'publicClaim.remove': siteRead(
     (c) => publicContracts.removePublicClaim(publicContractDeps(c), c.actor, id(c)),
@@ -3056,6 +3566,35 @@ const PRIVACY_PAPER_HANDLERS = {
   ),
   'privacyLog.remove': siteRead(
     (c) => privacyLog.removePrivacyLogEntry(privacyLogDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** The social inspection's notices about unpaid wages (BC46, ADR 0098). */
+function wageNoticeDeps(c: Context): wageNotices.WageNoticeDeps {
+  return { ...c.sites, notices: new D1WageNoticeStore(c.env.DB) };
+}
+
+const WAGE_NOTICE_HANDLERS = {
+  'wageNotices.list': siteRead(
+    (c) => wageNotices.listWageNotices(wageNoticeDeps(c), c.actor),
+    (value) => value,
+  ),
+  'wageNotices.hours': siteRead(
+    (c) =>
+      wageNotices.readEmployerHours(
+        wageNoticeDeps(c),
+        c.actor,
+        c.url.searchParams.get('employerId') ?? '',
+        c.url.searchParams.get('month'),
+      ),
+    (value) => value,
+  ),
+  'wageNotice.save': siteMutation((c, b) =>
+    wageNotices.saveWageNotice(wageNoticeDeps(c), c.actor, id(c), b),
+  ),
+  'wageNotice.remove': siteRead(
+    (c) => wageNotices.removeWageNotice(wageNoticeDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -3448,6 +3987,9 @@ const EXPENSE_RECEIPT_HANDLERS = {
       result.value.object.body,
     );
   },
+  'expenseReceipts.repay': siteMutation((c, b) =>
+    expenseReceipts.recordRepayment(c.sites, c.actor, b),
+  ),
   'expenseReceipt.decide': siteMutation((c, b) =>
     expenseReceipts.decideReceipt(c.sites, c.actor, id(c), b),
   ),
@@ -4394,7 +4936,11 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...ENERGY_EVIDENCE_HANDLERS,
   ...INSTALLED_DEVICE_HANDLERS,
   ...VEHICLE_LETTER_HANDLERS,
+  ...OFFICE_MONEY_HANDLERS,
+  ...OFFICE_HANDLERS,
+  ...OFFICE_RECORD_HANDLERS,
   ...CONDITION_HANDLERS,
+  ...HANDED_OVER_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...SUPPLIER_INVOICE_HANDLERS,
@@ -4403,6 +4949,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...TRAVEL_DAY_HANDLERS,
   ...PAY_RECORD_HANDLERS,
   ...PRIVACY_PAPER_HANDLERS,
+  ...WAGE_NOTICE_HANDLERS,
   ...TEAM_WORK_HANDLERS,
   ...PART_TIME_HANDLERS,
   ...PROJECT_CERTIFICATE_HANDLERS,
@@ -4723,27 +5270,31 @@ export default {
       console.log(JSON.stringify({ level: 'info', message: 'demo reset', ...reset }));
       return;
     }
+    // The run makes a limited number of database calls, so the company, the retention periods and
+    // the choices are read once for all steps.
+    const company = await new D1IdentityStore(env.DB).getCompany();
     const deps: IdentityDeps = {
-      store: new D1IdentityStore(env.DB),
+      store: Object.assign(new D1IdentityStore(env.DB), {
+        getCompany: () => Promise.resolve(company),
+      }),
       clock: { now: () => new Date().toISOString() },
       random: webRandom,
       hash: sha256Hex,
     };
     const now = deps.clock.now();
-    // The run makes a limited number of database calls, so the time zone and the retention periods
-    // are read once for all steps.
     const sites = siteDeps(env, deps);
-    const timeZone = await sites.companyTimeZone();
     const periods = await sites.retention.getPolicy();
-    // So are the periods under Company choices.
     const choices = await sites.choices.get();
+    const photoPolicy = await sites.photos.getPolicy();
     const nightlySites = {
       ...sites,
-      companyTimeZone: () => Promise.resolve(timeZone),
       retention: Object.assign(new D1RetentionStore(env.DB), {
         getPolicy: () => Promise.resolve(periods),
       }),
       choices: { get: () => Promise.resolve(choices) },
+      photos: Object.assign(new D1PhotoStore(env.DB), {
+        getPolicy: () => Promise.resolve(photoPolicy),
+      }),
     };
     const result = await photos.photoMaintenance(nightlySites, now);
     // Snag photos (BC19) follow the same retention, on accepted snags.
@@ -4768,6 +5319,14 @@ export default {
     console.log(
       JSON.stringify({ level: 'info', message: 'site condition maintenance', ...condition }),
     );
+    // Complaints after handover (BC64, ADR 0130): the years on Company choices. Counts only.
+    const complaints = await afterSales.afterSalesMaintenance(
+      { ...nightlySites, afterSales: new D1AfterSalesStore(env.DB) },
+      now,
+    );
+    console.log(
+      JSON.stringify({ level: 'info', message: 'after-sales maintenance', ...complaints }),
+    );
     // Letters about a vehicle's fines (BC60, ADR 0128): the periods on Company choices. Counts only.
     const letters = await vehicleLetters.vehicleLetterMaintenance(
       { ...nightlySites, letters: new D1VehicleLetterStore(env.DB) },
@@ -4789,6 +5348,12 @@ export default {
       now,
     );
     console.log(JSON.stringify({ level: 'info', message: 'waste maintenance', wasteLines }));
+    // Damage and theft files (BC73, ADR 0139): the period of ended records, with their photos.
+    const damageFiles = await damagePhotos.damageMaintenance(
+      { ...nightlySites, damage: new D1DamagePhotoStore(env.DB) },
+      now,
+    );
+    console.log(JSON.stringify({ level: 'info', message: 'damage maintenance', damageFiles }));
     const oauthRecords = await deleteExpiredOAuthRecords(
       env.DB,
       Math.floor(Date.parse(now) / 1000),
@@ -4835,6 +5400,19 @@ export default {
     console.log(
       JSON.stringify({ level: 'info', message: 'vehicle paper reminders', ...paperReminders }),
     );
+    // The weekly e-mail about the office's own dates (BC67, ADR 0137), after the other reminders.
+    const paperMails =
+      paperReminders.run === 'done' ? paperReminders.sent + paperReminders.failed : 0;
+    const officeMail = await sendOfficeMail({
+      choices: nightlySites.choices,
+      log: new D1OfficeMailLog(env.DB),
+      mail: nightlySites.mail,
+      company: () => deps.store.getCompany(),
+      clock: deps.clock,
+      random: webRandom,
+      limit: Math.max(0, REMINDERS_PER_NIGHT - permitMails - paperMails),
+    });
+    console.log(JSON.stringify({ level: 'info', message: 'office mail', ...officeMail }));
     const kept = await retention.retentionMaintenance(nightlySites, now);
     console.log(
       JSON.stringify({

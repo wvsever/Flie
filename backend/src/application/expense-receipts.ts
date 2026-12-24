@@ -47,6 +47,12 @@ import type { StoredObject } from './ports';
 import { fail, ok, type Result } from './result';
 import { today } from './sites';
 
+/** What a stored receipt has once the company recorded that it paid the person back. */
+interface Repayment {
+  /** The day the person was paid back, as an administrator recorded it; null when not recorded. */
+  readonly repaidOn: string | null;
+}
+
 /** One receipt as stored. The image fields are null when it has no image (erased, or a demo row). */
 export interface ExpenseReceipt extends ReceiptDetails {
   readonly id: string;
@@ -78,7 +84,7 @@ export interface ReceiptRejection {
 }
 
 /** A receipt with the names a reader needs, joined when it is listed. */
-export interface ExpenseReceiptRow extends ExpenseReceipt {
+export interface ExpenseReceiptRow extends ExpenseReceipt, Repayment {
   /** Earlier rejections, oldest first (ADR 0037 amendment). */
   readonly rejections: readonly ReceiptRejection[];
   readonly submitterName: string;
@@ -150,6 +156,20 @@ export interface ExpenseReceiptStore {
     at: string,
     corrections: readonly InvoiceFieldCorrection[],
   ): Promise<boolean>;
+  /**
+   * Records the day these approved receipts were paid back, or clears it with null, with one
+   * audit event per receipt that changes, in one batch. Other receipts are left alone.
+   */
+  setRepaid(
+    ids: readonly string[],
+    repaidOn: LocalDate | null,
+    actorId: string,
+    at: string,
+  ): Promise<void>;
+  /** The state and day of these receipts, without the ones that do not exist. */
+  statesOf(
+    ids: readonly string[],
+  ): Promise<{ id: string; state: ExpenseReceiptState; spentOn: LocalDate }[]>;
   /** The resubmission sent under this client mutation id, if any. */
   findResubmission(
     mutationId: string,
@@ -225,6 +245,8 @@ export interface ExpenseReceiptView {
   readonly decisionReason: string | null;
   readonly decidedByName: string | null;
   readonly decidedAt: string | null;
+  /** The day the company paid the person back, as recorded; null when not recorded. */
+  readonly repaidOn: string | null;
   readonly version: number;
   readonly submittedAt: string | null;
   readonly submitterName: string;
@@ -265,6 +287,7 @@ function view(row: ExpenseReceiptRow, actor: Actor): ExpenseReceiptView {
     decisionReason: row.decisionReason,
     decidedByName: row.decidedByName,
     decidedAt: row.decidedAt,
+    repaidOn: row.repaidOn,
     version: row.version,
     submittedAt: row.submittedAt,
     submitterName: row.submitterName,
@@ -397,6 +420,7 @@ export async function submitReceipt(
     projectLabel: null,
     workOrderTitle: null,
     decidedByName: null,
+    repaidOn: null,
     rejections: [],
   };
   if ((await deps.expenseReceipts.reserve(receipt)) === 'duplicate-id')
@@ -649,6 +673,54 @@ export async function decideReceipt(
   const stored = await deps.expenseReceipts.get(receipt.id);
   if (stored === null) return fail({ kind: 'not-found' });
   return ok({ receipt: view(stored, me), replayed: false });
+}
+
+/** Most receipts one repayment covers; a person rarely has more in a month. */
+export const REPAYMENT_MAX_RECEIPTS = 200;
+
+/**
+ * Records that the company paid these approved receipts back on a day, or clears that again with
+ * null (ADR 0037 amendment of 24 December 2026). Administrators only. All or nothing: an unknown
+ * receipt or one that is not approved changes none. Sending the same again changes nothing. Flie
+ * makes no payment.
+ */
+export async function recordRepayment(
+  deps: ExpenseReceiptDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<{ receiptIds: readonly string[]; repaidOn: LocalDate | null }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'sites:manage')) return fail({ kind: 'forbidden' });
+  const body = asBody(raw);
+  const given = body['receiptIds'];
+  if (
+    !Array.isArray(given) ||
+    given.length === 0 ||
+    !given.every((id): id is string => typeof id === 'string' && UUID.test(id))
+  )
+    return fail({ kind: 'invalid', field: 'receiptIds', reason: 'uuid' });
+  const receiptIds = [...new Set(given)];
+  if (receiptIds.length > REPAYMENT_MAX_RECEIPTS)
+    return fail({ kind: 'invalid', field: 'receiptIds', reason: 'too-many' });
+  const repaidOn = body['repaidOn'];
+  if (repaidOn !== null && !isLocalDate(repaidOn))
+    return fail({ kind: 'invalid', field: 'repaidOn', reason: 'date' });
+  if (repaidOn !== null && repaidOn > (await today(deps)))
+    return fail({ kind: 'invalid', field: 'repaidOn', reason: 'not-after-today' });
+  const stored = await deps.expenseReceipts.statesOf(receiptIds);
+  if (stored.length !== receiptIds.length || stored.some((one) => one.state === 'reserved'))
+    return fail({ kind: 'not-found' });
+  if (stored.some((one) => one.state !== 'approved'))
+    return fail({ kind: 'conflict', reason: 'not-approved' });
+  if (repaidOn !== null && stored.some((one) => one.spentOn > repaidOn))
+    return fail({ kind: 'invalid', field: 'repaidOn', reason: 'before-expense' });
+  await deps.expenseReceipts.setRepaid(
+    receiptIds,
+    repaidOn,
+    actor.userId,
+    new Date(deps.clock.now()).toISOString(),
+  );
+  return ok({ receiptIds, repaidOn });
 }
 
 /**

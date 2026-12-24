@@ -694,6 +694,9 @@ export interface ChainParty {
   readonly evidenceAskedOn?: string | null;
   readonly evidenceCompleteOn?: string | null;
   readonly evidenceReportedOn?: string | null;
+  /** The statement on wages due that both signed (BC36, migration 0156). */
+  readonly wageStatementSignedOn?: string | null;
+  readonly wageStatementReference?: string | null;
   readonly version: number;
 }
 
@@ -1351,6 +1354,8 @@ export interface ExpenseReceipt {
   readonly decisionReason: string | null;
   readonly decidedByName: string | null;
   readonly decidedAt: string | null;
+  /** The day the company paid the person back, as an administrator recorded it. */
+  readonly repaidOn: string | null;
   readonly version: number;
   readonly submittedAt: string | null;
   readonly submitterName: string;

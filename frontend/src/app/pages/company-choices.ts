@@ -18,6 +18,11 @@ import {
   type PayrollChoiceCard,
   type PayrollChoices,
 } from './company-choices-payroll';
+import {
+  CompanyChoicesPeople,
+  type PeopleChoiceCard,
+  type PeopleChoices,
+} from './company-choices-people';
 
 export type SubcontractorCounting = 'every-level' | 'direct-only';
 export type AgencyAttendance = 'rsz-service' | 'flie';
@@ -55,7 +60,13 @@ export type ChoiceCard =
   | 'privacyLog'
   | 'maintenanceRegister'
   | 'energyEvidence'
+  | 'customerPayments'
+  | 'bankruptcyFiles'
+  | 'afterSales'
+  | 'workerItems'
+  | 'officeMail'
   | PayrollChoiceCard
+  | PeopleChoiceCard
   | 'wasteRegister';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
@@ -115,7 +126,7 @@ export interface ChoiceChange {
 }
 
 /** The company's choices as the server stores them (ADR 0045). */
-export interface CompanyChoices extends Partial<PayrollChoices> {
+export interface CompanyChoices extends Partial<PayrollChoices>, Partial<PeopleChoices> {
   readonly subcontractorCounting: SubcontractorCounting;
   readonly agencyAttendance: AgencyAttendance;
   readonly withholdingYears: number;
@@ -196,6 +207,14 @@ export interface CompanyChoices extends Partial<PayrollChoices> {
   /** Boilers and cooling in service (BC57), and energy evidence per project (BC62); both off by default. */
   readonly maintenanceRegister?: boolean;
   readonly energyEvidence?: boolean;
+  /** Customers' payments and reminders (BC66), and bankruptcy files (BC77); both off by default. */
+  readonly customerPayments?: boolean;
+  readonly bankruptcyFiles?: boolean;
+  /** Complaints and repairs after handover (BC64), and the years a closed file is kept. */
+  readonly afterSales?: boolean;
+  readonly afterSalesYears?: number;
+  readonly workerItems?: boolean;
+  readonly officeMail?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -278,6 +297,11 @@ const ASBESTOS_CHECK: readonly Option<boolean>[] = [
 const REGISTERS = [
   { field: 'maintenanceRegister', key: 'maintenance', link: '/maintenance' },
   { field: 'energyEvidence', key: 'energy', link: '/sites' },
+  { field: 'customerPayments', key: 'customerPayments', link: '/invoices/payments' },
+  { field: 'bankruptcyFiles', key: 'bankruptcy', link: '/invoices/bankruptcies' },
+  { field: 'afterSales', key: 'afterSales', link: '/after-sales' },
+  { field: 'workerItems', key: 'workerItems', link: '/worker-items' },
+  { field: 'officeMail', key: 'officeMail', link: '/company-papers' },
 ] as const;
 type RegisterField = (typeof REGISTERS)[number]['field'];
 const WASTE_REGISTER: readonly Option<boolean>[] = [
@@ -298,7 +322,7 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
  */
 @Component({
   selector: 'flie-company-choices',
-  imports: [RouterLink, CompanyChoicesPayroll],
+  imports: [RouterLink, CompanyChoicesPayroll, CompanyChoicesPeople],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .cards {
@@ -1415,6 +1439,26 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
                   </label>
                 }
               </fieldset>
+              @if (register.field === 'afterSales') {
+                <div class="field">
+                  <label class="field-label" for="after-sales-years">{{
+                    i18n.t('choices.afterSales.years')
+                  }}</label>
+                  <input
+                    id="after-sales-years"
+                    type="number"
+                    min="1"
+                    max="11"
+                    required
+                    aria-describedby="after-sales-years-hint"
+                    [value]="draftAfterSalesYears()"
+                    (input)="draftAfterSalesYears.set(+$any($event.target).value)"
+                  />
+                  <span id="after-sales-years-hint" class="muted small">{{
+                    i18n.t('choices.afterSales.yearsHint')
+                  }}</span>
+                </div>
+              }
               <dl>
                 <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
                 <dd>{{ i18n.t(registerKey(register.key, 'what')) }}</dd>
@@ -1433,6 +1477,7 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
           }
 
           <flie-company-choices-payroll [stored]="stored" [changed]="changedOf" />
+          <flie-company-choices-people [stored]="stored" [changed]="changedOf" />
 
           <section class="card" aria-labelledby="choice-waste-register">
             <h2 id="choice-waste-register">{{ i18n.t('choices.wasteRegister.title') }}</h2>
@@ -1594,9 +1639,15 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftOwnTools = signal(false);
   protected readonly draftPrivacyLog = signal(false);
   protected readonly draftPrivacyLogYears = signal(5);
+  protected readonly draftAfterSalesYears = signal(10);
   protected readonly draftRegisters = signal<Readonly<Record<RegisterField, boolean>>>({
     maintenanceRegister: false,
     energyEvidence: false,
+    customerPayments: false,
+    bankruptcyFiles: false,
+    afterSales: false,
+    workerItems: false,
+    officeMail: false,
   });
   protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
@@ -1629,6 +1680,7 @@ export class CompanyChoicesPage implements OnInit {
       : this.i18n.t('choices.payments.deletes', { years, year, count });
   });
   private readonly payrollCards = viewChild(CompanyChoicesPayroll);
+  private readonly peopleCards = viewChild(CompanyChoicesPeople);
   protected readonly changedOf = (card: ChoiceCard): string => this.changed(card);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -1639,7 +1691,9 @@ export class CompanyChoicesPage implements OnInit {
       this.validYears(this.draftPaymentYears()) &&
       this.validYears(this.draftAccidentYears()) &&
       this.validYears(this.draftPrivacyLogYears()) &&
+      this.within(this.draftAfterSalesYears(), 1, 11) &&
       (this.payrollCards()?.valid() ?? true) &&
+      (this.peopleCards()?.valid() ?? true) &&
       this.validYears(this.draftInstallerYears()) &&
       this.within(this.draftVehicleLetterDays(), 30, 365) &&
       this.within(this.draftVehicleLetterYears(), 1, 3) &&
@@ -1786,7 +1840,13 @@ export class CompanyChoicesPage implements OnInit {
     this.draftRegisters.set({
       maintenanceRegister: choices.maintenanceRegister ?? false,
       energyEvidence: choices.energyEvidence ?? false,
+      customerPayments: choices.customerPayments ?? false,
+      bankruptcyFiles: choices.bankruptcyFiles ?? false,
+      afterSales: choices.afterSales ?? false,
+      workerItems: choices.workerItems ?? false,
+      officeMail: choices.officeMail ?? false,
     });
+    this.draftAfterSalesYears.set(choices.afterSalesYears ?? 10);
     this.draftWasteRegister.set(choices.wasteRegister ?? false);
   }
 
@@ -1860,7 +1920,9 @@ export class CompanyChoicesPage implements OnInit {
           regionalEnergyPapers: this.draftEnergyPapers(),
           chainCheck: this.draftChainCheck(),
           ...this.draftRegisters(),
+          afterSalesYears: this.draftAfterSalesYears(),
           ...this.payrollCards()?.values(),
+          ...this.peopleCards()?.values(),
           version: current.version,
         }),
       );

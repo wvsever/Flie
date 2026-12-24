@@ -1,0 +1,515 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { localDateIn } from '../../src/domain/dates';
+import { addDays } from '../../src/domain/timesheets';
+import worker from '../../src/worker/index';
+import { call, DEMO, json, ORIGIN, resetDatabase, signIn, workerEnv } from '../support/api';
+
+// What follows a handover: acceptance and guarantee dates (BC65, ADR 0129), complaints (BC64,
+// ADR 0130), money held back (BC68, ADR 0131) and maintenance contracts (BC76, ADR 0132).
+const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+const OTHER_EMPLOYER = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d02';
+const today = localDateIn(new Date(), 'Europe/Brussels');
+const ago = (days: number): string => addDays(today, -days);
+
+type Fields = Record<string, unknown>;
+let admin = '';
+beforeEach(async () => {
+  await resetDatabase();
+  admin = await signIn(DEMO.admin);
+});
+const send = (method: string) => (path: string, body?: Fields) =>
+  call(`/api/v1${path}`, { method, cookie: admin, ...(body === undefined ? {} : { body }) });
+const post = send('POST');
+const put = send('PUT');
+const remove = send('DELETE');
+const get = async <T = Fields>(path: string): Promise<T> => {
+  const response = await call(`/api/v1${path}`, { cookie: admin });
+  expect(response.status, await response.clone().text()).toBe(200);
+  return json<T>(response);
+};
+const reasonOf = async (response: Response | Promise<Response>): Promise<unknown[]> => {
+  const answer = await response;
+  const { field, reason } = await json<{ field?: string; reason?: string }>(answer);
+  return [answer.status, field, reason];
+};
+const choose = async (fields: Fields): Promise<void> => {
+  const current = await get('/company-choices');
+  expect((await put('/company-choices', { ...current, ...fields })).status).toBe(200);
+};
+async function added(path: string, fields: Fields): Promise<string> {
+  const response = await post(path, fields);
+  expect(response.status, await response.clone().text()).toBe(201);
+  return String(fields['id']);
+}
+const rows = async (sql: string): Promise<number> =>
+  (await env.DB.prepare(`SELECT count(*) AS n FROM ${sql}`).first<{ n: number }>())?.n ?? -1;
+/** What the audit holds about a record: actions in order, and no text that was typed. */
+const audit = async (resourceId: string): Promise<string[]> => {
+  const { results } = await env.DB.prepare(
+    'SELECT action, metadata FROM audit_events WHERE resource_id = ? ORDER BY rowid',
+  )
+    .bind(resourceId)
+    .all<{ action: string; metadata: string }>();
+  for (const { metadata } of results) expect(metadata).not.toMatch(/synthetic/i);
+  return results.map(({ action }) => action);
+};
+const nightly = (): Promise<void> =>
+  worker.scheduled(
+    { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+    workerEnv({ DEV_SIGN_IN: undefined }),
+  );
+
+describe('acceptance and guarantee dates', () => {
+  const PATH = `/projects/${PROJECT}/acceptance`;
+  const dates = (over: Fields = {}): Fields => ({
+    version: 0,
+    contractOn: ago(400),
+    singleAcceptance: false,
+    provisionalOn: ago(30),
+    reserved: true,
+    reservations: 'Paint in the hall (synthetic)',
+    guaranteeEndsOn: addDays(today, 20),
+    ...over,
+  });
+
+  it('saves against the version read, answers a repeat, and keeps the text out of the audit', async () => {
+    expect(await get(PATH)).toMatchObject({ acceptance: null, publicContract: null, breyne: null });
+    expect(await json(await put(PATH, dates()))).toMatchObject({
+      acceptance: { version: 1, provisionalOn: ago(30), finalOn: null },
+    });
+    expect(await json(await put(PATH, dates()))).toMatchObject({ acceptance: { version: 1 } });
+    expect(await reasonOf(put(PATH, dates({ finalOn: today })))).toEqual([
+      409,
+      undefined,
+      'stale-version',
+    ]);
+    expect((await put(PATH, dates({ version: 1, finalOn: today }))).status).toBe(200);
+    expect((await remove(PATH)).status).toBe(200);
+    expect((await remove(PATH)).status).toBe(404);
+    expect((await audit(PROJECT)).filter((action) => action.includes('acceptance'))).toEqual([
+      'project.acceptance-saved',
+      'project.acceptance-saved',
+      'project.acceptance-removed',
+    ]);
+  });
+
+  it('refuses days that contradict each other', async () => {
+    for (const [over, field, reason] of [
+      [{ singleAcceptance: true }, 'provisionalOn', 'not-allowed'],
+      [{ finalOn: ago(31) }, 'finalOn', 'order'],
+      [{ provisionalOn: ago(401) }, 'provisionalOn', 'order'],
+      [{ finalOn: addDays(today, 1) }, 'finalOn', 'not-after-today'],
+      [{ guaranteeEndsOn: ago(31) }, 'guaranteeEndsOn', 'order'],
+      [{ reserved: false }, 'reservations', 'not-allowed'],
+      [{ contractOn: 'soon' }, 'contractOn', 'date'],
+      [{ version: undefined }, 'version', 'required'],
+    ] as const)
+      expect(await reasonOf(put(PATH, dates(over)))).toEqual([422, field, reason]);
+  });
+
+  it('takes the acceptance days of a public works contract from that contract', async () => {
+    await env.DB.prepare(
+      `INSERT INTO public_contracts (project_id, authority, guarantee_basis_points, warranty_months,
+         processing_days, provisional_on, updated_at)
+       VALUES (?, 'Town (synthetic)', 500, 12, 30, ?, '2026-01-01T00:00:00Z')`,
+    )
+      .bind(PROJECT, ago(10))
+      .run();
+    expect(await reasonOf(put(PATH, dates()))).toEqual([
+      422,
+      'singleAcceptance',
+      'public-contract',
+    ]);
+    const own = dates({ singleAcceptance: null, provisionalOn: null });
+    expect((await put(PATH, own)).status).toBe(200);
+    expect(await get(PATH)).toMatchObject({
+      publicContract: { provisionalOn: ago(10), finalOn: null },
+    });
+  });
+
+  it('lists warranties with a last day, and names what ends within sixty days', async () => {
+    const warranty = (label: string, endsOn: string | null, over: Fields = {}): Fields => ({
+      id: crypto.randomUUID(),
+      kind: 'warranty',
+      state: 'present',
+      label,
+      issuedOn: ago(100),
+      endsOn,
+      ...over,
+    });
+    const line = `/projects/${PROJECT}/certificates`;
+    await added(line, warranty('Roof', addDays(today, 60)));
+    await added(line, warranty('Lift', addDays(today, 61)));
+    await added(line, warranty('Doors', null));
+    expect(
+      await reasonOf(post(line, warranty('', today, { kind: 'asbestos', label: null }))),
+    ).toEqual([422, 'endsOn', 'not-allowed']);
+    expect(await reasonOf(post(line, warranty('Gate', ago(101))))).toEqual([
+      422,
+      'endsOn',
+      'order',
+    ]);
+    await put(PATH, dates());
+    const { warranties } = await get<{ warranties: { label: string }[] }>(PATH);
+    expect(warranties.map(({ label }) => label)).toEqual(['Roof', 'Lift']);
+    const { ending } = await get<{ ending: { guarantees: Fields[]; warranties: Fields[] } }>(
+      '/handover-reminders',
+    );
+    expect(ending.guarantees).toMatchObject([{ projectId: PROJECT }]);
+    expect(ending.warranties).toMatchObject([{ label: 'Roof' }]);
+  });
+});
+
+describe('complaints after handover', () => {
+  const PATH = '/after-sales';
+  const complaint = (over: Fields = {}): Fields => ({
+    id: crypto.randomUUID(),
+    worksiteId: HARBOUR,
+    reportedOn: ago(5),
+    reportedBy: 'Alex Example (synthetic)',
+    description: 'Water at the window\nafter rain (synthetic)',
+    basis: 'undecided',
+    state: 'new',
+    ...over,
+  });
+  interface Listed {
+    enabled: boolean;
+    years: number;
+    files: (Fields & { photos: { id: string }[] })[];
+  }
+  const image = (fill: number): Uint8Array =>
+    new Uint8Array([0xff, 0xd8, 0xff, 0xe0, ...new Array<number>(60).fill(fill)]);
+  const upload = (fileId: string, id: string, fill = 1, type = 'image/jpeg'): Promise<Response> =>
+    worker.fetch(
+      new Request(`${ORIGIN}/api/v1${PATH}/${fileId}/photos/${id}`, {
+        method: 'PUT',
+        headers: { cookie: admin, 'content-type': type, 'sec-fetch-site': 'same-origin' },
+        body: image(fill),
+      }),
+      workerEnv(),
+    );
+  const objects = async (): Promise<number> => (await env.FILES.list()).objects.length;
+
+  it('is off until chosen, and then hides but keeps what is there', async () => {
+    expect(await get(PATH)).toEqual({ enabled: false, years: 10, files: [] });
+    expect(await reasonOf(post(PATH, complaint()))).toEqual([409, undefined, 'switched-off']);
+    await choose({ afterSales: true });
+    const id = await added(PATH, complaint());
+    await choose({ afterSales: false });
+    expect((await get<Listed>(PATH)).files).toEqual([]);
+    expect((await get<{ afterSales: unknown[] }>('/handover-reminders')).afterSales).toEqual([]);
+    expect(await reasonOf(put(`${PATH}/${id}`, { ...complaint(), version: 1 }))).toEqual([
+      409,
+      undefined,
+      'switched-off',
+    ]);
+    expect(await reasonOf(upload(id, crypto.randomUUID()))).toEqual([
+      409,
+      undefined,
+      'switched-off',
+    ]);
+    expect(await rows('after_sales_files')).toBe(1);
+    expect((await remove(`${PATH}/${id}`)).status).toBe(200);
+    expect(await audit(id)).toEqual(['after-sales-file.added', 'after-sales-file.removed']);
+  });
+
+  it('accepts an archived site, replays a repeat, and follows a file to its end', async () => {
+    await choose({ afterSales: true });
+    await env.DB.prepare("UPDATE worksites SET state = 'archived' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    const first = complaint();
+    const id = await added(PATH, first);
+    expect((await post(PATH, first)).status).toBe(200);
+    expect(await reasonOf(post(PATH, { ...first, basis: 'paid' }))).toEqual([
+      409,
+      undefined,
+      'mutation-reused',
+    ]);
+    const refused = { ...first, version: 1, state: 'refused', closedOn: today };
+    expect(await reasonOf(put(`${PATH}/${id}`, refused))).toEqual([422, 'refusal', 'required']);
+    const why = { ...refused, refusal: 'Not our work (synthetic)' };
+    expect((await put(`${PATH}/${id}`, why)).status).toBe(200);
+    // Opened again: the earlier reason stays readable.
+    const again = { ...why, version: 2, state: 'waiting', closedOn: null };
+    expect(await json(await put(`${PATH}/${id}`, again))).toMatchObject({
+      file: { version: 3, state: 'waiting', refusal: 'Not our work (synthetic)' },
+    });
+    expect(await reasonOf(put(`${PATH}/${id}`, { ...again, state: 'new' }))).toEqual([
+      409,
+      undefined,
+      'stale-version',
+    ]);
+    const repeat = await added(PATH, complaint({ repeatOf: id, employerId: OTHER_EMPLOYER }));
+    expect(await reasonOf(post(PATH, complaint({ repeatOf: repeat })))).toEqual([
+      422,
+      'repeatOf',
+      'unknown',
+    ]);
+    const { files } = await get<Listed>(PATH);
+    expect(files).toHaveLength(2);
+    expect(files.find((file) => file['id'] === id)).toMatchObject({
+      siteArchived: true,
+      projectId: PROJECT,
+      description: 'Water at the window\nafter rain (synthetic)',
+    });
+    expect((await remove(`${PATH}/${id}`)).status).toBe(200);
+    expect((await get<Listed>(PATH)).files).toMatchObject([{ id: repeat, repeatOf: null }]);
+  });
+
+  it('refuses a file without a place, with two, or tied to work elsewhere', async () => {
+    await choose({ afterSales: true });
+    const visit = crypto.randomUUID();
+    await env.DB.prepare(
+      `INSERT INTO visits (id, project_id, worksite_id, visit_date, time_window, state, created_by, created_at, updated_at)
+       VALUES (?, ?, ?, ?, 'day', 'planned', ?, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')`,
+    )
+      .bind(visit, PROJECT, HARBOUR, today, DEMO.admin)
+      .run();
+    for (const [over, field, reason] of [
+      [{ worksiteId: null }, 'place', 'required'],
+      [{ place: 'Example street 1' }, 'place', 'not-allowed'],
+      [{ worksiteId: YARD, visitId: visit }, 'visitId', 'unknown'],
+      [{ worksiteId: crypto.randomUUID() }, 'worksiteId', 'unknown'],
+      [{ employerId: crypto.randomUUID() }, 'employerId', 'unknown'],
+      [{ snagId: crypto.randomUUID() }, 'snagId', 'unknown'],
+      [{ workOrderId: crypto.randomUUID() }, 'workOrderId', 'unknown'],
+      [{ supplierReference: 'SYNTH-1' }, 'supplier', 'required'],
+      [{ state: 'done' }, 'closedOn', 'required'],
+      [{ closedOn: today }, 'closedOn', 'not-allowed'],
+      [{ state: 'done', closedOn: ago(6) }, 'closedOn', 'order'],
+      [{ reportedOn: addDays(today, 1) }, 'reportedOn', 'not-after-today'],
+      [{ description: 'x'.repeat(1001) }, 'description', 'length'],
+      [{ basis: 'sure' }, 'basis', 'unknown'],
+    ] as const)
+      expect(await reasonOf(post(PATH, complaint(over)))).toEqual([422, field, reason]);
+    await added(PATH, complaint({ visitId: visit }));
+    await added(PATH, complaint({ worksiteId: null, place: 'Example street 1' }));
+    // A visit that goes under its own retention leaves the file.
+    await env.DB.prepare('DELETE FROM visits WHERE id = ?').bind(visit).run();
+    expect((await get<Listed>(PATH)).files.map((file) => file['visitId'])).toEqual([null, null]);
+  });
+
+  it('keeps up to ten photos, each once, and removes them with their file', async () => {
+    await choose({ afterSales: true });
+    const id = await added(PATH, complaint());
+    const start = await objects();
+    const photos = Array.from({ length: 10 }, () => crypto.randomUUID());
+    for (const [n, photo] of photos.entries())
+      expect((await upload(id, photo, n)).status).toBe(201);
+    const first = photos[0] ?? '';
+    expect((await upload(id, first, 0)).status).toBe(200);
+    expect(await reasonOf(upload(id, first, 99))).toEqual([409, undefined, 'mutation-reused']);
+    expect(await reasonOf(upload(id, crypto.randomUUID()))).toEqual([
+      409,
+      undefined,
+      'too-many-photos',
+    ]);
+    expect((await upload(id, crypto.randomUUID(), 1, 'image/png')).status).toBe(422);
+    expect((await upload(crypto.randomUUID(), crypto.randomUUID())).status).toBe(404);
+    const one = `${PATH}/${id}/photos/${first}`;
+    const shown = await call(`/api/v1${one}`, { cookie: admin });
+    expect(shown.headers.get('cache-control')).toBe('private, no-store');
+    expect(new Uint8Array(await shown.arrayBuffer())).toEqual(image(0));
+    expect((await remove(one)).status).toBe(200);
+    expect((await call(`/api/v1${one}`, { cookie: admin })).status).toBe(404);
+    expect((await get<Listed>(PATH)).files[0]?.photos).toHaveLength(9);
+    expect((await remove(`${PATH}/${id}`)).status).toBe(200);
+    expect(await objects()).toBe(start);
+    expect(await rows('after_sales_photos')).toBe(0);
+  });
+
+  it('removes a closed file after its years, never an open one, also while switched off', async () => {
+    const year = new Date().getUTCFullYear();
+    await choose({ afterSales: true, afterSalesYears: 2 });
+    const closed = (closedOn: string): Fields =>
+      complaint({ reportedOn: `${String(year - 5)}-03-02`, state: 'done', closedOn });
+    const old = await added(PATH, closed(`${String(year - 3)}-12-31`));
+    const start = await objects();
+    await upload(old, crypto.randomUUID());
+    const kept = await added(PATH, closed(`${String(year - 2)}-01-01`));
+    const open = await added(PATH, complaint({ reportedOn: `${String(year - 5)}-03-02` }));
+    await env.DB.prepare(
+      `INSERT INTO after_sales_photos (id, file_id, object_key, content_type, size_bytes, sha256, state, created_at)
+       VALUES (?, ?, 'photos/abandoned', 'image/jpeg', 64, ?, 'reserved', '2026-03-03T09:00:00.000Z')`,
+    )
+      .bind(crypto.randomUUID(), open, 'a'.repeat(64))
+      .run();
+    await choose({ afterSales: false });
+    await nightly();
+    const { results } = await env.DB.prepare('SELECT id FROM after_sales_files').all();
+    expect(results.map((row) => row['id']).sort()).toEqual([kept, open].sort());
+    expect(await rows('after_sales_photos')).toBe(0);
+    expect(await objects()).toBe(start);
+    expect(await audit(old)).toEqual([]);
+  });
+});
+
+describe('money held back and guarantees', () => {
+  const PATH = '/held-amounts';
+  const held = (over: Fields = {}): Fields => ({
+    id: crypto.randomUUID(),
+    projectId: PROJECT,
+    side: 'ours',
+    party: 'Example Bank (synthetic)',
+    form: 'deposit',
+    amountCents: 1_000_001,
+    rule: 'breyne',
+    reference: 'SYNTHETIC-1',
+    heldOn: ago(300),
+    ...over,
+  });
+  const release = (over: Fields = {}): Fields => ({
+    id: crypto.randomUUID(),
+    part: 'provisional',
+    amountCents: 500_000,
+    askedOn: ago(20),
+    ...over,
+  });
+  interface Listed {
+    amounts: (Fields & { releases: Fields[] })[];
+  }
+
+  it('records an amount and never lets the requests exceed it', async () => {
+    await put(`/projects/${PROJECT}/acceptance`, { version: 0, provisionalOn: ago(25) });
+    const first = held();
+    const id = await added(PATH, first);
+    expect((await post(PATH, first)).status).toBe(200);
+    const half = release();
+    await added(`${PATH}/${id}/releases`, half);
+    expect((await post(`${PATH}/${id}/releases`, half)).status).toBe(200);
+    expect(
+      await reasonOf(post(`${PATH}/${id}/releases`, release({ amountCents: 500_002 }))),
+    ).toEqual([422, 'amountCents', 'above-held']);
+    const rest = release({ part: 'final', amountCents: 500_001, askedOn: today });
+    await added(`${PATH}/${id}/releases`, rest);
+    expect((await get<Listed>(PATH)).amounts).toMatchObject([
+      { id, version: 3, provisionalOn: ago(25), finalOn: null, releases: [half, rest] },
+    ]);
+    // Each request moved the version, so a page from before it cannot lower the amount.
+    expect(await reasonOf(put(`${PATH}/${id}`, { ...first, version: 1, party: 'Other' }))).toEqual([
+      409,
+      undefined,
+      'stale-version',
+    ]);
+    expect(
+      await reasonOf(put(`${PATH}/${id}`, { ...first, version: 3, amountCents: 1_000_000 })),
+    ).toEqual([422, 'amountCents', 'below-releases']);
+
+    const path = `/held-releases/${String(half['id'])}`;
+    expect(await reasonOf(put(path, { ...half, releasedOn: ago(21) }))).toEqual([
+      422,
+      'releasedOn',
+      'order',
+    ]);
+    expect((await put(path, { ...half, releasedOn: today })).status).toBe(200);
+    const pending = async (): Promise<number> =>
+      (await get<{ held: unknown[] }>('/handover-reminders')).held.length;
+    expect(await pending()).toBe(1);
+    await put(`/held-releases/${String(rest['id'])}`, { ...rest, releasedOn: today });
+    expect(await pending()).toBe(0);
+    expect((await remove(path)).status).toBe(200);
+    expect((await remove(path)).status).toBe(404);
+    expect(await pending()).toBe(1);
+    expect((await remove(`${PATH}/${id}`)).status).toBe(200);
+    expect(await rows('held_releases')).toBe(0);
+    expect((await audit(id)).at(0)).toBe('held-amount.added');
+    expect((await audit(id)).at(-1)).toBe('held-amount.removed');
+  });
+
+  it('refuses what cannot be', async () => {
+    for (const [over, field, reason] of [
+      [{ side: 'theirs' }, 'rule', 'not-allowed'],
+      [{ projectId: crypto.randomUUID() }, 'projectId', 'unknown'],
+      [{ amountCents: 0 }, 'amountCents', 'range'],
+      [{ amountCents: 10.5 }, 'amountCents', 'range'],
+      [{ party: ' ' }, 'party', 'required'],
+      [{ endsOn: ago(301) }, 'endsOn', 'order'],
+      [{ form: 'gold' }, 'form', 'unknown'],
+    ] as const)
+      expect(await reasonOf(post(PATH, held(over)))).toEqual([422, field, reason]);
+    expect((await post(`${PATH}/${crypto.randomUUID()}/releases`, release())).status).toBe(404);
+  });
+});
+
+describe('maintenance contracts', () => {
+  const PATH = '/maintenance-contracts';
+  const contract = (over: Fields = {}): Fields => ({
+    id: crypto.randomUUID(),
+    worksiteId: HARBOUR,
+    label: 'Boiler service (synthetic)',
+    customer: 'Alex Example (synthetic)',
+    customerKind: 'consumer',
+    startsOn: ago(300),
+    endsOn: addDays(today, 65),
+    renewalMonths: 12,
+    objectBy: addDays(today, 35),
+    noticeMonths: 2,
+    ...over,
+  });
+
+  it('follows the maintenance register, renews against the version, and is named while it runs', async () => {
+    expect(await get(PATH)).toEqual({ enabled: false, contracts: [] });
+    expect(await reasonOf(post(PATH, contract()))).toEqual([409, undefined, 'switched-off']);
+    await choose({ maintenanceRegister: true });
+    const first = contract();
+    const id = await added(PATH, first);
+    const named = async (): Promise<unknown[]> =>
+      (await get<{ contracts: unknown[] }>('/handover-reminders')).contracts;
+    expect(await named()).toHaveLength(1);
+    const renewed = { ...first, version: 1, endsOn: addDays(today, 430), remindedOn: today };
+    expect(await json(await put(`${PATH}/${id}`, renewed))).toMatchObject({
+      contract: { version: 2, remindedOn: today },
+    });
+    expect((await put(`${PATH}/${id}`, { ...renewed, version: 2, endedOn: today })).status).toBe(
+      200,
+    );
+    expect(await named()).toEqual([]);
+    await choose({ maintenanceRegister: false });
+    expect((await remove(`${PATH}/${id}`)).status).toBe(200);
+    expect(await audit(id)).toHaveLength(4);
+  });
+
+  it('refuses what cannot be', async () => {
+    await choose({ maintenanceRegister: true });
+    for (const [over, field, reason] of [
+      [{ endsOn: null }, 'endsOn', 'required'],
+      [{ endsOn: ago(301) }, 'endsOn', 'order'],
+      [{ renewalMonths: null }, 'objectBy', 'not-allowed'],
+      [{ objectBy: addDays(today, 66) }, 'objectBy', 'order'],
+      [{ renewalMonths: 0 }, 'renewalMonths', 'range'],
+      [{ customerKind: 'friend' }, 'customerKind', 'unknown'],
+      [{ remindedOn: addDays(today, 1) }, 'remindedOn', 'not-after-today'],
+      [{ worksiteId: crypto.randomUUID() }, 'worksiteId', 'unknown'],
+    ] as const)
+      expect(await reasonOf(post(PATH, contract(over)))).toEqual([422, field, reason]);
+  });
+});
+
+it('is for administrators only', async () => {
+  const cookies = await Promise.all([signIn(DEMO.supervisor), signIn(DEMO.employee)]);
+  const id = crypto.randomUUID();
+  const paths: Record<string, string[]> = {
+    [`/projects/${PROJECT}/acceptance`]: ['GET', 'PUT', 'DELETE'],
+    '/after-sales': ['GET', 'POST'],
+    [`/after-sales/${id}`]: ['PUT', 'DELETE'],
+    [`/after-sales/${id}/photos/${id}`]: ['GET', 'DELETE'],
+    '/held-amounts': ['GET', 'POST'],
+    [`/held-amounts/${id}`]: ['PUT', 'DELETE'],
+    [`/held-amounts/${id}/releases`]: ['POST'],
+    [`/held-releases/${id}`]: ['PUT', 'DELETE'],
+    '/maintenance-contracts': ['GET', 'POST'],
+    [`/maintenance-contracts/${id}`]: ['PUT', 'DELETE'],
+    '/handover-reminders': ['GET'],
+  };
+  for (const [path, methods] of Object.entries(paths))
+    for (const method of methods) {
+      const body = method === 'PUT' || method === 'POST' ? { body: {} } : {};
+      for (const cookie of cookies)
+        expect((await call(`/api/v1${path}`, { method, cookie, ...body })).status, path).toBe(403);
+      expect((await call(`/api/v1${path}`, { method, ...body })).status, path).toBe(401);
+    }
+});
