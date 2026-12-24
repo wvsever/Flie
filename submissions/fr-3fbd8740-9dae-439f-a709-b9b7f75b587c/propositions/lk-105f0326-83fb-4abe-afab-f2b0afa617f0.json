@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-105f0326-83fb-4abe-afab-f2b0afa617f0",
+  "kind": "prohibition",
+  "title": "Materials Decree art. 12 § 2 (version from 18 July 2022): it is prohibited to use or consume materials in breach of the provisions of the decree or its implementing orders",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-1c585c82f5ca5c676ca1f54c",
+      "versionId": "1451116",
+      "versionStart": "2022-07-18",
+      "versionEnd": "",
+      "quote": "§ 2. Het is verboden materialen te gebruiken of te verbruiken in strijd met de voorschriften van dit decreet of de uitvoeringsbesluiten ervan."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-38fbca2c18b9de426f196c14",
+      "versionId": "1548713",
+      "versionStart": "2026-08-20",
+      "versionEnd": "",
+      "quote": "21° materiaal : elke stof die wordt of is ontgonnen, gewonnen, geteeld, verwerkt, geproduceerd, verdeeld, in gebruik genomen, afgedankt of opnieuw verwerkt, of elk voorwerp dat wordt geproduceerd, verdeeld, in gebruik genomen, afgedankt of opnieuw gebruikt, inclusief de daaruit ontstane afvalstoffen;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-82543601aa65f752face80d2",
+      "versionId": "1185444",
+      "versionStart": "2012-06-01",
+      "versionEnd": "",
+      "quote": "De Vlaamse Regering kan met het oog op het bereiken van de doelstellingen, vermeld in artikel 4, materialen aanduiden en voorwaarden bepalen voor het gebruik of verbruik ervan."
+    }
+  ],
+  "actor": {
+    "text": "Anyone: the paragraph names no actor, so the ban reaches any natural or legal person who uses or consumes materials.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Does not use or consume materials in breach of the decree or its implementing orders.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Material covers any substance extracted, grown, processed, produced, distributed, put into use, discarded or reprocessed, and any object produced, distributed, put into use, discarded or reused, including the waste arising from them.",
+      "evidenceIds": [
+        "e2"
+      ]
+    },
+    {
+      "text": "The ban has content only through the rules of the decree and its implementing orders; art. 5 lets the Flemish Government designate materials and set conditions for their use or consumption.",
+      "evidenceIds": [
+        "e1",
+        "e3"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen open-data consolidation of the Materials Decree of 23 December 2011 (flemish-materials-decree-2011, SHA-256 5775fd24…); art. 12 is shown in its version from 18 July 2022 (version ID 1451116), art. 5 in its version from 1 June 2012 (version ID 1185444) and art. 3 § 1 in its version from 20 August 2026 (version ID 1548713), each with no end date and no later or future version in the archive. Whether those versions are still in force on 17 December 2026 was not verified against the Belgian Official Gazette.",
+    "Which implementing rules set conditions for the use of materials (for example VLAREMA rules on secondary raw materials or the use of recycled granulates in construction) was not read for this record; it states only the general ban.",
+    "LR5 improvement 2026-12-17: split from the compound record lk-1dd0b4f8-6a69-4e02-8ac4-e18303ef1d0a, which two blind Opus initial reviews (run-lr5-opus-w24-1ca0-a and -b, package lp-1ca0a11c5ad12b1e39344055) found to join three separately amendable rules of art. 12 (§ 1 ban on abandoning or mismanaging waste, § 2 ban on using or consuming materials in breach of the decree, § 3 duty of care of whoever manages waste) with different actors and triggers; the original also limited all three to whoever manages waste. This successor states the § 2 prohibition only. Quotations re-checked against the archived text; the original keeps its text and history.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-1dd0b4f8-6a69-4e02-8ac4-e18303ef1d0a",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: art. 12 § 2 (ban on using or consuming materials in breach of the decree)."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-08-20",
+      "evidenceIds": [
+        "e2"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 3, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

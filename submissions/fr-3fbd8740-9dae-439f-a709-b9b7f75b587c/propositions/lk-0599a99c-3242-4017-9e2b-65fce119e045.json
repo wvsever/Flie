@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-0599a99c-3242-4017-9e2b-65fce119e045",
+  "kind": "obligation",
+  "title": "Materials Decree art. 30 § 1 (version from 11 April 2021): hazardous waste that is disposed of must be registered and identified",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-3afe76ecf447ffae6b41cc0b",
+      "versionId": "1422349",
+      "versionStart": "2021-04-11",
+      "versionEnd": "",
+      "quote": "§ 1. Gevaarlijke afvalstoffen die worden verwijderd, moeten worden geregistreerd en geïdentificeerd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-38fbca2c18b9de426f196c14",
+      "versionId": "1548713",
+      "versionStart": "2026-08-20",
+      "versionEnd": "",
+      "quote": "13° gevaarlijke afvalstoffen : afvalstoffen die een bijzonder gevaar voor de gezondheid van de mens of voor het milieu opleveren of kunnen opleveren of die in speciale inrichtingen verwerkt moeten worden. De Vlaamse Regering bepaalt welke afvalstoffen als gevaarlijke afvalstoffen worden beschouwd overeenkomstig de geldende Europese voorschriften;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398",
+      "passageId": "p-32df2c1b2328b7b230b4999b",
+      "versionId": "1548713",
+      "versionStart": "2026-08-20",
+      "versionEnd": "",
+      "quote": "26° verwijdering : iedere handeling die geen nuttige toepassing is, zelfs indien de handeling er in tweede instantie toe leidt dat stoffen of energie worden teruggewonnen, alsook de handelingen die als dusdanig worden bepaald door de Vlaamse Regering;"
+    }
+  ],
+  "actor": {
+    "text": "The paragraph names no actor; it states the duty for the waste itself, so who must comply follows from the implementing rules (not read for this record).",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Ensures that hazardous waste that is disposed of is registered and identified.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Hazardous waste is waste that presents or may present a particular danger to human health or the environment or must be processed in special installations; the Flemish Government determines which waste is hazardous in line with the applicable European rules.",
+      "evidenceIds": [
+        "e2"
+      ]
+    },
+    {
+      "text": "The duty attaches to disposal: any operation that is not recovery, even if it secondarily recovers substances or energy, and operations the Flemish Government designates as disposal.",
+      "evidenceIds": [
+        "e1",
+        "e3"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen open-data consolidation of the Materials Decree of 23 December 2011 (flemish-materials-decree-2011, SHA-256 5775fd24…); art. 30 is shown in its version from 11 April 2021 (version ID 1422349) and art. 3 § 1 in its version from 20 August 2026 (version ID 1548713), each with no end date and no later or future version in the archive. Whether those versions are still in force on 17 December 2026 was not verified against the Belgian Official Gazette.",
+    "The article does not say how, by whom or in which register the waste is registered and identified; the Flemish Government may set further rules on identification (art. 30 § 2, last subparagraph), and those VLAREMA rules were not read. Whether recovered hazardous waste must also be registered under other provisions is not determined here.",
+    "LR5 improvement 2026-12-17: split from the compound record lk-4792c5ea-3a98-491c-81e0-8eb7fffd0986, which two blind Opus initial reviews (run-lr5-opus-w24-1ca0-a and -b, package lp-1ca0a11c5ad12b1e39344055) found to join three separately amendable duties of art. 30 §§ 1 and 2 with different triggers (registration and identification on disposal; packaging, storage and labelling during collection, transport and temporary storage; an identification form with every transport). This successor states the § 1 registration and identification duty only; the government's power to set further rules is no longer stated as a condition. Quotations re-checked against the archived text; the original keeps its text and history.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-4792c5ea-3a98-491c-81e0-8eb7fffd0986",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: art. 30 § 1 (registration and identification of hazardous waste that is disposed of)."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-08-20",
+      "evidenceIds": [
+        "e2",
+        "e3"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 3, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
