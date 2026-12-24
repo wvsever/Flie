@@ -1,0 +1,707 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e01e61cd08936b8a40fd1764",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-rev-12"
+  },
+  "baseCommit": "a9410f52410b5a388896aa906f9e4de955411146",
+  "startedAt": "2026-12-24T16:27:26Z",
+  "completedAt": "2026-12-24T16:36:06Z",
+  "assigned": [
+    "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+    "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+    "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+    "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+    "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+      "inputSha256": "dca2d82df72c74275ea0d4fa688be4fe23d1fc7be7ae950afe06bfcd54f5f12a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e3c11ea7212b8b8961bf9a76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc9968e1f6c4cfd544b475b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d1d5fdab6c3f678c631456",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1a71df55357a89925d1e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa87a2e3a8a254c5de7f7920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66293ad051be322e8d717cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97fd0e65a3da69b933708dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f83104748e77a4ed4e04758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eb2f0f50b5a16dd797118bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b4c9de2ad11bddeacdbc07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette of 14 December 2026 (publication of the decree of 13 November 2026): not archived; the site was tried and answered with a bot challenge.",
+        "The inspection protocol for asbestos inventories (inspectieprotocol asbestinventarisatie): not archived."
+      ],
+      "notes": "Compared art. 33/10 § 3 second paragraph before and from 24 December 2026 with art. 18, 4° of the amending decree: all three changes (enclosed or covered deleted, adapted inventory added, documents sentence added) are stated, with the right date. No transitional rule in arts. 1-28. The relationship note still says \"enclosed or covered\", which is the wording at the split; no edit needed.",
+      "attestation": {
+        "propositionSha256": "dca2d82df72c74275ea0d4fa688be4fe23d1fc7be7ae950afe06bfcd54f5f12a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns a building from 2000 or earlier must inform the inventory expert as its owner.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+      "inputSha256": "a374f575d78548dbd84a03b829c01965b60bef66cf8af1acada61de5949de7fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 1411 says that when wages and art. 1410 § 1 benefits come together, the amounts are added up to determine the attachable part \"as meant in art. 1409, § 1\". The record says that income is aggregated and that benefits follow the § 1bis scale, but not which scale governs the combined amount. This matters for a worker with wages and temporary unemployment benefit in the same month.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: when wages and benefits of art. 1410 § 1 are received together, the scale of art. 1409 § 1 (30% and 40% slices) applies to the total.",
+          "evidenceIds": ["e15"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Two adjustment rules of art. 1409 are left out: the adjusted last amount may never be lower than the amount of art. 14 § 1, first paragraph, of the Act of 26 May 2002 (§ 2, fourth paragraph), and the King may also adjust the amounts for the economic situation by a decree deliberated in the Council of Ministers (§ 3). The amounts given for 2026 and 2027 are not affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention both rules in the timing or the limitations.",
+          "evidenceIds": ["e10", "e12"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "One limitation says the Wage Protection Act rules on assignment were not read; a later one says that arts. 27 to 35 were read and summarises them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the reference to the Wage Protection Act from the older limitation.",
+          "evidenceIds": [],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a382efc5f2bbe466a19fedac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26e1b88d6bcb31a794dc8db1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e12d2f86d0b78adbeaa24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bdce872b04d149bcd8d86ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc12d8b5553c0fedae2f55b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a003f886069aa348ad198f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2edd4ec1cadc34ff80fff5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2fb5b5be282664ca75eeae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a91bc3fc6b273bd6d843e301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea95c8ff476fccebdfd841c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f2e0a27b7c1424efe1e5e1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af160afe01ed83fa1bec00df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc78ab7e40943ef9b729fcf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2d1848bb1cfd535734573e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edc04c3564b786595d07ebd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd747a73894ef8ca9094cbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3feac6f7500d37d111cf7ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ed3987868894e8634e2c68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3645b60a4be4e93aa2f1beac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf088cdd027ef4c683a74bc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-428e50feede8e1189a5a54d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dff0abc44776f6f7b75c740",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d6d8441780414e81ba8cf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bb49e9a79604ba3229b7452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-475aca67bda4801a7cec0ac1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-745798df6049aa96cd7e1ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf77055152ef42e822494be7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2def108539642b26ad3b4e76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4067b01e59c94cc7e9b746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 27 December 2004 (dependent-child income ceilings, art. 1, fourth paragraph): not archived.",
+        "Art. 14 § 1 of the Act of 26 May 2002 on social integration: amounts not checked against the floor.",
+        "Belgian Official Gazette for a possible adjustment during 2026 under art. 1409 § 2bis: not checked there."
+      ],
+      "notes": "Recalculated all 2026 and 2027 amounts from the base amounts and index factors; they agree with art. 2 of both royal decrees. Securex (2027, wages and replacement income) and the FPS Employment page (2026) show the same amounts; these are secondary checks. The 2026 and 2027 amounts are dated correctly and the 2027 amounts are not shown as already current. The record has no legalValidity block; the periods stand in timing and quantities.",
+      "attestation": {
+        "propositionSha256": "a374f575d78548dbd84a03b829c01965b60bef66cf8af1acada61de5949de7fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer that pays wages receives assignment and seizure notices as third-party debtor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+      "inputSha256": "d6dc60a4b9567a3f0edcaaf6fa73916f13ea8cebea0645fb76f252f70069ef86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e9070303fc51dc23066bb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7afe44f5186c33167ec0904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c588bbeb733f5ed14c2ab82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c74de1186a4a3f7f44868a3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbee5d0b470d7ad0c6786e94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fa87de79017ab7112f3c488",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1a71df55357a89925d1e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbbc3370aaec23fbbf68872b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19688f55ac9ae3be07f92a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7b156478274fe29681b208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b4c9de2ad11bddeacdbc07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d406448c37fdbd0eeeb4a49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6045dc1b167827d842be17bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette of 14 December 2026 (publication of the decree of 13 November 2026): not archived; the site was tried and answered with a bot challenge.",
+        "Implementing measures under art. 12 § 4, second paragraph (VLAREMA): not read, as the record says."
+      ],
+      "notes": "Art. 12 § 4 is identical in both archived versions and dated 18 July 2022. In art. 3 § 1 only 5°/2 changed for this rule (naked eye to auditory and/or visual examination); 5°/1 is unchanged and still says naked eye, as the record states. applicationFrom is the date of the changed definition and its note says that the duty is older.",
+      "attestation": {
+        "propositionSha256": "d6dc60a4b9567a3f0edcaaf6fa73916f13ea8cebea0645fb76f252f70069ef86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company manages asbestos-containing materials in its own buildings and may do so on sites.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+      "inputSha256": "0c663984ec28fa413f1ffaf68a1c85568f503db48773491dd0dcb780c421ff9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The record gives the certification by an asbestos certification body but not that, under VLAREMA art. 5.4.10, a person-certified expert may practise actively only when employed by, or managing director of, a process-certified expert company (art. 5.4.12), nor the declaration of independence towards the client and the asbestos removal contractor. A construction company could read a personal certificate as enough outside the internal-adviser route.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the process-certificate requirement and the independence declaration of VLAREMA arts. 5.4.10 and 5.4.12 as a condition or limitation.",
+          "evidenceIds": ["e9"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3c11ea7212b8b8961bf9a76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc9968e1f6c4cfd544b475b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d1d5fdab6c3f678c631456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc5c88aaf9c2db1af3ad496d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a3ccc8ad0e6ba86615ab573",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0e3db796a68e2c8976f5bc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d94b236b59826fe11203a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1a71df55357a89925d1e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa87a2e3a8a254c5de7f7920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66293ad051be322e8d717cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97fd0e65a3da69b933708dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f83104748e77a4ed4e04758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eb2f0f50b5a16dd797118bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b4c9de2ad11bddeacdbc07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d419326cb3cb5e91b8642758",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7c119fcfe0eeeffaebb09bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd31e621cbd231d47a8e6bdd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette of 14 December 2026 (publication of the decree of 13 November 2026): not archived; the site was tried and answered with a bot challenge.",
+        "The inspection protocol for asbestos inventories (inspectieprotocol asbestinventarisatie): not archived.",
+        "Certification regulation (certificatiereglement) under VLAREMA arts. 5.4.10 to 5.4.12: not archived."
+      ],
+      "notes": "Art. 18, 3° and 7° of the amending decree add the adapted inventory in the first and last paragraphs of art. 33/10 § 3; both are reflected. Art. 33/16 also changed on 24 December 2026, but its first paragraph and the OVAM rule are the same in substance. VLAREMA art. 5.4.11 has no later version in the archive and the archived VLAREMA amendment of 5 June 2026 does not touch it.",
+      "attestation": {
+        "propositionSha256": "0c663984ec28fa413f1ffaf68a1c85568f503db48773491dd0dcb780c421ff9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company needs to know who may draw up the asbestos inventory of its buildings and when its own prevention adviser may do so.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b",
+      "inputSha256": "8120c4ddcf894ceeb3fda0529612527bd35a7d49b0f1aa5ffb8e13e3113836a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The definition of a construction with a risk building year in art. 3 § 2, 2° excludes public underground infrastructure for the transit, transport, transmission or distribution of substances, energy or information. The quote stops just before this exclusion and the condition does not mention it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the exclusion to the condition and extend quote e3.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc9968e1f6c4cfd544b475b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2d1d5fdab6c3f678c631456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc5c88aaf9c2db1af3ad496d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1a71df55357a89925d1e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa87a2e3a8a254c5de7f7920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66293ad051be322e8d717cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbbc3370aaec23fbbf68872b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19688f55ac9ae3be07f92a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7b156478274fe29681b208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f83104748e77a4ed4e04758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eb2f0f50b5a16dd797118bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7c119fcfe0eeeffaebb09bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97fd0e65a3da69b933708dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b4c9de2ad11bddeacdbc07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette of 14 December 2026 (publication of the decree of 13 November 2026): not archived; the site was tried and answered with a bot challenge.",
+        "Further rules of the Flemish Government on access: none looked for beyond the archived VLAREMA text."
+      ],
+      "notes": "Compared art. 3 § 2, 9° and art. 33/10 § 3, fourth paragraph, before and from 24 December 2026 with arts. 4, 9° and 18, 6° of the amending decree: both changes and the date are right. The two elements of the new definition are cumulative in the text and in the record.",
+      "attestation": {
+        "propositionSha256": "8120c4ddcf894ceeb3fda0529612527bd35a7d49b0f1aa5ffb8e13e3113836a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns an accessible building from 2000 or earlier must give the inventory expert access.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.6,
+      "detail": "run by the remote factory executor at a9410f52410b5a388896aa906f9e4de955411146"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run by the remote factory executor at a9410f52410b5a388896aa906f9e4de955411146"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "sourceSha256": "9fdd465282efc1790eb837278cf0a8508d6ba2a7ff62f3a605cfa8b418b1a39b"
+    },
+    {
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398"
+    },
+    {
+      "sourceId": "flemish-materials-decree-2011-codex-2026-12-24",
+      "sourceSha256": "7a434fcc4d3b783d0548d8f72646bc6c9de4c78d1bdad568dcef939bbba3a752"
+    },
+    {
+      "sourceId": "flemish-materials-decree-amendment-2026-11-13",
+      "sourceSha256": "c13c44004175a40ebbe6f5792a1519c42cf32747e41bb37ef6cf5423e4e0e456"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    },
+    {
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9"
+    },
+    {
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8"
+    },
+    {
+      "sourceId": "wage-seizure-amounts-royal-decree-2026-12-09",
+      "sourceSha256": "b0e537671bb055de98c4cf007182ebb08da295a1ffabffe5899d0fb228c55cf4"
+    }
+  ],
+  "notes": "While checking the SPLIT_FROM target lk-a2a114e3-a0bc-4a78-bc64-ae9740ef35fc, the reviewer saw its lifecycle reason, which says why that older compound record was split. It holds no conclusion on the digests reviewed here."
+}

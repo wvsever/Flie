@@ -12,19 +12,48 @@
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The joint liability is not applied where the withholding and payment were correctly made at each payment to a co-contractor that had tax or non-tax debts at the moment of that payment (Recovery Code art. 55 § 4).",
+      "evidenceIds": ["e9"]
+    },
+    {
+      "text": "The tax joint liability of the principal or contractor does not apply where the social joint liability of art. 30bis § 3 or art. 30ter § 2 of the Act of 27 June 1969 has already been applied to the same principal or contractor (Recovery Code art. 54 § 7).",
+      "evidenceIds": ["e10"]
+    },
+    {
+      "text": "Recovery Code arts. 54 and 55 (joint liability and withholding, and so the fine for not paying over) do not apply to a principal who is a natural person, to the extent that this person has the works carried out purely for private purposes (Recovery Code art. 58).",
+      "evidenceIds": ["e11"]
+    },
+    {
+      "text": "Sums under a correctly observed instalment plan, and debts in the suspension during the suspension period of a judicial reorganisation (Code of Economic Law, book XX, title V), do not count as debts for the joint liability and the withholding (Recovery Code art. 53, second paragraph).",
+      "evidenceIds": ["e12"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
       "text": "Fine = 2 x the amount that should have been withheld and paid.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Reduced fine (art. 210 of the royal decree implementing the ITC 1992, in force 1 January 2020): for at most three infringements the fine is reduced to one eighth (first), one quarter (second) or one half (third), on condition that the contractor engaged had no tax or non-tax debts when the contract was concluded and that, when the infringement is established, that contractor either no longer has such debts, or still has them and the party that did not pay over has, at the administration's request, made the required payment within the period it set and proof of the payment is submitted.",
+      "evidenceIds": ["e13", "e14", "e15"]
+    },
+    {
+      "text": "Joint liability capped at 35% of the total price of the works excl. VAT (Recovery Code art. 54 § 4).",
+      "evidenceIds": ["e16"]
+    },
+    {
+      "text": "Where the withholding and payment were not correctly made at each payment, any amounts paid over are deducted from the amount for which the principal or contractor is held jointly liable (Recovery Code art. 55 § 4, second paragraph).",
+      "evidenceIds": ["e17"]
     }
   ],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
     "FOD Financiën web page: administrative guidance, not law. The underlying law is arts. 53 to 55 of the Recovery Code (WMGI) of 13 April 2019, art. 393 of the Income Tax Code 1992 and the royal decree of 27 December 2007; read those texts, archived as recovery-code-art-53 to recovery-code-art-55, income-tax-code-art-393 (version 'inkomsten 2027') and royal-decree-2007-12-27.",
     "Cross-check 2026-12-08: income-tax-code-art-393 § 2 (p-356c3025394cc8e9456234bb, version 'inkomsten 2027') doubles the amount due where the art. 55 WMGI payments were not made and assesses it as an administrative fine on the offender, consistent with the page; recovery-code-art-54 § 4 and § 7 (p-f0ba965b5ddf336a82b0af03, p-2972ee5f2782dd611601d0cd) cap joint liability at 35 percent of the price excluding VAT and exclude it where social joint liability was already applied. Current force not certified.",
-    "Note (relabelled from 'Contradiction:' after the Fable review of 2026-12-08: this corrects an earlier note of this proposition and is not a conflict between sources): the first-pass note placed the reduced fine for first to third breaches in the royal decree of 20 December 2019. In the archive it is art. 210 of the royal decree executing the Income Tax Code 1992 (income-tax-decree-art-210, p-5517aa0011f42106a332a01e, in force 01.01.2020 under arts. 38 and 44 of the royal decree of 09.12.2019), which reduces the art. 393 fine to one eighth, one quarter or one half for a first, second or third breach if the contractor had no debts when the contract was concluded and either has none left or the payment was made on the administration's request. royal-decree-2019-12-20 contains no such reduction (its art. 11 is the separate recovery-code fine scale). The earlier version of art. 210 (for art. 404 WIB 92) is in royal-decree-2007-12-27 art. 27 (p-efce68638d8b2517ee5cf7e4, p-ffbb68dc8202299e1a1a0c14)."
+    "The reduction of the fine for a first to third breach is in art. 210 of the royal decree executing the Income Tax Code 1992 (income-tax-decree-art-210, p-5517aa0011f42106a332a01e, in force 1 January 2020 under arts. 38 and 44 of the royal decree of 9 December 2019), not in the royal decree of 20 December 2019: royal-decree-2019-12-20 contains no such reduction (its art. 11 is the separate recovery-code fine scale). The earlier version of art. 210 (for art. 404 WIB 92) is in royal-decree-2007-12-27 art. 27 (p-efce68638d8b2517ee5cf7e4, p-ffbb68dc8202299e1a1a0c14)."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
@@ -108,6 +137,96 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Inwerkingtreding: 09.03.2026"
+    },
+    {
+      "id": "e9",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-bb3b7b39b51fa15c5cb201df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de in de paragrafen 1 en 2 bedoelde inhouding en storting correct zijn uitgevoerd bij elke betaling van een deel of het geheel van de prijs van de werken aan een aannemer of onderaannemer die op het ogenblik van de betaling fiscale en niet-fiscale schulden heeft, wordt de in artikel 54, §§ 1 en 2, bedoelde hoofdelijke aansprakelijkheid niet toegepast."
+    },
+    {
+      "id": "e10",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-2972ee5f2782dd611601d0cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in dit artikel bedoelde hoofdelijke aansprakelijkheid in hoofde van de opdrachtgever of aannemer is niet van toepassing wanneer de in artikel 30bis, § 3, of in artikel 30ter, § 2, van de wet van 27 juni 1969 tot herziening van de besluitwet van 28 december 1944 betreffende de maatschappelijke zekerheid der arbeiders, bedoelde hoofdelijke aansprakelijkheid reeds is toegepast in hoofde van dezelfde opdrachtgever of aannemer."
+    },
+    {
+      "id": "e11",
+      "sourceId": "recovery-code-art-58",
+      "sourceSha256": "3e8a5765676ae5604429454adf35f422a7ae1832b315b017fac57d89522972c7",
+      "passageId": "p-54dfe4105857b24085801843",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 54 en 55 zijn niet van toepassing op de opdrachtgever-natuurlijke persoon in de mate dat hij voor louter privédoeleinden de in artikel 53, eerste lid, 1°, vermelde werken laat uitvoeren."
+    },
+    {
+      "id": "e12",
+      "sourceId": "recovery-code-art-53",
+      "sourceSha256": "205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20",
+      "passageId": "p-8bce7cf4f3abf43d13f95723",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De sommen waarvoor een correct nageleefd afbetalingsplan bestaat en de schulden in de opschorting tijdens de periode van opschorting die wordt bedoeld in het Wetboek van economisch recht, boek XX, titel V, met betrekking tot de gerechtelijke reorganisatie, worden niet beschouwd als schulden in de zin van de artikelen 54 tot 59."
+    },
+    {
+      "id": "e13",
+      "sourceId": "income-tax-decree-art-210",
+      "sourceSha256": "cd88e51dd4e807e462b75b20d5277cda581a94487eb8f38e62c8585ed5022668",
+      "passageId": "p-5517aa0011f42106a332a01e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor ten hoogste drie overtredingen, verminderd tot een achtste, een vierde of de helft van die boete naargelang het respectievelijk een eerste, een tweede of een derde overtreding betreft, op voorwaarde dat degene die de storting niet heeft verricht, een overeenkomst had afgesloten met een aannemer die op het ogenblik van het afsluiten ervan geen fiscale en niet-fiscale schulden had"
+    },
+    {
+      "id": "e14",
+      "sourceId": "income-tax-decree-art-210",
+      "sourceSha256": "cd88e51dd4e807e462b75b20d5277cda581a94487eb8f38e62c8585ed5022668",
+      "passageId": "p-5517aa0011f42106a332a01e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° ofwel, geen fiscale en niet-fiscale schulden meer heeft;\n2° ofwel, nog steeds fiscale en niet-fiscale schulden heeft en degene die de storting niet heeft verricht, op verzoek van de administratie alsnog de vereiste storting heeft uitgevoerd binnen de door haar opgelegde termijn en het bewijs van storting wordt overgelegd."
+    },
+    {
+      "id": "e15",
+      "sourceId": "income-tax-decree-art-210",
+      "sourceSha256": "cd88e51dd4e807e462b75b20d5277cda581a94487eb8f38e62c8585ed5022668",
+      "passageId": "p-5517aa0011f42106a332a01e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 210 treedt in werking op 01.01.2020"
+    },
+    {
+      "id": "e16",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-f0ba965b5ddf336a82b0af03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De hoofdelijke aansprakelijkheid wordt beperkt tot 35 percent van de totale prijs van de werken toevertrouwd aan de aannemer of onderaannemer, exclusief belasting over de toegevoegde waarde."
+    },
+    {
+      "id": "e17",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-bb3b7b39b51fa15c5cb201df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden bij de toepassing van de in artikel 54, §§ 1 en 2, bedoelde hoofdelijke aansprakelijkheid de eventueel gestorte bedragen in mindering gebracht van het bedrag waarvoor de opdrachtgever of de aannemer aansprakelijk wordt gesteld."
     }
   ],
   "secondOpinions": [

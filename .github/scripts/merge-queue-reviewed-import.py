@@ -218,6 +218,32 @@ def verify_tree(store, original_base, prepared_tree, current_base, head, patch, 
     require(rebuilt == prepared_tree, "PREPARED_TREE_REPLAY_MISMATCH")
 
 
+def overwritten_paths(store, original_base, prepared_tree, current_base):
+    """Files of the prepared patch that main changed since the preparation.
+
+    verify_tree compares old and new blob identities, so one such file makes the
+    proof fail on every later main, however often the branch is synchronized.
+    """
+    for sha in (original_base, current_base):
+        store.ensure(sha)
+    prepared = {c["filename"] for c in store.diff(original_base, prepared_tree)}
+    return sorted(prepared & {c["filename"] for c in store.diff(original_base, current_base)})
+
+
+def superseded(pr, base, repo):
+    """Negative-only: a non-empty result means the import needs a fresh preparation."""
+    _, _, original, tree, _ = bindings(pr, repo)
+    head = pr["head"]["sha"]
+    require(SHA.fullmatch(base) and SHA.fullmatch(head), "INVALID_LIVE_HEAD_OR_BASE")
+    # Main's own changes since the preparation can exceed the patch's file limit.
+    store = _git.GitStore("https://github.com/" + repo + ".git", os.environ.get("GH_TOKEN", ""))
+    try:
+        store.ensure(head)  # the prepared tree is reachable only from the import branch
+        return overwritten_paths(store, original, tree, base)
+    finally:
+        store.close()
+
+
 def verify(pr, base, repo, api, read_file):
     """Return only after immutable artifact, current review and exact tree checks."""
     run_id, artifact_id, original, tree, patch_hash = bindings(pr, repo)
