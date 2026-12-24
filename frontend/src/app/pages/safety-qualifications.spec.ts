@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import type { SafetyProfile, SafetyQualification } from '../api/models';
+import type { SafetyProfile } from '../api/models';
 import { SafetyQualifications } from './safety-qualifications';
 
 // BC8, ADR 0039 amendment of 24 December 2026: ask about an earlier VCA certificate.

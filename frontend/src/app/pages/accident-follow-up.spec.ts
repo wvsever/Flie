@@ -4,7 +4,6 @@ import { TestBed } from '@angular/core/testing';
 import { settle } from '../testing/settle';
 import { AccidentFollowUp } from './accident-follow-up';
 import { reportBy, steps, type Answers } from './accident-follow-up-rules';
-import type { Accident } from './accident-rules';
 
 const answers = (over: Partial<Answers>): Answers => ({
   outcome: 'unknown',

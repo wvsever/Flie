@@ -8,7 +8,7 @@ BC10 asks for the difference between the estimate and the cost of a job. Flie ho
 
 ## Decision
 
-- **A page per project, Estimate and costs**, for administrators only, linked from **Sites**. `GET /projects/{id}/costs` reads what is already stored and saves nothing.
+- **A page per project, Estimate and cost**, for administrators only, linked from **Sites**. `GET /projects/{id}/costs` reads what is already stored and saves nothing.
 - **Bought work and goods:** the cost of material, machines and other lines on the accepted quotation, beside supplier invoices less credit notes, without VAT, and approved receipts, with VAT because a receipt holds only its total.
 - **Hours:** the hours on the quotation beside the approved hours of the project. They are never turned into money or added to the other sum.
 - **What is missing is said:** quotation lines without a cost price, orders that have no invoice yet, and hours that cover only a part of the project.
