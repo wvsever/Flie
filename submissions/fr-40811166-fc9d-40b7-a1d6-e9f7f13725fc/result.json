@@ -1,0 +1,916 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cc96b9333ff3ec38534b08cf",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr21"
+  },
+  "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "startedAt": "2026-12-24T07:41:25Z",
+  "completedAt": "2026-12-24T07:48:06Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ],
+  "assigned": [
+    "lk-32c18857-231a-4149-8575-134ddd38cf55",
+    "lk-52f0c7f1-9955-4fc7-9b24-14893652ffce",
+    "lk-a00997ff-28e0-4cff-b644-b4ecff1ecf10",
+    "lk-a68ef47a-b686-4444-8550-3d3484e6b414",
+    "lk-b397b9ff-85b6-4a1e-ac1e-5ce9c88a558f",
+    "lk-d8333f01-10dd-4800-859e-9ecf77fd8965"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-32c18857-231a-4149-8575-134ddd38cf55",
+      "inputSha256": "2112359626ce925726bfc97f28a4ecaba62e660f8af5c64c90b9607565daef72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "No start date is recorded, while the quoted version of Art. 11.2.27 starts on 15 September 2022 and the sibling lk-a00997ff records that date. The version start is backed by arts. 71 and 95 of the decree of 2 September 2022 (p-f194f58342c6316a88d3aed0, p-d4e0a5aac38050c91ea89027). The eligibility sentence itself was not touched by that amendment and may be older.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "At the next edit, add applicationFrom 2022-09-15 with a note that the sentence may have applied earlier.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9c2c16004c48336cd251d0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f31a7d404c83790e195858ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13178f1dc933d56b5c16d326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2177b6017a1ad215767bc56c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32fd83054b57e561b74ae892",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f194f58342c6316a88d3aed0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4e0a5aac38050c91ea89027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 11 December 2020 (inserted Art. 11.2.27): not archived; the paragraph count in the limitations stays an inference.",
+        "Texts of individual ministerial calls: not archived; they may set further conditions."
+      ],
+      "attestation": {
+        "propositionSha256": "2112359626ce925726bfc97f28a4ecaba62e660f8af5c64c90b9607565daef72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heritage premium for works on protected property in the Flemish Region; relevant to contractors working for applicants.",
+        "blind": true
+      },
+      "notes": "Read Art. 11.2.27 to 11.2.27/5, 11.2.1 and 11.2.5. No exception to the entirety limit found. The undefined term is stated as open. Negative scenario checked: a building of which only the facade is protected."
+    },
+    {
+      "propositionId": "lk-52f0c7f1-9955-4fc7-9b24-14893652ffce",
+      "inputSha256": "c09df34909f746d44076ccd5cd49dc8618c41209f80549271d9e074317251899",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The text says that annex 5.53.1 does not mention art. 6.9.1.2. Only chapter 4 (geotechnical borings) does not: chapter 3, point 3, of the same annex (p-ca45f1679cce85ee627f1080) opens with 'In toepassing van het derde lid van artikel 5.55.1.2 of artikel 6.9.1.2'. The conclusion (relaxation UNKNOWN, no exemption recorded) stays right. The explanatory note of the decree of 21 June 2024, item 19 (p-b997187759be32c0c3ef7601), says of borings left out of rubric 55 that they must meet part 6 and quotes art. 6.9.1.2; that is explanation, not law, and points against a relaxation.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e12",
+            "e13"
+          ],
+          "proposedCorrection": "Write 'Chapter 4 does not mention art. 6.9.1.2' and, if wanted, add the explanatory note as context, marked as non-binding.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The recorded start, 3 November 2026, is that of the archived classification list, not of the rule: arts. 6.9.0.1 and 6.9.1.2 are printed as versions from 5 March 2010. The note and the timing field say so, so the record does not mislead a reader, but a date filter would hide the rule for boreholes made between 5 March 2010 and 2 November 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e10"
+          ],
+          "proposedCorrection": "At the next edit, consider dating the rule from 5 March 2010 and keeping the list version as the limit of the classification details only.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50a3b23eef18fac2d3379951",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779b8663826b4b9250478780",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71769b721271d454f9ad3a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e9f070588e63ce582bb01d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c910dfb8b0af24acb6d6dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96cb2d17fb4f01d4038edd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f2dad5a17e923d03003cb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c887dee5735b115249c84479",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b997187759be32c0c3ef7601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e19cba0d7f931436365862de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa81c5811fd8937d09cff552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a15af5fcf4fa4526fc3c950e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78b9ad7a954c5872a2832695",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 20 November 2009 (inserted chapter 6.9): not archived; transitional rules for older boreholes stay UNKNOWN.",
+        "Annex 5.53.1, parts 1 and 2 (Gazette 27 January 2009 PDFs): not compared in this review.",
+        "Map of annex 2quinquies (depth criterion): not read; the record states no depth value."
+      ],
+      "attestation": {
+        "propositionSha256": "c09df34909f746d44076ccd5cd49dc8618c41209f80549271d9e074317251899",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Drilling and dewatering on Flemish construction sites; the record limits itself to non-classified extractions and borings.",
+        "blind": true
+      },
+      "notes": "One rule, stated fully. Alternatives (plugs or cementing) correct. Rubric 53 and 55.1 limits checked against the versions of 3 November 2026 and 26 September 2027. Consistent with its two siblings. Negative scenario: a classified boring falls under art. 5.55.1.2."
+    },
+    {
+      "propositionId": "lk-a00997ff-28e0-4cff-b644-b4ecff1ecf10",
+      "inputSha256": "f0eabb0ff200aa7770b300b582fa0198c8e61c6c2ebbe7aa6c7d8e139165b64c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The start date rests only on the publisher version. Art. 95 of the decree of 2 September 2022 (p-d4e0a5aac38050c91ea89027) says that art. 71, which added the works contributing to the aim of the call, has effect from 15 September 2022. It confirms the date.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "At the next edit, cite art. 95 as evidence for the date.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9c2c16004c48336cd251d0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f31a7d404c83790e195858ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13178f1dc933d56b5c16d326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2177b6017a1ad215767bc56c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32fd83054b57e561b74ae892",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f194f58342c6316a88d3aed0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4e0a5aac38050c91ea89027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 11 December 2020 (inserted Art. 11.2.27): not archived; the paragraph count in the limitations stays an inference.",
+        "Texts of individual ministerial calls: not archived; they may set further conditions."
+      ],
+      "attestation": {
+        "propositionSha256": "f0eabb0ff200aa7770b300b582fa0198c8e61c6c2ebbe7aa6c7d8e139165b64c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heritage premium for works on protected property in the Flemish Region; relevant to contractors working for applicants.",
+        "blind": true
+      },
+      "notes": "Quote, both conditions and the derogation target (Art. 11.2.1, first paragraph) match. No transitional rule for calls in arts. 84 to 95 of the decree of 2 September 2022; the decree of 3 April 2026 (art. 30) concerns project subsidies, not this premium. Negative scenario: the call does not provide for energy-saving measures."
+    },
+    {
+      "propositionId": "lk-a68ef47a-b686-4444-8550-3d3484e6b414",
+      "inputSha256": "88c26bfb21da80afb03829c9751887debc8b54c588d53e0e78b808075895959e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The text says that annex 5.53.1 does not mention art. 6.9.1.2. Only chapter 4 (geotechnical borings) does not: chapter 3, point 3, of the same annex (p-ca45f1679cce85ee627f1080) opens with 'In toepassing van het derde lid van artikel 5.55.1.2 of artikel 6.9.1.2'. The conclusion (relaxation UNKNOWN, no exemption recorded) stays right. The explanatory note of the decree of 21 June 2024, item 19 (p-b997187759be32c0c3ef7601), says of borings left out of rubric 55 that they must meet part 6 and quotes art. 6.9.1.2; that is explanation, not law, and points against a relaxation.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e12"
+          ],
+          "proposedCorrection": "Write 'Chapter 4 does not mention art. 6.9.1.2' and, if wanted, add the explanatory note as context, marked as non-binding.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The recorded start, 3 November 2026, is that of the archived classification list, not of the rule: arts. 6.9.0.1 and 6.9.1.2 are printed as versions from 5 March 2010. The note and the timing field say so, so the record does not mislead a reader, but a date filter would hide the rule for boreholes made between 5 March 2010 and 2 November 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e10"
+          ],
+          "proposedCorrection": "At the next edit, consider dating the rule from 5 March 2010 and keeping the list version as the limit of the classification details only.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50a3b23eef18fac2d3379951",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779b8663826b4b9250478780",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71769b721271d454f9ad3a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e9f070588e63ce582bb01d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c910dfb8b0af24acb6d6dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96cb2d17fb4f01d4038edd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f2dad5a17e923d03003cb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b997187759be32c0c3ef7601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e19cba0d7f931436365862de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa81c5811fd8937d09cff552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a15af5fcf4fa4526fc3c950e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78b9ad7a954c5872a2832695",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 20 November 2009 (inserted chapter 6.9): not archived; transitional rules for older boreholes stay UNKNOWN.",
+        "Annex 5.53.1, parts 1 and 2 (Gazette 27 January 2009 PDFs): not compared in this review.",
+        "Map of annex 2quinquies (depth criterion): not read; the record states no depth value."
+      ],
+      "attestation": {
+        "propositionSha256": "88c26bfb21da80afb03829c9751887debc8b54c588d53e0e78b808075895959e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Drilling and dewatering on Flemish construction sites; the record limits itself to non-classified extractions and borings.",
+        "blind": true
+      },
+      "notes": "One rule, stated fully. Rubric 53 and 55.1 limits checked against both list versions. Consistent with its two siblings. Negative scenario: a classified extraction falls under art. 5.53.2.1."
+    },
+    {
+      "propositionId": "lk-b397b9ff-85b6-4a1e-ac1e-5ce9c88a558f",
+      "inputSha256": "081fe27eaf9568c7e74ff6fa877673e6a1d7c7f07580950474150fe9bf08fcc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The recorded start, 3 November 2026, is that of the archived classification list, not of the rule: arts. 6.9.0.1 and 6.9.1.2 are printed as versions from 5 March 2010. The note and the timing field say so, so the record does not mislead a reader, but a date filter would hide the rule for boreholes made between 5 March 2010 and 2 November 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e3",
+            "e10"
+          ],
+          "proposedCorrection": "At the next edit, consider dating the rule from 5 March 2010 and keeping the list version as the limit of the classification details only.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50a3b23eef18fac2d3379951",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dbddf4eef21b1827f6c1d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6834de3be56f462fcd8ba52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779b8663826b4b9250478780",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc0aeceae4d5d3fa56e8cda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71769b721271d454f9ad3a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28087a67bb3a6c2f77d3d958",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e9f070588e63ce582bb01d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c910dfb8b0af24acb6d6dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96cb2d17fb4f01d4038edd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f2dad5a17e923d03003cb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b997187759be32c0c3ef7601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e19cba0d7f931436365862de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa81c5811fd8937d09cff552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c67e0db8ea46bb7d9310854e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a15af5fcf4fa4526fc3c950e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78b9ad7a954c5872a2832695",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree of 20 November 2009 (inserted chapter 6.9): not archived; transitional rules for older boreholes stay UNKNOWN.",
+        "Annex 5.53.1, parts 1 and 2 (Gazette 27 January 2009 PDFs): not compared in this review.",
+        "Map of annex 2quinquies (depth criterion): not read; the record states no depth value."
+      ],
+      "attestation": {
+        "propositionSha256": "081fe27eaf9568c7e74ff6fa877673e6a1d7c7f07580950474150fe9bf08fcc2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Drilling and dewatering on Flemish construction sites; the record limits itself to non-classified extractions and borings.",
+        "blind": true
+      },
+      "notes": "One rule, stated fully; both routes (several filters, annular space) kept. Rubric limits checked against both list versions. Consistent with its two siblings. Negative scenario: a borehole in one aquifer connects nothing."
+    },
+    {
+      "propositionId": "lk-d8333f01-10dd-4800-859e-9ecf77fd8965",
+      "inputSha256": "fadb8c33c607688ad667576cdf4cf0770438a49fab0840e6cad1306bd921c4ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "The record uses 'building unit' without its definition. Art. 1.1.1, § 2, 44°/1, of the Energiebesluit defines gebouweenheid as the smallest unit within a building that is suitable for living, business or recreation (or is a common part), has its own lockable access from the public road, a yard or a shared circulation space, and is functionally independent. This decides whether a right on only part of a building concerns a building unit.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e14",
+            "e16"
+          ],
+          "proposedCorrection": "Add the definition of art. 1.1.1, § 2, 44°/1, to the unit condition (the version from 1 January 2027 has the same wording).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b543eb2f4ecf0c07a452cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91b17d295c00e22315f4461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0488577c61ea1a0f542c1836",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial determination under art. 9.2.10/1 of the Energiebesluit: none found in the archive; the effect on art. 9.2.8/1 stays UNKNOWN.",
+        "Belgian Official Gazette texts of the amending decrees of 2023: not compared; version dates rest on the publisher."
+      ],
+      "attestation": {
+        "propositionSha256": "fadb8c33c607688ad667576cdf4cf0770438a49fab0840e6cad1306bd921c4ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction or development company that owns non-residential property in the Flemish Region and grants or transfers a building right or long lease.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.8/1 § 1, arts. 9.2.10, 9.2.10/0, 9.2.10/1, 9.2.6, 9.2.7/1 to 9.2.7/4 and the definitions read; quoted definitions are repeated in the version from 1 January 2027 (1552302). The decree of 29 May 2026 does not amend art. 9.2.8/1. Open points (small-unit certificate, art. 9.2.10/1, holder of a right who transfers it) are rightly left UNKNOWN. Negative scenario: a declaratory authentic deed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.6,
+      "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.0,
+      "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+    }
+  ]
+}
