@@ -144,11 +144,12 @@ export class D1AbsenceRequestStore implements AbsenceRequestStore {
 
   async shiftsOf(workerIds: readonly string[], from: string, to: string): Promise<PlannedShift[]> {
     if (workerIds.length === 0) return [];
+    // No LIMIT: a cut would drop the newest shifts, and their clashes with a request, unseen.
     const rows = await this.db
       .prepare(
         `SELECT * FROM shifts WHERE shift_date BETWEEN ?1 AND ?2
            AND worker_id IN (SELECT value FROM json_each(?3))
-         ORDER BY shift_date, starts_at LIMIT 2000`,
+         ORDER BY shift_date, starts_at`,
       )
       .bind(from, to, JSON.stringify(workerIds))
       .all<ShiftRow>();

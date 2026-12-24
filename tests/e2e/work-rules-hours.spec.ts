@@ -25,6 +25,8 @@ test('an administrator records the work rules’ hours and the plan checks again
   await expect(form.getByLabel('Saturday')).not.toBeChecked();
   await form.getByLabel('Earliest start').fill('06:00');
   await form.getByLabel('Latest end').fill('19:00');
+  await form.getByText('Days with other hours').click();
+  await form.getByLabel('Friday: end').fill('13:00');
   await form.getByLabel('Maximum hours a day (optional)').fill('9');
   await form.getByLabel('Maximum hours a week (optional)').fill('45');
   await form.getByLabel('Where the work rules are kept (optional)').fill(kept);
@@ -33,7 +35,9 @@ test('an administrator records the work rules’ hours and the plan checks again
 
   const list = page.getByRole('region', { name: 'Hours from a date' });
   const row = list.getByRole('listitem').filter({ hasText: kept });
-  await expect(row).toContainText('06:00–19:00 · at most 9 h a day · at most 45 h a week');
+  await expect(row).toContainText(
+    '06:00–19:00 · Friday 06:00–13:00 · at most 9 h a day · at most 45 h a week',
+  );
   await expectNoAxeViolations(page);
 
   // The plan shows its section for this week, with the reminder about the 1960 Act; it blocks

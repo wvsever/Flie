@@ -27,6 +27,7 @@ test.afterAll(async ({ browser }) => {
         surface: null,
         annexV: null,
         riskActivities: null,
+        riskActivityDays: null,
         workingDays: null,
         peakWorkers: null,
         manDays: null,
@@ -66,6 +67,19 @@ test('the office records the facts, sees the notice days and the coordinator, an
   await expect(card).toContainText('post a copy on site by 10 Jan 2027');
   await expect(card).toContainText('so before 20 Jan 2027');
   await expect(card).toContainText('art. 4decies');
+  // The activity's own days: advised still, with a line on the two readings of art. 45, 1°.
+  await card.getByLabel(/^Planned working days: Risk of burial/).fill('4');
+  await card.getByRole('button', { name: 'Save' }).click();
+  await expect(card.getByText('take 4 working days together')).toBeVisible();
+  await expect(card).toContainText('Send it by 5 Jan 2027');
+  // ADR 0046 amendment on annex II: the notice's items for the office to copy.
+  await card.getByRole('button', { name: 'Show the data for the prior notice' }).click();
+  const annex = card.locator('[data-annex] li');
+  await expect(annex).toHaveCount(12);
+  await expect(annex.filter({ hasText: 'Expected duration' })).toContainText('8 working days');
+  await expect(annex.filter({ hasText: 'Nature of the construction' })).toContainText(
+    'Not known in Flie',
+  );
   await expectNoAxeViolations(page);
 
   await card.getByLabel('Prior notice sent on').fill('2027-01-04');
@@ -95,6 +109,7 @@ test('the supervisor reads the facts and the advice without a form; a worker see
   await expect(card).toContainText('reference SYNTH-NOTICE-E2E');
   await expect(card).toContainText('Coordinator to contact on site: Kim Roofer (demo, no login).');
   await expect(card.getByRole('button', { name: 'Save' })).toHaveCount(0);
+  await expect(card.getByRole('button', { name: /data for the prior notice/ })).toHaveCount(0);
 
   const context = await browser.newContext();
   const worker = await context.newPage();
