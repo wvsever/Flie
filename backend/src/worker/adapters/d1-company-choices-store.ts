@@ -72,6 +72,9 @@ interface Row {
   federal_asbestos: number;
   federal_electrical_check: number;
   regional_brussels_waste: number;
+  regional_flemish_waste: number;
+  regional_walloon_waste: number;
+  regional_finds: number;
   regional_energy_papers: number;
   regional_rules_changed_at: string | null;
   regional_rules_by: string | null;
@@ -157,7 +160,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.mobility_count, c.mobility_count_changed_at, u10.display_name AS mobility_count_by,
            c.regional_dust, c.regional_dewatering, c.regional_walloon_soil,
            c.regional_brussels_soil, c.regional_flemish_soil, c.regional_flemish_crusher,
-           c.regional_gas_proof, c.federal_asbestos, c.federal_electrical_check, c.regional_brussels_waste,
+           c.regional_gas_proof, c.federal_asbestos, c.federal_electrical_check, c.regional_brussels_waste, c.regional_flemish_waste, c.regional_walloon_waste, c.regional_finds,
            c.regional_energy_papers,
            c.regional_rules_changed_at,
            u11.display_name AS regional_rules_by,
@@ -248,6 +251,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       federalAsbestos: row.federal_asbestos === 1,
       federalElectricalCheck: row.federal_electrical_check === 1,
       regionalBrusselsWaste: row.regional_brussels_waste === 1,
+      regionalFlemishWaste: row.regional_flemish_waste === 1,
+      regionalWalloonWaste: row.regional_walloon_waste === 1,
+      regionalFinds: row.regional_finds === 1,
       regionalEnergyPapers: row.regional_energy_papers === 1,
       chainCheck: row.chain_check === 1,
       changes: {
@@ -324,6 +330,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.federalAsbestos ? 1 : 0,
       values.federalElectricalCheck ? 1 : 0,
       values.regionalBrusselsWaste ? 1 : 0,
+      values.regionalFlemishWaste ? 1 : 0,
+      values.regionalWalloonWaste ? 1 : 0,
+      values.regionalFinds ? 1 : 0,
       values.regionalEnergyPapers ? 1 : 0,
       values.chainCheck ? 1 : 0,
       values.weatherAbsences ? 1 : 0,
@@ -346,9 +355,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  equipment_register, accident_log, accident_years, weather_list_activity,
                  worker_deliveries, limosa_seen, worker_vehicle_papers, regional_walloon_soil,
                  regional_brussels_soil, regional_flemish_soil, regional_flemish_crusher,
-                 regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_energy_papers, chain_check, weather_absences, version,
+                 regional_gas_proof, federal_asbestos, federal_electrical_check, regional_brussels_waste, regional_flemish_waste, regional_walloon_waste, regional_finds, regional_energy_papers, chain_check, weather_absences, version,
                  updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
@@ -367,7 +376,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                  worker_deliveries = ?, limosa_seen = ?, worker_vehicle_papers = ?,
                  regional_walloon_soil = ?, regional_brussels_soil = ?,
                  regional_flemish_soil = ?, regional_flemish_crusher = ?,
-                 regional_gas_proof = ?, federal_asbestos = ?, federal_electrical_check = ?, regional_brussels_waste = ?, regional_energy_papers = ?,
+                 regional_gas_proof = ?, federal_asbestos = ?, federal_electrical_check = ?, regional_brussels_waste = ?, regional_flemish_waste = ?, regional_walloon_waste = ?, regional_finds = ?, regional_energy_papers = ?,
                  chain_check = ?,
                  weather_absences = ?,
                  version = version + 1, updated_at = ?
@@ -395,7 +404,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
                'regionalWalloonSoil', ?, 'regionalBrusselsSoil', ?,
                'regionalFlemishSoil', ?, 'regionalFlemishCrusher', ?,
                'regionalGasProof', ?, 'federalAsbestos', ?,
-               'federalElectricalCheck', ?, 'regionalBrusselsWaste', ?,
+               'federalElectricalCheck', ?, 'regionalBrusselsWaste', ?, 'regionalFlemishWaste', ?, 'regionalWalloonWaste', ?, 'regionalFinds', ?,
                'regionalEnergyPapers', ?,
                'chainCheck', ?, 'weatherAbsences', ?)
            WHERE changes() = 1`,

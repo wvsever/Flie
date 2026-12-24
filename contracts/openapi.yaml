@@ -7421,6 +7421,9 @@ paths:
                               flemish-soil,
                               flemish-crusher,
                               brussels-waste,
+                              flemish-waste,
+                              walloon-waste,
+                              finds,
                               asbestos,
                             ],
                         },
@@ -8406,7 +8409,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8471,6 +8474,9 @@ paths:
                 federalAsbestos: { type: boolean }
                 federalElectricalCheck: { type: boolean }
                 regionalBrusselsWaste: { type: boolean }
+                regionalFlemishWaste: { type: boolean }
+                regionalWalloonWaste: { type: boolean }
+                regionalFinds: { type: boolean }
                 regionalEnergyPapers: { type: boolean }
                 chainCheck: { type: boolean }
                 version: { type: integer, minimum: 0 }
@@ -12464,6 +12470,9 @@ components:
           federalAsbestos,
           federalElectricalCheck,
           regionalBrusselsWaste,
+          regionalFlemishWaste,
+          regionalWalloonWaste,
+          regionalFinds,
           regionalEnergyPapers,
           chainCheck,
           changes,
@@ -12599,6 +12608,15 @@ components:
         regionalEnergyPapers:
           type: boolean
           description: Whether a project's certificates show, per region, the papers for the energy performance declaration (BC40); off by default.
+        regionalFinds:
+          type: boolean
+          description: Whether a site with a recorded region shows what that region asks after an archaeological find (BC39); off by default.
+        regionalFlemishWaste:
+          type: boolean
+          description: Whether a Flemish site shows the Flemish rules on construction waste (BC39); off by default.
+        regionalWalloonWaste:
+          type: boolean
+          description: Whether a Walloon site shows the Walloon rules on construction waste (BC39); off by default.
         regionalBrusselsWaste:
           type: boolean
           description: Whether sites in Brussels show the rules on sorting, carrying and tracing construction waste (BC39); off by default.

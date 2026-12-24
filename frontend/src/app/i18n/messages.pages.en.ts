@@ -3682,6 +3682,86 @@ export const pagesEn = {
     'Keep the documents in your waste register at your place of business, for at least five years (ordinance, art. 45, § 3).',
   'siteWaste.source':
     'Brussels government decree of 1 December 2016 (Brudalex) and waste ordinance of 14 June 2012, read in the text saved for Flie. A selection: excavated soil and recycled aggregates have their own rules, and the rules on asbestos waste are not included. Not validated by a specialist.',
+  'siteWaste.flanders.title': 'Construction waste (Flanders)',
+  'siteWaste.flanders.sort':
+    'Keep each kind of waste apart, among others rubble, wood, metal, glass, aerated concrete, plasterboard, hard plastics and films, and always hazardous waste and anything with asbestos or suspected of it. From 1 January 2027 also glass wool, rock wool and bituminous roofing.',
+  'siteWaste.flanders.mixed':
+    'One container for mixed construction waste is allowed only for dry, non-hazardous waste straight from the site, never with asbestos, and only if one of these holds: the connected space for containers is 40 m² at most, the whole site gives less than 40 m³ of mixed construction waste, or the safety coordinator has stated with reasons why it cannot come free separately.',
+  'siteWaste.flanders.refused':
+    'The collector looks into the mixed container before loading. Hazardous waste, electrical equipment or asbestos in it means that the container is refused and you take those out.',
+  'siteWaste.flanders.form':
+    'Waste travels with an identification form, digital since 2023, also when you carry your own waste.',
+  'siteWaste.flanders.own':
+    'No form is needed when a small contractor with fewer than ten workers takes its own waste to a collection point, or for waste from maintenance at a customer’s place. Still ask for the receipt.',
+  'siteWaste.flanders.responsible':
+    'The contractor for the works is responsible for collecting the waste separately and having it removed correctly.',
+  'siteWaste.flanders.plan':
+    'Have a waste management and demolition plan ready before the start of works that need an environmental permit, above 1,000 m³ for non-residential buildings or 5,000 m³ for mainly residential ones, except single-family houses. For demolition, renovation or dismantling in infrastructure works, and maintenance of infrastructure, the limit is 250 m³.',
+  'siteWaste.flanders.demolition':
+    'For demolition, renovation or dismantling above those limits: before handover, send the demolition management organisation the receipts for hazardous and possibly contaminated waste, and give the permit holder the demolition certificate.',
+  'siteWaste.flanders.receipt':
+    'Get a receipt for each handover of waste, and be able to show it for at least five years.',
+  'siteWaste.flanders.register':
+    'Keep a register of the waste you produce and bring it up to date at least every month. A collection of identification forms can serve, completed with the removals that needed none.',
+  'siteWaste.flanders.source':
+    'VLAREMA (Flemish government decree of 17 February 2012) and Materials Decree of 23 December 2011, read in the text saved for Flie. A selection: excavated soil and the asbestos inventory have their own rules. Not validated by a specialist.',
+  'siteWaste.wallonia.title': 'Construction waste (Wallonia)',
+  'siteWaste.wallonia.sort':
+    'Sort the waste as the rules in force require. Flie has not read the detailed list of what to keep apart: ask the office or the collector.',
+  'siteWaste.wallonia.hazardous':
+    'Never mix hazardous waste with anything else, not even with another kind of hazardous waste, unless a permit allows it. It leaves with a traceability document.',
+  'siteWaste.wallonia.abandon':
+    'Leave no waste behind and take it only to places meant or authorised for it.',
+  'siteWaste.wallonia.storage':
+    'Where the unsorted waste stored on site is a classified activity (heading 45.92.01): keep it in marked areas, burn nothing, keep waste other than inert waste in a container or otherwise from polluting soil and water, have a full container removed within two working days, and store inert waste neatly.',
+  'siteWaste.wallonia.handover':
+    'Hand the waste to a collector, dealer or facility that has the approval, registration or permit for it, unless you treat it yourself.',
+  'siteWaste.wallonia.own':
+    'You may carry your own hazardous waste without approval as a carrier up to 250 kg a month, to a collector or facility authorised for it.',
+  'siteWaste.wallonia.register': 'Whoever produces hazardous waste keeps a waste register.',
+  'siteWaste.wallonia.classified':
+    'For that classified storage: a readable sign at the entrance, a named person in charge, a work plan, and a register or the collected receipts, kept until at least three years after the site ends.',
+  'siteWaste.wallonia.source':
+    'Walloon decree of 9 March 2023 on waste and Walloon government decree of 27 May 2004 on storage on site (unofficial consolidated text), read in the text saved for Flie. A selection: from which amount storage is classified, and the detailed sorting rules, were not read. Not validated by a specialist.',
+  'siteFinds.jump': 'Archaeological finds',
+  'siteFinds.stop':
+    'Found something in the ground that may be archaeological, such as an old wall, a grave, pottery or coins? Stop at that spot and tell your supervisor at once. This advice and these examples are Flie’s; the lines below come from the text.',
+  'siteFinds.office': 'What it can mean for the works',
+  'siteFinds.flanders.title': 'Archaeological finds (Flanders)',
+  'siteFinds.flanders.leave':
+    'Leave the find and the ground around it unchanged, protect them from damage, and keep them accessible for the Flemish heritage agency.',
+  'siteFinds.flanders.report':
+    'Whoever finds something they know, or should reasonably suspect, to have archaeological value reports it to the agency within three days.',
+  'siteFinds.flanders.period':
+    'This lasts until the tenth day after the report. The agency can shorten or extend the period. Once it has passed, the duty to preserve the reported find ends.',
+  'siteFinds.flanders.compensation':
+    'If the agency extends the ten days, the owner or user of the land can claim compensation for proven damage from the 31st day after the report, but not if they did not follow these duties.',
+  'siteFinds.flanders.source':
+    'Immovable Heritage Decree of 12 July 2013 and, for the compensation, the Flemish government decree of 16 May 2014, read in the text saved for Flie. A selection: archaeological research required before a permit is not included. Not validated by a specialist.',
+  'siteFinds.brussels.title': 'Archaeological finds (Brussels)',
+  'siteFinds.brussels.leave':
+    'Leave the find and the place where it was found as they are, protect them from damage, and keep them accessible for the Region.',
+  'siteFinds.brussels.report':
+    'Whoever makes the find reports it within three days to the owner of the site and to the Region, and also to the permit holder when the works are carried out under an urban planning or subdivision permit.',
+  'siteFinds.brussels.period':
+    'The Region has at most twenty-one working days from the report to examine and excavate. That period can be suspended, and the government can extend it for finds of exceptional value.',
+  'siteFinds.brussels.permit':
+    'A permit whose works could destroy the find wholly or partly is suspended during those periods. It lapses if the site is listed or protected.',
+  'siteFinds.brussels.source':
+    'Brussels Planning Code (CoBAT), read in the text saved for Flie. A selection. Not validated by a specialist.',
+  'siteFinds.wallonia.title': 'Archaeological finds (Wallonia)',
+  'siteFinds.wallonia.leave':
+    'Leave the find and the area around it as they are, protect them from damage, and keep them accessible for a visit by the heritage service.',
+  'siteFinds.wallonia.report':
+    'Whoever makes the find reports it within three working days to the municipality where it was made and to the service the Walloon government designated.',
+  'siteFinds.wallonia.period':
+    'This lasts until the fifteenth day after the service received the report. The service can shorten or renew the period.',
+  'siteFinds.wallonia.permit':
+    'For a find while a permit is being carried out, the government can suspend the permit for at most sixty days, not counting bad-weather days, or withdraw it.',
+  'siteFinds.wallonia.compensation':
+    'The Region compensates some proven damage, for example from a suspended permit. None is due if the owner and the contractor did not report the find.',
+  'siteFinds.wallonia.source':
+    'Walloon Heritage Code of 28 September 2023, read in the text saved for Flie. A selection. Not validated by a specialist.',
   'siteAsbestos.title': 'Asbestos before and during works',
   'siteAsbestos.jump': 'Asbestos',
   'siteAsbestos.scope':
@@ -5012,6 +5092,9 @@ export const pagesEn = {
   'choices.regional.flemishSoil': 'Flanders: excavated soil',
   'choices.regional.flemishCrusher': 'Flanders: rubble crusher on site',
   'choices.regional.brusselsWaste': 'Brussels: construction waste',
+  'choices.regional.flemishWaste': 'Flanders: construction waste',
+  'choices.regional.walloonWaste': 'Wallonia: construction waste',
+  'choices.regional.finds': 'Each region: an archaeological find during the works',
   'choices.regional.gasProof': 'New gas installation: what the network operator asks',
   'choices.regional.energyPapers': 'Energy performance: what the contractor hands over',
   'choices.regional.asbestos': 'Belgium: asbestos before and during works',
