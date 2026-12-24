@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8e3b9b81-9844-4d02-99c1-3e04bd50fd71",
+  "kind": "obligation",
+  "title": "VLAREL art. 53/6, 9° (wording from 8 April 2025 to 31 December 2026; repeated from 1 January 2027): a recognised drilling company sends at least every two months, through a Databank Ondergrond Vlaanderen web application, an inventory of the works carried out in the past period, with the drilling reports delivered digitally in the format set by the Databank Ondergrond Vlaanderen",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+      "passageId": "p-845b0f007a8dcbd78183f0e1",
+      "versionId": "",
+      "versionStart": "2025-04-08",
+      "versionEnd": "2026-12-31",
+      "quote": "Het erkende boorbedrijf, vermeld in artikel 6, 7°, a) :"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+      "passageId": "p-845b0f007a8dcbd78183f0e1",
+      "versionId": "",
+      "versionStart": "2025-04-08",
+      "versionEnd": "2026-12-31",
+      "quote": "9° bezorgt minimaal tweemaandelijks via een webapplicatie van de Databank Ondergrond Vlaanderen een inventaris van de werken die de voorbije periode zijn uitgevoerd, waarbij de boorverslagen in het formaat, vastgesteld door de Databank Ondergrond Vlaanderen, digitaal worden bezorgd;"
+    }
+  ],
+  "actor": {
+    "text": "A recognised drilling company (art. 6, 7°, a)).",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Send, through the DOV web application, an inventory of the works carried out in the past period.",
+    "evidenceIds": [
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The drilling reports are delivered digitally in the format set by DOV.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "At least every two months.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Flie sends nothing to the Databank Ondergrond Vlaanderen; a drilling company would file there itself. Flie could at most show which works still lack a DOV code, as company-entered data.",
+    "Archived Codex Vlaanderen consolidation of VLAREL (decree of the Flemish Government of 19 November 2010, source flemish-vlarel-2010, SHA-256 a93b4ad3…), plain text without version IDs; the article heading in the passage gives the start (and, where shown, end) date of the cited wording. Later amendments and the authentic text in the Belgian Official Gazette were not checked.",
+    "Successor wording (checked 23 December 2026 in the same saved Codex copy): the quoted point keeps the same wording in the art. 53/6 version from 1 January 2027 (passage p-092a2bc275e1c228fb9e8f81), whose only change is a new point 11° (GPS tracking of drilling equipment, lk-cc9c7408-40f0-431c-a80c-49ac19bc691b).",
+    "LR5 improvement 2026-12-23: split from the compound record lk-665d775a-17cd-46af-8a23-a553b05a875a, which two blind Opus initial reviews of package lp-76ebe38e3b498343bdcee9c0 (claude-w25-rev-a and claude-w25-rev-b) and the overlapping package lp-6a98f951f92a63f3366e6dcf found joined five use requirements of art. 53/6 with different triggers and deadlines; this record states only point 9° (periodic DOV inventory). Quotations re-checked against the archived texts. The original keeps its text and history.",
+    "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company, worker or installation is covered, that anyone holds a valid recognition, or that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-665d775a-17cd-46af-8a23-a553b05a875a",
+      "evidenceIds": [
+        "e2"
+      ],
+      "note": "Successor for art. 53/6, 9°."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-04-08",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 53/6, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived version of Art. 53/6 ends on 31 December 2026, but the archived version from 1 January 2027 repeats the words quoted here. Later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
