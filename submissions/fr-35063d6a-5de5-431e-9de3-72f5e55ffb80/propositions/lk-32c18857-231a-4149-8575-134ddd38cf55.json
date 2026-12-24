@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-32c18857-231a-4149-8575-134ddd38cf55",
+  "kind": "threshold",
+  "title": "Flemish heritage premium via call (Government decree Article 11.2.27, eligibility limit): only immovable heritage that is protected in its entirety qualifies",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-3641d4eee29f1692eb6fa4f5",
+      "versionId": "1456018",
+      "versionStart": "2022-09-15",
+      "versionEnd": "",
+      "quote": "Enkel onroerend erfgoed dat in zijn totaliteit beschermd is, komt hiervoor in aanmerking."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-3641d4eee29f1692eb6fa4f5",
+      "versionId": "1456018",
+      "versionStart": "2022-09-15",
+      "versionEnd": "",
+      "quote": "De minister kan een erfgoedpremie via oproep toekennen."
+    }
+  ],
+  "actor": {
+    "text": "Applicant for a heritage premium via call.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "Qualifies only for immovable heritage that is protected in its entirety.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The premium is requested via call.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Read in the archived Codex Vlaanderen consolidation: Article 11.2.27, version 1456018 (publisher start 2022-09-15, no end date). The publisher dates are not a verified effective period; the Official Gazette text was not compared.",
+    "The article does not define \"protected in its entirety\" (\"in zijn totaliteit beschermd\"). Whether a part of a property that is protected on its own counts as heritage protected in its entirety is not settled by this text.",
+    "The limit is stated for the call procedure. Article 11.2.1 does not state it for the standard procedure.",
+    "Negative scenario: if the application concerns a whole building of which only the facade is protected, the building does not meet this wording.",
+    "LR5 improvement 2026-12-23: split from lk-a649b47f-2cba-4fce-97e2-d0c5ad040f59 (review claude-20261223-rv2a, package lp-2d95b02d727979f345a396ac).",
+    "LR5 improvement 2026-12-24: the title no longer calls this the second paragraph. Article 71 of the Government decree of 2 September 2022 (p-f194f58342c6316a88d3aed0) inserts \"of bijdragen aan de doelstelling, vermeld in de oproep\" in \"artikel 11.2.27, derde lid\": words that now stand in the last paragraph, the derogation. The Codex separates the sentence starting \"Enkel onroerend erfgoed\" from the text before it by a single line break only, which fits that count. In that count this limit belongs to the first paragraph; that is an inference, because the text inserted by the decree of 11 December 2020 is not archived.",
+    "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-a649b47f-2cba-4fce-97e2-d0c5ad040f59",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Eligibility limit of the compound record; e1 repeats its e2."
+    }
+  ],
+  "review": null
+}
