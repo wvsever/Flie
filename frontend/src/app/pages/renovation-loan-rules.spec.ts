@@ -1,4 +1,10 @@
-import { loanNotes, monthsLater, type LoanFacts, type LoanLender } from './renovation-loan-rules';
+import {
+  asksDeposit,
+  loanNotes,
+  monthsLater,
+  type LoanFacts,
+  type LoanLender,
+} from './renovation-loan-rules';
 
 const nothing: LoanFacts = {
   sentOn: [],
@@ -12,6 +18,7 @@ const loan = (lender: LoanLender, appliedOn: string | null) => ({
   appliedOn,
   approvedOn: null,
   signedOn: null,
+  depositOn: null,
 });
 const ids = (...args: Parameters<typeof loanNotes>) => loanNotes(...args).map(({ id }) => id);
 
@@ -48,6 +55,21 @@ describe('renovation loan rules (BC83)', () => {
     // What came before the application is named once.
     expect(ids(applied, { ...nothing, invoicedOn: '2027-01-11' })).toEqual(['before-application']);
     expect(ids(loan('flanders', '2027-01-12'), facts)).toEqual([]);
+  });
+
+  it('names a deposit received without an invoice, for the SWCS and an unknown lender', () => {
+    const applied = { ...loan('swcs', '2027-01-12'), depositOn: '2027-01-20' };
+    expect(loanNotes(applied, nothing)).toEqual([
+      { id: 'before-signature', events: [{ event: 'paid', day: '2027-01-20' }] },
+    ]);
+    expect(ids({ ...applied, signedOn: '2027-01-20' }, nothing)).toEqual(['done-by']);
+    expect(ids({ ...applied, depositOn: '2027-01-11' }, nothing)).toEqual(['before-application']);
+    expect(ids({ ...loan('other', null), depositOn: '2027-01-11' }, nothing)).toEqual([
+      'before-application',
+    ]);
+    expect(
+      ['', 'swcs', 'flw', 'flanders', 'other'].map((each) => asksDeposit(each as LoanLender)),
+    ).toEqual([false, true, false, false, true]);
   });
 
   it('asks the Housing Fund’s approval before planned work', () => {

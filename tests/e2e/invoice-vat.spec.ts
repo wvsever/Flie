@@ -109,3 +109,69 @@ test('an administrator confirms a VAT treatment and takes premium facts from the
   await page.getByRole('button', { name: 'Save sheet' }).click();
   await expect(page.getByText('Sheet saved.')).toBeVisible();
 });
+
+test('an administrator takes the suggested tax code for a school on a quotation', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const tag = `${test.info().project.name} ${String(Date.now())}`;
+  const quotation = await page.evaluate(async (tag) => {
+    const send = async (method: string, path: string, body: unknown): Promise<unknown> => {
+      const response = await fetch(`/api/v1${path}`, {
+        method,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!response.ok)
+        throw new Error(`${method} ${path}: ${String(response.status)} ${await response.text()}`);
+      return response.json();
+    };
+    const { id: projectId } = (await send('POST', '/projects', {
+      label: `School ${tag} (demo)`,
+    })) as { id: string };
+    const codes = [2100, 600].map((rateBasisPoints) => ({
+      id: crypto.randomUUID(),
+      label: `Q${String(rateBasisPoints)} ${tag}`,
+      rateBasisPoints,
+    }));
+    for (const code of codes) await send('POST', '/tax-codes', code);
+    const id = crypto.randomUUID();
+    const revisionId = crypto.randomUUID();
+    await send('POST', '/quotations', { id, revisionId, projectId, title: `School ${tag}` });
+    await send('PUT', `/quotation-revisions/${revisionId}`, {
+      version: 1,
+      title: `School ${tag}`,
+      lines: [
+        {
+          id: crypto.randomUUID(),
+          kind: 'material',
+          description: 'Classroom windows',
+          quantityThousandths: 1_000,
+          unit: 'lump-sum',
+          unitPriceCents: 100_000,
+          unitCostCents: null,
+          taxCodeId: codes[0]?.id,
+        },
+      ],
+    });
+    return id;
+  }, tag);
+
+  await page.goto(`/quotations/${quotation}`);
+  const totals = page.getByRole('region', { name: 'Totals' });
+  await expect(totals).toContainText('€1,210.00');
+  const card = page.locator('[data-quotation-vat]');
+  await card.locator('summary').first().click();
+  await card.getByLabel('Who is the customer?').selectOption('other');
+  await card.getByLabel('What is the work done on?').selectOption('special');
+  await card.getByLabel('Which building is it?').selectOption('school');
+  await card.getByLabel('What work do the lines cover?').selectOption('works');
+  await expect(card).toContainText('Suggested: 6%, building for education.');
+  await expectNoAxeViolations(page);
+  await card.getByLabel('Tax code').selectOption({ label: `Q600 ${tag}` });
+  await card.getByRole('button', { name: 'Put these tax codes on the lines' }).click();
+  await expect(totals).toContainText('€1,060.00');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.reload();
+  await expect(totals).toContainText('€1,060.00');
+});

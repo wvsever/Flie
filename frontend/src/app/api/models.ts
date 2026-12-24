@@ -1595,7 +1595,18 @@ export interface InvoiceLine {
   } | null;
 }
 
-export type VatTreatment = 'normal' | 'reverse-charge' | 'renovation' | 'rebuild' | 'heat-pump';
+export type VatTreatment =
+  | 'normal'
+  | 'reverse-charge'
+  | 'renovation'
+  | 'rebuild'
+  | 'heat-pump'
+  | 'education'
+  | 'social-housing'
+  | 'adapted-home'
+  | 'disability-housing'
+  | 'public-housing'
+  | 'social-letting';
 
 export interface InvoiceDetail {
   readonly invoice: Invoice;

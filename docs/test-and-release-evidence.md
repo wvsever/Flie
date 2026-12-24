@@ -136,3 +136,4 @@
 | [EV-e6674cba-979f-483a-b7f0-9a570063af09](evidence/ev-e6674cba-979f-483a-b7f0-9a570063af09.md#ev-e6674cba-979f-483a-b7f0-9a570063af09) | A worker's own catch-up rest on Today (BC22) |
 | [EV-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6](evidence/ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6.md#ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6) | Letters still to send and a claim's expected payment (BC43, BC81) |
 | [EV-0af76921-9351-438d-8ba9-ef48bc38666e](evidence/ev-0af76921-9351-438d-8ba9-ef48bc38666e.md#ev-0af76921-9351-438d-8ba9-ef48bc38666e) | Reminders for open paperwork (BC52, BC56, BC63, BC86) |
+| [EV-25e511ff-737e-4410-8156-34159c6ad825](evidence/ev-25e511ff-737e-4410-8156-34159c6ad825.md#ev-25e511ff-737e-4410-8156-34159c6ad825) | VAT rates for special buildings, the suggestion on quotations, and deposits without an invoice (BC10, BC83) |

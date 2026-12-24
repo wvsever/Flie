@@ -165,6 +165,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Extra work approved by the customer decision | [docs/adr/0163-extra-work-approved-by-the-customer.md](adr/0163-extra-work-approved-by-the-customer.md) |
 | Handover file shared with the customer decision | [docs/adr/0164-handover-file-shared-with-the-customer.md](adr/0164-handover-file-shared-with-the-customer.md) |
 | VAT treatment per invoice line decision | [docs/adr/0165-vat-treatment-per-invoice-line.md](adr/0165-vat-treatment-per-invoice-line.md) |
+| Reduced VAT rates for special buildings decision | [docs/adr/0174-reduced-vat-rates-for-special-buildings.md](adr/0174-reduced-vat-rates-for-special-buildings.md) |
 | Premium facts on a quotation line decision | [docs/adr/0166-premium-facts-on-a-quotation-line.md](adr/0166-premium-facts-on-a-quotation-line.md) |
 | Permit file and checklist for guiding traffic decision | [docs/adr/0167-permit-file-and-signal-checklist.md](adr/0167-permit-file-and-signal-checklist.md) |
 | Voluntary overtime and recovery year decision | [docs/adr/0168-overtime-counters.md](adr/0168-overtime-counters.md) |

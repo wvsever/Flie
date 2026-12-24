@@ -7772,6 +7772,10 @@ export const pagesNl: PageMessages = {
     'Renovatie van een woning aan 6%: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, tabel A, rubriek XXXI, § 1, 5°). Vermeld ook waarom het tarief geldt. Voor ander werk aan 6% gelden andere regels.',
   'invoices.statement.heat-pump':
     'Warmtepomp aan 6% in een woning van minder dan tien jaar: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, art. 1quater/1, § 2, 5°). Vermeld ook waarom het tarief geldt. Vraag je boekhouder welke woorden passen bij een woning waar nog niemand woonde.',
+  'invoices.statement.adapted-home':
+    'Woning aangepast voor iemand met een handicap aan 6%: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, tabel A, rubriek XXXII, § 1, 4°). Vermeld ook waarom het tarief geldt.',
+  'invoices.statement.disability-housing':
+    'Woongebouw voor mensen met een handicap aan 6%: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, tabel A, rubriek XXXIII, § 1, 3°). Vermeld ook waarom het tarief geldt.',
   'invoices.statement.copy':
     'Kopieer de tekst naar de opmerking op de factuur. Vraag bij twijfel je boekhouder.',
   'invoiceVat.title': 'Btw-regeling per lijn',
@@ -7793,6 +7797,38 @@ export const pagesNl: PageMessages = {
   'invoiceVat.job.special':
     'Een school, internaat, rusthuis, opvangtehuis, sociale woning of woning voor mensen met een handicap',
   'invoiceVat.job.other': 'Een ander gebouw, zoals een kantoor of een werkplaats',
+  'invoiceVat.special': 'Welk gebouw is het?',
+  'invoiceVat.special.school': 'Een school, universiteit of centrum voor leerlingenbegeleiding',
+  'invoiceVat.special.social':
+    'Een woning van een sociale huisvestingsmaatschappij of een woningfonds',
+  'invoiceVat.special.adapted': 'Een huurwoning aangepast voor iemand met een handicap',
+  'invoiceVat.special.disability': 'Een woongebouw van een instelling voor mensen met een handicap',
+  'invoiceVat.special.public': 'Een woning die een gemeente, provincie of OCMW verhuurt',
+  'invoiceVat.special.care':
+    'Een rusthuis, assistentiewoningen, internaat, jeugdtehuis, opvangtehuis of psychiatrisch verzorgingstehuis',
+  'invoiceVat.special.letting':
+    'Een woning van een privé-eigenaar, verhuurd aan een sociaal verhuurkantoor of een overheid',
+  'invoiceVat.special.let-care':
+    'Een zorggebouw van een privé-eigenaar, verhuurd aan wie het beheert',
+  'invoiceVat.specialHelp':
+    'Elk van deze gebouwen heeft eigen voorwaarden. Ze verschijnen hier zodra je kiest.',
+  'invoiceVat.specialHelp.school':
+    'Het gebouw dient vooral voor onderwijs dat van btw is vrijgesteld, wie de werken ook betaalt. Een internaat dat van een school afhangt en zelf als onderwijs vrijgesteld is, hoort ook hier. Laat de klant schriftelijk bevestigen wat het gebouw is en waarvoor het dient: dat beschermt je (circulaire 2018/C/6).',
+  'invoiceVat.specialHelp.social':
+    'Een privéwoning voor huisvesting in het kader van het sociaal beleid, die de maatschappij of het fonds verhuurt of verkoopt. Je factureert aan een gewestelijke huisvestingsmaatschappij, een erkende maatschappij voor sociale huisvesting, het Vlaams Woningfonds of het Waalse of Brusselse woningfonds. Huurt ze de woning alleen van een privé-eigenaar, kies dan de privé-eigenaar. Laat haar het gebruik schriftelijk bevestigen.',
+  'invoiceVat.specialHelp.adapted':
+    'Na de werken is de woning specifiek aangepast. Een sociale huisvestingsmaatschappij, provincie, gemeente, OCMW, intercommunale, erkende vzw, stichting van openbaar nut of als sociale onderneming erkende coöperatie verhuurt ze aan iemand met een handicap die steun krijgt van een erkend fonds of agentschap, en je factureert aan die instelling. Voor iemands eigen woning kies je een bestaande of een nieuwe woning.',
+  'invoiceVat.specialHelp.disability':
+    'Je factureert aan de instelling. De belastingadministratie aanvaardt ook een eigenaar die het gebouw aan haar verhuurt; de vaste vermelding past niet bij een eigenaar, vraag dus je boekhouder. De instelling huisvest op duurzame wijze mensen met een handicap, overdag of ’s nachts, en krijgt daarvoor steun van een erkend fonds of agentschap.',
+  'invoiceVat.specialHelp.public':
+    'Je factureert aan de provincie, de gemeente, het OCMW, de intercommunale of een gemengde holding met een meerderheid van de overheid, en die verhuurt de privéwoning in het kader van het sociaal beleid, niet als gewone verhuur: kies daarvoor een bestaande of een nieuwe woning. Een OCMW mag ze ook verkopen. Een woning van minstens tien jaar is aan 6%. Laat de klant het gebruik schriftelijk bevestigen.',
+  'invoiceVat.specialHelp.care':
+    'Je factureert aan wie het tehuis beheert. Een rusthuis, erkende groep assistentiewoningen, jeugdtehuis, opvangtehuis, psychiatrisch verzorgingstehuis of beschut wonen is erkend door de overheid; een internaat hangt af van een school of universiteit; studentenkamers van een privé-eigenaar tellen niet. Factureer je aan een eigenaar die het gebouw aan die beheerder verhuurt, kies dan het zorggebouw van een privé-eigenaar. Een gebouw van minstens tien jaar is aan 6%. Is een internaat zelf als onderwijs vrijgesteld, kies dan de school. Laat de klant het gebruik schriftelijk bevestigen.',
+  'invoiceVat.specialHelp.letting':
+    'Je factureert aan de eigenaar of, voor kleinere werken, aan de hoofdhuurder. De eigenaar verhuurt de woning, of geeft ze in beheer, aan een sociaal verhuurkantoor, sociale huisvestingsmaatschappij, gemeente, OCMW of andere erkende instelling, die ze verder verhuurt. De termijn eindigt ten vroegste op 31 december van het vijftiende jaar na het jaar waarin de huur of het beheer ingaat (circulaire 2022/C/73) en ligt van bij het begin vast. Een woning van minstens tien jaar is aan 6%. Na afbraak kan formulier 111/2 6% geven: kies dan afbraak en heropbouw.',
+  'invoiceVat.specialHelp.let-care':
+    'Je factureert aan de eigenaar of, voor kleinere werken, aan de hoofdhuurder. De eigenaar verhuurt het gebouw, of geeft het in beheer, aan wie het uitbaat: een erkend rusthuis, erkende groep assistentiewoningen, jeugdtehuis, opvangtehuis, psychiatrisch verzorgingstehuis of beschut wonen, of een internaat van een school of universiteit. De termijn eindigt ten vroegste op 31 december van het vijftiende jaar na het jaar waarin de huur of het beheer ingaat (circulaire 2022/C/73) en ligt van bij het begin vast. Een gebouw van minstens tien jaar is aan 6%. Voor huisvesting van mensen met een handicap kies je hun instelling.',
+  'invoiceVat.notOccupied': 'Er woonde nog niemand, of de werken maken er een nieuw gebouw van',
   'invoiceVat.existingHelp':
     'Een uitbreiding telt alleen als bestaande woning als het oude deel groter blijft dan de helft van de totale oppervlakte en het nieuwe deel niet op zichzelf kan werken. Heropbouw achter een behouden voorgevel is een nieuwe woning. Bij een zware verbouwing moeten de behouden dragende muren samen duidelijk langer zijn dan de nieuwe; anders is het een nieuwe woning.',
   'invoiceVat.rebuildHelp':
@@ -7800,6 +7836,8 @@ export const pagesNl: PageMessages = {
   'invoiceVat.year': 'Jaar waarin de woning voor het eerst bewoond werd',
   'invoiceVat.yearHelp':
     'Vergeleken met {year}, het jaar van deze factuur. De wet spreekt van de eerste factuur voor de werken; de voorbeelden van de belastingadministratie kijken naar elke factuur. Vraag je boekhouder als dat een verschil maakt. Wordt een ander gebouw een woning, neem dan het jaar waarin dat gebouw voor het eerst in gebruik was. Voor gemeenschappelijke delen van een flatgebouw telt het eerst bewoonde appartement.',
+  'invoiceVat.yearHelpQuotation':
+    'Vergeleken met {year}, dit jaar. Het tarief volgt de factuur, dus in een later jaar kan het anders zijn. Wordt een ander gebouw een woning, neem dan het jaar waarin dat gebouw voor het eerst in gebruik was. Voor gemeenschappelijke delen van een flatgebouw telt het eerst bewoonde appartement.',
   'invoiceVat.use': 'Hoe wordt de woning gebruikt na de werken?',
   'invoiceVat.use.private': 'Alleen of vooral om te wonen',
   'invoiceVat.use.mixed':
@@ -7819,7 +7857,7 @@ export const pagesNl: PageMessages = {
     'Geen werk aan een gebouw: alleen levering, keukentoestellen, lampen, een keuring of een andere dienst',
   'invoiceVat.workHelp': 'Welk werk hoort waar?',
   'invoiceVat.workHelp.fossil':
-    'Verwarming op gas, stookolie of steenkool: de ketel met zijn regeling, ingebouwde pomp en warmwaterboiler, de brander, de rookafvoer, de brandstofleiding, de tank of de kachel. Ook een van die delen vervangen of de oude ketel weghalen hoort hier. Herstelling, onderhoud, radiatoren en waterleidingen zijn werken aan het gebouw. Eén prijs voor alles samen is aan 21%, dus splits ze.',
+    'Verwarming op gas, stookolie of steenkool: de ketel met zijn regeling, ingebouwde pomp en warmwaterboiler, de brander, de rookafvoer, de brandstofleiding, de tank of de kachel. Ook een van die delen vervangen of de oude ketel weghalen hoort hier. Voor een losse kachel in een gebouw met een eigen tarief kies je “Geen werk aan een gebouw”. Herstelling, onderhoud, radiatoren en waterleidingen zijn werken aan het gebouw. Eén prijs voor alles samen is aan 21%, dus splits ze.',
   'invoiceVat.workHelp.pump':
     'Warmtepomp: jij levert en plaatst ze, ze deelt haar watercircuit niet met een toestel dat iets anders dan elektriciteit gebruikt, ze doet meer dan een zwembad verwarmen of alleen koelen, en de installateur bevestigt dat het energielabel voldoet. In een woning van minder dan tien jaar zijn radiatoren, leidingen en herstellingen werken aan het gebouw.',
   'invoiceVat.workHelp.outside':
@@ -7835,6 +7873,13 @@ export const pagesNl: PageMessages = {
   'invoiceVat.treatment.renovation': '6%, woning van minstens tien jaar',
   'invoiceVat.treatment.rebuild': '6%, afbraak en heropbouw',
   'invoiceVat.treatment.heat-pump': '6%, warmtepomp',
+  'invoiceVat.treatment.education': '6%, gebouw voor onderwijs',
+  'invoiceVat.treatment.social-housing': '6%, woning van een sociale huisvestingsmaatschappij',
+  'invoiceVat.treatment.adapted-home': '6%, huurwoning aangepast aan een handicap',
+  'invoiceVat.treatment.disability-housing': '6%, instelling voor mensen met een handicap',
+  'invoiceVat.treatment.public-housing': '12%, huisvesting van een overheid of tehuis',
+  'invoiceVat.treatment.social-letting':
+    '12%, privéwoning of zorggebouw verhuurd in het sociaal beleid',
   'invoiceVat.reason.missing':
     'Beantwoord de vragen hierboven voor een voorstel. Het normale tarief is 21%.',
   'invoiceVat.reason.not-works':
@@ -7846,16 +7891,15 @@ export const pagesNl: PageMessages = {
   'invoiceVat.reason.outside':
     'De lagere tarieven gelden niet voor tuinen, afsluitingen, parkeerplaatsen, zwembaden en sauna’s.',
   'invoiceVat.reason.cleaning': 'De lagere tarieven gelden niet voor gewone schoonmaak.',
-  'invoiceVat.reason.business-rooms': 'De lagere tarieven gelden alleen voor de privéwoning.',
-  'invoiceVat.reason.special':
-    'Er kan een lager tarief gelden volgens regels die Flie niet nakijkt. Vraag je boekhouder.',
+  'invoiceVat.reason.business-rooms': 'De lagere tarieven gelden alleen voor huisvesting.',
   'invoiceVat.reason.rebuild':
     'Afbraak en heropbouw met de verklaring van de klant (koninklijk besluit nr. 20, tabel A, rubriek XXXVII).',
   'invoiceVat.reason.customer-other':
     'De lagere tarieven voor een woning gelden alleen voor de eindverbruiker.',
-  'invoiceVat.reason.job-other': 'De lagere tarieven gelden alleen voor een privéwoning.',
+  'invoiceVat.reason.job-other':
+    'De lagere tarieven gelden alleen voor een privéwoning en voor de gebouwen met een eigen tarief.',
   'invoiceVat.reason.new-home':
-    'Een nieuwe woning heeft geen lager tarief zonder de verklaring voor afbraak en heropbouw.',
+    'Een nieuwe woning heeft geen lager tarief zonder de verklaring voor afbraak en heropbouw, tenzij het een van de gebouwen met een eigen tarief is.',
   'invoiceVat.reason.heat-pump-new-home':
     'Voor een nieuwe woning steunt dit op een circulaire van de belastingadministratie (2026/C/19), bij een aannemingscontract en niet bij een verkoop. Het loopt tot eind 2030.',
   'invoiceVat.reason.split':
@@ -7866,9 +7910,37 @@ export const pagesNl: PageMessages = {
     'Een warmtepomp in een woning van minder dan tien jaar, als de btw opeisbaar wordt van 2026 tot 2030 (koninklijk besluit nr. 20, art. 1quater/1).',
   'invoiceVat.reason.young-home':
     'De woning werd minder dan tien kalenderjaren geleden voor het eerst bewoond.',
+  'invoiceVat.reason.education':
+    'Werken aan een gebouw voor onderwijs of leerlingenbegeleiding (koninklijk besluit nr. 20, tabel A, rubriek XL).',
+  'invoiceVat.reason.social-housing':
+    'Werken aan een woning van een sociale huisvestingsmaatschappij of woningfonds, aan haar of het gefactureerd (koninklijk besluit nr. 20, tabel A, rubriek XXXVI).',
+  'invoiceVat.reason.adapted-home':
+    'Werken aan een huurwoning aangepast voor iemand met een handicap, gefactureerd aan de instelling die ze verhuurt (koninklijk besluit nr. 20, tabel A, rubriek XXXII).',
+  'invoiceVat.reason.disability-housing':
+    'Werken aan een woongebouw voor mensen met een handicap, gefactureerd aan de instelling (koninklijk besluit nr. 20, tabel A, rubriek XXXIII).',
+  'invoiceVat.reason.public-housing':
+    'Huisvesting in het kader van het sociaal beleid, gefactureerd aan de overheid of het tehuis (koninklijk besluit nr. 20, tabel B, rubriek X).',
+  'invoiceVat.reason.social-letting':
+    'Een privéwoning of zorggebouw verhuurd in het kader van het sociaal beleid, met de papieren van de klant (koninklijk besluit nr. 20, tabel B, rubriek XI).',
+  'invoiceVat.reason.school-outside':
+    'De belastingadministratie rekent het terrein van een school en wat daar vast staat mee, zoals een speelplaats, een afsluiting of een parking (circulaire 2018/C/6). Een zwembad of sporthal die iemand anders uitbaat en waar de school alleen toegang heeft, telt niet mee.',
+  'invoiceVat.reason.split-care':
+    'Alleen de lokalen voor het verblijf van de bewoners kunnen een lager tarief hebben. Splits de prijs: een lijn voor die lokalen (kies “Werken alleen aan het privédeel”) en een voor het onthaal, de administratieve kantoren, de vergaderzalen of de werkplaats (kies “Werken alleen aan beroepslokalen”).',
+  'invoiceVat.careUse': 'Waarvoor dienen de lokalen van het gebouw na de werken?',
+  'invoiceVat.careUse.private':
+    'Allemaal voor het verblijf van de bewoners, met de keukens, eetzalen zorglokalen en lokalen voor het zorgpersoneel',
+  'invoiceVat.careUse.mixed':
+    'Ook voor een onthaal, administratieve kantoren, vergaderzalen of een werkplaats',
+  'invoiceVat.reason.split-heating':
+    'Alleen het woongedeelte kan een lager tarief hebben. Splits de prijs: de rest is aan 21%. Voor het tarief van het woongedeelte antwoord je hierboven dat het hele gebouw om te wonen dient, en kijk je wat Flie voorstelt. Kies voor verwarming niet “Werken alleen aan het privédeel”: dat verbergt de eigen regels ervan.',
+  'invoiceVat.reason.special-fossil':
+    'Voor een losse kachel kies je “Geen werk aan een gebouw”: die is aan 21%. De wet sluit verwarming op gas, stookolie of steenkool alleen uit bij renovatie en bij afbraak en heropbouw, niet bij dit gebouw. De belastingadministratie licht het alleen voor die twee toe (circulaire 2025/C/47).',
+  'invoiceVat.reason.special-unclear':
+    'De teksten die Flie las, geven hierover geen uitsluitsel voor dit gebouw. Het normale tarief is 21%; vraag je boekhouder of een lager tarief geldt.',
   'invoiceVat.noCode.normal': 'Je hebt geen actieve btw-code van 21%.',
   'invoiceVat.noCode.reverse-charge': 'Je hebt geen actieve btw-code van 0%.',
   'invoiceVat.noCode.reduced': 'Je hebt geen actieve btw-code van 6%.',
+  'invoiceVat.noCode.twelve': 'Je hebt geen actieve btw-code van 12%.',
   'invoiceVat.addCode': 'Voeg er een toe op de pagina Facturen',
   'invoiceVat.confirmed': '{treatment}, bevestigd op {date}',
   'invoiceVat.confirm': 'Bevestigen voor alle lijnen',
@@ -7886,8 +7958,19 @@ export const pagesNl: PageMessages = {
     'Het tarief van 6% voor renovatie geldt niet voor afbraak alleen.',
   'invoiceVat.earlierYear':
     'Bevestigd in een vorig jaar. Het tarief kan afhangen van het jaar van de factuur, dus beantwoord de vragen en bevestig opnieuw.',
+  'invoiceVat.lettingDuty':
+    'Dit tarief vraagt papieren van de klant. Voor een nieuw gebouw of een zware verbouwing: een kopie van verklaring 110/1, ondertekend door de klant en door wie het gebouw huurt of beheert, en ingediend voor de btw opeisbaar wordt. Factureer geen 12% voor ze is ingediend. Voor ander werk: een eensluidend verklaard afschrift van het huurcontract. Vermeld op de factuur de datum en het nummer van de verklaring, of de datum van het huurcontract, en het btw-kantoor waar de klant indient. Stuur een kopie van de factuur naar je eigen btw-kantoor, uiterlijk de laatste werkdag van de maand na die van de factuur.',
   'invoiceVat.issueEarlierYear':
     'De btw-regeling werd in een vorig jaar bevestigd en kan veranderd zijn. De factuur toch uitreiken?',
+  'quoteVat.title': 'Btw-tarief per lijn',
+  'quoteVat.intro':
+    'Niet zeker welk tarief je offreert? Beantwoord enkele vragen en Flie stelt per lijn een btw-code voor.',
+  'quoteVat.open': 'Toon de vragen',
+  'quoteVat.keep': 'Laat de lijn zoals ze is',
+  'quoteVat.apply': 'Zet deze btw-codes op de lijnen',
+  'quoteVat.applied': 'De lijnen hebben deze btw-codes. Sla de offerte op om ze te bewaren.',
+  'quoteVat.notStored':
+    'Flie bewaart je antwoorden niet. Het tarief volgt de factuur, dus je bevestigt de btw-regeling daar opnieuw.',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',
   'invoices.lines': 'Lijnen',
   'invoices.noLines': 'Nog geen lijnen.',
@@ -10911,9 +10994,9 @@ export const pagesNl: PageMessages = {
   'choices.renovationLoans.question':
     'Noteert het kantoor op een offerte dat een particuliere klant een verbouwlening aanvraagt?',
   'choices.renovationLoans.off': 'Nee: het kantoor volgt het elders op',
-  'choices.renovationLoans.on': 'Ja: beheerders noteren de kredietgever en hoogstens drie dagen',
+  'choices.renovationLoans.on': 'Ja: beheerders noteren de kredietgever en hoogstens vier dagen',
   'choices.renovationLoans.what':
-    'De kredietgever en de dagen van aanvraag, goedkeuring en ondertekening: dit zegt iets over de financiën van een klant. Nooit een inkomen of bedrag. Het wordt versleuteld bewaard en verwijderd na drie volledige kalenderjaren zonder wijziging, wanneer de klant gewist wordt, of wanneer u het verwijdert. Uitschakelen verbergt alles en verwijdert niets.',
+    'De kredietgever, de dagen van aanvraag, goedkeuring en ondertekening, en de dag van een voorschot zonder factuur: dit zegt iets over de financiën van een klant. Nooit een inkomen of bedrag. Het wordt versleuteld bewaard en verwijderd na drie volledige kalenderjaren zonder wijziging, wanneer de klant gewist wordt, of wanneer u het verwijdert. Uitschakelen verbergt alles en verwijdert niets.',
   'choices.renovationLoans.law':
     'Sommige kredietgevers weigeren werk dat te vroeg getekend, betaald, gefactureerd of begonnen is. Flie toont hun regel en de dagen, blokkeert niets en zegt nooit dat een lening veilig is. Een specialist heeft dit niet nagekeken.',
   'choices.renovationLoans.link': 'Offertes openen',
@@ -10929,6 +11012,9 @@ export const pagesNl: PageMessages = {
   'loan.appliedOn': 'Lening aangevraagd op',
   'loan.approvedOn': 'Project goedgekeurd door de kredietgever op',
   'loan.signedOn': 'Lening ondertekend op',
+  'loan.depositOn': 'Voorschot ontvangen zonder factuur op',
+  'loan.depositHint':
+    'Alleen de dag, nooit het bedrag. Voor een voorschot moet uiterlijk de 15de van de volgende maand een factuur volgen (koninklijk besluit nr. 1, art. 4).',
   'loan.rule.swcs':
     'De SWCS zegt op haar site: vóór de ondertekening van de lening mag het werk niet beginnen en mag geen voorschot betaald worden (30 september 2026; richtlijn, geen wet). Haar kredietreglement vraagt ook dat er geen contract gesloten is, zonder te zeggen tot welke dag: vraag de SWCS wanneer het aannemingscontract getekend mag worden. Al het werk is klaar binnen twee jaar na de ondertekening van de lening. Documenten bij de aanvraag zijn minder dan zes maanden oud. Bron: kredietreglementen SWCS, besluit van 8 oktober 2026: algemeen reglement, art. III-5, III-9 en IV-5; bijzonder reglement, art. III-7.',
   'loan.rule.flw':
@@ -10939,16 +11025,17 @@ export const pagesNl: PageMessages = {
     'Flie kent de regels van deze kredietgever niet. Vraag de kredietgever wat al getekend, betaald of begonnen mag zijn voor de lening is toegekend.',
   'loan.event.accepted': 'offerte aanvaard op {day}',
   'loan.event.signed': 'contract getekend op {day}',
+  'loan.event.paid': 'voorschot ontvangen zonder factuur op {day}',
   'loan.event.invoiced': 'eerste factuur van het project van {day}',
   'loan.event.planned': 'eerste shift op de werven van het project op {day}',
   'loan.note.before-application':
-    'Getekend, gefactureerd of gepland vóór de aanvraag van de lening: {events}. Vraag de kredietgever wat dit betekent voor de lening voor u verdergaat.',
+    'Getekend, betaald, gefactureerd of gepland vóór de aanvraag van de lening: {events}. Vraag de kredietgever wat dit betekent voor de lening voor u verdergaat.',
   'loan.note.before-approval':
     'Gepland vóór de kredietgever het project goedkeurde: {events}. Vraag de kredietgever wanneer het werk mag beginnen.',
   'loan.note.before-signature':
-    'Gefactureerd of gepland vóór de ondertekening van de lening, of er is geen ondertekening genoteerd: {events}. De SWCS wil vóór die dag geen voorschot en geen werk. Vraag het de SWCS voor u verdergaat.',
+    'Betaald, gefactureerd of gepland vóór de ondertekening van de lening, of er is geen ondertekening genoteerd: {events}. De SWCS wil vóór die dag geen voorschot en geen werk. Vraag het de SWCS voor u verdergaat.',
   'loan.note.apply-first':
-    'Er is nog geen dag van aanvraag genoteerd. Vraag de klant of de aanvraag ingediend is voor u laat tekenen, factureert of het werk plant.',
+    'Er is nog geen dag van aanvraag genoteerd. Vraag de klant of de aanvraag ingediend is voor u laat tekenen, een voorschot aanneemt, factureert of het werk plant.',
   'loan.note.old-6':
     'De offerte verstuurd op {day} was bij de aanvraag meer dan 6 maanden oud. Dat kan alleen voor een vereniging van mede-eigenaars. Vraag de kredietgever of een nieuwe offerte nodig is.',
   'loan.note.old-12':

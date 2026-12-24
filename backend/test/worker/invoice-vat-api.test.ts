@@ -168,6 +168,24 @@ describe('VAT treatment per invoice line', () => {
     expect((await confirm({ version: 3, lines: one })).status).toBe(200);
   });
 
+  it('takes the treatments of buildings with a rate of their own (ADR 0174)', async () => {
+    let version = 3;
+    for (const treatment of [
+      'education',
+      'social-housing',
+      'adapted-home',
+      'disability-housing',
+      'public-housing',
+      'social-letting',
+    ]) {
+      const response = await confirm({ version, lines: [choice(lines[0], treatment, reduced)] });
+      expect(response.status, await response.clone().text()).toBe(200);
+      const after = await detail();
+      expect(after.lines[0]?.vat?.treatment).toBe(treatment);
+      version = after.invoice.version;
+    }
+  });
+
   it('is for administrators, and goes with its line and its draft', async () => {
     const body = {
       version: 3,

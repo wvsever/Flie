@@ -17871,7 +17871,23 @@ components:
             confirmedAt: { type: string, format: date-time }
     VatTreatment:
       type: string
-      enum: [normal, reverse-charge, renovation, rebuild, heat-pump]
+      description: >-
+        The last six are buildings with a rate of their own in royal decree no. 20 (ADR 0174): 6% for education,
+        social-housing, adapted-home and disability-housing, 12% for public-housing and social-letting.
+      enum:
+        [
+          normal,
+          reverse-charge,
+          renovation,
+          rebuild,
+          heat-pump,
+          education,
+          social-housing,
+          adapted-home,
+          disability-housing,
+          public-housing,
+          social-letting,
+        ]
     InvoiceLineAdded:
       type: object
       required: [line, invoice, replayed]
@@ -25291,6 +25307,10 @@ components:
         appliedOn: { type: [string, 'null'], format: date }
         approvedOn: { type: [string, 'null'], format: date }
         signedOn: { type: [string, 'null'], format: date }
+        depositOn:
+          type: [string, 'null']
+          format: date
+          description: A deposit received without an invoice; only with the lenders swcs and other.
     RenovationLoan:
       allOf:
         - $ref: '#/components/schemas/RenovationLoanFields'

@@ -142,3 +142,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-e6674cba-979f-483a-b7f0-9a570063af09"></a>[A worker's own catch-up rest on Today (BC22)](evidence/ev-e6674cba-979f-483a-b7f0-9a570063af09.md)
 - <a id="ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6"></a>[Letters still to send and a claim's expected payment (BC43, BC81)](evidence/ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6.md)
 - <a id="ev-0af76921-9351-438d-8ba9-ef48bc38666e"></a>[Reminders for open paperwork (BC52, BC56, BC63, BC86)](evidence/ev-0af76921-9351-438d-8ba9-ef48bc38666e.md)
+- <a id="ev-25e511ff-737e-4410-8156-34159c6ad825"></a>[VAT rates for special buildings, the suggestion on quotations, and deposits without an invoice (BC10, BC83)](evidence/ev-25e511ff-737e-4410-8156-34159c6ad825.md)
