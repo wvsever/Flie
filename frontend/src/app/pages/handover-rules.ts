@@ -9,7 +9,7 @@ import type { Snag } from '../shared/snags';
 import { quantityText } from '../shared/quantity-text';
 import { csvField } from '../shared/trip-csv';
 import type { PartEvidence } from './energy-rules';
-import { EXPECTED_KINDS, type ProjectDocument } from './project-document-rules';
+import { EXPECTED_KINDS, RECEIVED_KIND, type ProjectDocument } from './project-document-rules';
 import type { ProjectCertificate } from './project-certificates';
 
 export const SECTIONS = [
@@ -81,7 +81,10 @@ function energyLine(part: PartEvidence): DossierLine {
   };
 }
 
-/** Each document, then the kinds a dossier expects of which there is none. */
+/**
+ * Each document, then the kinds a dossier expects of which there is none, and the coordinator's
+ * post-intervention file while nobody added it (ADR 0198).
+ */
 export const documentLines = (documents: readonly ProjectDocument[]): DossierLine[] => [
   ...documents.map(({ id, kind, title, part }) => ({
     section: 'documents' as const,
@@ -90,13 +93,15 @@ export const documentLines = (documents: readonly ProjectDocument[]): DossierLin
     state: 'present',
     detail: part === null ? kind : `${kind} · ${part}`,
   })),
-  ...EXPECTED_KINDS.filter((kind) => !documents.some((one) => one.kind === kind)).map((kind) => ({
-    section: 'documents' as const,
-    key: kind,
-    name: kind,
-    state: 'not-recorded',
-    detail: '',
-  })),
+  ...[...EXPECTED_KINDS, RECEIVED_KIND]
+    .filter((kind) => !documents.some((one) => one.kind === kind))
+    .map((kind) => ({
+      section: 'documents' as const,
+      key: kind,
+      name: kind,
+      state: kind === RECEIVED_KIND ? 'not-received' : 'not-recorded',
+      detail: '',
+    })),
 ];
 
 /** Every line of the dossier, by section; what is not recorded is a line too, never left out. */

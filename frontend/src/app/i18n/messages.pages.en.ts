@@ -1466,7 +1466,7 @@ export const pagesEn = {
   'bundle.offline': 'Nothing was saved: no connection. Try again when you are online.',
   'bundle.failed': 'Nothing was saved, because a file could not be read. Try again.',
   'handover.notHeld':
-    'Not held in Flie: the coordinator’s post-intervention file, plans nobody added above, and whatever has no file here. Add those yourself.',
+    'Not held in Flie: plans nobody added above, and whatever has no file here. Add those yourself.',
   'handover.open': 'Open the handover dossier',
   'handover.photos': 'Photos: {count}',
   'handover.proofs': 'Deliveries, material and photos linked: {count}',
@@ -12340,7 +12340,7 @@ export const pagesEn = {
     'Your administrator must first set the key that encrypts files. Until then nothing can be added here.',
   'documents.none': 'No documents yet.',
   'documents.hint':
-    'Data sheets of products, plans as built and maintenance manuals. Only administrators see them, and a customer only the ones you share.',
+    'Data sheets of products, plans as built, maintenance manuals and the safety coordinator’s post-intervention file. Only administrators see them, and a customer only the ones you share.',
   'documents.kind': 'What it is',
   'documents.kind.product': 'Product document',
   'documents.kind.as-built': 'As-built document',
@@ -12351,7 +12351,8 @@ export const pagesEn = {
   'documents.name': 'Name of the document',
   'documents.nameHint': 'For example the product, or what the plan shows.',
   'documents.file': 'File',
-  'documents.fileHint': 'A PDF or a photo, at most 5 MB. It is stored encrypted.',
+  'documents.fileHint':
+    'A PDF or a photo, at most 5 MB. It is stored encrypted. Add a larger file in parts.',
   'documents.photo': 'Photo',
   'documents.add': 'Add document',
   'documents.added': 'Document added.',
@@ -12378,6 +12379,74 @@ export const pagesEn = {
     'The photos, with the name and signature on the paper. They are stored encrypted, and deleted with your old records or after five years. If you switch this off, nobody can open them any more and they go only after that time. Remove them first if they must go sooner.',
   'choices.signedPaperPhotos.law':
     'The Code on well-being at work asks for a written fire permission, not for a photo of it. Keep the paper as well. An AI reading; no lawyer checked it.',
+  'handover.state.not-received': 'Not received',
+  'documents.kind.post-intervention': 'Post-intervention file of the safety coordinator',
+  'safety.kind.asbestos-training': 'Asbestos removal, basic training (32 hours)',
+  'safety.kind.asbestos-simple-training': 'Asbestos, simple operations only (8 hours)',
+  'safety.kind.asbestos-refresher': 'Asbestos, yearly refresher (8 hours)',
+  'safety.asbestosYear':
+    'The refresher is yearly, so Flie fills in one year; change it if the certificate says otherwise. Whoever misses a refresher follows the basic training again (Code of well-being at work, arts. VI.3-67 and VI.3-68). The organiser must be on the list of the FPS Employment. An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-notice':
+    'Your own asbestos removal at {site} has no notice to the labour inspectorate recorded. It goes at the latest 15 calendar days before the start (Code of well-being at work, art. VI.3-27, § 2). An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-notice-short':
+    'The notice for your own asbestos removal at {site} went less than 15 calendar days before the start it states, and no written agreement of the inspectorate is recorded (Code of well-being at work, art. VI.3-27, § 2). An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-notice-moved':
+    'The notice for your own asbestos removal at {site} states another start than the planned day. The inspectorate must hear of a change, with the reason, as soon as possible (Code of well-being at work, art. VI.3-27, § 2). An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-training':
+    'Your company removes asbestos at {site} and no training for that work is recorded. Whoever does it needs the training first: check it, or give the task to someone trained (Code of well-being at work, art. VI.3-67). An AI reading; no lawyer checked it.',
+  'ready.code.asbestos-refresher':
+    'Your company removes asbestos at {site} and the recorded asbestos training has ended. Whoever misses the yearly refresher follows the basic training again before doing this work (Code of well-being at work, art. VI.3-68). An AI reading; no lawyer checked it.',
+  'officeReminder.asbestosNotice':
+    'Asbestos removal “{title}” on {start}: tell the labour inspectorate by {last}',
+  'officeReminder.asbestosNoticeLate':
+    'Asbestos removal “{title}” on {start}: no notice recorded, and its last day was {last}',
+  'officeReminder.asbestosNoticeMoved':
+    'Asbestos removal “{title}” is now on {start}: tell the labour inspectorate about the change',
+  'officeReminder.asbestosNoticesMore': '{count} more asbestos removals with an open notice',
+  'officeReminder.asbestosTraining':
+    '{count} workers whose asbestos training ends soon or has ended',
+  'officeReminder.asbestosTraining.one': '1 worker whose asbestos training ends soon or has ended',
+  'choices.asbestosRemoval.title': 'Asbestos you remove yourself',
+  'choices.asbestosRemoval.question': 'Does your company remove asbestos itself?',
+  'choices.asbestosRemoval.on':
+    'Yes: follow the notice and the trainings. This also needs “Asbestos: ask before each job”.',
+  'choices.asbestosRemoval.what':
+    'On the asbestos page of a work order: whether it is your own removal, the last day for the notice to the labour inspectorate and the notice you sent. The Ready to start check and the Overview show an open notice and people without a valid training. Switching this off deletes nothing.',
+  'choices.asbestosRemoval.law':
+    'Code of well-being at work, arts. VI.3-27, VI.3-28, VI.3-67 and VI.3-68. Flie sends no notice, checks no approval and stops no work. An AI reading; no lawyer checked it.',
+  'asbestosRemoval.title': 'Your own asbestos removal',
+  'asbestosRemoval.off':
+    'Your company does not record its own asbestos removal. An administrator can switch it on under Company choices.',
+  'asbestosRemoval.method': 'Do you remove asbestos yourself on this job?',
+  'asbestosRemoval.methodHint':
+    'Simple operations are the ones listed in the Code of well-being at work, annex VI.3-2, A.',
+  'asbestosRemoval.method.none': 'No, or not known',
+  'asbestosRemoval.method.simple': 'Yes, simple operations only',
+  'asbestosRemoval.method.other': 'Yes, with another technique',
+  'asbestosRemoval.lastDay':
+    'Planned for {start}: the notice to the labour inspectorate goes at the latest on {last}.',
+  'asbestosRemoval.sentOn': 'Notice sent on',
+  'asbestosRemoval.startOn': 'Start stated in the notice',
+  'asbestosRemoval.startHint': 'If the work moves, tell the inspectorate, then change this day.',
+  'asbestosRemoval.reference': 'Reference of the notice (optional)',
+  'asbestosRemoval.agreedOn': 'Written agreement for urgent work on (optional)',
+  'asbestosRemoval.agreedHint':
+    'Urgent work may start sooner only with the inspectorate’s written agreement.',
+  'asbestosRemoval.sent': 'Notice sent on {date}.',
+  'asbestosRemoval.notSent': 'No notice recorded.',
+  'asbestosRemoval.issue.missing': 'No notice is recorded yet.',
+  'asbestosRemoval.issue.late':
+    'No notice is recorded and its last day has passed. Move the work, or ask the inspectorate for a written agreement if it is urgent.',
+  'asbestosRemoval.issue.short':
+    'The notice went less than 15 calendar days before the start it states, and no written agreement is recorded.',
+  'asbestosRemoval.issue.moved':
+    'The notice states {start}, not the planned day. Tell the inspectorate of the change, with the reason, as soon as possible.',
+  'asbestosRemoval.before':
+    'Consult the committee, or else the workers, before the notice goes. Give a copy to the employer at the place, and tell your prevention advisers.',
+  'asbestosRemoval.training':
+    'Whoever does the work has followed the basic training, and the refresher every year. Record both in the Dossier.',
+  'asbestosRemoval.source':
+    'Code of well-being at work, arts. VI.3-27, VI.3-28, VI.3-67 and VI.3-68. Flie sends nothing and does not say that the work may start. An AI reading; no lawyer checked it.',
   'choices.publicSiteEvents.title': 'Events on public works, recorded on site',
   'choices.publicSiteEvents.question':
     'May supervisors record on site what may cost time or money on public works?',

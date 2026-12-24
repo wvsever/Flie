@@ -1509,7 +1509,7 @@ export const pagesFr: PageMessages = {
   'bundle.offline': 'Rien n’a été enregistré : pas de connexion. Réessayez une fois en ligne.',
   'bundle.failed': 'Rien n’a été enregistré, car un fichier n’a pas pu être lu. Réessayez.',
   'handover.notHeld':
-    'Absents de Flie : le dossier d’intervention ultérieure du coordinateur, les plans que personne n’a ajoutés ci-dessus et tout ce qui n’a pas de fichier ici. Ajoutez-les vous-même.',
+    'Absents de Flie : les plans que personne n’a ajoutés ci-dessus et tout ce qui n’a pas de fichier ici. Ajoutez-les vous-même.',
   'handover.open': 'Ouvrir le dossier de réception',
   'handover.photos': 'Photos : {count}',
   'handover.proofs': 'Livraisons, matériaux et photos liés : {count}',
@@ -12672,7 +12672,7 @@ export const pagesFr: PageMessages = {
     'Votre administrateur doit d’abord configurer la clé qui chiffre les fichiers. D’ici là, rien ne peut être ajouté ici.',
   'documents.none': 'Pas encore de documents.',
   'documents.hint':
-    'Fiches techniques des produits, plans as-built et notices d’entretien. Seuls les administrateurs les voient, et un client seulement ceux que vous partagez.',
+    'Fiches techniques des produits, plans as-built, notices d’entretien et dossier d’intervention ultérieure du coordinateur de sécurité. Seuls les administrateurs les voient, et un client seulement ceux que vous partagez.',
   'documents.kind': 'De quoi il s’agit',
   'documents.kind.product': 'Document de produit',
   'documents.kind.as-built': 'Document as-built',
@@ -12683,7 +12683,8 @@ export const pagesFr: PageMessages = {
   'documents.name': 'Nom du document',
   'documents.nameHint': 'Par exemple le produit, ou ce que montre le plan.',
   'documents.file': 'Fichier',
-  'documents.fileHint': 'Un PDF ou une photo, 5 Mo au plus. Il est conservé chiffré.',
+  'documents.fileHint':
+    'Un PDF ou une photo, 5 Mo au plus. Il est conservé chiffré. Ajoutez un fichier plus lourd en plusieurs parties.',
   'documents.photo': 'Photo',
   'documents.add': 'Ajouter un document',
   'documents.added': 'Document ajouté.',
@@ -12711,6 +12712,78 @@ export const pagesFr: PageMessages = {
     'Les photos, avec le nom et la signature du document. Elles sont conservées chiffrées, et supprimées avec vos anciennes données ou après cinq ans. Si vous désactivez ceci, personne ne peut plus les ouvrir et elles ne disparaissent qu’après ce délai. Retirez-les d’abord si elles doivent partir plus tôt.',
   'choices.signedPaperPhotos.law':
     'Le Code du bien-être au travail demande un permis de feu écrit, pas une photo de celui-ci. Gardez aussi le document. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'handover.state.not-received': 'Non reçu',
+  'documents.kind.post-intervention':
+    'Dossier d’intervention ultérieure du coordinateur de sécurité',
+  'safety.kind.asbestos-training': 'Retrait d’amiante, formation de base (32 heures)',
+  'safety.kind.asbestos-simple-training': 'Amiante, traitements simples uniquement (8 heures)',
+  'safety.kind.asbestos-refresher': 'Amiante, recyclage annuel (8 heures)',
+  'safety.asbestosYear':
+    'Le recyclage est annuel : Flie indique donc un an ; modifiez-le si l’attestation dit autre chose. La personne qui manque un recyclage suit à nouveau la formation de base (code du bien-être au travail, art. VI.3-67 et VI.3-68). L’organisateur doit figurer sur la liste du SPF Emploi. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-notice':
+    'Aucune notification à l’inspection du travail n’est enregistrée pour votre propre retrait d’amiante sur {site}. Elle se fait au plus tard 15 jours calendrier avant le début (code du bien-être au travail, art. VI.3-27, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-notice-short':
+    'La notification de votre propre retrait d’amiante sur {site} est partie moins de 15 jours calendrier avant le début qu’elle indique, et aucun accord écrit de l’inspection n’est enregistré (code du bien-être au travail, art. VI.3-27, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-notice-moved':
+    'La notification de votre propre retrait d’amiante sur {site} indique un autre début que le jour prévu. L’inspection doit être informée d’un changement, avec la raison, dès que possible (code du bien-être au travail, art. VI.3-27, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-training':
+    'Votre entreprise retire de l’amiante sur {site} et aucune formation pour ce travail n’est enregistrée. La personne qui le fait a d’abord besoin de la formation : vérifiez ou confiez la tâche à une personne formée (code du bien-être au travail, art. VI.3-67). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-refresher':
+    'Votre entreprise retire de l’amiante sur {site} et la formation enregistrée a expiré. La personne qui manque le recyclage annuel suit à nouveau la formation de base avant ce travail (code du bien-être au travail, art. VI.3-68). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'officeReminder.asbestosNotice':
+    'Retrait d’amiante « {title} » le {start} : prévenez l’inspection du travail au plus tard le {last}',
+  'officeReminder.asbestosNoticeLate':
+    'Retrait d’amiante « {title} » le {start} : aucune notification enregistrée, le dernier jour était le {last}',
+  'officeReminder.asbestosNoticeMoved':
+    'Retrait d’amiante « {title} » désormais le {start} : signalez le changement à l’inspection du travail',
+  'officeReminder.asbestosNoticesMore':
+    'Encore {count} retraits d’amiante avec une notification en attente',
+  'officeReminder.asbestosTraining':
+    '{count} travailleurs dont la formation à l’amiante se termine bientôt ou est expirée',
+  'officeReminder.asbestosTraining.one':
+    '1 travailleur dont la formation à l’amiante se termine bientôt ou est expirée',
+  'choices.asbestosRemoval.title': 'L’amiante que vous retirez vous-même',
+  'choices.asbestosRemoval.question': 'Votre entreprise retire-t-elle elle-même de l’amiante ?',
+  'choices.asbestosRemoval.on':
+    'Oui : suivre la notification et les formations. Il faut aussi « Amiante : demander avant chaque travail ».',
+  'choices.asbestosRemoval.what':
+    'Sur la page amiante d’un bon de travail : s’il s’agit de votre propre retrait, le dernier jour pour la notification à l’inspection du travail et la notification envoyée. La vérification « Prêt à commencer » et l’Aperçu montrent une notification en attente et les personnes sans formation valable. Désactiver ne supprime rien.',
+  'choices.asbestosRemoval.law':
+    'Code du bien-être au travail, art. VI.3-27, VI.3-28, VI.3-67 et VI.3-68. Flie n’envoie aucune notification, ne vérifie aucun agrément et n’arrête aucun travail. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'asbestosRemoval.title': 'Votre propre retrait d’amiante',
+  'asbestosRemoval.off':
+    'Votre entreprise n’enregistre pas ses propres retraits d’amiante. Un administrateur peut l’activer dans les choix de l’entreprise.',
+  'asbestosRemoval.method': 'Retirez-vous vous-même de l’amiante pour ce travail ?',
+  'asbestosRemoval.methodHint':
+    'Les traitements simples sont ceux du code du bien-être au travail, annexe VI.3-2, A.',
+  'asbestosRemoval.method.none': 'Non, ou pas connu',
+  'asbestosRemoval.method.simple': 'Oui, traitements simples uniquement',
+  'asbestosRemoval.method.other': 'Oui, avec une autre technique',
+  'asbestosRemoval.lastDay':
+    'Prévu le {start} : la notification à l’inspection du travail se fait au plus tard le {last}.',
+  'asbestosRemoval.sentOn': 'Notification envoyée le',
+  'asbestosRemoval.startOn': 'Début indiqué dans la notification',
+  'asbestosRemoval.startHint':
+    'Si le travail change de jour, prévenez l’inspection, puis modifiez ce jour.',
+  'asbestosRemoval.reference': 'Référence de la notification (facultatif)',
+  'asbestosRemoval.agreedOn': 'Accord écrit pour travaux urgents le (facultatif)',
+  'asbestosRemoval.agreedHint':
+    'Des travaux urgents ne peuvent commencer plus tôt qu’avec l’accord écrit de l’inspection.',
+  'asbestosRemoval.sent': 'Notification envoyée le {date}.',
+  'asbestosRemoval.notSent': 'Aucune notification enregistrée.',
+  'asbestosRemoval.issue.missing': 'Aucune notification n’est encore enregistrée.',
+  'asbestosRemoval.issue.late':
+    'Aucune notification n’est enregistrée et le dernier jour est passé. Déplacez le travail, ou demandez un accord écrit à l’inspection s’il est urgent.',
+  'asbestosRemoval.issue.short':
+    'La notification est partie moins de 15 jours calendrier avant le début qu’elle indique, et aucun accord écrit n’est enregistré.',
+  'asbestosRemoval.issue.moved':
+    'La notification indique le {start}, pas le jour prévu. Signalez le changement à l’inspection dès que possible, avec la raison.',
+  'asbestosRemoval.before':
+    'Consultez le comité, ou à défaut les travailleurs, avant d’envoyer la notification. Donnez-en une copie à l’employeur sur place et prévenez vos conseillers en prévention.',
+  'asbestosRemoval.training':
+    'Les personnes qui font ce travail ont suivi la formation de base, et le recyclage chaque année. Enregistrez les deux dans le Dossier.',
+  'asbestosRemoval.source':
+    'Code du bien-être au travail, art. VI.3-27, VI.3-28, VI.3-67 et VI.3-68. Flie n’envoie rien et ne dit pas que le travail peut commencer. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.publicSiteEvents.title': 'Événements des marchés publics, notés sur le chantier',
   'choices.publicSiteEvents.question':
     'Les chefs d’équipe peuvent-ils noter sur place ce qui peut coûter du temps ou de l’argent dans un marché public ?',

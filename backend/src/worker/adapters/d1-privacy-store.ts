@@ -252,6 +252,15 @@ const SECTIONS: readonly Section[] = [
           FROM work_order_asbestos WHERE updated_by = ?1 ORDER BY updated_at`,
   },
   {
+    // The company's own removal work and its notice, as the person last saved them (ADR 0198).
+    name: 'asbestosRemovals',
+    by: 'user',
+    sql: `SELECT work_order_id AS workOrderId, method, notice_sent_on AS noticeSentOn,
+            notice_start_on AS noticeStartOn, notice_reference AS noticeReference,
+            agreed_on AS agreedOn, updated_at AS updatedAt
+          FROM work_order_asbestos_removals WHERE updated_by = ?1 ORDER BY updated_at`,
+  },
+  {
     // The analysis and the decision to resume after a find, as the person recorded them.
     name: 'asbestosOutcomes',
     by: 'user',

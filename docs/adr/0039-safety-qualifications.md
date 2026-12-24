@@ -203,3 +203,7 @@ The project owner accepted three recommendations of the Fable review of 7 Decemb
 ## Note, 24 December 2026: what may count instead of the training
 
 Where a worker has neither the eight-hour basic training nor an exemption, the office now sees a question first: is there a valid VCA certificate, five years' experience in construction in the last ten years, or a comparable training from another EU country? One of these may count instead (PC 124 agreement of 12 May 2022, arts. 6 and 7). The office ticks the exemption itself and keeps the proof. No migration and no new data. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
+
+## Amendment: asbestos trainings (24 December 2026)
+
+Three more kinds, accepted by the agent with [ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md): `asbestos-training`, `asbestos-simple-training` and `asbestos-refresher`. Like the diisocyanate training they take no exemption and no site requires them; the work order says whether they matter.

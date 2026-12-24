@@ -79,6 +79,7 @@ export const PRIVACY_CHOICES = {
   limosaSeen: true,
   weatherAbsences: true,
   asbestosCheck: false,
+  asbestosRemoval: false,
   neighbourPhotos: true,
   neighbourPhotoYears: true,
   neighbourInteriors: true,
