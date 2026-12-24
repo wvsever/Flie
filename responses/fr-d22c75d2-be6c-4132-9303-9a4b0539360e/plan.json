@@ -1,0 +1,67 @@
+{
+ "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+ "counts": {
+  "EXCLUDED": 0,
+  "IMPROVE": 1,
+  "NO_EDIT": 0,
+  "RECHECK": 0,
+  "REMARKS": 1
+ },
+ "items": [
+  {
+   "currentDigest": "ce41716c05b48fab93ae87ec376ae6cf5849fca84f76eab89a2b5120c9571016",
+   "id": "lk-172b65bf-4955-4593-98f5-5a24237714a7",
+   "pinnedDigest": "ce41716c05b48fab93ae87ec376ae6cf5849fca84f76eab89a2b5120c9571016",
+   "readinessReasons": [],
+   "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-af459291f86dbb0f703d30e1-FINAL_REVIEW-claude-20261224-rf1500.json"
+    }
+   ],
+   "route": "REMARKS"
+  },
+  {
+   "currentDigest": "f582937d5997a533e3cf09c2c7a796a44c9f85c0632ebb5b310ee63adf235cc2",
+   "id": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+   "pinnedDigest": "f582937d5997a533e3cf09c2c7a796a44c9f85c0632ebb5b310ee63adf235cc2",
+   "readinessReasons": [
+    "Opus claude-20261224-rf1500: CORRECT",
+    "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+    "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+    "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+   ],
+   "reason": "review finding or explicit follow-up requires investigation",
+   "reviewResults": [
+    {
+     "disposition": "CORRECT",
+     "findingIds": [
+      "f1",
+      "f2"
+     ],
+     "result": "lp-af459291f86dbb0f703d30e1-FINAL_REVIEW-claude-20261224-rf1500.json"
+    }
+   ],
+   "route": "IMPROVE"
+  }
+ ],
+ "packages": [
+  {
+   "members": [
+    {
+     "digest": "f582937d5997a533e3cf09c2c7a796a44c9f85c0632ebb5b310ee63adf235cc2",
+     "id": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2"
+    }
+   ],
+   "packageId": "lp-2bc90b81f6661f9a78d31749",
+   "protocolVersion": "1.1.0",
+   "scope": "improvement:lp-622822a19a540f7ec028cee7"
+  }
+ ],
+ "parentPackageId": "lp-622822a19a540f7ec028cee7",
+ "schemaVersion": "1.0.0"
+}
