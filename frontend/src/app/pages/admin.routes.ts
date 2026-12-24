@@ -12,6 +12,21 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  // The register of equipment inspections, a company choice (BC37, ADR 0111).
+  {
+    path: 'equipment-inspections',
+    loadComponent: () => import('./equipment-inspections').then((m) => m.EquipmentInspections),
+  },
+  // The log of accidents and first aid, a company choice (BC37, ADR 0112).
+  {
+    path: 'accidents',
+    loadComponent: () => import('./accidents').then((m) => m.Accidents),
+  },
+  // An inspection dossier per site (BC37, ADR 0110), opened from the site page.
+  {
+    path: 'sites/:id/inspection',
+    loadComponent: () => import('./site-inspection').then((m) => m.SiteInspection),
+  },
   // What the company's agents proposed (ADR 0071).
   { path: 'to-review', loadComponent: () => import('./to-review').then((m) => m.ToReview) },
   // Counterparty withholding checks (BC3, ADR 0041), linked from the dossier.
@@ -34,6 +49,16 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/payments',
     loadComponent: () => import('./counterparty-payments').then((m) => m.CounterpartyPaymentsPage),
   },
+  // Invoices received from suppliers (BC38, ADR 0080), linked from the withholding checks.
+  {
+    path: 'withholding-checks/supplier-invoices',
+    loadComponent: () => import('./supplier-invoices').then((m) => m.SupplierInvoicesPage),
+  },
+  // One of them against its purchase order (BC13, ADR 0086), linked from both lists.
+  {
+    path: 'withholding-checks/supplier-invoices/:id/order',
+    loadComponent: () => import('./supplier-invoice-order'),
+  },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   // Itemised quotations (B1, ADR 0067); one quotation is linked from the list.
   { path: 'quotations', loadComponent: () => import('./quotations').then((m) => m.Quotations) },
@@ -48,6 +73,32 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
+  },
+  // A public claim's detailed statement (BC25, ADR 0094), linked from the claim.
+  {
+    path: 'projects/:id/claims/:claimId/statement',
+    loadComponent: () => import('./claim-statement').then((m) => m.ClaimStatementPage),
+  },
+  // A project's handover dossier (BC40, ADR 0085), linked from Projects & sites.
+  {
+    path: 'projects/:id/handover',
+    loadComponent: () => import('./project-handover').then((m) => m.ProjectHandover),
+  },
+  // References to the company's prevention documents (BC37, ADR 0084), linked from Settings.
+  {
+    path: 'settings/prevention',
+    loadComponent: () => import('./prevention-documents').then((m) => m.PreventionDocuments),
+  },
+  // The company's contractor recognitions (BC31, ADR 0083), linked from Settings and from a
+  // public works contract.
+  {
+    path: 'settings/recognitions',
+    loadComponent: () => import('./company-recognitions').then((m) => m.CompanyRecognitions),
+  },
+  // What the first-aid card on the worker's phone says (BC44, ADR 0065), linked from the choices.
+  {
+    path: 'settings/first-aid-card',
+    loadComponent: () => import('./first-aid-settings').then((m) => m.FirstAidSettings),
   },
   // The company's working-time arrangements (BC22, ADR 0044 amendment), linked from Settings
   // and from the working-time notes on Hours.
@@ -71,6 +122,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/agreements',
     loadComponent: () => import('./agreement-sources').then((m) => m.AgreementSources),
   },
+  // What construction agreements add to the wage (BC35, ADR 0074), linked from the page above.
+  {
+    path: 'settings/agreements/allowances',
+    loadComponent: () => import('./sector-allowances').then((m) => m.SectorAllowances),
+  },
   // Permit expiry reminders by e-mail (BC16, ADR 0052), linked from the permit reminder card
   // on Settings.
   {
@@ -81,6 +137,11 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'settings/agents',
     loadComponent: () => import('./agents').then((m) => m.Agents),
+  },
+  // Where an administrator agrees to connect an assistant (ADR 0076); the Worker sends them here.
+  {
+    path: 'settings/agents/connect',
+    loadComponent: () => import('./agent-connect').then((m) => m.AgentConnect),
   },
   // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
   // from Hours and from the working-time arrangements.

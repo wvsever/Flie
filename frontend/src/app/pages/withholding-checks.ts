@@ -14,6 +14,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatCompanyNumber } from './chain';
+import { WithholdingConsult, type ConsultedCheck } from './withholding-consult';
 import {
   adviseProject,
   CHECK_OUTCOMES,
@@ -45,12 +46,13 @@ const STATUS: Readonly<Record<Freshness, string>> = {
 /**
  * Counterparty withholding-obligation checks, recorded by hand by administrators (BC3, ADR
  * 0041). Per counterparty the latest check, its age and whether it is stale, or unknown when
- * none is recorded. Flie consults no service, computes no amount and never says a payment is
- * cleared; checks are never changed, and a mistake is answered by recording a new one.
+ * none is recorded. Where the installation configured it, RSZ's service can be asked from the form
+ * (ADR 0081). The page computes no amount and never says a payment is cleared; checks are never
+ * changed, and a mistake is answered by recording a new one.
  */
 @Component({
   selector: 'flie-withholding-checks',
-  imports: [RouterLink],
+  imports: [RouterLink, WithholdingConsult],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -65,9 +67,14 @@ const STATUS: Readonly<Record<Freshness, string>> = {
         <p>
           <a routerLink="/withholding-checks/payments">{{ i18n.t('withholding.payments') }}</a>
         </p>
+        <p>
+          <a routerLink="/withholding-checks/supplier-invoices">{{
+            i18n.t('withholding.supplierInvoices')
+          }}</a>
+        </p>
       </header>
       <p class="notice" role="note">
-        {{ i18n.t('withholding.never') }}
+        {{ i18n.t(listing()?.service ? 'withholding.neverService' : 'withholding.never') }}
         <a [href]="service" target="_blank" rel="noopener noreferrer">{{
           i18n.t('withholding.service')
         }}</a>
@@ -247,6 +254,13 @@ const STATUS: Readonly<Record<Freshness, string>> = {
               />
             </div>
           </div>
+          @if (listing.service; as mode) {
+            <flie-withholding-consult
+              [companyNumber]="typedNumber()"
+              [mode]="mode"
+              (use)="fromService($event)"
+            />
+          }
           <div class="field">
             <label class="field-label" for="check-project">{{
               i18n.t('withholding.projectField')
@@ -570,6 +584,15 @@ export class WithholdingChecks implements OnInit {
     this.projectId.set(this.suggestion(line.companyNumber) ?? '');
     this.message.set(null);
     document.getElementById('check-at')?.focus();
+  }
+
+  /** Fills in the form with the service's answer; the administrator still saves the check. */
+  protected fromService(check: ConsultedCheck): void {
+    this.checkedAt.set(localInputValue(new Date(check.consultedAt)));
+    this.outcome.set(check.outcome);
+    this.evidence.set(check.evidence);
+    this.message.set(null);
+    document.getElementById('check-evidence')?.focus();
   }
 
   /** One tap: what the service reported for this company, consulted now, without evidence. */

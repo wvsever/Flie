@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-b813ec4a-0c9d-4ad2-91b5-ade8b4e10005",
   "kind": "obligation",
-  "title": "CRA security update distribution",
+  "title": "Cyber Resilience Act Annex I, part II, point 8: available security updates must be distributed without delay, free of charge (unless otherwise agreed with a business user for a tailor-made product) and with advice to users; from 11 December 2027",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-08eb28ef-900f-4ffa-bde0-51784be06bad"],
   "evidence": [
@@ -35,42 +35,112 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "tenzij anders overeengekomen tussen een fabrikant en een zakelijke gebruiker met betrekking tot een product met digitale elementen op maat"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-b6516009617b218514f78b9a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“fabrikant”: een natuurlijke of rechtspersoon die producten met digitale elementen ontwikkelt of vervaardigt of die producten met digitale elementen laat ontwerpen, ontwikkelen of vervaardigen, en die onder zijn naam of merk tegen betaling, met een verdienmodel of gratis in de handel brengt;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-932661a36c657c87d0cd444c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ervoor zorgen dat, wanneer er beveiligingsupdates beschikbaar zijn om vastgestelde beveiligingsproblemen aan te pakken, die onverwijld en — tenzij anders overeengekomen tussen een fabrikant en een zakelijke gebruiker met betrekking tot een product met digitale elementen op maat — kosteloos worden verspreid, vergezeld van adviezen met relevante informatie voor gebruikers, onder meer over eventueel te nemen maatregelen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Fabrikanten zorgen ervoor, wanneer zij een product met digitale elementen in de handel brengen en gedurende de ondersteuningsperiode, dat de kwetsbaarheden van dat product, met inbegrip van de componenten daarvan, doeltreffend en in overeenstemming met de essentiële cyberbeveiligingsvereisten van deel II van bijlage I worden aangepakt."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing met ingang van 11 december 2027."
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 14 is evenwel van toepassing met ingang van 11 september 2026, en hoofdstuk IV (de artikelen 35 tot en met 51) is van toepassing met ingang van 11 juni 2026."
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor producten met digitale elementen die vóór 11 december 2027 in de handel zijn gebracht, gelden de vereisten van deze verordening alleen indien die producten vanaf die datum ingrijpend worden gewijzigd."
     }
   ],
   "actor": {
-    "text": "Manufacturer of product with digital elements",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Manufacturer: the person who develops or manufactures products with digital elements, or has them designed, developed or manufactured, and markets them under its own name or trademark, for payment, through monetisation or free of charge.",
+    "evidenceIds": ["e4"]
   },
   "action": {
-    "text": "Distribute available security updates without delay and free of charge with relevant user advice.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Must ensure that available security updates that address identified security issues are distributed without delay and free of charge, accompanied by advisory messages with the relevant information for users, including on any action to be taken.",
+    "evidenceIds": ["e1", "e2", "e5"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Security updates are available to address identified security issues.",
+      "evidenceIds": ["e1", "e5"]
+    },
+    {
+      "text": "The manufacturer must meet the vulnerability-handling requirements of Annex I, part II, when placing the product on the market and during the support period (Article 13(8)).",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "Different arrangement agreed between manufacturer and business user for bespoke product.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Only to \"free of charge\": a manufacturer and a business user may agree otherwise for a tailor-made product with digital elements. The clause stands between \"without delay\" and \"free of charge\"; the duties to distribute without delay and to add advice are not affected.",
+      "evidenceIds": ["e3", "e5"]
     }
   ],
   "timing": [
     {
-      "text": "Without delay when available.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Without delay (onverwijld) once the updates are available; the text gives no number of days.",
+      "evidenceIds": ["e1", "e5"]
+    },
+    {
+      "text": "Applies from 11 December 2027, the general application date; this requirement is not among the provisions that apply earlier (Article 71(2)).",
+      "evidenceIds": ["e7", "e8"]
+    },
+    {
+      "text": "For products placed on the market before 11 December 2027, the requirements apply only if the product is substantially modified from that date (Article 69(2)).",
+      "evidenceIds": ["e9"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Verify scope, commercial activity, role, Article 71 application dates and transitional provisions; no conclusion on Flie itself.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Read in the archived Dutch consolidated text of Regulation (EU) 2024/2847 (source eu-cyber-resilience-act-2024-2847, with corrigenda C1 and C2). The authentic Official Journal text, delegated and implementing acts and any later amendment are not archived and were not read.",
+    "The length of the support period and the period during which issued updates must remain available (Article 13(8) and (9)) are not restated.",
+    "The product scope of Article 2 and its exclusions are not restated. Whether Flie is a covered product, or who would be its manufacturer, is not decided. Research proposition, not validated; no executable rule. Empty arrays do not establish absence of other conditions or exceptions.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b26-im2): point 8 was quoted as one continuous passage, the agreement with a business user was limited to \"free of charge\", and the application date and transition were added. Not yet independently reviewed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
-    "propositionSha256": "00bbe1af0d52f103a62012a39a078abb75866a21589518ac952c33e7a7a4de1a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Annex I Part II point 8 with Article 13(8)-(10) of Regulation (EU) 2024/2847; the free and prompt distribution of security updates with advice and the bespoke-product exception are quoted as written. It bears on the register's assessment of what a manufacturer of a product like Flie would owe its users."
-  }
+  "review": null
 }

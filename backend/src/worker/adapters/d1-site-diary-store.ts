@@ -5,7 +5,7 @@ import type {
   SiteDiaryStore,
 } from '../../application/site-diary-ports';
 import type { LocalDate } from '../../domain/dates';
-import type { DiaryWeather } from '../../domain/site-diary';
+import type { DayMark, DayMeasure, DiaryWeather } from '../../domain/site-diary';
 
 interface Row {
   id: string;
@@ -13,13 +13,16 @@ interface Row {
   diary_date: string;
   weather: DiaryWeather | null;
   note: string;
+  day_mark: DayMark | null;
+  measures: string;
   version: number;
   updated_by_name: string;
   updated_at: string;
 }
 
 /** The author's name is read from users on each request, so erasure's label shows at once. */
-const SELECT = `SELECT d.id, d.worksite_id, d.diary_date, d.weather, d.note, d.version,
+const SELECT = `SELECT d.id, d.worksite_id, d.diary_date, d.weather, d.note, d.day_mark,
+    d.measures, d.version,
     u.display_name AS updated_by_name, d.updated_at
   FROM site_diary_entries d JOIN users u ON u.id = d.updated_by`;
 
@@ -29,6 +32,8 @@ const toEntry = (r: Row): DiaryEntry => ({
   date: r.diary_date,
   weather: r.weather,
   note: r.note,
+  dayMark: r.day_mark,
+  measures: JSON.parse(r.measures) as DayMeasure[],
   version: r.version,
   updatedByName: r.updated_by_name,
   updatedAt: r.updated_at,
@@ -54,13 +59,14 @@ export class D1SiteDiaryStore implements SiteDiaryStore {
     return row === null ? null : toEntry(row);
   }
 
-  // The weather and the note's length go into the audit event, never the note's text.
+  // The weather, the measures ticked and the note's length go into the audit event, never the note's text.
   private audit(entryId: string, entry: DiaryWrite, version: string): D1PreparedStatement {
     return this.db
       .prepare(
         `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
          SELECT ?, ?, 'site-diary.write', 'site-diary', ?, ?,
-           json_object('date', ?, 'weather', ?, 'noteLength', ?, 'version', ${version})
+           json_object('date', ?, 'weather', ?, 'noteLength', ?, 'dayMark', ?,
+             'measures', json(?), 'version', ${version})
          WHERE changes() = 1`,
       )
       .bind(
@@ -71,6 +77,8 @@ export class D1SiteDiaryStore implements SiteDiaryStore {
         entry.date,
         entry.weather,
         entry.note.length,
+        entry.dayMark,
+        JSON.stringify(entry.measures),
       );
   }
 
@@ -79,9 +87,9 @@ export class D1SiteDiaryStore implements SiteDiaryStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO site_diary_entries (id, worksite_id, diary_date, weather, note, version,
-               updated_by, created_at, updated_at)
-             VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?)`,
+            `INSERT INTO site_diary_entries (id, worksite_id, diary_date, weather, note, day_mark, measures,
+               version, updated_by, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)`,
           )
           .bind(
             id,
@@ -89,6 +97,8 @@ export class D1SiteDiaryStore implements SiteDiaryStore {
             entry.date,
             entry.weather,
             entry.note,
+            entry.dayMark,
+            JSON.stringify(entry.measures),
             entry.actorUserId,
             entry.at,
             entry.at,
@@ -108,11 +118,20 @@ export class D1SiteDiaryStore implements SiteDiaryStore {
     const [result] = await this.db.batch([
       this.db
         .prepare(
-          `UPDATE site_diary_entries SET weather = ?, note = ?, version = version + 1,
-             updated_by = ?, updated_at = ?
+          `UPDATE site_diary_entries SET weather = ?, note = ?, day_mark = ?, measures = ?,
+             version = version + 1, updated_by = ?, updated_at = ?
            WHERE id = ? AND version = ?`,
         )
-        .bind(entry.weather, entry.note, entry.actorUserId, entry.at, current.id, version),
+        .bind(
+          entry.weather,
+          entry.note,
+          entry.dayMark,
+          JSON.stringify(entry.measures),
+          entry.actorUserId,
+          entry.at,
+          current.id,
+          version,
+        ),
       this.audit(current.id, entry, String(version + 1)),
     ]);
     return (result?.meta.changes ?? 0) === 1 ? 'updated' : 'stale';

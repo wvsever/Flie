@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001",
   "kind": "exception",
-  "title": "Machinery identical replacement safety component exclusion",
+  "title": "Directive 2006/42/EC does not apply to safety components replacing identical components and supplied by the manufacturer of the original machinery (Article 1(2)(a))",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
   "evidence": [
@@ -15,32 +15,110 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "veiligheidscomponenten die bestemd zijn om identieke componenten te vervangen en die geleverd zijn door de fabrikant van de oorspronkelijke machine;"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-3a09de13039dee41d7ffe552",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze richtlijn is niet van toepassing op:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-3a09de13039dee41d7ffe552",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze richtlijn is van toepassing op de volgende producten:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-3a09de13039dee41d7ffe552",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "veiligheidscomponenten;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
     }
   ],
   "actor": {
-    "text": "Manufacturer of original machine supplying replacement component",
-    "evidenceIds": ["e1"]
+    "text": "No addressee: Article 1(2)(a) excludes products from the scope of the Directive.",
+    "evidenceIds": ["e2", "e1"]
   },
   "action": {
-    "text": "Article 1(2)(a) excludes safety components intended to replace identical components and supplied by the original machinery manufacturer.",
-    "evidenceIds": ["e1"]
+    "text": "The Directive does not apply to safety components intended to replace identical components and supplied by the manufacturer of the original machinery.",
+    "evidenceIds": ["e2", "e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The component is intended to replace an identical component.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The component is supplied by the manufacturer of the original machinery. Both conditions must be met; a component from another supplier, or a non-identical one, is not covered by this exclusion.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The Directive applies until its repeal with effect from 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)); that Regulation applies from the same date (Article 54, which sets other dates for listed articles). On 23 December 2026 the Directive is still the applicable text.",
+      "evidenceIds": ["e5", "e7"]
+    },
+    {
+      "text": "Member States may not impede the making available on the market of products placed on the market in accordance with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Article 52(1)).",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Verify Belgian implementation and transition to Regulation 2023/1230. Product-design duties are not automatically employer inspection duties.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "The Directive is addressed to the Member States; the Belgian transposition is not archived and was not read, so the Belgian wording and applicability stay unknown. Product-design duties are not automatically employer inspection duties.",
+    "Source: archived Dutch consolidated text of Directive 2006/42/EC and archived Dutch text of Regulation (EU) 2023/1230 with corrigendum marker C1; amendments not in the archived copies stay unknown. Research proposition, not an executable compliance rule.",
+    "LR5 improvement 2026-12-23: operative exclusion words quoted, supply by the original manufacturer moved to the conditions, link to the Article 1(1) scope record and the repeal date added. Review reset because the digest changed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "f2db579642cf295639162b659cd61332b7ef5ea032d525907588f5c538cc53c2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Directive art. 1(2)(a) read with art. 1(1); safety components replacing identical ones and supplied by the original manufacturer are excluded. It applies because it helps a company that replaces safety components on machinery it owns for machinery placed on the market under the directive, which Regulation (EU) 2023/1230 replaces from 20 January 2027."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+      "evidenceIds": ["e2", "e3", "e4", "e1"],
+      "note": "Article 1(2)(a) removes these safety components from the scope that Article 1(1)(c) gives the Directive."
+    }
+  ]
 }

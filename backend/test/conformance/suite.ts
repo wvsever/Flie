@@ -73,6 +73,7 @@ export function conformanceSuite(name: string, host: () => ConformanceHost): voi
     let admin = '';
     let sam = '';
     let robin = '';
+    let recordedWeek = '';
     beforeAll(async () => {
       [admin, sam, robin] = [
         await signIn(DEMO.admin),
@@ -189,6 +190,7 @@ export function conformanceSuite(name: string, host: () => ConformanceHost): voi
 
       // The supervisor reviews the week and approves it once, at the revision they saw.
       const week = weekStart(localDateIn(new Date(start.occurredAt), 'Europe/Brussels'));
+      recordedWeek = week;
       const list = await json<{
         timesheets: { workerId: string; revision: string; totalMs: number }[];
       }>(await call(`/api/v1/timesheets?week=${week}`, { cookie: sam }));
@@ -300,10 +302,12 @@ export function conformanceSuite(name: string, host: () => ConformanceHost): voi
       await host().maintenance();
       // The run kept current records and sessions, and the app still answers.
       expect((await call('/api/v1/session', { cookie: robin })).status).toBe(200);
-      const time = await json<{ sessions: unknown[] }>(
-        await call('/api/v1/me/time', { cookie: robin }),
+      // Read by week: "my time" shows today only, and the hours may have been recorded before midnight.
+      const list = await json<{ timesheets: { workerId: string; totalMs: number }[] }>(
+        await call(`/api/v1/timesheets?week=${recordedWeek}`, { cookie: sam }),
       );
-      expect(time.sessions.length).toBeGreaterThan(0);
+      const row = list.timesheets.find((entry) => entry.workerId === ROBIN);
+      expect(row?.totalMs).toBeGreaterThan(0);
     });
   });
 }

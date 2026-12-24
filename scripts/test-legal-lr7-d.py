@@ -21,7 +21,7 @@ class RunReportsTests(unittest.TestCase):
         root = pathlib.Path(__file__).resolve().parent
         snap = {"baseCommit":"a" * 40}
         reports = improvement.RunReports()
-        def projection(path, day):
+        def projection(path, day, **_):
             return {"baseCommit":snap["baseCommit"], "asOf":day}
         with mock.patch.object(improvement.queue, "base_commit", return_value=snap["baseCommit"]) as head, \
              mock.patch.object(improvement.quality, "build", side_effect=projection) as quality_build, \
