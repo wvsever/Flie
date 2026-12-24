@@ -1,0 +1,98 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T21:15:28Z",
+  "executorCommit": "9331bc71c901ef463cc6a2976f5c1e221b38e4e8",
+  "requestCommit": "619989b0b0689995338338c7448776f070cd3be3",
+  "resourceUsage": {
+   "processCpuNanoseconds": 175365366,
+   "processPeakRssBytes": 976109568,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 175365397,
+   "waitedChildCpuNanoseconds": 4738000,
+   "waitedChildPeakRssBytes": 976109568
+  },
+  "runAttempt": "1",
+  "runId": "51667986067",
+  "startedAt": "2026-12-24T21:15:27Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-29855c41-0e36-48c8-8dca-4f41a3ca2e3d",
+ "requestSha256": "1e998bb8e8072b4607b08b9545c84e3516dd9f664426cb834df6ae21af6d9b03",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "38bb1ca76f39d791df0da77f71fb1b67a1d6e5fd5942e074d3def735ac8247d0",
+   "digestVersion": "2",
+   "executorCommit": "9331bc71c901ef463cc6a2976f5c1e221b38e4e8",
+   "mainCommit": "9331bc71c901ef463cc6a2976f5c1e221b38e4e8",
+   "propositionDigests": {
+    "lk-ae0c4bc8-a025-4702-8470-fcfec68322f5": "5bc78c64421270315beba21bada4125eab183976d432fea61f848be0ffac135c"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "b840bb1903006863e89e2716efd993fd30f9f9c5f03d850c70521b12c4f88c4d",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "1cc0aaea6b2e92260ff0bb3628c47d281c57d6bc9be64905a1804879c93d428f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1cc0aaea6b2e; this record has 5bc78c644212",
+      "propositionId": "lk-ae0c4bc8-a025-4702-8470-fcfec68322f5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5bc78c64421270315beba21bada4125eab183976d432fea61f848be0ffac135c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6da710f40895bbd03151fa95",
+      "sourceId": "wellbeing-codex-simplification-royal-decree-2024-05-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8998b17a9ba5eba30a82f93c",
+      "sourceId": "wellbeing-codex-simplification-royal-decree-2024-05-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ae0c4bc8-a025-4702-8470-fcfec68322f5",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
