@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-925309ab-a523-4454-b163-6762066379ca",
+  "kind": "obligation",
+  "title": "VLAREM II annex 1, rubric 31.1 (stationary combustion engines and gas turbines, version from 3 November 2026): the operator of fixed engines below 1 MW that drive emergency generators or fire-water pumps and run less than 100 operating hours per calendar year (not classified in rubric 31.1) registers the hours in which they are in operation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "versionId": "1553169",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "31. | Motoren met inwendige verbranding (stationaire motoren en gasturbines) (Voor machines met elektriciteitsproductie, voor het gedeelte elektriciteitsproductie: zie rubriek 12.1.)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "versionId": "1553169",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "31.1. | stationaire motoren en gasturbines met een totaal nominaal thermisch ingangsvermogen van:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "versionId": "1553169",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Vast opgestelde motoren met een nominaal thermisch ingangsvermogen van minder dan 1 MW die minder dan 100 bedrijfsuren per kalenderjaar in bedrijf zijn en die noodgeneratoren of bluswaterpompen aandrijven, zijn niet ingedeeld in deze rubriek."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "versionId": "1553169",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "De exploitant van die installaties registreert de uren waarin ze in bedrijf zijn."
+    }
+  ],
+  "actor": {
+    "text": "The operator (exploitant) of those installations.",
+    "evidenceIds": ["e5"]
+  },
+  "action": {
+    "text": "Register the hours in which the installations are in operation.",
+    "evidenceIds": ["e5"]
+  },
+  "conditions": [
+    {
+      "text": "'Those installations' are the fixed engines with a nominal thermal input below 1 MW, in operation less than 100 operating hours per calendar year, that drive emergency generators or fire-water pumps and are not classified in rubric 31.1.",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "The rule is part of rubric 31.1 of the classification list (stationary engines and gas turbines).",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "The text sets no form, retention period or recipient for the register; chapter 5.31 of VLAREM II was not read for such details.",
+    "The exclusion itself is stated in lk-d7e19079-af36-424f-b151-8444c17d17e4.",
+    "Source: VLAREM II annex 1 (classification list), rubrics 30 to 36.4, one Codex Vlaanderen article version (version ID 1553169) from 3 November 2026 with its table, extracted one row per table line with cells joined by ' | '. Phase 1 found no later or announced Codex version for this part of annex 1 on 9 December 2026. The version from 3 November 2026 comes from the industrial emissions decree of 1 October 2026 (flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01), whose art. 41 changes in rubric 31 only rubrics 31.2, b), and 31.3 and does not change the wording, exceptions or classes of rubric 31.1. That decree names a decree of 11 September 2026 as the last earlier amendment of annex 1; that decree is archived (flemish-vlarem-ii-explosives-amendment-decree-2026-09-11) and was read: its art. 1 replaces only rubric 38.1, from 3 November 2026 (art. 2), so it does not touch rubric 31. The earlier version of the rubric is not saved and was not compared word for word. A Codex consolidation is not the Belgian Official Gazette.",
+    "For Flie: the office or a supervisor could keep an hours log for a fixed emergency generator; Flie must not decide that an installation is or is not classified.",
+    "LR5 improvement 2026-12-24: split from lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff, which joined the construction-site exclusion, the emergency-engine exclusion, the operator's duty to register the operating hours of those engines and the classes of rubric 31.1; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-46c47a0159f8ab28e887432d) asked for this split. Evidence keeps the original IDs. Successors: lk-708923ba-1ef1-4d1c-b755-bf8942b36da4 (construction-site exclusion), lk-d7e19079-af36-424f-b151-8444c17d17e4 (emergency-engine exclusion), lk-925309ab-a523-4454-b163-6762066379ca (hours register), lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf (classes).",
+    "Research proposition, not validated, not legal advice and not an executable rule; it does not establish that a company's activity is classified, which rubric or class applies, or that it complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "review": null,
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
+      "evidenceIds": ["e5"],
+      "note": "Atomic successor: the operator's duty to register the operating hours."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-d7e19079-af36-424f-b151-8444c17d17e4",
+      "evidenceIds": ["e4", "e5"],
+      "note": "'De exploitant van die installaties': the duty concerns the engines excluded in the emergency-engine exception."
+    }
+  ]
+}

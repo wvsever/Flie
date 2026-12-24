@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cf30352b-e25c-4d92-8649-5199f0769c4a",
   "kind": "obligation",
   "title": "VLAREM II art. 5.2.1.2 §§ 5-6: a waste storage or treatment installation may accept only the waste and carry out only the treatments its environmental permit (or, failing that, the application) names; the operator checks every load for origin, nature and quantity with at least a visual inspection, confirms every accepted delivery in writing, and must be able to total supplied, treated, stored and removed waste by waste-catalogue code on the supervisor's request",
@@ -111,18 +111,10 @@
   "limitations": [
     "The duty rests on the receiving waste installation. For a contractor the practical point is that each accepted load should come with a written acceptance confirmation that it can keep as evidence of disposal; whether the contractor must keep it is governed by VLAREMA (waste registers, identification forms), which was not read for this proposition. The landfill-specific notification of refused waste in the same paragraph is left out. Rubric 2.2.2, h) is the class 3 installation that treats waste of one building or demolition site or road work on the spot (quoted in lk-03573a75-08b1-4b7e-bf72-5ffb2c3b851c), so a crusher brought to one site is outside this section; rubrics 2.3.2, f) and 2.3.3, b) were not read.",
     "Archived VLAREM II consolidation (Codex Vlaanderen open data) only; passages carry no version ID. The quoted article versions are marked as applying from the date in their heading with no recorded end in the archived table of contents, but force on 9 December 2026, later amendments (several VLAREM II provisions change from 11 December 2026) and the authentic Belgian Official Gazette text were not verified.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish absence of conditions. No executable rule and no legal advice."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish absence of conditions. No executable rule and no legal advice.",
+    "LR5 improvement 2026-12-24: split into lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c (§ 5, first to third paragraphs), lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15 (§ 5, fourth paragraph) and lk-74d7f256-994a-4011-b537-81cbfa0bafdb (§ 6); this record keeps its original text, evidence and history and is no longer the current statement."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "ea0b0eaa7c0e8825e6ce43df27f67988d205b407813c11665af1bf68f9438c08",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.2.1.1 and 5.2.1.2 were read in full, and every claim has a quote that says it; the quotes for rubric 2 and for the permitted treatments were added at this review. No later version of the quoted articles is in the saved consolidation. It applies to a construction company that delivers waste to a waste installation or runs one, for example a sorting site. On the merge with the concurrent Opus review the exclusion of art. 5.2.1.1 § 6 was added with its quote (e7), as Opus had done; rubric 2.2.2, h) was checked in the saved classification list."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -142,5 +134,14 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
     }
-  ]
+  ],
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three rules of art. 5.2.1.2 §§ 5-6 with different triggers (permit limits on accepted waste and treatments; inspection and written confirmation of each load; totals on the supervisor's request) that are separately amendable; two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-b64aca53a888bf72f3d697cd) and a GPT-6.2 review asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c",
+      "lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15",
+      "lk-74d7f256-994a-4011-b537-81cbfa0bafdb"
+    ]
+  }
 }
