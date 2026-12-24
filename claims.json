@@ -183413,7 +183413,7 @@
    "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
    "claimedAt": "2026-12-24T07:38:17Z",
    "completion": null,
-   "expiresAt": "2026-12-24T11:38:17Z",
+   "expiresAt": null,
    "fence": 1613,
    "heartbeatAt": "2026-12-24T07:38:17Z",
    "history": [
@@ -183426,6 +183426,16 @@
      "requestDigest": "5fbfd38d3438913845e390ebfc25eea9aa7f7163c9c673264cac4ee19b73ac20",
      "requestId": "fr-fddc1769-a24a-445b-a6e5-0983054c9657",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-20261224-lr7-dates-64",
+     "at": "2026-12-24T07:44:41Z",
+     "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+     "from": "CLAIMED",
+     "reason": "One member changed on main (lk-a00997ff); redefining the package on current digests.",
+     "requestDigest": "106a69178e0c0d732047954f51507b6d220a4bccac2f92b90fee6bba60fffb7f",
+     "requestId": "fr-f818b59e-d64d-4363-b3bb-eed563389d59",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -183513,7 +183523,7 @@
    "packageId": "lp-d92eced77985b4e2c8e0a7ee",
    "role": "REVIEWER",
    "session": "claude-20261224-lr7-dates-64",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 14400
   },
   {
@@ -185354,5 +185364,5 @@
  },
  "fence": 1631,
  "ledgerVersion": "1.0.0",
- "revision": 2893
+ "revision": 2894
 }
