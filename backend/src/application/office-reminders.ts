@@ -9,6 +9,7 @@ import { addDays } from '../domain/timesheets';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
+import { firstOpenDay } from './inspection-visits';
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
 
@@ -25,6 +26,11 @@ export interface OfficeReminders {
   readonly supplierInvoicesDue: number;
   /** The last days to enter a claim, for open files without one entered; none while that is off. */
   readonly claimDays: readonly LocalDate[];
+  /**
+   * The first last day of what an inspectorate asked and is still open (BC92, ADR 0159), within
+   * the days a claim is announced or passed; null without one, while that is off or without a key.
+   */
+  readonly inspectionDay: LocalDate | null;
 }
 
 export interface OfficeReminderStore {
@@ -34,11 +40,12 @@ export interface OfficeReminderStore {
     readonly invoicesSince: LocalDate;
     readonly dueUntil: LocalDate;
     readonly claimsUntil: LocalDate;
-  }): Promise<OfficeReminders>;
+  }): Promise<Omit<OfficeReminders, 'inspectionDay'>>;
 }
 
 export interface OfficeReminderDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
   readonly officeReminders: OfficeReminderStore;
+  readonly inspectionVisits: Parameters<typeof firstOpenDay>[0];
 }
 
 export async function readOfficeReminders(
@@ -54,8 +61,13 @@ export async function readOfficeReminders(
     dueUntil: addDays(day, DUE_WITHIN_DAYS),
     claimsUntil: addDays(day, CLAIM_WITHIN_DAYS),
   });
+  const inspectionDay = choices.inspectionVisits ? await firstOpenDay(deps.inspectionVisits) : null;
   return ok({
     ...found,
+    inspectionDay:
+      inspectionDay !== null && inspectionDay <= addDays(day, CLAIM_WITHIN_DAYS)
+        ? inspectionDay
+        : null,
     lateInvoices: choices.customerPayments ? found.lateInvoices : 0,
     claimDays: choices.bankruptcyFiles ? found.claimDays : [],
   });

@@ -70,6 +70,8 @@ const PHOTO_TABLES = [
   'after_sales_photos',
   // Damage and theft files (BC73, ADR 0139).
   'damage_photos',
+  // Visits by an inspectorate (BC92, ADR 0159).
+  'inspection_visit_photos',
 ] as const;
 /** Tables whose images and documents count in the same budget, but are no photos of work. */
 const FILE_TABLES = [

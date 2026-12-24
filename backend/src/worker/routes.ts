@@ -95,6 +95,16 @@ export type RouteId =
   | 'paymentHolds.companies'
   | 'paymentHold.update'
   | 'paymentHold.remove'
+  | 'inspectionVisits.list'
+  | 'inspectionVisits.add'
+  | 'inspectionVisit.update'
+  | 'inspectionVisit.remove'
+  | 'inspectionVisit.shifts'
+  | 'inspectionVisitRepair.finish'
+  | 'inspectionVisitPhoto.get'
+  | 'inspectionVisitPhoto.put'
+  | 'inspectionVisitPhoto.remove'
+  | 'worksite.inspectionRepairs'
   | 'officeReminders.read'
   | 'invoice.premiumSheet.get'
   | 'invoice.premiumSheet.save'
@@ -782,6 +792,29 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/payment-holds/:id',
     methods: { PUT: 'paymentHold.update', DELETE: 'paymentHold.remove' },
   },
+  // Visits by an inspectorate, a company choice (BC92, ADR 0159).
+  {
+    path: '/inspection-visits',
+    methods: { GET: 'inspectionVisits.list', POST: 'inspectionVisits.add' },
+  },
+  {
+    path: '/inspection-visits/:id',
+    methods: { PUT: 'inspectionVisit.update', DELETE: 'inspectionVisit.remove' },
+  },
+  { path: '/inspection-visits/:id/shifts', methods: { GET: 'inspectionVisit.shifts' } },
+  {
+    path: '/inspection-visits/:id/repairs/:lineId/finish',
+    methods: { POST: 'inspectionVisitRepair.finish' },
+  },
+  {
+    path: '/inspection-visits/:id/photos/:photoId',
+    methods: {
+      GET: 'inspectionVisitPhoto.get',
+      PUT: 'inspectionVisitPhoto.put',
+      DELETE: 'inspectionVisitPhoto.remove',
+    },
+  },
+  { path: '/worksites/:id/inspection-repairs', methods: { GET: 'worksite.inspectionRepairs' } },
   // Files for a claim in a bankruptcy, a company choice (BC77, ADR 0136).
   {
     path: '/bankruptcy-files',

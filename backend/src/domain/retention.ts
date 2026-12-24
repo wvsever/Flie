@@ -252,6 +252,8 @@ export const AUDIT_RECORD_TYPES = [
   'bankruptcy-file',
   // Letters that a creditor claims what the company owes (BC82, ADR 0158).
   'payment-hold',
+  // Visits by an inspectorate (BC92, ADR 0159).
+  'inspection-visit',
   // Complaints after handover (BC64), money held back (BC68) and maintenance contracts (BC76).
   'after-sales-file',
   'held-amount',

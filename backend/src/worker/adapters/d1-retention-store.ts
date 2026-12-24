@@ -110,6 +110,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
   'payment-hold': 'SELECT 1 FROM payment_holds r WHERE r.id = a.resource_id',
+  'inspection-visit': 'SELECT 1 FROM inspection_visits r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
   'held-amount': 'SELECT 1 FROM held_amounts r WHERE r.id = a.resource_id',
   'maintenance-contract': 'SELECT 1 FROM maintenance_contracts r WHERE r.id = a.resource_id',
@@ -260,6 +261,8 @@ const SITE_REFERENCED = `(
   -- goes after the years on Company choices.
   OR EXISTS (SELECT 1 FROM maintenance_contracts t WHERE t.worksite_id = s.id)
   OR EXISTS (SELECT 1 FROM after_sales_files t WHERE t.worksite_id = s.id)
+  -- And a visit by an inspectorate (BC92), which goes after its own years there.
+  OR EXISTS (SELECT 1 FROM inspection_visits t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r

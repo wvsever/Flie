@@ -9281,6 +9281,254 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /inspection-visits:
+    get:
+      operationId: listInspectionVisits
+      summary: Visits by an inspectorate and what follows them (administrators, BC92, ADR 0159).
+      description: >-
+        Open visits first. The facts are stored encrypted (ADR 0153); 503 personal-data-key-missing without the
+        installation's key, 503 personal-data-unreadable when a stored text does not open. The days defenceBy, payBy,
+        appealBy and stopAppealBy are advice and null for a period Flie does not know. While the company choice
+        inspectionVisits is off, enabled is false and what is still there is listed so that it can be removed. A reading
+        that returns a visit is audited.
+      responses:
+        '200':
+          description: The visits.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, visits]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer, minimum: 1, maximum: 10 }
+                  visits:
+                    { type: array, items: { $ref: '#/components/schemas/InspectionVisitView' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addInspectionVisit
+      summary: Record a visit under an id the browser chose (administrators).
+      description: 409 switched-off while the company choice is off, too-many-records above 500.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/InspectionVisitFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: The same request came before; nothing changed. }
+        '201':
+          description: The stored visit.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit: { $ref: '#/components/schemas/InspectionVisit' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /inspection-visits/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateInspectionVisit
+      summary: Change a visit against the version read (administrators).
+      description: 422 closedOn stop-not-lifted while an order to stop the work has no day it was lifted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/InspectionVisitFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored visit.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit: { $ref: '#/components/schemas/InspectionVisit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeInspectionVisit
+      summary: Remove a visit with its photos, also while the choice is off or the key is missing (administrators).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /inspection-visits/{id}/shifts:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listShiftsAfterStop
+      summary: Shifts still planned at the site while an order to stop the work is not lifted (administrators).
+      description: From today, at most 100; empty without such an order. Flie removes none of them.
+      responses:
+        '200':
+          description: The shifts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [shifts]
+                properties:
+                  shifts:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, startsAt, endsAt, workerName]
+                      properties:
+                        date: { type: string, format: date }
+                        startsAt: { type: string }
+                        endsAt: { type: string }
+                        workerName: { type: string }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /inspection-visits/{id}/repairs/{lineId}/finish:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: lineId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: finishInspectionRepair
+      summary: Say that a repair was done today (administrators, and who supervises the site today).
+      description: A repeat changes nothing and answers with the day already stored.
+      responses:
+        '200':
+          description: The day it was done.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [doneOn]
+                properties:
+                  doneOn: { type: string, format: date }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /inspection-visits/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getInspectionVisitPhoto
+      summary: A photo's bytes (administrators; a supervisor for an open repair at the own site).
+      description: Served with Cache-Control private, no-store and nosniff.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putInspectionVisitPhoto
+      summary: Upload a photo of a line, or of a paper, under the work-order photo rules (ADR 0010).
+      description: >-
+        A supervisor may only add one to an open repair at the own site. At most 2 MiB, WebP, JPEG or PNG matching the
+        Content-Type header. A repeat answers 200 with replayed true. 409 reasons are switched-off, too-many-photos (30
+        per visit), storage-budget and mutation-reused. A demo installation answers 403 demo-disabled; one without photo
+        storage 503.
+      parameters:
+        - name: line
+          in: query
+          description: The line the photo shows; without it, a paper of the visit.
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '200': { description: A replay of the same upload. }
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  photo: { $ref: '#/components/schemas/InspectionVisitPhoto' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeInspectionVisitPhoto
+      summary: Remove one photo (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/inspection-repairs:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listInspectionRepairs
+      summary: What an inspectorate asked to repair at this site (administrators, and who supervises it today).
+      description: >-
+        Only the lines about a repair of open visits; nothing of a letter, a fine or an order. Empty while the company
+        choice is off. 404 for anybody who does not supervise the site.
+      responses:
+        '200':
+          description: The repairs.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [repairs]
+                properties:
+                  repairs:
+                    type: array
+                    items:
+                      type: object
+                      required: [visitId, lineId, text, ordered, atOnce, dueOn, doneOn, photoIds]
+                      properties:
+                        visitId: { type: string, format: uuid }
+                        lineId: { type: string, format: uuid }
+                        text: { type: string }
+                        ordered: { type: boolean }
+                        atOnce: { type: boolean }
+                        dueOn: { type: [string, 'null'], format: date }
+                        doneOn: { type: [string, 'null'], format: date }
+                        photoIds: { type: array, items: { type: string, format: uuid } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /payment-holds:
     get:
       operationId: listPaymentHolds
@@ -11528,12 +11776,17 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [lateInvoices, quotationsToAsk, supplierInvoicesDue, claimDays]
+                required:
+                  [lateInvoices, quotationsToAsk, supplierInvoicesDue, claimDays, inspectionDay]
                 properties:
                   lateInvoices: { type: integer, minimum: 0 }
                   quotationsToAsk: { type: integer, minimum: 0 }
                   supplierInvoicesDue: { type: integer, minimum: 0 }
                   claimDays: { type: array, items: { type: string, format: date } }
+                  inspectionDay:
+                    type: [string, 'null']
+                    format: date
+                    description: The first last day of what an inspectorate asked and is still open.
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:
@@ -17362,6 +17615,89 @@ components:
         reservations: { type: [string, 'null'], maxLength: 1000 }
         finalOn: { type: [string, 'null'], format: date }
         guaranteeEndsOn: { type: [string, 'null'], format: date }
+    InspectionVisitLine:
+      type: object
+      required: [id, kind, text]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [papers, repair, other] }
+        ordered: { type: boolean, default: false }
+        text: { type: string, minLength: 1, maxLength: 200 }
+        atOnce: { type: boolean, default: false, description: Due at once; dueOn is then null. }
+        dueOn: { type: [string, 'null'], format: date }
+        doneOn: { type: [string, 'null'], format: date }
+        place: { type: [string, 'null'], enum: [dossier, equipment, snags, null] }
+    InspectionVisitLetter:
+      type: object
+      required: [id, kind, presentedOn]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [proposal, decision, other] }
+        presentedOn: { type: string, format: date }
+        remindedOn: { type: [string, 'null'], format: date }
+        dueOn: { type: [string, 'null'], format: date }
+        answeredOn: { type: [string, 'null'], format: date }
+        paidOn: { type: [string, 'null'], format: date }
+    InspectionVisitStop:
+      type: [object, 'null']
+      required: [orderedOn]
+      properties:
+        orderedOn: { type: string, format: date }
+        oral: { type: boolean, default: false }
+        part: { type: [string, 'null'], maxLength: 200 }
+        writtenOn: { type: [string, 'null'], format: date }
+        liftedOn: { type: [string, 'null'], format: date }
+    InspectionVisitFields:
+      type: object
+      required: [worksiteId, visitedOn, authority]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        visitedOn: { type: string, format: date }
+        authority: { type: string, enum: [labour, flanders, wallonia, brussels, other] }
+        authorityName: { type: [string, 'null'], maxLength: 120 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        lines:
+          { type: array, maxItems: 30, items: { $ref: '#/components/schemas/InspectionVisitLine' } }
+        letters:
+          {
+            type: array,
+            maxItems: 10,
+            items: { $ref: '#/components/schemas/InspectionVisitLetter' },
+          }
+        stop: { $ref: '#/components/schemas/InspectionVisitStop' }
+        closedOn: { type: [string, 'null'], format: date }
+    InspectionVisit:
+      allOf:
+        - $ref: '#/components/schemas/InspectionVisitFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    InspectionVisitPhoto:
+      type: object
+      required: [id, visitId, lineId]
+      properties:
+        id: { type: string, format: uuid }
+        visitId: { type: string, format: uuid }
+        lineId: { type: [string, 'null'], format: uuid }
+    InspectionVisitView:
+      allOf:
+        - $ref: '#/components/schemas/InspectionVisit'
+        - type: object
+          required: [siteLabel, stopAppealBy, photos]
+          properties:
+            siteLabel: { type: string }
+            stopAppealBy: { type: [string, 'null'], format: date }
+            photos: { type: array, items: { $ref: '#/components/schemas/InspectionVisitPhoto' } }
+            letters:
+              type: array
+              items:
+                type: object
+                properties:
+                  defenceBy: { type: [string, 'null'], format: date }
+                  payBy: { type: [string, 'null'], format: date }
+                  appealBy: { type: [string, 'null'], format: date }
     PaymentHoldFields:
       type: object
       required: [partyName, companyNumber, claimantKind, claimant, receivedOn, kind]

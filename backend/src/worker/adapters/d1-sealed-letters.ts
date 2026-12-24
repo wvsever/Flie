@@ -56,7 +56,7 @@ export class D1SealedLetters<F extends object, Plain extends Partial<F>> impleme
     return this.plain.map(([field]) => (value as Record<string, unknown>)[field] as Cell);
   }
 
-  async open(row: Row): Promise<Recorded<F>> {
+  protected async unseal(row: Row): Promise<Recorded<F>> {
     const id = String(row['id']);
     return {
       ...(await openRecord(this.key(), this.scope, id, String(row['sealed']))),
@@ -67,7 +67,7 @@ export class D1SealedLetters<F extends object, Plain extends Partial<F>> impleme
   /** The rows a query of this table finds, opened. */
   protected async found(statement: D1PreparedStatement): Promise<Recorded<F>[]> {
     const { results } = await statement.all<Row>();
-    return Promise.all(results.map((row) => this.open(row)));
+    return Promise.all(results.map((row) => this.unseal(row)));
   }
 
   count(): Promise<number> {
@@ -79,7 +79,7 @@ export class D1SealedLetters<F extends object, Plain extends Partial<F>> impleme
       .prepare(`SELECT * FROM ${this.shape.table} WHERE id = ?`)
       .bind(id)
       .first<Row>();
-    return row === null ? null : this.open(row);
+    return row === null ? null : this.unseal(row);
   }
 
   /** Written only for a record at that version, so a refused change leaves no event. */
