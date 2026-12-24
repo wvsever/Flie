@@ -1,0 +1,53 @@
+{
+ "errors": [
+  {
+   "code": "PUBLICATION_EVIDENCE_BINDING_INVALID",
+   "message": "publish.prepare: 2 evidence binding blocker(s); nothing was pushed"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-24T03:33:14Z",
+  "executorCommit": "7c92ce6b4e06196b4b61c3fdfe7051285bd480de",
+  "requestCommit": "de00fe035d79131a1d7398532e4318c1fedde607",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6656175018,
+   "processPeakRssBytes": 473993216,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6656175126,
+   "waitedChildCpuNanoseconds": 7079276000,
+   "waitedChildPeakRssBytes": 626180096
+  },
+  "runAttempt": "1",
+  "runId": "51500888974",
+  "startedAt": "2026-12-24T03:33:00Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.prepare",
+ "requestId": "fr-b6647bdf-06b1-4e44-b329-bf96909b765b",
+ "requestSha256": "d97fb64327bd7d12f516c25b0d35e05c02bb409b5de079fcc30d9d7b994cacac",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": "1f3a5f0b9db5f7dfb8cfe363fd751c86b259d91ec888a644c223fd48d37e1606",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-2d23fe78-1ae2-4d27-b4f4-3738baead418",
+    "expectedDigest": "23e70b0c93d31bd0f382f17d111dc39e6bdb03fa7827461c1c2d83056fa10ba0",
+    "propositionId": "lk-a5ed4a2c-5eb9-4acc-98b1-c959d9500ebb",
+    "resultPath": "docs/legal-knowledge/review/results/lp-9433857ec49620a4185ca078-FINAL_REVIEW-claude-20261224-rv1371a.json"
+   },
+   {
+    "actualDigest": "1f3a5f0b9db5f7dfb8cfe363fd751c86b259d91ec888a644c223fd48d37e1606",
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-2d23fe78-1ae2-4d27-b4f4-3738baead418",
+    "expectedDigest": "23e70b0c93d31bd0f382f17d111dc39e6bdb03fa7827461c1c2d83056fa10ba0",
+    "propositionId": "lk-a5ed4a2c-5eb9-4acc-98b1-c959d9500ebb",
+    "resultPath": "docs/legal-knowledge/review/results/lp-a74d8d1b1449b110dea135af-FINAL_REVIEW-claude-20261224-fr1371b.json"
+   }
+  ],
+  "stage": "publish.prepare"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "flie-bulk-publication",
+ "status": "STALE"
+}
