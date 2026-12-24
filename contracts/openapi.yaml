@@ -14488,7 +14488,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -14569,6 +14569,8 @@ paths:
                 signRounds: { type: boolean }
                 signRoundYears: { type: integer, minimum: 1, maximum: 10 }
                 pumpingLog: { type: boolean }
+                signalChecklist: { type: boolean }
+                recoveryYearJuly: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -14887,7 +14889,7 @@ paths:
       description: >-
         Administrators read the permits of every active site; a supervisor those of the sites they supervise today;
         workers get 403 here and read their own sites' permits at /me/site-permits. With worksiteId, one site's permits; a site the member may not see answers 404 like an unknown
-        one. References and dates only, never a copy of the document. Flie requests no permit and decides no permit duty.
+        one. For one site also whether the company uses the signal person's checklist (ADR 0167). Flie requests no permit and decides no permit duty.
       parameters:
         - { name: worksiteId, in: query, required: false, schema: { type: string, format: uuid } }
       responses:
@@ -14901,6 +14903,11 @@ paths:
                 properties:
                   permits: { type: array, items: { $ref: '#/components/schemas/SitePermit' } }
                   reminderDays: { type: integer, minimum: 1, maximum: 90 }
+                  signalChecklist:
+                    {
+                      type: boolean,
+                      description: Only with worksiteId; the company choice of that name.,
+                    }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -15007,6 +15014,59 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /site-permits/{id}/file:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSitePermitFile
+      summary: The permit itself, as a download (ADR 0167).
+      description: >-
+        Administrators, and the supervisor of its site today; another site's permit answers 404 and a worker 403. Opened
+        with the installation's key and served as an attachment with no-store and nosniff. Without the key, or when the
+        stored file does not open, 503.
+      responses:
+        '200':
+          description: The PDF.
+          content:
+            application/pdf: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putSitePermitFile
+      summary: Store the permit itself, or replace the file there (administrators).
+      description: >-
+        The body is a PDF of at most 5 MiB (422 type or size; 413 when the declared length is too large). It is stored
+        encrypted (ADR 0153): without the installation's key 503 personal-data-key-missing. It shares the photo storage
+        budget (409 storage-budget). A demo installation answers 403 demo-disabled; one without file storage 503.
+      requestBody:
+        required: true
+        content:
+          application/pdf: { schema: { type: string, format: binary } }
+      responses:
+        '200':
+          description: The permit, now with a file.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePermit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeSitePermitFile
+      summary: Remove the file and keep the permit (administrators); needs no key.
+      responses:
+        '200':
+          description: The permit, without a file.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SitePermit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /tax-codes:
     get:
       operationId: listTaxCodes
@@ -15738,10 +15798,15 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [date, permits]
+                required: [date, permits, signalChecklist]
                 properties:
                   date: { type: string, format: date }
                   permits: { type: array, items: { $ref: '#/components/schemas/CrewSitePermit' } }
+                  signalChecklist:
+                    {
+                      type: boolean,
+                      description: Whether the company shows the signal person's checklist (ADR 0167).,
+                    }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -21025,6 +21090,8 @@ components:
           signRounds,
           signRoundYears,
           pumpingLog,
+          signalChecklist,
+          recoveryYearJuly,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -21244,6 +21311,12 @@ components:
         pumpingLog:
           type: boolean
           description: Whether pumping groundwater and its readings are recorded (BC88); off by default.
+        signalChecklist:
+          type: boolean
+          description: Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167); off by default.
+        recoveryYearJuly:
+          type: boolean
+          description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
         weatherListActivity:
           type: [string, 'null']
           enum: ['yes', 'no', null]
@@ -21491,6 +21564,8 @@ components:
               pollutionLog,
               signRounds,
               pumpingLog,
+              signalChecklist,
+              recoveryYear,
               weatherList,
               limosaSeen,
               chainCheck,
@@ -21578,6 +21653,8 @@ components:
             pollutionLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
             signRounds: { $ref: '#/components/schemas/CompanyChoiceChange' }
             pumpingLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            signalChecklist: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
@@ -24167,6 +24244,7 @@ components:
           gipodReference,
           gipodRequestedOn,
           gipodEnteredOn,
+          hasFile,
           version,
         ]
       properties:
@@ -24192,6 +24270,8 @@ components:
           description: The reference in GIPOD, typed by the office for a Flemish site; Flie asks GIPOD nothing.
         gipodRequestedOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         gipodEnteredOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
+        hasFile:
+          { type: boolean, description: Whether the permit itself is kept as a PDF (ADR 0167). }
         version: { type: integer }
     LendingReferenceKindOrNull:
       type: [string, 'null']

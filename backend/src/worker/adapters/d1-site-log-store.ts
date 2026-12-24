@@ -535,7 +535,7 @@ const SWEPT_PER_NIGHT = 20;
  * fewer than 50 calls to the database. `readSweptLogs` reads their results.
  */
 export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1PreparedStatement[] {
-  const { reservedBefore, signsBefore, archivedBefore } = limits;
+  const { reservedBefore, signsBefore, archivedBefore, permitFilesBefore } = limits;
   const archived = (site: string): string =>
     `EXISTS (SELECT 1 FROM worksites s WHERE s.id = ${site} AND s.state = 'archived' AND s.updated_at < ?1)`;
   const pollution = `SELECT e.id FROM pollution_events e WHERE ${archived('e.worksite_id')}
@@ -553,16 +553,27 @@ export function logSweepStatements(db: D1Database, limits: LogSweepLimits): D1Pr
       .bind(archivedBefore, signsBefore, reservedBefore),
     db.prepare(pollution).bind(archivedBefore),
     db.prepare(signs).bind(archivedBefore, signsBefore),
+    // The PDF of an ended permit (BC16, ADR 0167).
+    db
+      .prepare(
+        `SELECT id, object_key AS objectKey FROM site_permits
+         WHERE object_key IS NOT NULL AND valid_until < ?
+         ORDER BY valid_until, id LIMIT ${SWEPT_PER_NIGHT}`,
+      )
+      .bind(permitFilesBefore),
   ];
 }
 
 export function readSweptLogs(results: readonly D1Result<Record<string, string>>[]): SweptLogs {
   const rows = (index: number): Record<string, string>[] => results[index]?.results ?? [];
   const ids = (index: number): string[] => rows(index).map((row) => row['id'] ?? '');
+  const files = (index: number): SweptLogs['photos'] =>
+    rows(index).map((row) => ({ id: row['id'] ?? '', objectKey: row['objectKey'] ?? '' }));
   return {
-    photos: rows(0).map((row) => ({ id: row['id'] ?? '', objectKey: row['objectKey'] ?? '' })),
+    photos: files(0),
     pollution: ids(1),
     signs: ids(2),
+    permitFiles: files(3),
   };
 }
 
@@ -587,5 +598,10 @@ export function deleteSweptLogs(db: D1Database, swept: SweptLogs): D1PreparedSta
       swept.signs,
     ),
     run(`DELETE FROM sign_records WHERE id ${listed}`, swept.signs),
+    run(
+      `UPDATE site_permits SET object_key = NULL, size_bytes = NULL, file_stored_at = NULL
+       WHERE object_key ${listed}`,
+      swept.permitFiles.map(({ objectKey }) => objectKey),
+    ),
   ];
 }

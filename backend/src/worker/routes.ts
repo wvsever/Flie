@@ -571,6 +571,9 @@ export type RouteId =
   | 'sitePermits.create'
   | 'sitePermit.update'
   | 'sitePermit.remove'
+  | 'sitePermit.file.get'
+  | 'sitePermit.file.put'
+  | 'sitePermit.file.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
   | 'sitePermitReminders.list'
@@ -1659,6 +1662,14 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PATCH: 'sitePermit.update', DELETE: 'sitePermit.remove' },
   },
   // The crew's view of today's sites' permits (ADR 0036 amendment of 5 December 2026).
+  {
+    path: '/site-permits/:id/file',
+    methods: {
+      GET: 'sitePermit.file.get',
+      PUT: 'sitePermit.file.put',
+      DELETE: 'sitePermit.file.remove',
+    },
+  },
   { path: '/me/site-permits', methods: { GET: 'me.sitePermits' } },
   {
     path: '/site-permit-settings',

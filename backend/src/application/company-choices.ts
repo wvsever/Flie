@@ -150,6 +150,8 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   signRounds: view.signRounds,
   signRoundYears: view.signRoundYears,
   pumpingLog: view.pumpingLog,
+  signalChecklist: view.signalChecklist,
+  recoveryYearJuly: view.recoveryYearJuly,
 });
 
 export async function getCompanyChoices(

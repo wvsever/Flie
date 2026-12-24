@@ -544,17 +544,18 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_changes t WHERE t.visit_id = visits.id)`,
   },
   // Site permits (BC16, ADR 0036) whose last day is before the cutoff day; a site keeps the
-  // permits still in their period, and goes once none is left. Their e-mailed reminders
+  // permits still in their period, and goes once none is left. A permit waits for its file, which
+  // the site's own nightly run removes first (ADR 0167). Their e-mailed reminders
   // (ADR 0052) go first, with any whose permit is already gone.
   {
     sql: `DELETE FROM site_permit_reminders WHERE permit_id IN (
-     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)
+     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 AND p.object_key IS NULL ORDER BY p.valid_until, p.id LIMIT ?3)
      OR NOT EXISTS (SELECT 1 FROM site_permits p WHERE p.id = site_permit_reminders.permit_id)`,
   },
   {
     count: 'sitePermits',
     sql: `DELETE FROM site_permits WHERE id IN (
-     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)`,
+     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 AND p.object_key IS NULL ORDER BY p.valid_until, p.id LIMIT ?3)`,
   },
   // Appliances (BC57, ADR 0116) that ended before the cutoff day, with their visits, and never
   // within five years: Regulation (EU) 2024/573, art. 7, keeps records of refrigerants that long.
