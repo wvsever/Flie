@@ -186,6 +186,7 @@ export type RouteId =
   | 'maintenanceContracts.add'
   | 'maintenanceContract.update'
   | 'maintenanceContract.remove'
+  | 'maintenanceContract.visits.add'
   | 'handoverReminders.get'
   | 'companyPapers.list'
   | 'companyPapers.add'
@@ -1030,6 +1031,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/maintenance-contracts/:id',
     methods: { PUT: 'maintenanceContract.update', DELETE: 'maintenanceContract.remove' },
+  },
+  {
+    path: '/maintenance-contracts/:id/visits',
+    methods: { POST: 'maintenanceContract.visits.add' },
   },
   { path: '/handover-reminders', methods: { GET: 'handoverReminders.get' } },
   // The office's plain registers (BC67, BC72, BC73 and BC78, ADRs 0137 to 0140).

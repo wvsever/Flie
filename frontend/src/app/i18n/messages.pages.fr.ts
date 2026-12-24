@@ -12236,4 +12236,100 @@ export const pagesFr: PageMessages = {
     'Pour un surcroît extraordinaire de travail (art. 25) ou un travail urgent pour un tiers (art. 26 § 2), 65 heures au plus peuvent encore être récupérées jusqu’au {until}, mais pas avec un horaire flexible (art. 20bis).',
   'overtime.source':
     'Conseil uniquement. Compté à partir du temps enregistré, approuvé ou non ; chaque heure compte à sa propre date, ces chiffres peuvent donc différer un peu des comptes ci-dessus. Flie ne sait pas sur quelle base légale une heure au-delà des limites a été prestée. Lecture des textes officiels par IA ; aucun juriste ne l’a vérifiée.',
+  'teamWork.listed':
+    'Coché d’après vos listes d’étudiants et d’apprentis. Décochez si ce n’est pas correct.',
+  'teamWork.listsUnread':
+    'Vos listes d’étudiants et d’apprentis n’ont pas pu être lues ; Flie n’a donc coché personne. Cochez-les vous-même.',
+  'teamWork.notTicked':
+    'Ce jour-là sur votre liste d’étudiants ou d’apprentis, mais pas cochés ici : {names}. Vérifiez si c’est correct.',
+  'trainings.qualify': 'Noter les qualifications',
+  'trainings.qualifyOne': 'Noter les qualifications de {title}',
+  'trainings.qualifyHint':
+    'Cochez uniquement les personnes qui ont obtenu l’attestation : suivre une formation ne veut pas dire la réussir. La date d’obtention est le dernier jour de la formation.',
+  'trainings.qualifyWho': 'Qui l’a obtenue ?',
+  'trainings.qualifyPerson': '{name}, {hours} heures le {date}',
+  'trainings.qualifyRecorded': '{name}, {hours} heures le {date} (déjà noté)',
+  'trainings.qualifySave': 'Enregistrer les qualifications',
+  'trainings.qualifySaved': 'Qualifications enregistrées : {n}.',
+  'trainings.needs': 'Qualifications qui demandent une formation',
+  'trainings.needsHint':
+    'Qualifications de sécurité des travailleurs actifs terminées depuis un an au plus, ou qui se terminent dans les {days} jours, sans qualification plus récente.',
+  'trainings.needsShow': 'Afficher la liste',
+  'trainings.needsPlan': 'Planifier une formation',
+  'trainings.needsPlanOne': 'Planifier une formation : {title}',
+  'trainings.needsNone': 'Aucune qualification ne demande de formation pour l’instant.',
+  'trainings.needsEnded': '{name} : terminée le {date}',
+  'trainings.needsEnds': '{name} : se termine le {date}',
+  'welcome.mentorPicked':
+    'Déjà choisi : le tuteur au travail de votre liste d’apprentis. Choisissez quelqu’un d’autre si nécessaire.',
+  'welcome.mentorAway':
+    'Le tuteur au travail de votre liste d’apprentis ne figure pas dans cette liste. Choisissez un autre collègue.',
+  'contracts.visitMonths': 'Une visite tous les … mois',
+  'contracts.visitMonthsHint':
+    'Ce que le contrat promet au client. Laissez vide s’il ne prévoit pas de visites.',
+  'contracts.visits': 'Visites',
+  'contracts.visits.none': 'Aucune visite encore planifiée à partir de ce contrat.',
+  'contracts.visits.planned': 'La visite est dans le projet de planning.',
+  'contracts.visits.next':
+    'Une visite tous les {months} mois. La prochaine est planifiée le {date}.',
+  'contracts.visits.due':
+    'Une visite tous les {months} mois. La prochaine tombe le {date} et n’est pas encore planifiée.',
+  'contracts.visits.unknown':
+    'Une visite tous les {months} mois. Aucune visite n’a été planifiée ici ; Flie ne sait donc pas quand a eu lieu la dernière.',
+  'contracts.visits.plan': 'Planifier une visite',
+  'contracts.visits.add': 'Mettre la visite au planning',
+  'contracts.visits.crewHint': 'Le travailleur doit être affecté à ce chantier ce jour-là.',
+  'contracts.visits.hint':
+    'Les travailleurs voient une visite dès que vous publiez le planning. Vous la déplacez ou la supprimez là. Flie sait ce qui était planifié, pas si la visite a eu lieu.',
+  'contracts.visits.ended':
+    'Ce contrat est arrêté ; aucune visite ne peut plus être planifiée à partir de celui-ci.',
+  'contracts.next.visit': 'Visite à planifier pour le {date}',
+  'worksheet.title': 'Feuille de calcul pour le repos compensatoire',
+  'worksheet.about':
+    'Flie remplit ce qui est enregistré ; vous tapez ce que Flie ne peut pas savoir. Rien sur cette feuille n’est conservé.',
+  'worksheet.rest': 'Heures sans repos en regard',
+  'worksheet.above': 'Heures au-delà des limites',
+  'worksheet.aboveHint':
+    'Comptées dans cette période. Le repos encore dû de la période précédente n’est pas compris. Vous pouvez taper 12:30 ou 12,5.',
+  'worksheet.noRest': 'Dont heures qui ne demandent pas de repos ici',
+  'worksheet.noRestHint':
+    'Heures supplémentaires volontaires (art. 25bis), travaux après un accident ou réparations urgentes à vos propres machines (art. 26 § 1er, 1° et 2°), heures payées à la demande du travailleur (art. 26bis § 2bis) et heures selon l’arrêté royal n° 213, qui a ses propres règles. Heures au-delà des limites pendant un accord d’heures supplémentaires volontaires : {agreed}.',
+  'worksheet.days': 'Jours de repos complets déjà accordés pour ces heures',
+  'worksheet.daysHint':
+    'Jours de repos compensatoire dans Flie : {given} accordés, {planned} planifiés. Ne comptez pas le repos pour un travail le dimanche ou un jour férié, ni les jours de repos selon l’arrêté royal n° 213.',
+  'worksheet.left':
+    'Encore sans repos : {hours}. Cela fait {days} jours complets de 8 heures et {remainder} en plus.',
+  'worksheet.restNote':
+    'Ceci est une addition, pas ce que la loi exige. Le nombre réel peut être plus élevé ou plus bas, car la loi regarde la semaine de travail moyenne sur toute la période, où les jours fériés et les absences comptent comme durée du travail. À chaque tranche de 8 heures correspond un jour de repos complet (loi sur le travail, art. 26bis § 3) ; la loi ne dit pas ce que devient un reste plus petit.',
+  'worksheet.limit': 'La limite de 143 heures',
+  'worksheet.start': 'Compter à partir du',
+  'worksheet.startHint':
+    'Le premier jour de la période, ou le premier jour d’occupation s’il est plus tardif. Premier jour avec du temps enregistré : {date}. Si du travail d’avant ce jour manque dans Flie, ce chiffre est trop bas.',
+  'worksheet.startNone': 'Flie n’a pas de temps enregistré pour ce travailleur dans cette période.',
+  'worksheet.recorded': 'Enregistré du {from} au {to} : {hours}',
+  'worksheet.leftOut': 'Heures enregistrées qui ne comptent pas pour la limite',
+  'worksheet.leftOutHint':
+    'Heures payées à la demande du travailleur (art. 26bis § 2bis) et, selon le SPF Emploi, les heures supplémentaires volontaires.',
+  'worksheet.average': 'Moyenne d’heures par semaine',
+  'worksheet.averageHint':
+    '40, ou la semaine plus courte d’une convention collective. Jamais les heures du contrat d’un travailleur à temps partiel.',
+  'worksheet.limitHours': 'Limite en heures',
+  'worksheet.limitHint':
+    '143 ; 280 uniquement pour les ouvriers occupés à certains travaux routiers (CCT du 30 septembre 2019 en CP 124).',
+  'worksheet.absent': 'Heures de jours fériés et d’absences',
+  'worksheet.absentHint':
+    'On ne sait pas avec certitude si elles comptent pour cette limite. Tapez-les pour voir un deuxième chiffre, plus strict. N’ajoutez jamais de jours de repos compensatoire.',
+  'worksheet.higher': 'Au {date} : {hours} au-dessus de la moyenne, pour une limite de {limit}.',
+  'worksheet.lower':
+    'Au {date} : pas au-dessus de la moyenne ({hours} en dessous), pour une limite de {limit}.',
+  'worksheet.strict': 'En comptant les jours fériés et les absences : {result}',
+  'worksheet.reached':
+    'Selon ces chiffres, la limite est atteinte. Les heures qui comptent pour elle ne peuvent pas la dépasser. Selon le SPF Emploi, de nouvelles heures de ce type ne sont possibles qu’après l’octroi d’un repos compensatoire. Vérifiez avec votre secrétariat social.',
+  'worksheet.limitNote':
+    'Ce chiffre vaut uniquement pour le {date}. La loi fixe la limite pour chaque moment de la période (loi sur le travail, art. 26bis § 1bis), et il a pu être plus élevé un autre jour. Une partie de semaine compte selon ses jours ; c’est un choix de Flie.',
+  'worksheet.tooEarly':
+    'Aucune semaine complète n’est passée depuis ce jour, ou il tombe hors de la période.',
+  'worksheet.unreadable': 'Remplissez chaque champ avec un nombre d’heures, comme 12:30 ou 12,5.',
+  'worksheet.source':
+    'Conseil uniquement : rien n’est refusé, déclaré ou payé sur cette base. Lecture par IA des textes officiels tels que conservés jusqu’au 1er juin 2026 ; aucun juriste ne l’a vérifiée.',
 };

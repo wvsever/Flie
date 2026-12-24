@@ -276,6 +276,8 @@ export interface ReadyCheckAnswer {
   readonly untoldDevices?: readonly UntoldDevices[];
   /** Administrators only, while the company keeps flexi-jobs: read `/flexi-jobs/day` too (BC89). */
   readonly flexiJobs?: true;
+  /** Administrators only, while the company keeps apprentices: read `/apprentices` too (BC75). */
+  readonly apprentices?: true;
   /**
    * Marked orders near a transport pipeline from that day on, up to PIPELINE_LOOKAHEAD_DAYS ahead
    * (BC27, ADR 0090): the phone confirmation is due before the day the works start.
@@ -675,6 +677,7 @@ export async function readyCheckInputs(
       ? { untoldDevices: await deps.devices.untoldOn(date) }
       : {}),
     ...(admin && choices.flexiJobs ? { flexiJobs: true as const } : {}),
+    ...(admin && choices.apprentices ? { apprentices: true as const } : {}),
     pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
     fireWorks: fireWorks.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({

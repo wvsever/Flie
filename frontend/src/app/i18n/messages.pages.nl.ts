@@ -12120,4 +12120,99 @@ export const pagesNl: PageMessages = {
     'Voor een buitengewone vermeerdering van werk (art. 25) of dringend werk voor een derde (art. 26 § 2) mogen hoogstens 65 uren nog ingehaald worden tot {until}, maar niet met een flexibel rooster (art. 20bis).',
   'overtime.source':
     'Alleen advies. Geteld uit de geregistreerde tijd, goedgekeurd of niet; elk uur telt op zijn eigen datum, dus deze cijfers kunnen wat verschillen van de tellingen hierboven. Flie weet niet op welke wettelijke grond een uur boven de grenzen gewerkt is. Een AI-lezing van de officiële teksten; geen jurist keek ze na.',
+  'teamWork.listed':
+    'Aangevinkt op basis van je lijsten van studenten en leerlingen. Vink het uit als het niet klopt.',
+  'teamWork.listsUnread':
+    'Je lijsten van studenten en leerlingen konden niet gelezen worden, dus Flie vinkte niemand aan. Vink ze zelf aan.',
+  'teamWork.notTicked':
+    'Die dag op je lijst van studenten of leerlingen, maar hier niet aangevinkt: {names}. Kijk na of dat klopt.',
+  'trainings.qualify': 'Kwalificaties noteren',
+  'trainings.qualifyOne': 'Kwalificaties noteren uit {title}',
+  'trainings.qualifyHint':
+    'Vink alleen aan wie het attest behaalde: een opleiding volgen is niet hetzelfde als slagen. De datum van behalen is de laatste dag van de opleiding.',
+  'trainings.qualifyWho': 'Wie behaalde het?',
+  'trainings.qualifyPerson': '{name}, {hours} uur op {date}',
+  'trainings.qualifyRecorded': '{name}, {hours} uur op {date} (al genoteerd)',
+  'trainings.qualifySave': 'Kwalificaties bewaren',
+  'trainings.qualifySaved': 'Bewaarde kwalificaties: {n}.',
+  'trainings.needs': 'Kwalificaties die een opleiding vragen',
+  'trainings.needsHint':
+    'Veiligheidskwalificaties van actieve werknemers die het voorbije jaar afliepen of binnen {days} dagen aflopen, zonder een nieuwere.',
+  'trainings.needsShow': 'Toon de lijst',
+  'trainings.needsPlan': 'Opleiding plannen',
+  'trainings.needsPlanOne': 'Opleiding plannen: {title}',
+  'trainings.needsNone': 'Voor geen enkele kwalificatie is nu een opleiding nodig.',
+  'trainings.needsEnded': '{name}: afgelopen op {date}',
+  'trainings.needsEnds': '{name}: loopt af op {date}',
+  'welcome.mentorPicked':
+    'Al gekozen: de begeleider op het werk uit je lijst van leerlingen. Kies iemand anders als dat nodig is.',
+  'welcome.mentorAway':
+    'De begeleider op het werk uit je lijst van leerlingen staat niet in deze lijst. Kies een andere collega.',
+  'contracts.visitMonths': 'Een bezoek om de … maanden',
+  'contracts.visitMonthsHint':
+    'Wat het contract de klant belooft. Laat leeg als er geen bezoeken in staan.',
+  'contracts.visits': 'Bezoeken',
+  'contracts.visits.none': 'Nog geen bezoek gepland vanuit dit contract.',
+  'contracts.visits.planned': 'Het bezoek staat in de ontwerpplanning.',
+  'contracts.visits.next': 'Eén bezoek om de {months} maanden. Het volgende is gepland op {date}.',
+  'contracts.visits.due':
+    'Eén bezoek om de {months} maanden. Het volgende valt op {date} en is nog niet gepland.',
+  'contracts.visits.unknown':
+    'Eén bezoek om de {months} maanden. Er is hier geen bezoek gepland, dus Flie weet niet wanneer het laatste was.',
+  'contracts.visits.plan': 'Bezoek plannen',
+  'contracts.visits.add': 'Bezoek in de planning zetten',
+  'contracts.visits.crewHint': 'De werknemer moet die dag aan deze werf toegewezen zijn.',
+  'contracts.visits.hint':
+    'Werknemers zien een bezoek zodra je de planning publiceert. Verplaatsen of schrappen doe je daar. Flie weet wat gepland was, niet of het bezoek plaatsvond.',
+  'contracts.visits.ended':
+    'Dit contract is stopgezet, dus je kunt er geen bezoek meer uit plannen.',
+  'contracts.next.visit': 'Bezoek te plannen tegen {date}',
+  'worksheet.title': 'Rekenblad voor inhaalrust',
+  'worksheet.about':
+    'Flie vult in wat geregistreerd is; jij typt wat Flie niet kan weten. Niets op dit rekenblad wordt bewaard.',
+  'worksheet.rest': 'Uren waar nog geen rust tegenover staat',
+  'worksheet.above': 'Uren boven de grenzen',
+  'worksheet.aboveHint':
+    'Geteld in deze periode. Rust die nog openstaat uit de vorige periode zit er niet in. Je kunt 12:30 of 12,5 typen.',
+  'worksheet.noRest': 'Waarvan uren die hier geen rust vragen',
+  'worksheet.noRestHint':
+    'Vrijwillige overuren (art. 25bis), werk bij een ongeval of dringende herstelling van eigen machines (art. 26 § 1, 1° en 2°), uren uitbetaald op vraag van de werknemer (art. 26bis § 2bis) en uren volgens koninklijk besluit nr. 213, dat eigen regels heeft. Uren boven de grenzen terwijl een akkoord over vrijwillige overuren liep: {agreed}.',
+  'worksheet.days': 'Volle rustdagen al gegeven voor deze uren',
+  'worksheet.daysHint':
+    'Inhaalrustdagen in Flie: {given} gegeven, {planned} gepland. Tel rust voor werk op zondag of een feestdag niet mee, en ook geen rustdagen volgens koninklijk besluit nr. 213.',
+  'worksheet.left':
+    'Nog geen rust voor: {hours}. Dat zijn {days} volle dagen van 8 uur en {remainder} over.',
+  'worksheet.restNote':
+    'Dit is een optelsom, niet wat de wet vraagt. Het echte aantal kan hoger of lager zijn, want de wet kijkt naar de gemiddelde werkweek over de hele periode, waarin feestdagen en afwezigheden als arbeidsduur gelden. Bij elke 8 uur hoort een volle rustdag (Arbeidswet, art. 26bis § 3); de wet zegt niet wat er met een kleinere rest gebeurt.',
+  'worksheet.limit': 'De grens van 143 uur',
+  'worksheet.start': 'Tellen vanaf',
+  'worksheet.startHint':
+    'De eerste dag van de periode, of de eerste dag in dienst als die later valt. Eerste dag met geregistreerde tijd: {date}. Ontbreekt werk van vóór die dag in Flie, dan is dit cijfer te laag.',
+  'worksheet.startNone': 'Flie heeft geen geregistreerde tijd voor deze werknemer in deze periode.',
+  'worksheet.recorded': 'Geregistreerd van {from} tot {to}: {hours}',
+  'worksheet.leftOut': 'Geregistreerde uren die niet meetellen voor de grens',
+  'worksheet.leftOutHint':
+    'Uren uitbetaald op vraag van de werknemer (art. 26bis § 2bis) en, volgens de FOD Werkgelegenheid, vrijwillige overuren.',
+  'worksheet.average': 'Gemiddeld aantal uren per week',
+  'worksheet.averageHint':
+    '40, of de kortere week van een cao. Nooit de contracturen van een deeltijdse werknemer.',
+  'worksheet.limitHours': 'Grens in uren',
+  'worksheet.limitHint':
+    '143; 280 alleen voor arbeiders aan bepaalde wegenwerken (cao van 30 september 2019 in PC 124).',
+  'worksheet.absent': 'Uren van feestdagen en afwezigheden',
+  'worksheet.absentHint':
+    'Of deze meetellen voor deze grens staat niet vast. Vul ze in om een tweede, strenger cijfer te zien. Tel nooit inhaalrustdagen mee.',
+  'worksheet.higher': 'Op {date}: {hours} boven het gemiddelde, naast een grens van {limit}.',
+  'worksheet.lower':
+    'Op {date}: niet boven het gemiddelde ({hours} eronder), naast een grens van {limit}.',
+  'worksheet.strict': 'Met feestdagen en afwezigheden meegeteld: {result}',
+  'worksheet.reached':
+    'Volgens deze cijfers is de grens bereikt. Uren die ervoor meetellen mogen er niet boven gaan. Volgens de FOD Werkgelegenheid kan er pas nieuw overwerk van die soort zijn nadat inhaalrust gegeven is. Kijk het na met je sociaal secretariaat.',
+  'worksheet.limitNote':
+    'Dit cijfer geldt alleen voor {date}. De wet stelt de grens voor elk ogenblik van de periode (Arbeidswet, art. 26bis § 1bis), en het kan op een andere dag hoger geweest zijn. Een deel van een week telt naar het aantal dagen; dat is een keuze van Flie.',
+  'worksheet.tooEarly':
+    'Sinds die dag is nog geen volledige week voorbij, of de dag valt buiten de periode.',
+  'worksheet.unreadable': 'Vul in elk veld een aantal uren in, zoals 12:30 of 12,5.',
+  'worksheet.source':
+    'Alleen advies: op basis hiervan wordt niets geweigerd, ingediend of betaald. Een AI-lezing van de officiële teksten zoals bewaard tot 1 juni 2026; geen jurist keek ze na.',
 };

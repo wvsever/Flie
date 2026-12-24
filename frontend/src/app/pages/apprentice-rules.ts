@@ -162,6 +162,22 @@ export function apprenticeNotes(
   );
 }
 
+/**
+ * The mentor of a worker whose agreement covers a day, or starts after it (BC75 with BC44,
+ * ADR 0180): the colleague Flie suggests to accompany the newcomer. Null when none is recorded.
+ */
+export function mentorFor(
+  records: readonly Apprentice[],
+  workerId: string,
+  date: string,
+): string | null {
+  return (
+    records
+      .filter((record) => record.workerId === workerId && (record.endsOn ?? date) >= date)
+      .sort((a, b) => a.startsOn.localeCompare(b.startsOn))[0]?.mentorWorkerId ?? null
+  );
+}
+
 /** Days before an agreement's last day from which the page says so. */
 export const ENDS_SOON = 60;
 export const endsSoon = ({ endsOn }: Pick<Apprentice, 'endsOn'>, today: string): boolean =>

@@ -39,6 +39,8 @@ export interface ContractFields {
   readonly billingMonths: number | null;
   /** The price of one such period, without VAT. */
   readonly priceCents: number | null;
+  /** Months between two visits the contract promises; null when it names none. */
+  readonly visitMonths: number | null;
 }
 export interface MaintenanceContract extends ContractFields {
   readonly id: string;
@@ -77,6 +79,7 @@ export function readContract(body: Body, today: LocalDate): Read<ContractFields>
       endedOn: day(body, 'endedOn'),
       billingMonths,
       priceCents,
+      visitMonths: whole(body, 'visitMonths', 1, 120),
     };
   });
 }

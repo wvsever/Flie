@@ -2923,7 +2923,9 @@ const heldDeps = (c: Context): heldAmounts.HeldAmountDeps => ({
   ...c.sites,
   held: new D1HeldAmountStore(c.env.DB),
 });
-const contractDeps = (c: Context): maintenanceContracts.MaintenanceContractDeps => ({
+const contractDeps = (
+  c: Context,
+): maintenanceContracts.MaintenanceContractDeps & planning.PlanningDeps => ({
   ...c.sites,
   contracts: new D1MaintenanceContractStore(c.env.DB),
 });
@@ -3260,6 +3262,9 @@ const HANDED_OVER_HANDLERS = {
   ),
   'maintenanceContract.update': siteMutation((c, b) =>
     maintenanceContracts.updateContract(contractDeps(c), c.actor, id(c), b),
+  ),
+  'maintenanceContract.visits.add': added((c, b) =>
+    maintenanceContracts.planVisit(contractDeps(c), c.actor, id(c), b),
   ),
   'maintenanceContract.remove': siteRead(
     (c) => maintenanceContracts.removeContract(contractDeps(c), c.actor, id(c)),

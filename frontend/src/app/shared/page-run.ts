@@ -28,6 +28,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'already-billed': 'invoices.refused.already-billed',
   'tax-code-inactive': 'invoices.refused.tax-code-inactive',
   'project-archived': 'afterSales.error.archived',
+  'contract-ended': 'contracts.visits.ended',
 };
 
 /** The words for a refusal's reason, when a page has its own for it. */

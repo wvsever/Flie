@@ -23,6 +23,8 @@ export interface ContractFields {
   /** Months one invoice covers, and the price of that period without VAT; both or neither. */
   readonly billingMonths: number | null;
   readonly priceCents: number | null;
+  /** Months between two visits the contract promises; null when it names none. */
+  readonly visitMonths: number | null;
 }
 export interface PeriodInvoice {
   readonly invoiceId: string;
@@ -31,6 +33,15 @@ export interface PeriodInvoice {
   readonly from: string;
   readonly to: string;
 }
+/** A shift in the plan that was planned from the contract (ADR 0181). */
+export interface ContractVisit {
+  readonly shiftId: string;
+  readonly date: string;
+  readonly startsAt: string;
+  readonly endsAt: string;
+  readonly workerId: string;
+  readonly workerName: string;
+}
 export interface MaintenanceContract extends ContractFields {
   readonly id: string;
   readonly version: number;
@@ -38,6 +49,8 @@ export interface MaintenanceContract extends ContractFields {
   readonly siteAddress: string | null;
   /** Without those credited in full. */
   readonly invoices: readonly PeriodInvoice[];
+  /** The latest ones, earliest first. */
+  readonly visits: readonly ContractVisit[];
 }
 
 /** Art. VI.91, § 1/1 applies from this day (act of 20 April 2026). */
@@ -118,6 +131,28 @@ export function nextDay(
   if (renewalMonths !== null && objectBy !== null && objectBy >= today)
     return { kind: 'object', on: objectBy };
   return { kind: 'ends', on: endsOn };
+}
+
+export type VisitAdvice =
+  | { readonly kind: 'planned' | 'due'; readonly on: string }
+  /** No visit was planned from here, and the first interval of the contract is over. */
+  | { readonly kind: 'unknown' };
+
+/**
+ * The next visit a contract promises (ADR 0181): the first one planned from today on, else the
+ * interval after the last one planned, or after the start in the first interval. Flie knows what
+ * was planned, not whether the visit took place. Null without an interval, or once no visit falls
+ * within the contract any more.
+ */
+export function visitAdvice(contract: MaintenanceContract, today: string): VisitAdvice | null {
+  const { visitMonths, startsOn, endsOn, endedOn, renewalMonths, visits } = contract;
+  if (visitMonths === null || endedOn !== null) return null;
+  const next = visits.find((visit) => visit.date >= today);
+  if (next !== undefined) return { kind: 'planned', on: next.date };
+  const last = visits.at(-1);
+  const on = addMonths(last?.date ?? startsOn, visitMonths);
+  if (renewalMonths === null && endsOn !== null && (on > endsOn || today > endsOn)) return null;
+  return last === undefined && on < today ? { kind: 'unknown' } : { kind: 'due', on };
 }
 
 export interface BillingPeriod {

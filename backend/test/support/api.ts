@@ -115,6 +115,7 @@ export async function resetDatabase(): Promise<void> {
       'site_safety_records',
       'equipment_inspections',
       'accident_log',
+      'contract_visits',
       'invoice_origins',
       'maintenance_contracts',
       'held_releases',

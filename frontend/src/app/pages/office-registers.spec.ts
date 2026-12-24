@@ -288,6 +288,77 @@ describe('TrainingsPage', () => {
   });
 });
 
+describe('TrainingsPage beside the safety qualifications (ADR 0180)', () => {
+  const day = shiftDays(today, -10);
+  const training = {
+    id: ID,
+    version: 1,
+    title: 'Forklift course (demo)',
+    provider: null,
+    kind: 'other',
+    formal: true,
+    startsOn: day,
+    endsOn: day,
+    plannedPeople: null,
+    planSentOn: null,
+    planApprovedOn: null,
+    proof: null,
+    askedOn: null,
+    outcome: null,
+    outcomeOn: null,
+    attendance: [
+      { workerId: LEE, date: day, minutes: 480 },
+      { workerId: MIA, date: day, minutes: 480 },
+    ],
+  };
+
+  it('records a qualification only for who is ticked, and nobody is at first', async () => {
+    await open(TrainingsPage, '/trainings', { enabled: true, records: [training] });
+    press('Record qualifications from Forklift course (demo)');
+    await answered('/safety', { qualifications: [] });
+    const ticks = [...root.querySelectorAll<HTMLInputElement>('[data-attendee] input')];
+    expect(ticks.map(({ checked }) => checked)).toEqual([false, false]);
+    fill(`qualify-kind-${ID}`, 'forklift');
+    ticks[0]?.click();
+    fixture.detectChanges();
+    press('Save the qualifications');
+    expect(await sent('POST', '/safety-qualifications')).toMatchObject({
+      workerId: LEE,
+      kind: 'forklift',
+      obtainedOn: day,
+    });
+    await answered('/safety', {
+      qualifications: [
+        { workerId: LEE, kind: 'forklift', label: null, obtainedOn: day, exemptionReason: null },
+      ],
+    });
+    expect(root.textContent).toContain('Qualifications saved: 1.');
+    expect(root.querySelector<HTMLInputElement>(`[data-attendee="${LEE}"] input`)?.disabled).toBe(
+      true,
+    );
+  });
+
+  it('lists what ends soon when asked, and starts a training from it', async () => {
+    await open(TrainingsPage, '/trainings', { enabled: true, records: [] });
+    press('Show the list');
+    await answered('/safety', {
+      qualifications: [
+        {
+          workerId: MIA,
+          kind: 'forklift',
+          label: null,
+          obtainedOn: shiftDays(today, -1800),
+          validUntil: shiftDays(today, 20),
+          exemptionReason: null,
+        },
+      ],
+    });
+    expect(text('[data-needs]')).toContain('Mia Example (demo): ends on');
+    press('Plan a training: Forklift');
+    expect(root.querySelector<HTMLInputElement>('#training-title')?.value).toBe('Forklift');
+  });
+});
+
 describe('ApprenticesPage', () => {
   it('saves school days and a mentor, and says an agreement ends soon', async () => {
     await open(ApprenticesPage, '/apprentices', { enabled: true, records: [] });
