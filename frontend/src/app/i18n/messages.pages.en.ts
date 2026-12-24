@@ -2718,7 +2718,7 @@ export const pagesEn = {
   'leaving.notFound': 'This is not an ended engagement of your own company.',
   'leaving.dates': 'Papers and dates',
   'leaving.c4':
-    'Unemployment certificate (C4): on the last working day at the latest, {date} if that is the last day worked.',
+    'Unemployment certificate (C4): on the last working day at the latest, {date} if that is the last day worked. Also state on it the catch-up rest days still owed for work on a sector rest day (agreement 172954, art. 4; from 2027 agreement 200903, art. 8).',
   'leaving.employment': 'Certificate of employment: at the end of the contract, {date}.',
   'leaving.dimona': 'Dimona exit: on {date} at the latest, the first working day after the end.',
   'leaving.wage': 'Wages still due: on the first pay day after the end at the latest.',
@@ -6977,14 +6977,14 @@ export const pagesEn = {
   'weatherYear.none':
     'No whole day not worked is recorded for a manual worker of the construction sector.',
   'weatherYear.above':
-    'Above 24 days: Constructiv may reclaim from the employer the allowances it paid for bad-weather days above 24, up to day 60.',
+    'Above 24 days in the six-day week (more than 20 recorded days): Constructiv may reclaim from the employer the allowances for bad-weather days above 24, up to day 60, and also the legal allowance of €2 a day for the first 24 days. For a worker without a valid legitimation card it is that €2 for all bad-weather and economic days. Accepted frost periods do not count.',
   'weatherYear.notCovered':
     'The agreement Flie read runs from 1 October 2025 to 30 September 2027, so these days are not compared with its 24 days.',
   'weatherYear.unsure':
     'The workers’ categories could not be read, so this may include workers outside PC 124.',
   'weatherYear.failed': 'The days could not be read. Try again.',
   'weatherYear.limits':
-    'Days recorded in Flie only: Flie does not know which days were temporary unemployment, or were accepted. The 24 days are counted in a six-day week; Flie does not convert. Agreement 199120/CO/124 of 5 February 2026, art. 12. Not validated by a specialist.',
+    'Days recorded in Flie only: Flie does not know which days were temporary unemployment, or were accepted. The 24 days are counted in a six-day week; Flie converts from five days to six. The agreement does not say how to round. Agreement 199120/CO/124 of 5 February 2026, arts. 12, 14 and 15. Not validated by a specialist.',
   'weatherNotice.title': 'For the monthly notice to the RVA',
   'weatherNotice.intro':
     'If your company puts these workers on temporary unemployment for bad weather, the RVA gets one electronic notice per worker and calendar month, about the first day. Flie sends nothing and does not know whether you do. A day someone had started on is never such a day.',
@@ -7532,9 +7532,9 @@ export const pagesEn = {
     'At least seven calendar days before, the notice day and the first day without work not counted (royal decree of 30 July 2010, art. 2; leaflet E21).',
   'economic.rvaTitle': 'The prior communication to the RVA',
   'economic.rvaPrior':
-    'Send it on the day of the notice itself (Employment Contracts Act, art. 51, § 1; leaflet E21: within the same term as the notice), so at the latest on {date}. Flie sends nothing.',
+    'Send it on the day of the notice itself (Employment Contracts Act, art. 51, § 1; leaflet E21: within the same term as the notice), so at the latest on {date}. Give the first and last date, the planned arrangement, the economic reasons and either the workers’ names and INSZ numbers or the departments concerned. Also undertake not to contract this work out (art. 30quinquies). Flie sends nothing.',
   'economic.council':
-    'The same day, tell the works council or, without one, the union delegation the economic reasons (leaflet E21).',
+    'The same day, tell the works council or, without one, the union delegation the economic reasons (Employment Contracts Act, art. 51, § 2bis).',
   'economic.limitsTitle': 'Limits',
   'economic.fullDays': 'The period runs {days} calendar days.',
   'economic.fullOver':
@@ -7565,7 +7565,7 @@ export const pagesEn = {
     'Public holidays and closures inside the period: leaflet E21 says other suspensions do not lengthen the period and a collective closure can be left out explicitly in the communication; anything else is unknown.',
   'economic.monthlyTitle': 'The monthly message to the RVA',
   'economic.monthlyIntro':
-    'Each calendar month, report the first actual day without work to the RVA on that day or the next working day, or at the earliest the fifth working day before (royal decree of 14 November 2011, art. 1ter, as amended in 2014). Sending it on the first day itself is in time whichever days count.',
+    'Each calendar month, report the first actual day without work to the RVA on that day or the next working day, or at the earliest the fifth working day before (royal decree of 14 November 2011, art. 1ter, as amended in 2014). This is not needed if you already reported bad weather or a technical failure for the same worker that month (Employment Contracts Act, art. 51, § 3quater). Sending it on the first day itself is in time whichever days count.',
   'economic.monthlyLine': 'First day {first}; by {next} at the latest; at the earliest {earliest}.',
   'economic.noDays': 'No day without work in the period.',
   'economic.monthlySource':
@@ -7653,7 +7653,7 @@ export const pagesEn = {
   'econDays.removeDay': 'Remove {date} for {name}',
   'econDays.countsTitle': 'Counts per worker',
   'econDays.countLabel':
-    'Days planned in Flie; Constructiv counts all employers and accepted frost periods.',
+    'Days planned in Flie, not the days for which Constructiv paid an allowance. Constructiv counts per employer, in a six-day week; Flie converts from five days to six. The agreement does not say how to round.',
   'econDays.statutoryOnly':
     'Only the statutory public holidays count as days off here; the company calendar is for administrators.',
   'econDays.leftOut':
@@ -7663,10 +7663,13 @@ export const pagesEn = {
   'econDays.yearCount': '{days} economic days planned in Flie in the service year {from} – {to}.',
   'econDays.band.within': 'Within the 24 days (agreement 199120/CO/124).',
   'econDays.band.above-24':
-    'Above 24 days: Constructiv reclaims the allowances from the employer (agreement 199120/CO/124, arts. 12 and 15).',
-  'econDays.band.from-36': 'From day 36: plus €15 a day (agreement 199120/CO/124).',
-  'econDays.band.from-45': 'From day 45: plus €30 a day, up to day 60 (agreement 199120/CO/124).',
-  'econDays.band.above-60': 'Above 60 days: what applies beyond day 60 is not worked out here.',
+    'Above 24 days in the six-day week (more than 20 planned days): Constructiv reclaims from the employer the allowances above day 24, and also the legal allowance of €2 a day for the first 24 days. For a worker without a valid legitimation card it is that €2 for all bad-weather and economic days, up to day 60 (agreement 199120/CO/124, arts. 12, 14 and 15).',
+  'econDays.band.from-36':
+    'From day 36 in the six-day week (30 planned days): plus €15 a day (agreement 199120/CO/124).',
+  'econDays.band.from-45':
+    'From day 45 in the six-day week (38 planned days): plus €30 a day, up to day 60 (agreement 199120/CO/124).',
+  'econDays.band.above-60':
+    'Above 60 days in the six-day week (more than 50 planned days): what applies beyond day 60 is not worked out here.',
   'econDays.periodLine':
     '{first} – {last}: {count} days in {weeks} consecutive weeks, {days} calendar days',
   'econDays.period.full':
@@ -8284,7 +8287,7 @@ export const pagesEn = {
   'sickPay.whyMonth':
     'With such a certificate the period is one month from the first day. The safe day is the day before the month is over.',
   'sickPay.oneDayNote':
-    'Since 1 January 2026 a worker needs no certificate for the first day of an illness twice a calendar year (Act of 3 July 1978, art. 31). The agreement still speaks of three reports a year, and whether one-day absences are still refunded was to be reviewed in April 2024. Check both with your office.',
+    'Since 1 January 2026 a worker needs no certificate for the first day of an illness twice a calendar year (Act of 3 July 1978, art. 31). A company with fewer than 50 workers on 1 January may depart from this in a collective agreement or its work rules. Someone who falls ill during annual leave always needs a certificate (art. 31/2). If someone falls ill again within eight weeks after the previous illness, the guaranteed wage is not owed again, except for what is left of the 14 days or if a certificate proves another illness or accident (art. 52, § 2). The agreement still speaks of three reports a year, and whether one-day absences are still refunded was to be reviewed in April 2024. Check both with your office.',
   'sickPay.sizeBefore':
     'Your size class is recorded from {date}, after this first day. The class on the first day of the illness counts.',
   'sickPay.safeOver':
@@ -8450,7 +8453,7 @@ export const pagesEn = {
   'partTime.printPeriod': 'Print the file for this period',
   'partTime.form': 'Paper form or time record?',
   'partTime.formIntro':
-    'Every difference from the schedule must be written on a control form. A time record may replace the form if all of this is true. Check it with your adviser.',
+    'Every difference from the schedule must be written on a control form. A time record may replace the form if all of this is true. Since 1 January 2024 an attendance registration under art. 24 of the Programme Act of 26 December 2022 may also replace it, but only if the data are in the NSSO database. Check it with your adviser.',
   'partTime.condition.times': 'It names the worker and shows each day’s start, end and breaks.',
   'partTime.condition.moment': 'Each entry is made at the moment itself.',
   'partTime.condition.consult': 'The worker and the inspector can see it.',
@@ -9537,7 +9540,8 @@ export const pagesEn = {
     'This is health data. Flie asks for no illness, length, doctor or amount. Do not write those anywhere else in Flie either.',
   'sickList.add': 'Add a sick note',
   'sickList.change': 'Change a line',
-  'sickList.firstHint': 'An extension is a new line, with the first day of the new certificate.',
+  'sickList.firstHint':
+    'An extension is a new line, with the first day of the new certificate. If someone falls ill again within eight weeks after the previous illness, the guaranteed wage is not owed again, except for what is left of the 14 days or if a certificate proves another illness or accident.',
   'sickList.kind': 'Kind of certificate',
   'sickList.sentOn': 'Sent on',
   'sickList.confirmedOn': 'Receipt confirmed on',
@@ -9558,9 +9562,10 @@ export const pagesEn = {
     'The last day ({latest}) has passed. Ask your compensation office whether it is still possible.',
   'sickList.next.confirm': 'Sent on {date}. Waiting for the confirmation of receipt.',
   'sickList.next.refund': 'Receipt confirmed on {date}. Waiting for the refund.',
-  'sickList.oneDay': 'One day without a certificate: {count} of {most} in {year}.',
+  'sickList.oneDay':
+    'One day without a certificate: {count} of {most} in {year}. Flie counts only what is recorded here as such.',
   'sickList.oneDayMore':
-    'One day without a certificate: {count} already in {year}. The law allows {most} a year; ask your compensation office what this means.',
+    'One day without a certificate: {count} already in {year}. The law allows {most} a year. A company with fewer than 50 workers on 1 January may depart from this in a collective agreement or its work rules. Ask your compensation office what this means.',
   'sickList.reminder': 'Sick notes still to send: {count}. The first is safe until {date}.',
   'sickList.source':
     'PC 124 agreement of 20 April 2023 (179607/CO/124), art. 6; Act of 3 July 1978, art. 31. The agreement does not define a working day, hence the two days. Not checked by a specialist.',
@@ -9649,8 +9654,14 @@ export const pagesEn = {
     'This training runs past 31 December 2026. Ask Constructiv whether the refund still exists then.',
   'trainings.remark.winter-dates': 'A winter training falls between 1 December and 31 March.',
   'trainings.remark.no-proof': 'It does not say where the proof of attendance is.',
-  'trainings.remark.too-short': 'Under 4 hours, so there is no refund: {names}.',
-  'trainings.remark.over-most': 'More than 140 hours between 1 September and 31 August: {names}.',
+  'trainings.remark.too-short':
+    'Under 4 hours: {names}. There is then usually no refund. Exceptions: digital training from 2 hours, and training of at least 8 hours in parts of at least 2 hours (agreement, arts. 20, 28 and 34).',
+  'trainings.remark.over-most':
+    'More than 140 hours on weekdays and in the company, between 1 September and 31 August: {names}.',
+  'trainings.remark.over-winter':
+    'More than 160 hours of winter training this winter; Constructiv pays for at most 160: {names}.',
+  'trainings.remark.over-evening':
+    'More than 40 hours of evening training between 1 September and 31 August; Constructiv pays for at most 40: {names}.',
   'trainings.printClaim': 'Print the claim list',
   'trainings.printClaimOne': 'Print the claim list of {title}',
   'trainings.claimTitle': 'Training: list for the refund',
@@ -9666,7 +9677,7 @@ export const pagesEn = {
     'Training days: {days}. Hours: {hours}, of which formal {formal} and informal {informal}.',
   'trainings.yearEmpty': 'No training hours in this year.',
   'trainings.days':
-    'Flie counts 8 hours as a day. If your company has at least 20 workers, a full-time worker has a right to 5 days a year; with 10 to 19 workers it is 1 day. Ask your payroll office what applies to you.',
+    'Flie counts 8 hours as a day. If your company has at least 20 workers, a full-time PC 124 manual worker has a right to 3 training days in 2026, 3.5 in 2027, 4 in 2028, 4.5 in 2029 and 5 from 2030 (agreement of 26 June 2023, art. 17). Part-time work, or work for part of the year, gives fewer. With 10 to 19 workers it is 1 day. Ask your payroll office what applies to you and to your office staff.',
   'trainings.plan': 'Draft of the yearly plan',
   'trainings.planIntro':
     'From 20 workers a company makes a training plan each year by 31 March, with advice from the works council or trade union delegation, or otherwise the workers. The draft gives numbers, not names.',
@@ -9676,7 +9687,7 @@ export const pagesEn = {
   'trainings.planAdvice': 'Advice asked from, and on:',
   'trainings.planNote': 'Draft made with Flie. Fill in the blanks and have it checked.',
   'trainings.source':
-    'PC 124 agreement of 26 June 2023, arts. 20, 21, 36 and 38; the sites of Constructiv and FPS Employment, read on 24 December 2026. Until when a refund can be asked was not found. Not checked by a specialist.',
+    'PC 124 agreement of 26 June 2023, arts. 17, 20, 21, 28, 34, 36, 38, 41 and 43; the sites of Constructiv and FPS Employment, read on 24 December 2026. Constructiv does not pay while your company owes it money. The €25 rate applies only if the hours stay under the minimum for paid educational leave (art. 38). For evening or Saturday training the worker must also qualify for the premium: complete the whole course successfully and, in the evening, at least 4 hours each time (agreement 181720, arts. 5 and 7). Put the training plan to the union delegation first; without one, each manual worker gets the draft and 10 working days for remarks (agreement 181722). Until when a refund can be asked was not found. Not checked by a specialist.',
   'apprentices.title': 'Apprentices and young workers',
   'apprentices.intro':
     'Record who the mentor is, when there is school and how long the agreement runs. The plan then says when something does not fit.',
@@ -9704,13 +9715,13 @@ export const pagesEn = {
   'apprentices.endsSoon': 'The agreement ends on {date}. Agree on what comes next.',
   'apprentices.know': 'Good to know',
   'apprentices.know.minor':
-    'Under 18: at most 8 hours a day and 40 hours a week, no work on Sunday or between 20:00 and 6:00, 12 hours of rest between two days, and one rest day besides Sunday. There is a break after 4.5 hours of work. Exceptions exist.',
+    'Under 18: at most 8 hours a day and 40 hours a week, no work on Sunday, on a public holiday or between 20:00 and 6:00, 12 hours of rest between two days, and Saturday or Monday free besides Sunday. There is a break after 4.5 hours of work. Exceptions exist. In alternating training the hours at school or the training centre count too; Flie does not add them.',
   'apprentices.know.danger':
     'Dangerous work is as a rule forbidden for young people, with exceptions under conditions. Ask your prevention adviser which work is allowed.',
   'apprentices.know.mentor':
     'In Flanders recognition asks for a mentor of at least 25 (23 with proof of ability) with five years’ experience, a clean criminal-record extract and mentor training. Flie keeps none of that.',
   'apprentices.know.regions':
-    'The recognition rules of Wallonia and Brussels were not read. Ask IFAPME or efp.',
+    'French-language alternating training (Wallonia and Brussels): under an official guide of 2017 the company must really practise the trade, be registered in the Crossroads Bank for Enterprises, be in order with its social and tax duties, have had no recognition withdrawn or refused in the past year, and name a mentor. With risky equipment, or outside the company, a mentor supervises at most two apprentices at a time. This may have changed: ask IFAPME or efp.',
   'apprentices.planNote': 'This is a help. You can still publish the plan.',
   'apprentices.note.outside': '{name}: planned outside the agreement on {dates}.',
   'apprentices.note.school-day': '{name}: planned on a school day: {dates}.',
@@ -9720,6 +9731,9 @@ export const pagesEn = {
   'apprentices.note.day-hours': '{name}, a minor: more than 8 hours of work on {dates}.',
   'apprentices.note.week-hours': '{name}, a minor: more than 40 hours this week, from {dates}.',
   'apprentices.note.sunday': '{name}, a minor: planned on Sunday {dates}.',
+  'apprentices.note.holiday': '{name}, a minor: planned on a public holiday: {dates}.',
+  'apprentices.note.saturday':
+    '{name}, a minor: planned on Saturday {dates}. The Monday after must then be free.',
   'apprentices.note.night': '{name}, a minor: planned before 6:00 or after 20:00 on {dates}.',
   'apprentices.note.rest': '{name}, a minor: less than 12 hours of rest before {dates}.',
   'apprentices.source':

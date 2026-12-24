@@ -2772,7 +2772,7 @@ export const pagesNl: PageMessages = {
   'leaving.notFound': 'Dit is geen beëindigde tewerkstelling van je eigen bedrijf.',
   'leaving.dates': 'Documenten en data',
   'leaving.c4':
-    'Werkloosheidsbewijs (C4): uiterlijk op de laatste arbeidsdag, {date} als dat de laatste gewerkte dag is.',
+    'Werkloosheidsbewijs (C4): uiterlijk op de laatste arbeidsdag, {date} als dat de laatste gewerkte dag is. Vermeld er ook de inhaalrustdagen op die nog open staan voor werk op een rustdag van de sector (cao 172954, art. 4; vanaf 2027 cao 200903, art. 8).',
   'leaving.employment':
     'Getuigschrift van tewerkstelling: bij het einde van de overeenkomst, {date}.',
   'leaving.dimona': 'Dimona uit dienst: uiterlijk op {date}, de eerste werkdag na het einde.',
@@ -7104,14 +7104,14 @@ export const pagesNl: PageMessages = {
   'weatherYear.none':
     'Er is geen hele dag niet gewerkt vastgelegd voor een arbeider uit de bouwsector.',
   'weatherYear.above':
-    'Meer dan 24 dagen: Constructiv kan van de werkgever de vergoedingen terugvorderen die het betaalde voor weerverletdagen boven de 24, tot en met dag 60.',
+    'Meer dan 24 dagen in de zesdagenweek (meer dan 20 vastgelegde dagen): Constructiv kan van de werkgever de vergoedingen terugvorderen voor weerverletdagen boven de 24, tot en met dag 60, en ook de wettelijke vergoeding van €2 per dag voor de eerste 24 dagen. Voor wie geen geldige legitimatiekaart heeft, gaat het om die €2 voor alle weerverlet- en economische dagen. Aanvaarde vorstperiodes tellen niet mee.',
   'weatherYear.notCovered':
     'De overeenkomst die Flie las, loopt van 1 oktober 2025 tot en met 30 september 2027. Deze dagen worden dus niet met de 24 dagen vergeleken.',
   'weatherYear.unsure':
     'De categorieën van de werknemers konden niet gelezen worden. Er kunnen dus werknemers buiten PC 124 bij zijn.',
   'weatherYear.failed': 'De dagen konden niet gelezen worden. Probeer opnieuw.',
   'weatherYear.limits':
-    'Enkel dagen vastgelegd in Flie: Flie weet niet welke dagen tijdelijke werkloosheid waren of aanvaard zijn. De 24 dagen worden geteld in een zesdagenweek; Flie rekent niet om. Overeenkomst 199120/CO/124 van 5 februari 2026, art. 12. Niet gevalideerd door een specialist.',
+    'Enkel dagen vastgelegd in Flie: Flie weet niet welke dagen tijdelijke werkloosheid waren of aanvaard zijn. De 24 dagen worden geteld in een zesdagenweek; Flie rekent om van vijf naar zes dagen. De overeenkomst zegt niet hoe je afrondt. Overeenkomst 199120/CO/124 van 5 februari 2026, art. 12, 14 en 15. Niet gevalideerd door een specialist.',
   'weatherNotice.title': 'Voor de maandelijkse mededeling aan de RVA',
   'weatherNotice.intro':
     'Als je bedrijf deze arbeiders tijdelijk werkloos stelt wegens slecht weer, krijgt de RVA per arbeider en per kalendermaand één elektronische mededeling, over de eerste dag. Flie stuurt niets en weet niet of je dat doet. Een dag waarop iemand al begonnen was, is nooit zo’n dag.',
@@ -7667,9 +7667,9 @@ export const pagesNl: PageMessages = {
     'Minstens zeven kalenderdagen vooraf, de dag van de kennisgeving en de eerste werkloosheidsdag niet inbegrepen (koninklijk besluit van 30 juli 2010, art. 2; infoblad E21).',
   'economic.rvaTitle': 'De voorafgaande mededeling aan de RVA',
   'economic.rvaPrior':
-    'Stuur ze op de dag van de kennisgeving zelf (Arbeidsovereenkomstenwet, art. 51, § 1; infoblad E21: binnen dezelfde termijn als de kennisgeving), dus uiterlijk op {date}. Flie stuurt niets.',
+    'Stuur ze op de dag van de kennisgeving zelf (Arbeidsovereenkomstenwet, art. 51, § 1; infoblad E21: binnen dezelfde termijn als de kennisgeving), dus uiterlijk op {date}. Vermeld de begin- en einddatum, de voorziene regeling, de economische redenen en ofwel de naam, voornamen en het INSZ van de arbeiders, ofwel de betrokken afdelingen. Verbind je er ook toe het werk niet uit te besteden (art. 30quinquies). Flie stuurt niets.',
   'economic.council':
-    'Deel dezelfde dag de economische redenen mee aan de ondernemingsraad of, zonder ondernemingsraad, aan de vakbondsafvaardiging (infoblad E21).',
+    'Deel dezelfde dag de economische redenen mee aan de ondernemingsraad of, zonder ondernemingsraad, aan de vakbondsafvaardiging (Arbeidsovereenkomstenwet, art. 51, § 2bis).',
   'economic.limitsTitle': 'Grenzen',
   'economic.fullDays': 'De periode loopt {days} kalenderdagen.',
   'economic.fullOver':
@@ -7700,7 +7700,7 @@ export const pagesNl: PageMessages = {
     'Feestdagen en sluitingen binnen de periode: infoblad E21 zegt dat andere schorsingen de periode niet verlengen en dat een collectieve sluiting uitdrukkelijk uit de mededeling kan worden gelaten; al het andere is onbekend.',
   'economic.monthlyTitle': 'De maandelijkse mededeling aan de RVA',
   'economic.monthlyIntro':
-    'Meld elke kalendermaand de eerste werkelijke dag zonder werk aan de RVA op die dag of de werkdag erna, of op zijn vroegst de vijfde werkdag ervoor (koninklijk besluit van 14 november 2011, art. 1ter, zoals gewijzigd in 2014). Op de eerste dag zelf versturen is op tijd, welke dagen ook tellen.',
+    'Meld elke kalendermaand de eerste werkelijke dag zonder werk aan de RVA op die dag of de werkdag erna, of op zijn vroegst de vijfde werkdag ervoor (koninklijk besluit van 14 november 2011, art. 1ter, zoals gewijzigd in 2014). Dat hoeft niet als je die maand voor dezelfde werknemer al weerverlet of een technische stoornis meldde (Arbeidsovereenkomstenwet, art. 51, § 3quater). Op de eerste dag zelf versturen is op tijd, welke dagen ook tellen.',
   'economic.monthlyLine': 'Eerste dag {first}; uiterlijk {next}; op zijn vroegst {earliest}.',
   'economic.noDays': 'Geen dag zonder werk in de periode.',
   'economic.monthlySource':
@@ -7789,7 +7789,7 @@ export const pagesNl: PageMessages = {
   'econDays.removeDay': '{date} verwijderen voor {name}',
   'econDays.countsTitle': 'Tellingen per arbeider',
   'econDays.countLabel':
-    'Dagen gepland in Flie; Constructiv telt alle werkgevers en aanvaarde vorstperiodes.',
+    'Dagen gepland in Flie, niet de dagen waarvoor Constructiv een vergoeding betaalde. Constructiv telt per werkgever, in een zesdagenweek; Flie rekent om van vijf naar zes dagen. De overeenkomst zegt niet hoe je afrondt.',
   'econDays.statutoryOnly':
     'Hier tellen alleen de wettelijke feestdagen als vrije dagen; de bedrijfskalender is voor beheerders.',
   'econDays.leftOut':
@@ -7799,11 +7799,13 @@ export const pagesNl: PageMessages = {
   'econDays.yearCount': '{days} economische dagen gepland in Flie in het dienstjaar {from} – {to}.',
   'econDays.band.within': 'Binnen de 24 dagen (overeenkomst 199120/CO/124).',
   'econDays.band.above-24':
-    'Boven 24 dagen: Constructiv vordert de vergoedingen terug van de werkgever (overeenkomst 199120/CO/124, art. 12 en 15).',
-  'econDays.band.from-36': 'Vanaf dag 36: plus €15 per dag (overeenkomst 199120/CO/124).',
+    'Boven 24 dagen in de zesdagenweek (meer dan 20 geplande dagen): Constructiv vordert de vergoedingen boven dag 24 terug van de werkgever, en ook de wettelijke vergoeding van €2 per dag voor de eerste 24 dagen. Voor wie geen geldige legitimatiekaart heeft, gaat het om die €2 voor alle weerverlet- en economische dagen, tot dag 60 (overeenkomst 199120/CO/124, art. 12, 14 en 15).',
+  'econDays.band.from-36':
+    'Vanaf dag 36 in de zesdagenweek (30 geplande dagen): plus €15 per dag (overeenkomst 199120/CO/124).',
   'econDays.band.from-45':
-    'Vanaf dag 45: plus €30 per dag, tot dag 60 (overeenkomst 199120/CO/124).',
-  'econDays.band.above-60': 'Boven 60 dagen: wat na dag 60 geldt, is hier niet uitgewerkt.',
+    'Vanaf dag 45 in de zesdagenweek (38 geplande dagen): plus €30 per dag, tot dag 60 (overeenkomst 199120/CO/124).',
+  'econDays.band.above-60':
+    'Boven 60 dagen in de zesdagenweek (meer dan 50 geplande dagen): wat na dag 60 geldt, is hier niet uitgewerkt.',
   'econDays.periodLine':
     '{first} – {last}: {count} dagen in {weeks} opeenvolgende weken, {days} kalenderdagen',
   'econDays.period.full':
@@ -8425,7 +8427,7 @@ export const pagesNl: PageMessages = {
   'sickPay.whyMonth':
     'Met zo’n attest is de termijn één maand vanaf de eerste dag. De veilige dag is de dag voor de maand om is.',
   'sickPay.oneDayNote':
-    'Sinds 1 januari 2026 heeft een werknemer twee keer per kalenderjaar geen attest nodig voor de eerste ziektedag (wet van 3 juli 1978, art. 31). De overeenkomst spreekt nog van drie meldingen per jaar, en of afwezigheden van één dag nog worden terugbetaald, zou in april 2024 worden bekeken. Vraag beide na bij uw dienst.',
+    'Sinds 1 januari 2026 heeft een werknemer twee keer per kalenderjaar geen attest nodig voor de eerste ziektedag (wet van 3 juli 1978, art. 31). Een bedrijf dat op 1 januari minder dan 50 werknemers had, kan daarvan afwijken in een cao of het arbeidsreglement. Wie ziek wordt tijdens zijn jaarlijkse vakantie, heeft altijd een attest nodig (art. 31/2). Wordt iemand binnen acht weken na de vorige ziekte weer ziek, dan is het gewaarborgd loon niet opnieuw verschuldigd, behalve voor wat van de 14 dagen overblijft of als een attest een andere ziekte of een ander ongeval bewijst (art. 52, § 2). De overeenkomst spreekt nog van drie meldingen per jaar, en of afwezigheden van één dag nog worden terugbetaald, zou in april 2024 worden bekeken. Vraag beide na bij uw dienst.',
   'sickPay.sizeBefore':
     'Uw grootteklasse is geregistreerd vanaf {date}, na deze eerste dag. De klasse op de eerste ziektedag telt.',
   'sickPay.safeOver':
@@ -8594,7 +8596,7 @@ export const pagesNl: PageMessages = {
   'partTime.printPeriod': 'Druk het overzicht van deze periode af',
   'partTime.form': 'Papieren document of tijdregistratie?',
   'partTime.formIntro':
-    'Elke afwijking van het rooster moet op een controledocument staan. Een tijdregistratie mag het document vervangen als dit alles klopt. Ga het na met uw adviseur.',
+    'Elke afwijking van het rooster moet op een controledocument staan. Een tijdregistratie mag het document vervangen als dit alles klopt. Sinds 1 januari 2024 kan ook een aanwezigheidsregistratie volgens art. 24 van de programmawet van 26 december 2022 het vervangen, maar alleen als de gegevens in de databank van de RSZ staan. Ga het na met uw adviseur.',
   'partTime.condition.times': 'Het noemt de werknemer en toont per dag begin, einde en pauzes.',
   'partTime.condition.moment': 'Elke registratie gebeurt op het moment zelf.',
   'partTime.condition.consult': 'De werknemer en de inspecteur kunnen het inkijken.',
@@ -9688,14 +9690,14 @@ export const pagesNl: PageMessages = {
   'officeRecords.error.too-late': 'Die achttiende verjaardag ligt te ver weg. Kijk het jaar na.',
   'sickList.title': 'Ziektebriefjes en terugbetaling per werknemer',
   'sickList.intro':
-    'Welk briefje nog naar de compensatiekas moet, en wat er al terugbetaald is. Alleen beheerders zien deze lijst, en elke keer dat iemand ze opent wordt vastgelegd.',
+    'Welk briefje nog naar de patronale vereveningsdienst moet, en wat er al terugbetaald is. Alleen beheerders zien deze lijst, en elke keer dat iemand ze opent wordt vastgelegd.',
   'sickList.open': 'Open de lijst',
   'sickList.only':
     'Dit zijn gezondheidsgegevens. Flie vraagt geen ziekte, duur, arts of bedrag. Zet die ook nergens anders in Flie.',
   'sickList.add': 'Een briefje toevoegen',
   'sickList.change': 'Een lijn wijzigen',
   'sickList.firstHint':
-    'Een verlenging is een nieuwe lijn, met de eerste dag van het nieuwe briefje.',
+    'Een verlenging is een nieuwe lijn, met de eerste dag van het nieuwe briefje. Wordt iemand binnen acht weken na de vorige ziekte weer ziek, dan is het gewaarborgd loon niet opnieuw verschuldigd, behalve voor wat van de 14 dagen overblijft of als een briefje een andere ziekte of een ander ongeval bewijst.',
   'sickList.kind': 'Soort briefje',
   'sickList.sentOn': 'Verstuurd op',
   'sickList.confirmedOn': 'Ontvangst bevestigd op',
@@ -9713,12 +9715,13 @@ export const pagesNl: PageMessages = {
   'sickList.next.safeOver':
     'De veilige dag ({safe}) is voorbij. Verstuur het meteen, ten laatste {latest}.',
   'sickList.next.latestOver':
-    'De laatste dag ({latest}) is voorbij. Vraag je compensatiekas of het nog kan.',
+    'De laatste dag ({latest}) is voorbij. Vraag je patronale vereveningsdienst of het nog kan.',
   'sickList.next.confirm': 'Verstuurd op {date}. Wacht op de bevestiging van ontvangst.',
   'sickList.next.refund': 'Ontvangst bevestigd op {date}. Wacht op de terugbetaling.',
-  'sickList.oneDay': 'Eén dag zonder briefje: {count} van {most} in {year}.',
+  'sickList.oneDay':
+    'Eén dag zonder briefje: {count} van {most} in {year}. Flie telt alleen wat hier zo is vastgelegd.',
   'sickList.oneDayMore':
-    'Eén dag zonder briefje: al {count} in {year}. De wet laat er {most} per jaar toe; vraag je compensatiekas wat dit betekent.',
+    'Eén dag zonder briefje: al {count} in {year}. De wet laat er {most} per jaar toe. Een bedrijf dat op 1 januari minder dan 50 werknemers had, kan daarvan afwijken in een cao of het arbeidsreglement. Vraag je patronale vereveningsdienst wat dit betekent.',
   'sickList.reminder': 'Ziektebriefjes nog te versturen: {count}. Het eerste is veilig tot {date}.',
   'sickList.source':
     'Cao PC 124 van 20 april 2023 (179607/CO/124), art. 6; wet van 3 juli 1978, art. 31. De cao zegt niet wat een werkdag is, daarom staan er twee dagen. Niet nagekeken door een specialist.',
@@ -9806,8 +9809,14 @@ export const pagesNl: PageMessages = {
     'Deze opleiding loopt na 31 december 2026. Vraag Constructiv of de terugbetaling dan nog bestaat.',
   'trainings.remark.winter-dates': 'Een winteropleiding valt tussen 1 december en 31 maart.',
   'trainings.remark.no-proof': 'Er staat niet waar het aanwezigheidsbewijs ligt.',
-  'trainings.remark.too-short': 'Minder dan 4 uur, en dan is er geen terugbetaling: {names}.',
-  'trainings.remark.over-most': 'Meer dan 140 uur tussen 1 september en 31 augustus: {names}.',
+  'trainings.remark.too-short':
+    'Minder dan 4 uur: {names}. Dan is er meestal geen terugbetaling. Uitzonderingen: een digitale opleiding vanaf 2 uur, en een opleiding van minstens 8 uur in delen van minstens 2 uur (cao, art. 20, 28 en 34).',
+  'trainings.remark.over-most':
+    'Meer dan 140 uur op weekdagen en in het bedrijf, tussen 1 september en 31 augustus: {names}.',
+  'trainings.remark.over-winter':
+    'Meer dan 160 uur winteropleiding in deze winter; Constructiv betaalt er hoogstens 160: {names}.',
+  'trainings.remark.over-evening':
+    'Meer dan 40 uur avondopleiding tussen 1 september en 31 augustus; Constructiv betaalt er hoogstens 40: {names}.',
   'trainings.printClaim': 'Druk de lijst voor de aanvraag af',
   'trainings.printClaimOne': 'Druk de lijst voor de aanvraag van {title} af',
   'trainings.claimTitle': 'Opleiding: lijst voor de terugbetaling',
@@ -9823,7 +9832,7 @@ export const pagesNl: PageMessages = {
     'Opleidingsdagen: {days}. Uren: {hours}, waarvan formeel {formal} en informeel {informal}.',
   'trainings.yearEmpty': 'Geen opleidingsuren in dit jaar.',
   'trainings.days':
-    'Flie telt 8 uur als een dag. Heeft je bedrijf minstens 20 werknemers, dan heeft een voltijdse werknemer recht op 5 dagen per jaar; met 10 tot 19 werknemers is dat 1 dag. Vraag je sociaal secretariaat wat voor jou geldt.',
+    'Flie telt 8 uur als een dag. Heeft je bedrijf minstens 20 werknemers, dan heeft een voltijdse arbeider van PC 124 recht op 3 opleidingsdagen in 2026, 3,5 in 2027, 4 in 2028, 4,5 in 2029 en 5 vanaf 2030 (cao van 26 juni 2023, art. 17). Wie deeltijds of maar een deel van het jaar werkt, heeft recht op minder. Met 10 tot 19 werknemers is het 1 dag. Vraag je sociaal secretariaat wat voor jou en voor je bedienden geldt.',
   'trainings.plan': 'Ontwerp van het jaarplan',
   'trainings.planIntro':
     'Vanaf 20 werknemers maakt een bedrijf elk jaar ten laatste op 31 maart een opleidingsplan, met advies van de ondernemingsraad of de vakbondsafvaardiging, of anders van de werknemers. Het ontwerp noemt aantallen, geen namen.',
@@ -9833,7 +9842,7 @@ export const pagesNl: PageMessages = {
   'trainings.planAdvice': 'Advies gevraagd aan, en op:',
   'trainings.planNote': 'Ontwerp gemaakt met Flie. Vul de lege plaatsen in en laat het nakijken.',
   'trainings.source':
-    'Cao PC 124 van 26 juni 2023, art. 20, 21, 36 en 38; de sites van Constructiv en FOD Werkgelegenheid, gelezen op 24 december 2026. Tot wanneer je de terugbetaling kan vragen, is niet gevonden. Niet nagekeken door een specialist.',
+    'Cao PC 124 van 26 juni 2023, art. 17, 20, 21, 28, 34, 36, 38, 41 en 43; de sites van Constructiv en FOD Werkgelegenheid, gelezen op 24 december 2026. Constructiv betaalt niet zolang je bedrijf er schulden heeft. Het tarief van €25 geldt alleen als de uren onder het minimum voor betaald educatief verlof blijven (art. 38). Voor een avond- of zaterdagopleiding moet de arbeider ook recht hebben op de premie: de hele opleiding met succes afronden, en ’s avonds minstens 4 uur per keer (cao 181720, art. 5 en 7). Leg het opleidingsplan eerst voor aan de vakbondsafvaardiging; zonder afvaardiging krijgt elke arbeider het ontwerp en 10 werkdagen voor opmerkingen (cao 181722). Tot wanneer je de terugbetaling kan vragen, is niet gevonden. Niet nagekeken door een specialist.',
   'apprentices.title': 'Leerlingen en jonge werknemers',
   'apprentices.intro':
     'Leg vast wie begeleidt, wanneer er school is en hoelang de overeenkomst loopt. De planning zegt het dan als er iets niet klopt.',
@@ -9861,13 +9870,13 @@ export const pagesNl: PageMessages = {
   'apprentices.endsSoon': 'De overeenkomst eindigt op {date}. Spreek af wat er daarna komt.',
   'apprentices.know': 'Goed om te weten',
   'apprentices.know.minor':
-    'Onder 18 jaar: hoogstens 8 uur per dag en 40 uur per week, geen werk op zondag of tussen 20 en 6 uur, 12 uur rust tussen twee dagen, en naast de zondag nog een rustdag. Na 4,5 uur werk is er een pauze. Er bestaan uitzonderingen.',
+    'Onder 18 jaar: hoogstens 8 uur per dag en 40 uur per week, geen werk op zondag, op een feestdag of tussen 20 en 6 uur, 12 uur rust tussen twee dagen, en naast de zondag ook de zaterdag of de maandag vrij. Na 4,5 uur werk is er een pauze. Er bestaan uitzonderingen. Bij alternerend leren tellen ook de uren op school of in het opleidingscentrum mee; Flie telt die niet op.',
   'apprentices.know.danger':
     'Gevaarlijk werk is voor jongeren in de regel verboden, met uitzonderingen onder voorwaarden. Vraag je preventieadviseur welk werk mag.',
   'apprentices.know.mentor':
     'In Vlaanderen vraagt de erkenning een begeleider van minstens 25 jaar (23 met bewijs van bekwaamheid) met vijf jaar ervaring, een blanco uittreksel uit het strafregister en een mentoropleiding. Flie bewaart die gegevens niet.',
   'apprentices.know.regions':
-    'De erkenningsregels van Wallonië en Brussel zijn niet gelezen. Vraag ze aan IFAPME of efp.',
+    'Franstalige alternerende opleiding (Wallonië en Brussel): volgens een officiële gids van 2017 moet het bedrijf het beroep echt uitoefenen, ingeschreven zijn in de Kruispuntbank van Ondernemingen, in orde zijn met zijn sociale en fiscale plichten, in het voorbije jaar geen erkenning verloren of geweigerd gekregen hebben, en een mentor aanduiden. Bij risicovol materiaal of werk buiten het bedrijf begeleidt een mentor hoogstens twee leerlingen tegelijk. Dit kan veranderd zijn: vraag het aan IFAPME of efp.',
   'apprentices.planNote': 'Dit is een hulp. Je kan de planning gewoon publiceren.',
   'apprentices.note.outside': '{name}: gepland buiten de overeenkomst op {dates}.',
   'apprentices.note.school-day': '{name}: gepland op een schooldag: {dates}.',
@@ -9877,6 +9886,9 @@ export const pagesNl: PageMessages = {
   'apprentices.note.day-hours': '{name}, minderjarig: meer dan 8 uur werk op {dates}.',
   'apprentices.note.week-hours': '{name}, minderjarig: meer dan 40 uur deze week, vanaf {dates}.',
   'apprentices.note.sunday': '{name}, minderjarig: gepland op zondag {dates}.',
+  'apprentices.note.holiday': '{name}, minderjarig: gepland op een feestdag: {dates}.',
+  'apprentices.note.saturday':
+    '{name}, minderjarig: gepland op zaterdag {dates}. Dan moet de maandag erna vrij zijn.',
   'apprentices.note.night': '{name}, minderjarig: gepland vóór 6 uur of na 20 uur op {dates}.',
   'apprentices.note.rest': '{name}, minderjarig: minder dan 12 uur rust vóór {dates}.',
   'apprentices.source':

@@ -607,8 +607,8 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'That a worker was ill from a day, when the certificate was sent and how the refund request ended; no illness, length, doctor or amount is asked',
     },
     purpose: {
-      nl: 'Het gewaarborgd loon op tijd terugvragen bij de compensatiekas',
-      fr: 'Demander à temps le remboursement du salaire garanti à la caisse de compensation',
+      nl: 'Het gewaarborgd loon op tijd terugvragen bij de patronale vereveningsdienst',
+      fr: 'Demander à temps le remboursement du salaire garanti à l’office patronal de compensation',
       en: 'Asking the compensation office in time to refund the guaranteed wage',
     },
     groups: ['own'],

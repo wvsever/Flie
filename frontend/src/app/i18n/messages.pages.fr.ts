@@ -2799,7 +2799,7 @@ export const pagesFr: PageMessages = {
   'leaving.notFound': 'Ceci n’est pas un engagement terminé de votre propre entreprise.',
   'leaving.dates': 'Documents et dates',
   'leaving.c4':
-    'Certificat de chômage (C4) : au plus tard le dernier jour de travail, le {date} si c’est le dernier jour presté.',
+    'Certificat de chômage (C4) : au plus tard le dernier jour de travail, le {date} si c’est le dernier jour presté. Indiquez-y aussi les jours de repos compensatoire encore dus pour du travail un jour de repos du secteur (CCT 172954, art. 4 ; dès 2027 CCT 200903, art. 8).',
   'leaving.employment': 'Certificat de travail : à la fin du contrat, le {date}.',
   'leaving.dimona':
     'Dimona de sortie : au plus tard le {date}, premier jour ouvrable après la fin.',
@@ -7173,14 +7173,14 @@ export const pagesFr: PageMessages = {
   'weatherYear.none':
     'Aucun jour entier non travaillé n’est enregistré pour un ouvrier du secteur de la construction.',
   'weatherYear.above':
-    'Plus de 24 jours : Constructiv peut réclamer à l’employeur les indemnités payées pour les jours d’intempéries au-delà de 24, jusqu’au 60e jour.',
+    'Plus de 24 jours en semaine de six jours (plus de 20 jours enregistrés) : Constructiv peut réclamer à l’employeur les indemnités pour les jours d’intempéries au-delà de 24, jusqu’au 60e jour, et aussi l’indemnité légale de 2 € par jour des 24 premiers jours. Pour qui n’a pas de carte de légitimation valable, il s’agit de ces 2 € pour tous les jours d’intempéries et économiques. Les périodes de gel acceptées ne comptent pas.',
   'weatherYear.notCovered':
     'La convention lue par Flie va du 1er octobre 2025 au 30 septembre 2027. Ces jours ne sont donc pas comparés à ses 24 jours.',
   'weatherYear.unsure':
     'Les catégories des travailleurs n’ont pas pu être lues : des travailleurs hors CP 124 peuvent être inclus.',
   'weatherYear.failed': 'Les jours n’ont pas pu être lus. Réessayez.',
   'weatherYear.limits':
-    'Uniquement les jours enregistrés dans Flie : Flie ne sait pas quels jours étaient du chômage temporaire ni lesquels ont été acceptés. Les 24 jours se comptent en semaine de six jours ; Flie ne convertit pas. Convention 199120/CO/124 du 5 février 2026, art. 12. Non validé par un spécialiste.',
+    'Uniquement les jours enregistrés dans Flie : Flie ne sait pas quels jours étaient du chômage temporaire ni lesquels ont été acceptés. Les 24 jours se comptent en semaine de six jours ; Flie convertit de cinq à six jours. La convention ne dit pas comment arrondir. Convention 199120/CO/124 du 5 février 2026, art. 12, 14 et 15. Non validé par un spécialiste.',
   'weatherNotice.title': 'Pour la communication mensuelle à l’ONEM',
   'weatherNotice.intro':
     'Si votre entreprise met ces ouvriers en chômage temporaire pour intempéries, l’ONEM reçoit une communication électronique par ouvrier et par mois civil, sur le premier jour. Flie n’envoie rien et ne sait pas si vous le faites. Un jour où quelqu’un avait commencé n’est jamais un tel jour.',
@@ -7735,9 +7735,9 @@ export const pagesFr: PageMessages = {
     'Au moins sept jours calendrier avant, le jour de l’avertissement et le premier jour de chômage non compris (arrêté royal du 30 juillet 2010, art. 2 ; feuille info E21).',
   'economic.rvaTitle': 'La communication préalable à l’ONEM',
   'economic.rvaPrior':
-    'Envoyez-la le jour même de l’avertissement (loi sur les contrats de travail, art. 51, § 1 ; feuille info E21 : dans le même délai que l’avertissement), donc au plus tard le {date}. Flie n’envoie rien.',
+    'Envoyez-la le jour même de l’avertissement (loi sur les contrats de travail, art. 51, § 1 ; feuille info E21 : dans le même délai que l’avertissement), donc au plus tard le {date}. Mentionnez les dates de début et de fin, le régime prévu, les raisons économiques et soit le nom, les prénoms et le NISS des ouvriers, soit les départements concernés. Engagez-vous aussi à ne pas sous-traiter ce travail (art. 30quinquies). Flie n’envoie rien.',
   'economic.council':
-    'Le même jour, communiquez les raisons économiques au conseil d’entreprise ou, à défaut, à la délégation syndicale (feuille info E21).',
+    'Le même jour, communiquez les raisons économiques au conseil d’entreprise ou, à défaut, à la délégation syndicale (loi sur les contrats de travail, art. 51, § 2bis).',
   'economic.limitsTitle': 'Limites',
   'economic.fullDays': 'La période dure {days} jours calendrier.',
   'economic.fullOver':
@@ -7768,7 +7768,7 @@ export const pagesFr: PageMessages = {
     'Jours fériés et fermetures dans la période : la feuille info E21 dit que d’autres suspensions ne prolongent pas la période et qu’une fermeture collective peut être exclue expressément de la communication ; tout le reste est inconnu.',
   'economic.monthlyTitle': 'La communication mensuelle à l’ONEM',
   'economic.monthlyIntro':
-    'Chaque mois civil, communiquez à l’ONEM le premier jour effectif sans travail ce jour-là ou le jour ouvrable suivant, ou au plus tôt le cinquième jour ouvrable avant (arrêté royal du 14 novembre 2011, art. 1ter, modifié en 2014). L’envoyer le premier jour même est à temps, quels que soient les jours qui comptent.',
+    'Chaque mois civil, communiquez à l’ONEM le premier jour effectif sans travail ce jour-là ou le jour ouvrable suivant, ou au plus tôt le cinquième jour ouvrable avant (arrêté royal du 14 novembre 2011, art. 1ter, modifié en 2014). Ce n’est pas nécessaire si vous avez déjà communiqué ce mois-là des intempéries ou un accident technique pour le même travailleur (loi sur les contrats de travail, art. 51, § 3quater). L’envoyer le premier jour même est à temps, quels que soient les jours qui comptent.',
   'economic.monthlyLine': 'Premier jour {first} ; au plus tard {next} ; au plus tôt {earliest}.',
   'economic.noDays': 'Aucun jour sans travail dans la période.',
   'economic.monthlySource':
@@ -7857,7 +7857,7 @@ export const pagesFr: PageMessages = {
   'econDays.removeDay': 'Supprimer le {date} pour {name}',
   'econDays.countsTitle': 'Décomptes par ouvrier',
   'econDays.countLabel':
-    'Jours planifiés dans Flie ; Constructiv compte tous les employeurs et les périodes de gel acceptées.',
+    'Jours planifiés dans Flie, pas les jours pour lesquels Constructiv a payé une indemnité. Constructiv compte par employeur, en semaine de six jours ; Flie convertit de cinq à six jours. La convention ne dit pas comment arrondir.',
   'econDays.statutoryOnly':
     'Seuls les jours fériés légaux comptent ici comme jours de repos ; le calendrier de l’entreprise est réservé aux administrateurs.',
   'econDays.leftOut':
@@ -7868,12 +7868,13 @@ export const pagesFr: PageMessages = {
     '{days} jours économiques planifiés dans Flie pendant l’exercice {from} – {to}.',
   'econDays.band.within': 'Dans les 24 jours (convention 199120/CO/124).',
   'econDays.band.above-24':
-    'Au-delà de 24 jours : Constructiv récupère les indemnités auprès de l’employeur (convention 199120/CO/124, art. 12 et 15).',
-  'econDays.band.from-36': 'À partir du jour 36 : plus 15 € par jour (convention 199120/CO/124).',
+    'Au-delà de 24 jours en semaine de six jours (plus de 20 jours planifiés) : Constructiv récupère auprès de l’employeur les indemnités au-delà du jour 24, et aussi l’indemnité légale de 2 € par jour des 24 premiers jours. Pour qui n’a pas de carte de légitimation valable, il s’agit de ces 2 € pour tous les jours d’intempéries et économiques, jusqu’au jour 60 (convention 199120/CO/124, art. 12, 14 et 15).',
+  'econDays.band.from-36':
+    'À partir du jour 36 en semaine de six jours (30 jours planifiés) : plus 15 € par jour (convention 199120/CO/124).',
   'econDays.band.from-45':
-    'À partir du jour 45 : plus 30 € par jour, jusqu’au jour 60 (convention 199120/CO/124).',
+    'À partir du jour 45 en semaine de six jours (38 jours planifiés) : plus 30 € par jour, jusqu’au jour 60 (convention 199120/CO/124).',
   'econDays.band.above-60':
-    'Au-delà de 60 jours : ce qui s’applique après le jour 60 n’est pas calculé ici.',
+    'Au-delà de 60 jours en semaine de six jours (plus de 50 jours planifiés) : ce qui s’applique après le jour 60 n’est pas calculé ici.',
   'econDays.periodLine':
     '{first} – {last} : {count} jours sur {weeks} semaines consécutives, {days} jours calendrier',
   'econDays.period.full':
@@ -8504,7 +8505,7 @@ export const pagesFr: PageMessages = {
   'sickPay.whyMonth':
     'Avec un tel certificat, le délai est d’un mois à partir du premier jour. Le jour sûr est la veille de la fin du mois.',
   'sickPay.oneDayNote':
-    'Depuis le 1er janvier 2026, un travailleur n’a pas besoin de certificat pour le premier jour de maladie deux fois par année civile (loi du 3 juillet 1978, art. 31). La convention parle encore de trois notifications par an, et le remboursement des absences d’un jour devait être réévalué en avril 2024. Vérifiez les deux auprès de votre office.',
+    'Depuis le 1er janvier 2026, un travailleur n’a pas besoin de certificat pour le premier jour de maladie deux fois par année civile (loi du 3 juillet 1978, art. 31). Une entreprise de moins de 50 travailleurs au 1er janvier peut y déroger par CCT ou par le règlement de travail. Qui tombe malade pendant ses vacances annuelles a toujours besoin d’un certificat (art. 31/2). En cas de rechute dans les huit semaines après la maladie précédente, le salaire garanti n’est pas dû à nouveau, sauf pour le reste des 14 jours ou si un certificat prouve une autre maladie ou un autre accident (art. 52, § 2). La convention parle encore de trois notifications par an, et le remboursement des absences d’un jour devait être réévalué en avril 2024. Vérifiez les deux auprès de votre office.',
   'sickPay.sizeBefore':
     'Votre classe de taille est enregistrée à partir du {date}, après ce premier jour. C’est la classe au premier jour de la maladie qui compte.',
   'sickPay.safeOver':
@@ -8677,7 +8678,7 @@ export const pagesFr: PageMessages = {
   'partTime.printPeriod': 'Imprimer le relevé de cette période',
   'partTime.form': 'Document papier ou enregistrement du temps ?',
   'partTime.formIntro':
-    'Chaque écart par rapport à l’horaire doit figurer sur un document de contrôle. Un enregistrement du temps peut le remplacer si tout ceci est vrai. Vérifiez-le avec votre conseiller.',
+    'Chaque écart par rapport à l’horaire doit figurer sur un document de contrôle. Un enregistrement du temps peut le remplacer si tout ceci est vrai. Depuis le 1er janvier 2024, un enregistrement des présences selon l’art. 24 de la loi-programme du 26 décembre 2022 peut aussi le remplacer, mais seulement si les données sont dans la base de données de l’ONSS. Vérifiez-le avec votre conseiller.',
   'partTime.condition.times':
     'Il identifie le travailleur et indique par jour le début, la fin et les pauses.',
   'partTime.condition.moment': 'Chaque enregistrement se fait au moment même.',
@@ -9779,14 +9780,14 @@ export const pagesFr: PageMessages = {
     'Ce dix-huitième anniversaire est trop éloigné. Vérifiez l’année.',
   'sickList.title': 'Certificats de maladie et remboursement par travailleur',
   'sickList.intro':
-    'Quels certificats doivent encore partir à la caisse de compensation, et ce qui est déjà remboursé. Seuls les administrateurs voient cette liste, et chaque consultation est enregistrée.',
+    'Quels certificats doivent encore partir à l’office patronal de compensation, et ce qui est déjà remboursé. Seuls les administrateurs voient cette liste, et chaque consultation est enregistrée.',
   'sickList.open': 'Ouvrir la liste',
   'sickList.only':
     'Ce sont des données de santé. Flie ne demande ni maladie, ni durée, ni médecin, ni montant. Ne les notez nulle part ailleurs dans Flie.',
   'sickList.add': 'Ajouter un certificat',
   'sickList.change': 'Modifier une ligne',
   'sickList.firstHint':
-    'Une prolongation est une nouvelle ligne, avec le premier jour du nouveau certificat.',
+    'Une prolongation est une nouvelle ligne, avec le premier jour du nouveau certificat. En cas de rechute dans les huit semaines après la maladie précédente, le salaire garanti n’est pas dû à nouveau, sauf pour le reste des 14 jours ou si un certificat prouve une autre maladie ou un autre accident.',
   'sickList.kind': 'Type de certificat',
   'sickList.sentOn': 'Envoyé le',
   'sickList.confirmedOn': 'Réception confirmée le',
@@ -9804,12 +9805,13 @@ export const pagesFr: PageMessages = {
   'sickList.next.safeOver':
     'Le jour sûr ({safe}) est passé. Envoyez-le tout de suite, au plus tard le {latest}.',
   'sickList.next.latestOver':
-    'Le dernier jour ({latest}) est passé. Demandez à votre caisse de compensation si c’est encore possible.',
+    'Le dernier jour ({latest}) est passé. Demandez à votre office patronal de compensation si c’est encore possible.',
   'sickList.next.confirm': 'Envoyé le {date}. En attente de la confirmation de réception.',
   'sickList.next.refund': 'Réception confirmée le {date}. En attente du remboursement.',
-  'sickList.oneDay': 'Un jour sans certificat : {count} sur {most} en {year}.',
+  'sickList.oneDay':
+    'Un jour sans certificat : {count} sur {most} en {year}. Flie ne compte que ce qui est noté ici comme tel.',
   'sickList.oneDayMore':
-    'Un jour sans certificat : déjà {count} en {year}. La loi en permet {most} par an ; demandez à votre caisse de compensation ce que cela implique.',
+    'Un jour sans certificat : déjà {count} en {year}. La loi en permet {most} par an. Une entreprise de moins de 50 travailleurs au 1er janvier peut y déroger par CCT ou par le règlement de travail. Demandez à votre office patronal de compensation ce que cela implique.',
   'sickList.reminder':
     'Certificats encore à envoyer : {count}. Le premier est sans risque jusqu’au {date}.',
   'sickList.source':
@@ -9901,9 +9903,14 @@ export const pagesFr: PageMessages = {
   'trainings.remark.winter-dates':
     'Une formation d’hiver a lieu entre le 1er décembre et le 31 mars.',
   'trainings.remark.no-proof': 'L’endroit où se trouve la preuve de présence n’est pas indiqué.',
-  'trainings.remark.too-short': 'Moins de 4 heures, donc sans remboursement : {names}.',
+  'trainings.remark.too-short':
+    'Moins de 4 heures : {names}. Il n’y a alors en général pas de remboursement. Exceptions : une formation numérique dès 2 heures, et une formation d’au moins 8 heures en parties d’au moins 2 heures (CCT, art. 20, 28 et 34).',
   'trainings.remark.over-most':
-    'Plus de 140 heures entre le 1er septembre et le 31 août : {names}.',
+    'Plus de 140 heures en semaine et dans l’entreprise, entre le 1er septembre et le 31 août : {names}.',
+  'trainings.remark.over-winter':
+    'Plus de 160 heures de formation d’hiver cet hiver ; Constructiv en paie au plus 160 : {names}.',
+  'trainings.remark.over-evening':
+    'Plus de 40 heures de formation du soir entre le 1er septembre et le 31 août ; Constructiv en paie au plus 40 : {names}.',
   'trainings.printClaim': 'Imprimer la liste pour la demande',
   'trainings.printClaimOne': 'Imprimer la liste pour la demande de {title}',
   'trainings.claimTitle': 'Formation : liste pour le remboursement',
@@ -9919,7 +9926,7 @@ export const pagesFr: PageMessages = {
     'Jours de formation : {days}. Heures : {hours}, dont formelles {formal} et informelles {informal}.',
   'trainings.yearEmpty': 'Aucune heure de formation cette année.',
   'trainings.days':
-    'Flie compte 8 heures pour un jour. Si votre entreprise compte au moins 20 travailleurs, un travailleur à temps plein a droit à 5 jours par an ; de 10 à 19 travailleurs, c’est 1 jour. Demandez à votre secrétariat social ce qui s’applique.',
+    'Flie compte 8 heures pour un jour. Si votre entreprise compte au moins 20 travailleurs, un ouvrier à temps plein de la CP 124 a droit à 3 jours de formation en 2026, 3,5 en 2027, 4 en 2028, 4,5 en 2029 et 5 dès 2030 (CCT du 26 juin 2023, art. 17). À temps partiel ou pour une partie de l’année, c’est moins. De 10 à 19 travailleurs, c’est 1 jour. Demandez à votre secrétariat social ce qui s’applique à vous et à vos employés.',
   'trainings.plan': 'Projet de plan annuel',
   'trainings.planIntro':
     'À partir de 20 travailleurs, l’entreprise établit chaque année un plan de formation au plus tard le 31 mars, après avis du conseil d’entreprise ou de la délégation syndicale, ou à défaut des travailleurs. Le projet indique des nombres, pas de noms.',
@@ -9930,7 +9937,7 @@ export const pagesFr: PageMessages = {
   'trainings.planAdvice': 'Avis demandé à, et le :',
   'trainings.planNote': 'Projet établi avec Flie. Complétez les blancs et faites-le vérifier.',
   'trainings.source':
-    'CCT CP 124 du 26 juin 2023, art. 20, 21, 36 et 38 ; sites de Constructiv et du SPF Emploi, lus le 24 décembre 2026. Le délai pour demander le remboursement n’a pas été trouvé. Non vérifié par un spécialiste.',
+    'CCT CP 124 du 26 juin 2023, art. 17, 20, 21, 28, 34, 36, 38, 41 et 43 ; sites de Constructiv et du SPF Emploi, lus le 24 décembre 2026. Constructiv ne paie pas tant que votre entreprise a des dettes envers lui. Le tarif de 25 € ne vaut que si les heures restent sous le minimum du congé-éducation payé (art. 38). Pour une formation du soir ou du samedi, l’ouvrier doit aussi avoir droit à la prime : terminer toute la formation avec succès et, le soir, au moins 4 heures par séance (CCT 181720, art. 5 et 7). Soumettez d’abord le plan de formation à la délégation syndicale ; sans délégation, chaque ouvrier reçoit le projet et a 10 jours ouvrables pour ses remarques (CCT 181722). Le délai pour demander le remboursement n’a pas été trouvé. Non vérifié par un spécialiste.',
   'apprentices.title': 'Apprentis et jeunes travailleurs',
   'apprentices.intro':
     'Notez qui accompagne, quand il y a école et la durée du contrat. Le planning signale alors ce qui ne va pas.',
@@ -9958,13 +9965,13 @@ export const pagesFr: PageMessages = {
   'apprentices.endsSoon': 'Le contrat se termine le {date}. Convenez de la suite.',
   'apprentices.know': 'Bon à savoir',
   'apprentices.know.minor':
-    'Avant 18 ans : au plus 8 heures par jour et 40 heures par semaine, pas de travail le dimanche ni entre 20 h et 6 h, 12 heures de repos entre deux jours, et un jour de repos en plus du dimanche. Une pause suit 4 h 30 de travail. Des exceptions existent.',
+    'Avant 18 ans : au plus 8 heures par jour et 40 heures par semaine, pas de travail le dimanche, un jour férié ni entre 20 h et 6 h, 12 heures de repos entre deux jours, et le samedi ou le lundi libre en plus du dimanche. Une pause suit 4 h 30 de travail. Des exceptions existent. En alternance, les heures à l’école ou au centre de formation comptent aussi ; Flie ne les ajoute pas.',
   'apprentices.know.danger':
     'Les travaux dangereux sont en principe interdits aux jeunes, sauf exceptions sous conditions. Demandez à votre conseiller en prévention quels travaux sont permis.',
   'apprentices.know.mentor':
     'En Flandre, l’agrément demande un tuteur d’au moins 25 ans (23 avec une preuve d’aptitude) avec cinq ans d’expérience, un extrait de casier judiciaire vierge et une formation de tuteur. Flie ne conserve pas ces données.',
   'apprentices.know.regions':
-    'Les règles d’agrément de la Wallonie et de Bruxelles n’ont pas été lues. Demandez-les à l’IFAPME ou à l’efp.',
+    'Formation en alternance francophone (Wallonie et Bruxelles) : selon un guide officiel de 2017, l’entreprise doit exercer réellement le métier, être inscrite à la Banque-Carrefour des Entreprises, être en ordre d’obligations sociales et fiscales, n’avoir eu ni retrait ni refus d’agrément dans l’année écoulée, et désigner un tuteur. Avec du matériel à risque ou hors de l’entreprise, un tuteur suit au plus deux apprenants à la fois. Cela a pu changer : demandez à l’IFAPME ou à l’efp.',
   'apprentices.planNote': 'Ceci est une aide. Vous pouvez publier le planning quand même.',
   'apprentices.note.outside': '{name} : planning en dehors du contrat le {dates}.',
   'apprentices.note.school-day': '{name} : planning un jour d’école : {dates}.',
@@ -9975,6 +9982,9 @@ export const pagesFr: PageMessages = {
   'apprentices.note.week-hours':
     '{name}, mineur : plus de 40 heures cette semaine, à partir du {dates}.',
   'apprentices.note.sunday': '{name}, mineur : planning le dimanche {dates}.',
+  'apprentices.note.holiday': '{name}, mineur : planning un jour férié : {dates}.',
+  'apprentices.note.saturday':
+    '{name}, mineur : planning le samedi {dates}. Le lundi suivant doit alors être libre.',
   'apprentices.note.night': '{name}, mineur : planning avant 6 h ou après 20 h le {dates}.',
   'apprentices.note.rest': '{name}, mineur : moins de 12 heures de repos avant le {dates}.',
   'apprentices.source':
