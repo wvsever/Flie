@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-bb1975b0-1d99-4c64-a964-52a9d4e5f6a7",
+  "kind": "exception",
+  "title": "Solar installations exempt from green certificate inspection obligation in paragraph 1",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-bb1975b01d992c64b96452a9",
+      "versionId": "1414436",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "§ 3. De verplichting, vermeld in § 1, is niet van toepassing voor installaties die elektriciteit opwekken uit zonne-energie."
+    }
+  ],
+  "actor": {
+    "text": "Applicants for and holders of green certificates (groenestroomcertificaten) for installations generating electricity from solar energy",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Excluded from the obligation of art. 6.1.4, § 1: no inspection report by an accredited inspection body is needed with the expertise dossier (installations above 200 kW), nor a new report every two years (installations above 1 MW)",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived article 6.1.4., publisher version 1414436; start metadata 2021-01-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+    "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+    "Not a general exemption from AREI or other inspection duties.",
+    "LR5 improvement 2026-12-17: art. 6.1.4 (version 1414436 from 1 January 2021, no later or future version) was split into lk-59a17a7d-5a42-47c1-a152-b150c669aa3e (initial inspection report, above 200 kW) and lk-75bef8f9-134e-4dc6-9bf8-8c72f549d393 (new report every two years, above 1 MW); both duties sit in § 1, which § 3 disapplies for solar installations, so EXCEPTION_TO edges were added to both (schema 1.2.0) and the actor and action now name the exempted duties. VEKA's control powers in § 2 are not covered by § 3."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-59a17a7d-5a42-47c1-a152-b150c669aa3e",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "§ 3 disapplies 'De verplichting, vermeld in § 1' for solar installations; the target holds the § 1, first and second paragraph duty to submit an accredited inspection report with the expertise dossier (above 200 kW)."
+    },
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-75bef8f9-134e-4dc6-9bf8-8c72f549d393",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "§ 3 disapplies 'De verplichting, vermeld in § 1' for solar installations; the target holds the § 1, third paragraph duty to submit a new inspection report every two years (above 1 MW)."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2021-01-01",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 6.1.4, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
