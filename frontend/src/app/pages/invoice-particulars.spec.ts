@@ -25,6 +25,7 @@ const LINE: InvoiceLine = {
   creditsLineId: null,
   releasedByLineId: null,
   creditedBy: null,
+  vat: null,
 };
 
 const SELLER: SellerDetails = {

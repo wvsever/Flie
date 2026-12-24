@@ -19,9 +19,12 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { hoursAndMinutes } from '../shared/payroll';
+import { localToday } from '../shared/today';
 import { EInvoice } from './e-invoice';
 import { InvoiceParticulars } from './invoice-particulars';
 import { InvoicePrint } from './invoice-print';
+import { InvoiceVat, type VatConfirmed } from './invoice-vat';
+import { confirmedEarlier } from './invoice-vat-rules';
 import {
   formatMoney,
   formatQuantity,
@@ -84,7 +87,7 @@ const text = (form: FormData, name: string): string => {
  */
 @Component({
   selector: 'flie-invoice',
-  imports: [RouterLink, EInvoice, InvoiceParticulars, InvoicePrint],
+  imports: [RouterLink, EInvoice, InvoiceParticulars, InvoicePrint, InvoiceVat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .invoice-actions {
@@ -200,6 +203,16 @@ const text = (form: FormData, name: string): string => {
               }
             </ul>
           </section>
+
+          @if (detail.invoice.kind === 'invoice') {
+            <flie-invoice-vat
+              [detail]="detail"
+              [codes]="activeTaxCodes()"
+              [timeZone]="company.timeZone()"
+              [busy]="busy()"
+              (confirmedLines)="confirmVat($event)"
+            />
+          }
 
           @if (detail.invoice.kind === 'credit-note') {
             <section class="card" aria-labelledby="invoice-credit-heading">
@@ -517,6 +530,9 @@ const text = (form: FormData, name: string): string => {
             </section>
           }
         }
+        @if (detail.invoice.state === 'issued' || detail.invoice.kind === 'credit-note') {
+          <flie-invoice-vat [detail]="detail" [codes]="[]" [timeZone]="company.timeZone()" />
+        }
         <flie-e-invoice [detail]="detail" [settings]="overview()?.settings ?? null" />
 
         @if (detail.invoice.state === 'issued') {
@@ -810,6 +826,21 @@ export class InvoicePage implements OnInit {
     );
   }
 
+  /** Keeps the VAT treatment the office confirmed and sets each line's tax code (ADR 0165). */
+  protected async confirmVat(confirmed: VatConfirmed): Promise<void> {
+    const detail = this.detail();
+    if (detail === null) return;
+    if (
+      await this.run(() =>
+        this.api.send('PUT', `/invoices/${detail.invoice.id}/vat`, {
+          version: detail.invoice.version,
+          ...confirmed,
+        }),
+      )
+    )
+      this.notice.set(this.i18n.t('invoiceVat.saved'));
+  }
+
   protected async creditLine(line: InvoiceLine): Promise<void> {
     const detail = this.detail();
     if (detail === null) return;
@@ -846,6 +877,14 @@ export class InvoicePage implements OnInit {
   protected async issue(): Promise<void> {
     const detail = this.detail();
     if (detail === null || !window.confirm(this.i18n.t('invoices.confirmIssue'))) return;
+    const timeZone = this.company.timeZone();
+    const year = Number(localToday(timeZone).slice(0, 4));
+    if (
+      detail.invoice.kind === 'invoice' &&
+      detail.lines.some(({ vat }) => confirmedEarlier(vat, year, timeZone)) &&
+      !window.confirm(this.i18n.t('invoiceVat.issueEarlierYear'))
+    )
+      return;
     if (
       await this.run(() =>
         this.api.send('POST', `/invoices/${detail.invoice.id}/issue`, {

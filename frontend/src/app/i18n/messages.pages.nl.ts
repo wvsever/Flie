@@ -1009,6 +1009,12 @@ export const pagesNl: PageMessages = {
   'taxCodes.added': 'Btw-code {name} toegevoegd.',
   'taxCodes.archivedDone': 'Btw-code {name} gearchiveerd.',
   'taxCodes.restored': 'Btw-code {name} teruggezet.',
+  'taxCodes.editNote': 'Vermelding wijzigen',
+  'taxCodes.editNoteOne': 'Vermelding van {name} wijzigen',
+  'taxCodes.noteOf': 'Vermelding op facturen met {name}',
+  'taxCodes.noteHint':
+    'Hoogstens 2.000 tekens. Factuurlijnen die je vanaf nu toevoegt, krijgen de nieuwe vermelding; lijnen met de oude houden die.',
+  'taxCodes.noteSaved': 'Vermelding van {name} opgeslagen.',
   'quotes.versionState': 'Versie {number}: {state}',
   'quotes.state.draft': 'ontwerp',
   'quotes.state.in-review': 'ter beoordeling verstuurd',
@@ -1101,6 +1107,9 @@ export const pagesNl: PageMessages = {
   'quotes.plan.noTexts': 'Nog geen andere offerte heeft zo’n tekst.',
   'quotes.plan.tooLong': 'Samen zijn de teksten langer dan 4.000 tekens. Kort eerst uw tekst in.',
   'quotes.plan.prevention': 'Preventiemaatregel uit het veiligheidsplan',
+  'quotes.premium.title': 'Gegevens voor een renovatiepremie',
+  'quotes.premium.hint':
+    'Niet verplicht. De premiefiche bij de factuur neemt ze over. Ze staan niet op het exemplaar voor de klant.',
   'quotes.plan.tag': 'preventie',
   'quotes.plan.total': 'Preventiemaatregelen: {amount} exclusief btw, begrepen in het totaal',
   'quotes.plan.noLines':
@@ -7424,6 +7433,9 @@ export const pagesNl: PageMessages = {
     'In Vlaanderen mag het ook een meerderjarige zijn die met die persoon samenwoont.',
   'premium.done': 'Werken uitgevoerd op',
   'premium.useOrder': '{date} overnemen van de werkbon ‘{title}’',
+  'premium.takeOver': 'Overnemen uit de offerte',
+  'premium.takenOver':
+    'De productgegevens komen uit de offerte. Vergelijk ze met wat er geplaatst is en sla de fiche dan op.',
   'premium.kind': 'Premiecategorie',
   'premium.kind.none': 'Niet voor een premie',
   'premium.kind.roof-insulation': 'Dak- of zoldervloerisolatie',
@@ -7710,8 +7722,124 @@ export const pagesNl: PageMessages = {
     'Werk in onroerende staat met btw verlegd: zet ook deze woorden op de factuur als de klant je niet meldde dat hij geen periodieke btw-aangifte doet (koninklijk besluit nr. 1, art. 20, § 3). Betwist hij ze niet schriftelijk binnen een maand, dan ben jij niet aansprakelijk als hij toch geen periodieke aangifte moet doen, behalve bij samenspanning.',
   'invoices.statement.renovation':
     'Renovatie van een woning aan 6%: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, tabel A, rubriek XXXI, § 1, 5°). Vermeld ook waarom het tarief geldt. Voor ander werk aan 6% gelden andere regels.',
+  'invoices.statement.heat-pump':
+    'Warmtepomp aan 6% in een woning van minder dan tien jaar: deze woorden op de factuur zijn een voorwaarde voor het tarief (koninklijk besluit nr. 20, art. 1quater/1, § 2, 5°). Vermeld ook waarom het tarief geldt. Vraag je boekhouder welke woorden passen bij een woning waar nog niemand woonde.',
   'invoices.statement.copy':
     'Kopieer de tekst naar de opmerking op de factuur. Vraag bij twijfel je boekhouder.',
+  'invoiceVat.title': 'Btw-regeling per lijn',
+  'invoiceVat.intro':
+    'Beantwoord de vragen over de klant, het gebouw en het werk. Flie stelt per lijn een btw-regeling voor; jij bevestigt ze of kiest een andere.',
+  'invoiceVat.choose': 'Kies',
+  'invoiceVat.customer': 'Wie is de klant?',
+  'invoiceVat.customer.returns': 'Doet periodieke btw-aangiften in België',
+  'invoiceVat.customer.end-user':
+    'Gebruikt, verhuurt of verkoopt de woning en doet geen btw-aangiften',
+  'invoiceVat.customer.other': 'Iemand anders, bijvoorbeeld een onderneming zonder btw-aangiften',
+  'invoiceVat.customerHelp':
+    'Een zelfstandige die alleen aan de eigen privéwoning laat werken, hoort bij de tweede keuze, ook met een btw-nummer. Een vereniging van mede-eigenaars ook. Een kleine onderneming met de vrijstellingsregeling doet geen periodieke aangiften. Een lid van een btw-eenheid die aangiften doet, hoort bij de eerste keuze. Wie er hotel- of vakantielogies aanbiedt, hoort bij de derde.',
+  'invoiceVat.job': 'Waaraan wordt er gewerkt?',
+  'invoiceVat.job.existing-home': 'Een bestaande woning, of een gebouw dat er een wordt',
+  'invoiceVat.job.rebuild': 'Afbraak en heropbouw van een woning, met de verklaring van de klant',
+  'invoiceVat.job.rebuild-undeclared': 'Afbraak en heropbouw van een woning, zonder die verklaring',
+  'invoiceVat.job.new-home': 'Een nieuwe woning',
+  'invoiceVat.job.special':
+    'Een school, internaat, rusthuis, opvangtehuis, sociale woning of woning voor mensen met een handicap',
+  'invoiceVat.job.other': 'Een ander gebouw, zoals een kantoor of een werkplaats',
+  'invoiceVat.existingHelp':
+    'Een uitbreiding telt alleen als bestaande woning als het oude deel groter blijft dan de helft van de totale oppervlakte en het nieuwe deel niet op zichzelf kan werken. Heropbouw achter een behouden voorgevel is een nieuwe woning. Bij een zware verbouwing moeten de behouden dragende muren samen duidelijk langer zijn dan de nieuwe; anders is het een nieuwe woning.',
+  'invoiceVat.rebuildHelp':
+    'Kijk je kopie na: formulier 111/1 (eigen woning), 111/2 (sociale verhuur) of 111/5 (verhuur), niet 111/3. De klant diende het in voor de btw opeisbaar werd, en de btw wordt opeisbaar ten laatste op 31 december van het jaar waarin de woning voor het eerst in gebruik is. De nieuwe woning staat op hetzelfde perceel. Voldoet een van meerdere bouwheren niet, dan wordt het bedrag gesplitst. Vermeld de gegevens van de verklaring op de factuur. De bewoonbare oppervlakte is hoogstens 200 m² (niet bij 111/2). Bij 111/1 is het de enige eigen woning van de klant.',
+  'invoiceVat.year': 'Jaar waarin de woning voor het eerst bewoond werd',
+  'invoiceVat.yearHelp':
+    'Vergeleken met {year}, het jaar van deze factuur. De wet spreekt van de eerste factuur voor de werken; de voorbeelden van de belastingadministratie kijken naar elke factuur. Vraag je boekhouder als dat een verschil maakt. Wordt een ander gebouw een woning, neem dan het jaar waarin dat gebouw voor het eerst in gebruik was. Voor gemeenschappelijke delen van een flatgebouw telt het eerst bewoonde appartement.',
+  'invoiceVat.use': 'Hoe wordt de woning gebruikt na de werken?',
+  'invoiceVat.use.private': 'Alleen of vooral om te wonen',
+  'invoiceVat.use.mixed':
+    'Voor de helft of meer voor een zaak, of met een aparte eenheid daarvoor, zoals een winkel of kantoor',
+  'invoiceVat.workAll': 'Over welk werk gaan de lijnen?',
+  'invoiceVat.work': 'Werk op deze lijn',
+  'invoiceVat.asAbove': 'Zoals hierboven gekozen',
+  'invoiceVat.work.works': 'Werken aan het gebouw',
+  'invoiceVat.work.private-part': 'Werken alleen aan het privédeel',
+  'invoiceVat.work.business-rooms': 'Werken alleen aan beroepslokalen',
+  'invoiceVat.work.heat-pump': 'Warmtepomp, geleverd en geplaatst',
+  'invoiceVat.work.fossil-heating': 'Nieuwe of vervangen verwarming op gas, stookolie of steenkool',
+  'invoiceVat.work.outside':
+    'Tuin, afsluiting, parkeerplaats, of een zwembad of sauna (ook binnen)',
+  'invoiceVat.work.cleaning': 'Gewone schoonmaak, zoals ruiten wassen',
+  'invoiceVat.work.not-works':
+    'Geen werk aan een gebouw: alleen levering, keukentoestellen, lampen, een keuring of een andere dienst',
+  'invoiceVat.workHelp': 'Welk werk hoort waar?',
+  'invoiceVat.workHelp.fossil':
+    'Verwarming op gas, stookolie of steenkool: de ketel met zijn regeling, ingebouwde pomp en warmwaterboiler, de brander, de rookafvoer, de brandstofleiding, de tank of de kachel. Ook een van die delen vervangen of de oude ketel weghalen hoort hier. Herstelling, onderhoud, radiatoren en waterleidingen zijn werken aan het gebouw. Eén prijs voor alles samen is aan 21%, dus splits ze.',
+  'invoiceVat.workHelp.pump':
+    'Warmtepomp: jij levert en plaatst ze, ze deelt haar watercircuit niet met een toestel dat iets anders dan elektriciteit gebruikt, ze doet meer dan een zwembad verwarmen of alleen koelen, en de installateur bevestigt dat het energielabel voldoet. In een woning van minder dan tien jaar zijn radiatoren, leidingen en herstellingen werken aan het gebouw.',
+  'invoiceVat.workHelp.outside':
+    'Buiten: een terras tegen de woning, het pad van de straat naar de deur en een veranda of pergola die aan de woning vastzit, mogen als werken aan het gebouw tellen. Afsluitingen, poorten, parkeerplaatsen en tuinwerk niet. Gevel, dak, ramen en buitenschilderwerk zijn werken aan het gebouw; een garage bij de woning kan dat ook zijn. Een warmtepomp of zonnepanelen alleen voor een zwembad horen bij het zwembad.',
+  'invoiceVat.workHelp.mixed':
+    'Een woning met een zaak: zet het privédeel en de beroepslokalen op aparte lijnen.',
+  'invoiceVat.workHelp.other':
+    'Personeel ter beschikking stellen dat werken uitvoert, telt als werken aan het gebouw.',
+  'invoiceVat.suggested': 'Voorstel: {treatment}.',
+  'invoiceVat.treatment': 'Btw-regeling',
+  'invoiceVat.treatment.normal': '21%, het normale tarief',
+  'invoiceVat.treatment.reverse-charge': 'Btw verlegd, de klant is de btw verschuldigd',
+  'invoiceVat.treatment.renovation': '6%, woning van minstens tien jaar',
+  'invoiceVat.treatment.rebuild': '6%, afbraak en heropbouw',
+  'invoiceVat.treatment.heat-pump': '6%, warmtepomp',
+  'invoiceVat.reason.missing':
+    'Beantwoord de vragen hierboven voor een voorstel. Het normale tarief is 21%.',
+  'invoiceVat.reason.not-works':
+    'De verlegging en de lagere tarieven voor werken gelden hier niet.',
+  'invoiceVat.reason.reverse-charge':
+    'Werken aan een gebouw voor een klant die periodieke aangiften doet (koninklijk besluit nr. 1, art. 20).',
+  'invoiceVat.reason.fossil-heating':
+    'De lagere tarieven gelden niet voor nieuwe of vervangen verwarming op gas, stookolie of steenkool.',
+  'invoiceVat.reason.outside':
+    'De lagere tarieven gelden niet voor tuinen, afsluitingen, parkeerplaatsen, zwembaden en sauna’s.',
+  'invoiceVat.reason.cleaning': 'De lagere tarieven gelden niet voor gewone schoonmaak.',
+  'invoiceVat.reason.business-rooms': 'De lagere tarieven gelden alleen voor de privéwoning.',
+  'invoiceVat.reason.special':
+    'Er kan een lager tarief gelden volgens regels die Flie niet nakijkt. Vraag je boekhouder.',
+  'invoiceVat.reason.rebuild':
+    'Afbraak en heropbouw met de verklaring van de klant (koninklijk besluit nr. 20, tabel A, rubriek XXXVII).',
+  'invoiceVat.reason.customer-other':
+    'De lagere tarieven voor een woning gelden alleen voor de eindverbruiker.',
+  'invoiceVat.reason.job-other': 'De lagere tarieven gelden alleen voor een privéwoning.',
+  'invoiceVat.reason.new-home':
+    'Een nieuwe woning heeft geen lager tarief zonder de verklaring voor afbraak en heropbouw.',
+  'invoiceVat.reason.heat-pump-new-home':
+    'Voor een nieuwe woning steunt dit op een circulaire van de belastingadministratie (2026/C/19), bij een aannemingscontract en niet bij een verkoop. Het loopt tot eind 2030.',
+  'invoiceVat.reason.split':
+    'Alleen het privédeel kan een lager tarief hebben. Splits de prijs: een lijn voor het privédeel en een voor de beroepslokalen.',
+  'invoiceVat.reason.renovation':
+    'Werken aan een privéwoning die minstens tien kalenderjaren geleden voor het eerst bewoond werd, voor de eindverbruiker (koninklijk besluit nr. 20, tabel A, rubriek XXXI).',
+  'invoiceVat.reason.heat-pump':
+    'Een warmtepomp in een woning van minder dan tien jaar, als de btw opeisbaar wordt van 2026 tot 2030 (koninklijk besluit nr. 20, art. 1quater/1).',
+  'invoiceVat.reason.young-home':
+    'De woning werd minder dan tien kalenderjaren geleden voor het eerst bewoond.',
+  'invoiceVat.noCode.normal': 'Je hebt geen actieve btw-code van 21%.',
+  'invoiceVat.noCode.reverse-charge': 'Je hebt geen actieve btw-code van 0%.',
+  'invoiceVat.noCode.reduced': 'Je hebt geen actieve btw-code van 6%.',
+  'invoiceVat.addCode': 'Voeg er een toe op de pagina Facturen',
+  'invoiceVat.confirmed': '{treatment}, bevestigd op {date}',
+  'invoiceVat.confirm': 'Bevestigen voor alle lijnen',
+  'invoiceVat.notReady': 'Kies eerst voor elke lijn een regeling en een btw-code.',
+  'invoiceVat.saved': 'Btw-regeling bevestigd.',
+  'invoiceVat.notStored': 'Flie bewaart de regeling die je bevestigt, niet je antwoorden.',
+  'invoiceVat.limits':
+    'Regels versie {version}, gelezen door een AI en niet nagekeken door een jurist. Ze gelden voor een Belgische verkoper die btw aanrekent, niet voor de vrijstellingsregeling of een verkoper in het buitenland. Vraag bij twijfel je boekhouder. Ze gelden alleen voor werken in België.',
+  'invoiceVat.work.demolition': 'Alleen afbraak, zonder verbouwing',
+  'invoiceVat.workHelp.appliances':
+    'Zet keukentoestellen en lampen op een aparte lijn, ook als je ze plaatst. Een lamp die je in het plafond inwerkt, kan als werk aan het gebouw tellen.',
+  'invoiceVat.workHelp.cleaning':
+    'Een gevel reinigen, een schoorsteen vegen en afvoeren ontstoppen zijn werken aan het gebouw.',
+  'invoiceVat.reason.demolition':
+    'Het tarief van 6% voor renovatie geldt niet voor afbraak alleen.',
+  'invoiceVat.earlierYear':
+    'Bevestigd in een vorig jaar. Het tarief kan afhangen van het jaar van de factuur, dus beantwoord de vragen en bevestig opnieuw.',
+  'invoiceVat.issueEarlierYear':
+    'De btw-regeling werd in een vorig jaar bevestigd en kan veranderd zijn. De factuur toch uitreiken?',
   'invoices.creditNotes': 'Creditnota’s voor deze factuur:',
   'invoices.lines': 'Lijnen',
   'invoices.noLines': 'Nog geen lijnen.',

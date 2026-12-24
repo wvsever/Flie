@@ -36,6 +36,7 @@ const line = (id: string, description: string, unitCostCents: number | null): Qu
   sourceLineId: null,
   kind: 'labour',
   prevention: false,
+  premium: null,
   description,
   quantityThousandths: 10_000,
   unit: 'hour',

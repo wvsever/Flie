@@ -1587,7 +1587,15 @@ export interface InvoiceLine {
     readonly number: string | null;
     readonly state: InvoiceState;
   } | null;
+  /** The VAT treatment the office confirmed (ADR 0165); a credit line shows the original's. */
+  readonly vat: {
+    readonly treatment: VatTreatment;
+    readonly rulesVersion: number;
+    readonly confirmedAt: string;
+  } | null;
 }
+
+export type VatTreatment = 'normal' | 'reverse-charge' | 'renovation' | 'rebuild' | 'heat-pump';
 
 export interface InvoiceDetail {
   readonly invoice: Invoice;

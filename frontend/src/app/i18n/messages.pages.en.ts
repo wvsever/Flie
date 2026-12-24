@@ -998,6 +998,12 @@ export const pagesEn = {
   'taxCodes.added': 'Tax code {name} added.',
   'taxCodes.archivedDone': 'Tax code {name} archived.',
   'taxCodes.restored': 'Tax code {name} restored.',
+  'taxCodes.editNote': 'Change statement',
+  'taxCodes.editNoteOne': 'Change the statement of {name}',
+  'taxCodes.noteOf': 'Statement on invoices with {name}',
+  'taxCodes.noteHint':
+    'At most 2,000 characters. Invoice lines added from now on carry the new statement; lines that already have the old one keep it.',
+  'taxCodes.noteSaved': 'Statement of {name} saved.',
   'quotes.versionState': 'Version {number}: {state}',
   'quotes.state.draft': 'draft',
   'quotes.state.in-review': 'sent for review',
@@ -1090,6 +1096,9 @@ export const pagesEn = {
   'quotes.plan.tooLong':
     'Together the texts are longer than 4,000 characters. Shorten yours first.',
   'quotes.plan.prevention': 'Prevention measure of the safety plan',
+  'quotes.premium.title': 'Facts for a renovation premium',
+  'quotes.premium.hint':
+    'Optional. The premium sheet of the invoice takes these over. They are not on the customer’s copy.',
   'quotes.plan.tag': 'prevention',
   'quotes.plan.total': 'Prevention measures: {amount} before tax, included in the total',
   'quotes.plan.noLines':
@@ -7289,6 +7298,9 @@ export const pagesEn = {
   'premium.namedHint': 'In Flanders, an adult who lives with that person is fine too.',
   'premium.done': 'Works done on',
   'premium.useOrder': 'Use {date}, from the work order “{title}”',
+  'premium.takeOver': 'Take over from the quotation',
+  'premium.takenOver':
+    'The product facts come from the quotation. Check them against what was placed, then save the sheet.',
   'premium.kind': 'Premium category',
   'premium.kind.none': 'Not for a premium',
   'premium.kind.roof-insulation': 'Roof or attic floor insulation',
@@ -7574,8 +7586,119 @@ export const pagesEn = {
     'Construction work under reverse charge: also put these words on the invoice if the customer did not tell you that they file no periodic VAT return (royal decree no. 1, art. 20, § 3). If they do not contest them in writing within a month, you are not liable if it turns out they need not file one, except in case of collusion.',
   'invoices.statement.renovation':
     'Renovation of a home at 6%: these words on the invoice are a condition of the rate (royal decree no. 20, table A, heading XXXI, § 1, 5°). Also state why the rate applies. Other rules apply to other work at 6%.',
+  'invoices.statement.heat-pump':
+    'Heat pump at 6% in a home of less than ten years: these words on the invoice are a condition of the rate (royal decree no. 20, art. 1quater/1, § 2, 5°). Also state why the rate applies. For a home nobody has lived in yet, ask your accountant which words to use.',
   'invoices.statement.copy':
     'Copy the text to the note on the invoice. When in doubt, ask your accountant.',
+  'invoiceVat.title': 'VAT treatment per line',
+  'invoiceVat.intro':
+    'Answer the questions about the customer, the building and the work. Flie suggests a treatment for each line; you confirm it or choose another.',
+  'invoiceVat.choose': 'Choose',
+  'invoiceVat.customer': 'Who is the customer?',
+  'invoiceVat.customer.returns': 'Files periodic VAT returns in Belgium',
+  'invoiceVat.customer.end-user': 'Uses, lets or sells the home and files no VAT returns',
+  'invoiceVat.customer.other': 'Someone else, for example a company without VAT returns',
+  'invoiceVat.customerHelp':
+    'A self-employed person who has work done only for their own private home belongs with the second choice, even with a VAT number. So does an owners’ association. A business under the small-business scheme files no periodic returns. A member of a VAT unit that files returns belongs with the first choice. Someone who offers hotel or holiday stays there belongs with the third.',
+  'invoiceVat.job': 'What is the work done on?',
+  'invoiceVat.job.existing-home': 'An existing home, or a building turned into one',
+  'invoiceVat.job.rebuild': 'A home demolished and rebuilt, with the customer’s declaration',
+  'invoiceVat.job.rebuild-undeclared': 'A home demolished and rebuilt, without that declaration',
+  'invoiceVat.job.new-home': 'A new home',
+  'invoiceVat.job.special':
+    'A school, boarding school, rest home, shelter, social housing or housing for people with a disability',
+  'invoiceVat.job.other': 'Another building, such as an office or a workshop',
+  'invoiceVat.existingHelp':
+    'An extension only counts as an existing home if the old part stays larger than half of the total area and the new part cannot be used on its own. Rebuilding behind a front wall that stays is a new home. In a heavy conversion the bearing walls that stay must together be clearly longer than the new ones; otherwise it is a new home.',
+  'invoiceVat.rebuildHelp':
+    'Check your copy: form 111/1 (own home), 111/2 (social letting) or 111/5 (letting), not 111/3. The customer sent it before the VAT fell due, and the VAT falls due by 31 December of the year in which the home is first occupied. The new home stands on the same parcel. If one of several builders does not qualify, the amount is split. State the facts of the declaration on the invoice. The habitable area is at most 200 m² (not for 111/2). With 111/1 it is the customer’s only home of their own.',
+  'invoiceVat.year': 'Year in which the home was first occupied',
+  'invoiceVat.yearHelp':
+    'Compared with {year}, the year of this invoice. The law names the first invoice for the work; the examples of the tax administration look at each invoice. Ask your accountant if the two differ. If another building becomes a home, take the year in which that building was first in use. For shared parts of an apartment building, the first occupied apartment counts.',
+  'invoiceVat.use': 'How is the home used after the work?',
+  'invoiceVat.use.private': 'Only or mainly to live in',
+  'invoiceVat.use.mixed':
+    'Half or more for a business, or with a separate unit for one, such as a shop or office',
+  'invoiceVat.workAll': 'What work do the lines cover?',
+  'invoiceVat.work': 'Work on this line',
+  'invoiceVat.asAbove': 'As chosen above',
+  'invoiceVat.work.works': 'Work on the building',
+  'invoiceVat.work.private-part': 'Work on the private part only',
+  'invoiceVat.work.business-rooms': 'Work on business rooms only',
+  'invoiceVat.work.heat-pump': 'Heat pump, supplied and placed',
+  'invoiceVat.work.fossil-heating': 'New or replaced heating on gas, oil or coal',
+  'invoiceVat.work.outside': 'Garden, fence, parking space, or a pool or sauna (indoors too)',
+  'invoiceVat.work.cleaning': 'Ordinary cleaning, such as washing windows',
+  'invoiceVat.work.not-works':
+    'No work on a building: goods only, kitchen appliances, lamps, an inspection or another service',
+  'invoiceVat.workHelp': 'Which work goes where?',
+  'invoiceVat.workHelp.fossil':
+    'Heating on gas, oil or coal: the boiler with its controls, built-in pump and hot-water tank, the burner, the flue, the fuel pipe, the fuel tank or the stove. Replacing one of those parts, or taking the old boiler away, belongs here too. Repairs, servicing, radiators and water pipes are work on the building. One price for everything together is at 21%, so split it.',
+  'invoiceVat.workHelp.pump':
+    'Heat pump: you supply and place it, it does not share its water circuit with a heater that uses anything but electricity, it does more than heat a pool or only cool, and the installer confirms that its energy label meets the rules. In a home of less than ten years, radiators, pipes and repairs are work on the building.',
+  'invoiceVat.workHelp.outside':
+    'Outside: a terrace against the home, the path from the street to the door, and a veranda or pergola fixed to the home may count as work on the building. Fences, gates, parking spaces and garden work do not. The front, the roof, windows and outside painting are work on the building; a garage at the home may be too. A heat pump or solar panels only for a pool belong with the pool.',
+  'invoiceVat.workHelp.mixed':
+    'A home with a business: put the private part and the business rooms on lines of their own.',
+  'invoiceVat.workHelp.other':
+    'Hiring out staff who do building work counts as work on the building.',
+  'invoiceVat.suggested': 'Suggested: {treatment}.',
+  'invoiceVat.treatment': 'VAT treatment',
+  'invoiceVat.treatment.normal': '21%, the normal rate',
+  'invoiceVat.treatment.reverse-charge': 'Reverse charge, the customer owes the VAT',
+  'invoiceVat.treatment.renovation': '6%, home of at least ten years',
+  'invoiceVat.treatment.rebuild': '6%, demolition and rebuilding',
+  'invoiceVat.treatment.heat-pump': '6%, heat pump',
+  'invoiceVat.reason.missing':
+    'Answer the questions above for a suggestion. The normal rate is 21%.',
+  'invoiceVat.reason.not-works':
+    'The reverse charge and the lower rates for building work do not cover it.',
+  'invoiceVat.reason.reverse-charge':
+    'Work on a building for a customer who files periodic returns (royal decree no. 1, art. 20).',
+  'invoiceVat.reason.fossil-heating':
+    'The lower rates leave out new or replaced heating on gas, oil or coal.',
+  'invoiceVat.reason.outside':
+    'The lower rates leave out gardens, fences, parking spaces, pools and saunas.',
+  'invoiceVat.reason.cleaning': 'The lower rates leave out ordinary cleaning.',
+  'invoiceVat.reason.business-rooms': 'The lower rates are only for the private home.',
+  'invoiceVat.reason.special':
+    'A lower rate may apply under rules Flie does not check. Ask your accountant.',
+  'invoiceVat.reason.rebuild':
+    'Demolition and rebuilding with the customer’s declaration (royal decree no. 20, table A, heading XXXVII).',
+  'invoiceVat.reason.customer-other': 'The lower rates for a home are only for the end user.',
+  'invoiceVat.reason.job-other': 'The lower rates are only for a private home.',
+  'invoiceVat.reason.new-home':
+    'A new home has no lower rate without the declaration for demolition and rebuilding.',
+  'invoiceVat.reason.heat-pump-new-home':
+    'For a new home this rests on a circular of the tax administration (2026/C/19), under a contract for works and not a sale. It runs to the end of 2030.',
+  'invoiceVat.reason.split':
+    'Only the private part can have a lower rate. Split the price: one line for the private part, one for the business rooms.',
+  'invoiceVat.reason.renovation':
+    'Work on a private home first occupied at least ten calendar years ago, for the end user (royal decree no. 20, table A, heading XXXI).',
+  'invoiceVat.reason.heat-pump':
+    'A heat pump in a home of less than ten years, when the VAT falls due from 2026 to 2030 (royal decree no. 20, art. 1quater/1).',
+  'invoiceVat.reason.young-home': 'The home was first occupied less than ten calendar years ago.',
+  'invoiceVat.noCode.normal': 'You have no active tax code of 21%.',
+  'invoiceVat.noCode.reverse-charge': 'You have no active tax code of 0%.',
+  'invoiceVat.noCode.reduced': 'You have no active tax code of 6%.',
+  'invoiceVat.addCode': 'Add one on the invoices page',
+  'invoiceVat.confirmed': '{treatment}, confirmed on {date}',
+  'invoiceVat.confirm': 'Confirm for all lines',
+  'invoiceVat.notReady': 'Choose a treatment and a tax code for every line first.',
+  'invoiceVat.saved': 'VAT treatment confirmed.',
+  'invoiceVat.notStored': 'Flie keeps the treatment you confirm, not your answers.',
+  'invoiceVat.limits':
+    'Rules version {version}, read by an AI and not checked by a lawyer. They are for a Belgian seller who charges VAT, not for the small-business scheme or a seller abroad. When in doubt, ask your accountant. They only cover work in Belgium.',
+  'invoiceVat.work.demolition': 'Demolition only, no renovation',
+  'invoiceVat.workHelp.appliances':
+    'Put kitchen appliances and lamps on a line of their own, even if you place them. A lamp built into the ceiling may count as work on the building.',
+  'invoiceVat.workHelp.cleaning':
+    'Cleaning a front, sweeping a chimney and unblocking drains are work on the building.',
+  'invoiceVat.reason.demolition': 'The 6% rate for renovation does not cover demolition alone.',
+  'invoiceVat.earlierYear':
+    'Confirmed in an earlier year. The rate can depend on the year of the invoice, so answer the questions and confirm again.',
+  'invoiceVat.issueEarlierYear':
+    'The VAT treatment was confirmed in an earlier year and may have changed. Issue the invoice anyway?',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',
   'invoices.noLines': 'No lines yet.',

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import type { InvoiceDetail, InvoiceLine } from '../api/models';
+import type { InvoiceDetail, InvoiceLine, VatTreatment } from '../api/models';
 import { InvoicePrint } from './invoice-print';
 import { inPlaceOfTax, statementsFor } from './invoice-statements';
 
@@ -9,6 +9,7 @@ const line = (
   taxRateBasisPoints: number,
   taxNote: string | null = null,
   netCents = 100_000,
+  treatment: VatTreatment | null = null,
 ): InvoiceLine =>
   ({
     id: taxLabel,
@@ -21,6 +22,10 @@ const line = (
     taxLabel,
     taxRateBasisPoints,
     taxNote,
+    vat:
+      treatment === null
+        ? null
+        : { treatment, rulesVersion: 1, confirmedAt: '2026-12-24T09:00:00Z' },
   }) as unknown as InvoiceLine;
 
 describe('inPlaceOfTax', () => {
@@ -53,6 +58,18 @@ describe('statementsFor', () => {
     expect(renovation?.words[0]).toMatch(/^Btw-tarief: Bij gebrek aan/);
     expect(ids(lines, `Bedankt.\n${reverse?.words[0] ?? ''}`)).toEqual(['renovation']);
     expect(ids([line('21%', 2100), line('Vrijgesteld', 0)])).toEqual([]);
+  });
+
+  it('follows the treatment the office confirmed (ADR 0165)', () => {
+    const at = (treatment: VatTreatment, rate: number) => line('Code', rate, null, 100, treatment);
+    expect(inPlaceOfTax(at('reverse-charge', 0), 'nl')).toBe('Btw verlegd');
+    expect(ids([at('reverse-charge', 0)])).toEqual(['reverse-charge']);
+    expect(ids([at('renovation', 600)])).toEqual(['renovation']);
+    expect(ids([at('rebuild', 600)])).toEqual([]);
+    const [pump] = statementsFor([at('heat-pump', 600)], null, 'nl');
+    expect(pump?.id).toBe('heat-pump');
+    expect(pump?.words[0]).toContain('minder dan tien jaar voorafgaat');
+    expect(pump?.words[0]).toContain('de onder (2) en (3) bedoelde voorwaarden');
   });
 
   it('gives words that fit in the note of an invoice', () => {

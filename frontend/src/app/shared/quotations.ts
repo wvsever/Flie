@@ -9,6 +9,7 @@
  */
 import type { MaterialUnit } from '../api/models';
 import { MATERIAL_UNITS } from '../pages/materials';
+import type { PremiumLine } from '../pages/premium-rules';
 
 export type LineKind = 'labour' | 'material' | 'machine' | 'other';
 export const LINE_KINDS: readonly LineKind[] = ['labour', 'material', 'machine', 'other'];
@@ -41,6 +42,8 @@ export interface QuotationLine {
   readonly netCents: number;
   /** A prevention measure of the customer's safety and health plan (BC59, ADR 0120). */
   readonly prevention: boolean;
+  /** Product facts for the customer's renovation premium, never on their copy (BC17, ADR 0166). */
+  readonly premium: PremiumLine | null;
 }
 
 /** The customer's safety and health plan, as the office typed it (BC59, ADR 0120). */
