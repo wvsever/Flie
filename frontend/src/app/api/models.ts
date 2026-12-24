@@ -1691,6 +1691,12 @@ export interface InvoiceDetail {
     readonly number: string;
     readonly issuedOn: string;
   }[];
+  /** For a draft: the VAT confirmed on the last invoice of this project to the same customer. */
+  readonly vatBefore: {
+    readonly number: string;
+    readonly issuedOn: string;
+    readonly treatments: readonly VatTreatment[];
+  } | null;
 }
 
 /** One of the company's own tax codes, for quotation and invoice lines alike. */

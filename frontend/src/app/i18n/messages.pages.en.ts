@@ -7985,6 +7985,8 @@ export const pagesEn = {
   'invoices.statement.copy':
     'Copy the text to the note on the invoice. When in doubt, ask your accountant.',
   'invoiceVat.title': 'VAT treatment per line',
+  'invoiceVat.before':
+    'What invoice {number} of {date} to this customer shows is filled in already. Check that it still holds.',
   'invoiceVat.intro':
     'Answer the questions about the customer, the building and the work. Flie suggests a treatment for each line; you confirm it or choose another.',
   'invoiceVat.choose': 'Choose',

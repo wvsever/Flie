@@ -8130,6 +8130,8 @@ export const pagesNl: PageMessages = {
   'invoices.statement.copy':
     'Kopieer de tekst naar de opmerking op de factuur. Vraag bij twijfel je boekhouder.',
   'invoiceVat.title': 'Btw-regeling per lijn',
+  'invoiceVat.before':
+    'Wat factuur {number} van {date} aan deze klant toont, is al ingevuld. Kijk na of het nog klopt.',
   'invoiceVat.intro':
     'Beantwoord de vragen over de klant, het gebouw en het werk. Flie stelt per lijn een btw-regeling voor; jij bevestigt ze of kiest een andere.',
   'invoiceVat.choose': 'Kies',

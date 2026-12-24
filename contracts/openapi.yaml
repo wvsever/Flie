@@ -19166,7 +19166,7 @@ components:
         replayed: { type: boolean }
     InvoiceDetail:
       type: object
-      required: [invoice, lines, project, credited, creditNotes]
+      required: [invoice, lines, project, credited, creditNotes, vatBefore]
       properties:
         invoice: { $ref: '#/components/schemas/Invoice' }
         lines: { type: array, items: { $ref: '#/components/schemas/InvoiceLine' } }
@@ -19180,6 +19180,16 @@ components:
             previousProgressCents: { type: integer }
         credited: { type: [object, 'null'] }
         creditNotes: { type: array, items: { type: object } }
+        vatBefore:
+          type: [object, 'null']
+          description: >-
+            For a draft invoice, the VAT treatments confirmed on the latest issued invoice of the same project to the
+            same customer name.
+          required: [number, issuedOn, treatments]
+          properties:
+            number: { type: string }
+            issuedOn: { type: string, format: date }
+            treatments: { type: array, items: { type: string } }
     InvoiceSettings:
       type: object
       required: [sellerName, sellerAddress, sellerVatNumber, sellerBankAccount, version]

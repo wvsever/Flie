@@ -21,6 +21,7 @@ import {
   VAT_USES,
   VAT_WORKS,
   type VatAnswers,
+  type KnownAnswers,
   type VatCustomer,
   type VatJob,
   type VatSpecial,
@@ -28,8 +29,6 @@ import {
   type VatUse,
   type VatWork,
 } from './invoice-vat-rules';
-
-type Known = Pick<VatAnswers, 'customer' | 'job' | 'special'>;
 
 /**
  * What the office answers about the VAT of an invoice or a quotation (BC10, ADRs 0165 and 0174).
@@ -48,7 +47,11 @@ export class VatForm {
   constructor(
     private readonly lines: () => readonly { readonly id: string }[],
     readonly invoiceYear: () => number,
-    private readonly known: () => Known = () => ({ customer: null, job: null, special: null }),
+    private readonly known: () => KnownAnswers = () => ({
+      customer: null,
+      job: null,
+      special: null,
+    }),
   ) {}
 
   readonly answers = computed<VatAnswers>(() => {

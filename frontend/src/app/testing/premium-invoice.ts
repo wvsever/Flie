@@ -67,6 +67,7 @@ export function premiumInvoice(...nets: readonly number[]): InvoiceDetail {
     credited: null,
     creditNotes: [],
     earlierDocuments: [],
+    vatBefore: null,
   };
 }
 

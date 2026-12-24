@@ -8200,6 +8200,8 @@ export const pagesFr: PageMessages = {
   'invoices.statement.copy':
     'Copiez le texte dans la remarque de la facture. En cas de doute, demandez à votre comptable.',
   'invoiceVat.title': 'Régime de TVA par ligne',
+  'invoiceVat.before':
+    'Ce que montre la facture {number} du {date} à ce client est déjà rempli. Vérifiez que c’est toujours exact.',
   'invoiceVat.intro':
     'Répondez aux questions sur le client, le bâtiment et les travaux. Flie propose un régime par ligne ; vous le confirmez ou en choisissez un autre.',
   'invoiceVat.choose': 'Choisir',

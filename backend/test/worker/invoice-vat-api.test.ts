@@ -19,6 +19,7 @@ interface Line {
 interface Detail {
   invoice: { version: number; state: string; taxCents: number | null };
   lines: Line[];
+  vatBefore: { number: string; issuedOn: string; treatments: string[] } | null;
 }
 
 let admin = '';
@@ -184,6 +185,32 @@ describe('VAT treatment per invoice line', () => {
       expect(after.lines[0]?.vat?.treatment).toBe(treatment);
       version = after.invoice.version;
     }
+  });
+
+  it('shows a next draft to the same customer what the last invoice confirmed', async () => {
+    const next = crypto.randomUUID();
+    const other = crypto.randomUUID();
+    for (const [id, billToName] of [
+      [next, ' example client (SYNTHETIC) '],
+      [other, 'Another Client (synthetic)'],
+    ])
+      expect((await send('POST', '/invoices', { id, projectId: PROJECT, billToName })).status).toBe(
+        201,
+      );
+    await confirm({
+      version: 3,
+      lines: [choice(lines[0], 'renovation', reduced), choice(lines[1], 'normal', normal)],
+    });
+    // A draft can still change, so it proves nothing yet.
+    expect((await detail(next)).vatBefore).toBeNull();
+    expect((await send('POST', `/invoices/${invoice}/issue`, { version: 4 })).status).toBe(200);
+    expect((await detail(next)).vatBefore).toEqual({
+      number: expect.any(String) as string,
+      issuedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) as string,
+      treatments: ['normal', 'renovation'],
+    });
+    expect((await detail(other)).vatBefore).toBeNull();
+    expect((await detail()).vatBefore).toBeNull();
   });
 
   it('is for administrators, and goes with its line and its draft', async () => {
