@@ -17,6 +17,7 @@ import {
   readyCheck,
   readyCounts,
   type PipelineWorks,
+  type ReadyChainCheck,
   type ReadyGroundWorks,
   type ReadyInputs,
   type ReadyWelcome,
@@ -943,5 +944,63 @@ describe('readyCheck, near a transport pipeline', () => {
 
   it('gives nothing for a site outside Belgium', () => {
     expect(steps({ country: 'FR' })).toEqual([]);
+  });
+});
+
+describe('readyCheck, a direct subcontractor in Flanders (BC36)', () => {
+  const check = (over: Partial<ReadyChainCheck> = {}): ReadyChainCheck => ({
+    partyId: 'c1',
+    name: 'Roofing (synthetic)',
+    worksiteIds: ['s1'],
+    statementReceived: false,
+    documentsSettled: false,
+    ...over,
+  });
+  const declared = (state: 'required' | 'unknown' | 'not-applicable', id = 's1') =>
+    site(id, 'Harbour Lane', 'd1', [evaluation({ obligation: 'declaration-of-works', state })]);
+  const items = (over: Partial<ReadyInputs>) =>
+    readyCheck(inputs(over)).items.filter((item) => item.code === 'chain-check');
+
+  it('asks for the statement and the documents where the declaration of works is required', () => {
+    const over = { chainChecks: [check()], compliance: compliance([declared('required')]) };
+    expect(items(over)).toMatchObject([
+      {
+        subject: 'site',
+        id: 's1',
+        kind: 'unknown',
+        label: 'Roofing (synthetic)',
+        parts: ['statement', 'documents'],
+      },
+    ]);
+    expect(readyCheck(inputs(over)).readySites).toEqual([]);
+    expect(items({ ...over, chainChecks: [check({ statementReceived: true })] })).toMatchObject([
+      { parts: ['documents'] },
+    ]);
+  });
+
+  it('asks for the statement alone where the declaration is unknown or not applicable', () => {
+    for (const state of ['unknown', 'not-applicable'] as const) {
+      const over = { compliance: compliance([declared(state)]) };
+      expect(items({ ...over, chainChecks: [check()] })).toMatchObject([{ parts: ['statement'] }]);
+      expect(items({ ...over, chainChecks: [check({ statementReceived: true })] })).toEqual([]);
+    }
+  });
+
+  it('names a company once for two planned sites, on the one that asks for the documents', () => {
+    expect(
+      items({
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w1', 'Ana (synthetic)', 's2', 'Mill Road'),
+        ],
+        worksites: [worksite('s1', 'Harbour Lane'), worksite('s2', 'Mill Road')],
+        compliance: compliance([declared('not-applicable'), declared('required', 's2')]),
+        chainChecks: [check({ worksiteIds: ['s1', 's2'] })],
+      }),
+    ).toMatchObject([{ id: 's2', name: 'Mill Road', parts: ['statement', 'documents'] }]);
+  });
+
+  it('gives nothing without the list, as while switched off', () => {
+    expect(items({ compliance: compliance([declared('required')]) })).toEqual([]);
   });
 });

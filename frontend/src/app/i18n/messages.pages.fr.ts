@@ -1407,6 +1407,50 @@ export const pagesFr: PageMessages = {
   'certificates.removed': 'Supprimé : {name}.',
   'certificates.named': '{kind} : {label}',
   'certificates.taken': 'Ce document est déjà enregistré. Supprimez-le d’abord pour le corriger.',
+  'certificates.electrical.title': 'Installation électrique : contrôle avant usage',
+  'certificates.electrical.before':
+    'Nouvelle installation : un organisme agréé la contrôle sur place avant sa mise en usage (section 6.4.1). Celui qui fournit le courant s’assure d’abord que le rapport existe (6.4.6.2).',
+  'certificates.electrical.change':
+    'Modification ou extension importante : le même contrôle avant la mise en usage, pour la partie ajoutée ou modifiée (6.4.7.3).',
+  'certificates.electrical.papers':
+    'Habitations : le responsable de l’exécution établit les schémas unifilaires et les plans de position. Si l’installation est conforme, ce responsable et l’organisme agréé les signent et les datent. Le propriétaire reçoit le rapport et les plans signés (3.1.2.1).',
+  'certificates.electrical.faults':
+    'Infractions constatées lors de ce contrôle : n’utilisez pas l’installation, ou cette partie (9.1.3.1).',
+  'certificates.electrical.site':
+    'Votre propre installation temporaire sur chantier : contrôlée avant chaque usage si elle est composée d’éléments séparés, comme des tableaux et des câbles, et au premier usage si elle forme un ensemble fixe, comme une baraque de chantier (6.4.7.2).',
+  'certificates.electrical.again':
+    'Ensuite : tous les 25 ans pour les habitations, chaque année pour les installations temporaires, tous les 5 ans pour la plupart des autres (6.5.2).',
+  'certificates.electrical.note':
+    'RGIE, Livre 1, version 07 du 15 septembre 2026, lu en néerlandais. Une sélection : hors habitations, il existe des exceptions pour des impératifs d’exploitation. Non validé par un spécialiste. Flie ne contrôle et n’envoie rien.',
+  'certificates.energy.title': 'Déclaration PEB (performance énergétique)',
+  'certificates.energy.flanders':
+    'Flandre : les travaux ne commencent qu’après le dépôt de la déclaration de commencement par le rapporteur. Si le déclarant, votre client, demande les données des matériaux et installations réellement utilisés, donnez-les immédiatement. Pour un bâtiment neuf, la déclaration est due dans les douze mois de la mise en usage ou de la fin des travaux, et au plus tard six ans après le permis ; pour les autres travaux, dans les six ans du permis.',
+  'certificates.energy.flanders.source':
+    'Décret flamand sur l’énergie du 8 mai 2009, art. 11.1.7, 11.1.8 et 11.1.11',
+  'certificates.energy.wallonia':
+    'Wallonie : vous devez donner au responsable PEB tout document ou renseignement nécessaire, et l’accès au chantier. Pour un bâtiment neuf ou une rénovation importante, la déclaration finale est due dans les douze mois de la fin des travaux ; pour un bâtiment neuf, l’occupation peut aussi faire courir ce délai.',
+  'certificates.energy.wallonia.source': 'Décret du 28 novembre 2013, art. 20, 24 et 26',
+  'certificates.energy.brussels':
+    'Bruxelles : le conseiller PEB a libre accès au chantier et est informé par écrit de chaque modification du projet. Pour les unités neuves et les rénovations lourdes, le déclarant notifie le début au plus tard huit jours avant, et introduit la déclaration au plus tard deux mois après la fin des travaux ou après la réception provisoire.',
+  'certificates.energy.brussels.source':
+    'Code bruxellois de l’air, du climat et de la maîtrise de l’énergie (COBRACE), art. 2.2.8, 2.2.9 et 2.2.11',
+  'certificates.energy.note':
+    'Lu le 23 décembre 2026 et non validé par un spécialiste. Tous les projets n’ont pas besoin d’une déclaration, et des exceptions existent : demandez au rapporteur, responsable ou conseiller. Flie ne calcule et n’envoie rien.',
+  'certificates.gas.title': 'Nouvelle installation de gaz',
+  'certificates.gas.flanders':
+    'Flandre : avant la mise en service d’une installation intérieure entièrement ou partiellement neuve, l’utilisateur du réseau remet au gestionnaire de réseau une attestation de conformité. Elle montre que l’installation répond aux normes NBN en vigueur. L’arrêté ne dit pas qui l’établit.',
+  'certificates.gas.flanders.source':
+    'Arrêté du gouvernement flamand du 29 mai 2026, art. 72, en vigueur depuis le 26 juillet 2026',
+  'certificates.gas.wallonia':
+    'Wallonie : l’installateur remet au gestionnaire de réseau une déclaration de conformité avec un schéma de l’installation. Un organisme de contrôle agréé la valide par un rapport après un contrôle sur place. Le gestionnaire ne demande pas ce rapport si un installateur habilité a réalisé les travaux.',
+  'certificates.gas.wallonia.source':
+    'Arrêté du gouvernement wallon du 12 juillet 2007, art. 98, § 3',
+  'certificates.gas.brussels':
+    'Bruxelles : avant la mise en service du point d’accès, l’utilisateur du réseau remet au gestionnaire de réseau un rapport d’un installateur habilité ou d’un organisme de contrôle agréé. Il montre que l’installation répond aux règles.',
+  'certificates.gas.brussels.source':
+    'Règlement technique gaz, art. 3.20, § 2, dans la version applicable à partir du 1er janvier 2027 (décision 414 de Brugel). La version antérieure n’a pas été lue.',
+  'certificates.gas.note':
+    'Lu le 23 décembre 2026 et non validé par un spécialiste. Flie ne contrôle et n’envoie rien. Demandez au gestionnaire de réseau quels documents il lui faut.',
   'certificates.kind.electrical-inspection': 'Rapport de contrôle électrique',
   'certificates.kind.gas-installer': 'Gaz : déclaration de l’installateur',
   'certificates.kind.gas-inspection': 'Gaz : rapport de l’organisme de contrôle',
@@ -1565,6 +1609,7 @@ export const pagesFr: PageMessages = {
   'recognitions.ended': 'Terminée le {date}',
   'recognitions.renewBy':
     'Demandez la prolongation au plus tard le {date}, trois mois avant la fin.',
+  'recognitions.open': 'Ouvrir les agréations',
   'recognitions.remove': 'Supprimer',
   'recognitions.removeOne': 'Supprimer {name}',
   'recognitions.removed': '{name} supprimée.',
@@ -1589,8 +1634,21 @@ export const pagesFr: PageMessages = {
   'publicChain.noSubcontractors': 'Aucun sous-traitant dans la chaîne d’entreprises de ce projet.',
   'publicChain.source':
     'Loi du 20 mars 1991, art. 3 ; arrêté royal du 26 septembre 1991, art. 2 à 5 ; arrêté royal du 14 janvier 2013, art. 12/1, 12/3 et 78/1. La limite des niveaux vaut pour les marchés dans un secteur sensible à la fraude passés par un pouvoir adjudicateur. Les fournisseurs sans installation, les organismes de contrôle et les agences d’intérim n’y comptent pas comme sous-traitants. Aucun spécialiste ne l’a vérifié.',
+  'publicChain.together':
+    'Travaux simultanés : la classe {held} permet {max} hors TVA. Les valeurs de contrat enregistrées de vos projets actifs totalisent {total} ({count} comptés).',
+  'publicChain.together.withoutValue': 'Projets actifs sans valeur enregistrée : {count}.',
+  'publicChain.together.over': 'C’est au-dessus de la limite.',
+  'publicChain.together.note':
+    'La limite couvre tous vos travaux en cours lors de l’attribution du marché, publics et privés, aussi à l’étranger. Flie ne sait pas où en est chaque projet : c’est donc une somme approximative (arrêté royal du 26 septembre 1991, art. 3, § 3).',
   'publicChain.tooDeep':
     'Plus de {max} niveaux. Un niveau de plus est possible avec l’accord écrit préalable de l’autorité, ou après des circonstances imprévisibles signalées par écrit dans les trente jours.',
+  'publicChain.siteTitle': 'Sous-traitants de ce marché',
+  'publicChain.siteHint':
+    'D’après la chaîne d’entreprises du projet et leurs dossiers. Prévenez le bureau si une autre entreprise travaille ici.',
+  'publicChain.siteLevelUnknown': 'niveau non enregistré',
+  'publicChain.site.recorded': 'agréation enregistrée',
+  'publicChain.site.ended': 'agréation enregistrée expirée',
+  'publicChain.site.not-recorded': 'agréation non enregistrée',
   'publicChain.levelOf': 'niveau {level}',
   'publicChain.levelUnknown': 'niveau inconnu : enregistrez qui a engagé cette entreprise',
   'publicChain.notRecorded': 'agréation non enregistrée',
@@ -3504,6 +3562,10 @@ export const pagesFr: PageMessages = {
   'coordination.notice.title': 'Avis préalable à l’inspection du travail',
   'coordination.notice.likelyRisk':
     'Un avis préalable semble nécessaire : une activité à risque sur un chantier de plus de cinq jours ouvrables (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.likelyRiskDays':
+    'Un avis préalable semble nécessaire : les activités à risque durent ensemble {days} jours ouvrables, soit plus de cinq (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.readings':
+    'Les activités à risque enregistrées durent ensemble {days} jours ouvrables, soit cinq au plus, mais le chantier dure plus longtemps. L’art. 45, 1° peut viser l’une ou l’autre durée : vérifiez auprès de votre conseiller en prévention ou de l’inspection du travail.',
   'coordination.notice.likelySize':
     'Un avis préalable semble nécessaire : l’importance présumée de l’art. 26, § 2 (art. 45, 2°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
   'coordination.notice.notIndicated':
@@ -3526,6 +3588,10 @@ export const pagesFr: PageMessages = {
     'Avec un seul entrepreneur enregistré, l’arrêté ne demande pas de coordinateur.',
   'coordination.coordinator.oneMore':
     'Dès qu’un entrepreneur supplémentaire intervient, un coordinateur doit être désigné (art. 4nonies et 14).',
+  'coordination.chainNote.one':
+    'La chaîne du projet mentionne {count} entrepreneurs, mais un seul est enregistré ici. Si un autre travaille sur ce chantier, corrigez le nombre : dès que des circonstances imprévues amènent à faire appel à un entrepreneur supplémentaire, un coordinateur doit être désigné, sauf force majeure (art. 4nonies et 14).',
+  'coordination.chainNote.unrecorded':
+    'La chaîne du projet mentionne {count} entrepreneurs, mais aucun nombre n’est enregistré ici. Notez combien travaillent sur ce chantier : à partir de deux, un coordinateur doit être désigné (art. 4decies et 15).',
   'coordination.coordinator.unknown':
     'On ne sait pas si un coordinateur est nécessaire : le nombre d’entrepreneurs n’est pas enregistré (art. 4 et 4septiesdecies). {appointer}',
   'coordination.coordinator.recorded': 'Coordinateur enregistré comme désigné le {date}.',
@@ -3565,6 +3631,7 @@ export const pagesFr: PageMessages = {
   'coordination.risk.none': 'Aucune',
   'coordination.risk.some': 'Une ou plusieurs',
   'coordination.risk.which': 'Quelles activités',
+  'coordination.risk.days': 'Jours ouvrables prévus : {activity}',
   'coordination.risk.burial-sinking-falling':
     'Risque d’ensevelissement, d’enlisement ou de chute, comme des tranchées de plus de 1,20 m, un travail près de sables mouvants ou de vase, ou une chute de 5 m ou plus',
   'coordination.risk.chemical-biological':
@@ -3685,9 +3752,133 @@ export const pagesFr: PageMessages = {
     'Le permis peut fixer d’autres conditions, et certaines dates diffèrent pour un rabattement autorisé ou notifié avant le 1er juillet 2025.',
   'siteWater.source':
     'VLAREM II, annexe 1, rubrique 53 (version à partir du 3 novembre 2026) et art. 5.53.6.1.1 à 5.53.6.1.6 (à partir du 8 avril 2025), lus le 23 décembre 2026. Non validé par un spécialiste. Flie ne classe, n’enregistre et n’introduit rien.',
+  'siteCrusher.jump': 'Concasseur',
+  'siteWaste.jump': 'Déchets de construction',
+  'siteWaste.title': 'Déchets de construction (Bruxelles)',
+  'siteWaste.hazardous':
+    'Gardez toujours les déchets dangereux à part, même sur un chantier sans permis ni déclaration.',
+  'siteWaste.sort':
+    'Triez les autres déchets de construction, ou faites-les conduire vers une installation autorisée qui les trie.',
+  'siteWaste.document':
+    'Les déchets partent avec un document de traçabilité, rempli et signé avant le départ. Il est dans le véhicule, ou vous pouvez le montrer immédiatement.',
+  'siteWaste.own':
+    'Vos propres déchets, jusqu’à 500 kg, vers une installation de collecte ou de traitement : pas de document dans le véhicule ni d’enregistrement comme transporteur. Au-delà de 500 kg, il faut les deux.',
+  'siteWaste.depot':
+    'Vers le point de collecte de votre propre entreprise à Bruxelles, sous le même numéro d’entreprise : pas de document ni d’enregistrement comme transporteur. Tenez une liste des lieux d’où viennent les déchets.',
+  'siteWaste.office': 'Ce que le bureau organise et conserve',
+  'siteWaste.fields':
+    'Le document indique la date, vous comme détenteur et le lieu de collecte, le collecteur et le transporteur avec leurs numéros, l’installation, le code de traitement (D ou R), la quantité, la description et le code déchet. Les déchets dangereux demandent davantage. Une facture qui reprend tout cela peut le remplacer.',
+  'siteWaste.handover':
+    'Celui qui accepte les déchets signe le document. Pour des déchets non dangereux collectés chez vous, au moins un document par an suffit.',
+  'siteWaste.customer':
+    'Si vous prenez en charge les déchets de travaux chez un client, remettez un document de traçabilité au propriétaire ou au gestionnaire du lieu.',
+  'siteWaste.register':
+    'Conservez les documents dans votre registre de déchets à votre siège d’exploitation, au moins cinq ans (ordonnance, art. 45, § 3).',
+  'siteWaste.source':
+    'Arrêté du gouvernement bruxellois du 1er décembre 2016 (Brudalex) et ordonnance déchets du 14 juin 2012, lus dans le texte néerlandais conservé pour Flie. Une sélection : les terres excavées et les granulats recyclés ont leurs propres règles, et les règles sur les déchets d’amiante n’y figurent pas. Non validé par un spécialiste.',
+  'siteAsbestos.title': 'Amiante avant et pendant les travaux',
+  'siteAsbestos.jump': 'Amiante',
+  'siteAsbestos.scope':
+    'Pour l’entretien, les réparations, l’enlèvement de matériaux et la démolition, chez tout client, même un particulier.',
+  'siteAsbestos.identify':
+    'Avant de commencer, prenez toutes les mesures nécessaires pour identifier les matériaux susceptibles de contenir de l’amiante.',
+  'siteAsbestos.inventory':
+    'Si le client est un employeur, demandez les parties de l’inventaire amiante utiles pour vos travaux. Vous ne pouvez pas commencer sans elles. Pour une démolition ou des travaux qui peuvent exposer à l’amiante, le client y ajoute d’abord les parties difficiles d’accès.',
+  'siteAsbestos.doubt': 'Au moindre doute, traitez le matériau comme de l’amiante.',
+  'siteAsbestos.found': 'Si vous trouvez un matériau suspect qui n’est pas dans l’inventaire',
+  'siteAsbestos.stop':
+    'Prévenez tout de suite le client. Arrêtez le travail partout où il peut y en avoir d’autre et dans chaque zone peut-être contaminée.',
+  'siteAsbestos.close':
+    'Signalez et délimitez ces zones et tenez à l’écart les personnes non autorisées.',
+  'siteAsbestos.resume':
+    'Ne reprenez que lorsque le matériau est analysé, l’inventaire à jour et vos travailleurs protégés.',
+  'siteAsbestos.works': 'Si les travaux mêmes concernent l’amiante',
+  'siteAsbestos.who':
+    'Seules des entreprises agréées peuvent démolir ou enlever de l’amiante. Une entreprise reprise sur la liste du SPF Emploi peut aussi effectuer les « traitements simples » de l’annexe VI.3-2.',
+  'siteAsbestos.notify':
+    'Avant le début, notifiez les travaux à la direction locale du Contrôle du bien-être au travail (CBE) et à votre médecin du travail ; pour la démolition et l’enlèvement, au moins 15 jours civils à l’avance. Transmettez aussi la notification à l’employeur chez qui vous travaillez. Des travaux urgents demandent l’accord écrit de la direction.',
+  'siteAsbestos.plan':
+    'Établissez d’abord un plan de travail. L’amiante est enlevé avant la démolition, sauf si le risque est alors plus grand.',
+  'siteAsbestos.training':
+    'Les travailleurs qui peuvent être exposés sont formés avant la première fois, puis chaque année. Ceux qui démolissent ou enlèvent de l’amiante suivent une formation de base distincte et un recyclage annuel.',
+  'siteAsbestos.health': 'Chaque travailleur passe une évaluation de santé avant d’être exposé.',
+  'siteAsbestos.source':
+    'Code du bien-être au travail, livre VI, titres 3 et 4, tel que modifié à partir du 22 décembre 2025 et lu le 23 décembre 2026. Les régions ont leurs propres règles sur l’amiante, qui ne figurent pas ici. Non validé par un spécialiste. Flie ne notifie personne et n’arrête aucun travail.',
+  'siteCrusher.title': 'Concasseur sur chantier (Flandre)',
+  'siteCrusher.scope':
+    'Stocker et concasser les débris du chantier même ne demande qu’une notification (classe 3) si tout ceci est vrai :',
+  'siteCrusher.own':
+    'les déchets proviennent d’un seul chantier de construction ou de démolition, ou de travaux routiers bien déterminés',
+  'siteCrusher.half': 'au moins la moitié des matières y est réutilisée après traitement',
+  'siteCrusher.near':
+    'l’installation se trouve sur la parcelle ou une parcelle voisine, ou à 1.000 m au plus des travaux routiers',
+  'siteCrusher.year': 'elle fonctionne un an au plus',
+  'siteCrusher.other':
+    'Si l’une de ces conditions n’est pas remplie, une autre classe s’applique. Renseignez-vous avant l’arrivée du concasseur.',
+  'siteCrusher.then': 'Sous cette notification :',
+  'siteCrusher.hours':
+    'Pas d’apport, de traitement ni d’évacuation entre 19 h et 7 h en semaine, ni les samedis, dimanches et jours fériés.',
+  'siteCrusher.days':
+    'Traitez pendant soixante jours ouvrables au plus sur un an. Stockez débris et granulats un an au plus après la notification. Aucun de ces délais ne peut être prolongé.',
+  'siteCrusher.material':
+    'Uniquement des débris pierreux et de l’asphalte sans goudron. Rien qui contienne du goudron, de l’amiante ou d’autres déchets dangereux, et aucun autre déchet.',
+  'siteCrusher.fence':
+    'Une clôture empêche l’accès des véhicules pendant toute la période, et la voie d’accès peut être fermée.',
+  'siteCrusher.person':
+    'Une personne suffisamment compétente, qui connaît les conditions, est toujours présente pendant l’apport, l’évacuation et le concassage. L’autorité de surveillance reçoit son nom par écrit.',
+  'siteCrusher.dust':
+    'Évitez la poussière : arrosez si nécessaire les tas et le terrain poussiéreux, pendant le stockage et le concassage. Couvrez ou humidifiez les chargements.',
+  'siteCrusher.more': 'Avant le début, équipement et fin',
+  'siteCrusher.before':
+    'Avant le concassage, l’exploitant transmet à l’autorité qui a reçu la notification et à l’autorité de surveillance la date de début et la durée, les distances jusqu’aux travaux et jusqu’à l’habitation et l’institution sensible au bruit les plus proches, ainsi que l’identification, le certificat et la puissance acoustique du concasseur.',
+  'siteCrusher.board':
+    'Un panneau lisible depuis la voie publique mentionne l’exploitant avec son adresse et son téléphone, la nature de l’installation, les heures d’ouverture, les dates de début et de fin, l’autorité de surveillance et le numéro des pompiers, et l’accès interdit aux personnes non autorisées.',
+  'siteCrusher.register':
+    'Le registre des déchets indique aussi les quantités estimées de débris et de granulats stockés, ainsi que les jours et heures de concassage.',
+  'siteCrusher.equipment':
+    'Un sol plat et stabilisé, un empilage sûr, une installation de pesage étalonnée à enregistrement automatique, des machines placées de façon à éviter les vibrations, et un concasseur doté d’un système web relié au GPS, actif dès qu’il fonctionne.',
+  'siteCrusher.noise':
+    'Des normes de bruit s’appliquent. De jour, le concassage peut dépasser la valeur guide de 20 dB(A) au plus, mais pas près des institutions qui ont besoin de calme.',
+  'siteCrusher.end':
+    'Évacuez régulièrement ce qui n’y est pas réutilisé. Nettoyez entièrement le terrain dans les trente jours suivant la fin, et dans cette même année.',
+  'siteCrusher.source':
+    'VLAREM II, annexe 1, rubrique 2.2.2, h), et art. 5.2.2.4bis.1 à 5.2.2.4bis.10, lus le 23 décembre 2026. Le règlement unique sur les granulats recyclés et les règles locales sur le bruit n’ont pas été lus. Non validé par un spécialiste. Flie ne compte aucun jour, et ne notifie ni n’enregistre rien.',
   'siteSoil.jump': 'Terres excavées',
   'siteSoil.others':
     'Il existe d’autres exceptions, par exemple pour les routes, les chemins de fer et les terres issues d’un assainissement.',
+  'siteSoil.flanders.title': 'Terres excavées (Flandre)',
+  'siteSoil.flanders.scope':
+    'Pour les terres excavées sur ce chantier et réutilisées, ici ou ailleurs : comme sol, dans un ouvrage ou une route, ou dans un produit lié.',
+  'siteSoil.flanders.free': 'Quand aucun rapport technique n’est requis',
+  'siteSoil.flanders.small': 'Au total, moins de 250 m³ sont excavés, sur un terrain non suspect.',
+  'siteSoil.flanders.zone':
+    'Moins de 250 m³ sont excavés sur un terrain suspect et réutilisés dans la zone de travail cadastrale délimitée, selon le code de bonne pratique.',
+  'siteSoil.flanders.back':
+    'Les terres sont remises au même endroit dans une zone délimitée, par exemple lors de la pose de conduites d’utilité publique, selon le code de bonne pratique.',
+  'siteSoil.flanders.cleanup':
+    'Les terres sont excavées et utilisées dans le cadre d’un projet d’assainissement du sol approuvé.',
+  'siteSoil.flanders.report':
+    'Le maître d’ouvrage fait établir un rapport technique avant l’utilisation des terres, sous la direction d’un expert en assainissement du sol. L’organisation de gestion du sol agréée se prononce dans les trente jours ouvrables.',
+  'siteSoil.flanders.contract':
+    'Le maître d’ouvrage veille à ce que le rapport technique et sa déclaration de conformité fassent partie des documents de marché ou contractuels.',
+  'siteSoil.flanders.registered':
+    'L’entrepreneur et le transporteur sont tous deux inscrits auprès d’une organisation de gestion du sol agréée.',
+  'siteSoil.flanders.start':
+    'Avant le début des travaux, l’entrepreneur communique la date de début à l’organisation.',
+  'siteSoil.flanders.permit':
+    'Avant de déplacer les terres, l’entrepreneur demande une autorisation de mouvement de terres (grondverzettoelating). L’organisation la délivre dans les cinq jours ouvrables si les terres conviennent à l’usage prévu.',
+  'siteSoil.flanders.transport':
+    'Un document de transport accompagne les terres. L’entrepreneur conserve le document complété pendant au moins cinq ans.',
+  'siteSoil.flanders.receipt':
+    'Le destinataire confirme les quantités livrées. L’entrepreneur remet cet accusé à l’organisation, reçoit le rapport de gestion du sol et en donne une copie au maître d’ouvrage et à l’utilisateur final.',
+  'siteSoil.flanders.noReport':
+    'Pas de rapport requis ? L’entrepreneur notifie quand même le transport à l’organisation avant qu’il commence, puis la quantité, et dispose de la déclaration du maître d’ouvrage selon laquelle aucun rapport n’est requis. Les véhicules d’une masse maximale autorisée de moins de 3,5 tonnes sont dispensés de la notification du transport.',
+  'siteSoil.flanders.mix':
+    'Ne mélangez pas des lots de qualité différente pour les rendre utilisables.',
+  'siteSoil.flanders.others':
+    'La voie publique, un ancien lit de route et un accotement sont aussi des terrains suspects. Si de petits lots d’origines différentes sont réunis en plus de 250 m³, un rapport est quand même requis.',
+  'siteSoil.flanders.source':
+    'VLAREBO (arrêté du Gouvernement flamand du 14 décembre 2007), art. 158 à 200, lus le 23 décembre 2026. Les codes de bonne pratique n’ont pas été lus. Non validé par un spécialiste. Flie ne sait pas si un terrain est suspect, et ne notifie ni n’enregistre rien.',
   'siteSoil.wallonia.title': 'Terres excavées (Wallonie)',
   'siteSoil.wallonia.scope': 'Pour les terres excavées sur ce chantier et évacuées.',
   'siteSoil.wallonia.free': 'Quand ces règles ne s’appliquent pas',
@@ -3864,6 +4055,11 @@ export const pagesFr: PageMessages = {
   'ready.code.posted-without':
     'détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un, et renseignez la référence dans le dossier.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.chain-check':
+    'pour votre sous-traitant direct « {name} », aucun jour n’est renseigné pour {parts}. Demandez-le avant le début du travail et indiquez le jour dans la chaîne du projet (loi du 30 avril 1999, art. 12/4 flamand, § 1 ; arrêté du Gouvernement flamand du 7 décembre 2018, art. 79/1 à 79/3). Conseil uniquement, non validé par un spécialiste.',
+  'ready.chain.statement': 'sa déclaration écrite',
+  'ready.chain.documents': 'ses documents sur les travailleurs de pays hors UE',
+  'ready.openChain': 'Ouvrir la chaîne sous Chantiers',
   'ready.code.limosa-missing':
     'détaché en Belgique, sans déclaration Limosa valable renseignée. Demandez le récépissé Limosa de cette personne, le document L-1, avant le premier jour, et renseignez sa référence dans le dossier. Si aucun n’est présenté avant le début du travail, votre entreprise déclare elle-même les données d’identification de cette personne : sur le portail de la sécurité sociale, rubrique Limosa, la déclaration que les instructions de l’ONSS appellent « ontbreken van formulier L-1 » (absence du formulaire L-1).',
   'ready.code.limosa-own':
@@ -3965,6 +4161,7 @@ export const pagesFr: PageMessages = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'En Wallonie, l’autorisation et ses annexes éventuelles sont conservées à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un (décret wallon du 4 avril 2019, art. 8, § 2). Flie ne le vérifie pas. Non vérifié par un spécialiste.',
+  'vehiclePapers.regionalPages': 'Pages officielles des Régions sur ce document :',
   'vehiclePapers.item': '{name}, jusqu’au {date}',
   'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
   'vehiclePapers.state.valid': 'Valable',
@@ -4259,6 +4456,44 @@ export const pagesFr: PageMessages = {
   'purchases.refused.mutation-reused': 'Autre chose a déjà été envoyé à sa place. Réessayez.',
   'purchases.refused.http-404': 'Vous n’étiez pas sur ce chantier ce jour-là, ou il n’existe plus.',
   'purchases.refused.other': 'C’est refusé. Vérifiez et réessayez.',
+  'purchases.invoicesOpen': 'Factures pas encore approuvées',
+  'invoiceOrder.open': 'Commande',
+  'invoiceOrder.openNamed': 'Lier {number} à une commande',
+  'invoiceOrder.title': 'Facture et commande',
+  'invoiceOrder.hint':
+    'Choisissez la commande de ce document et ce qu’il facture. Flie le compare avec ce qui est arrivé et avec les prix de la commande. Approuver ne paie et ne comptabilise rien.',
+  'invoiceOrder.back': 'Retour aux factures de fournisseurs',
+  'invoiceOrder.toPurchases': 'Achats',
+  'invoiceOrder.choose': 'Commande',
+  'invoiceOrder.none': 'Choisissez une commande',
+  'invoiceOrder.sameSupplier': 'Commandes à ce fournisseur',
+  'invoiceOrder.others': 'Autres commandes',
+  'invoiceOrder.noOrders':
+    'Il n’y a pas de commande de l’année écoulée. Enregistrez-la d’abord sous Achats.',
+  'invoiceOrder.quantity': '{item} : quantité sur le document, en {unit}',
+  'invoiceOrder.lineHint':
+    '{ordered} commandés, {received} livrés. Laissez vide si ce n’est pas sur le document.',
+  'invoiceOrder.save': 'Enregistrer',
+  'invoiceOrder.quantityInvalid': 'Tapez une quantité comme 8 ou 2,5, ou laissez le champ vide.',
+  'invoiceOrder.empty': 'Tapez la quantité d’au moins une ligne.',
+  'invoiceOrder.compare': 'Comparaison',
+  'invoiceOrder.state.open': 'Pas approuvée',
+  'invoiceOrder.state.approved': 'Approuvée',
+  'invoiceOrder.approvedBy': 'Approuvée par {name}, {date}',
+  'invoiceOrder.excess': '{item} : {invoiced} facturés au total, {received} livrés',
+  'invoiceOrder.amount':
+    'Le document demande {asked} hors TVA ; ces quantités coûtent {expected} aux prix de la commande.',
+  'invoiceOrder.noPrice':
+    'La commande n’a pas de prix pour chaque ligne ; le montant n’a donc pas été comparé.',
+  'invoiceOrder.matches': 'Les quantités et le montant correspondent.',
+  'invoiceOrder.quantitiesMatch': 'On n’a pas facturé plus que ce qui est arrivé.',
+  'invoiceOrder.otherDocuments': 'Autres documents de cette commande',
+  'invoiceOrder.reason': 'Pourquoi l’approuvez-vous quand même ?',
+  'invoiceOrder.reasonNeeded': 'Il y a une différence. Dites pourquoi vous l’approuvez quand même.',
+  'invoiceOrder.approve': 'Approuver',
+  'invoiceOrder.reopen': 'Retirer l’approbation',
+  'invoiceOrder.clear': 'Détacher de cette commande',
+  'invoiceOrder.saved': 'Enregistré.',
   'deliveries.title': 'Livraisons',
   'deliveries.cardHint':
     'Du matériel commandé est arrivé ? Notez les quantités et photographiez le bon de livraison.',
@@ -4534,6 +4769,13 @@ export const pagesFr: PageMessages = {
   'withholdingConsult.title': 'Interroger le service de l’ONSS',
   'withholdingConsult.hint':
     'N’envoie que ce numéro d’entreprise à l’ONSS. Interrogez uniquement une entreprise avec laquelle vous avez ou envisagez un contrat.',
+  'withholdingConsult.paymentHint':
+    'Envoie uniquement ce numéro d’entreprise à l’ONSS et indique pour quelles dettes retenir aujourd’hui. N’interrogez que sur une entreprise avec laquelle vous avez ou envisagez un contrat.',
+  'withholdingConsult.useDebts': 'Cocher ces dettes',
+  'withholdingConsult.noDebts':
+    'Le service n’indique plus d’obligation, contrairement à votre contrôle enregistré. Enregistrez un nouveau contrôle avant de payer.',
+  'withholdingConsult.unknownDebts':
+    'L’ONSS ne décrit pas cette combinaison de pourcentages. Consultez le service officiel et cochez vous-même les dettes.',
   'withholdingConsult.ask': 'Interroger le service',
   'withholdingConsult.busy': 'Demande en cours…',
   'withholdingConsult.numberFirst': 'Indiquez d’abord un numéro d’entreprise valable.',
@@ -4897,14 +5139,22 @@ export const pagesFr: PageMessages = {
     'Les kilomètres de chaque ouvrier sur l’année, pour le jour de mobilité',
   'choices.mobility.note':
     'Désactivé par défaut. Seuls les administrateurs voient le total. Il utilise les déplacements déjà enregistrés et ne conserve rien de plus ; le désactiver ne supprime rien.',
-  'choices.regional.title': 'Règles régionales sur la page d’un chantier',
-  'choices.regional.question': 'Quelles règles un chantier montre-t-il dans sa région ?',
+  'choices.regional.title': 'Règles par région et pour la Belgique',
+  'choices.regional.question': 'Quelles règles Flie montre-t-il ?',
   'choices.regional.dust': 'Flandre : poussière des travaux en plein air',
   'choices.regional.dewatering': 'Flandre : rabattement de nappe',
   'choices.regional.walloonSoil': 'Wallonie : terres excavées',
   'choices.regional.brusselsSoil': 'Bruxelles : terres excavées',
+  'choices.regional.flemishSoil': 'Flandre : terres excavées',
+  'choices.regional.flemishCrusher': 'Flandre : concasseur sur chantier',
+  'choices.regional.brusselsWaste': 'Bruxelles : déchets de construction',
+  'choices.regional.gasProof':
+    'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
+  'choices.regional.energyPapers': 'Performance énergétique : ce que l’entrepreneur transmet',
+  'choices.regional.asbestos': 'Belgique : amiante avant et pendant les travaux',
+  'choices.regional.electrical': 'Belgique : contrôle d’une installation électrique avant usage',
   'choices.regional.note':
-    'Les administrateurs et les responsables du chantier les voient sur un chantier actif dont la région est enregistrée. Ce sont des conseils : rien n’est enregistré ni bloqué.',
+    'Les administrateurs et les responsables du chantier voient les règles de chantier sur la page d’un chantier actif : les règles régionales si cette région est enregistrée, celle sur l’amiante sur chaque chantier en Belgique. Les règles sur le gaz, l’électricité et la performance énergétique figurent avec les certificats d’un projet, pour les administrateurs seulement. Ce sont des conseils : rien n’est enregistré ni bloqué.',
   'choices.diary.title': 'Journal de chantier : journées froides et chaudes',
   'choices.diary.question': 'Que propose le journal de chantier ?',
   'choices.diary.temperature':
@@ -5103,6 +5353,53 @@ export const pagesFr: PageMessages = {
   'agreements.law':
     'Calcul des dates : loi du 5 décembre 1968, art. 25, 26, 31 et 32. Un arrêté royal rétroagit au début de la convention, au plus un an avant sa publication. Un avis compte quinze jours après sa publication.',
   'agreements.version': 'Liste version {number} du {date}.',
+  'allowances.title': 'Suppléments et indemnités du secteur',
+  'allowances.link': 'Suppléments, chèques-repas, outillage, et nourriture et logement',
+  'allowances.intro':
+    'Ce que les conventions de la construction (commission paritaire 124) ajoutent au salaire horaire des ouvriers, avec la convention derrière chaque chiffre.',
+  'allowances.never':
+    'Flie ne calcule aucun salaire et n’enregistre rien de ceci par ouvrier. La liste n’est pas complète et aucun spécialiste ne l’a vérifiée : demandez à votre secrétariat social. Les déplacements et la mobilité ont leur propre convention.',
+  'allowances.article': 'n° {agreement}/CO/124, art. {articles}',
+  'allowances.supplements': 'Suppléments sur le salaire horaire',
+  'allowances.supplements.source':
+    'Convention du 12 juin 2014, en vigueur depuis le 1er juillet 2014 et obligatoire pour tout employeur de la CP 124 par l’arrêté royal du 10 avril 2015. Lue le 23 décembre 2026.',
+  'allowances.rule.time':
+    'Un supplément pour travaux spéciaux n’est dû que pour le temps réellement consacré à ces travaux (art. 2 et 3).',
+  'allowances.rule.combine':
+    'Deux suppléments d’un même article ne peuvent être cumulés, et ensemble les suppléments pour travaux spéciaux ne dépassent jamais 50 % du salaire normal (art. 4). Dans d’autres langues, l’explication du SPF Emploi parle de la même « rubrique », ce qui permettrait plus de cumuls : renseignez-vous avant de cumuler travaux insalubres et pénibles.',
+  'allowances.search': 'Chercher le type de travail',
+  'allowances.none':
+    'Aucun supplément de cette liste ne correspond. Cela ne signifie pas qu’aucun n’est dû.',
+  'allowances.hours': 'Équipes, nuit et marée',
+  'allowances.danger': 'Travaux spéciaux : hauteur et danger',
+  'allowances.unhealthy': 'Travaux insalubres',
+  'allowances.heavy': 'Travaux incommodes ou pénibles',
+  'allowances.meals': 'Chèques-repas',
+  'allowances.meals.count':
+    'Un chèque par jour réellement travaillé. Une entreprise qui applique plusieurs régimes de travail peut compter les heures à la place, selon les règles de la sécurité sociale.',
+  'allowances.meals.employer':
+    'Si l’entreprise n’accordait pas de chèques avant le 1er avril 2026 : l’employeur paie 1,50 € par chèque dès ce jour et 2,00 € dès le 1er juillet 2026 ; l’ouvrier au moins 1,09 €.',
+  'allowances.meals.already':
+    'Si elle en accordait déjà : la part patronale augmente des mêmes montants, jusqu’au maximum légal. Il existe des exceptions pour les entreprises qui les ont instaurés ou augmentés en 2026 ou qui avaient remplacé les écochèques.',
+  'allowances.meals.when':
+    'Crédités chaque mois. Le nombre est corrigé au plus tard le dernier jour du mois qui suit le trimestre.',
+  'allowances.meals.note':
+    'Pas pour les étudiants ni les flexi-jobs. Aucun arrêté royal rendant ces deux conventions obligatoires pour tous n’est connu ici. Lu le 23 décembre 2026.',
+  'allowances.kit': 'Outillage, vêtements, et nourriture et logement',
+  'allowances.kit.tools':
+    'Outillage personnel, 0,04 € par heure travaillée : marbriers et tailleurs de pierres, menuisiers, charpentiers et escaliéteurs en menuiserie, plombiers-zingueurs, charpentiers et coffreurs d’entreprises de gros œuvre sur chantier, et scieurs et tailleurs de pierres blanches et sculpteurs.',
+  'allowances.kit.toolsLess':
+    'Outillage personnel, 0,035 € par heure travaillée : plafonneurs, maçons sur chantier et carreleurs.',
+  'allowances.kit.when':
+    'Seulement pour l’ouvrier qui possède tous les outils de la liste du secteur pour ce métier. Payée le 15 avril et le 15 octobre, ou avec le décompte final.',
+  'allowances.kit.provided':
+    'Les entreprises de gros œuvre fournissent aux terrassiers et aux ferrailleurs tous les outils nécessaires.',
+  'allowances.kit.clothing':
+    'L’employeur fournit des vêtements contre la pluie et le froid aux ouvriers qui y sont exposés.',
+  'allowances.kit.lodging':
+    'Un ouvrier qui ne peut pas rentrer chaque jour chez lui reçoit la nourriture et le logement, ou par jour de travail 16,9503 € pour le logement et 35,4838 € pour la nourriture (montants dès le 1er octobre 2026, indexés chaque trimestre).',
+  'allowances.kit.note':
+    'Convention du 12 juin 2014. Les montants pour la nourriture et le logement viennent de la base de données des salaires du SPF Emploi, modifiée le 8 octobre 2026. Les listes d’outils du secteur et l’arrêté royal de cette convention n’ont pas été lus. Lu le 23 décembre 2026.',
   'inventory.title': 'Les obligations et ce que Flie couvre',
   'inventory.hint':
     'Les obligations qu’une entreprise de construction belge peut rencontrer, avec ce que Flie fait pour chacune. Ce qui n’est pas couvert reste à votre charge.',
@@ -5153,7 +5450,7 @@ export const pagesFr: PageMessages = {
   'supplierInvoices.hint':
     'Enregistrez une facture ou une note de crédit reçue, liez-la à un projet et préparez son paiement à partir d’ici.',
   'supplierInvoices.never':
-    'Flie ne conserve que les données principales. Conservez la facture elle-même dans votre comptabilité. Flie ne l’approuve pas, ne la comptabilise pas, ne la paie pas et ne dit pas qu’elle est valable.',
+    'Flie ne conserve que les données principales. Conservez la facture elle-même dans votre comptabilité. Flie ne la comptabilise pas, ne la paie pas et ne dit pas qu’elle est valable.',
   'supplierInvoices.addTitle': 'Enregistrer une facture',
   'supplierInvoices.file': 'Fichier de la facture (facultatif)',
   'supplierInvoices.fileHint':
@@ -5524,12 +5821,25 @@ export const pagesFr: PageMessages = {
     'Une personne choisie n’était ni prévue, ni affectée, ni enregistrée sur ce chantier ce jour-là.',
   'weatherStop.error.beforeStop': 'Le travail reprend après l’arrêt. Vérifiez l’heure.',
   'weatherStop.error.noCrew': 'Personne n’était prévu ou enregistré sur ce chantier ce jour-là.',
+  'weatherStop.kind': 'Que s’est-il passé',
+  'weatherStop.kind.stopped': 'Le travail avait commencé et a été arrêté',
+  'weatherStop.kind.told-not-to-come': 'L’équipe a été prévenue de ne pas venir',
+  'weatherStop.kind.could-not-start': 'L’équipe est arrivée et n’a pas pu commencer',
+  'weatherStop.day.told-not-to-come': 'prévenu de ne pas venir',
+  'weatherStop.day.could-not-start': 'arrivé, n’a pas pu commencer',
+  'weatherStop.crewAbsent': 'Qui n’a pas travaillé',
+  'weatherStop.recordAbsent': 'Enregistrer la journée',
+  'weatherStop.absentWorked': 'du temps a été enregistré ce jour-là, à vérifier',
+  'weatherStop.absentHint':
+    'Un jour où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer est enregistré comme journée entière, sans heures perdues. Flie ne décide pas si ce jour est payé ou relève du chômage temporaire, et n’envoie aucune communication à l’ONEM.',
+  'weatherStop.error.choiceOff':
+    'Votre entreprise n’enregistre plus ces jours (Paramètres, Choix de l’entreprise).',
   'weatherMonth.title': 'Heures perdues pour intempéries',
   'weatherMonth.intro': 'Par ouvrier et par mois, d’après les arrêts enregistrés sur chantier.',
   'weatherMonth.total': '{hours} heures perdues',
   'weatherMonth.none': 'Aucun arrêt pour intempéries enregistré ce mois-ci.',
   'weatherMonth.note':
-    'Ce sont des jours où le travail avait commencé puis a été arrêté. Les jours où personne n’a pu commencer ne sont pas dans cette liste. Flie n’envoie rien à l’ONEM ni au fonds de sécurité d’existence.',
+    'Les heures perdues concernent les jours où le travail avait commencé puis a été arrêté. Les jours où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer sont indiqués sans heures, si votre entreprise les enregistre (Paramètres, Choix de l’entreprise). Flie n’envoie rien à l’ONEM ni au fonds de sécurité d’existence.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Factures',
   'invoices.hint':
@@ -6233,6 +6543,26 @@ export const pagesFr: PageMessages = {
     'Un jour par travailleur détaché, jamais le récépissé ni son numéro. Les administrateurs l’indiquent dans le dossier. Un jour enregistré retire la question Limosa du dossier, de la vérification avant le début et des documents du chantier, y compris pour le chef de ce chantier. Le jour figure dans l’export des données du travailleur. Si vous choisissez Non plus tard, les jours sont masqués, pas supprimés.',
   'choices.limosaSeen.law':
     'Un travailleur détaché en Belgique doit montrer le récépissé Limosa avant de commencer ; s’il ne le peut pas, l’entreprise pour laquelle il travaille déclare elle-même ses données d’identification (loi-programme (I) du 27 décembre 2006, art. 141). Enregistrer le jour ne change rien à cette obligation et Flie n’envoie rien à une autorité. Non validé par un spécialiste.',
+  'choices.chainCheck.title': 'Sous-traitants en Flandre : déclaration et documents',
+  'choices.chainCheck.question':
+    'La vérification avant le début doit-elle nommer un sous-traitant direct en Flandre pour lequel aucun jour n’est renseigné pour la déclaration ou les documents ?',
+  'choices.chainCheck.on': 'Oui : l’afficher comme question ouverte',
+  'choices.chainCheck.off': 'Non : ne pas l’inclure dans la vérification',
+  'choices.chainCheck.shown': 'Ce qui est affiché',
+  'choices.chainCheck.what':
+    'Un jour où du travail est planifié sur un chantier flamand, les administrateurs voient chaque entreprise engagée directement sur ce projet dont le contrat couvre ce jour. Les documents ne sont cités que si une déclaration de travaux semble requise. Les chefs de chantier et les travailleurs ne le voient pas, et rien de nouveau n’est enregistré.',
+  'choices.chainCheck.law':
+    'En Flandre, celui qui engage un entrepreneur ou un sous-traitant a besoin de sa déclaration écrite qu’il n’occupe personne en séjour illégal et, pour les travaux de construction soumis à la déclaration de travaux, demande aussi des documents sur ses travailleurs de pays hors UE (loi du 30 avril 1999, art. 12/4 flamand, § 1 ; arrêté du Gouvernement flamand du 7 décembre 2018, art. 79/1 à 79/3). Retirer ce signalement n’y change rien. Non validé par un spécialiste.',
+  'choices.weatherAbsences.title':
+    'Intempéries : prévenu de ne pas venir ou impossible de commencer',
+  'choices.weatherAbsences.question':
+    'Voulez-vous enregistrer qui n’a pas travaillé une journée entière à cause des intempéries ?',
+  'choices.weatherAbsences.on': 'Oui : l’enregistrer sur la page intempéries du chantier',
+  'choices.weatherAbsences.off': 'Non : enregistrer seulement le travail commencé puis arrêté',
+  'choices.weatherAbsences.what':
+    'Par travailleur et par jour : le chantier, le type d’intempérie, les heures prévues, et si le travailleur a été prévenu de ne pas venir ou est arrivé sans pouvoir commencer. Jamais de raison sur la personne. Le chef du chantier et les administrateurs l’enregistrent et le voient, et les administrateurs le voient dans la liste du mois ; cela ne va pas dans le fichier de paie. Les jours figurent dans l’export des données du travailleur et sont supprimés avec le planning. Si vous choisissez Non plus tard, les jours sont masqués, pas supprimés.',
+  'choices.weatherAbsences.law':
+    'La différence peut compter pour le salaire de la journée et pour le chômage temporaire (loi du 3 juillet 1978, art. 27 et 50 ; arrêté royal du 16 décembre 1981, art. 1bis). Flie ne décide ni l’un ni l’autre et n’envoie rien à l’ONEM. Non validé par un spécialiste.',
   'choices.economic.title': 'Chômage économique : quels jours comptent pour l’avertissement',
   'choices.economic.question':
     'Quel calcul des quatre jours ouvrables votre entreprise applique-t-elle à l’avertissement d’une suspension complète ?',

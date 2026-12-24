@@ -24,10 +24,21 @@ New is that a named worker was in a crew that was stopped, with that day's plann
 
 ## Not in this slice
 
-- A worker told not to come, or who arrived and could not start: how to record them waits for the owner (items 38 and 92), and so do the two other payroll kinds of the same decision, which concern temporary unemployment.
+- A worker told not to come, or who arrived and could not start: recorded since the [amendment of 24 December 2026](#amendment-24-december-2026-whole-days-not-worked-as-a-company-choice), as a company choice. The two other payroll kinds of the same decision, which concern temporary unemployment, stay unbuilt.
 - The list for the RVA's monthly notice, and public holidays and rest days inside a period of unemployment, which need those days.
 - Someone told to stay who left on a day the work never resumed is not marked, as everyone then leaves at some point.
 
 ## Consequences
 
 The hours lost follow the recorded time: a correction to a time record changes them until the week is approved. A company that plans without breaks taken off sees slightly more hours than it pays; its payroll office corrects that.
+
+## Amendment, 24 December 2026: whole days not worked, as a company choice
+
+Decided by the project owner on 24 December 2026 as a setting of the company's administrator ([D-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18](../decisions-details.md#d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18)); the design below is accepted by the agent. Migration 0151. Synthetic data only; no legal validation.
+
+- **The setting.** **Weather: told not to come or could not start** under Company choices ([ADR 0045](0045-company-choices.md)), off by default. While it is off, the server refuses a new record or a change (409 `choice-off`) and returns none; what is stored stays, and is still covered by the person's export, erasure and the plan retention.
+- **What is recorded.** On the same **Weather stop** page, also offline, the supervisor or administrator picks what happened: the work had started and was stopped, the crew was told not to come, or the crew arrived and could not start. The last two are a whole day: no time, no resumption, no "stay available". The crew and its planned times are kept as for a stop. A record made by mistake is withdrawn. Never a reason about the person.
+- **One table.** They are rows of `weather_stops` with a `kind`, so access, retention, export, erasure and audit are the same. `stopped_at` holds the start of that local day.
+- **No hours and no payroll line.** The month list shows the day, the site, the weather, the case and the planned times, without hours lost. The payroll week leaves them out: its weather kind is for a day that had started. Whether the day is paid or is temporary unemployment is for payroll; Flie decides neither and sends nothing to the RVA.
+- **Contradictions are shown, not refused.** When time was recorded that day, the site page and the month list say "time was recorded that day, check". A supervisor sees this only for time at that site.
+- **Not built.** Recording a day ahead (the choice covers today and the six days before), the list for the RVA's monthly notice, and a warning when time is approved on such a day.

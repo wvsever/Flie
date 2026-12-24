@@ -27,6 +27,7 @@ test.afterAll(async ({ browser }) => {
         surface: null,
         annexV: null,
         riskActivities: null,
+        riskActivityDays: null,
         workingDays: null,
         peakWorkers: null,
         manDays: null,
@@ -66,6 +67,11 @@ test('the office records the facts, sees the notice days and the coordinator, an
   await expect(card).toContainText('post a copy on site by 10 Jan 2027');
   await expect(card).toContainText('so before 20 Jan 2027');
   await expect(card).toContainText('art. 4decies');
+  // The activity's own days: advised still, with a line on the two readings of art. 45, 1°.
+  await card.getByLabel(/^Planned working days: Risk of burial/).fill('4');
+  await card.getByRole('button', { name: 'Save' }).click();
+  await expect(card.getByText('take 4 working days together')).toBeVisible();
+  await expect(card).toContainText('Send it by 5 Jan 2027');
   // ADR 0046 amendment on annex II: the notice's items for the office to copy.
   await card.getByRole('button', { name: 'Show the data for the prior notice' }).click();
   const annex = card.locator('[data-annex] li');

@@ -270,6 +270,12 @@ interface SupplierInvoiceListing {
                   }
                 </div>
                 <div class="row-actions">
+                  <a
+                    class="btn btn-secondary"
+                    [routerLink]="['/withholding-checks/supplier-invoices', invoice.id, 'order']"
+                    [attr.aria-label]="i18n.t('invoiceOrder.openNamed', { number: invoice.number })"
+                    >{{ i18n.t('invoiceOrder.open') }}</a
+                  >
                   @if (known().has(invoice.companyNumber)) {
                     <button
                       type="button"

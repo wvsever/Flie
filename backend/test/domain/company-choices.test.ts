@@ -45,8 +45,17 @@ describe('company choices', () => {
       accidentYears: 10,
       weatherListActivity: null,
       limosaSeen: false,
+      weatherAbsences: false,
       regionalWalloonSoil: false,
       regionalBrusselsSoil: false,
+      regionalFlemishSoil: false,
+      regionalFlemishCrusher: false,
+      regionalGasProof: false,
+      federalAsbestos: false,
+      federalElectricalCheck: false,
+      regionalBrusselsWaste: false,
+      regionalEnergyPapers: false,
+      chainCheck: false,
     });
   });
 
