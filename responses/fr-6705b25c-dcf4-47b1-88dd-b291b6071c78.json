@@ -1,0 +1,867 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T06:04:11Z",
+  "executorCommit": "517a12c901aaca0a614b516dbf230f13d537505a",
+  "requestCommit": "7c6e80ee1d137bee5c7406c981f2bae32e05ec25",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6192572938,
+   "processPeakRssBytes": 750006272,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6192573081,
+   "waitedChildCpuNanoseconds": 1403638000,
+   "waitedChildPeakRssBytes": 750006272
+  },
+  "runAttempt": "1",
+  "runId": "51523015887",
+  "startedAt": "2026-12-24T06:04:04Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-6705b25c-dcf4-47b1-88dd-b291b6071c78",
+ "requestSha256": "748eeff1e7d70662dc75dc3b416508174e7cf29f4b186a63bc885189c7bb115a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "326d3c500f543be050163cd42f44bfe670999c27f9c12e65137e6387ad23f6c4",
+   "digestVersion": "2",
+   "executorCommit": "517a12c901aaca0a614b516dbf230f13d537505a",
+   "mainCommit": "517a12c901aaca0a614b516dbf230f13d537505a",
+   "propositionDigests": {
+    "lk-04d5daca-752d-4658-b269-b0ad20372bf1": "35eb4d342bab75820e1a561dd9081c9c1d38c0608ca6c4d7f0045a8a37a75f93",
+    "lk-073f965b-5781-45e3-93d2-c8779cd1e480": "84c4e1161e246461920c33664959358e72bb7b1080467758952c692c66bcee26",
+    "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6": "0b512b35d3e345f5b618e77e5385aeb43ce82d05e4ceb8882ef663d89638f533",
+    "lk-183630c5-a94a-4d04-82ee-8005ba758735": "d1c78d04e9b024463f160a8eb8ca496cedb834d538212b028582ee053a950b77",
+    "lk-1d190250-d87d-41f2-bc63-dd76a56889ab": "535e1eeee3b60e2aae7c0f28ae8a4d9548a722ac346feeb5d2e0c585bacbcbaf",
+    "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b": "6a6c33cc3608ec0e36134708a1c05c90c68134c152603d2cbc37c88969aeea7a",
+    "lk-a1fc1102-0bd8-4331-b9d9-ad401c5bdcdc": "b5d66f6ef63f2374234765abf8c5dd29cb1b6a451cf3ee5e94f834d1935a1082",
+    "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702": "54b77efaf8d990f917d051538c303966bf874c9525c084d9ca654d10cefb3906",
+    "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221": "dac614b384ce7f58e83e02e43c78faedc3b125c540e0ab106adf2ed8dfb0a97b",
+    "lk-dd912544-4523-442d-9b18-113d7a7dc9ae": "7c4ed4a9337f9649642887c32b8608631c9a3ef9d3b61ab73b5b1b5378418a86",
+    "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d": "41823f203054c97e152251d284869ef26226aba2e0870e5998ea6545901da9e6",
+    "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68": "a25a8b43c720b03de84776e86dec31d00872c53c39d873d2245728a206e9f93f",
+    "lk-f36d7316-5635-453d-9749-0356eb219ef4": "5bf987187189ea28f2a6779209a6add2710e83dccec0982f5377625711ff0538",
+    "lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9": "083d607e639cd44d37c8832b7d33fd4d588e91e6b98e26cbd1331973309ea90f",
+    "lk-f94e7944-3321-47e6-a512-33a32ec248c6": "42f20249e29584414308e857346869e6e6ecabe4bc17baf66123267d1c59dfd8"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "d7fd79db5b219ec825b026792df160562cfea83b8186df91ec0e4d90d6b76a2b",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "e92812142b10a932e4f15e7b7c17f15524dfa16b48ed02f4a3d7ed2cfd291273"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "6643cdd152420e1001df66ca30f1d27156c29f769ca299ad8ee1ec0a4b40d25e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6643cdd15242; this record has 0b512b35d3e3",
+      "propositionId": "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0b512b35d3e345f5b618e77e5385aeb43ce82d05e4ceb8882ef663d89638f533",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b078f69a9b0a86064b2ad01e",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c77c4476f52f0d834ba95b4f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c77c4476f52f0d834ba95b4f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6",
+    "valid": true
+   },
+   {
+    "currentDigest": "e9a7781462447fa5776f657225a34658f6f0a9e8a7a6b3e110db2baf80cce516",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e9a778146244; this record has 535e1eeee3b6",
+      "propositionId": "lk-1d190250-d87d-41f2-bc63-dd76a56889ab",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "535e1eeee3b60e2aae7c0f28ae8a4d9548a722ac346feeb5d2e0c585bacbcbaf",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-87a61582ff0d70f3d32f8146",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6c0735a29dc751647be276d3",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1d190250-d87d-41f2-bc63-dd76a56889ab",
+    "valid": true
+   },
+   {
+    "currentDigest": "26a9b650173292eb045f9b75ed5f3331e6bad7f8b442548663e752c2a0beeabc",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 26a9b6501732; this record has 6a6c33cc3608",
+      "propositionId": "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6a6c33cc3608ec0e36134708a1c05c90c68134c152603d2cbc37c88969aeea7a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b37bdc293b80726901d7c6b1",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b37bdc293b80726901d7c6b1",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-387b9ebd7903c0e80a923e3c",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ded2717da3a1b1fafbbc20d8",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+    "valid": true
+   },
+   {
+    "currentDigest": "19aba6c249ddd7a5b029c9b0aaedbaa37017941ae951900ba0e36fe496b7e3ac",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 19aba6c249dd; this record has 54b77efaf8d9",
+      "propositionId": "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "54b77efaf8d990f917d051538c303966bf874c9525c084d9ca654d10cefb3906",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bed2f363944e846b4ecfbc8a",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-bed2f363944e846b4ecfbc8a",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bed2f363944e846b4ecfbc8a",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9bc0fa972af22bb19bf47fe9",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a5e71f17c2bd4711e17ca7df",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+    "valid": true
+   },
+   {
+    "currentDigest": "4d9aa926b99c7ba63c0abaf886a7b4a75134cc9185a1bc2a9460bbbc55569ed4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4d9aa926b99c; this record has dac614b384ce",
+      "propositionId": "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "dac614b384ce7f58e83e02e43c78faedc3b125c540e0ab106adf2ed8dfb0a97b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-448c1c6dad2be2996dd6d4f4",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-448c1c6dad2be2996dd6d4f4",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d2be7ab781e3bf58f7df885b",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d2be7ab781e3bf58f7df885b",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d2be7ab781e3bf58f7df885b",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-11224b53ca19b8f5a4ab517b",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+    "valid": true
+   },
+   {
+    "currentDigest": "f1275d2826e9c7c5e3e6d49ba499e56bf7e4886381785366fea5b498e1f38d20",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f1275d2826e9; this record has 7c4ed4a9337f",
+      "propositionId": "lk-dd912544-4523-442d-9b18-113d7a7dc9ae",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7c4ed4a9337f9649642887c32b8608631c9a3ef9d3b61ab73b5b1b5378418a86",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-32bfbfff4557861f8d6d586f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-88201575c1ae0024afe49f5f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-88201575c1ae0024afe49f5f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-88201575c1ae0024afe49f5f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2e1f711b40e59eed1b028c39",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e8a02fb793e424093205045d",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e8a02fb793e424093205045d",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e8a02fb793e424093205045d",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dd912544-4523-442d-9b18-113d7a7dc9ae",
+    "valid": true
+   },
+   {
+    "currentDigest": "9710340f79d8f21f3e619384f26c93360637e1882ab4c2ce07d0c2100c807604",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9710340f79d8; this record has 41823f203054",
+      "propositionId": "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "41823f203054c97e152251d284869ef26226aba2e0870e5998ea6545901da9e6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0ec7cd47883800fdc3d6590",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-28039aa2de438ee5a6885df8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e0ec7cd47883800fdc3d6590",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-28039aa2de438ee5a6885df8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-28039aa2de438ee5a6885df8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-28039aa2de438ee5a6885df8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-28039aa2de438ee5a6885df8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-28039aa2de438ee5a6885df8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d",
+    "valid": true
+   },
+   {
+    "currentDigest": "4a7286974c4919d35446ac173d386947bec0da0a5d897d13b79641e7835d9533",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4a7286974c49; this record has a25a8b43c720",
+      "propositionId": "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a25a8b43c720b03de84776e86dec31d00872c53c39d873d2245728a206e9f93f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e0ae1eb4b1aa82a148163679",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+    "valid": true
+   },
+   {
+    "currentDigest": "14c47302e0ae5e495e3e3873c8eacd64691b2a136822ede4ce994096fe25392b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 14c47302e0ae; this record has 5bf987187189",
+      "propositionId": "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5bf987187189ea28f2a6779209a6add2710e83dccec0982f5377625711ff0538",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a301c20102e6ea7068ee8858",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a301c20102e6ea7068ee8858",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c63309678f8ba7539302fb9f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c63309678f8ba7539302fb9f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c63309678f8ba7539302fb9f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+    "valid": true
+   },
+   {
+    "currentDigest": "6dcefb446ec2527883dc6acb63cf8a8c7045314b776a6592f1a4d213d0db760c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6dcefb446ec2; this record has 083d607e639c",
+      "propositionId": "lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "083d607e639cd44d37c8832b7d33fd4d588e91e6b98e26cbd1331973309ea90f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-62f487df23fefa1bfcb408c2",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-62f487df23fefa1bfcb408c2",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7ef260ef3c287ae5df51e714",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "35eb4d342bab75820e1a561dd9081c9c1d38c0608ca6c4d7f0045a8a37a75f93",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7ef260ef3c287ae5df51e714",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-04d5daca-752d-4658-b269-b0ad20372bf1",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "84c4e1161e246461920c33664959358e72bb7b1080467758952c692c66bcee26",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6d7c6a72b01f5aaf54291b50",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-62f487df23fefa1bfcb408c2",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-073f965b-5781-45e3-93d2-c8779cd1e480",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "d1c78d04e9b024463f160a8eb8ca496cedb834d538212b028582ee053a950b77",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-62f487df23fefa1bfcb408c2",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-183630c5-a94a-4d04-82ee-8005ba758735",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b5d66f6ef63f2374234765abf8c5dd29cb1b6a451cf3ee5e94f834d1935a1082",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c77c4476f52f0d834ba95b4f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c77c4476f52f0d834ba95b4f",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a1fc1102-0bd8-4331-b9d9-ad401c5bdcdc",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "42f20249e29584414308e857346869e6e6ecabe4bc17baf66123267d1c59dfd8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b078f69a9b0a86064b2ad01e",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c6097faa1dd6e359e517adcf",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ded2717da3a1b1fafbbc20d8",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f94e7944-3321-47e6-a512-33a32ec248c6",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 10
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 10,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 15,
+   "valid": 15
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
