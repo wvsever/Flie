@@ -1,0 +1,170 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T09:32:11Z",
+  "executorCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "requestCommit": "d763fbfb5b3b34b4b5e6633f28ebf36ef9b99a12",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1107556279,
+   "processPeakRssBytes": 772382720,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1107556714,
+   "waitedChildCpuNanoseconds": 1437731000,
+   "waitedChildPeakRssBytes": 772382720
+  },
+  "runAttempt": "1",
+  "runId": "51556086320",
+  "startedAt": "2026-12-24T09:32:07Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-cf37f235-bf7e-4892-9ad1-7dfd6c60a63b",
+ "requestSha256": "659fe5304ee0e641ada1c27579e56e3b7c913215526807bca70e09054592d7d5",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "cc244c4e9008456ec3e8819acb78f78bd217ee5fd8454224e2adc99d5bb38f5f",
+   "digestVersion": "2",
+   "executorCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+   "mainCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+   "propositionDigests": {
+    "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a": "4f60844143c70d91c5b97002e817dfa2f4e3093f4e208ed26cacb59033a52fea"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "b73b9cae97e7b5032d5d037202203b781fab2aa1427eef4018058cf6380017d1",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f8900ff3fb65; this record has 4f60844143c7",
+      "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4f60844143c70d91c5b97002e817dfa2f4e3093f4e208ed26cacb59033a52fea",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eb69082d36445aea0e4ce2b4",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eb69082d36445aea0e4ce2b4",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b2a0d728185997bdc4c7849b",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f22e114e9d0406cf288d5889",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-561f9b96c573e3e4a23b3038",
+      "sourceId": "limosa-royal-decree-2007-03-20-gazette-extract",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-561f9b96c573e3e4a23b3038",
+      "sourceId": "limosa-royal-decree-2007-03-20-gazette-extract",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e4ead5edf3c99c17471ce635",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d5daa6f2190e0069043f05e0",
+      "sourceId": "limosa-trainees-act-2013-11-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bbd8cffdf2a533225d752d53",
+      "sourceId": "limosa-trainees-act-2013-11-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-561f9b96c573e3e4a23b3038",
+      "sourceId": "limosa-royal-decree-2007-03-20-gazette-extract",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-561f9b96c573e3e4a23b3038",
+      "sourceId": "limosa-royal-decree-2007-03-20-gazette-extract",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0e17b2c9ed7fbd1179dac911",
+      "sourceId": "limosa-royal-decree-2007-03-20-gazette-extract",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b2a0d728185997bdc4c7849b",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b2a0d728185997bdc4c7849b",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
