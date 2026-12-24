@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9058a7543b961aa025c7d59e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "533b3c5160d16ac16b75b8879f9dfbca28cf783f",
+  "startedAt": "2026-12-24T09:25:00Z",
+  "completedAt": "2026-12-24T12:37:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "sourceSha256": "c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ],
+  "assigned": [
+    "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+    "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+    "lk-85725166-d918-4cf5-b130-1879661daa97",
+    "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+    "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+    "lk-c22859ae-a81d-499a-98d7-278a0f046960"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+      "inputSha256": "1c5380e9d22e8b3ee4898b3c4b3540b6a5e8123d08cb75bf699e5e55ba064c57",
+      "outputSha256": "01c3683db27c3bb00cbcdc47b513aa6acc9256738fa7b41105fccf4b600c0654",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e8"],
+          "explanation": "Art. 6.4.1/6, § 5, of the Energy Decision (version of 1 July 2025 to 31 December 2026) says that the premiums of arts. 6.4.1/1 to 6.4.1/5/2, § 1, can be applied for only after the final invoice for the work has been drawn up. The record neither states this condition nor says that it left it out. It decides whether an application can still be made before 1 January 2027, the cut-off the record does give.",
+          "proposedCorrection": "Add the condition with a quotation from p-2a1acc49ff737f3dd350cc60, and link it to the cut-off date in the timing entry.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "The final invoice condition is quoted and linked to the cut-off date. The rule on proving the age of the building is added.",
+          "resolutionEvidence": ["e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "How the age of the building is shown, and that the older date counts in a dispute, is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the proof rule for the 15-year condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The final invoice condition is quoted and linked to the cut-off date. The rule on proving the age of the building is added.",
+          "resolutionEvidence": ["e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ce5dd2390983c235d4ca200",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+      "inputSha256": "1fd006e70e1f6b913f324c4c0a8042db82abe56c7895cbbe4dc2e2878f306359",
+      "outputSha256": "21c7a4ef10968e013e65214d918f69f6504e1e5917d18b7c113c04c13b73c631",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "evidenceIds": ["e7"],
+          "explanation": "Art. 2 of the decree treats other persons as workers: those who work under another person's authority without an employment contract, those subject to employee social security without such authority, apprentices, and the persons of art. 1/1 of the Act of 10 April 1971 and art. 1ter of the Act of 3 July 1967. Those who employ them count as employers. The record is about the scope of the decree, but it describes only employers and employees and does not say that art. 2 is left out. A reader would wrongly conclude that no Dimona is due for these persons.",
+          "proposedCorrection": "Add art. 2 with quotations from p-f96bb6e19d102acafe9002eb, or put it in a linked record and name it here as not covered; adapt the title, which now names only arts. 1 and 3.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "Art. 2 is quoted; the persons treated as employees and employers are stated and the title names arts. 1 to 3.",
+          "resolutionEvidence": ["e18", "e19", "e20", "e21", "e22"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 2 treats several groups as employees or employers, such as persons who work under authority without an employment contract, and apprentices. The record does not mention this extension.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the extension of art. 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 2 is quoted; the persons treated as employees and employers are stated and the title names arts. 1 to 3.",
+          "resolutionEvidence": ["e18", "e19", "e20", "e21", "e22"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f96bb6e19d102acafe9002eb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+      "inputSha256": "a6426fc8d735b0e6988e6d9bc763ede81d1f3564fb8076fa0e51306afb1eec62",
+      "outputSha256": "b08a063e4f7a532fa29cf64ba3b9de2266fbcbbf3240f6edcf957d7187125955",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5, second paragraph of the archived Flemish decree of 7 December 2018 says that the employer needs no work permit where the third-country national has an authorisation to work of indefinite duration (\"is geen arbeidsvergunning vereist voor de werkgever\", passage p-96e6aad92c96d0198f0095d5). The record lists the exceptions but not this one, so an employer would wrongly conclude that a permit is needed.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote art. 5, second paragraph and add it as an exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5, second paragraph, of the decree of 7 December 2018 is quoted and added as an exception.",
+          "resolutionEvidence": ["e11", "e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 3 of the same decree says that for longer stays the permit and the card are contained in the combined permit. The record says only that longer employment is not covered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add art. 3 as the link to longer employment.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 3 of the decree is quoted and links the permit and the card to the combined permit for longer work.",
+          "resolutionEvidence": ["e11", "e12", "e13"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The Justel note on the federal repeal of the Act from 24 December 2018, except for au pairs, is not mentioned, although it bears on the basis of the Flemish variant.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the note and what is unknown about it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The Justel note on the repeal is quoted; its effect on the Flemish variant is stated as UNKNOWN because the repealing Act was not read.",
+          "resolutionEvidence": ["e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96e6aad92c96d0198f0095d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-646a3be8246e447e1298a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+      "inputSha256": "f501d48a6136bcb07b9016d2f4718e30d1bb99a8fb1262b70707d86595eef5ab",
+      "outputSha256": "17d583629e4e1e24ae32e3bfe7c73bc06105bdd1e9f2c3f500884e4bb43443fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 6.4.1/6, § 5 limits both each individual premium and the sum of the premiums paid to the total invoice amount excluding VAT (\"Elke individuele premie en de som van de uitbetaalde premies\"). The title, the quantity and the shortened quotation e3 state only the limit on one premium. A reader would conclude that several premiums together may exceed the invoice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Quote the whole sentence including its subject, and state that neither one premium nor the sum of the premiums paid may exceed the invoice amount excluding VAT, with the articles the sentence lists. Adapt the title.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The whole sentence is quoted, and the title and the quantity now state that the cap covers one premium and the sum of the premiums paid.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+      "inputSha256": "37c3d74b5328391dfb4d85c127cb92583d4aa4d6997efdaefb3c980c51a9b545",
+      "outputSha256": "5254dd75ea1fd03268b4394633dd061d5b92bdcac17edc0e0641dde06bf74d65",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e3", "e5"],
+          "explanation": "The archived consolidation carries a publisher's note that the Act was repealed from 24 December 2018 except for young au pairs, for whom arts. 4, §§ 1 and 2, 5, 8, 9, 10, 11 and 13 stay applicable. The exceptions of this record rest on art. 6 (with art. 4, §§ 3 and 4) and art. 7, which are not on that list and have no Flemish variant. The record presents them as current and mentions neither the repeal nor that its effect in Flanders is unsettled. lk-f83b6408 does state it for the same Act.",
+          "proposedCorrection": "State the repeal note (p-3a08cf6df33510f06aa11d66), set out what it means for arts. 5, 6 and 7 in Flanders and keep the reach UNKNOWN if the sources do not settle it.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "The repeal note is quoted and its consequence for arts. 5, 6 and 7 is set out; its reach in Flanders is stated as UNKNOWN.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e3"],
+          "explanation": "The limitation says that no provision on provisional work permits was found in the Flemish decree of 7 December 2018. Its art. 85 has a transitional one: the competent authority issues such a permit under the second paragraph, 3°, until the cooperation agreement of 6 December 2018 entered into force.",
+          "proposedCorrection": "Correct the limitation and cite p-6b3554452f87b1d10e6c4af1.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "The limitation is corrected and the transitional rule of art. 85 is quoted.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e7"],
+          "explanation": "Two rules of the Flemish decree are not stated: for work of more than ninety days the work card is contained in the combined permit or another residence title (art. 3), and some persons are admitted to work by law (art. 16).",
+          "proposedCorrection": "Add both rules or name them as not covered.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Art. 3 of the decree is added as a condition, the exemption for persons admitted by law as an exception, and the maximum of three months for a joint permit is stated.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says that no provision on provisional work permits was found in the archived Flemish decree. Art. 85 of that decree does have one, as a transitional rule until the implementing cooperation agreement of 6 December 2018 took effect. Whether such permits are still issued can stay UNKNOWN.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite the transitional rule of art. 85 and correct the sentence.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The limitation is corrected and the transitional rule of art. 85 is quoted.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "A joint work permit may not exceed three months (art. 4, § 3 of the Act). This is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the maximum duration.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 3 of the decree is added as a condition, the exemption for persons admitted by law as an exception, and the maximum of three months for a joint permit is stated.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3554452f87b1d10e6c4af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-646a3be8246e447e1298a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbed6e0233fbbd314169feed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6046419608ca4a7175ee8239",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+      "inputSha256": "dc5112d8ae8d71a8201a8e5799fd5de8382ce8bf05a9f20f240f9ddf02443fad",
+      "outputSha256": "5e1b7ef7d4f06d5571cf1994a87f75419ed3ae17d08305b8470b617e7d0437ec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition on the regular labour circuits is stated without a region, but it comes from the Walloon version only. In the federal base text, which the record itself treats as the rule for Brussels, the condition also covers item 1 (activities for natural persons): \"De activiteiten bedoeld in het eerste lid 1, 3° en 4°\". The archived version for the German-speaking Community no longer has the paragraph. The record says that items 1° to 5° read the same in the base text, so the reader will also take the condition to be the same.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Limit the condition to the Walloon Region. Add the base text wording, with item 1, and say that the paragraph was deleted in the version for the German-speaking Community.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The condition is limited to the Walloon Region; the base text wording, which also covers item 1, and the deletion for the German-speaking Community are quoted separately.",
+          "resolutionEvidence": ["e20", "e21", "e22", "e23"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The version for the German-speaking Community lists other activities, among them small maintenance and repair work at the home of the user, and has no city-watch item. The record does not mention these differences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the differences or limit the statement to the Walloon and base texts.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The differences in the list for the German-speaking Community are stated and quoted.",
+          "resolutionEvidence": ["e20", "e21", "e22", "e23"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c0b92def43f006596ace872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cec444a09157796a2c4b234",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b601f9541df3cbfb722e0b31",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-f3f9935e-af2c-46a9-a53c-913d7d1f4937",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-bf1e3b88-3f44-4d69-b1b9-022183aa9b36",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}
