@@ -1,0 +1,658 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a3e832f6bd45509df9e81ed2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:56:25Z",
+  "completedAt": "2026-12-23T20:03:09Z",
+  "assigned": [
+    "lk-05958d50-a124-4502-a274-812a6716cd4c",
+    "lk-066c797f-b3a8-4191-98f5-20db1a5a77a1",
+    "lk-1f1e515b-dc76-407a-9758-62b3e375cf47",
+    "lk-21e600f4-8555-4b25-b593-7dc30712ca3a",
+    "lk-47bf749a-49b6-4c09-8f06-f17ebaf9013b",
+    "lk-52495d4d-b9db-4f9c-bd54-aa40debd297c",
+    "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+    "lk-ae39479f-c452-4f12-aaac-051af9a4e1cf",
+    "lk-b3886c9d-e8ae-4823-b619-c427d6c15873",
+    "lk-d4da926b-a5be-4480-bd88-693b88f7b245",
+    "lk-e8b2b658-d673-4602-a78f-e30df5ae7e6b",
+    "lk-e963c2fa-5587-4ba4-b16a-d2f8170b0c7a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05958d50-a124-4502-a274-812a6716cd4c",
+      "inputSha256": "d2d585224b8f471993ad422a13eee80f9df4b820ee94f6334b1ea6d172640a8c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e2"],
+          "resolution": "OPEN",
+          "explanation": "'met inbegrip van de vervanging ervan' follows 'bestaande verlichtingspalen' and is most naturally read as replacing the poles, but 'ervan' could also refer to the installations. The record states the pole reading as the text.",
+          "proposedCorrection": "Keep the pole reading but add a limitation that it is a reading of 'ervan' and that the text could also refer to replacing the installations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations.",
+        "VLAREM II radiation standards and any operating environmental permit for transmitting antennas: not read (outside the urban-development exemption stated)."
+      ],
+      "attestation": {
+        "propositionSha256": "d2d585224b8f471993ad422a13eee80f9df4b820ee94f6334b1ea6d172640a8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Art. 12.1, 6° checked against the Justel text and the Codex version of art. 12.1 from 22 November 2018 (no later version). Single item, condition and 5 m limit correct. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-066c797f-b3a8-4191-98f5-20db1a5a77a1",
+      "inputSha256": "8dc4bfaa5ef2b1833c1cbf55edf4c3c23ebb76e8652e2cc5521191bc6da681ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241d78e420519f38a6642a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbd7e860d2a5a3d63def2606",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations."
+      ],
+      "attestation": {
+        "propositionSha256": "8dc4bfaa5ef2b1833c1cbf55edf4c3c23ebb76e8652e2cc5521191bc6da681ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Art. 2.1, 8° and art. 2.2, 1°, 2°, 3°, 5° checked against Justel and Codex (art. 2.1 version 5 September 2026, art. 2.2 version 1 March 2026) and art. 2, 5°, of BVR 6 February 2026. Definition art. 1.1, 6° correct; 8°/1 carve-out correct; VCRO art. 1.1.2, 10° lists parkgebieden. No duplicate."
+    },
+    {
+      "propositionId": "lk-1f1e515b-dc76-407a-9758-62b3e375cf47",
+      "inputSha256": "542e7f59555b11d174953dc1851e0175d69d941b9ea0c3e254ac6e03d3fea7b7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "explanation": "The record joins two distinct exemptions of art. 12.1: item 4° (installation on a permitted pylon or mast, no height increase) and item 5° (installation on an existing permitted high-voltage pylon, height increase of at most 5 m, technical installation underground or adjoining, at most 30 m³ per operator). They concern different supports with different conditions and limits, and each item was amended separately by BVR 28 September 2018 (footnote [3]: words deleted in 4°, volume limit added in 5°); the record gives no reason for not splitting.",
+          "proposedCorrection": "Split into one record for art. 12.1, 4° and one for art. 12.1, 5°, each with its own quantities and the 2018 amendment footnote; keep this record as SPLIT."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations.",
+        "VLAREM II radiation standards and any operating environmental permit for transmitting antennas: not read (outside the urban-development exemption stated)."
+      ],
+      "attestation": {
+        "propositionSha256": "542e7f59555b11d174953dc1851e0175d69d941b9ea0c3e254ac6e03d3fea7b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Quotations of items 4° and 5° are correct and in force (Codex art. 12.1 from 22 November 2018), but the record is compound."
+    },
+    {
+      "propositionId": "lk-21e600f4-8555-4b25-b593-7dc30712ca3a",
+      "inputSha256": "926687a0c9f7ad61518d5041bc510e7d480c6fe38b1523079770309221c28409",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e3", "e5", "e6"],
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "explanation": "The record joins three distinct exemptions of art. 2.1: item 5° (fences up to 2 m in side and rear garden), item 6° (gates and open fences up to 2 m, anywhere; wording replaced in 2016, footnote [2]) and item 7° (closed fences up to 1 m in the front garden). They have different locations, heights and object definitions, item 6° was amended separately, and art. 2.2, 1° (30 m radius) applies to item 5° only, so the conditions already differ by item. The record gives no reason for not splitting and calls itself an atomic successor.",
+          "proposedCorrection": "Split into three records (art. 2.1, 5°; 6° with the art. 1.1, 8° definition of open fence; 7°), each with the art. 2.2 conditions that actually apply to it; keep this record as SPLIT."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e3"],
+          "resolution": "OPEN",
+          "explanation": "Art. 2.2, 1° read 'artikel 2.1, 1° tot 5°' until the decree of 6 February 2026 (art. 3, 1°) changed it to '1° tot en met 5°' from 1 March 2026 (footnote [5] in the quoted text). The explicit inclusion of item 5° in the 30 m radius therefore dates from 1 March 2026; the record states it without that date.",
+          "proposedCorrection": "In the successor for item 5°, note that the wording 'tot en met 5°' applies from 1 March 2026 (art. 3, 1°, BVR 6 February 2026) and do not state the earlier position as settled."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations."
+      ],
+      "attestation": {
+        "propositionSha256": "926687a0c9f7ad61518d5041bc510e7d480c6fe38b1523079770309221c28409",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Wording of items 5° to 7° and the art. 1.1, 8° definition are correct; the radius applies to item 5° only; compound record."
+    },
+    {
+      "propositionId": "lk-47bf749a-49b6-4c09-8f06-f17ebaf9013b",
+      "inputSha256": "771932608e4aaa455ddad75d44ebd2b2bdcf97763c44cc3ca234ba8f9d9fd013",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations."
+      ],
+      "attestation": {
+        "propositionSha256": "771932608e4aaa455ddad75d44ebd2b2bdcf97763c44cc3ca234ba8f9d9fd013",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Art. 2.1, 9° (as amended 1 March 2026, reference to art. 12/1.3) and art. 2.2 checked; art. 2.2, 5° correctly not applied (it lists 8°, 11°, 12°, 13°). Baangracht definition art. 1.1, 3°/0 correct. No duplicate."
+    },
+    {
+      "propositionId": "lk-52495d4d-b9db-4f9c-bd54-aa40debd297c",
+      "inputSha256": "0092672fb1a36f80fb559580daedf1ea591b8a256242d3ff885e38669e21b588",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "explanation": "The record joins two distinct exemptions of art. 12.1: item 1° (complete installation inside existing buildings or constructions, original 2010 wording, optionally behind radio-transparent look-alike materials) and item 2° (installation on the outside, colour condition and no protrusion above the building, wording replaced by BVR 15 July 2016, footnote [1], in force 29 September 2016). They have different triggers and conditions and were amended independently; the record gives no reason for not splitting and calls itself an atomic successor.",
+          "proposedCorrection": "Split into one record for art. 12.1, 1° and one for art. 12.1, 2° (each SPLIT_FROM lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6 or from this record), each with its own conditions and amendment footnote; keep this record as SPLIT."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations.",
+        "VLAREM II radiation standards and any operating environmental permit for transmitting antennas: not read (outside the urban-development exemption stated)."
+      ],
+      "attestation": {
+        "propositionSha256": "0092672fb1a36f80fb559580daedf1ea591b8a256242d3ff885e38669e21b588",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Quotations of items 1° and 2° are correct and in force, but the record is compound."
+    },
+    {
+      "propositionId": "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+      "inputSha256": "f91a2054bbd229ac1a6162bb7646daae936448e45b895535ca3426dd17c8edd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e2"],
+          "resolution": "OPEN",
+          "explanation": "The title translates 'tot op 3 meter / 1 meter van de perceelsgrenzen' as 'up to 3 m / 1 m from the plot boundaries', which can be misread as 'within 3 m'; the conditions correctly say 'at least'.",
+          "proposedCorrection": "Use 'at least 3 m (side garden) or 1 m (rear garden) from the plot boundaries' in the title as in the conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbd7e860d2a5a3d63def2606",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations."
+      ],
+      "attestation": {
+        "propositionSha256": "f91a2054bbd229ac1a6162bb7646daae936448e45b895535ca3426dd17c8edd4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Art. 2.1, 11° and art. 2.2, 1°, 2°, 3°, 5° checked against Justel and Codex; 40 m² per goed with art. 1.1, 4° definition, 3.5 m height and rainwater condition correct. No duplicate."
+    },
+    {
+      "propositionId": "lk-ae39479f-c452-4f12-aaac-051af9a4e1cf",
+      "inputSha256": "c0db890c207bbe67df5280bf133e2453f64ebaa5b776c890f7a95af20521e265",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations.",
+        "VLAREM II radiation standards and any operating environmental permit for transmitting antennas: not read (outside the urban-development exemption stated)."
+      ],
+      "attestation": {
+        "propositionSha256": "c0db890c207bbe67df5280bf133e2453f64ebaa5b776c890f7a95af20521e265",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Art. 12.1, 7° checked; no size limit in the text. No duplicate."
+    },
+    {
+      "propositionId": "lk-b3886c9d-e8ae-4823-b619-c427d6c15873",
+      "inputSha256": "a4de1c6c3aeb0ba7af1f5efa6fc36d4411c1f1b9af466f14b70099ded4e97900",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations.",
+        "VLAREM II radiation standards and any operating environmental permit for transmitting antennas: not read (outside the urban-development exemption stated)."
+      ],
+      "attestation": {
+        "propositionSha256": "a4de1c6c3aeb0ba7af1f5efa6fc36d4411c1f1b9af466f14b70099ded4e97900",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Art. 12.1, 8° checked; volume tiers correct and the exact-35 m gap is properly left open. No duplicate."
+    },
+    {
+      "propositionId": "lk-d4da926b-a5be-4480-bd88-693b88f7b245",
+      "inputSha256": "b24b94b1616f4bcd67d5e2946033eea44d00b724feb09b305ac03471d895ab77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations.",
+        "VLAREM II radiation standards and any operating environmental permit for transmitting antennas: not read (outside the urban-development exemption stated)."
+      ],
+      "attestation": {
+        "propositionSha256": "b24b94b1616f4bcd67d5e2946033eea44d00b724feb09b305ac03471d895ab77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Art. 12.1, 3° and the art. 1.1, 5° definition (wording 'bedrijvigheid' from 1 March 2026) checked. No duplicate."
+    },
+    {
+      "propositionId": "lk-e8b2b658-d673-4602-a78f-e30df5ae7e6b",
+      "inputSha256": "cc2bccde421899b69f33f5e7435e938973ef80e19b607a99f91390dd248f365d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations.",
+        "VLAREM II radiation standards and any operating environmental permit for transmitting antennas: not read (outside the urban-development exemption stated)."
+      ],
+      "attestation": {
+        "propositionSha256": "cc2bccde421899b69f33f5e7435e938973ef80e19b607a99f91390dd248f365d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Art. 12.1, 9° (inserted 2018) checked; 30 m³ per operator and 5 m height correct. No duplicate."
+    },
+    {
+      "propositionId": "lk-e963c2fa-5587-4ba4-b16a-d2f8170b0c7a",
+      "inputSha256": "495fe0f8af6f5d6804715c6380acc28f734ac706faef76477a456c1584e3a504",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment of the permit-free acts decree published after the archived Justel consolidation (text updates to 26 November 2026) and the archived Codex Vlaanderen snapshot: not archived, so currency on 23 December 2026 rests on those consolidations."
+      ],
+      "attestation": {
+        "propositionSha256": "495fe0f8af6f5d6804715c6380acc28f734ac706faef76477a456c1584e3a504",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish exemptions from the environmental permit for urban-development acts cover building and installation works that a Belgian construction company may carry out in the Flemish Region (BE-VLG only).",
+        "blind": true
+      },
+      "notes": "Art. 2.1, 10° checked; art. 2.2, 1° and 5° correctly not applied; 2° and 3° apply. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW of the art. 2.1 and art. 12.1 successors against the archived Justel consolidation, the Codex Vlaanderen article versions, BVR 6 February 2026 and BVR 10 July 2026 (which amends only art. 2.1, 2° and 4°). Limitations of the records mention earlier reviews of the predecessor records; no review of these digests was seen.",
+  "sourceSnapshot": [
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    }
+  ]
+}
