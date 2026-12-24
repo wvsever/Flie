@@ -1,0 +1,1454 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T13:24:41Z",
+  "executorCommit": "50c1c711fba127848c9c63296472d5d099a4ad16",
+  "requestCommit": "a028dd445373ac8e21e8e9243ba42e99abd29cd0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 616315177,
+   "processPeakRssBytes": 881790976,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 616315167,
+   "waitedChildCpuNanoseconds": 3948000,
+   "waitedChildPeakRssBytes": 881790976
+  },
+  "runAttempt": "1",
+  "runId": "51593985885",
+  "startedAt": "2026-12-24T13:24:41Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-8157e066-3d5e-44a1-a050-72d153e44899",
+ "requestSha256": "08414af61ad875db98aa774ab80035dc6895a579c7fb286c5c6d8e31064e2982",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "bcbf72062cbec1ca693bf534ac9907a32649d3dedb941f321d0ad647100d2a0f",
+   "digestVersion": "2",
+   "executorCommit": "50c1c711fba127848c9c63296472d5d099a4ad16",
+   "mainCommit": "50c1c711fba127848c9c63296472d5d099a4ad16",
+   "propositionDigests": {
+    "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd": "95b34e893917bfd3e0a1eaf3e7ea588b1f10286a2c074c3d2b1f6a8b7fbbe184",
+    "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c": "dc0d976590d00abf926fe280a29282355753a3a5aa55a9e4b641e167f62751e7",
+    "lk-28388bba-2953-4dc7-b656-8c16251850da": "2329cc86f6f34b8cf83193f180bd476cd67510007fe8459c59a62b5ee10e08a2",
+    "lk-306fd548-f8eb-45cf-b1f5-a1d56cb071d9": "f29cf8ffa6ad7ca4e1794963b85ca7fe132264aa3784c0a6492394b5d6abb59c",
+    "lk-3d25d48a-318e-47d3-a89c-49d79960ad74": "bbb57ddec829d466ea4c4085871b6e17ec0caac9985324a83fb8ae42c9798444",
+    "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1": "b13590dfe6619c4d34536e20155f39f1b5f02652cc545cebc912e85986670dd9",
+    "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21": "0bca76a224244ceca764cb362f9a301fa917bf7f75b452a5a55765e6c2478a30",
+    "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46": "758e22babc2042bac0f091d5ee23d9ea3c58a5b606c219a5d77b8367cfa1bc24",
+    "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11": "f717160c6353956c064a1fdcbc673978b5b12e85c2fe14f28490191ef935200d",
+    "lk-644cebcc-c752-4eec-85fc-0829830115bf": "ab213b2155ff083843be494dc07f5fde3ae3c445b090a4a6b30cc24d7c767ec9",
+    "lk-82927d0a-2ed0-4066-bb89-6bd1e38ea341": "658e6504c55f1130a64d42dfb98d4f60df3faef6ce08d71f95644e199437d787",
+    "lk-d1c20cca-d45d-4cc8-b033-70ddff1205a8": "29baf4238c05b8477ddc3633cf0f1a0c2f37907dc63c5a6e8b21bbe7f9d7eaac",
+    "lk-f2df1028-b27a-4171-8901-11cc1b9ebbc1": "0d9dcd301c9432f9a2fa97393133fbf08b0fd4befab3e82f072a9b6bb24f289d"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "030e8a6106d111d3b45f8f0c31ac35a7d11dfd026d7d9c3d16bab233239c7e23",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "fba141dee7d836f34b7eb49dccea35709e162af3ebbfccf345306cec5ba30f32",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fba141dee7d8; this record has 95b34e893917",
+      "propositionId": "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "95b34e893917bfd3e0a1eaf3e7ea588b1f10286a2c074c3d2b1f6a8b7fbbe184",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-da70ac94711832271e868e02",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c26f44fcd0365f84ef34456b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-da70ac94711832271e868e02",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-15d3b25029a75c6db3342d78",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-15d3b25029a75c6db3342d78",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-15d3b25029a75c6db3342d78",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-15d3b25029a75c6db3342d78",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-15d3b25029a75c6db3342d78",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-9ca93f640e61b6bc56d8c66e",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-9ca93f640e61b6bc56d8c66e",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-15d3b25029a75c6db3342d78",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-9ca93f640e61b6bc56d8c66e",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-da70ac94711832271e868e02",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-253c21c86a32dee3d737559c",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+    "valid": true
+   },
+   {
+    "currentDigest": "a499e5405e88d876a8cbca721e27b5f650a03d16180decfd20fceaa732ac05f0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a499e5405e88; this record has dc0d976590d0",
+      "propositionId": "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "dc0d976590d00abf926fe280a29282355753a3a5aa55a9e4b641e167f62751e7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7120ed71c87143950988a6a3",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-47152112a3d24761f8767186",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c",
+    "valid": true
+   },
+   {
+    "currentDigest": "775ac72be7a7a28d49a0bbb739b3ccac3369b1df5453b863142c959a4dc63a79",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 775ac72be7a7; this record has 2329cc86f6f3",
+      "propositionId": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2329cc86f6f34b8cf83193f180bd476cd67510007fe8459c59a62b5ee10e08a2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2ac228f5e0746d564f9bc57d",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-c42aceffc9c7a63c965f8722",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-2ac228f5e0746d564f9bc57d",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-626479b47b613f99a8d9c3cc",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-c267095f6bf096c5a4676eed",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+    "valid": true
+   },
+   {
+    "currentDigest": "9fbe6b5ad0db55cd275930c1f2aa9df6c9c4a5706202259e3c1b6c7edb590eed",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9fbe6b5ad0db; this record has f29cf8ffa6ad",
+      "propositionId": "lk-306fd548-f8eb-45cf-b1f5-a1d56cb071d9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f29cf8ffa6ad7ca4e1794963b85ca7fe132264aa3784c0a6492394b5d6abb59c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-923296e35a741f9d43760a8d",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-923296e35a741f9d43760a8d",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-923296e35a741f9d43760a8d",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-923296e35a741f9d43760a8d",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-923296e35a741f9d43760a8d",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-923296e35a741f9d43760a8d",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-626479b47b613f99a8d9c3cc",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c267095f6bf096c5a4676eed",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-306fd548-f8eb-45cf-b1f5-a1d56cb071d9",
+    "valid": true
+   },
+   {
+    "currentDigest": "cb3f275e84d89eff747a6a5e2bc986ef8ef230d2e5e33d2ff87872955c0c45dc",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cb3f275e84d8; this record has bbb57ddec829",
+      "propositionId": "lk-3d25d48a-318e-47d3-a89c-49d79960ad74",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "bbb57ddec829d466ea4c4085871b6e17ec0caac9985324a83fb8ae42c9798444",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ce581678b0f3378542596c53",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ce581678b0f3378542596c53",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ce581678b0f3378542596c53",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-626479b47b613f99a8d9c3cc",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c267095f6bf096c5a4676eed",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3d25d48a-318e-47d3-a89c-49d79960ad74",
+    "valid": true
+   },
+   {
+    "currentDigest": "a55993e35df3fd6e74c50c24578bfa11556eb258c14ad4cfe5aa71fcf03237b9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a55993e35df3; this record has b13590dfe661",
+      "propositionId": "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b13590dfe6619c4d34536e20155f39f1b5f02652cc545cebc912e85986670dd9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-49626168acd18c7d4c043347",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-49626168acd18c7d4c043347",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-49626168acd18c7d4c043347",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-49626168acd18c7d4c043347",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-49626168acd18c7d4c043347",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4189327186275384cdffaeff",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4189327186275384cdffaeff",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4189327186275384cdffaeff",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-49626168acd18c7d4c043347",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-13520a31e0b7068cdf33235a",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-13520a31e0b7068cdf33235a",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-f883e0991051e43ee029f500",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f883e0991051e43ee029f500",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f883e0991051e43ee029f500",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-49626168acd18c7d4c043347",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-4189327186275384cdffaeff",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-13520a31e0b7068cdf33235a",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-626479b47b613f99a8d9c3cc",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-c267095f6bf096c5a4676eed",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+    "valid": true
+   },
+   {
+    "currentDigest": "be2e27002f35e541b8ab031cacc40c0794ee42ec03bbeb73205d3777f43b4af5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest be2e27002f35; this record has 0bca76a22424",
+      "propositionId": "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0bca76a224244ceca764cb362f9a301fa917bf7f75b452a5a55765e6c2478a30",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-99a72111c44daa4a54ba7bd8",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-99a72111c44daa4a54ba7bd8",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-2ea08666f7360bded75ee32b",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-99a72111c44daa4a54ba7bd8",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-626479b47b613f99a8d9c3cc",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-c267095f6bf096c5a4676eed",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+    "valid": true
+   },
+   {
+    "currentDigest": "6ee8fb6e50280a45e5fb1e322aa76bb1eab0ee3505122108eaf2e2038d8f4c53",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6ee8fb6e5028; this record has 758e22babc20",
+      "propositionId": "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "758e22babc2042bac0f091d5ee23d9ea3c58a5b606c219a5d77b8367cfa1bc24",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-86d335975f20a00cea1ccdf0",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-86d335975f20a00cea1ccdf0",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-86d335975f20a00cea1ccdf0",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-86d335975f20a00cea1ccdf0",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-86d335975f20a00cea1ccdf0",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-626479b47b613f99a8d9c3cc",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c267095f6bf096c5a4676eed",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+    "valid": true
+   },
+   {
+    "currentDigest": "d2e356912c69668495c27aa0361e52c922d59542c4d9c06fcb676ca49fe52686",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d2e356912c69; this record has f717160c6353",
+      "propositionId": "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f717160c6353956c064a1fdcbc673978b5b12e85c2fe14f28490191ef935200d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-988de3ae73e031f8a8ea7182",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-845bc1b8d414d430e5ebe823",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-13520a31e0b7068cdf33235a",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-13520a31e0b7068cdf33235a",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f883e0991051e43ee029f500",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-f883e0991051e43ee029f500",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-35bfbb6cc2a21ad20599fa07",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-35bfbb6cc2a21ad20599fa07",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-35bfbb6cc2a21ad20599fa07",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-74f4dacf3cbe99cea51b5afe",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-988de3ae73e031f8a8ea7182",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-4189327186275384cdffaeff",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-13520a31e0b7068cdf33235a",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-35bfbb6cc2a21ad20599fa07",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-35bfbb6cc2a21ad20599fa07",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11",
+    "valid": true
+   },
+   {
+    "currentDigest": "6cc9e5ac87dbe5be44370ba4e9262de71bb00fc235ba3bd0999b47699ce83419",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6cc9e5ac87db; this record has 658e6504c55f",
+      "propositionId": "lk-82927d0a-2ed0-4066-bb89-6bd1e38ea341",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "658e6504c55f1130a64d42dfb98d4f60df3faef6ce08d71f95644e199437d787",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e13312f274a00db87afcd463",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e13312f274a00db87afcd463",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e13312f274a00db87afcd463",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e13312f274a00db87afcd463",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e13312f274a00db87afcd463",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e13312f274a00db87afcd463",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e13312f274a00db87afcd463",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-13520a31e0b7068cdf33235a",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-13520a31e0b7068cdf33235a",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-f883e0991051e43ee029f500",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f883e0991051e43ee029f500",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e13312f274a00db87afcd463",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-13520a31e0b7068cdf33235a",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-5c2d4a798845aba6825096cd",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5c2d4a798845aba6825096cd",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-35bfbb6cc2a21ad20599fa07",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f883e0991051e43ee029f500",
+      "sourceId": "procurement-execution-rules-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-82927d0a-2ed0-4066-bb89-6bd1e38ea341",
+    "valid": true
+   },
+   {
+    "currentDigest": "0d717771a91a087a5795a82db5ad331d1f18a52fc16e9bc5a052672433c34643",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0d717771a91a; this record has ab213b2155ff",
+      "propositionId": "lk-644cebcc-c752-4eec-85fc-0829830115bf",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "ab213b2155ff083843be494dc07f5fde3ae3c445b090a4a6b30cc24d7c767ec9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-14927676543e80804e3e7051",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-da5c6d5516a64edb8065d836",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-764c6c3b3c9ace797186c718",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "sourceId": "vat-royal-decree-1-1992",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-644cebcc-c752-4eec-85fc-0829830115bf",
+    "valid": true
+   },
+   {
+    "currentDigest": "da4dfdb4b961231ea544d8f022a4b7199e7c70c23a6c6258fe2bc656e5fa1b90",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest da4dfdb4b961; this record has 29baf4238c05",
+      "propositionId": "lk-d1c20cca-d45d-4cc8-b033-70ddff1205a8",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "29baf4238c05b8477ddc3633cf0f1a0c2f37907dc63c5a6e8b21bbe7f9d7eaac",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-685153e1a2e4d346c18054c9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9e4c19e5733ef047dccdbf49",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a0dbedf713bfc60f880283a6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a0dbedf713bfc60f880283a6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4159bcd85783cf64eb1cbfc6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-4159bcd85783cf64eb1cbfc6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bb19f0c489db9f3087b57d4d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d1c20cca-d45d-4cc8-b033-70ddff1205a8",
+    "valid": true
+   },
+   {
+    "currentDigest": "cc309f588f0d8248b9ec0a0268efda6781169f5e8108d09e6e566d97abae3e77",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest cc309f588f0d; this record has 0d9dcd301c94",
+      "propositionId": "lk-f2df1028-b27a-4171-8901-11cc1b9ebbc1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0d9dcd301c9432f9a2fa97393133fbf08b0fd4befab3e82f072a9b6bb24f289d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d07409b243a0555fe1fdcd3d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d07409b243a0555fe1fdcd3d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-39c07527e0e725326566b1f3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-39c07527e0e725326566b1f3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-39c07527e0e725326566b1f3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d07409b243a0555fe1fdcd3d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-39c07527e0e725326566b1f3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d07409b243a0555fe1fdcd3d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-39c07527e0e725326566b1f3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-39c07527e0e725326566b1f3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d07409b243a0555fe1fdcd3d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d07409b243a0555fe1fdcd3d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d07409b243a0555fe1fdcd3d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d07409b243a0555fe1fdcd3d",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-08d89fb84094c2a1c8a8920f",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-08d89fb84094c2a1c8a8920f",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-08d89fb84094c2a1c8a8920f",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f2df1028-b27a-4171-8901-11cc1b9ebbc1",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 13
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 13,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 13,
+   "valid": 13
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
