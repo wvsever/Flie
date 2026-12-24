@@ -21,6 +21,8 @@ test('the office marks a public contract, records a claim and sees its periods',
   await expect(row).toContainText('Guarantee of 5%.');
 
   await row.getByRole('button', { name: 'Add a claim' }).click();
+  // The form puts the focus on its first field; typing before that lands in the wrong one.
+  await expect(row.getByLabel('Number or name of the claim')).toBeFocused();
   await row.getByLabel('Amount without VAT (€)').fill('50000');
   await row.getByLabel(/^Received by the authority/).fill('2026-03-02');
   await row.getByLabel(/^Authority’s record received/).fill('2026-03-20');
