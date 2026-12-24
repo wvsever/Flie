@@ -38,6 +38,22 @@ export class PageRun {
     private readonly reload: () => Promise<void>,
   ) {}
 
+  /** A reading asked for while another was busy; it may have missed what changed since. */
+  private missed = false;
+
+  /**
+   * Reads the page again. While the page is busy, it reads once more afterwards: the reading that
+   * runs may have started before the connection came back, and would leave what waits unsent.
+   */
+  async refresh(): Promise<void> {
+    if (this.busy()) this.missed = true;
+    else await this.do(() => Promise.resolve());
+  }
+
+  private wasMissed(): boolean {
+    return this.missed;
+  }
+
   /** True when the action succeeded; `saved` is what the page says then. */
   async do(action: () => Promise<unknown>, saved: MessageKey | null = null): Promise<boolean> {
     if (this.busy()) return false;
@@ -51,11 +67,14 @@ export class PageRun {
     } catch (error: unknown) {
       this.message.set({ text: this.i18n.t(refusalKey(error)), error: true });
     }
-    try {
-      await this.reload();
-    } catch (error: unknown) {
-      this.message.set({ text: this.i18n.t(refusalKey(error)), error: true });
-    }
+    do {
+      this.missed = false;
+      try {
+        await this.reload();
+      } catch (error: unknown) {
+        this.message.set({ text: this.i18n.t(refusalKey(error)), error: true });
+      }
+    } while (this.wasMissed());
     this.busy.set(false);
     return done;
   }

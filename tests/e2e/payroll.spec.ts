@@ -23,6 +23,8 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
   const workerContext = await browser.newContext();
   const worker = await workerContext.newPage();
   await signInAs(worker, /Robin Worker/);
+  // Today's cards still load after the greeting and push the button down, away from a click.
+  await worker.waitForLoadState('networkidle');
   const timeOff = worker.getByRole('region', { name: 'Time off' });
   await timeOff.getByRole('button', { name: 'Ask for time off' }).click();
   await timeOff.getByLabel('Reason').selectOption({ label: 'Holiday' });

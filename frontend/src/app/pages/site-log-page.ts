@@ -151,7 +151,7 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
 
   /** Reads the page again, and says so when the server refuses it. */
   protected again(): void {
-    void this.run.do(() => Promise.resolve());
+    void this.run.refresh();
   }
 
   /** Sends what waits, then reads the site again and uploads the photos of records it knows. */
