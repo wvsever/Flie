@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
   "kind": "financial",
-  "title": "Alternative administrative fine for offences (version before 8 September 2026): up to EUR 1,000 per month of maximum imprisonment, at least the criminal fine",
+  "title": "Flemish enforcement decree art. 28 (version before 8 September 2026): range of the alternative administrative fine for offences: up to EUR 1,000 per month of maximum imprisonment, or half of the criminal fine for offences that carry only a fine",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [],
   "evidence": [
@@ -45,6 +45,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Behalve in de gevallen waar de Vlaamse regelgeving zelf de minima en maxima voor alternatieve bestuurlijke geldboetes vaststelt"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+      "passageId": "p-0684d32fe3afaa69f10edd69",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit decreet is volledig of gedeeltelijk van toepassing op Vlaamse regelgeving als dat bij decreet wordt bepaald en conform de voorwaarden die bepaald zijn in dat voormelde decreet."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+      "passageId": "p-e6c5e12176069f9491049034",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als de Vlaamse regelgeving op het feit alleen een strafrechtelijke geldboete stelt, wordt de helft van het maximum van de strafrechtelijke geldboete genomen, vermeerderd met de opdeciemen;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+      "passageId": "p-e6c5e12176069f9491049034",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "maar niet lager dan de helft van de strafrechtelijke minimumgeldboete die geldt voor het feit, vermeerderd met de opdeciemen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+      "passageId": "p-e6c5e12176069f9491049034",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als de Vlaamse regelgeving op het feit alleen een strafrechtelijke geldboete stelt, of toelaat dat alleen die straf wordt opgelegd, wordt de helft van het minimum van de strafrechtelijke geldboete genomen, vermeerderd met de opdeciemen."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+      "passageId": "p-e6c5e12176069f9491049034",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij het bepalen van de maximumgeldboete conform het eerste lid gelden de bepalingen van artikel 69 van het Strafwetboek, behalve voor de Vlaamse regelgeving waar de toepassing van dat artikel wordt uitgesloten."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e",
+      "passageId": "p-e6c5e12176069f9491049034",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als de Vlaamse regelgeving bij de vaststelling van verzwarende omstandigheden voorziet in een verhoging van het minimum of het maximum van de vrijheidsstraf of de strafrechtelijke geldboete, wordt met die verhoging rekening gehouden bij het bepalen van het minimum en het maximum van de alternatieve bestuurlijke geldboete conform het eerste lid."
     }
   ],
   "actor": {
@@ -55,7 +115,20 @@
     "text": "Imposes an alternative administrative fine within the range derived from the criminal penalties.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The decree applies to a body of Flemish regulation only where another decree says so, in full or in part and under the conditions of that decree (art. 3).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "For the maximum, art. 69 of the Criminal Code applies, except for Flemish regulation that excludes that article.",
+      "evidenceIds": ["e9"]
+    },
+    {
+      "text": "Where Flemish regulation raises the minimum or maximum imprisonment or criminal fine for aggravating circumstances, that increase counts for the minimum and maximum of the administrative fine.",
+      "evidenceIds": ["e10"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Unless the sectoral Flemish regulation itself sets the minima and maxima.",
@@ -70,16 +143,34 @@
   ],
   "quantities": [
     {
-      "text": "Maximum EUR 1,000 x months of maximum imprisonment (not below the criminal maximum fine plus surcharges); minimum EUR 250 x months of minimum imprisonment (not below half the criminal minimum fine plus surcharges); no multiplication for imprisonment under one month.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Offence with imprisonment, maximum: EUR 1,000 x the number of months of the maximum imprisonment, but not lower than the criminal maximum fine for the offence, plus the surcharge decimes.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Offence that carries only a criminal fine, maximum: half of the maximum criminal fine, plus the surcharge decimes.",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Offence with imprisonment, minimum: EUR 250 x the number of months of the minimum imprisonment, but not lower than half of the criminal minimum fine, plus the surcharge decimes.",
+      "evidenceIds": ["e2", "e7"]
+    },
+    {
+      "text": "Offence that carries only a criminal fine, or for which that penalty alone may be imposed, minimum: half of the minimum criminal fine, plus the surcharge decimes.",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "If the imprisonment is shorter than one month, the basic amounts of EUR 1,000 and EUR 250 are not multiplied.",
+      "evidenceIds": ["e3"]
     }
   ],
   "limitations": [
     "Research package(s) rq-04c89736bd9f1c398f1b09faaf38d46d. Sources: archived Justel consolidated Dutch text of the Flemish framework decree of 14 July 2023 on the enforcement of Flemish regulation (Kaderdecreet Vlaamse Handhaving; decree, LEGISLATION; title block: published 29 August 2023, in force 8 September 2023, text updated to 12 June 2026) and, where cited, the Codex Vlaanderen consolidated JSON of the same decree (publisher article-version IDs and dates are metadata, not verified). Passages headed 'TOEKOMSTIG RECHT' in Justel carry the amendments of the decree of 5 June 2026 with entry into force 8 September 2026 per their footnotes.",
     "Scope: under article 3 the decree applies to a body of Flemish regulation only where a decree declares it applicable (arts. 25, 26 and 84 apply to all Flemish regulation; arts. 4, 6 and 77-83 when the Flemish Government so decides). Which Flemish rules relevant to construction companies (environment, spatial planning, soil, waste, energy, heritage) have been brought under it was not checked.",
+    "The text of art. 69 of the Criminal Code to which art. 28 refers was not read.",
     "Article 28, version before the decree of 5 June 2026. For facts before 8 September 2026 the transitional rules (and the criminal-law principle of the milder law) need checking.",
     "Current applicability and effective period are unverified beyond the archived footnotes and Codex version dates; check the authentic publication, the implementing decrees and the sectoral decree that declares this framework applicable. No executable rule; empty collections do not imply absence.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-enforcement-framework-decree-2023 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-enforcement-framework-decree-2023 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "Change on 23 December 2026: the separate calculation for offences that carry only a fine, art. 69 of the Criminal Code, aggravating circumstances and the scope rule of art. 3 are now stated."
   ],
   "review": null
 }
