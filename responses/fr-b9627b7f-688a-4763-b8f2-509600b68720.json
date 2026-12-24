@@ -1,0 +1,335 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T22:04:57Z",
+  "executorCommit": "2a90dd5ee051fa571e03502e3a255ab4a3e9b14b",
+  "requestCommit": "597a8e302f655c963f98e06977723f330639478d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 30581852,
+   "processPeakRssBytes": 1141645312,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 30581451,
+   "waitedChildCpuNanoseconds": 13424000,
+   "waitedChildPeakRssBytes": 1141645312
+  },
+  "runAttempt": "1",
+  "runId": "51674919621",
+  "startedAt": "2026-12-24T22:04:57Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 9953,
+   "path": "responses/fr-b9627b7f-688a-4763-b8f2-509600b68720/plan.json",
+   "sha256": "4fd7b759e326ebb90077739ffcad94ae271d30c47d4176afc39711e7e90bfba9"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-b9627b7f-688a-4763-b8f2-509600b68720",
+ "requestSha256": "3c458cb537146d9ccef41ce30ac9f7a39859e591c927b76c95d115ff2dac2078",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 4,
+   "NO_EDIT": 3,
+   "RECHECK": 0,
+   "REMARKS": 3
+  },
+  "items": [
+   {
+    "currentDigest": "a74070919381edbca1bf84bd8c1f516985fdc7fca9d3728aac317a89c7826f2e",
+    "id": "lk-d68e318d-61a7-478f-8970-40b77e9f23e9",
+    "pinnedDigest": "a74070919381edbca1bf84bd8c1f516985fdc7fca9d3728aac317a89c7826f2e",
+    "readinessReasons": [],
+    "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "REMARKS"
+   },
+   {
+    "currentDigest": "5c84fa232ddc10bdc1776584b28cda9fe1cbb30f0a067a7f728c51b1ca7531e4",
+    "id": "lk-df4bb09e-bd32-46f8-8c31-265923abc3db",
+    "pinnedDigest": "5c84fa232ddc10bdc1776584b28cda9fe1cbb30f0a067a7f728c51b1ca7531e4",
+    "readinessReasons": [],
+    "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "REMARKS"
+   },
+   {
+    "currentDigest": "eaa59c2346db2ae641c0ef21b46df86a67898913b7a26f4732b120194b7a26e9",
+    "id": "lk-e272709e-41bc-41cc-92d5-a7d4b8ff6a8e",
+    "pinnedDigest": "eaa59c2346db2ae641c0ef21b46df86a67898913b7a26f4732b120194b7a26e9",
+    "readinessReasons": [],
+    "reason": "current gate met and no review findings or follow-ups",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "NO_EDIT"
+   },
+   {
+    "currentDigest": "f72b08c8ea8e855b241864b479083a76a66b2569c30cae573bac1846ac8b58bc",
+    "id": "lk-e7248871-bd1f-4bc8-9d07-1ff05c5ff524",
+    "pinnedDigest": "f72b08c8ea8e855b241864b479083a76a66b2569c30cae573bac1846ac8b58bc",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-p1-011-20261214-review: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8c2642b5dfbeffa2bbfd0cad-INITIAL_REVIEW-chatgpt-p1-011-20261214-review.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "f46036b7864a5fc0511bd7b058ef92d7767e2100738a0219443c5cb99aa6b21c",
+    "id": "lk-f0c75c64-64e5-4c54-aa68-0aa3c558ec7f",
+    "pinnedDigest": "f46036b7864a5fc0511bd7b058ef92d7767e2100738a0219443c5cb99aa6b21c",
+    "readinessReasons": [],
+    "reason": "current gate met and no review findings or follow-ups",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "NO_EDIT"
+   },
+   {
+    "currentDigest": "72a985f9a5d91bf705b88c4eab0347177aee94c526dd031f9c65dc7ec40223bd",
+    "id": "lk-f1993458-f6e7-4a14-9f63-a95dbebde12d",
+    "pinnedDigest": "72a985f9a5d91bf705b88c4eab0347177aee94c526dd031f9c65dc7ec40223bd",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-p1-011-20261214-review: CORRECT with 1 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8c2642b5dfbeffa2bbfd0cad-INITIAL_REVIEW-chatgpt-p1-011-20261214-review.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "b148eeb43bc4a3a42238077b7fc2f12ef784365a31f7c5c21d5436d22a1b1966",
+    "id": "lk-f2b89e3e-a739-47f1-bbe6-43070cdbed6e",
+    "pinnedDigest": "b148eeb43bc4a3a42238077b7fc2f12ef784365a31f7c5c21d5436d22a1b1966",
+    "readinessReasons": [
+     "Opus claude-w25-rev-a: CORRECT with 1 open material finding(s)",
+     "Opus claude-w25-rev-b: SPLIT with 2 open material finding(s)",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "SPLIT",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "19892a4c5c4c17b6a78086b4e3cd4288210e2f3b342ebbf5ba89aab6e28c82bd",
+    "id": "lk-f6089f0e-d079-4ac3-bbc8-7833b456f45e",
+    "pinnedDigest": "19892a4c5c4c17b6a78086b4e3cd4288210e2f3b342ebbf5ba89aab6e28c82bd",
+    "readinessReasons": [],
+    "reason": "current gate met; only minor remarks. An edit needs new reviews, so name the record as a follow-up only if a remark could mislead about a duty",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "REMARKS"
+   },
+   {
+    "currentDigest": "fc6bd8bc4ea5726c24f1e42fe71d2d923a45d7e059e483742c3e11eb9132f056",
+    "id": "lk-f8309631-9650-4389-a7f3-c58ea029d981",
+    "pinnedDigest": "fc6bd8bc4ea5726c24f1e42fe71d2d923a45d7e059e483742c3e11eb9132f056",
+    "readinessReasons": [
+     "GPT-6.2 chatgpt-p1-011-20261214-review: INCOMPLETE with 1 open material finding(s)"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "INCOMPLETE",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8c2642b5dfbeffa2bbfd0cad-INITIAL_REVIEW-chatgpt-p1-011-20261214-review.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "d3d6feb6389471c614fb7b7ad39efa7fa715b8b2d6978e1c5b29e541ac251623",
+    "id": "lk-fc7b7505-bd2a-4539-b954-e315c56f8080",
+    "pinnedDigest": "d3d6feb6389471c614fb7b7ad39efa7fa715b8b2d6978e1c5b29e541ac251623",
+    "readinessReasons": [],
+    "reason": "current gate met and no review findings or follow-ups",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-8f4f1fef5343767309b4d048-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "NO_EDIT"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "f72b08c8ea8e855b241864b479083a76a66b2569c30cae573bac1846ac8b58bc",
+      "id": "lk-e7248871-bd1f-4bc8-9d07-1ff05c5ff524"
+     },
+     {
+      "digest": "72a985f9a5d91bf705b88c4eab0347177aee94c526dd031f9c65dc7ec40223bd",
+      "id": "lk-f1993458-f6e7-4a14-9f63-a95dbebde12d"
+     },
+     {
+      "digest": "b148eeb43bc4a3a42238077b7fc2f12ef784365a31f7c5c21d5436d22a1b1966",
+      "id": "lk-f2b89e3e-a739-47f1-bbe6-43070cdbed6e"
+     },
+     {
+      "digest": "fc6bd8bc4ea5726c24f1e42fe71d2d923a45d7e059e483742c3e11eb9132f056",
+      "id": "lk-f8309631-9650-4389-a7f3-c58ea029d981"
+     }
+    ],
+    "packageId": "lp-1df1ef7b920eb4706c637eb4",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-8f4f1fef5343767309b4d048"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
