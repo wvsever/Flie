@@ -93,5 +93,9 @@ export function uuid(body: Body, field: string): string | null {
 
 /** Whether a stored record holds exactly these fields: the same request again. */
 export function holds<T extends object>(stored: T, fields: T): boolean {
-  return (Object.keys(fields) as (keyof T)[]).every((key) => stored[key] === fields[key]);
+  // A list inside a record compares by what it holds: both sides are written in one fixed order.
+  return (Object.keys(fields) as (keyof T)[]).every(
+    (key) =>
+      stored[key] === fields[key] || JSON.stringify(stored[key]) === JSON.stringify(fields[key]),
+  );
 }

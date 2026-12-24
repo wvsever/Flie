@@ -12,7 +12,7 @@ A contractor that prices public works must report errors, answer a price questio
 - **The browser works out each last day** in `tender-rules.ts` and shows its article. When a fact that decides whether a date applies is missing, the card says which one.
 - **Letters use their own date** as the day a period starts. The decree does not say whether the twelve days of a price question run from sending or receipt; the letter's date is the earlier and safe one.
 - **Three printouts:** errors in the documents, a price justification from chosen quotation lines with the grounds of art. 36, § 2, and a request for the reasons. What is typed on them stays in the browser. The justification warns that it shows cost and margin, which can be left out.
-- **Before submitting** the card names the recognitions valid on the last day and the class for the estimate ([ADR 0083](0083-contractor-recognition.md)), and points to the debt checks of subcontractors and to the safety and health plan.
+- **Before submitting** the card names the recognitions valid on the last day and the class for a bid as high as the estimate, since the bid decides the class ([ADR 0083](0083-contractor-recognition.md)), and points to the debt checks of subcontractors and to the safety and health plan.
 - **The Overview** lists what is due within two weeks, and an unanswered price question or an unasked request for reasons for a week after its last day.
 - **Once won,** marking the project as a public works contract begins with the tender's authority, reference and estimate.
 
@@ -23,11 +23,11 @@ A contractor that prices public works must report errors, answer a price questio
 - **Binding period** (art. 58): not for a negotiated procedure without prior publication. It can pause during the standstill (Act of 2013, art. 8, § 2), so the card says "at least until".
 - **Price question** (art. 36, §§ 2 and 6): always for open and restricted procedures; for the negotiated ones for works from €500,000, or when the documents apply the article.
 - **Reasons** (Act of 2013, art. 29/1): for an award up to €140,000 and an estimate from €30,000. Above €140,000 the authority sends its reasons itself (arts. 8 and 29). The first amount is set again every two years, so a letter outside 2026 and 2027 shows *not known*.
-- **Suspension** (art. 23): fifteen days from the last sending, once the reasons were given; the ten days of art. 18 are shown beside it, with the advice to call a lawyer.
+- **Suspension** (art. 23): fifteen days from the last sending, once the reasons were given; the ten days of art. 18 are shown beside it, with the advice to call a lawyer. The card warns not to wait: a standstill is mandatory only for works that must be published in Belgium above half the European amount (art. 30, § 1: €2,702,000 in 2026 and 2027), and once the contract is signed a court can no longer suspend it (§ 2).
 
 ## Not in this slice
 
-Special sectors and defence; a claim for annulment or damages; the ground for an extension of the submission date; reminders by e-mail; an own debt check of the company. BC25's periods do not yet use the counting rule read here. No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
+Special sectors and defence; a claim for annulment or damages; the ground for an extension of the submission date; reminders by e-mail; an own debt check of the company. No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 

@@ -40,7 +40,7 @@ export const REQUEST_TEXT: Readonly<Record<RequestLanguage, RequestText>> = {
     start: 'Start van uw werken',
     statementAsk: 'Wij vragen u de volgende verklaring te ondertekenen en terug te bezorgen:',
     statement:
-      'Wij verklaren dat wij geen illegaal verblijvende onderdanen van derde landen tewerkstellen of zullen tewerkstellen, als werknemer of als zelfstandige.',
+      'Wij verklaren dat wij geen illegaal verblijvende onderdanen van derde landen tewerkstellen en zullen tewerkstellen, en geen zelfstandige beroepsactiviteit uitoefenen zonder toegelaten of gemachtigd te zijn tot een verblijf van meer dan drie maanden of tot vestiging in België.',
     documentsAsk:
       'Werken er op deze werven onderdanen van derde landen voor u, bezorg ons dan ook de documenten van hun situatie, vóór de werken starten:',
     posted: 'Gedetacheerd vanuit een andere lidstaat van de EER of Zwitserland:',
@@ -69,7 +69,7 @@ export const REQUEST_TEXT: Readonly<Record<RequestLanguage, RequestText>> = {
     start: 'Début de vos travaux',
     statementAsk: 'Nous vous demandons de signer et de nous renvoyer la déclaration suivante :',
     statement:
-      'Nous déclarons que nous n’occupons pas et n’occuperons pas de ressortissants de pays tiers en séjour illégal, comme travailleurs salariés ou indépendants.',
+      'Nous déclarons que nous n’occupons pas et n’occuperons pas de ressortissants de pays tiers en séjour illégal, et que nous n’exerçons pas d’activité professionnelle indépendante sans être admis ou autorisés à séjourner plus de trois mois ou à nous établir en Belgique.',
     documentsAsk:
       'Si des ressortissants de pays tiers travaillent pour vous sur ces chantiers, transmettez-nous aussi les documents de leur situation, avant le début des travaux :',
     posted: 'Détachés depuis un autre État de l’EEE ou la Suisse :',
@@ -99,7 +99,7 @@ export const REQUEST_TEXT: Readonly<Record<RequestLanguage, RequestText>> = {
     start: 'Start of your works',
     statementAsk: 'Please sign and return the following statement:',
     statement:
-      'We declare that we do not and will not employ illegally staying third-country nationals, as employees or as self-employed persons.',
+      'We declare that we do not and will not employ illegally staying third-country nationals, and that we do not carry on a self-employed activity without being admitted or authorised to stay for more than three months or to settle in Belgium.',
     documentsAsk:
       'If third-country nationals work for you on these sites, please also send us the documents for their situation, before the works start:',
     posted: 'Posted from another EEA state or Switzerland:',

@@ -303,7 +303,9 @@ const hours = (minutes: number): string => (minutes / 60).toFixed(2);
 
 /**
  * The annex's list (royal decree implementing the Income Tax Code, annex IIIter, V/3) as far as
- * Flie knows it. The empty columns are the payroll office's; the last ones are not in the annex.
+ * Flie knows it. The empty columns are the payroll office's: the annex asks both for the paid
+ * suspended hours the worker would have worked on site and for all of them. The last columns are not
+ * in the annex.
  */
 export const TEAM_CSV_HEADER = [
   'status',
@@ -313,7 +315,8 @@ export const TEAM_CSV_HEADER = [
   'team_hours_on_site',
   'total_hours_recorded',
   'sites',
-  'suspended_paid_hours',
+  'suspended_paid_hours_on_site_planned',
+  'suspended_paid_hours_total',
   'taxable_pay',
   'wage_tax',
   'gross_hourly_wage',
@@ -347,6 +350,7 @@ export function teamWorkCsv(month: TeamWorkMonth): string {
         hours(row.team),
         hours(row.total),
         row.siteIds.map(siteText).join('; '),
+        '',
         '',
         '',
         '',

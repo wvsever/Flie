@@ -50,6 +50,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Second legal reading, 24 December 2026: more business cases, BC79 to BC93, and what was left out | [docs/legal-analysis-2026-12-24.md](legal-analysis-2026-12-24.md) |
 | Legal reading of 23 December 2026: new business cases BC48 to BC63 and what was left out | [docs/legal-analysis-2026-12-23.md](legal-analysis-2026-12-23.md) |
 | Analysis of the open items of 24 December 2026: how far Flie can go, and BC64 to BC78 | [docs/open-items-analysis-2026-12-24.md](open-items-analysis-2026-12-24.md) |
+| Legal review of the BC tickets by AI specialist agents, 24 December 2026: findings, corrections and what stays open | [docs/legal-review-2026-12-24.md](legal-review-2026-12-24.md) |
 | Decisions awaiting the owner: what is open now, with the full items in `docs/owner-decisions/` | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
@@ -120,6 +121,14 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Leave taken and left decision | [docs/adr/0142-leave-balances.md](adr/0142-leave-balances.md) |
 | Trainings and refunds decision | [docs/adr/0143-trainings.md](adr/0143-trainings.md) |
 | Apprentices and young workers decision | [docs/adr/0144-apprentices.md](adr/0144-apprentices.md) |
+| Encrypted personal records decision | [docs/adr/0153-encrypted-personal-records.md](adr/0153-encrypted-personal-records.md) |
+| Flexi-jobs decision | [docs/adr/0154-flexi-jobs.md](adr/0154-flexi-jobs.md) |
+| Student contracts decision | [docs/adr/0155-student-contracts.md](adr/0155-student-contracts.md) |
+| Written requests of workers decision | [docs/adr/0156-worker-requests.md](adr/0156-worker-requests.md) |
+| Toilets, canteen and first aid on a site decision | [docs/adr/0149-site-facilities.md](adr/0149-site-facilities.md) |
+| Pollution on a site decision | [docs/adr/0150-pollution-log.md](adr/0150-pollution-log.md) |
+| Signs around the work decision | [docs/adr/0151-signs-around-the-work.md](adr/0151-signs-around-the-work.md) |
+| Pumping groundwater decision | [docs/adr/0152-pumping-log.md](adr/0152-pumping-log.md) |
 | Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
 | Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
 | Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |
@@ -145,6 +154,14 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Quotation follow-up decision | [docs/adr/0134-quotation-follow-up.md](adr/0134-quotation-follow-up.md) |
 | Supplier invoices to pay decision | [docs/adr/0135-supplier-invoices-to-pay.md](adr/0135-supplier-invoices-to-pay.md) |
 | Bankruptcy claim files decision | [docs/adr/0136-bankruptcy-claim-files.md](adr/0136-bankruptcy-claim-files.md) |
+| Early start within the withdrawal period decision | [docs/adr/0145-early-start-within-withdrawal-period.md](adr/0145-early-start-within-withdrawal-period.md) |
+| Parties who do not deliver decision | [docs/adr/0146-shortcomings.md](adr/0146-shortcomings.md) |
+| Stopped jobs decision | [docs/adr/0147-stopped-jobs.md](adr/0147-stopped-jobs.md) |
+| Renovation loans decision | [docs/adr/0148-renovation-loans.md](adr/0148-renovation-loans.md) |
+| Advance on a public contract decision | [docs/adr/0157-public-contract-advance.md](adr/0157-public-contract-advance.md) |
+| Claims on a payment decision | [docs/adr/0158-claims-on-a-payment.md](adr/0158-claims-on-a-payment.md) |
+| Visits by an inspectorate decision | [docs/adr/0159-inspection-visits.md](adr/0159-inspection-visits.md) |
+| Nine points for a self-employed person decision | [docs/adr/0160-nine-points-sheet.md](adr/0160-nine-points-sheet.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |
