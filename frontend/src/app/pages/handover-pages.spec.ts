@@ -62,9 +62,7 @@ function type(root: HTMLElement, id: string, value: string, event = 'input'): vo
   field.dispatchEvent(new Event(event));
 }
 const button = (root: Element, text: string): HTMLButtonElement => {
-  const found = [...root.querySelectorAll('button')].find((one) =>
-    one.textContent.includes(text),
-  );
+  const found = [...root.querySelectorAll('button')].find((one) => one.textContent.includes(text));
   if (found === undefined) throw new Error(text);
   return found;
 };
