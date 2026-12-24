@@ -28,6 +28,7 @@ const DEFAULTS: CompanyChoices = {
   limosaSeen: false,
   chainCheck: false,
   weatherAbsences: false,
+  asbestosCheck: false,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -44,6 +45,7 @@ const DEFAULTS: CompanyChoices = {
     limosaSeen: null,
     chainCheck: null,
     weatherAbsences: null,
+    asbestosCheck: null,
   },
   version: 0,
 };
@@ -122,6 +124,7 @@ describe('CompanyChoicesPage', () => {
       'Limosa receipt seen',
       'Flemish subcontractors: statement and documents',
       'Weather: told not to come or could not start',
+      'Asbestos: ask before each job',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -273,6 +276,7 @@ describe('CompanyChoicesPage', () => {
       weatherListActivity: null,
       limosaSeen: false,
       weatherAbsences: false,
+      asbestosCheck: false,
       regionalWalloonSoil: true,
       regionalBrusselsSoil: true,
       regionalFlemishSoil: true,

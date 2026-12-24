@@ -34,6 +34,7 @@ import type { ContractRecord } from './contract-check-rules';
 import { ContractChecksCard } from './contract-checks';
 import { ContractCopy } from './contract-copy';
 import { parseQuantity } from './materials';
+import { QuotationAsbestos } from './quotation-asbestos';
 
 /** A line as typed: text fields stay text until saved. */
 interface EditLine {
@@ -63,7 +64,7 @@ type Parsed = TotalsLine & {
  */
 @Component({
   selector: 'flie-quotation',
-  imports: [RouterLink, ContractChecksCard, ContractCopy],
+  imports: [RouterLink, ContractChecksCard, QuotationAsbestos, ContractCopy],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .quote-line {
@@ -446,6 +447,9 @@ type Parsed = TotalsLine & {
           <p class="muted small">{{ i18n.t('quotes.roundingRule') }}</p>
           <p class="muted small">{{ i18n.t('quotes.costsPrivate') }}</p>
         </section>
+        @if (project(); as project) {
+          <flie-quotation-asbestos [projectId]="project.id" />
+        }
         <flie-contract-checks
           [quotationId]="id()"
           [priceCents]="totals().grossCents"

@@ -12,7 +12,7 @@
  */
 
 /** Changes with every change to a row, so a printed or quoted list can be told apart. */
-export const INVENTORY_VERSION = { number: 13, date: '2026-12-24' } as const;
+export const INVENTORY_VERSION = { number: 14, date: '2026-12-24' } as const;
 
 export interface Text {
   readonly en: string;
@@ -1147,6 +1147,41 @@ export const INVENTORY: readonly Obligation[] = [
     registers: ['REG-1f24a830-60a9-4314-9290-4bfaa728e3d2'],
     tickets: ['BC8', 'BC37'],
     adrs: [],
+  },
+  {
+    id: 'OBL-109bac57-f566-43a3-a4f8-1d52bf571fe8',
+    title: text(
+      'Identify suspect materials before works, and act on a find',
+      'Verdachte materialen vóór de werken identificeren, en handelen bij een vondst',
+      'Identifier les matériaux suspects avant les travaux, et réagir à une découverte',
+    ),
+    instruments: ['Code of well-being at work, art. VI.3-10, §§ 1 and 2'],
+    from: null,
+    until: null,
+    region: 'federal',
+    actors: ['employer'],
+    trigger: text(
+      'Maintenance, repair, removal or demolition by an outside firm.',
+      'Onderhoud, herstelling, verwijdering of sloop door een onderneming van buitenaf.',
+      'Entretien, réparation, enlèvement ou démolition par une entreprise extérieure.',
+    ),
+    deadline: text(
+      'Before the works; on a find, tell the customer at once.',
+      'Vóór de werken; bij een vondst de klant meteen verwittigen.',
+      'Avant les travaux ; en cas de découverte, prévenir aussitôt le client.',
+    ),
+    evidence: null,
+    service: null,
+    coverage: 'by-hand',
+    note: text(
+      'Once the company switches it on, a work order holds what the office knows, suspect material found on site, when the customer was told, the analysis and who decided to resume. Flie judges no material, sends nothing and stops no work.',
+      'Zodra het bedrijf het aanzet, bevat een werkbon wat het kantoor weet, verdacht materiaal dat op de werf gevonden is, wanneer de klant verwittigd is, de analyse en wie de herstart besliste. Flie beoordeelt geen materiaal, verstuurt niets en legt geen werk stil.',
+      'Une fois activé par l’entreprise, un bon de travail contient ce que le bureau sait, le matériau suspect trouvé sur chantier, quand le client a été prévenu, l’analyse et qui a décidé de la reprise. Flie ne juge aucun matériau, n’envoie rien et n’arrête aucun travail.',
+    ),
+    rules: [],
+    registers: ['REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740'],
+    tickets: ['BC48'],
+    adrs: ['0096'],
   },
   {
     id: 'OBL-edf16996-624d-4515-a14c-78c255d8f2f4',

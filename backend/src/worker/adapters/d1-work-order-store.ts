@@ -4,6 +4,7 @@ import type {
   WorkOrderFields,
   WorkOrderStore,
 } from '../../application/work-order-ports';
+import type { AsbestosAnswer } from '../../domain/asbestos-check';
 import type { WorkOrderState } from '../../domain/work-orders';
 
 interface Row {
@@ -23,6 +24,9 @@ interface Row {
   ground_works: number;
   ground_findings_open: number;
   ground_plans_received: number;
+  asbestos_check: number;
+  asbestos_answer: AsbestosAnswer | null;
+  asbestos_finds_open: number;
 }
 
 interface ChangeRow {
@@ -38,9 +42,13 @@ interface ChangeRow {
 const SELECT = `SELECT o.*, s.label AS worksite_label, w.display_name AS assignee_name,
   -- Ground works and utility plans (BC27, ADR 0066): the office's mark and open findings.
   EXISTS (SELECT 1 FROM work_order_ground_works g WHERE g.work_order_id = o.id AND g.flagged = 1) AS ground_works,
-  (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.told_at IS NULL) AS ground_findings_open,
+  (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.subject = 'ground' AND f.told_at IS NULL) AS ground_findings_open,
   -- ADR 0069: whether a plans-received day is recorded on a marked order, never the day itself.
-  EXISTS (SELECT 1 FROM work_order_ground_works g WHERE g.work_order_id = o.id AND g.flagged = 1 AND g.plans_received_on IS NOT NULL) AS ground_plans_received
+  EXISTS (SELECT 1 FROM work_order_ground_works g WHERE g.work_order_id = o.id AND g.flagged = 1 AND g.plans_received_on IS NOT NULL) AS ground_plans_received,
+  -- The asbestos check (BC48, ADR 0096), only while the company's choice is on.
+  EXISTS (SELECT 1 FROM company_choices c WHERE c.asbestos_check = 1) AS asbestos_check,
+  (SELECT a.answer FROM work_order_asbestos a WHERE a.work_order_id = o.id) AS asbestos_answer,
+  (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.subject = 'asbestos' AND f.told_at IS NULL) AS asbestos_finds_open
   FROM work_orders o
   JOIN worksites s ON s.id = o.worksite_id
   LEFT JOIN workers w ON w.id = o.assignee_worker_id`;
@@ -62,6 +70,9 @@ const toOrder = (r: Row): WorkOrder => ({
   groundWorks: r.ground_works === 1,
   groundFindingsOpen: r.ground_findings_open,
   groundPlansReceived: r.ground_plans_received === 1,
+  ...(r.asbestos_check === 1
+    ? { asbestos: { answer: r.asbestos_answer, findsOpen: r.asbestos_finds_open } }
+    : {}),
 });
 
 export class D1WorkOrderStore implements WorkOrderStore {

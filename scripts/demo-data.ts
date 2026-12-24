@@ -31,6 +31,7 @@ import {
   CREW_MESSAGES,
   PURCHASES,
   DIARY_NOTES,
+  ASBESTOS,
   GROUND_WORKS,
   SNAG_LINK_LABEL,
   SNAGS,
@@ -2827,6 +2828,8 @@ async function companyChoices(): Promise<{
     limosaSeen: true,
     // The weather page also takes who was told not to come or could not start (BC6).
     weatherAbsences: true,
+    // Work orders ask what is known about asbestos (BC48, ADR 0096).
+    asbestosCheck: true,
     regionalWalloonSoil: true,
     regionalBrusselsSoil: true,
     regionalFlemishSoil: true,
@@ -4412,6 +4415,77 @@ async function groundWorksNotes(): Promise<{ klip: boolean; pipeline: boolean; w
 }
 
 /**
+ * The asbestos check (BC48, ADR 0096). At the Gent flats a roof order for tomorrow has no answer, so
+ * the ready-to-start check asks; the two trenches there touch nothing that already stood. At the
+ * Bruges house the crew found a broken board behind the boiler and the office told the customer;
+ * the analysis is still to come.
+ */
+async function asbestosCheck(): Promise<{ asked: boolean; told: boolean }> {
+  const content = ASBESTOS[language];
+  const order = async (
+    site: string,
+    title: string,
+    plannedOn: string,
+    description = '',
+  ): Promise<string> =>
+    (
+      await api<{ workOrder: { id: string } }>('admin', 'POST', `/worksites/${site}/work-orders`, {
+        id: randomUUID(),
+        title,
+        description,
+        plannedOn,
+      })
+    ).workOrder.id;
+  const tomorrow = addDays(today, 1);
+  const planned = await api<{ asbestos: { workOrderId: string }[] }>(
+    'admin',
+    'GET',
+    `/ready-check?date=${tomorrow}`,
+  );
+  for (const { workOrderId } of planned.asbestos)
+    await api('admin', 'PUT', `/work-orders/${workOrderId}/asbestos`, {
+      version: 0,
+      answer: 'no-existing',
+      answeredOn: today,
+      reference: null,
+    });
+  const open = await order(siteIds.ghent, content.openTitle, tomorrow);
+  const kitchen = await order(siteIds.bruges, content.title, today, content.description);
+  await api('admin', 'PUT', `/work-orders/${kitchen}/asbestos`, {
+    version: 0,
+    answer: 'identified',
+    answeredOn: addDays(today, -7),
+    reference: content.reference,
+  });
+  const find = await api<{ id: string; version: number }>(
+    'sup1',
+    'POST',
+    `/work-orders/${kitchen}/asbestos-finds`,
+    { id: randomUUID(), damaged: true, note: content.note },
+  );
+  await api('admin', 'POST', `/ground-findings/${find.id}/report`, {
+    mutationId: randomUUID(),
+    version: find.version,
+    toldWhom: content.toldWhom,
+    toldAt: new Date().toISOString(),
+  });
+  const check = await api<{ asbestos: { workOrderId: string }[] }>(
+    'admin',
+    'GET',
+    `/ready-check?date=${tomorrow}`,
+  );
+  const page = await api<{ finds: { toldWhom: string | null }[] }>(
+    'admin',
+    'GET',
+    `/work-orders/${kitchen}/asbestos`,
+  );
+  return {
+    asked: check.asbestos.length === 1 && check.asbestos[0]?.workOrderId === open,
+    told: page.finds.length === 1 && page.finds[0]?.toldWhom === content.toldWhom,
+  };
+}
+
+/**
  * A read-only snag link for the roofer at the Bruges house (BC19 second slice), opened twice and
  * then revoked: the office's list shows how it was used. A snapshot holds no working link, as it
  * holds no working project link; a link made locally works until it expires.
@@ -4609,6 +4683,10 @@ const DATE_COLUMNS = new Set([
   'operators_answered_on',
   'start_confirmed_on',
   'findings_signed_on',
+  // The asbestos check (BC48, ADR 0096).
+  'answered_on',
+  'result_on',
+  'restart_on',
   // Invoices (B3): the issue and due dates. The number keeps the year it was given in.
   'issued_on',
   'due_on',
@@ -4876,6 +4954,7 @@ async function main(): Promise<void> {
     const snagged = await snags();
     const grounded = await groundWorks();
     const groundNotes = await groundWorksNotes();
+    const asbestos = await asbestosCheck();
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
     const stopped = await weatherStop();
@@ -5254,6 +5333,10 @@ async function main(): Promise<void> {
       [
         'ground works at the Gent flats tomorrow with no plans received, and a Walloon finding (ADR 0069)',
         groundNotes.klip && groundNotes.pipeline && groundNotes.walloon,
+      ],
+      [
+        'an unanswered asbestos question for tomorrow, and a find told to the customer (ADR 0096)',
+        asbestos.asked && asbestos.told,
       ],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],

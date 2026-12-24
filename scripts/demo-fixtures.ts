@@ -1070,6 +1070,36 @@ export const GROUND_WORKS: Record<
   },
 };
 
+/** The asbestos check (BC48, ADR 0096): a roof order nobody answered, and a kitchen with a find. */
+export const ASBESTOS: Record<
+  DemoLanguage,
+  {
+    readonly openTitle: string;
+    readonly title: string;
+    readonly description: string;
+    readonly note: string;
+    readonly toldWhom: string;
+    readonly reference: string;
+  }
+> = {
+  nl: {
+    openTitle: 'Dakbedekking van het bijgebouw vernieuwen',
+    title: 'Oude keuken en ketelkast uitbreken',
+    description: 'Kasten, tegels en de plaat achter de ketel. Bouwjaar van de woning: 1968.',
+    note: 'Grijze plaat achter de ketel, aan één hoek gebroken. Werk in de keuken stilgelegd.',
+    toldWhom: 'Voorbeeld Wonen (demo), beheerder',
+    reference: 'DEMO-LAB-0001',
+  },
+  fr: {
+    openTitle: 'Renouveler la couverture de l’annexe',
+    title: 'Démonter l’ancienne cuisine et le placard de la chaudière',
+    description: 'Armoires, carrelage et la plaque derrière la chaudière. Maison de 1968.',
+    note: 'Plaque grise derrière la chaudière, cassée à un coin. Travail arrêté dans la cuisine.',
+    toldWhom: 'Logement Exemple (démo), gérant',
+    reference: 'DEMO-LAB-0001',
+  },
+};
+
 /** The office's note on the read-only snag link it sent the roofer (BC19 second slice). */
 export const SNAG_LINK_LABEL: Record<DemoLanguage, string> = {
   nl: 'Gestuurd naar de dakwerker',

@@ -40,7 +40,8 @@ export type ChoiceCard =
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
-  | 'weatherAbsences';
+  | 'weatherAbsences'
+  | 'asbestosCheck';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -136,6 +137,7 @@ export interface CompanyChoices {
   readonly limosaSeen?: boolean;
   /** Whether whole days not worked because of the weather are recorded (BC6); off by default. */
   readonly weatherAbsences?: boolean;
+  readonly asbestosCheck?: boolean;
   readonly regionalWalloonSoil?: boolean;
   readonly regionalBrusselsSoil?: boolean;
   readonly regionalFlemishSoil?: boolean;
@@ -211,6 +213,10 @@ const CHAIN_CHECK: readonly Option<boolean>[] = [
 const WEATHER_ABSENCES: readonly Option<boolean>[] = [
   { value: false, label: 'choices.weatherAbsences.off', isDefault: true },
   { value: true, label: 'choices.weatherAbsences.on', isDefault: false },
+];
+const ASBESTOS_CHECK: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.asbestosCheck.off', isDefault: true },
+  { value: true, label: 'choices.asbestosCheck.on', isDefault: false },
 ];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
@@ -1011,6 +1017,37 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('weatherAbsences') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-asbestos-check">
+            <h2 id="choice-asbestos-check">{{ i18n.t('choices.asbestosCheck.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.asbestosCheck.question') }}</legend>
+              @for (option of asbestosCheck; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="asbestosCheck"
+                    [value]="option.value"
+                    [checked]="draftAsbestosCheck() === option.value"
+                    (change)="draftAsbestosCheck.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.chainCheck.shown') }}</dt>
+              <dd>{{ i18n.t('choices.asbestosCheck.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.asbestosCheck.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('asbestosCheck') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -1084,6 +1121,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly limosaSeen = LIMOSA_SEEN;
   protected readonly chainCheck = CHAIN_CHECK;
   protected readonly weatherAbsences = WEATHER_ABSENCES;
+  protected readonly asbestosCheck = ASBESTOS_CHECK;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -1120,6 +1158,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftLimosaSeen = signal(false);
   protected readonly draftChainCheck = signal(false);
   protected readonly draftWeatherAbsences = signal(false);
+  protected readonly draftAsbestosCheck = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -1267,6 +1306,7 @@ export class CompanyChoicesPage implements OnInit {
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
     this.draftChainCheck.set(choices.chainCheck ?? false);
     this.draftWeatherAbsences.set(choices.weatherAbsences ?? false);
+    this.draftAsbestosCheck.set(choices.asbestosCheck ?? false);
   }
 
   private text(error: unknown): string {
@@ -1310,6 +1350,7 @@ export class CompanyChoicesPage implements OnInit {
           weatherListActivity: this.draftWeatherList(),
           limosaSeen: this.draftLimosaSeen(),
           weatherAbsences: this.draftWeatherAbsences(),
+          asbestosCheck: this.draftAsbestosCheck(),
           regionalWalloonSoil: this.draftWalloonSoil(),
           regionalBrusselsSoil: this.draftBrusselsSoil(),
           regionalFlemishSoil: this.draftFlemishSoil(),

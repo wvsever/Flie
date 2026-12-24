@@ -75,6 +75,9 @@ export type ReadyCode =
   // BC36, ADR 0031 amendment: a direct subcontractor in Flanders without a recorded statement or
   // documents; only where the company switched the check on.
   | 'chain-check'
+  // BC48, ADR 0096: a work order with no answer on asbestos, or in doubt; a company choice.
+  | 'asbestos-open'
+  | 'asbestos-doubt'
   // The site's recorded facts say a prior notice or a coordinator appears to be needed and none
   // is recorded (BC23, ADR 0046 amendment of 7 December 2026).
   | 'prior-notice-missing'
@@ -82,6 +85,15 @@ export type ReadyCode =
 
 /** A step near a transport pipeline with no day recorded (BC27, ADR 0090). */
 export type PipelineStep = 'answers' | 'confirmation' | 'findings';
+
+/** A work order planned that day whose asbestos question is open (BC48, ADR 0096). */
+export interface ReadyAsbestos {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly doubt: boolean;
+}
 
 /** What has no day recorded for a direct subcontractor in Flanders (BC36, ADR 0031). */
 export type ChainCheckPart = 'statement' | 'documents';
@@ -293,6 +305,7 @@ export interface ReadyCheckAnswer {
   readonly pipelineWorks?: readonly PipelineWorks[];
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
+  readonly asbestos?: readonly ReadyAsbestos[];
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Administrators only: the coming starts, for the countdown of notices (BC11, ADR 0032). */
@@ -373,6 +386,7 @@ export interface ReadyInputs {
   readonly pipelineWorks?: readonly PipelineWorks[];
   /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
   readonly chainChecks?: readonly ReadyChainCheck[];
+  readonly asbestos?: readonly ReadyAsbestos[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Days abroad (BC28, ADR 0048 amendment); absent for a supervisor. */
@@ -781,8 +795,18 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const ground = groundWorksItems(inputs);
   const pipelines = pipelineItems(inputs);
   const chain = chainItems(sites, inputs);
+  // BC48, ADR 0096: an open question per order (Code of well-being, art. VI.3-10, § 1), never a gap.
+  const asbestos = (inputs.asbestos ?? []).map((order): ReadyItem => ({
+    subject: 'order',
+    id: order.workOrderId,
+    name: order.title,
+    site: order.worksiteLabel,
+    kind: 'unknown',
+    code: order.doubt ? 'asbestos-doubt' : 'asbestos-open',
+  }));
   // A site is not ready when an order planned there that day is not; a later one leaves it be.
   const groundSites = new Set([
+    ...(inputs.asbestos ?? []).map((order) => order.worksiteId),
     ...(inputs.groundWorks ?? [])
       .filter((order) => ground.some((item) => item.id === order.workOrderId))
       .map((order) => order.worksiteId),
@@ -799,7 +823,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     if (found.length === 0 && !groundSites.has(id)) readySites.push(name);
     items.push(...found);
   }
-  items.push(...ground, ...pipelines);
+  items.push(...ground, ...pipelines, ...asbestos);
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   const abroadSites = [...sites]

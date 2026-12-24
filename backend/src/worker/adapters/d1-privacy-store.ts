@@ -208,10 +208,10 @@ const SECTIONS: readonly {
           FROM snag_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
-    // Unexpected cables or pipes the person recorded on site (BC27, ADR 0066).
+    // Unexpected cables, pipes or suspect material the person recorded (ADR 0066, ADR 0096).
     name: 'groundFindingsRecorded',
     by: 'user',
-    sql: `SELECT f.id, f.work_order_id AS workOrderId, s.label AS worksite, f.installation, f.situation,
+    sql: `SELECT f.id, f.work_order_id AS workOrderId, s.label AS worksite, f.subject, f.installation, f.situation,
             f.offset_cm AS offsetCm, f.damaged, f.note, f.recorded_at AS recordedAt
           FROM ground_findings f JOIN worksites s ON s.id = f.worksite_id
           WHERE f.recorded_by = ?1 ORDER BY f.recorded_at`,
@@ -223,6 +223,23 @@ const SECTIONS: readonly {
     sql: `SELECT c.id, c.finding_id AS findingId, c.told_whom AS toldWhom, c.told_at AS toldAt,
             c.occurred_at AS occurredAt
           FROM ground_finding_changes c WHERE c.actor_user_id = ?1 AND c.action = 'report' ORDER BY c.occurred_at`,
+  },
+  {
+    // What the person, for the office, recorded about asbestos before a job (BC48, ADR 0096).
+    name: 'asbestosAnswers',
+    by: 'user',
+    sql: `SELECT work_order_id AS workOrderId, answer, answered_on AS answeredOn, reference,
+            updated_at AS updatedAt
+          FROM work_order_asbestos WHERE updated_by = ?1 ORDER BY updated_at`,
+  },
+  {
+    // The analysis and the decision to resume after a find, as the person recorded them.
+    name: 'asbestosOutcomes',
+    by: 'user',
+    sql: `SELECT finding_id AS findingId, result, result_on AS resultOn,
+            result_reference AS resultReference, restart_on AS restartOn, restart_by AS restartBy,
+            updated_at AS updatedAt
+          FROM asbestos_finding_outcomes WHERE updated_by = ?1 ORDER BY updated_at`,
   },
   {
     // Photos of findings the person took (BC27); they are erased with the person.

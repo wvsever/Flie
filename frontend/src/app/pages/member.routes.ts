@@ -12,6 +12,8 @@ export const MEMBER_ROUTES: Routes = [
     path: 'work-orders/:id/ground-works',
     loadComponent: () => import('./ground-works'),
   },
+  // The asbestos check of one work order (BC48, ADR 0096), from the same two places.
+  { path: 'work-orders/:id/asbestos', loadComponent: () => import('./asbestos-check') },
   // Expense receipts by photo (BC14, ADR 0037): from Today's card and the overview.
   { path: 'expense-receipts', loadComponent: () => import('./expense-receipts') },
   // Recording a delivery (BC13, ADR 0086): from Today's card and the purchases page.

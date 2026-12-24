@@ -75,6 +75,9 @@ describe('QuotationPage (B1)', () => {
     });
     await settle(fixture);
     http.expectOne(`/api/v1/quotations/${QUOTATION}/contract-checks`).flush(contract);
+    // The asbestos question for a Flemish site (BC48), off unless the company chose it.
+    http.expectOne('/api/v1/company-choices').flush({ asbestosCheck: false });
+    http.expectOne('/api/v1/worksites').flush({ worksites: [] });
     await settle(fixture);
   };
 

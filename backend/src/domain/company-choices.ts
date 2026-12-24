@@ -148,6 +148,11 @@ export interface CompanyChoiceValues {
    * default; administrators only, advice only.
    */
   readonly chainCheck: boolean;
+  /**
+   * Whether work orders ask what is known about asbestos before the job, and take a find during it
+   * (BC48, ADR 0096; Code of well-being at work, art. VI.3-10). Advice only; off by default.
+   */
+  readonly asbestosCheck: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -211,7 +216,8 @@ export type ChoiceCard =
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
-  | 'weatherAbsences';
+  | 'weatherAbsences'
+  | 'asbestosCheck';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -231,6 +237,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'limosaSeen',
   'chainCheck',
   'weatherAbsences',
+  'asbestosCheck',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -290,6 +297,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalFinds: false,
   regionalEnergyPapers: false,
   chainCheck: false,
+  asbestosCheck: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -313,6 +321,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     limosaSeen: null,
     chainCheck: null,
     weatherAbsences: null,
+    asbestosCheck: null,
   },
   version: 0,
 };
@@ -322,7 +331,7 @@ type Field = keyof CompanyChoiceValues;
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
- * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, the equipment register, the
+ * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, `asbestosCheck`, the equipment register, the
  * accident log or its years or the weather-list answer, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
@@ -434,6 +443,8 @@ export function readChoiceValues(
   if (typeof energyPapers !== 'boolean') return { ok: false, field: 'regionalEnergyPapers' };
   const chainCheck = body['chainCheck'] ?? current.chainCheck;
   if (typeof chainCheck !== 'boolean') return { ok: false, field: 'chainCheck' };
+  const asbestosCheck = body['asbestosCheck'] ?? current.asbestosCheck;
+  if (typeof asbestosCheck !== 'boolean') return { ok: false, field: 'asbestosCheck' };
   return {
     ok: true,
     values: {
@@ -472,6 +483,7 @@ export function readChoiceValues(
       regionalFinds: finds,
       regionalEnergyPapers: energyPapers,
       chainCheck,
+      asbestosCheck,
     },
   };
 }
@@ -517,6 +529,7 @@ export function changedCards(
   if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
   if (before.chainCheck !== after.chainCheck) changed.push('chainCheck');
   if (before.weatherAbsences !== after.weatherAbsences) changed.push('weatherAbsences');
+  if (before.asbestosCheck !== after.asbestosCheck) changed.push('asbestosCheck');
   return changed;
 }
 

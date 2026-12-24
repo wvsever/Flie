@@ -1004,3 +1004,23 @@ describe('readyCheck, a direct subcontractor in Flanders (BC36)', () => {
     expect(items({ compliance: compliance([declared('required')]) })).toEqual([]);
   });
 });
+
+describe('readyCheck, the asbestos question (BC48)', () => {
+  const order = { workOrderId: 'w1', title: 'Roof', worksiteId: 's1', worksiteLabel: 'Harbour' };
+
+  it('is open while nobody answered, and stays open in doubt; never a gap', () => {
+    const check = readyCheck(
+      inputs({
+        asbestos: [
+          { ...order, doubt: false },
+          { ...order, workOrderId: 'w2', doubt: true },
+        ],
+      }),
+    );
+    expect(check.items.filter((item) => item.code.startsWith('asbestos'))).toMatchObject([
+      { subject: 'order', id: 'w1', site: 'Harbour', kind: 'unknown', code: 'asbestos-open' },
+      { subject: 'order', id: 'w2', kind: 'unknown', code: 'asbestos-doubt' },
+    ]);
+    expect(check.readySites).toEqual([]);
+  });
+});
