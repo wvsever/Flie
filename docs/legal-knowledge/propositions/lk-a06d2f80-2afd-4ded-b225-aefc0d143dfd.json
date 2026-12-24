@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a06d2f80-2afd-4ded-b225-aefc0d143dfd",
   "kind": "obligation",
   "title": "Royal decree no. 3 on VAT deductions art. 3 (with art. 9 of the royal decree of 17 December 2025, from 1 January 2026): to deduct VAT on supplies received, the taxable person must hold an invoice issued under VAT Code art. 53, § 2 or § 2bis (structured e-invoice) with the mentions of royal decree no. 1 art. 5, § 1; under reverse charge (art. 51, § 2) it needs that invoice or, failing it, its own art. 9 document, and must report the VAT in the return; the report to the King adds that a customer who received a non-structured invoice because it could not receive one may be fined but keeps the right to deduct",
@@ -105,6 +105,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Hoofdstuk 4 van dit besluit treedt in werking op 1 januari 2026."
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-royal-decree-3",
+      "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+      "passageId": "p-3ccd374d0a85ceb5fa1d11d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tekst met ingang van 01.01.2026"
     }
   ],
   "actor": {
@@ -162,14 +172,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "3485b0e8e0278a0925b3903b58afc2112dc5d4ae7dd6ca06847c0cad07cd370e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: royal decree no. 3 art. 3 and arts. 9 and 33 of the royal decree of 17 December 2025 read; the invoice or own document needed to deduct and the reporting in the return match, with the statement on the fine marked as report to the King, not law. It applies to a company running Flie that receives supplier and subcontractor invoices."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e10", "e11", "e1"],
+      "note": "Art. 3 of royal decree no. 3, with the reference to art. 53, § 2bis (structured e-invoice), applies in this wording from 1 January 2026: art. 9 of the royal decree of 17 December 2025 belongs to chapter 4, which art. 33 brings into force on that day."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived coordination (last changes 20 February 2026); later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

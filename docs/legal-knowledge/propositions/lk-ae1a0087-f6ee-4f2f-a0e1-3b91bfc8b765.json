@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ae1a0087-f6ee-4f2f-a0e1-3b91bfc8b765",
   "kind": "reference",
   "title": "Royal decree no. 1 annex II: description of the VAT return grids, including grids 01-03 for Belgian operations at 6, 12 and 21 percent, grid 45 for operations where the customer owes the tax (including art. 20 construction reverse charge), grid 87 for incoming such operations, grids 81-83 for purchases and grids 71-72 for the balance",
@@ -165,6 +165,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Grille [87] : base d'imposition des autres opérations à l'entrée localisées enBelgique pour"
+    },
+    {
+      "id": "e17",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-b17c53f79182b071f00b9b6a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<KB 2021-03-29/01, art. 3, 047; Inwerkingtreding : 10-04-2021>"
     }
   ],
   "actor": {
@@ -208,14 +218,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "f373f4f19b3834e6e13a774d89ee89cf1e3b187c01d528dada146c0b8b354c25",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: annex II of royal decree no. 1 was read in full in the unofficial French FisconetPlus collection (a secondary source, with extraction typos) and the grids named match. It applies to a company running Flie as a filer of VAT returns, among them the grids for construction reverse charge."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2021-04-10",
+      "evidenceIds": ["e17"],
+      "note": "Justel: annex II of royal decree no. 1 was replaced by art. 3 of the royal decree of 29 March 2021, in force on 10 April 2021. The FisconetPlus note gives the same date but cites another decree by mistake. The archived texts show no later amendment of annex II. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
