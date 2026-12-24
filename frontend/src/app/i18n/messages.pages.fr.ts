@@ -1026,6 +1026,12 @@ export const pagesFr: PageMessages = {
   'taxCodes.added': 'Code TVA {name} ajouté.',
   'taxCodes.archivedDone': 'Code TVA {name} archivé.',
   'taxCodes.restored': 'Code TVA {name} rétabli.',
+  'taxCodes.editNote': 'Modifier la mention',
+  'taxCodes.editNoteOne': 'Modifier la mention de {name}',
+  'taxCodes.noteOf': 'Mention sur les factures avec {name}',
+  'taxCodes.noteHint':
+    '2.000 caractères au maximum. Les lignes de facture ajoutées à partir de maintenant portent la nouvelle mention ; celles qui ont déjà l’ancienne la gardent.',
+  'taxCodes.noteSaved': 'Mention de {name} enregistrée.',
   'quotes.versionState': 'Version {number} : {state}',
   'quotes.state.draft': 'brouillon',
   'quotes.state.in-review': 'envoyée pour examen',
@@ -1120,6 +1126,9 @@ export const pagesFr: PageMessages = {
   'quotes.plan.tooLong':
     'Ensemble, les textes dépassent 4 000 caractères. Raccourcissez d’abord le vôtre.',
   'quotes.plan.prevention': 'Mesure de prévention du plan de sécurité',
+  'quotes.premium.title': 'Données pour une prime à la rénovation',
+  'quotes.premium.hint':
+    'Facultatif. La fiche de prime de la facture les reprend. Elles ne figurent pas sur l’exemplaire du client.',
   'quotes.plan.tag': 'prévention',
   'quotes.plan.total': 'Mesures de prévention : {amount} hors TVA, comprises dans le total',
   'quotes.plan.noLines':
@@ -7528,6 +7537,9 @@ export const pagesFr: PageMessages = {
   'premium.namedHint': 'En Flandre, un adulte qui habite avec cette personne convient aussi.',
   'premium.done': 'Travaux réalisés le',
   'premium.useOrder': 'Reprendre le {date} du bon de travail « {title} »',
+  'premium.takeOver': 'Reprendre du devis',
+  'premium.takenOver':
+    'Les données des produits viennent du devis. Comparez-les à ce qui a été placé, puis enregistrez la fiche.',
   'premium.kind': 'Catégorie de prime',
   'premium.kind.none': 'Pas pour une prime',
   'premium.kind.roof-insulation': 'Isolation du toit ou du plancher des combles',
@@ -7811,8 +7823,124 @@ export const pagesFr: PageMessages = {
     'Travaux immobiliers en autoliquidation : ajoutez aussi ce texte à la facture si le client ne vous a pas signalé qu’il ne dépose pas de déclaration périodique à la TVA (arrêté royal n° 1, art. 20, § 3). S’il ne le conteste pas par écrit dans le mois, vous n’êtes pas responsable s’il ne devait finalement pas déposer de déclaration périodique, sauf collusion.',
   'invoices.statement.renovation':
     'Rénovation d’un logement à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXI, § 1er, 5°). Indiquez aussi pourquoi le taux s’applique. D’autres règles valent pour d’autres travaux à 6 %.',
+  'invoices.statement.heat-pump':
+    'Pompe à chaleur à 6 % dans un logement de moins de dix ans : ce texte sur la facture est une condition du taux (arrêté royal n° 20, art. 1quater/1, § 2, 5°). Indiquez aussi pourquoi le taux s’applique. Pour un logement encore jamais occupé, demandez à votre comptable quel texte utiliser.',
   'invoices.statement.copy':
     'Copiez le texte dans la remarque de la facture. En cas de doute, demandez à votre comptable.',
+  'invoiceVat.title': 'Régime de TVA par ligne',
+  'invoiceVat.intro':
+    'Répondez aux questions sur le client, le bâtiment et les travaux. Flie propose un régime par ligne ; vous le confirmez ou en choisissez un autre.',
+  'invoiceVat.choose': 'Choisir',
+  'invoiceVat.customer': 'Qui est le client ?',
+  'invoiceVat.customer.returns': 'Dépose des déclarations périodiques à la TVA en Belgique',
+  'invoiceVat.customer.end-user':
+    'Occupe, loue ou vend le logement et ne dépose pas de déclarations',
+  'invoiceVat.customer.other': 'Autre, par exemple une entreprise sans déclarations à la TVA',
+  'invoiceVat.customerHelp':
+    'Un indépendant qui ne fait faire des travaux que pour son propre logement privé relève du deuxième choix, même avec un numéro de TVA. Une association de copropriétaires aussi. Une petite entreprise sous le régime de la franchise ne dépose pas de déclarations périodiques. Un membre d’une unité TVA qui dépose des déclarations relève du premier choix. Celui qui y propose un hébergement hôtelier ou de vacances relève du troisième.',
+  'invoiceVat.job': 'Sur quoi portent les travaux ?',
+  'invoiceVat.job.existing-home': 'Un logement existant, ou un bâtiment qui en devient un',
+  'invoiceVat.job.rebuild': 'Un logement démoli et reconstruit, avec la déclaration du client',
+  'invoiceVat.job.rebuild-undeclared': 'Un logement démoli et reconstruit, sans cette déclaration',
+  'invoiceVat.job.new-home': 'Un logement neuf',
+  'invoiceVat.job.special':
+    'Une école, un internat, une maison de repos, un centre d’accueil, un logement social ou pour personnes handicapées',
+  'invoiceVat.job.other': 'Un autre bâtiment, comme un bureau ou un atelier',
+  'invoiceVat.existingHelp':
+    'Une extension ne compte comme logement existant que si l’ancienne partie reste supérieure à la moitié de la surface totale et si la nouvelle ne peut pas fonctionner seule. Reconstruire derrière une façade conservée, c’est un logement neuf. Lors d’une lourde transformation, les murs porteurs conservés doivent être ensemble nettement plus longs que les nouveaux ; sinon, c’est un logement neuf.',
+  'invoiceVat.rebuildHelp':
+    'Vérifiez votre copie : formulaire 111/1 (logement propre), 111/2 (location sociale) ou 111/5 (location), pas 111/3. Le client l’a envoyé avant que la TVA soit exigible, et celle-ci l’est au plus tard le 31 décembre de l’année de la première occupation. Le nouveau logement se trouve sur la même parcelle. Si l’un des maîtres d’ouvrage ne remplit pas les conditions, le montant est réparti. Indiquez les données de la déclaration sur la facture. La superficie habitable est de 200 m² au maximum (pas pour le 111/2). Avec le 111/1, c’est le seul logement propre du client.',
+  'invoiceVat.year': 'Année de la première occupation du logement',
+  'invoiceVat.yearHelp':
+    'Comparée à {year}, l’année de cette facture. La loi parle de la première facture des travaux ; les exemples de l’administration regardent chaque facture. Si cela fait une différence, demandez à votre comptable. Si un autre bâtiment devient un logement, prenez l’année de la première utilisation de ce bâtiment. Pour les parties communes d’un immeuble, c’est le premier appartement occupé qui compte.',
+  'invoiceVat.use': 'Comment le logement est-il utilisé après les travaux ?',
+  'invoiceVat.use.private': 'Uniquement ou surtout pour y habiter',
+  'invoiceVat.use.mixed':
+    'Pour la moitié ou plus à titre professionnel, ou avec une unité séparée à cet usage, comme un magasin ou un bureau',
+  'invoiceVat.workAll': 'Sur quel travail portent les lignes ?',
+  'invoiceVat.work': 'Travail de cette ligne',
+  'invoiceVat.asAbove': 'Comme choisi ci-dessus',
+  'invoiceVat.work.works': 'Travaux au bâtiment',
+  'invoiceVat.work.private-part': 'Travaux à la seule partie privée',
+  'invoiceVat.work.business-rooms': 'Travaux aux seuls locaux professionnels',
+  'invoiceVat.work.heat-pump': 'Pompe à chaleur, fournie et placée',
+  'invoiceVat.work.fossil-heating':
+    'Chauffage au gaz, au mazout ou au charbon, nouveau ou remplacé',
+  'invoiceVat.work.outside': 'Jardin, clôture, parking, ou piscine ou sauna (même à l’intérieur)',
+  'invoiceVat.work.cleaning': 'Nettoyage courant, comme laver les vitres',
+  'invoiceVat.work.not-works':
+    'Pas de travaux immobiliers : simple livraison, appareils de cuisine, lampes, contrôle ou autre service',
+  'invoiceVat.workHelp': 'Quel travail va où ?',
+  'invoiceVat.workHelp.fossil':
+    'Chauffage au gaz, au mazout ou au charbon : la chaudière avec sa régulation, sa pompe intégrée et son ballon d’eau chaude, le brûleur, le conduit de fumée, la conduite de combustible, la citerne ou le poêle. Remplacer l’un de ces éléments ou enlever l’ancienne chaudière en fait aussi partie. Réparations, entretien, radiateurs et conduites d’eau sont des travaux au bâtiment. Un prix unique pour le tout est à 21 %, donc séparez-le.',
+  'invoiceVat.workHelp.pump':
+    'Pompe à chaleur : vous la fournissez et la placez, elle ne partage pas son circuit d’eau avec un appareil qui utilise autre chose que l’électricité, elle ne sert pas seulement à chauffer une piscine ou à refroidir, et l’installateur confirme que son étiquette énergétique convient. Dans un logement de moins de dix ans, radiateurs, tuyaux et réparations sont des travaux au bâtiment.',
+  'invoiceVat.workHelp.outside':
+    'À l’extérieur : une terrasse contre le logement, l’allée de la rue à la porte et une véranda ou pergola fixée au logement peuvent compter comme travaux au bâtiment. Clôtures, portails, parkings et travaux de jardin, non. La façade, le toit, les fenêtres et la peinture extérieure sont des travaux au bâtiment ; un garage près du logement peut l’être aussi. Une pompe à chaleur ou des panneaux solaires destinés uniquement à une piscine vont avec la piscine.',
+  'invoiceVat.workHelp.mixed':
+    'Un logement avec une activité professionnelle : mettez la partie privée et les locaux professionnels sur des lignes séparées.',
+  'invoiceVat.workHelp.other':
+    'Mettre à disposition du personnel qui exécute des travaux compte comme travaux au bâtiment.',
+  'invoiceVat.suggested': 'Proposition : {treatment}.',
+  'invoiceVat.treatment': 'Régime de TVA',
+  'invoiceVat.treatment.normal': '21 %, le taux normal',
+  'invoiceVat.treatment.reverse-charge': 'Autoliquidation, le client doit la TVA',
+  'invoiceVat.treatment.renovation': '6 %, logement d’au moins dix ans',
+  'invoiceVat.treatment.rebuild': '6 %, démolition et reconstruction',
+  'invoiceVat.treatment.heat-pump': '6 %, pompe à chaleur',
+  'invoiceVat.reason.missing':
+    'Répondez aux questions ci-dessus pour une proposition. Le taux normal est de 21 %.',
+  'invoiceVat.reason.not-works':
+    'L’autoliquidation et les taux réduits pour travaux ne s’y appliquent pas.',
+  'invoiceVat.reason.reverse-charge':
+    'Travaux immobiliers pour un client qui dépose des déclarations périodiques (arrêté royal n° 1, art. 20).',
+  'invoiceVat.reason.fossil-heating':
+    'Les taux réduits excluent le chauffage au gaz, au mazout ou au charbon, nouveau ou remplacé.',
+  'invoiceVat.reason.outside':
+    'Les taux réduits excluent jardins, clôtures, parkings, piscines et saunas.',
+  'invoiceVat.reason.cleaning': 'Les taux réduits excluent le nettoyage courant.',
+  'invoiceVat.reason.business-rooms': 'Les taux réduits ne valent que pour le logement privé.',
+  'invoiceVat.reason.special':
+    'Un taux réduit peut s’appliquer selon des règles que Flie ne vérifie pas. Demandez à votre comptable.',
+  'invoiceVat.reason.rebuild':
+    'Démolition et reconstruction avec la déclaration du client (arrêté royal n° 20, tableau A, rubrique XXXVII).',
+  'invoiceVat.reason.customer-other':
+    'Les taux réduits pour un logement ne valent que pour le consommateur final.',
+  'invoiceVat.reason.job-other': 'Les taux réduits ne valent que pour un logement privé.',
+  'invoiceVat.reason.new-home':
+    'Un logement neuf n’a pas de taux réduit sans la déclaration de démolition et reconstruction.',
+  'invoiceVat.reason.heat-pump-new-home':
+    'Pour un logement neuf, cela repose sur une circulaire de l’administration (2026/C/19), pour un contrat d’entreprise et non une vente. Cela vaut jusqu’à fin 2030.',
+  'invoiceVat.reason.split':
+    'Seule la partie privée peut bénéficier d’un taux réduit. Séparez le prix : une ligne pour la partie privée, une pour les locaux professionnels.',
+  'invoiceVat.reason.renovation':
+    'Travaux à un logement privé occupé pour la première fois il y a au moins dix années civiles, pour le consommateur final (arrêté royal n° 20, tableau A, rubrique XXXI).',
+  'invoiceVat.reason.heat-pump':
+    'Une pompe à chaleur dans un logement de moins de dix ans, si la TVA est exigible de 2026 à 2030 (arrêté royal n° 20, art. 1quater/1).',
+  'invoiceVat.reason.young-home':
+    'Le logement a été occupé pour la première fois il y a moins de dix années civiles.',
+  'invoiceVat.noCode.normal': 'Vous n’avez pas de code TVA actif à 21 %.',
+  'invoiceVat.noCode.reverse-charge': 'Vous n’avez pas de code TVA actif à 0 %.',
+  'invoiceVat.noCode.reduced': 'Vous n’avez pas de code TVA actif à 6 %.',
+  'invoiceVat.addCode': 'Ajoutez-en un sur la page des factures',
+  'invoiceVat.confirmed': '{treatment}, confirmé le {date}',
+  'invoiceVat.confirm': 'Confirmer pour toutes les lignes',
+  'invoiceVat.notReady': 'Choisissez d’abord un régime et un code TVA pour chaque ligne.',
+  'invoiceVat.saved': 'Régime de TVA confirmé.',
+  'invoiceVat.notStored': 'Flie conserve le régime que vous confirmez, pas vos réponses.',
+  'invoiceVat.limits':
+    'Règles version {version}, lues par une IA et non vérifiées par un juriste. Elles valent pour un vendeur belge qui facture la TVA, pas pour le régime de la franchise ni pour un vendeur à l’étranger. En cas de doute, demandez à votre comptable. Elles ne valent que pour des travaux en Belgique.',
+  'invoiceVat.work.demolition': 'Démolition seule, sans transformation',
+  'invoiceVat.workHelp.appliances':
+    'Mettez les appareils de cuisine et les lampes sur une ligne séparée, même si vous les placez. Une lampe encastrée dans le plafond peut compter comme travail au bâtiment.',
+  'invoiceVat.workHelp.cleaning':
+    'Nettoyer une façade, ramoner une cheminée et déboucher des canalisations sont des travaux au bâtiment.',
+  'invoiceVat.reason.demolition':
+    'Le taux de 6 % pour la rénovation ne couvre pas la démolition seule.',
+  'invoiceVat.earlierYear':
+    'Confirmé une année précédente. Le taux peut dépendre de l’année de la facture : répondez aux questions et confirmez à nouveau.',
+  'invoiceVat.issueEarlierYear':
+    'Le régime de TVA a été confirmé une année précédente et a pu changer. Émettre quand même la facture ?',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',
   'invoices.lines': 'Lignes',
   'invoices.noLines': 'Pas encore de lignes.',

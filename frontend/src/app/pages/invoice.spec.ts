@@ -62,6 +62,7 @@ const detail = (over: Partial<InvoiceDetail['invoice']> = {}): InvoiceDetail => 
       creditsLineId: null,
       releasedByLineId: null,
       creditedBy: null,
+      vat: null,
     },
   ],
   project: {

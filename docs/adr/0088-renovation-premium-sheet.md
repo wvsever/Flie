@@ -28,7 +28,7 @@ A private customer who asks a regional renovation premium needs an invoice with 
 
 ## Not in this slice
 
-Solar water heaters and heat pumps outside homes, which the 2026 decree no longer covers for this premium; facts taken from the quotation line; a worker's certificate of competence taken from [BC8](../belgian-construction-plan.md#ticket-bc8), because naming a worker on a customer's paper needs the owner's yes, so the number is typed; the EAN code, which the customer has; Wallonia; the regional basic conditions a Breyne contract annexes. No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
+Solar water heaters and heat pumps outside homes, which the 2026 decree no longer covers for this premium; facts taken from the quotation line (built on 24 December 2026, [ADR 0166](0166-premium-facts-on-a-quotation-line.md)); a worker's certificate of competence taken from [BC8](../belgian-construction-plan.md#ticket-bc8), because naming a worker on a customer's paper needs the owner's yes, so the number is typed; the EAN code, which the customer has; Wallonia; the regional basic conditions a Breyne contract annexes. No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 

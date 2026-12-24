@@ -23,6 +23,7 @@
  * {@link QuotationTotals}; keep these shapes stable.
  */
 import { MATERIAL_UNITS } from './materials';
+import { readQuotedPremium, type PremiumLine } from './premium-sheets';
 import { RATE_MAX_BASIS_POINTS, type TaxCode } from './tax-codes';
 
 export const LINE_KINDS = ['labour', 'material', 'machine', 'other'] as const;
@@ -73,6 +74,8 @@ export interface QuotationLine {
   readonly netCents: number;
   /** A prevention measure of the customer's safety and health plan (BC59, ADR 0120). */
   readonly prevention: boolean;
+  /** Product facts for the customer's renovation premium, or null (BC17, ADR 0166). */
+  readonly premium: PremiumLine | null;
 }
 
 /**
@@ -285,6 +288,8 @@ export interface LineInput {
   readonly taxCodeId: string;
   /** Null when the request leaves it out, which keeps what the line has. */
   readonly prevention: boolean | null;
+  /** Undefined when the request leaves it out, which keeps what the line has. */
+  readonly premium: PremiumLine | null | undefined;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -328,6 +333,9 @@ export function readLines(raw: unknown): readonly LineInput[] | Problem {
     if (typeof taxCodeId !== 'string' || !UUID.test(taxCodeId)) return at('taxCodeId', 'required');
     const prevention = body['prevention'] ?? null;
     if (prevention !== null && typeof prevention !== 'boolean') return at('prevention', 'boolean');
+    const premium = readQuotedPremium(body['premium']);
+    if (premium !== null && premium !== undefined && 'field' in premium)
+      return at(`premium.${premium.field}`, premium.reason);
     lines.push({
       id,
       kind,
@@ -338,6 +346,7 @@ export function readLines(raw: unknown): readonly LineInput[] | Problem {
       unitCostCents: rawCost,
       taxCodeId,
       prevention,
+      premium,
     });
   }
   return lines;
@@ -348,7 +357,7 @@ export function toLine(
   input: LineInput,
   revisionId: string,
   position: number,
-  kept: Pick<QuotationLine, 'sourceLineId' | 'prevention'> | undefined,
+  kept: Pick<QuotationLine, 'sourceLineId' | 'prevention' | 'premium'> | undefined,
   code: Pick<TaxCode, 'label' | 'rateBasisPoints'>,
 ): QuotationLine {
   return {
@@ -357,6 +366,7 @@ export function toLine(
     position,
     sourceLineId: kept?.sourceLineId ?? null,
     prevention: input.prevention ?? kept?.prevention ?? false,
+    premium: input.premium === undefined ? (kept?.premium ?? null) : input.premium,
     taxLabel: code.label,
     taxRateBasisPoints: code.rateBasisPoints,
     netCents: lineNetCents(input.quantityThousandths, input.unitPriceCents),

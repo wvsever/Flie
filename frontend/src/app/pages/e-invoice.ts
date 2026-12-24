@@ -14,7 +14,7 @@ import { I18n } from '../i18n/i18n.service';
 import {
   eInvoiceProblems,
   eInvoiceXml,
-  isZeroRated,
+  needsZeroReason,
   KNOWN_UNITS,
   readIban,
   sellerOf,
@@ -177,7 +177,7 @@ export class EInvoice {
   protected readonly ownUnits = computed(() => typedUnits(this.detail().lines));
   protected readonly zeroLines = computed(() => {
     const found = new Map<string, string>();
-    for (const line of this.detail().lines.filter(isZeroRated))
+    for (const line of this.detail().lines.filter(needsZeroReason))
       found.set(zeroKey(line), line.taxLabel);
     return [...found].map(([key, label]) => ({ key, label }));
   });

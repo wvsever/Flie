@@ -3,6 +3,7 @@
  * once-only billing of each source, the gap-free number given once when an invoice is issued,
  * versions, and an audit event for every change, without amounts or customer details.
  */
+import type { LineVat, VatTreatment } from '../domain/invoice-vat';
 import type { InvoiceKind, InvoiceState, LineKind, SourceKind } from '../domain/invoices';
 
 export interface Invoice {
@@ -85,6 +86,18 @@ export interface InvoiceLineView extends InvoiceLine {
     readonly number: string | null;
     readonly state: InvoiceState;
   } | null;
+  /** The VAT treatment the office confirmed; a credit line has that of the line it corrects. */
+  readonly vat: LineVat | null;
+}
+
+/** A line's confirmed treatment with the tax code as it reads now. */
+export interface VatConfirmation {
+  readonly lineId: string;
+  readonly treatment: VatTreatment;
+  readonly taxCodeId: string;
+  readonly taxLabel: string;
+  readonly taxRateBasisPoints: number;
+  readonly taxNote: string | null;
 }
 
 export interface InvoiceSettings {
@@ -291,6 +304,15 @@ export interface InvoiceStore {
     cap: Cap | null,
     now: string,
   ): Promise<AddLineOutcome>;
+  /** Sets the tax codes and records the treatments of a draft's lines, all of them or none. */
+  confirmVat(
+    actorId: string,
+    invoiceId: string,
+    confirmations: readonly VatConfirmation[],
+    rulesVersion: number,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean>;
   removeLine(
     actorId: string,
     invoiceId: string,

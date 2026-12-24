@@ -229,6 +229,7 @@ export async function resetDatabase(): Promise<void> {
       'agency_invoice_lines',
       'premium_statements',
       'premium_sheets',
+      'invoice_line_vat',
       'invoice_lines',
       'invoices',
       'invoice_number_series',

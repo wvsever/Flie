@@ -326,7 +326,59 @@ export interface PremiumSources {
     readonly orderTitle: string;
     readonly addedAt: string;
   }[];
+  /** The product facts typed on the quotation line that an invoice line bills (ADR 0166). */
+  readonly quoted: Readonly<Record<string, PremiumLine>>;
 }
+
+/**
+ * The product facts a quotation line can hold; the server takes no others. Amounts, dates, the
+ * photo and the number of a person's certificate belong to the works and the invoice.
+ */
+export const QUOTED_FIELDS: readonly PremiumField[] = [
+  'placement',
+  'material',
+  'brand',
+  'type',
+  'area',
+  'thickness',
+  'rd',
+  'lambda',
+  'ug',
+  'u',
+  'stsNumber',
+  'pumpType',
+  'thermalPower',
+  'compressorPower',
+  'gasPower',
+  'energyLabel',
+  'efficiency',
+  'refrigerant',
+  'litres',
+  'annexCode',
+];
+/** The facts to type on a quotation line of this kind. */
+export function quotedFieldsOf(kind: PremiumKind): PremiumField[] {
+  const { asked, optional } = kindRule(kind, null);
+  return [...asked.flat(), ...optional].filter((field) => QUOTED_FIELDS.includes(field));
+}
+
+/**
+ * What an invoice line takes over from its quotation line, or null when the region does not know
+ * the kind. An area billed in square metres is the area placed, so it goes before the quoted one.
+ */
+export function takenOver(
+  line: Pick<InvoiceLine, 'unit' | 'quantityThousandths'>,
+  quoted: PremiumLine | undefined,
+  region: Region | null,
+): PremiumLine | null {
+  if (quoted === undefined || !kindsOf(region).includes(quoted.kind)) return null;
+  const billed = line.unit === 'square-metre' && quotedFieldsOf(quoted.kind).includes('area');
+  const area = Math.round(line.quantityThousandths / 10) / 100;
+  return billed && area > 0
+    ? { kind: quoted.kind, values: { ...quoted.values, area: String(area) } }
+    : quoted;
+}
+
 export interface PremiumContent {
   readonly title: string;
   readonly sections: readonly PremiumSection[];

@@ -39,8 +39,15 @@ import { ContractChecksCard } from './contract-checks';
 import { ContractCopy } from './contract-copy';
 import { EarlyStartCard } from './early-start';
 import { parseQuantity } from './materials';
+import type { PremiumLine } from './premium-rules';
 import { QuotationAsbestos } from './quotation-asbestos';
 import { QuotationExtraCard } from './quotation-extra';
+import {
+  QuotationPremium,
+  readTypedPremium,
+  typedPremium,
+  type TypedPremium,
+} from './quotation-premium';
 import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
 import { RenovationLoanCard } from './renovation-loan';
 import { TenderCard } from './tender';
@@ -56,6 +63,7 @@ interface EditLine {
   readonly cost: string;
   readonly taxCodeId: string;
   readonly prevention: boolean;
+  readonly premium: TypedPremium | null;
 }
 
 type Parsed = TotalsLine & {
@@ -64,6 +72,7 @@ type Parsed = TotalsLine & {
   readonly description: string;
   readonly unit: QuotationUnit;
   readonly prevention: boolean;
+  readonly premium: PremiumLine | null;
 };
 
 /**
@@ -80,6 +89,7 @@ type Parsed = TotalsLine & {
     ContractChecksCard,
     EarlyStartCard,
     QuotationAsbestos,
+    QuotationPremium,
     ContractCopy,
     SafetyPlanForm,
     SafetyPlanPapers,
@@ -335,6 +345,12 @@ type Parsed = TotalsLine & {
                       {{ i18n.t('quotes.plan.prevention') }}
                     </label>
                   }
+                  <flie-quotation-premium
+                    class="wide"
+                    [premium]="line.premium"
+                    [index]="i"
+                    (changed)="setPremium(i, $event)"
+                  />
                   <p class="field wide small" [attr.data-line-amount]="i + 1">
                     {{ lineAmount(i) }}
                   </p>
@@ -640,7 +656,9 @@ export class QuotationPage implements OnInit {
       const unitPriceCents = parseAmountCents(line.price);
       const unitCostCents = line.cost.trim() === '' ? null : parseAmountCents(line.cost);
       const code = codes.get(line.taxCodeId);
+      const premium = readTypedPremium(line.premium);
       if (
+        'unreadable' in premium ||
         quantityThousandths === null ||
         unitPriceCents === null ||
         (line.cost.trim() !== '' && unitCostCents === null) ||
@@ -654,6 +672,7 @@ export class QuotationPage implements OnInit {
         description: line.description.trim(),
         unit: line.unit,
         prevention: line.prevention,
+        premium: premium.line,
         quantityThousandths,
         unitPriceCents,
         unitCostCents,
@@ -731,7 +750,11 @@ export class QuotationPage implements OnInit {
     });
   }
 
-  protected edit(index: number, field: Exclude<keyof EditLine, 'prevention'>, value: string): void {
+  protected edit(
+    index: number,
+    field: Exclude<keyof EditLine, 'prevention' | 'premium'>,
+    value: string,
+  ): void {
     this.lines.update((lines) =>
       lines.map((line, at) => (at === index ? { ...line, [field]: value } : line)),
     );
@@ -741,6 +764,13 @@ export class QuotationPage implements OnInit {
   protected tag(index: number, prevention: boolean): void {
     this.lines.update((lines) =>
       lines.map((line, at) => (at === index ? { ...line, prevention } : line)),
+    );
+    this.dirty.set(true);
+  }
+
+  protected setPremium(index: number, premium: TypedPremium | null): void {
+    this.lines.update((lines) =>
+      lines.map((line, at) => (at === index ? { ...line, premium } : line)),
     );
     this.dirty.set(true);
   }
@@ -759,6 +789,7 @@ export class QuotationPage implements OnInit {
         cost: '',
         taxCodeId: code?.id ?? '',
         prevention: false,
+        premium: null,
       },
     ]);
     this.dirty.set(true);
@@ -795,6 +826,7 @@ export class QuotationPage implements OnInit {
               unitCostCents: line.unitCostCents,
               taxCodeId: line.taxCodeId,
               prevention: line.prevention,
+              premium: line.premium,
             },
           ],
     );
@@ -853,6 +885,7 @@ export class QuotationPage implements OnInit {
         cost: line.unitCostCents === null ? '' : amountText(line.unitCostCents),
         taxCodeId: line.taxCodeId,
         prevention: line.prevention,
+        premium: typedPremium(this.i18n, line.premium),
       })),
     );
     this.dirty.set(false);

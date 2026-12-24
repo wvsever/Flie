@@ -138,6 +138,7 @@ describe('QuotationPage (B1)', () => {
           unitCostCents: 3000,
           taxCodeId: CODE,
           prevention: false,
+          premium: null,
         },
       ],
     });
@@ -157,6 +158,53 @@ describe('QuotationPage (B1)', () => {
     expect(save?.disabled).toBe(false);
   });
 
+  it('keeps product facts for a renovation premium on a line, and refuses a half-typed number', async () => {
+    const line = {
+      id: '99999999-9999-4999-8999-999999999999',
+      revisionId: DRAFT,
+      position: 1,
+      sourceLineId: null,
+      kind: 'material',
+      description: 'Roof insulation',
+      quantityThousandths: 80_000,
+      unit: 'square-metre',
+      unitPriceCents: 6000,
+      unitCostCents: null,
+      taxCodeId: CODE,
+      prevention: false,
+      premium: { kind: 'roof-insulation', values: { brand: 'Example', rd: '4.5' } },
+    };
+    await open([revision({ lines: [line] })]);
+    const save = async () => {
+      root().querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit'));
+      await settle(fixture);
+    };
+    // Costs and dates belong to the invoice, not to a quotation.
+    expect(root().querySelector('#line-premium-0-materialCost')).toBeNull();
+    type('line-premium-0-rd', '5,');
+    await save();
+    http.expectNone(`/api/v1/quotation-revisions/${DRAFT}`);
+    expect(root().querySelector('[data-quoted-premium] [role=alert]')?.textContent).toContain(
+      'Type a number',
+    );
+    type('line-premium-0-rd', '5,25');
+    await save();
+    const request = http.expectOne(`/api/v1/quotation-revisions/${DRAFT}`);
+    expect(request.request.body).toMatchObject({
+      lines: [{ premium: { kind: 'roof-insulation', values: { brand: 'Example', rd: '5.25' } } }],
+    });
+    request.flush(revision({ version: 2 }));
+    await settle(fixture);
+    http.expectOne(`/api/v1/quotations/${QUOTATION}`).flush({
+      quotation: { id: QUOTATION, projectId: PROJECT },
+      budgetRevisionId: null,
+      revisions: [revision({ version: 2, lines: [line] })],
+    });
+    http.expectOne('/api/v1/tax-codes').flush({ taxCodes: [code] });
+    http.expectOne('/api/v1/projects').flush({ projects: [] });
+    await settle(fixture);
+  });
+
   it('keeps the actions off after a save until the new version number is read', async () => {
     const line = {
       id: '99999999-9999-4999-8999-999999999999',
@@ -170,6 +218,7 @@ describe('QuotationPage (B1)', () => {
       unitPriceCents: 10000,
       unitCostCents: 7000,
       taxCodeId: CODE,
+      premium: null,
     };
     await open([revision({ lines: [line] })]);
     const review = (): HTMLButtonElement | undefined =>
@@ -268,6 +317,7 @@ describe('QuotationPage (B1)', () => {
     taxRateBasisPoints: 2100,
     netCents,
     prevention,
+    premium: null,
   });
   const plan = { requested: true, reference: 'VGP-3', parts: null, approach: null };
   const gaps = (): string => root().querySelector('[data-plan-gaps]')?.textContent ?? '';

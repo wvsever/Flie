@@ -15,6 +15,7 @@ import type {
   InvoiceSummary,
   Issue,
   QuotationLineFacts,
+  VatConfirmation,
   WorkOrderFacts,
 } from '../../application/invoice-ports';
 import {
@@ -24,6 +25,7 @@ import {
   type LineKind,
   type SourceKind,
 } from '../../domain/invoices';
+import type { VatTreatment } from '../../domain/invoice-vat';
 import { mirrorTaxCodes } from './d1-tax-code-store';
 import { INVOICE_ARCHIVE_YEARS, issuedInvoiceArchiveUntilSql } from '../../domain/company-choices';
 
@@ -193,8 +195,9 @@ export class D1InvoiceStore implements InvoiceStore {
     const rows = await this.db
       .prepare(
         `SELECT l.*, c.invoice_id AS credited_invoice_id, ci.number AS credited_number,
-           ci.state AS credited_state
+           ci.state AS credited_state, v.treatment, v.rules_version, v.confirmed_at
          FROM invoice_lines l
+           LEFT JOIN invoice_line_vat v ON v.line_id = COALESCE(l.credits_line_id, l.id)
            LEFT JOIN invoice_lines c ON c.credits_line_id = l.id
            LEFT JOIN invoices ci ON ci.id = c.invoice_id
          WHERE l.invoice_id = ? ORDER BY l.position`,
@@ -205,6 +208,9 @@ export class D1InvoiceStore implements InvoiceStore {
           credited_invoice_id: string | null;
           credited_number: string | null;
           credited_state: InvoiceState | null;
+          treatment: VatTreatment | null;
+          rules_version: number | null;
+          confirmed_at: string | null;
         }
       >();
     return rows.results.map((r) => ({
@@ -216,6 +222,14 @@ export class D1InvoiceStore implements InvoiceStore {
               invoiceId: r.credited_invoice_id,
               number: r.credited_number,
               state: r.credited_state ?? 'draft',
+            },
+      vat:
+        r.treatment === null
+          ? null
+          : {
+              treatment: r.treatment,
+              rulesVersion: r.rules_version ?? 1,
+              confirmedAt: r.confirmed_at ?? '',
             },
     }));
   }
@@ -684,9 +698,15 @@ export class D1InvoiceStore implements InvoiceStore {
     const draft = `EXISTS (SELECT 1 FROM invoices WHERE id = ?1 AND version = ?2 AND state = 'draft')`;
     // A draft credit note's lines go too; the lines they named were never released by a draft.
     // So does a premium sheet started on the draft (BC17); statements exist for issued ones only.
-    const [, , deleted] = await this.db.batch([
+    const [, , , deleted] = await this.db.batch([
       this.db
         .prepare(`DELETE FROM premium_sheets WHERE invoice_id = ?1 AND ${draft}`)
+        .bind(id, expectedVersion),
+      this.db
+        .prepare(
+          `DELETE FROM invoice_line_vat WHERE ${draft}
+             AND line_id IN (SELECT id FROM invoice_lines WHERE invoice_id = ?1)`,
+        )
         .bind(id, expectedVersion),
       this.db
         .prepare(`DELETE FROM invoice_lines WHERE invoice_id = ?1 AND ${draft}`)
@@ -786,6 +806,55 @@ export class D1InvoiceStore implements InvoiceStore {
     return line.sourceKind === 'quotation-line' ? 'stale-quotation' : 'over-cap';
   }
 
+  async confirmVat(
+    actorId: string,
+    invoiceId: string,
+    confirmations: readonly VatConfirmation[],
+    rulesVersion: number,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean> {
+    // The version moves on first; the lines change only when it did, in the same transaction.
+    const moved = `EXISTS (SELECT 1 FROM invoices WHERE id = ?1 AND version = ?2 + 1
+      AND updated_at = ?3 AND state = 'draft')`;
+    const chosen = JSON.stringify(confirmations);
+    const [updated] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE invoices SET version = version + 1, updated_at = ?3
+           WHERE id = ?1 AND version = ?2 AND state = 'draft'`,
+        )
+        .bind(invoiceId, expectedVersion, now),
+      this.audit(actorId, 'invoice.vat-confirmed', 'invoice', invoiceId, now, {
+        version: expectedVersion + 1,
+        lines: confirmations.length,
+      }),
+      ...mirrorTaxCodes(this.db),
+      this.db
+        .prepare(
+          `UPDATE invoice_lines SET tax_code_id = c.value ->> 'taxCodeId',
+             tax_label = c.value ->> 'taxLabel', tax_note = c.value ->> 'taxNote',
+             tax_rate_basis_points = c.value ->> 'taxRateBasisPoints'
+           FROM json_each(?4) c
+           WHERE invoice_lines.id = c.value ->> 'lineId' AND invoice_lines.invoice_id = ?1
+             AND ${moved}`,
+        )
+        .bind(invoiceId, expectedVersion, now, chosen),
+      this.db
+        .prepare(
+          `INSERT INTO invoice_line_vat (line_id, treatment, rules_version, confirmed_by, confirmed_at)
+           SELECT l.id, c.value ->> 'treatment', ?5, ?6, ?3
+           FROM json_each(?4) c JOIN invoice_lines l ON l.id = c.value ->> 'lineId'
+           WHERE l.invoice_id = ?1 AND ${moved}
+           ON CONFLICT (line_id) DO UPDATE SET treatment = excluded.treatment,
+             rules_version = excluded.rules_version, confirmed_by = excluded.confirmed_by,
+             confirmed_at = excluded.confirmed_at`,
+        )
+        .bind(invoiceId, expectedVersion, now, chosen, rulesVersion, actorId),
+    ]);
+    return (updated?.meta.changes ?? 0) === 1;
+  }
+
   async removeLine(
     actorId: string,
     invoiceId: string,
@@ -793,7 +862,14 @@ export class D1InvoiceStore implements InvoiceStore {
     expectedVersion: number,
     now: string,
   ): Promise<boolean> {
-    const [deleted] = await this.db.batch([
+    const [, deleted] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM invoice_line_vat
+           WHERE line_id = (SELECT id FROM invoice_lines WHERE id = ?1 AND invoice_id = ?2)
+             AND EXISTS (SELECT 1 FROM invoices WHERE id = ?2 AND version = ?3 AND state = 'draft')`,
+        )
+        .bind(lineId, invoiceId, expectedVersion),
       this.db
         .prepare(
           `DELETE FROM invoice_lines WHERE id = ?1 AND invoice_id = ?2

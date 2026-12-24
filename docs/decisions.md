@@ -165,3 +165,5 @@
 | [D-3014674e-b56e-448a-bdf1-d3d249093464](decisions/d-3014674e-b56e-448a-bdf1-d3d249093464.md#d-3014674e-b56e-448a-bdf1-d3d249093464) | BC58: the dates of a public tender on its quotation, three letters to print and an Overview reminder; advice only (ADR 0126) |
 | [D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4) | BC79 to BC93 are accepted except BC85; personal data only encrypted and deletable |
 | [D-39426cf3-900b-452b-8e80-32a8ef39f264](decisions/d-39426cf3-900b-452b-8e80-32a8ef39f264.md#d-39426cf3-900b-452b-8e80-32a8ef39f264) | BC85 is accepted as a printed sheet; none of the answers are stored |
+| [D-da9f9b4c-06c2-449b-b009-3e1e046b3999](decisions/d-da9f9b4c-06c2-449b-b009-3e1e046b3999.md#d-da9f9b4c-06c2-449b-b009-3e1e046b3999) | BC17: premium product facts on a quotation line |
+| [D-4b0c257d-98db-4a76-8f65-e8c63405b6b6](decisions/d-4b0c257d-98db-4a76-8f65-e8c63405b6b6.md#d-4b0c257d-98db-4a76-8f65-e8c63405b6b6) | BC10: a VAT treatment suggested per invoice line and confirmed by the office |

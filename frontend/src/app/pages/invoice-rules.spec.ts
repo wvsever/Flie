@@ -145,6 +145,7 @@ describe('invoice rules', () => {
     creditsLineId: null,
     releasedByLineId: null,
     creditedBy: null,
+    vat: null,
     ...over,
   });
 
