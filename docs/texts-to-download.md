@@ -759,3 +759,10 @@ Not in the manifest yet:
 - [ ] EU regulation changing GDPR art. 30(5) (procedure 2025/0130(COD)). Approved on 11 December 2026; no Official Journal number found on 24 December 2026. `lk-f4231580`.
 - [ ] Royal decree of 9 January 1975 (lock-out, public holidays), number unknown. `lk-c0fe1091`.
 - [ ] Any royal decree that brings art. 49 of the Programme Act of 26 December 2022 into force. `lk-a6906751`, `lk-b916c4ee`.
+
+## Walloon road-works signalling, 24 December 2026
+
+The texts below are listed for download in `legal-acquisition-retry-2026-12-24.json`. A line is ticked once the text has passed the archive review and is imported. The [research report](legal-knowledge/research-results/p1-138-140-walloon-road-works-2026-12-24.md) says which records wait for them.
+
+- [ ] Walloon Government decree of 16 December 2020 on the signalling of works and traffic obstacles, NUMAC 2021040366, Justel consolidated text, French ([source](https://www.ejustice.just.fgov.be/eli/arrete/2020/12/16/2021040366/justel)). `walloon-worksite-signalling-decree-2020-fr`.
+- [ ] Walloon Government decree of 6 June 2024 amending the decree of 16 December 2020 on the signalling of works, Justel file 2024-06-06/35, Belgian Official Gazette of 18 November 2024 ([source](https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=fr&la=F&cn=2024060635&table_name=loi)). `walloon-worksite-signalling-amendment-decree-2024-06-06`.
