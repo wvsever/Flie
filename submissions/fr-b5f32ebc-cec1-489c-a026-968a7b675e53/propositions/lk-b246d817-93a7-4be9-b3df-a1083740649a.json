@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-b246d817-93a7-4be9-b3df-a1083740649a",
+  "kind": "financial",
+  "title": "Flemish heritage operating subsidy (Government decree Article 10.1.50, first and second paragraphs): contributions of all authorities for the same activities are capped at 100% of the costs, and the subsidy is reduced by the excess",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-8ea11c1604ad00e674658a09",
+      "versionId": "1553525",
+      "versionStart": "2026-12-03",
+      "versionEnd": "",
+      "quote": "Dubbele subsidiëring is niet toegelaten. Als de begunstigde voor dezelfde activiteiten naast de werkingssubsidie, vermeld in artikel 10.1.44, ook nog andere financieringen van andere overheden ontvangt, met inbegrip van eventuele Europese middelen, kunnen de gezamenlijke overheidsbijdragen niet meer bedragen dan de totale en aangetoonde kosten."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-8ea11c1604ad00e674658a09",
+      "versionId": "1553525",
+      "versionStart": "2026-12-03",
+      "versionEnd": "",
+      "quote": "Als blijkt dat de gezamenlijke overheidsbijdragen 100% overschrijden, wordt de subsidie verminderd tot de gezamenlijke overheidsbijdrage gelijk is aan 100% van de totale en aanvaarde kosten. Het agentschap brengt de aanvrager op de hoogte van de beslissing om die vermindering toe te passen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-3528b61912dac75c02e06467",
+      "versionId": "1553519",
+      "versionStart": "2026-12-03",
+      "versionEnd": "",
+      "quote": "Binnen de perken van de kredieten die daarvoor ingeschreven zijn op de begroting van de Vlaamse Gemeenschap, kan de minister op eigen initiatief een werkingssubsidie toekennen aan een stichting of vereniging met rechtspersoonlijkheid waarvan de structurele werking onder meer tot doel heeft om bij te dragen aan het Vlaamse onroerenderfgoedbeleid."
+    }
+  ],
+  "actor": {
+    "text": "The authority side: the minister grants the operating subsidy of Article 10.1.44, and the agency informs the applicant of the reduction. The second paragraph is in the passive voice and does not name who decides on the reduction.",
+    "evidenceIds": [
+      "e2",
+      "e3"
+    ]
+  },
+  "action": {
+    "text": "Reduces the operating subsidy when the joint contributions of the authorities exceed 100%, until they equal 100% of the total and accepted costs. Up to the total and demonstrated costs, other funding from other authorities for the same activities, including European funds, may stand beside the subsidy.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The beneficiary, a foundation or association with legal personality whose structural work contributes to Flemish immovable heritage policy, receives the operating subsidy of Article 10.1.44.",
+      "evidenceIds": [
+        "e3"
+      ]
+    },
+    {
+      "text": "It also receives funding from other authorities, including any European funds, for the same activities.",
+      "evidenceIds": [
+        "e1"
+      ]
+    },
+    {
+      "text": "It appears that the joint contributions of the authorities exceed 100%.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The agency informs the applicant of the decision to apply the reduction. The article gives no time limit for this.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Cap: the total and demonstrated costs. Reduction: to 100% of the total and accepted costs.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "limitations": [
+    "Read in the archived Codex Vlaanderen consolidation: Article 10.1.50, version 1553525, and Article 10.1.44, version 1553519 (publisher start 3 December 2026, no end date). The publisher dates are not a verified effective period. The amending decree that inserted these articles is not archived, so its entry into force and any transitional rule are UNKNOWN.",
+    "Staying below the cap does not make every combination lawful: the third paragraph excludes cumulation of benefits based on the Immovable Heritage Decree for the same activities, works or services (lk-ab38dd6a-7d0b-44e0-ac77-6db4d0f9973d).",
+    "The first paragraph speaks of \"demonstrated\" costs (aangetoonde kosten) and the second of \"accepted\" costs (aanvaarde kosten). The article does not explain the difference.",
+    "Negative scenario: an operating subsidy and a grant of another authority that together stay at or below the demonstrated costs lead to no reduction under this rule.",
+    "LR5 improvement 2026-12-23: split from lk-02aac12d-12e9-43ee-8f26-25f9a8756907 (review claude-20261223-rv2d, package lp-28bb47730e0eca583acd6d39); the reduction is stated as an act of the authority side, not of the beneficiary.",
+    "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-02aac12d-12e9-43ee-8f26-25f9a8756907",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Cap and reduction part of the compound record; the quotations repeat its e1 and e2."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-12-03",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 10.1.50, Art. 10.1.44, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

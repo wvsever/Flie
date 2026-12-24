@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-a3ed4d61-1d33-4e71-8309-f839e82fd2cc",
+  "kind": "deadline",
+  "title": "Heritage research premium: decision of the agency within ninety days",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-7fa5f48d-be81-400a-8c53-247abdcbb326"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-16a66fbf8fb65b92670da869",
+      "versionId": "1413756",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "Het agentschap onderzoekt of de aanvraag in aanmerking komt voor een onderzoekspremie, en neemt een beslissing binnen een termijn van negentig dagen, die ingaat op de dag na de indiening van de aanvraag."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-16a66fbf8fb65b92670da869",
+      "versionId": "1413756",
+      "versionStart": "2020-12-15",
+      "versionEnd": "",
+      "quote": "De termijn vermeld in het eerste lid wordt geschorst tijdens de voormelde termijn voor het toevoegen van ontbrekende gegevens of documenten."
+    }
+  ],
+  "actor": {
+    "text": "The heritage agency",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Examines whether the application qualifies for a research premium and takes a decision.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "An application for a research premium was filed.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "If the agency asks for missing data or documents, the ninety-day term is suspended during the period that it sets for adding them (lk-e0689c36-3e2f-48c8-8b50-d0b94fbd7aa8).",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Ninety days, starting on the day after the application is filed.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Read in the archived Codex Vlaanderen text of the heritage government decree of 16 May 2014, article 11.3.10, first paragraph (version 1413756, publisher start 2020-12-15, no end date). The publisher dates are not a verified effective period.",
+    "The article states no consequence if no decision is taken within ninety days. The commitment of the premium and the copy to the applicant (second paragraph) and the grounds for refusal (fourth paragraph) are not stated as rules in this record.",
+    "The decree of 11 December 2020 that produced the archived version, with its transitional articles, is not archived. Whether applications filed before 15 December 2020 follow older rules is UNKNOWN.",
+    "Negative scenario: a heritage premium under the standard procedure has its own decision term (article 11.2.20).",
+    "LR5 improvement 2026-12-23: split from the compound record lk-754851ae-3e75-4af0-87c4-5c0cae936f48, which the Opus review claude-20261223-rv2c found to join separately amendable rules. This record states only the decision of the agency and its term (article 11.3.10, first paragraph). Quotations were checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated. Empty claim arrays do not establish the absence of further conditions, exceptions or thresholds. Not legal advice and not an executable rule."
+  ],
+  "review": null,
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-754851ae-3e75-4af0-87c4-5c0cae936f48",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "One-rule successor: the decision of the agency and its term (article 11.3.10, first paragraph)."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2020-12-15",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 11.3.10, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
