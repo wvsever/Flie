@@ -1,0 +1,1033 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-17874a37-d17a-41af-881b-1c9e9edac44c",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1572,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-84bc308495602d780a299ab2",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+      "startedAt": "2026-12-24T07:00:23Z",
+      "completedAt": "2026-12-24T07:08:40Z",
+      "assigned": [
+        "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+        "lk-2a5f0c65-cc0d-4152-afd9-1f100693fab0",
+        "lk-57e864a3-be7a-4044-aa87-54c59134ef8f",
+        "lk-a82406f5-aa48-4379-88ec-e36d3868d06c",
+        "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+        "lk-c61cd07c-62a8-46c8-8e48-04e1db30260f",
+        "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+        "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+        "lk-eeb5571d-c9fe-4113-a95e-64b13acde096"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+          "inputSha256": "af32500d8d849abb057169485b6669ec3f3d7039154e02a19f78b8f8f73221b5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-a2300d3a73ff4ef366d18961",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a4f55eb337eb0996be2c044a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58194de3c671807a6bd4c83c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9fb10f1e3e08219f3e41c81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3635f90ffdd36990cb507b64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-deeabd71f8da32adc8be24fc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eebc543041c06a7aaa448dce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette text of the decree inserting and amending art. 5.6.1.1.10 (Codex consolidation only)"
+          ],
+          "attestation": {
+            "propositionSha256": "af32500d8d849abb057169485b6669ec3f3d7039154e02a19f78b8f8f73221b5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that keeps a classified diesel or other fuel tank (rubric 6.4) at its depot or yard is the operator these VLAREM II rules address, subject to classification and labelling.",
+            "blind": true
+          },
+          "notes": "Checked against art. 5.6.1.1.10 (version from 1 January 2025, identical in the Codex copy of 13 December 2026), art. 5.6.1.1.1 \u00a7\u00a7 1-2 and the rubric 17 note of the classification list. 1\u00b0 to 3\u00b0 share the filling trigger and were not amended separately by art. 4 of the decree of 6 September 2024; the explained non-split is acceptable. No duplicate active record found."
+        },
+        {
+          "propositionId": "lk-2a5f0c65-cc0d-4152-afd9-1f100693fab0",
+          "inputSha256": "a3d3451b2ea2797e5b1b7644a8105b4fdb61e2a0b04b326b9fb4c1610ce0a3c8",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "The record does not point to the section-wide exemptions from the provisions on the construction and installation of tanks, pipes and filling point for existing tanks (arts. 5.6.1.2.11 \u00a7 2 and 5.6.1.3.17 \u00a7 2) and for tanks first classified in rubric 6.4 on 1 June 2015 (arts. 5.6.1.2.12 \u00a7 1 and 5.6.1.3.18 \u00a7 1), which its sibling record for 6\u00b0 (lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a) does name. Whether a means of level measurement is such a construction or installation provision is not settled by the text.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation naming those regimes (lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a, lk-83637f00-8b4d-4643-96f6-e080808f3ffc) and stating that their effect on 5\u00b0 is not concluded.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a2300d3a73ff4ef366d18961",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a4f55eb337eb0996be2c044a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58194de3c671807a6bd4c83c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9fb10f1e3e08219f3e41c81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3635f90ffdd36990cb507b64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-deeabd71f8da32adc8be24fc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eebc543041c06a7aaa448dce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-54ff44ac08f26944db24fb6e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f8b3198ac9d0c083b26ed41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff39ed8846f1a9ed094d5f6e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-41d5cd105eab683934d4584f",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-c3caa1966e48806e0a86b8e5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e27a1baea33d263acc13a19e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette text of the Flemish Government decree of 6 September 2024 (only the archived Codex text was read)",
+            "Annex 5.17.7 in the version applicable before 1 January 2025 (not archived in the copy read)"
+          ],
+          "attestation": {
+            "propositionSha256": "a3d3451b2ea2797e5b1b7644a8105b4fdb61e2a0b04b326b9fb4c1610ce0a3c8",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that keeps a classified diesel or other fuel tank (rubric 6.4) at its depot or yard is the operator these VLAREM II rules address, subject to classification and labelling.",
+            "blind": true
+          },
+          "notes": "5\u00b0 checked in art. 5.6.1.1.10 and annex 5.17.7 point 1 (overfill system and level measurement are separate systems); art. 4 of the decree of 6 September 2024 did not touch 5\u00b0. No duplicate: lk-9c90e34e states the separate annex duty to determine the quantity before filling."
+        },
+        {
+          "propositionId": "lk-57e864a3-be7a-4044-aa87-54c59134ef8f",
+          "inputSha256": "5b328f53595b3945f06b668914e644c92ed8e378ad91764669a4ec14aeb22026",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins two independently amendable duties of art. 5.6.1.1.10, first subparagraph: 4\u00b0 (overfill system at fixed tanks, replaced alone by art. 4, 1\u00b0, of the decree of 6 September 2024, with its own transitions) and 5\u00b0 (level measurement at every tank); annex 5.17.7 point 1 calls them separate, independent systems. Its lifecycle already records the split.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep this record as SPLIT history only; the active successors are lk-c61cd07c-62a8-46c8-8e48-04e1db30260f (4\u00b0) and lk-2a5f0c65-cc0d-4152-afd9-1f100693fab0 (5\u00b0).",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a2300d3a73ff4ef366d18961",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a4f55eb337eb0996be2c044a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58194de3c671807a6bd4c83c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9fb10f1e3e08219f3e41c81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3635f90ffdd36990cb507b64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-deeabd71f8da32adc8be24fc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eebc543041c06a7aaa448dce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e3c10cc98e4a645217a341a4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-54ff44ac08f26944db24fb6e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f8b3198ac9d0c083b26ed41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76d913b130a59cad16b0a94c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ed01e47fe7b27bb9dc23111",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4be669dc62386a80440ae33e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "successorIds": [
+            "lk-c61cd07c-62a8-46c8-8e48-04e1db30260f",
+            "lk-2a5f0c65-cc0d-4152-afd9-1f100693fab0"
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette text of the Flemish Government decree of 6 September 2024 (only the archived Codex text was read)",
+            "Annex 5.17.7 in the version applicable before 1 January 2025 (not archived in the copy read)"
+          ],
+          "attestation": {
+            "propositionSha256": "5b328f53595b3945f06b668914e644c92ed8e378ad91764669a4ec14aeb22026",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that keeps a classified diesel or other fuel tank (rubric 6.4) at its depot or yard is the operator these VLAREM II rules address, subject to classification and labelling.",
+            "blind": true
+          },
+          "notes": "Split original kept as history; its quotations match the archived text, but it should not be used as an active rule."
+        },
+        {
+          "propositionId": "lk-a82406f5-aa48-4379-88ec-e36d3868d06c",
+          "inputSha256": "71d21440c3803d5af722c4ae91914084f63829f6c15de471a69cad6bdbe0e910",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e95567ec149b991924f409be",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-463649a910e40f0a14e5afb9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-282d3c3c88d03d495aee7d84",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-02e7896b6eaeed592ba5f2ea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6fa19445bfbc2db0c1c94161",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e419a703d7502fac7bf3f467",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-843db9a9f04808a8dd3f3ddd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d4506c96078286c80dbd935",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7e9ac2d1213657f8c4658285",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-832f8972fd17603d4384827f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b3a030b9950e11441a623c65",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-605c949c5f9e5c928b77d09d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Text of the Flemish Government decree of 28 September 2018 (BVR 2018-09-28/07) itself",
+            "Arts. 1.4 to 1.6 of the permit-free acts decree (not re-read for this item; the record refers to a companion proposition)"
+          ],
+          "attestation": {
+            "propositionSha256": "71d21440c3803d5af722c4ae91914084f63829f6c15de471a69cad6bdbe0e910",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Contractors placing cables, pipes or junction boxes on the outside of existing buildings in Flanders carry out exactly the acts this exemption covers.",
+            "blind": true
+          },
+          "notes": "Checked art. 12.4 in the Codex JSON (version from 1 March 2026, three paragraphs) and the Justel consolidation (marker 1 for the 2016 insertion, marker 2 for the 2018 removal of words and the second paragraph, marker 3 for the 2026 third paragraph only); the first-paragraph wording dates from 22 November 2018 as stated. Arts. 1.2 and 1.3 read; no duplicate active record (second and third paragraphs are lk-cf181e0f and lk-3437d40b)."
+        },
+        {
+          "propositionId": "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+          "inputSha256": "b2f81a2a1bdfce594e26be70a5a4079a23f771d721af81f0a13ca860665f2b23",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-725efafd3b85f63f3e659451",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-734d9dc076b33c99e85c211a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-da3757e6f797170f40884a2f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-423e269bbe29bc276653c710",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c5fd880d4397da222221ded9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a636efc2cbda2bce2197cbb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ce30c8210fef96fa74e0b67",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ffcd7dc2ffd53049c7630b34",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d0405dc37baf452d0f5039f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bed215324516fc36b4f4ceb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aacda7fe0e35fb1c8d864038",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-223087ae37642202a3e71fc6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-88e819f3bbeb143290e03574",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c7e271f764e626da1757b8b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c4f21627c46eacc47da6b28",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c168efe819523938ba2b3a0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8de4c898266316b00a8a4a4b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-477abe92d5c5e8c01d510586",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3db6330df5d8a3ab65656449",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f49ea190a66ab053235f03ab",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-435c3cb5be66d57deba089f5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-99891934c77ec615385ddb73",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d6672cf9ac46a2a5c0f41392",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80a4ef91bec1c10aedb66767",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6c1a2b01b90144ea99275acf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58f77494570b7ecff5f758a6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c4cb2363e2a5488d89690daa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-256c0827eccaf30608e03f3f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34afae6c34865232b4f3d09c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b060f0419df5983a00f32827",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 5.17.3 (leak-detection systems), not re-read",
+            "Decree of 27 March 1985 and delimitations of water-catchment areas and protection zones"
+          ],
+          "attestation": {
+            "propositionSha256": "b2f81a2a1bdfce594e26be70a5a4079a23f771d721af81f0a13ca860665f2b23",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company with a classified underground tank for a GHS-labelled dangerous liquid (rubric 17) at its depot is the operator addressed, subject to classification.",
+            "blind": true
+          },
+          "notes": "Checked arts. 5.17.4.2.4 \u00a7 2, 5.17.4.2.5 \u00a7 2, 5.17.4.2.11 \u00a7\u00a7 1-7, 5.17.4.2.12 \u00a7\u00a7 1-6 and 5.17.4.1.1-5.17.4.1.2 in the archived text and the Codex copy of 13 December 2026. Exemption conditions, thresholds, existing-tank and 1 June 2015 regimes and replacement rules are correctly stated; \u00a7 6 of art. 5.17.4.2.12 is bounded in the limitations. The two parallel paragraphs with identical duty and exemption may stay together as explained."
+        },
+        {
+          "propositionId": "lk-c61cd07c-62a8-46c8-8e48-04e1db30260f",
+          "inputSha256": "9a6784f413a40a41ca4743488f388f66bdf19267be2a3dfd879617f3a4041307",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/exceptions",
+              "explanation": "The record lists transitions and exceptions for 4\u00b0 but does not point to the existing-tank and 1 June 2015 regimes of arts. 5.6.1.2.11, 5.6.1.2.12, 5.6.1.3.17 and 5.6.1.3.18; for underground tanks those articles required an overfill system meeting annex 5.17.7 by past deadlines (arts. 5.6.1.2.11 \u00a7 4, 1\u00b0, and 5.6.1.2.12 \u00a7 2, 1\u00b0), and for above-ground tanks they exempt construction and installation provisions without saying whether 4\u00b0 is one. This does not change the stated rule for other fixed tanks.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add a limitation naming those regimes and records (lk-b380981e-24ca-42cd-a683-95e77faaf170, lk-a1bd828c-bbe9-43f8-b51d-57a1ef99b3ca, lk-83637f00-8b4d-4643-96f6-e080808f3ffc) without concluding their effect on 4\u00b0 for above-ground tanks.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a2300d3a73ff4ef366d18961",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a4f55eb337eb0996be2c044a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58194de3c671807a6bd4c83c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9fb10f1e3e08219f3e41c81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3635f90ffdd36990cb507b64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-deeabd71f8da32adc8be24fc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1da3ef29fe149a95025b832b",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-628a88590184136c92f453f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eebc543041c06a7aaa448dce",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e3c10cc98e4a645217a341a4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-54ff44ac08f26944db24fb6e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f8b3198ac9d0c083b26ed41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76d913b130a59cad16b0a94c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9ed01e47fe7b27bb9dc23111",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4be669dc62386a80440ae33e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-41d5cd105eab683934d4584f",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-c3caa1966e48806e0a86b8e5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e27a1baea33d263acc13a19e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Belgian Official Gazette text of the Flemish Government decree of 6 September 2024 (only the archived Codex text was read)",
+            "Annex 5.17.7 in the version applicable before 1 January 2025 (not archived in the copy read)",
+            "Annex 5.17.2"
+          ],
+          "attestation": {
+            "propositionSha256": "9a6784f413a40a41ca4743488f388f66bdf19267be2a3dfd879617f3a4041307",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that keeps a classified diesel or other fuel tank (rubric 6.4) at its depot or yard is the operator these VLAREM II rules address, subject to classification and labelling.",
+            "blind": true
+          },
+          "notes": "4\u00b0 checked word for word in art. 5.6.1.1.10 (2024 replacement text identical) and annex 5.17.7 point 2.6 (built-before-2025 rule, whistle until 31 December 2027, private fuel-oil tank derogation to 2035); the placed/built difference is correctly left open."
+        },
+        {
+          "propositionId": "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+          "inputSha256": "9a9a224135daf4b467b89933144a5331d924518baaa82572901d81771bbaf53a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e3c10cc98e4a645217a341a4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-54ff44ac08f26944db24fb6e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f8b3198ac9d0c083b26ed41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ed01e47fe7b27bb9dc23111",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4be669dc62386a80440ae33e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e4620d838f664fc18710ea44",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-715f114a8cfdd6080769c370",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-c6c3d3674378628b99850d9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-95627f356b66439df1b67ae2",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-9f7cbb6acb8603031a222b6b",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-e0a268e1fb586c12b5a395f2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0d1f5835c5a2a44116480c61",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2300d3a73ff4ef366d18961",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a4f55eb337eb0996be2c044a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58194de3c671807a6bd4c83c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9c9bd04ff698539b79e9b087",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8a16eb178b88f5a202741afe",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-6b334ae5b20e77d351934b0b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-77878aa4724510438b539c7d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5ef71edd6efdaf71a703d209",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 5.3.2, points 52 and 53",
+            "Belgian Official Gazette text of the decree that introduced the 2025 annex 5.17.7"
+          ],
+          "dependencyDigests": {
+            "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2": "cbdaf67b2a5360edec5d3bc1f16a57fa5ef48e676425f152f362b117a0bcf308",
+            "lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a": "c976c0705e4c23e39cc9f3d14fa45def5bb197faa5f327c03a7e56ce2cabd9ac",
+            "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9": "25073380545984b66d1833d58cd223529f9372955bf5ddbf5af868551e265c63"
+          },
+          "attestation": {
+            "propositionSha256": "9a9a224135daf4b467b89933144a5331d924518baaa82572901d81771bbaf53a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company whose depot permit imposes a hydrocarbon separator, or whose fuel store has a tanker loading area, is directly addressed.",
+            "blind": true
+          },
+          "notes": "Checked annex 5.17.7 points 3.2, 3.2.1, 3.2.2, 3.2.3, 3.3 and 3.4 and arts. 4.2.3bis.1-4.2.3bis.5 in the archived text; the two binding routes, the 6\u00b0 exclusions and the permit-equivalent derogation are correctly stated; dependency targets read at main 025ad299."
+        },
+        {
+          "propositionId": "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+          "inputSha256": "df9150ede681b1bba1b682952061388932c88d8b34bd7c1e5f87d7e2aa5d5143",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-201430e6108c892b7088d560",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d6eb4f121fc17f4de327100e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-49485fc9ef475d381f7fc595",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-71137739682a5404e5cde1e2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c8eb7cb63a5b359c049016fc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f8e12cc0872ee0ce846c621",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db3c3675f6f960b55a3167a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-11da2751c659d1575dd4e89d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8687630e38d85738c443e568",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c4875976d2ba53a0357235c5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9fb10f1e3e08219f3e41c81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3635f90ffdd36990cb507b64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-deeabd71f8da32adc8be24fc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0b93a1b4e6a5e09a58472443",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d3fd8573a377fb5130632281",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a95d3cce81cec2c4b4dc4a5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd548b7f4e9e67fabc22086b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2caa81e28b60f75ad2e528ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-27cbe38b26c94a6b48b436d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e58056b7286e2a3a785795fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-38d0ed5c817b306df9cbf997",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21b3ce47e643b0f82c0add35",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-42198dc15b86f54f16453870",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f8b411ef5992fafcf2d2afc2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f246dbecdaaa85efcb04bbb9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f9634dd5049db60a734833dd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2cf67269a1f3f87ae385c2d6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-05f5d7c050d8ee6026d81f8c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a611b130a66a7e094d9c46a2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annex 5.17.3 (leak-detection systems), not re-read",
+            "Decree of 27 March 1985 and delimitations of water-catchment areas and protection zones"
+          ],
+          "attestation": {
+            "propositionSha256": "df9150ede681b1bba1b682952061388932c88d8b34bd7c1e5f87d7e2aa5d5143",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that keeps a classified diesel or other fuel tank (rubric 6.4) at its depot or yard is the operator these VLAREM II rules address, subject to classification and labelling.",
+            "blind": true
+          },
+          "notes": "Checked arts. 5.6.1.2.4 \u00a7 2, 5.6.1.2.5 \u00a7 2, 5.6.1.2.11 \u00a7\u00a7 1-6 and 5.6.1.2.12 \u00a7\u00a7 1-6 in the archived text and the Codex copy of 13 December 2026; 10,000 l threshold, cumulative exemption, existing-tank and 1 June 2015 regimes and replacement rules correctly stated."
+        },
+        {
+          "propositionId": "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+          "inputSha256": "0dbf5ebe676404319761aa936671e8d1c9f8c6126edae07278711b7ce9f2a9be",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9394f3dcd2d465bc22b58fdc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4ce6a96f227813279c4c5d42",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d43225701d011130d74ead4c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8448aba6c102db380061212",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-df3169f40aa954844459463c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21738c00dcb7662a02e1193b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1792b638f9a25af1c84645e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9a9ca853e71ca12902216ac6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8378bec699a701a62f7a188",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5747bc46679de8f31a8266e5",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-0b061f507b0a41faca9eaf0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d9444f521eefa692a5278f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45297ed4abecc1046b30513c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-deb739e4b81d0eb1ef5ff88c",
+              "outcome": "NO_RELEVANT_CLAIM"
+            },
+            {
+              "passageId": "p-a99c9ab1465af4273f538671",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2fef7b8a5a12d5e6c49fa4e2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-58d80095f69d3ade95b76b0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-318b775b2aa503d04fa0bc85",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5f5f5ee1f4b0f3f5f81eb28",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annexes 4.5.4, 4.5.5 and 2.2.2 (guide values), not read"
+          ],
+          "attestation": {
+            "propositionSha256": "0dbf5ebe676404319761aa936671e8d1c9f8c6126edae07278711b7ce9f2a9be",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A construction company operating an existing class 1 or 2 classified installation (for example a yard, workshop or crushing installation) can be addressed; the actual construction, demolition and road works are excluded.",
+            "blind": true
+          },
+          "notes": "Checked art. 4.5.4.1 \u00a7\u00a7 1-6 and art. 4.5.1.1 in the Codex copy of 13 December 2026 (single versions from 23 February 2017 and 26 November 2022) and annexes 4.5.2 and 4.5.3 arts. 1-3 in the bundle passages; the \u00a7 2 duty, the \u00a7 1 precondition and the separate \u00a7 3 power are correctly distinguished."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 9.6
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 4.6
+        }
+      ],
+      "notes": "Blind final review of changed and successor revisions; verified against archived VLAREM II (Codex text and Codex copy of 13 December 2026), the 2024 amending decree, and the permit-free acts decree (Codex JSON and Justel). Passages listed are bundle passages; further articles were read in the same archived sources."
+    }
+  },
+  "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+  "createdAt": "2026-12-24T07:09:05Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
