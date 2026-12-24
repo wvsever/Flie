@@ -1,0 +1,1408 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2cda15cd45140f3413b27754",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-51"
+  },
+  "baseCommit": "ea0fef02a5414cd3f77cf9447dc9cca70f750407",
+  "startedAt": "2026-12-24T06:29:43Z",
+  "completedAt": "2026-12-24T06:37:19Z",
+  "assigned": [
+    "lk-09a077de-7999-4309-b7c2-02f3d6a870f8",
+    "lk-1797bc92-7d1f-423d-9530-c8ee34e0eec5",
+    "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9",
+    "lk-3da13a0c-099f-4b26-89b2-5c2a4006fd92",
+    "lk-6770bd2c-a40f-43f3-9631-4a31c8e288d1",
+    "lk-6d258f4b-b7e6-4925-95f5-657e17456385",
+    "lk-76060f03-883a-4f24-96fe-74e1a75214ec",
+    "lk-7ded26e6-1205-440e-9693-78943f3b85bb",
+    "lk-8244915a-0973-4c95-b75b-19714b0b9aae",
+    "lk-b80e5c81-265c-4794-be5f-a0a375da8ab1",
+    "lk-c4a94960-1176-44ee-8fc1-00c074c3418c",
+    "lk-d29a38a8-3a90-4388-8dd4-0ff0486e1d6f",
+    "lk-d748098d-df57-4086-a939-c7f74bf241fb",
+    "lk-d902d2a4-18d7-410d-9e14-4136b50172b3",
+    "lk-d940895f-b24d-49ae-ba12-21b6525e7737",
+    "lk-dd4b3da4-a3ce-4b28-bb11-5de193c44ae0",
+    "lk-eab0b1ae-b989-4301-9842-c682606425dd",
+    "lk-ee5cb6f5-5550-4f6a-9290-bb89260eada3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09a077de-7999-4309-b7c2-02f3d6a870f8",
+      "inputSha256": "32e2f1565cb34cb2df44508cedcb172b9782f8280cde509325deaba7691860f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c2b1588c5d46554f59dd24b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "32e2f1565cb34cb2df44508cedcb172b9782f8280cde509325deaba7691860f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025."
+    },
+    {
+      "propositionId": "lk-1797bc92-7d1f-423d-9530-c8ee34e0eec5",
+      "inputSha256": "39d89b2b69452a6f14c768b0fc271a6290525418672900f24379f4bef7b3d4a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The date is the start of the quoted version and is right for new stores. Neither the note nor the limitations mention the deferred application for existing stores: arts. 3.2.3.1 and 3.2.3.3 of VLAREM II (passage p-893ab63fd4143c759914c6dc) apply stricter rules adapting to the CLP Regulation to storage that existed on 1 June 2015 only from 1 June 2016, unless the provision itself departs from that. Those dates are past, so the duty today is not misstated. Whether this rule was stricter than the earlier conditions of a given store was not determined.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Keep the date and add to the note or limitations that art. 3.2.3.3 deferred stricter CLP-adaptation rules for existing storage to 1 June 2016.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ac059135bd19e5b76dfd2f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c05e27222905a508a4cacee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ffa5b5d16b5b38545c5541f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions"
+      ],
+      "attestation": {
+        "propositionSha256": "39d89b2b69452a6f14c768b0fc271a6290525418672900f24379f4bef7b3d4a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": false
+      },
+      "notes": "Start date 2015-06-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Not blind: the record text itself reports earlier review conclusions on this record, or the bundle flags review exposure."
+    },
+    {
+      "propositionId": "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9",
+      "inputSha256": "25073380545984b66d1833d58cd223529f9372955bf5ddbf5af868551e265c63",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record presents art. 5.17.4.1.16, first subparagraph, 6° as a whole but leaves out point g): the operator sets the capacity and layout of the collection system according to the products and the manner and frequency of transfer, and takes the necessary additional measures, having regard to annex 5.17.7. The limitations do not say it was left out. The start date is right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add point g) as a condition with its quotation, or name it in the limitations as read and not claimed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a16eb178b88f5a202741afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "25073380545984b66d1833d58cd223529f9372955bf5ddbf5af868551e265c63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025."
+    },
+    {
+      "propositionId": "lk-3da13a0c-099f-4b26-89b2-5c2a4006fd92",
+      "inputSha256": "77435c8efd944eee572ce4c7e26fbc46552a85f34013fa5488d06a8f869679ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9aa7323248e31dd90f72d4bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2da195d947af433c887cd5c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f6f5a03d467e1638dacd3a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5b7b6cf6e9d373ed70a5f8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions"
+      ],
+      "attestation": {
+        "propositionSha256": "77435c8efd944eee572ce4c7e26fbc46552a85f34013fa5488d06a8f869679ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": false
+      },
+      "notes": "Start date 2017-02-23 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. It follows from the current version of art. 5.17.3.3.17, 5.17.3.3.3, 5.17.3.3.12 or 5.17.4.1.15, whichever is quoted; earlier versions may have applied, as the note says. Not blind: the record text itself reports earlier review conclusions on this record, or the bundle flags review exposure."
+    },
+    {
+      "propositionId": "lk-6770bd2c-a40f-43f3-9631-4a31c8e288d1",
+      "inputSha256": "3c8c0a4aaa7a81995f7b548a356f101fd3ba36b86328d3c9b4cfbcfc6b77a545",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a16eb178b88f5a202741afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "3c8c0a4aaa7a81995f7b548a356f101fd3ba36b86328d3c9b4cfbcfc6b77a545",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025."
+    },
+    {
+      "propositionId": "lk-6d258f4b-b7e6-4925-95f5-657e17456385",
+      "inputSha256": "cbfa96038b9ad8a87398ed303c2b03788972da34a3bc12613b3ca9f227675f54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff500f71fd29374388142db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34c43b57ae46c4c0caa471a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "cbfa96038b9ad8a87398ed303c2b03788972da34a3bc12613b3ca9f227675f54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025."
+    },
+    {
+      "propositionId": "lk-76060f03-883a-4f24-96fe-74e1a75214ec",
+      "inputSha256": "28e515b65f0429b058bbffc3a5d5ef4fa3ebe16612afe1bf71d663dd95719a3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16ca438af7bda20adcfe51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188b0e9bbc75f28e172a96a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-081121418aa46f00af66e30a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0676973571faf7f030b0db12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f1d3b51e3592d302c7c675f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cb2363e2a5488d89690daa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b060f0419df5983a00f32827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90ed657e14799e3bee4d4026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44353b65dbb1b6a364c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acc2d03097c79794222a8fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cbae62d7d4799dc5c4d23f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "28e515b65f0429b058bbffc3a5d5ef4fa3ebe16612afe1bf71d663dd95719a3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025."
+    },
+    {
+      "propositionId": "lk-7ded26e6-1205-440e-9693-78943f3b85bb",
+      "inputSha256": "4bc963b57ceb902ccf906ed08528c4a9a05e3b721d1386465aa54333112e1569",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The date is the start of the quoted version and is right for new stores. Neither the note nor the limitations mention the deferred application for existing stores: arts. 3.2.3.1 and 3.2.3.3 of VLAREM II (passage p-893ab63fd4143c759914c6dc) apply stricter rules adapting to the CLP Regulation to storage that existed on 1 June 2015 only from 1 June 2016, unless the provision itself departs from that. Those dates are past, so the duty today is not misstated. Whether this rule was stricter than the earlier conditions of a given store was not determined.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Keep the date and add to the note or limitations that art. 3.2.3.3 deferred stricter CLP-adaptation rules for existing storage to 1 June 2016.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26f9bfb08b51290131f44b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a209d0c092ca5b2359008444",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions"
+      ],
+      "attestation": {
+        "propositionSha256": "4bc963b57ceb902ccf906ed08528c4a9a05e3b721d1386465aa54333112e1569",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2015-06-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions."
+    },
+    {
+      "propositionId": "lk-8244915a-0973-4c95-b75b-19714b0b9aae",
+      "inputSha256": "358e7c721a403490fd41cf5736c8973361bf45a7ee7048b879c03620bc1476b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The date is the start of the quoted version and is right for new stores. Neither the note nor the limitations mention the deferred application for existing stores: arts. 3.2.3.1 and 3.2.3.3 of VLAREM II (passage p-893ab63fd4143c759914c6dc) apply stricter rules adapting to the CLP Regulation to storage that existed on 1 June 2015 only from 1 June 2018 for art. 5.17.4.1.7 § 1 (named in the article) and 1 June 2016 for the rest, unless the provision itself departs from that. Those dates are past, so the duty today is not misstated. Whether this rule was stricter than the earlier conditions of a given store was not determined.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Keep the date and add to the note or limitations that art. 3.2.3.3 deferred stricter CLP-adaptation rules for existing storage to 1 June 2018 for art. 5.17.4.1.7 § 1 (named in the article) and 1 June 2016 for the rest.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c68a88d9cea30c73006e2d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-750236ff5f2b8dee08f70630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbfc430e2c902a8a0c32d1e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a50cd0925ee0d97214a0d924",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e3534c3e386bb1d38bda779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1524a422b23409276a8da767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac059135bd19e5b76dfd2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17ad8f1c1312123afe34ba72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a7c87585a78ce829ca8453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b75514443a3149d861ad426f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ceee4b8fe924e42f3987f26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c05e27222905a508a4cacee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions"
+      ],
+      "attestation": {
+        "propositionSha256": "358e7c721a403490fd41cf5736c8973361bf45a7ee7048b879c03620bc1476b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": false
+      },
+      "notes": "Start date 2015-06-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. The limitation that § 5 was read and not quoted is outdated: e13 quotes it. Not blind: the record text itself reports earlier review conclusions on this record, or the bundle flags review exposure."
+    },
+    {
+      "propositionId": "lk-b80e5c81-265c-4794-be5f-a0a375da8ab1",
+      "inputSha256": "23ffbe4e8fdfd95f3c819ba9d2618638ec2cc2b778b98198fe95cff11475fb5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cb2363e2a5488d89690daa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b060f0419df5983a00f32827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90ed657e14799e3bee4d4026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44353b65dbb1b6a364c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "23ffbe4e8fdfd95f3c819ba9d2618638ec2cc2b778b98198fe95cff11475fb5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": false
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025. Not blind: the record text itself reports earlier review conclusions on this record, or the bundle flags review exposure."
+    },
+    {
+      "propositionId": "lk-c4a94960-1176-44ee-8fc1-00c074c3418c",
+      "inputSha256": "947d497b6ca747fc50af3fd9a1caba0b8e8532843339f4f256b26804a75c656d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff500f71fd29374388142db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "947d497b6ca747fc50af3fd9a1caba0b8e8532843339f4f256b26804a75c656d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025."
+    },
+    {
+      "propositionId": "lk-d29a38a8-3a90-4388-8dd4-0ff0486e1d6f",
+      "inputSha256": "e8d1552eb1696f360318e12a255b6b17ea532c355a867e30bc7725b2deeedcfb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The date is the start of the quoted version and is right for new stores. Neither the note nor the limitations mention the deferred application for existing stores: arts. 3.2.3.1 and 3.2.3.3 of VLAREM II (passage p-893ab63fd4143c759914c6dc) apply stricter rules adapting to the CLP Regulation to storage that existed on 1 June 2015 only from 1 June 2016, unless the provision itself departs from that. Those dates are past, so the duty today is not misstated. Whether this rule was stricter than the earlier conditions of a given store was not determined.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Keep the date and add to the note or limitations that art. 3.2.3.3 deferred stricter CLP-adaptation rules for existing storage to 1 June 2016.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26f9bfb08b51290131f44b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea87a60c85f77c79822a97e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c68a88d9cea30c73006e2d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-750236ff5f2b8dee08f70630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions"
+      ],
+      "attestation": {
+        "propositionSha256": "e8d1552eb1696f360318e12a255b6b17ea532c355a867e30bc7725b2deeedcfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2015-06-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions."
+    },
+    {
+      "propositionId": "lk-d748098d-df57-4086-a939-c7f74bf241fb",
+      "inputSha256": "9c873b61355d349bc45b3de2d975395383852326a395c08ffd80d65a2c192772",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c2b1588c5d46554f59dd24b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "9c873b61355d349bc45b3de2d975395383852326a395c08ffd80d65a2c192772",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025."
+    },
+    {
+      "propositionId": "lk-d902d2a4-18d7-410d-9e14-4136b50172b3",
+      "inputSha256": "d39443d0fb8e30d4abeb6f9c323f9f94b651e72a3448c6fe52500306e1fefbec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f16ca438af7bda20adcfe51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188b0e9bbc75f28e172a96a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-081121418aa46f00af66e30a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0676973571faf7f030b0db12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f1d3b51e3592d302c7c675f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acc2d03097c79794222a8fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b060f0419df5983a00f32827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ed657e14799e3bee4d4026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44353b65dbb1b6a364c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f49ea190a66ab053235f03ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "d39443d0fb8e30d4abeb6f9c323f9f94b651e72a3448c6fe52500306e1fefbec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025."
+    },
+    {
+      "propositionId": "lk-d940895f-b24d-49ae-ba12-21b6525e7737",
+      "inputSha256": "50a79f7589fc7b3b47b470d23050d1425ddb77230e36e0d4f0cc366d7f818966",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cb2363e2a5488d89690daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b060f0419df5983a00f32827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ed657e14799e3bee4d4026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44353b65dbb1b6a364c55e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "50a79f7589fc7b3b47b470d23050d1425ddb77230e36e0d4f0cc366d7f818966",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": false
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025. The equipment dates (1 June 2016 and 1 June 2018) lie before the start date; the date marks the current wording (art. 41 of the decree of 6 September 2024), which the note allows for. Not blind: the record text itself reports earlier review conclusions on this record, or the bundle flags review exposure."
+    },
+    {
+      "propositionId": "lk-dd4b3da4-a3ce-4b28-bb11-5de193c44ae0",
+      "inputSha256": "c5efaf3ebaa546789b31e47deeb9641b7539055ad0506306de17b54a024fddbf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date 2026-12-06 is the start of the current version of art. 5.17.4.3.19, cited only for the existing-tank exemption. The rule itself, art. 5.17.4.1.20, is in its version from 1 June 2015. The date is therefore later than the rule needs; it is not too early and is already past, so it does not hide the rule today, and the note says an earlier version may have applied.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e10"],
+          "proposedCorrection": "State in the note that the rule of art. 5.17.4.1.20 reads the same since 1 June 2015 and that 6 December 2026 is only the version start of the exemption article.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f917756f147a7a12c03d2d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16ca438af7bda20adcfe51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-789c88ce279f20c1e9b263e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions"
+      ],
+      "attestation": {
+        "propositionSha256": "c5efaf3ebaa546789b31e47deeb9641b7539055ad0506306de17b54a024fddbf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2026-12-06 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions."
+    },
+    {
+      "propositionId": "lk-eab0b1ae-b989-4301-9842-c682606425dd",
+      "inputSha256": "f7513ffa82417e5f63c6f5907ebd931aac66ee7a6f7fb0679a1bc6182bbeafd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c2b1588c5d46554f59dd24b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7e271f764e626da1757b8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions other than the decree of 6 September 2024 (read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f7513ffa82417e5f63c6f5907ebd931aac66ee7a6f7fb0679a1bc6182bbeafd4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2025-01-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions. Art. 72 of the amending decree of 6 September 2024 confirms entry into force on 1 January 2025."
+    },
+    {
+      "propositionId": "lk-ee5cb6f5-5550-4f6a-9290-bb89260eada3",
+      "inputSha256": "e5abdee0eb4ec2a82489704c1b844609189cb65f6b60ab1983fe009794dc45aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The date is the start of the quoted version and is right for new stores. Neither the note nor the limitations mention the deferred application for existing stores: arts. 3.2.3.1 and 3.2.3.3 of VLAREM II (passage p-893ab63fd4143c759914c6dc) apply stricter rules adapting to the CLP Regulation to storage that existed on 1 June 2015 only from 1 June 2016, unless the provision itself departs from that. Those dates are past, so the duty today is not misstated. Whether this rule was stricter than the earlier conditions of a given store was not determined.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Keep the date and add to the note or limitations that art. 3.2.3.3 deferred stricter CLP-adaptation rules for existing storage to 1 June 2016.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c05e27222905a508a4cacee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ffa5b5d16b5b38545c5541f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-377c0826076a7dc89276e34f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff2e23733695354c79573c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f917756f147a7a12c03d2d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decrees behind the quoted versions"
+      ],
+      "attestation": {
+        "propositionSha256": "e5abdee0eb4ec2a82489704c1b844609189cb65f6b60ab1983fe009794dc45aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders to a construction company that operates, or works on, a classified store of dangerous liquids or solids (rubric 17).",
+        "blind": true
+      },
+      "notes": "Start date 2015-06-01 is the latest version start printed for the articles that carry the quoted rule, scope and exceptions; no end date, and the Codex copy of 13 December 2026 lists the same versions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ea0fef02a5414cd3f77cf9447dc9cca70f750407",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ea0fef02a5414cd3f77cf9447dc9cca70f750407",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.9
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    }
+  ]
+}
