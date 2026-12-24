@@ -90,5 +90,20 @@ it('adds up a month per worker and kind of weather (BC6)', async () => {
   expect(facts).toContain('Harbour Lane 12, Harbour Lane 12, Exampletown');
   expect(facts).toContain('by 4 Feb 2027 at the latest');
   expect(root.textContent).toContain('not everything could be checked');
+
+  // The service year is read only when asked: five months, from October to the month shown.
+  const count = [...root.querySelectorAll('button')].find((button) =>
+    button.textContent.includes('Count the days per worker'),
+  );
+  must(count, 'count').click();
+  await settle(fixture);
+  http.expectOne('/api/v1/worker-categories').flush({ engagements: [], manualCommittee: [] });
+  const months = http.match((request) => request.url.startsWith('/api/v1/weather-stops'));
+  expect(months).toHaveLength(5);
+  months.forEach((request, index) => {
+    request.flush({ stops: index === 4 ? [absence] : [] });
+  });
+  await settle(fixture);
+  expect(root.querySelector('[data-weather-year="w1"]')?.textContent).toContain('Days recorded: 1');
   http.verify();
 });
