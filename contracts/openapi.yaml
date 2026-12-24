@@ -13833,6 +13833,8 @@ paths:
                     privacyIncidents,
                     privacySettingsChanged,
                     termsPassed,
+                    productsToComplete,
+                    trainingsEnding,
                   ]
                 properties:
                   lateInvoices: { type: integer, minimum: 0 }
@@ -13882,6 +13884,15 @@ paths:
                     type: integer
                     minimum: 0
                     description: Open files whose notice was sent and whose term passed (BC86, ADR 0146).
+                  productsToComplete:
+                    type: integer
+                    minimum: 0
+                    description: >-
+                      Hazardous products in use on an active site without a safety data sheet, or without an answer about diisocyanates (BC49).
+                  trainingsEnding:
+                    type: integer
+                    minimum: 0
+                    description: Active workers whose last diisocyanate training ends within 30 days or has ended (BC49).
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:

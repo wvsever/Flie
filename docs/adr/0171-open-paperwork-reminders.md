@@ -31,3 +31,15 @@ Flie already knew which waste removals have no receipt, which privacy request is
 - **An e-mail per item, or a daily one.** Rejected: more post for the same office, and the nightly run is near its limit of calls.
 - **A choice per reminder.** Rejected: each belongs to a feature the company already switched on, and the e-mail has its own choice.
 - **Naming the party whose term passed on the Overview.** Rejected: the count and a link are enough, and the party can be one person.
+
+## Amendment, 24 December 2026: safety, tenders, vehicle fines and inspections
+
+Accepted by the agent, for parts the project owner accepted with [BC49](../belgian-construction/bc49.md), [BC58](../belgian-construction/bc58.md), [BC60](../belgian-construction/bc60.md) and [BC92](../belgian-construction/bc92.md). No migration, no new record and no new legal reading.
+
+- **The Overview gets two counts for administrators**, each with a link: hazardous products in use on an active site without a safety data sheet, or without an answer about diisocyanates; and active workers whose last diisocyanate training ends within 30 days or has ended. The 30 days are the dossier's. A product stops counting once the work order it was linked to is accepted. A training stops when a later one is recorded or the office withdraws it. Tenders, letters about fines and visits already had their lines there.
+- **The weekly e-mail counts five things more:** those two; the dates of public tenders and the letters about vehicle fines, as many as the Overview has lines; and the open inspection visits with a last day within 30 days or passed. Numbers only. Letters and visits count only while their company choice is on.
+- **The rules for tenders and letters now stand twice.** The browser works them out for the pages, and the nightly run has no browser. The server holds only what decides whether there is a line (`office-dates.ts`), and a test compares the two over every procedure, amount limit and kind of letter, so a change on one side alone fails.
+- **Visits are opened in memory with the installation's key** ([ADR 0159](0159-inspection-visits.md)), only for the count and only when this week's e-mail was not sent yet. Without the key, or with another one, they are not counted and the e-mail goes on.
+- **No extra database call:** the three reads join the same batch.
+
+An e-mail a week can come too late for a tender's date or a letter with fifteen days; the Overview shows them at once. Not built: a reminder for other safety qualifications, and one for supervisors.

@@ -10213,7 +10213,7 @@ export const pagesNl: PageMessages = {
   'choices.officeMail.off': 'Nee: het Overzicht toont ze',
   'choices.officeMail.on': 'Ja: hoogstens één mail per week',
   'choices.officeMail.what':
-    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, en verstreken termijnen voor een onderaannemer of leverancier. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
+    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, verstreken termijnen voor een onderaannemer of leverancier, gevaarlijke producten en opleidingen diisocyanaten om na te kijken, data van offertes voor overheidsopdrachten, brieven over verkeersboetes en inspectiebezoeken. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
   'choices.officeMail.law': 'Geen wet vraagt deze mail. De dagen zijn die van het kantoor.',
   'choices.officeMail.link': 'Bedrijfspapieren openen',
   'officeRecords.save': 'Bewaren',
@@ -11716,6 +11716,14 @@ export const pagesNl: PageMessages = {
     '{count} termijnen die je een onderaannemer of leverancier gaf, zijn verstreken',
   'officeReminder.term.one': '1 termijn die je een onderaannemer of leverancier gaf, is verstreken',
   'officeReminder.receipts': '{site}: {count} afvalafvoeren zonder geregistreerd ontvangstbewijs',
+  'officeReminder.training':
+    '{count} werknemers van wie de opleiding diisocyanaten binnenkort afloopt of afgelopen is',
+  'officeReminder.training.one':
+    '1 werknemer van wie de opleiding diisocyanaten binnenkort afloopt of afgelopen is',
+  'officeReminder.products':
+    '{count} gevaarlijke producten in gebruik zonder veiligheidsinformatieblad, of zonder antwoord over diisocyanaten',
+  'officeReminder.products.one':
+    '1 gevaarlijk product in gebruik zonder veiligheidsinformatieblad, of zonder antwoord over diisocyanaten',
   'officeReminder.receipts.one': '{site}: 1 afvalafvoer zonder geregistreerd ontvangstbewijs',
   'officeReminder.receiptsMore':
     'Afvalafvoeren zonder geregistreerd ontvangstbewijs op andere werven: {count}',

@@ -68,15 +68,22 @@ export class D1InspectionVisitStore
     };
   }
 
+  /** The open visits as stored, for a batch with other reads; `opened` reads them. */
+  openStatement(worksiteId: string | null): D1PreparedStatement {
+    return this.db
+      .prepare(
+        `SELECT * FROM inspection_visits
+         WHERE closed_on IS NULL AND (?1 IS NULL OR worksite_id = ?1) ORDER BY created_at, id`,
+      )
+      .bind(worksiteId);
+  }
+
+  opened(rows: readonly Row[]): Promise<InspectionVisit[]> {
+    return Promise.all(rows.map((row) => this.unseal(row)));
+  }
+
   open(worksiteId: string | null): Promise<InspectionVisit[]> {
-    return this.found(
-      this.db
-        .prepare(
-          `SELECT * FROM inspection_visits
-           WHERE closed_on IS NULL AND (?1 IS NULL OR worksite_id = ?1) ORDER BY created_at, id`,
-        )
-        .bind(worksiteId),
-    );
+    return this.found(this.openStatement(worksiteId));
   }
 
   async hasSite(worksiteId: string): Promise<boolean> {

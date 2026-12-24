@@ -1,8 +1,8 @@
 /**
  * The weekly e-mail about the office's own dates (BC67, ADR 0137), in the company's language: how
  * many papers, yearly tasks, tools, damage files, dossier documents, equipment inspections,
- * recognitions and letters on public works ask for a look, which paperwork is still open (ADR
- * 0171), and where to find them. Counts
+ * recognitions and letters on public works ask for a look, which paperwork is still open and what
+ * is due for tenders, vehicle fines and inspections (ADR 0171), and where to find them. Counts
  * only: never the name of a paper, a site or a person. Pure functions, no I/O.
  */
 import type { MailLanguage } from './signature-mail';
@@ -28,6 +28,16 @@ export interface OfficeCounts {
   readonly privacyPapers: number;
   /** Terms given to a subcontractor or supplier that passed (BC86). */
   readonly terms: number;
+  /** Hazardous products in use without a sheet or an answer about diisocyanates (BC49). */
+  readonly products: number;
+  /** Diisocyanate trainings that end soon or have ended (BC49). */
+  readonly trainings: number;
+  /** Dates of public tenders due within two weeks, or just missed (BC58). */
+  readonly tenders: number;
+  /** Letters about vehicle fines still to answer or to pay (BC60). */
+  readonly letters: number;
+  /** Visits by an inspectorate with a last day that is near or past (BC92). */
+  readonly visits: number;
 }
 
 const KINDS = [
@@ -43,6 +53,11 @@ const KINDS = [
   'privacyLog',
   'privacyPapers',
   'terms',
+  'products',
+  'trainings',
+  'tenders',
+  'letters',
+  'visits',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -58,6 +73,11 @@ export const NOTHING_DUE: OfficeCounts = {
   privacyLog: 0,
   privacyPapers: 0,
   terms: 0,
+  products: 0,
+  trainings: 0,
+  tenders: 0,
+  letters: 0,
+  visits: 0,
 };
 
 /** The open paperwork as the e-mail counts it. */
@@ -67,11 +87,18 @@ export const paperworkCounts = (open: {
   readonly privacyIncidents: readonly unknown[];
   readonly privacySettingsChanged: boolean;
   readonly termsPassed: number;
-}): Pick<OfficeCounts, 'receipts' | 'privacyLog' | 'privacyPapers' | 'terms'> => ({
+  readonly productsToComplete: number;
+  readonly trainingsEnding: number;
+}): Pick<
+  OfficeCounts,
+  'receipts' | 'privacyLog' | 'privacyPapers' | 'terms' | 'products' | 'trainings'
+> => ({
   receipts: open.wasteReceipts.reduce((sum, { count }) => sum + count, 0),
   privacyLog: open.privacyRequests.length + open.privacyIncidents.length,
   privacyPapers: open.privacySettingsChanged ? 1 : 0,
   terms: open.termsPassed,
+  products: open.productsToComplete,
+  trainings: open.trainingsEnding,
 });
 
 export const officeTotal = (counts: OfficeCounts): number =>
@@ -105,6 +132,11 @@ const WORDS: Readonly<
       privacyLog: 'Privacy requests and data incidents to answer',
       privacyPapers: 'Privacy papers to look at again, because settings changed',
       terms: 'Terms given to a subcontractor or supplier that have passed',
+      products: 'Hazardous products in use without a sheet or an answer about diisocyanates',
+      trainings: 'Diisocyanate trainings that end or have ended',
+      tenders: 'Dates of public tenders',
+      letters: 'Letters about vehicle fines to answer or pay',
+      visits: 'Inspection visits with something still to do',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -125,6 +157,12 @@ const WORDS: Readonly<
       privacyLog: 'Privacyvragen en datalekken om te beantwoorden',
       privacyPapers: 'Privacypapieren om opnieuw te bekijken, omdat instellingen wijzigden',
       terms: 'Verstreken termijnen voor een onderaannemer of leverancier',
+      products:
+        'Gevaarlijke producten in gebruik zonder blad of zonder antwoord over diisocyanaten',
+      trainings: 'Opleidingen diisocyanaten die aflopen of afgelopen zijn',
+      tenders: 'Data van offertes voor overheidsopdrachten',
+      letters: 'Brieven over verkeersboetes om te beantwoorden of te betalen',
+      visits: 'Inspectiebezoeken waarvoor nog iets moet gebeuren',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -145,6 +183,11 @@ const WORDS: Readonly<
       privacyLog: 'Demandes et incidents liés aux données à traiter',
       privacyPapers: 'Documents de confidentialité à revoir, car des paramètres ont changé',
       terms: 'Délais dépassés donnés à un sous-traitant ou fournisseur',
+      products: 'Produits dangereux utilisés sans fiche ou sans réponse sur les diisocyanates',
+      trainings: 'Formations aux diisocyanates qui se terminent ou sont expirées',
+      tenders: 'Échéances d’offres pour des marchés publics',
+      letters: 'Lettres sur des amendes de véhicules à traiter ou à payer',
+      visits: 'Visites d’inspection avec quelque chose encore à faire',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

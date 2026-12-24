@@ -544,6 +544,8 @@ describe('OfficeReminder', () => {
         privacyIncidents: [new Date().toISOString()],
         privacySettingsChanged: true,
         termsPassed: 1,
+        productsToComplete: 2,
+        trainingsEnding: 1,
       },
     ]);
     expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
@@ -551,6 +553,8 @@ describe('OfficeReminder', () => {
       '/settings/privacy-log',
       '/settings/privacy-papers',
       '/shortcomings',
+      '/dossier',
+      '/hazardous-products',
       ...[0, 1, 2, 3, 4].map((index) => `/sites/s${String(index)}`),
       '/sites',
     ]);
@@ -559,6 +563,8 @@ describe('OfficeReminder', () => {
     expect(text).toContain('the last day to answer was');
     expect(text).toContain('Feb');
     expect(text).toContain('1 term you gave');
+    expect(text).toContain('1 worker whose diisocyanate training ends soon');
+    expect(text).toContain('2 hazardous products in use without a safety data sheet');
     expect(text).toContain('Site 0: 2 waste removals without a receipt');
     expect(text).toContain('Site 1: 1 waste removal without a receipt');
     expect(text).toContain('on other sites: 2');
