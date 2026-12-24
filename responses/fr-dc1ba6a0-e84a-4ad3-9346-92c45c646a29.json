@@ -1,0 +1,651 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T06:10:44Z",
+  "executorCommit": "0d72445ec9309e56d77350f30ae9a7ed4b09ed03",
+  "requestCommit": "81575775798a8d333ad351ec7776a43e3ea4940c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 233983108,
+   "processPeakRssBytes": 776990720,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 233983068,
+   "waitedChildCpuNanoseconds": 5243000,
+   "waitedChildPeakRssBytes": 776990720
+  },
+  "runAttempt": "1",
+  "runId": "51523742321",
+  "startedAt": "2026-12-24T06:10:44Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-dc1ba6a0-e84a-4ad3-9346-92c45c646a29",
+ "requestSha256": "8861801a96ce8aaa24c5998f3c318bcba2264f973b834fc582fb7fa9fae61db5",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ea3a5ba48d4d2e5dfbac37fedeb3883d4523f326e9818b4a107b0542346cf7c4",
+   "digestVersion": "2",
+   "executorCommit": "0d72445ec9309e56d77350f30ae9a7ed4b09ed03",
+   "mainCommit": "0d72445ec9309e56d77350f30ae9a7ed4b09ed03",
+   "propositionDigests": {
+    "lk-08ca0413-c76e-4895-a19a-2ace8dc20689": "b1e84ea590c8be20c6279add64078657caca6c89ddf1ab61a171cd54fdf87348",
+    "lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25": "abe9f871f55f460a8b75f9676a83dc78ad861924f28b6f8378e01121f6b0e085",
+    "lk-5b269d5c-f4ac-4d0b-b83f-c532d770cc47": "6e6d8cf2982164ecabf81cdc22457214b62fc188923c4685d6e8195a6d8f4235",
+    "lk-678f460d-4a87-4236-9834-1980e42b62f7": "75a7da1698c792bc1e38cafff6ba7e1608f2cac1ce3bb8f5af60547896560a66",
+    "lk-6a7495ff-4054-499e-8a26-ba698dc3c3c3": "b571f45b7a5383222ecec5f96a50b9695543e38bbf307a952186c063f6abf541",
+    "lk-78b628dd-8992-4475-9c69-3af805912635": "15bc583199ee317ffbbf70baf35720bfa0c89461bc35663dee0ce1d221e41f14",
+    "lk-855b1645-f8f7-405f-9fce-d3b1e94733e5": "b6802aa9485cd3b1ff180e85e69aba3ff4df68095ab3e302a51a8600462f906a",
+    "lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d": "633841ad8981804c52ce9a0bc0faaa6d9a64a5d7b24db4b53f19f26c6c3b8bcc",
+    "lk-d95602e9-88c4-40d0-b289-8cebcf422c42": "05cbc134b6b3b35ba69d2283c8db519ad776e2c517e4b75cb5503ccb92979a8d",
+    "lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd": "01133b4c0dcb8ac4b2a073ad9062d3fba598f5e88ae15ec7f50b3d98cce8dbd9",
+    "lk-f0d8236f-edae-4cf4-8ee4-936730c51f1f": "133d59f8e39f189e4c8c977e428f50fd96c1ca96bc7332106c01c2868928574b",
+    "lk-fc5dd063-d789-4b5c-b158-268183d4bd48": "a7669e5c8493e0eda656ddfd902d7c4cb736ef940caec5a23cf8f689975a2d7d"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "95fbfeb948fc591508c0ec159470d9bf01af1a37fb1a00c2aee09a607d9a780c",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "e92812142b10a932e4f15e7b7c17f15524dfa16b48ed02f4a3d7ed2cfd291273"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 517a12c901aa; main is 0d72445ec930",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "9dcdded6c505d4316f9b633f7eb272d68953655f76f34dfb7ed3ea32e6eda27c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9dcdded6c505; this record has 75a7da1698c7",
+      "propositionId": "lk-678f460d-4a87-4236-9834-1980e42b62f7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "75a7da1698c792bc1e38cafff6ba7e1608f2cac1ce3bb8f5af60547896560a66",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b1791cc18234c0bde984bcc9",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b1791cc18234c0bde984bcc9",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b1791cc18234c0bde984bcc9",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b8cc7d3dc0d64284db57099c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b8cc7d3dc0d64284db57099c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b8cc7d3dc0d64284db57099c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b8cc7d3dc0d64284db57099c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b8cc7d3dc0d64284db57099c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b8cc7d3dc0d64284db57099c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-678f460d-4a87-4236-9834-1980e42b62f7",
+    "valid": true
+   },
+   {
+    "currentDigest": "ffd752ad5c1004438165d0696c8edf5a3c6f708027fd0c830871926b19e403cf",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ffd752ad5c10; this record has 15bc583199ee",
+      "propositionId": "lk-78b628dd-8992-4475-9c69-3af805912635",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "15bc583199ee317ffbbf70baf35720bfa0c89461bc35663dee0ce1d221e41f14",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2c80f4f87d67fad0f638b61c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2c80f4f87d67fad0f638b61c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2c80f4f87d67fad0f638b61c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-4109fff44837f8ca864f4dcd",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-4109fff44837f8ca864f4dcd",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b8372c142e7e0d48167e6889",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b8372c142e7e0d48167e6889",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b8372c142e7e0d48167e6889",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-78b628dd-8992-4475-9c69-3af805912635",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b571f45b7a5383222ecec5f96a50b9695543e38bbf307a952186c063f6abf541",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b1791cc18234c0bde984bcc9",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6a7495ff-4054-499e-8a26-ba698dc3c3c3",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "05cbc134b6b3b35ba69d2283c8db519ad776e2c517e4b75cb5503ccb92979a8d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b1791cc18234c0bde984bcc9",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d95602e9-88c4-40d0-b289-8cebcf422c42",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b1e84ea590c8be20c6279add64078657caca6c89ddf1ab61a171cd54fdf87348",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b8cc7d3dc0d64284db57099c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-08ca0413-c76e-4895-a19a-2ace8dc20689",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a7669e5c8493e0eda656ddfd902d7c4cb736ef940caec5a23cf8f689975a2d7d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b8cc7d3dc0d64284db57099c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fc5dd063-d789-4b5c-b158-268183d4bd48",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b6802aa9485cd3b1ff180e85e69aba3ff4df68095ab3e302a51a8600462f906a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b8cc7d3dc0d64284db57099c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-855b1645-f8f7-405f-9fce-d3b1e94733e5",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "6e6d8cf2982164ecabf81cdc22457214b62fc188923c4685d6e8195a6d8f4235",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f19bbe04f3a608980dd66e0b",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5b269d5c-f4ac-4d0b-b83f-c532d770cc47",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "633841ad8981804c52ce9a0bc0faaa6d9a64a5d7b24db4b53f19f26c6c3b8bcc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2c80f4f87d67fad0f638b61c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2c80f4f87d67fad0f638b61c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-658c9df2648bbe28862d33cc",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2c80f4f87d67fad0f638b61c",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-f19bbe04f3a608980dd66e0b",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "01133b4c0dcb8ac4b2a073ad9062d3fba598f5e88ae15ec7f50b3d98cce8dbd9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4109fff44837f8ca864f4dcd",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f19bbe04f3a608980dd66e0b",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "133d59f8e39f189e4c8c977e428f50fd96c1ca96bc7332106c01c2868928574b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b8372c142e7e0d48167e6889",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f19bbe04f3a608980dd66e0b",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f0d8236f-edae-4cf4-8ee4-936730c51f1f",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "abe9f871f55f460a8b75f9676a83dc78ad861924f28b6f8378e01121f6b0e085",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b8372c142e7e0d48167e6889",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-26deffcd2207b7c4970d34f8",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f19bbe04f3a608980dd66e0b",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-71377f919189b37521664418",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 12,
+   "valid": 12
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
