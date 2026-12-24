@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1384. Passage ranges: 168630.
+Sources: 1386. Passage ranges: 168662.
 
 ## Extraction status
 
-- EXTRACTED: 1353
+- EXTRACTED: 1355
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -504,6 +504,8 @@ Sources: 1384. Passage ranges: 168630.
 | [Royal decree of 21 December 2013 amending the royal decree of 27 December 2007, NUMAC 2013207188, original Dutch Gazette article](sources/be-2013207188-original.md) | VERIFIED | EXTRACTED | 9 |
 | [Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136](sources/be-2016206136-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
 | [Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332](sources/be-2017011332-gazette-article.md) | VERIFIED | EXTRACTED | 42 |
+| [Erratum of 28 April 2020 to the royal decree of 8 September 2019 on Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2020030794, Dutch Gazette page: two references removed from the Book 3 concordance](sources/be-2020030794-gazette-article.md) | VERIFIED | EXTRACTED | 3 |
+| [Royal decree of 10 July 2022 inserting chapter 7.22 in Book 1 and amending Books 1 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2022015445, Dutch Justel copy: arts. 1 to 5 and annex, without figures 7.17 to 7.20](sources/be-2022015445-justel-nl.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706](sources/be-2023047706-gazette-article.md) | VERIFIED | EXTRACTED | 56 |
 | [Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)](sources/be-2024009613-gazette-article.md) | VERIFIED | EXTRACTED | 195 |
 | [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
