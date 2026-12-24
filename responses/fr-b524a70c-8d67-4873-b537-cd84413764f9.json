@@ -1,0 +1,222 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T17:19:17Z",
+  "executorCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "requestCommit": "a2f1f43bd0fe8728d10064ea4cf293600631838b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5870081285,
+   "processPeakRssBytes": 837922816,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5870081315,
+   "waitedChildCpuNanoseconds": 1295699000,
+   "waitedChildPeakRssBytes": 837922816
+  },
+  "runAttempt": "1",
+  "runId": "51632927037",
+  "startedAt": "2026-12-24T17:19:08Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-b524a70c-8d67-4873-b537-cd84413764f9",
+ "requestSha256": "4659e45c7e9e32c06d0b7dd5f474958ae887c18e6f5abccb0bc3e9d0d2387e3a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "bf6f4cb1908313146a630d6ace7d388c6d484d1257cf7e25461061bf93cf5bc3",
+   "digestVersion": "2",
+   "executorCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+   "mainCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+   "propositionDigests": {
+    "lk-097a27f1-de15-4266-88fe-5f80711056b4": "3135ff065f70dc189dbda5e99924cd2627aa90b477824f7cf97b1785bda2716b",
+    "lk-dc05416d-5947-473a-92a6-ab4fcc813803": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653",
+    "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed": "20895789a8d544667f3b66c87adf860d3acd4c3a6ae5782de12ca9a7910ed15e"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "4c834b2a4a39e8e5dd3c1bb78f14c0d17bb02e8402fedee7f3e574cb2cad761a",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "8aa3529d8acd85cc44e69390d2c8b89665c078fb886334b87463456fb830b368"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "ab2174b35f352cb546e7bb693a3c3a9b357133c7b8d86bb4b4b734be18340fe3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ab2174b35f35; this record has 20895789a8d5",
+      "propositionId": "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "20895789a8d544667f3b66c87adf860d3acd4c3a6ae5782de12ca9a7910ed15e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-401794256d83afaad3adaaca",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5bed4bc014c9de1f68493f4a",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2ce2508610037774e3a23e70",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2ce2508610037774e3a23e70",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3b8025923a30e177d7540711",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1d3d0b442baafc410ee58c78",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-401794256d83afaad3adaaca",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5bed4bc014c9de1f68493f4a",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2ce2508610037774e3a23e70",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2ce2508610037774e3a23e70",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1d3d0b442baafc410ee58c78",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dc05416d-5947-473a-92a6-ab4fcc813803",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "3135ff065f70dc189dbda5e99924cd2627aa90b477824f7cf97b1785bda2716b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-401794256d83afaad3adaaca",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2ce2508610037774e3a23e70",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2ce2508610037774e3a23e70",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3b8025923a30e177d7540711",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1d3d0b442baafc410ee58c78",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-097a27f1-de15-4266-88fe-5f80711056b4",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
