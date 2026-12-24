@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-81a89847-b4a4-48a1-ab86-117b9eca1a54",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1828,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-beef399f9a6cd5cb28ee6eed",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+      "startedAt": "2026-12-24T11:14:23Z",
+      "completedAt": "2026-12-24T11:19:37Z",
+      "assigned": [
+        "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+        "lk-644eca9e-32fe-49be-be9d-c3509adfcbab"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+          "inputSha256": "da495ae6a2a6ed9f4bfcf0d9863d4ac9c8af99061559ba55e9539ca04d8ddb6d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/quantities/1",
+              "explanation": "The category 3 strongly-hindering panel of art. 4.1.4 b) (at most 50 m beyond the works, letters at least 0.06 m; Justel text and Gazette passage p-23aa6f252b711503fac6d435) is also stated by ACTIVE lk-5f1676d3-256b-46be-a49b-90427d0fef67, whose quantities at the base commit already read 'Third-category works that strongly hinder traffic (art. 4.1): at most 50 m past the work, letters and figures at least 0.06 m high' (evidence e7, p-09163eaf5d12d26e7e46c833). The same rule is thus held in two active records (with different jurisdictions, BE here and BE-VLG there), and this record's limitation that lk-5f1676d3 'gives category 3 only as at most 30 m' and that 'the 50 m of art. 4.1.4 b) ... is stated here' is factually wrong. The title, /quantities/1 and the category 5 condition (art. 6.3 -> art. 4.1) carry the duplicated element.",
+              "resolution": "OPEN",
+              "evidenceIds": [
+                "e7",
+                "e8"
+              ],
+              "proposedCorrection": "Keep art. 4.1.4 b) in lk-5f1676d3-256b-46be-a49b-90427d0fef67 (which holds arts. 3 and 4): drop the category 3 strongly-hindering element from the title and /quantities/1 of this record, make the category 5 condition point to lk-5f1676d3 for both art. 6.2 (art. 3) and art. 6.3 (art. 4.1 and 4.2), and correct the limitation that describes lk-5f1676d3 as stating only the 30 m of art. 4.2.4 b). The BE / BE-VLG jurisdiction mismatch between the two records should be settled when lk-5f1676d3 is next edited.",
+              "rootCause": "STALE_NOTE"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The limitation says force in each region 'on 9 December 2026' was not verified; the date looks inherited from an earlier pass and the Brussels and Flemish statements it qualifies are otherwise correct (Brussels government decree of 29 August 2024, art. 25 repeals the 1975 Road Code, art. 26 as amended by BESL 2026-06-18/06 sets 1 June 2027; it does not name the ministerial decree of 7 May 1999).",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the date to which regional force was checked, or drop the specific date.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-6b6687b4bc62b571cdcda0e5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23aa6f252b711503fac6d435",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3c2e457e9d1161d6c5ca4977",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-33665e62bddd6c5a99a1280e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b5181ad4f03523b5b29a6329",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fe92a0dae3019b6b5e8f0765",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-21b74f3016156e42ccc442db",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d845e94398cbbba81845289c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3af17c467258e4f7d8ebfc0f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-26b5d3a4b167b4d65171631b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5e3eb4f14cb9ba3f295718ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-358d5d5aeee477c8ed7d255b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ac803139c422fc169e8111ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e0535d7bea36be3f5554f05",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e439fe66e9b0c0a79eeda02c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-abafdf72cefc4c0239451b28",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a5189d61b69a91c56a96fb0a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-63e386793d173c824a48ba9a",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-60f4bf01e0b014bb43515700",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-a6c26dea559ef1f11c046861",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-8920ea556138f9cdc68bea61",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-8bb67c271bc860135daf8eca",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-453252e6a5562c611f3f53e4",
+              "outcome": "CONTEXT_ONLY",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-d0d4966b031a62883b1dc4cb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-014272819fa285710ce01f69",
+              "outcome": "CONTEXT_ONLY",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-892c0176aadac9ec6fd7e0b9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-b3b245ed458a04f704990fc2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-395ec86b3b08b527bf0b65e8",
+              "outcome": "CONTEXT_ONLY",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-88f1ea93476c2b7c054a6eb5",
+              "outcome": "CONTEXT_ONLY",
+              "note": "read in the full Justel consolidation (arts. 1-13)"
+            },
+            {
+              "passageId": "p-f70259084ced33af36e87607",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-70e9d5bce4b787b270be14a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2b557b142f8cfaa1ada797d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd0a394e64a459594b089656",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings not captured by the text extraction; not material to the panel rule)",
+            "Whether the ministerial decree of 7 May 1999 survives in Flanders and Brussels after 1 June 2027 is not settled by any archived text (stated as unknown in the record)"
+          ],
+          "notes": "Verified against the full Justel consolidation (arts. 1-13, text to 11-02-2021), the bundle Gazette passages (FR/NL) and the Walloon decree of 16 December 2020 (arts. 1, 72-74, text to 18-11-2024), and the Brussels Code of the public road arts. 25-26. Category 1 (arts. 2.1.1.4 b, 2.1.2.4, 2.2.1.4 b, 2.2.2.4: about 150 m, 0.15 m), category 4 (arts. 5.1.4 b, 5.2.1.3 c: about 30 m, 0.06 m; none under 5.2.2 and 5.3), category 5 (arts. 6.1-6.5), art. 9.2, art. 13 commencement (1 July / 1 October 1999) and the Walloon repeal with its art. 73 transitional rule are correct. Searched propositions/: lk-452e9784, lk-f74d15f1, lk-9e8f9663, lk-94099822, lk-38edc5f9, lk-76337821, lk-ff0353e4 do not state the panel; lk-5f1676d3 duplicates the art. 4.1.4 b) element (f1). Not blind: listed in knownReviewExposure and the record's limitations name earlier reviews."
+        },
+        {
+          "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+          "inputSha256": "d9767ca1249f85da5ef9f6d63bc532bad760f66c8ec767df6a86241ceb953880",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6e0b408765cfe8e106438e83",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f7c23b2c06f732b2ad85c1bb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5b2e09cbbd418d8e242be6c2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9cde51985205b3216555820c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments to Materials Decree art. 13 after the archived Codex Vlaanderen consolidation was made (not verifiable from saved texts; stated as a limitation)"
+          ],
+          "attestation": {
+            "propositionSha256": "d9767ca1249f85da5ef9f6d63bc532bad760f66c8ec767df6a86241ceb953880",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that collects or transports waste professionally in Flanders, or acts as waste dealer or broker, falls within art. 13 para. 1; whether its own site waste carriage is covered is left open in the record as the VLAREMA rules require.",
+            "blind": false
+          },
+          "notes": "Verified against the archived Codex Vlaanderen JSON: art. 13 has one version (id 1185452) from 1 June 2012 with no end date and no future version (only art. 40 has a future version); art. 11 (version from 23 February 2017) supports 'meldingsplichtig'; art. 3 definitions of afvalstoffenhandelaar and -makelaar (version from 20 August 2026); art. 32 second paragraph derogation power and art. 13 para. 1 second paragraph enabling power correctly kept as limitations; VLAREMA arts. 1.2.1 para. 2, 85 (23 July 2026), 6.1.2.1 (8 April 2024) and 6.1.3.1 (23 July 2026) match the limitation. No other active record states art. 13 para. 1. Not blind: listed in knownReviewExposure and the record's limitations name earlier reviews; the law was verified independently."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 11.7
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at 05e6cdea1bf5909acefb873465a51d2dcbe07985",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 5.8
+        }
+      ],
+      "effort": {
+        "toolCalls": 50
+      }
+    }
+  },
+  "baseCommit": "220400b8f71d5c35511112c2c36055dfb1392805",
+  "createdAt": "2026-12-24T11:19:53Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
