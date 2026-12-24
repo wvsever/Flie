@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-590b2ce65a67d8d4afc8e32e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+  "startedAt": "2026-12-24T10:57:42Z",
+  "completedAt": "2026-12-24T11:05:24Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "e318e888bb62aca4e233be1f47ac3ee403c5b0157607868826a290ddeeee0bab",
+      "outputSha256": "d6535074c9e71ee1b87c9d64481d8336da8962cbd1f3bd800547203c9aedf182",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record treats the implementing rules for this appeal as unread and unknown (conditions 1 and 2: further documents and digital route), but the implementing order is archived: VLAREBO (flemish-vlarebo-2007) art. 211 governs the appeal of art. 153 of the Soil Decree. In the version from 6 December 2026 (Codex 1553785, p-09747c0604f598c2358fe659) the appeal is served by a registered postal item ('met een ter post aangetekende zending') or delivered against receipt to the Flemish Government at the address of the legal service ('per adres van de juridische dienst'), and its second paragraph requires only the copy of the contested decision, on pain of inadmissibility; no other document is prescribed there. The version up to 5 December 2026 (Codex 1106268, p-6dd40e711064aa0886ad8a63) required a registered postal item with acknowledgment of receipt. VLAREBO art. 12/1 (p-4904b2337effea02cafe27ec) delegates to the minister which notifications and procedures may run digitally. The addressee and the archived implementing form are material for a company lodging this appeal, and stating as unknown what the archive answers leaves the record incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "missingSource": "flemish-vlarebo-2007 art. 211 (versions 1106268 and 1553785) and art. 12/1",
+          "proposedCorrection": "Add VLAREBO art. 211 as evidence: the appeal is sent by registered postal item or delivered against receipt to the Flemish Government at the address of its legal service (version from 6 December 2026; until 5 December 2026 a registered item with acknowledgment of receipt), with the copy of the contested decision on pain of inadmissibility; state that VLAREBO art. 211 prescribes no further document (other implementing acts not read). Replace the art. 4, § 2 condition with VLAREBO art. 12/1 (the minister decides which procedures may run digitally; whether a ministerial decree opens a digital route for this appeal is not archived and unknown). Add flemish-vlarebo-2007 to the record's sources and keep the decree's registered-letter-or-receipt form as the binding inadmissibility rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in the archived VLAREBO Codex JSON (flemish-vlarebo-2007): art. 211, version 1553785 (publisher start 6 December 2026), first paragraph: 'Het beroep, vermeld in artikel 146 en 153 van het Bodemdecreet, wordt met een ter post aangetekende zending betekend of tegen ontvangstbewijs afgegeven aan de Vlaamse Regering, per adres van de juridische dienst'; second paragraph requires only the copy of the contested decision on pain of inadmissibility. Version 1106268 (until 5 December 2026) read 'bij ter post aangetekende zending tegen ontvangstbewijs'; art. 28 of the archived government decree of 16 October 2026 made that replacement. VLAREBO art. 12/1: 'De minister bepaalt welke kennisgevingen, meldingen, verzendingen en procedures ... digitaal kunnen worden gedaan'. Added e12, e13 (art. 211 current) and e15 (art. 12/1); new condition on form and addressee; the further-documents condition now notes that art. 211 names only the copy (other implementing acts unread); the digital condition now cites art. 12/1 (no ministerial decree archived, unknown). The previous art. 211 version is stated in a limitation, not quoted as evidence, so the record's quoted versions do not have an empty intersection. The decree's art. 154, § 1 form stays the binding inadmissibility rule.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e15",
+            "p-6dd40e711064aa0886ad8a63",
+            "p-64307804cfda4d82282a7970"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-w25-rev-b f2] applicationFrom is KNOWN 2026-08-20, the start of the archived art. 154 version; the appeal right of art. 11 and art. 153 existed earlier, and the record itself says the earlier form and term are unverified. The status reads as if the rule began on that date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "Say in the note that 2026-08-20 bounds only the verified wording of art. 154, § 1, not the start of the appeal right.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. The applicationFrom note now states that 2026-08-20 (start of art. 154 version 1548629) bounds only the verified wording of art. 154, § 1, not the start of the appeal right; art. 11 (version from 1 April 2018) and art. 153 (version from 14 February 2009) are quoted in earlier versions.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f3] The exception of art. 153 (cases governed by arts. 146 to 152) cannot apply to an art. 11 decision: art. 146 covers only conformity declarations of (limited) soil remediation projects and the setting of conditions and term for remediation works. Listing it unqualified suggests a possible alternative route.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Note that the Section I procedure (art. 146) concerns conformity declarations and works conditions, so the art. 153 route applies to the art. 11, second paragraph decision.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted with narrower wording. Art. 146 (version 1248673) lists '1° de conformverklaring van het bodemsaneringsproject of van het beperkt bodemsaneringsproject;' and '2° de vaststelling van de voorwaarden en de termijn voor de uitvoering van de bodemsaneringswerken.', and art. 11, second paragraph, itself sends the appeal against this decision to 'artikel 153 tot en met 155'. The exception keeps the art. 153 carve-out and now states both points (e16, e17, e1), without asserting more than the texts say.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The archived Flemish government decree of 16 October 2026 (technical amendments, art. 68) brings into force arts. 5 and 9 of the decree of 17 May 2024 amending the Soil Decree on the entry into force of its own art. 22. The 17 May 2024 amending decree is not archived, so whether those articles are the source of the future versions of arts. 11 and 153-155 (removal of this appeal) is unknown; the limitation on the unknown commencement could name this lead.",
+          "missingSource": "Flemish decree of 17 May 2024 amending various provisions of the Soil Decree of 27 October 2006 (not archived)",
+          "proposedCorrection": "Add to the limitations that the decree of 17 May 2024 amending the Soil Decree, whose arts. 5 and 9 are commenced by art. 68 of the government decree of 16 October 2026, was not read, so the link between it and the future versions of arts. 11 and 153-155 stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified art. 68 of the archived government decree of 16 October 2026: 'Artikel 5 en 9 van het decreet van 17 mei 2024 tot wijziging van diverse bepalingen van het Bodemdecreet van 27 oktober 2006 treden in werking op de datum van de inwerkingtreding van artikel 22 van dit besluit'; arts. 68-69 set no specific date for art. 22. A dated limitation now records this lead and that the 17 May 2024 decree is not archived, so its link to the future versions of arts. 11 and 153-155 stays unknown.",
+          "resolutionEvidence": [
+            "p-450400ae5c06d5e58fef07d4",
+            "p-c1ecddcbc5cb8c30c05a264d",
+            "p-1612002cee4a8046ecec32ac"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Soil Decree art. 11 version 1329942"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 153"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 154, § 1"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4, § 1"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4, § 2"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 146, 1° and 2°"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREBO art. 211 version 1553785"
+        },
+        {
+          "passageId": "p-6dd40e711064aa0886ad8a63",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 211 version 1106268, stated in a limitation"
+        },
+        {
+          "passageId": "p-4904b2337effea02cafe27ec",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREBO art. 12/1"
+        },
+        {
+          "passageId": "p-c8c713ae5ed07b75b66ef151",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "VLAREBO art. 210"
+        },
+        {
+          "passageId": "p-d2367cf2fa522f74594dbb1e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 212 version 1356674, not recorded"
+        },
+        {
+          "passageId": "p-415691e1b0145691d7336cde",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 212 version 1553786, not recorded"
+        },
+        {
+          "passageId": "p-64307804cfda4d82282a7970",
+          "outcome": "CONTEXT_ONLY",
+          "note": "technical decree 16 October 2026 art. 28 (amends VLAREBO art. 211)"
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 68"
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 69"
+        },
+        {
+          "passageId": "p-1612002cee4a8046ecec32ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 22"
+        },
+        {
+          "passageId": "p-308622a0dc891839c691e0a7",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 67"
+        },
+        {
+          "passageId": "p-f7256827d9c91e8361726c4c",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 70"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 17 May 2024 amending various provisions of the Soil Decree (not archived): link to the future versions of arts. 11 and 153-155 unknown",
+        "Ministerial rules under VLAREBO art. 12/1 (digital route) and any other implementing act prescribing further documents under Soil Decree art. 154, § 1, second paragraph: not archived or not read",
+        "Authentic Belgian Official Gazette texts of the Soil Decree, VLAREBO and the acts behind the 20 August 2026 and 6 December 2026 versions: not read; Codex consolidations used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: added VLAREBO arts. 211 and 12/1, qualified the arts. 146-152 exception, clarified the applicationFrom note and recorded the art. 68 commencement lead."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9482 propositions, worktree at main 24b6e76e8961 with the correction; no warning on the changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9482 records, 3623 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-02c0fefc-50a8-4cc5-bed5-2140997d32f8 and validate.history fr-1155c392-f6b4-465f-b635-b192c1f8e4f5",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 24b6e76e8961, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain e318e888bb62 -> d6535074c9e7"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-590b2ce65a67d8d4afc8e32e, fence 1852 (scope improvement:lp-42d225515237f9023a90d40c), routed by improvement.plan fr-e7fa84a8-584b-41dc-9741-57c186d0cdda. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; the MAJOR and all MINOR findings resolved, none dismissed. No split or merge. Twins not edited (outside the package): lk-4d4ab8b5-b58c-4014-b585-84375b993535, lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06, lk-942e4985-7993-482d-bbd0-b412ae9d27d1 and lk-bade3536-61e5-46c2-adce-1a0866dab9c0 record art. 153 appeals with arts. 154, § 1 but do not cite VLAREBO art. 211 (form and addressee) and art. 12/1."
+}
