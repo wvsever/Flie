@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-0aaef31c-a425-4d85-b0ec-d434176bd2c8",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2193,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-20c4e3b9bdf2ccdc2db05b10",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "startedAt": "2026-12-24T20:01:25Z",
+      "completedAt": "2026-12-24T20:09:34Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "cwape-regulations-and-contracts-register",
+          "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d"
+        },
+        {
+          "sourceId": "ores-gas-connection-regulation-2014",
+          "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b"
+        },
+        {
+          "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+          "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb"
+        }
+      ],
+      "assigned": [
+        "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+        "lk-3b413f99-cbdc-4219-ae2a-7f0e73cb391e"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+          "inputSha256": "017f438f535d2f4af688013676a66db3ec76a85e03fac40f2ca04823bd71b153",
+          "outputSha256": "61d5c823b9fbc362623fc2426c845b3cc3130efd6969767e816336b5e4cc3a25",
+          "digestVersion": "2",
+          "changeKind": "STALE_LIMITATION",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "proposedCorrection": "Keep lk-1e2de4d7. Merge this record into it: add the ORES <250 m3(n)/h IV.k repetition (p-d8a7e5958731ad1f466a1df2) and the section II actor and subordination sentences (p-afcd98fd8fa896f903c85aaa) to lk-1e2de4d7 as a condition/limitation, as already done there for the 2015 >=250 regulation; mark this record MERGED with a MERGED_FROM edge on lk-1e2de4d7.",
+              "rootCause": "OTHER",
+              "id": "f1",
+              "explanation": "[Opus final claude-w25-rev-a f1] The ACTIVE record lk-1e2de4d7 already states the same rule (R.T. Gaz art. 105: any change in or to the room housing the connection that affects its accessibility or visibility only in consultation with the GRD; surveillance must always remain possible) for every Walloon gas connection whatever its capacity, with the >=250 m3(n)/h regulation's word-for-word repetition as a condition. ORES IV.k (<250 m3(n)/h) repeats art. 105 word for word and adds no condition, exception, deadline or actor beyond section II's statement that the URD is the party bound. This record is therefore a true duplicate of the rule in lk-1e2de4d7, not a separate obligation.",
+              "resolution": "OPEN",
+              "resolutionNote": "Not resolved; kept OPEN and reported. The reviews are right that the operative rule is R.T. Gaz art. 105 (p-aef29745394a5365abdde89c), which ORES IV.k (p-d8a7e5958731ad1f466a1df2) repeats word for word and which the ACTIVE record lk-1e2de4d7 already states for every Walloon gas connection. This record was already narrowed by the previous improvement (it cites art. 105 as the binding basis, depends on lk-1e2de4d7 and holds only the ORES <250 m\u00b3(n)/h repetition with the section II actor statement, which lk-1e2de4d7 does not hold: lk-1e2de4d7 cites only the 2015 >=250 m\u00b3(n)/h regulation); nothing further can be narrowed. A MERGED retirement needs lk-1e2de4d7 (unassigned) to carry a MERGED_FROM back-edge and the ORES IV.k evidence; without it the graph would report LIFECYCLE_MISMATCH, so the merge was not made. It needs a session that holds lk-1e2de4d7."
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "proposedCorrection": "Replace 'was not checked' with: the archived CWaPE register page (guidance; see lk-d61a6a00) lists the 24 April 2014 text as the latest approved connection regulation below 250 m\u00b3(n)/h for all Walloon GRDs and the 2007 R.T. Gaz as the gas technical regulation; amendments to the R.T. Gaz after the archived Wallex text remain unverified.",
+              "rootCause": "STALE_NOTE",
+              "id": "f2",
+              "explanation": "[Opus final claude-w25-rev-b f1] The limitation says the in-force status of the 2014 connection regulation and of the 2007 R.T. Gaz was not checked. The archived CWaPE register page (cwape-regulations-and-contracts-register, guidance, not law) lists the connection regulation below 250 m\u00b3(n)/h approved on 24 April 2014 as the latest approved version for all Walloon GRDs ('Tous', titled there as the Synergrid regulation), and lists the AGW of 12 July 2007 as the gas technical regulation with no later revision; the Wallex text shows it in force from 21/08/2007 without an end date. This narrows, but does not settle, the currency question.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: the in-force limitation now cites what was read in the archived sources instead of saying the status was not checked: the CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register, agency page, not law) lists for 'Tous' the 'R\u00e8glement Synergrid raccordement < 250 m\u00b3 (n)/h (distribution)' with approved version '24 avril 2014' and says the Walloon Government decree of 12 July 2007 'est entr\u00e9 en vigueur lors de sa parution au Moniteur belge le 21 ao\u00fbt 2007'; the archived Wallex R.T. Gaz text shows 'En vigueur du 21/08/2007 au ...'. Whether ORES has published a newer version and whether the Wallex text includes every later amendment stay unknown, as stated. Wording aligned with lk-3ec11a24 and lk-0ca82e02.",
+              "resolutionEvidence": [
+                "p-b17dd867d56c7ae49f12b0c6",
+                "p-a0edf921fa738b43fc5fde28"
+              ]
+            },
+            {
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "proposedCorrection": "Merge into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 (keep that record): add to it, as it already does for the 2015 \u2265250 m\u00b3(n)/h regulation, a condition that the 2014 connection regulation below 250 m\u00b3(n)/h (IV.k) repeats both sentences as a contract term, with the ORES quote and the section II subordination clause as evidence; then mark lk-3878be20 as merged (MERGED_FROM/MERGED_INTO edges) so that it is no longer active.",
+              "rootCause": "OTHER",
+              "id": "f3",
+              "explanation": "[Opus final claude-w25-rev-b f2] True duplicate: the obligation stated (a change in or to the room housing the connection that affects its accessibility or visibility only in consultation with the GRD; surveillance must always remain possible) is word for word R.T. Gaz art. 105, already stated as binding law for every Walloon gas connection, whatever its capacity, in the ACTIVE record lk-1e2de4d7. The ORES IV.k sentence adds no condition, actor, exception or consequence: the record itself says IV.k repeats the rule word for word. Keeping both states one rule twice for ORES connections below 250 m\u00b3(n)/h.",
+              "resolution": "OPEN",
+              "resolutionNote": "Not resolved; kept OPEN and reported. The reviews are right that the operative rule is R.T. Gaz art. 105 (p-aef29745394a5365abdde89c), which ORES IV.k (p-d8a7e5958731ad1f466a1df2) repeats word for word and which the ACTIVE record lk-1e2de4d7 already states for every Walloon gas connection. This record was already narrowed by the previous improvement (it cites art. 105 as the binding basis, depends on lk-1e2de4d7 and holds only the ORES <250 m\u00b3(n)/h repetition with the section II actor statement, which lk-1e2de4d7 does not hold: lk-1e2de4d7 cites only the 2015 >=250 m\u00b3(n)/h regulation); nothing further can be narrowed. A MERGED retirement needs lk-1e2de4d7 (unassigned) to carry a MERGED_FROM back-edge and the ORES IV.k evidence; without it the graph would report LIFECYCLE_MISMATCH, so the merge was not made. It needs a session that holds lk-1e2de4d7."
+            },
+            {
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "proposedCorrection": "MERGE into lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 (keep it): add ORES IV.k (<250 m\u00b3(n)/h, CWaPE 24 April 2014) as a parallel contract-term repetition beside the >=250 regulation, with the section II URD statement, and mark this record MERGED with the matching graph edges.",
+              "rootCause": "OTHER",
+              "id": "f4",
+              "explanation": "[Opus initial claude-w25-rev-a f1] True duplicate: the record's operative rule (changes in or to the connection room affecting accessibility or visibility only in consultation with the GRD; surveillance always possible) is word for word R.T. Gaz art. 105, which applies to every Walloon gas connection and is already stated in the ACTIVE record lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0; ORES IV.k repeats it verbatim and adds no further condition, actor duty or consequence. The only extra content (the section II statement that the URD is the party bound by the ORES terms) is context for the same rule, which lk-1e2de4d7 already handles for the parallel >=250 regulation.",
+              "resolution": "OPEN",
+              "resolutionNote": "Not resolved; kept OPEN and reported. The reviews are right that the operative rule is R.T. Gaz art. 105 (p-aef29745394a5365abdde89c), which ORES IV.k (p-d8a7e5958731ad1f466a1df2) repeats word for word and which the ACTIVE record lk-1e2de4d7 already states for every Walloon gas connection. This record was already narrowed by the previous improvement (it cites art. 105 as the binding basis, depends on lk-1e2de4d7 and holds only the ORES <250 m\u00b3(n)/h repetition with the section II actor statement, which lk-1e2de4d7 does not hold: lk-1e2de4d7 cites only the 2015 >=250 m\u00b3(n)/h regulation); nothing further can be narrowed. A MERGED retirement needs lk-1e2de4d7 (unassigned) to carry a MERGED_FROM back-edge and the ORES IV.k evidence; without it the graph would report LIFECYCLE_MISMATCH, so the merge was not made. It needs a session that holds lk-1e2de4d7."
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "proposedCorrection": "Align the in-force limitation with the sibling records: cite the CWaPE register entry (approved version 24 April 2014, agency page, not law) and the Wallex in-force line, and keep unknown whether a newer ORES version or later R.T. Gaz amendments exist.",
+              "rootCause": "STALE_NOTE",
+              "id": "f5",
+              "explanation": "[Opus initial claude-w25-rev-a f2] The in-force limitation says it was not checked whether ORES still applies the 2014 text, although the archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 'R\u00e8glement Synergrid raccordement < 250 m\u00b3 (n)/h (distribution)' with approved version 24 April 2014 for all GRDs and the archived Wallex R.T. Gaz text shows 'En vigueur du 21/08/2007 au ...' with no end date; sibling records from the same split already state this.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: the in-force limitation now cites what was read in the archived sources instead of saying the status was not checked: the CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register, agency page, not law) lists for 'Tous' the 'R\u00e8glement Synergrid raccordement < 250 m\u00b3 (n)/h (distribution)' with approved version '24 avril 2014' and says the Walloon Government decree of 12 July 2007 'est entr\u00e9 en vigueur lors de sa parution au Moniteur belge le 21 ao\u00fbt 2007'; the archived Wallex R.T. Gaz text shows 'En vigueur du 21/08/2007 au ...'. Whether ORES has published a newer version and whether the Wallex text includes every later amendment stay unknown, as stated. Wording aligned with lk-3ec11a24 and lk-0ca82e02.",
+              "resolutionEvidence": [
+                "p-b17dd867d56c7ae49f12b0c6",
+                "p-a0edf921fa738b43fc5fde28"
+              ]
+            },
+            {
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e3"
+              ],
+              "proposedCorrection": "Keep lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0: add to it a condition that the ORES regulation for < 250 m\u00b3(n)/h (24 April 2014, IV.k, with section II naming the URD as the only bound party) repeats both sentences as a contract term, with a MERGED_FROM back-edge, and retire this record as MERGED into it.",
+              "rootCause": "OTHER",
+              "id": "f6",
+              "explanation": "[Opus initial claude-w25-rev-b f1] The ORES IV.k sentences (e1) are word for word R.T. Gaz art. 105 (e3), which applies to every Walloon gas connection and is already stated, with the same action, condition and actor, in the ACTIVE record lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0; this record adds no distinct obligation, so it is a true duplicate of that rule.",
+              "resolution": "OPEN",
+              "resolutionNote": "Not resolved; kept OPEN and reported. The reviews are right that the operative rule is R.T. Gaz art. 105 (p-aef29745394a5365abdde89c), which ORES IV.k (p-d8a7e5958731ad1f466a1df2) repeats word for word and which the ACTIVE record lk-1e2de4d7 already states for every Walloon gas connection. This record was already narrowed by the previous improvement (it cites art. 105 as the binding basis, depends on lk-1e2de4d7 and holds only the ORES <250 m\u00b3(n)/h repetition with the section II actor statement, which lk-1e2de4d7 does not hold: lk-1e2de4d7 cites only the 2015 >=250 m\u00b3(n)/h regulation); nothing further can be narrowed. A MERGED retirement needs lk-1e2de4d7 (unassigned) to carry a MERGED_FROM back-edge and the ORES IV.k evidence; without it the graph would report LIFECYCLE_MISMATCH, so the merge was not made. It needs a session that holds lk-1e2de4d7."
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "proposedCorrection": "Align the in-force limitation with the wording used in lk-0ca82e02 and lk-3ec11a24 (CWaPE register and Wallex status cited, newer ORES website version still unchecked).",
+              "rootCause": "STALE_NOTE",
+              "id": "f7",
+              "explanation": "[Opus initial claude-w25-rev-b f2] The in-force limitation says it was not checked whether ORES still applies the 2014 text and whether the 2007 R.T. Gaz has been replaced, while the archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version of the < 250 m\u00b3(n)/h regulation for all GRDs and the 2007 R.T. Gaz as the gas technical regulation, and the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: the in-force limitation now cites what was read in the archived sources instead of saying the status was not checked: the CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register, agency page, not law) lists for 'Tous' the 'R\u00e8glement Synergrid raccordement < 250 m\u00b3 (n)/h (distribution)' with approved version '24 avril 2014' and says the Walloon Government decree of 12 July 2007 'est entr\u00e9 en vigueur lors de sa parution au Moniteur belge le 21 ao\u00fbt 2007'; the archived Wallex R.T. Gaz text shows 'En vigueur du 21/08/2007 au ...'. Whether ORES has published a newer version and whether the Wallex text includes every later amendment stay unknown, as stated. Wording aligned with lk-3ec11a24 and lk-0ca82e02.",
+              "resolutionEvidence": [
+                "p-b17dd867d56c7ae49f12b0c6",
+                "p-a0edf921fa738b43fc5fde28"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d8a7e5958731ad1f466a1df2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-afcd98fd8fa896f903c85aaa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aef29745394a5365abdde89c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b17dd867d56c7ae49f12b0c6",
+              "outcome": "CONTEXT_ONLY",
+              "note": "CWaPE register (agency page, not law): < 250 m\u00b3(n)/h regulation, approved version 24 April 2014, for all GRDs"
+            },
+            {
+              "passageId": "p-a0edf921fa738b43fc5fde28",
+              "outcome": "CONTEXT_ONLY",
+              "note": "CWaPE register (agency page, not law): R.T. Gaz of 12 July 2007 in force on publication, 21 August 2007"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0": "ee94de64f748f9c9f566ea191e5d4bd3e44b6d8c4977011bf509f39685b4a308"
+          },
+          "unreadSources": [
+            "Any ORES connection regulation (< 250 m\u00b3(n)/h) published after the archived 24 April 2014 text (not archived)",
+            "Later amendments of the R.T. Gaz (AGW 12 July 2007) not reflected in the archived Wallex text, and the Walloon gas market decree of 19 December 2002 (not archived)"
+          ],
+          "notes": "Only the in-force limitation changed (plus its LR5 line); the MERGE findings stay OPEN because the survivor lk-1e2de4d7 is not assigned."
+        },
+        {
+          "propositionId": "lk-3b413f99-cbdc-4219-ae2a-7f0e73cb391e",
+          "inputSha256": "4e8f4e3541f405c180a5fe152f000fded08e404355dd480c74fa48f817564e1b",
+          "outputSha256": "daaaf8121c4067f3e1d5caaf4faba03f1a1ab699a4c378c6b8f92ee7550fefda",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              "proposedCorrection": "MERGE into lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0 (keep it): state ORES IV.d (<250 m\u00b3(n)/h, CWaPE 24 April 2014) as the parallel operator condition for smaller connections beside the >=250 regulation, keep the 'may be charged' vs 'sont \u00e0 charge' limitation, and mark this record MERGED with the matching graph edges.",
+              "rootCause": "OTHER",
+              "id": "f1",
+              "explanation": "[Opus initial claude-w25-rev-a f1] True duplicate: the record's lead rule and action (R.T. Gaz art. 55, \u00a7 2: subject to public-service obligations, costs of interventions and manoeuvres at the URD's request may be charged to the URD) is identical, with the same actor, condition and evidence passage p-8b9cb10c..., to the ACTIVE record lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0; the operator sentences added here (ORES IV.d: manoeuvres at the URD's request or after an incident in its installations charged to it; normal interventions in the tariff) are worded identically to the CWaPE >=250 regulation IV.d that lk-4e8201fb already states as the operator condition.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Resolved by narrowing, because a merge was not possible: the survivor lk-4e8201fb is not assigned and could not receive a MERGED_FROM back-edge. The text supports the finding in part: R.T. Gaz art. 55, \u00a7 2 (p-8b9cb10c362bbe7458cebd37) applies to every connection (Title III connection code, no capacity limit) and lk-4e8201fb already states it with the same passage. It does not support a full duplicate: lk-4e8201fb cites the 2015 >=250 m\u00b3(n)/h regulation IV.d, while the ORES 2014 IV.d cost sentences (p-949e43d6201a99e054e98adb: 'Le co\u00fbt des interventions d\u2019exploitation normales ... fait partie du tarif d\u2019utilisation du r\u00e9seau'; 'les man\u0153uvres r\u00e9alis\u00e9es par le GRD \u00e0 la demande de l\u2019URD ou \u00e0 la suite d\u2019un incident ... sont \u00e0 charge de ce dernier') appear in no other ACTIVE record; the other initial review and the final review also found it not a duplicate. The record now leads with the ORES IV.d cost sentences as operator conditions, states art. 55, \u00a7 2 only as the binding basis with the ORES precedence clause (e4, p-afcd98fd8fa896f903c85aaa) and section II actor statement (e5), and has a DEPENDS_ON edge to lk-4e8201fb.",
+              "resolutionEvidence": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "p-8b9cb10c362bbe7458cebd37",
+                "p-949e43d6201a99e054e98adb"
+              ]
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "proposedCorrection": "Align the in-force limitation with the sibling records: cite the CWaPE register entry (approved version 24 April 2014, agency page, not law) and the Wallex in-force line, and keep unknown whether a newer ORES version or later R.T. Gaz amendments exist.",
+              "rootCause": "STALE_NOTE",
+              "id": "f2",
+              "explanation": "[Opus initial claude-w25-rev-a f2] The in-force limitation says it was not checked whether ORES still applies the 2014 text, although the archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 'R\u00e8glement Synergrid raccordement < 250 m\u00b3 (n)/h (distribution)' with approved version 24 April 2014 for all GRDs and the archived Wallex R.T. Gaz text shows 'En vigueur du 21/08/2007 au ...' with no end date; sibling records from the same split already state this.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: the in-force limitation now cites what was read in the archived sources instead of saying the status was not checked: the CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register, agency page, not law) lists for 'Tous' the 'R\u00e8glement Synergrid raccordement < 250 m\u00b3 (n)/h (distribution)' with approved version '24 avril 2014' and says the Walloon Government decree of 12 July 2007 'est entr\u00e9 en vigueur lors de sa parution au Moniteur belge le 21 ao\u00fbt 2007'; the archived Wallex R.T. Gaz text shows 'En vigueur du 21/08/2007 au ...'. Whether ORES has published a newer version and whether the Wallex text includes every later amendment stay unknown, as stated. Wording aligned with lk-3ec11a24 and lk-0ca82e02.",
+              "resolutionEvidence": [
+                "p-b17dd867d56c7ae49f12b0c6",
+                "p-a0edf921fa738b43fc5fde28"
+              ]
+            },
+            {
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "proposedCorrection": "Align the in-force limitation with the wording used in lk-0ca82e02 and lk-3ec11a24 (CWaPE register and Wallex status cited, newer ORES website version still unchecked).",
+              "rootCause": "STALE_NOTE",
+              "id": "f3",
+              "explanation": "[Opus initial claude-w25-rev-b f1] The in-force limitation says it was not checked whether ORES still applies the 2014 text and whether the 2007 R.T. Gaz has been replaced, while the archived CWaPE register (cwape-regulations-and-contracts-register, agency page, not law) lists the 24 April 2014 version of the < 250 m\u00b3(n)/h regulation for all GRDs and the 2007 R.T. Gaz as the gas technical regulation, and the archived Wallex text shows 'En vigueur du 21/08/2007 au ...'.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: the in-force limitation now cites what was read in the archived sources instead of saying the status was not checked: the CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register, agency page, not law) lists for 'Tous' the 'R\u00e8glement Synergrid raccordement < 250 m\u00b3 (n)/h (distribution)' with approved version '24 avril 2014' and says the Walloon Government decree of 12 July 2007 'est entr\u00e9 en vigueur lors de sa parution au Moniteur belge le 21 ao\u00fbt 2007'; the archived Wallex R.T. Gaz text shows 'En vigueur du 21/08/2007 au ...'. Whether ORES has published a newer version and whether the Wallex text includes every later amendment stay unknown, as stated. Wording aligned with lk-3ec11a24 and lk-0ca82e02.",
+              "resolutionEvidence": [
+                "p-b17dd867d56c7ae49f12b0c6",
+                "p-a0edf921fa738b43fc5fde28"
+              ]
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "proposedCorrection": "Add a limitation noting the ORES VIII.a sentence on manoeuvre requests by non-residential URDs above 25 m\u00b3(n)/h and their costs (operator condition, not law), or point to the record that states it.",
+              "id": "f4",
+              "explanation": "[Opus final claude-w25-rev-a f1] ORES section VIII.a (PDF page 26) adds an operator condition on manoeuvre costs: a request for manoeuvres may come from a non-residential URD with a connection flow above 25 m\u00b3(n)/h, which then bears the costs, and manoeuvres at the URD's request must be planned in time with the GRD. The record does not mention this related cost sentence.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted: ORES VIII.a reads 'La demande visant \u00e0 proc\u00e9der \u00e0 des man\u0153uvres peut \u00e9maner de l\u2019URD non r\u00e9sidentiel avec un d\u00e9bit de raccordement sup\u00e9rieur \u00e0 25 (n)m\u00b3/h, auquel cas il en supportera les frais, ou du GRD.' That sentence is already stated in lk-44f094b9 (condition, its e7); the related-records limitation now points there, and also notes the ORES IX.a sentence charging such interventions as one-off costs (not quoted).",
+              "resolutionEvidence": [
+                "p-4276deaaa47d68c54e39d02e"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-949e43d6201a99e054e98adb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8b9cb10c362bbe7458cebd37",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-afcd98fd8fa896f903c85aaa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4276deaaa47d68c54e39d02e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "ORES VIII.a manoeuvre request and cost sentence, stated in lk-44f094b9"
+            },
+            {
+              "passageId": "p-b17dd867d56c7ae49f12b0c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a0edf921fa738b43fc5fde28",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0": "a90bfe79a3ffa060f53b433496078d08d272917dc45617763d2e3835315fd743",
+            "lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951": "ca4fd1e771ec584af2a477973ae31df7084742d22e4a1779f8865c7138368fcb"
+          },
+          "unreadSources": [
+            "Any ORES connection regulation (< 250 m\u00b3(n)/h) published after the archived 24 April 2014 text (not archived)",
+            "Later amendments of the R.T. Gaz (AGW 12 July 2007) not reflected in the archived Wallex text, and the Walloon gas market decree of 19 December 2002 (not archived)"
+          ],
+          "notes": "Narrowed to the ORES IV.d cost sentences with art. 55, \u00a7 2 as binding basis via DEPENDS_ON lk-4e8201fb; in-force limitation updated; VIII.a and IX.a cost sentences noted."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9787 propositions, worktree at main e035a736678c with the two corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9787 records, 4024 edges, 0 errors, 48 warnings (none on the changed records), 0 dependency cycles"
+        },
+        {
+          "command": "Factory validate.proposition fr-64593c0f-56b4-413f-a6e5-3d04be05daf2 and validate.history fr-ee60f578-5154-4537-81c5-d713b926915e",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 2 records at main e035a736678c, expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-20c4e3b9bdf2ccdc2db05b10, fence 2193 (scope improvement:lp-5e7ca0eddc6083752a674b12), routed by improvement.plan fr-29b87e70-698c-4815-bbba-b5789f0098c6. Findings handled: the published INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-5e7ca0eddc6083752a674b12 and the FINAL_REVIEW results named in the plan (lp-3aa73c15845aeade736cf917 rev-a and rev-b; lp-689aa27eeea4b1353ac9d2fd rev-a). Open: the MERGE findings on lk-3878be20 (survivor lk-1e2de4d7 not assigned; MERGED_FROM back-edge needed); reported for a session holding both records."
+    },
+    "propositions": {
+      "lk-3878be20-9e02-496e-98b7-f290f1eb4c52": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3878be20-9e02-496e-98b7-f290f1eb4c52",
+        "kind": "obligation",
+        "title": "ORES gas connection regulation (2014), section IV.k: for ORES connections below 250 m\u00b3(n)/h the regulation repeats, as a contract term binding the URD, the binding R.T. Gaz art. 105 rule (stated for every Walloon gas connection in lk-1e2de4d7) that any change in or to the room housing the connection that affects its accessibility or visibility may be carried out only in consultation with the GRD and that surveillance of the connection must always remain possible",
+        "jurisdiction": "BE-WAL",
+        "regulatoryIds": [
+          "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "ores-gas-connection-regulation-2014",
+            "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+            "passageId": "p-d8a7e5958731ad1f466a1df2",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Toute modification dans ou au local dans lequel se trouve, m\u00eame partiellement, le raccordement, qui\na un effet sur l\u2019accessibilit\u00e9 ou la visibilit\u00e9 du raccordement, ne peut \u00eatre ex\u00e9cut\u00e9e qu\u2019en concertation\navec le GRD.\nUne surveillance du raccordement doit toujours \u00eatre possible."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ores-gas-connection-regulation-2014",
+            "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+            "passageId": "p-afcd98fd8fa896f903c85aaa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "l\u2019URD est le seul tenu et b\u00e9n\u00e9ficiaire des obligations et droits le concernant issus du\npr\u00e9sent R\u00e8glement"
+          },
+          {
+            "id": "e3",
+            "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+            "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+            "passageId": "p-aef29745394a5365abdde89c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Toute modification dans ou au local dans lequel se trouve, m\u00eame partiellement, le raccordement, qui a un effet sur l'accessibilit\u00e9 ou la visibilit\u00e9 du raccordement, ne peut \u00eatre ex\u00e9cut\u00e9e qu'en concertation avec le GRD. Une surveillance du raccordement doit toujours \u00eatre possible."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ores-gas-connection-regulation-2014",
+            "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+            "passageId": "p-afcd98fd8fa896f903c85aaa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "En cas de contradiction entre le pr\u00e9sent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
+          }
+        ],
+        "actor": {
+          "text": "Under the ORES contract term, the URD (network user), the only party bound by the regulation's obligations (section II); a contractor or the owner acting for it is bound only through its contract with the URD. The binding R.T. Gaz art. 105 does not name the actor (see lk-1e2de4d7).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Carries out changes in or to the connection room that affect the accessibility or visibility of the connection only in consultation with the GRD, as R.T. Gaz art. 105 already requires for every Walloon gas connection; IV.k repeats the rule word for word as an operator condition.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "It must always remain possible to watch over (surveiller) the connection.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Binding basis: R.T. Gaz art. 105 states both sentences as regulation; in case of contradiction the R.T. Gaz prevails over the ORES text.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: ORES 'R\u00e8glement de raccordement au r\u00e9seau de distribution gaz' for connection capacity below 250 m\u00b3(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8\u2026; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict. The rule itself is binding law in R.T. Gaz art. 105 (archived as walloon-gas-distribution-technical-regulation-2007), which applies to every Walloon gas connection whatever its capacity; this record holds only the ORES repetition for connections below 250 m\u00b3(n)/h and its section II actor statement, and depends on lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0 for the binding rule.",
+          "In-force status: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it. The archived CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register; agency page, not law, which refers to events of November 2026) lists for all GRDs the 'R\u00e8glement Synergrid raccordement < 250 m\u00b3 (n)/h (distribution)' with approved version 24 April 2014, and states that the Walloon Government decree of 12 July 2007 (R.T. Gaz) entered into force on its publication in the Moniteur belge on 21 August 2007; the archived Wallex text of the R.T. Gaz (walloon-gas-distribution-technical-regulation-2007) shows 'En vigueur du 21/08/2007 au ...', with no end date. Whether a newer ORES version has been published on the ORES website, and whether the Wallex text includes every later amendment of the R.T. Gaz, was not checked.",
+          "'URD' (utilisateur du r\u00e9seau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+          "The text is impersonal ('ne peut \u00eatre ex\u00e9cut\u00e9e'); the actor is read from section II. Flie must not decide whether a change affects accessibility or visibility.",
+          "LR5 improvement 2026-12-24: created as an atomic successor of lk-4110802e-d69f-46a6-8c7e-223eb57b7be2 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+          "LR5 improvement 2026-12-24 (claude-w25-imp, after the final reviews claude-w25-rev-a and claude-w25-rev-b, package lp-ebbddd16d7725dd4f61b5a2f): both final reviews found this record a duplicate of the ACTIVE record lk-1e2de4d7 (R.T. Gaz art. 105). That record is not assigned to this improvement and could not receive a MERGED_FROM back-edge, so this record was narrowed instead of merged: it now cites art. 105 as the binding basis, states IV.k as its operator-condition repetition for ORES connections below 250 m\u00b3(n)/h and depends on lk-1e2de4d7. A merge remains open for a session that holds both records.",
+          "LR5 improvement 2026-12-24 (claude-w25-imp, package lp-20c4e3b9bdf2ccdc2db05b10, after the initial reviews claude-w25-rev-a and claude-w25-rev-b of package lp-5e7ca0eddc6083752a674b12 and the final reviews of package lp-3aa73c15845aeade736cf917): the in-force limitation now cites the archived CWaPE register and the Wallex text of the R.T. Gaz instead of saying the status was not checked. All four reviews again found this record a duplicate of lk-1e2de4d7 (MERGE); lk-1e2de4d7 was again not assigned and could not receive the MERGED_FROM back-edge a merge needs, so the merge is still open for a session that holds both records.",
+          "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-4110802e-d69f-46a6-8c7e-223eb57b7be2",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: IV.k, changes to the connection room only in consultation with the GRD."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ],
+            "note": "The binding rule repeated here is R.T. Gaz art. 105, stated in lk-1e2de4d7 for every Walloon gas connection; the ORES text is subordinate to the R.T. Gaz."
+          }
+        ]
+      },
+      "lk-3b413f99-cbdc-4219-ae2a-7f0e73cb391e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3b413f99-cbdc-4219-ae2a-7f0e73cb391e",
+        "kind": "financial",
+        "title": "ORES gas connection regulation (2014), section IV.d, for ORES connections below 250 m\u00b3(n)/h (operator conditions approved by CWaPE, not law): manoeuvres by the distribution system operator (GRD) at the network user's (URD) request or after an incident originating in the URD's installations are charged to the URD, while normal operating interventions at the GRD's initiative are not invoiced directly to the URD but form part of the network-use tariff; the binding rule is R.T. Gaz (Government decree of 12 July 2007) art. 55, \u00a7 2 (stated in lk-4e8201fb), under which, subject to public-service-obligation rules, the costs of interventions and manoeuvres at the URD's request may be charged to the URD",
+        "jurisdiction": "BE-WAL",
+        "regulatoryIds": [
+          "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+            "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+            "passageId": "p-8b9cb10c362bbe7458cebd37",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Sous r\u00e9serve de dispositions l\u00e9gales ou r\u00e9glementaires relatives aux obligations de service public, si les interventions et/ou les manoeuvres (notamment de mise en ou hors service) s'effectuent \u00e0 la demande de l'URD, les frais de ces interventions et manoeuvres peuvent \u00eatre port\u00e9es \u00e0 charge de l'URD."
+          },
+          {
+            "id": "e2",
+            "sourceId": "ores-gas-connection-regulation-2014",
+            "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+            "passageId": "p-949e43d6201a99e054e98adb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Par contre les man\u0153uvres r\u00e9alis\u00e9es par le GRD \u00e0 la demande de l\u2019URD ou \u00e0 la suite d\u2019un incident\ndont l\u2019origine se trouve dans les installations de celui-ci sont \u00e0 charge de ce dernier."
+          },
+          {
+            "id": "e3",
+            "sourceId": "ores-gas-connection-regulation-2014",
+            "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+            "passageId": "p-949e43d6201a99e054e98adb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Le co\u00fbt des interventions d\u2019exploitation normales r\u00e9alis\u00e9es sur le r\u00e9seau \u00e0 l'initiative du GRD n'est\npas factur\u00e9 directement \u00e0 l\u2019URD mais fait partie du tarif d\u2019utilisation du r\u00e9seau."
+          },
+          {
+            "id": "e4",
+            "sourceId": "ores-gas-connection-regulation-2014",
+            "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+            "passageId": "p-afcd98fd8fa896f903c85aaa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "En cas de contradiction entre le pr\u00e9sent document et le R.T. Gaz,\nles dispositions de ce dernier primeront."
+          },
+          {
+            "id": "e5",
+            "sourceId": "ores-gas-connection-regulation-2014",
+            "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+            "passageId": "p-afcd98fd8fa896f903c85aaa",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "l\u2019URD est le seul tenu et b\u00e9n\u00e9ficiaire des obligations et droits le concernant issus du\npr\u00e9sent R\u00e8glement"
+          }
+        ],
+        "actor": {
+          "text": "Under the ORES contract term, the URD (network user), the only party bound by the regulation's obligations (section II), as cost bearer, and the GRD, which charges the costs. Under the binding R.T. Gaz art. 55, \u00a7 2 (see lk-4e8201fb), the costs may be charged to the URD.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Under ORES IV.d, bears the cost of manoeuvres carried out by the GRD at its request or after an incident originating in its installations; normal operating interventions at the GRD's initiative are not invoiced directly to it but form part of the network-use tariff. The binding R.T. Gaz art. 55, \u00a7 2, already stated for every Walloon gas connection in lk-4e8201fb, says only that the costs of interventions and manoeuvres at the URD's request may be charged to it.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Binding basis: R.T. Gaz art. 55, \u00a7 2, subject to legal or regulatory provisions on public service obligations; in case of contradiction the R.T. Gaz prevails over the ORES text.",
+            "evidenceIds": [
+              "e1",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: ORES 'R\u00e8glement de raccordement au r\u00e9seau de distribution gaz' for connection capacity below 250 m\u00b3(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8\u2026; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+          "In-force status: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it. The archived CWaPE register of regulations and model contracts (cwape-regulations-and-contracts-register; agency page, not law, which refers to events of November 2026) lists for all GRDs the 'R\u00e8glement Synergrid raccordement < 250 m\u00b3 (n)/h (distribution)' with approved version 24 April 2014, and states that the Walloon Government decree of 12 July 2007 (R.T. Gaz) entered into force on its publication in the Moniteur belge on 21 August 2007; the archived Wallex text of the R.T. Gaz (walloon-gas-distribution-technical-regulation-2007) shows 'En vigueur du 21/08/2007 au ...', with no end date. Whether a newer ORES version has been published on the ORES website, and whether the Wallex text includes every later amendment of the R.T. Gaz, was not checked.",
+          "Binding text: the Walloon Government decree of 12 July 2007 on the technical regulation for gas distribution networks (R.T. Gaz), archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text, French); whether it includes every later amendment was not verified. The ORES regulation is subordinate to it; where the two differ, the R.T. Gaz text leads and the ORES wording is stated only as an operator condition.",
+          "'URD' (utilisateur du r\u00e9seau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+          "The ORES text says manoeuvres at the URD's request 'sont \u00e0 charge' of the URD, whereas R.T. Gaz art. 55, \u00a7 2 says such costs 'peuvent \u00eatre port\u00e9es \u00e0 charge de l'URD' (may be charged) and covers only interventions at the URD's request; the charging after an incident originating in the URD's installations comes from the operator text alone. No amount or tariff is stated in the quoted texts.",
+          "Related records: R.T. Gaz art. 55, \u00a7 2 is stated as the binding rule, with the connection regulation for 250 m\u00b3(n)/h or more, in lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0, on which this record depends; this record holds only the ORES IV.d cost sentences for connections below 250 m\u00b3(n)/h. The GRD-only manoeuvres rule (R.T. Gaz art. 55, \u00a7\u00a7 1 and 3; ORES IV.d) for these connections is in lk-5161040a-ac13-4d4e-b555-9e05d5563eb5. ORES VIII.a adds that a request for manoeuvres may come from a non-residential URD with a connection flow above 25 m\u00b3(n)/h, which then bears the costs, or from the GRD; that sentence is stated in lk-44f094b9-b3a1-4bbb-849f-9d6c2153f951. ORES IX.a also charges to the URD as one-off costs the interventions or manoeuvres at its request or originating in its own installations; not quoted here.",
+          "LR5 improvement 2026-12-24: split from lk-79756110-dc6d-4aab-846e-63a91da8e25e, which two blind Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-4460830e643c63252a6a0674) found joined this cost-allocation rule (R.T. Gaz art. 55, \u00a7 2; ORES IV.d cost sentences) with the GRD-only interventions and manoeuvres rule; this record states the cost rule only. Other successor: lk-5161040a-ac13-4d4e-b555-9e05d5563eb5. Quotations re-checked against the archived texts.",
+          "LR5 improvement 2026-12-24 (claude-w25-imp, package lp-20c4e3b9bdf2ccdc2db05b10, after the initial reviews claude-w25-rev-a and claude-w25-rev-b of package lp-5e7ca0eddc6083752a674b12 and the final review claude-w25-rev-a of package lp-689aa27eeea4b1353ac9d2fd): one initial review found the lead rule (R.T. Gaz art. 55, \u00a7 2) a duplicate of the ACTIVE record lk-4e8201fb; that record is not assigned to this improvement and could not receive a MERGED_FROM back-edge, so this record was narrowed instead: it now leads with the ORES IV.d cost sentences, which lk-4e8201fb does not hold, cites art. 55, \u00a7 2 as the binding basis with the ORES precedence clause (e4) and the section II actor statement (e5), and depends on lk-4e8201fb. The in-force limitation now cites the archived CWaPE register and the Wallex text of the R.T. Gaz, and the related ORES VIII.a and IX.a cost sentences are noted.",
+          "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-79756110-dc6d-4aab-846e-63a91da8e25e",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: cost of manoeuvres at the URD's request (R.T. Gaz art. 55, \u00a7 2; ORES IV.d)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0",
+            "evidenceIds": [
+              "e1",
+              "e4"
+            ],
+            "note": "The binding rule behind the ORES cost sentences is R.T. Gaz art. 55, \u00a7 2, stated in lk-4e8201fb for every Walloon gas connection; the ORES text is subordinate to the R.T. Gaz."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "createdAt": "2026-12-24T20:09:45Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
