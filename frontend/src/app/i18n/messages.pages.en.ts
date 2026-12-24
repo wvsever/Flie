@@ -2020,14 +2020,20 @@ export const pagesEn = {
   'wageNotices.receivedReference': 'Received on {day}, reference {reference}.',
   'wageNotices.from': 'The notice says joint liability starts on {day}.',
   'wageNotices.starts':
-    'Joint liability starts after 14 working days: on {earliest} if Saturday counts, on {latest} if it doesn’t. The law read does not say which, so use the first.',
+    'If it works for you further down the chain, joint liability starts after 14 working days: on {earliest} if Saturday counts, on {latest} if it doesn’t. The law read does not say which, so use the first.',
   'wageNotices.longest':
     'It lasts one year at most, so until {day} at the latest. The notice names the exact period.',
+  'wageNotices.directRule':
+    'If your company hired this company itself, another rule applies. Without a statement on wages due signed by both, you can already be liable for the wages for your works. With one, you can be liable for work from 14 working days after you knew of the unpaid wages; the notice proves that you know. This rule names no limit of one year.',
   'wageNotices.until': 'The notice says it ends on {day}.',
   'wageNotices.adviserBefore':
     'Talk to your adviser before {day}, and before you pay, hold back money or end a contract.',
   'wageNotices.adviserNow':
     'That day has come. Talk to your adviser before you pay, hold back money or end a contract.',
+  'wageNotices.adviserDirect':
+    'Talk to your adviser now, before you pay, hold back money or end a contract.',
+  'wageNotices.demand':
+    'If a worker or the inspection asks you for payment by registered letter, act at once: interest runs from the fifth working day after it was sent.',
   'wageNotices.toPost': 'Put up a copy of the notice where the works are done.',
   'wageNotices.posted': 'Copy put up on {day}.',
   'wageNotices.projects': 'Projects where it is recorded',
@@ -2049,7 +2055,7 @@ export const pagesEn = {
   'wageNotices.named':
     'Does a notice name your own company? Then put up a copy at every place where your workers work.',
   'wageNotices.source':
-    'Wage Protection Act of 12 April 1965, arts. 35/1 to 35/6; Social Penal Code, art. 49/1. No specialist has checked this. Flie does not decide whether your company is liable, pays nothing and ends no contract.',
+    'Wage Protection Act of 12 April 1965, arts. 35/1 to 35/6/4; Social Penal Code, arts. 49/1 and 49/3. No specialist has checked this. Flie does not decide whether your company is liable, pays nothing and ends no contract.',
   'publicContract.source':
     'Royal decree of 14 January 2013, arts. 25, 69, 92, 93 and 95, as in force since 1 January 2025; no specialist has checked this. Calendar days: check whether a period that ends on a weekend or public holiday runs on. An older contract can follow earlier rules, and your contract documents can set other terms.',
   'publicContract.noGuarantee': 'No guarantee recorded.',
@@ -2140,7 +2146,7 @@ export const pagesEn = {
   'publicChain.print': 'Print the list of subcontractors',
   'publicChain.noSubcontractors': 'No subcontractors in this project’s chain of companies.',
   'publicChain.source':
-    'Act of 20 March 1991, art. 3; royal decree of 26 September 1991, arts. 2 to 5; royal decree of 14 January 2013, arts. 12/1, 12/3 and 78/1. The limit on levels is for contracts in a fraud-sensitive sector placed by a contracting authority. Suppliers without installation, inspection bodies and temporary work agencies do not count as subcontractors there. No specialist has checked this.',
+    'Act of 20 March 1991, art. 3; royal decree of 26 September 1991, arts. 2 to 5; royal decree of 14 January 2013, arts. 12/1, 12/3 and 78/1. The limit on levels is for contracts in a fraud-sensitive sector placed by a contracting authority. Suppliers without installation, inspection bodies and temporary work agencies do not count as subcontractors there. Flie looks at the recognitions valid today; what counts is the day the contract is concluded. A temporary partnership has a rule of its own (Act, art. 11). No specialist has checked this.',
   'publicChain.together':
     'Works at the same time: class {held} allows {max} without VAT. The recorded contract values of your active projects add up to {total} ({count} counted).',
   'publicChain.together.withoutValue': 'Active projects without a recorded value: {count}.',
@@ -2177,7 +2183,7 @@ export const pagesEn = {
   'publicChain.class.older':
     'Flie only knows the class amounts from 1 June 2024. Check the class for this older contract yourself.',
   'publicChain.class.below':
-    'No recognition needed in {category} up to an estimated value of {amount}.',
+    'No recognition needed in {category} up to an estimated value of {amount}. Some conditions still apply when the contract is concluded, such as no exclusion and no unpaid social or tax debts (Act of 20 March 1991, art. 3).',
   'publicChain.class.covered':
     'Class {needed} or higher needed in {category} for {amount}; recorded: class {held}.',
   'publicChain.class.not-covered':
@@ -2253,10 +2259,10 @@ export const pagesEn = {
   'chain.statement.edit': 'Change the days',
   'chain.statement.editFor': 'Change the days for {name}',
   'chain.statement.hint':
-    'Flanders: a company that hires a contractor needs its written statement that it employs no illegally staying third-country nationals. If that contractor’s works fall under the declaration of works, the company also asks for documents and reports missing ones to the Flemish Social Inspection (Act of 30 April 1999, Flemish art. 12/4, § 1; decree of 7 December 2018, arts. 79/1 to 79/3). Record only the days: Flie keeps no document, name or nationality, reports nothing and does not decide what applies. The Flemish government advises keeping the documents for five years; the Act allows at most ten. Not validated by a specialist.',
+    'Flanders: a company that hires a contractor needs its written statement that it employs no illegally staying third-country nationals and will not, and does no self-employed work itself without a right of residence. If that contractor’s works fall under the declaration of works, the company also asks for documents and reports missing ones to the Flemish Social Inspection (Act of 30 April 1999, Flemish art. 12/4, § 1; decree of 7 December 2018, arts. 79/1 to 79/3). Record only the days: Flie keeps no document, name or nationality, reports nothing and does not decide what applies. The Flemish government advises keeping the documents for five years; the Act allows at most ten. Not validated by a specialist.',
   'chainWages.title': 'Statement on wages due: {count} of {total} not recorded',
   'chainWages.intro':
-    'For construction works, your company can be called on to pay the wages that a company you hired owes its workers for your works. A written statement that you both signed takes that away. The statement tells the other company where the wages due are published, and the other company confirms that it pays them.',
+    'For construction works, your company can be called on to pay the wages that a company you hired owes its workers for your works. A written statement that you both signed takes that away. The statement tells the other company where the wages due are published, and the other company confirms that it pays them. If the company you hired hires others in turn, ask your adviser which rule applies to you.',
   'chainWages.none': 'no signed statement recorded.',
   'chainWages.signed': 'signed on {date}.',
   'chainWages.signedKept': 'signed on {date}, kept as {reference}.',
@@ -2268,6 +2274,8 @@ export const pagesEn = {
   'chainWages.openFor': 'Statement to sign with {name}',
   'chainWages.limit':
     'The statement does not cover everything. Once your company knows that the wages are not paid in full, it can be called on for work done from 14 working days later. Flie does not decide whether your works fall under this rule, and knows of no unpaid wages.',
+  'chainWages.illegal':
+    'Everywhere in Belgium, a contractor can also be called on for wages that its direct subcontractor owes, unless that subcontractor confirmed in writing that it employs no illegally staying third-country nationals and will not. That is another statement than this one, and it no longer protects you once you know that it is not true (same Act, arts. 35/9 to 35/11). Ask your adviser how this applies to your chain.',
   'chainWages.source':
     'Act of 12 April 1965 on the protection of wages, arts. 35/6/1 to 35/6/3. Not validated by a specialist.',
   'chain.request.open': 'Letter to ask for them',
@@ -6234,7 +6242,7 @@ export const pagesEn = {
   'withholdingProposal.note.before-start':
     'This withholding had not started on the day of payment.',
   'withholdingProposal.refusal.advance':
-    'No amount proposed: the texts the project has read say nothing about advances. Ask your accountant.',
+    'No amount proposed. The law asks to withhold on every payment of part of the price, and an advance appears to fall under that. Ask your accountant before you pay.',
   'withholdingProposal.refusal.credit-note':
     'No amount proposed: the texts the project has read say nothing about credit notes. Ask your accountant.',
   'withholdingProposal.refusal.bad-amount': 'Fill in the invoice and the payment, such as 1250.50.',
@@ -10440,7 +10448,7 @@ export const pagesEn = {
   'holds.counted':
     'The last day is counted from the day you received the letter: fifteen days, moved to the next working day (Judicial Code, arts. 52, 53 and 1452). Another first day may count for a registered letter, so declare early.',
   'holds.law':
-    'A company that still pays, or declares late or wrongly, can be held liable (Judicial Code, arts. 1451, 1456, 1540 and 1542). The RSZ and tax withholdings on works stay due. Not checked by a lawyer.',
+    'A company that still pays, or declares late or wrongly, can be held liable (Judicial Code, arts. 1451, 1456, 1540 and 1542). After an enforcement seizure, you pay the money over only when the sender shows that the debtor was notified, at the earliest two days after the fifteen days that follow that notice. If the debtor objects, wait and ask your adviser (art. 1543). The RSZ, RSVZ and tax withholdings on works stay due. Not checked by a lawyer.',
   'holds.badValue': 'Check the company number and the amount.',
   'holds.confirmRemove': 'Remove this letter about {name}? This cannot be undone.',
   'holds.doc.title': 'Facts for the declaration about {name}',
@@ -10463,7 +10471,7 @@ export const pagesEn = {
   'holds.doc.earlierLine': '{claimant}, received {day}, reference {reference}',
   'holds.doc.noReference': 'none',
   'holds.doc.check':
-    'Add what Flie does not know: work not invoiced yet, held amounts, conditions and disputes. Give the reason of each debt.',
+    'Add what Flie does not know: work not invoiced yet, held amounts, conditions and disputes. Give the reason of each debt. Attach copies of the supporting documents for the sender (Judicial Code, art. 1453).',
   'holds.doc.cut': 'The list is not complete: there are too many invoices or payments to show.',
   'holds.sheetFailed': 'The invoices or payments could not be read. Try again.',
   'holds.warning': 'A claim is open: do not pay out before you have checked.',

@@ -2061,14 +2061,20 @@ export const pagesNl: PageMessages = {
   'wageNotices.receivedReference': 'Ontvangen op {day}, kenmerk {reference}.',
   'wageNotices.from': 'Volgens de kennisgeving begint de hoofdelijke aansprakelijkheid op {day}.',
   'wageNotices.starts':
-    'De hoofdelijke aansprakelijkheid begint na 14 werkdagen: op {earliest} als zaterdag meetelt, op {latest} als dat niet zo is. De gelezen wet zegt niet welke; hou je aan de eerste.',
+    'Werkt het verder in de keten voor jou, dan begint de hoofdelijke aansprakelijkheid na 14 werkdagen: op {earliest} als zaterdag meetelt, op {latest} als dat niet zo is. De gelezen wet zegt niet welke; hou je aan de eerste.',
   'wageNotices.longest':
     'Ze duurt hoogstens één jaar, dus uiterlijk tot {day}. De kennisgeving vermeldt de juiste periode.',
+  'wageNotices.directRule':
+    'Heeft jouw bedrijf dit bedrijf zelf ingeschakeld, dan geldt een andere regel. Zonder een door beide ondertekende verklaring over het verschuldigd loon kan je nu al aansprakelijk zijn voor het loon voor jouw werken. Met die verklaring kan je aansprakelijk zijn voor werk vanaf 14 werkdagen nadat je wist van het onbetaalde loon; de kennisgeving bewijst dat je het weet. Deze regel noemt geen grens van één jaar.',
   'wageNotices.until': 'Volgens de kennisgeving eindigt ze op {day}.',
   'wageNotices.adviserBefore':
     'Praat met je adviseur vóór {day}, en voor je iets betaalt, inhoudt of een contract stopzet.',
   'wageNotices.adviserNow':
     'Die dag is bereikt. Praat met je adviseur voor je iets betaalt, inhoudt of een contract stopzet.',
+  'wageNotices.adviserDirect':
+    'Praat nu met je adviseur, voor je iets betaalt, inhoudt of een contract stopzet.',
+  'wageNotices.demand':
+    'Vraagt een werknemer of de inspectie je met een aangetekende brief te betalen, reageer dan meteen: vanaf de vijfde werkdag na de verzending loopt er rente.',
   'wageNotices.toPost': 'Hang een kopie van de kennisgeving uit waar de werken gebeuren.',
   'wageNotices.posted': 'Kopie uitgehangen op {day}.',
   'wageNotices.projects': 'Projecten waar het genoteerd staat',
@@ -2090,7 +2096,7 @@ export const pagesNl: PageMessages = {
   'wageNotices.named':
     'Staat je eigen bedrijf in een kennisgeving? Hang dan een kopie uit op elke plaats waar je werknemers werken.',
   'wageNotices.source':
-    'Loonbeschermingswet van 12 april 1965, art. 35/1 tot 35/6; Sociaal Strafwetboek, art. 49/1. Geen specialist heeft dit nagekeken. Flie beslist niet of je bedrijf aansprakelijk is, betaalt niets en stopt geen contract.',
+    'Loonbeschermingswet van 12 april 1965, art. 35/1 tot 35/6/4; Sociaal Strafwetboek, art. 49/1 en 49/3. Geen specialist heeft dit nagekeken. Flie beslist niet of je bedrijf aansprakelijk is, betaalt niets en stopt geen contract.',
   'publicContract.source':
     'Koninklijk besluit van 14 januari 2013, art. 25, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Kalenderdagen: ga na of een termijn die op een weekend of feestdag eindigt, doorloopt. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
   'publicContract.noGuarantee': 'Geen borgtocht vastgelegd.',
@@ -2183,7 +2189,7 @@ export const pagesNl: PageMessages = {
   'publicChain.print': 'Lijst van onderaannemers afdrukken',
   'publicChain.noSubcontractors': 'Geen onderaannemers in de keten van bedrijven van dit project.',
   'publicChain.source':
-    'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Geen specialist heeft dit nagekeken.',
+    'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Flie kijkt naar de erkenningen die vandaag gelden; wat telt, is de dag waarop de opdracht gesloten wordt. Voor een tijdelijke maatschap geldt een eigen regel (wet, art. 11). Geen specialist heeft dit nagekeken.',
   'publicChain.together':
     'Werken tegelijk: klasse {held} laat {max} zonder btw toe. De vastgelegde contractwaarden van uw actieve projecten zijn samen {total} ({count} geteld).',
   'publicChain.together.withoutValue': 'Actieve projecten zonder vastgelegde waarde: {count}.',
@@ -2220,7 +2226,7 @@ export const pagesNl: PageMessages = {
   'publicChain.class.older':
     'Flie kent alleen de klassebedragen vanaf 1 juni 2024. Kijk de klasse voor deze oudere opdracht zelf na.',
   'publicChain.class.below':
-    'Geen erkenning nodig in {category} tot een geraamde waarde van {amount}.',
+    'Geen erkenning nodig in {category} tot een geraamde waarde van {amount}. Enkele voorwaarden gelden toch bij het sluiten van de opdracht, zoals geen uitsluiting en geen onbetaalde sociale of fiscale schulden (wet van 20 maart 1991, art. 3).',
   'publicChain.class.covered':
     'Klasse {needed} of hoger nodig in {category} voor {amount}; vastgelegd: klasse {held}.',
   'publicChain.class.not-covered':
@@ -2296,10 +2302,10 @@ export const pagesNl: PageMessages = {
   'chain.statement.edit': 'Dagen wijzigen',
   'chain.statement.editFor': 'Dagen wijzigen voor {name}',
   'chain.statement.hint':
-    'Vlaanderen: een onderneming die een aannemer inschakelt, heeft zijn schriftelijke verklaring nodig dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt. Vallen de werken van die aannemer onder de aangifte van werken, dan vraagt de onderneming ook documenten op en meldt ze ontbrekende documenten aan de Vlaamse Sociale Inspectie (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van 7 december 2018, art. 79/1 tot 79/3). Leg alleen de dagen vast: Flie bewaart geen document, naam of nationaliteit, meldt niets en beslist niet wat van toepassing is. De Vlaamse overheid raadt aan de documenten vijf jaar te bewaren; de wet staat hoogstens tien jaar toe. Niet nagekeken door een specialist.',
+    'Vlaanderen: een onderneming die een aannemer inschakelt, heeft zijn schriftelijke verklaring nodig dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt of zal tewerkstellen, en zelf niet als zelfstandige werkt zonder verblijfsrecht. Vallen de werken van die aannemer onder de aangifte van werken, dan vraagt de onderneming ook documenten op en meldt ze ontbrekende documenten aan de Vlaamse Sociale Inspectie (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van 7 december 2018, art. 79/1 tot 79/3). Leg alleen de dagen vast: Flie bewaart geen document, naam of nationaliteit, meldt niets en beslist niet wat van toepassing is. De Vlaamse overheid raadt aan de documenten vijf jaar te bewaren; de wet staat hoogstens tien jaar toe. Niet nagekeken door een specialist.',
   'chainWages.title': 'Verklaring over het verschuldigd loon: {count} van {total} niet genoteerd',
   'chainWages.intro':
-    'Bij bouwwerken kan je bedrijf aangesproken worden voor het loon dat een bedrijf dat je inschakelde aan zijn werknemers verschuldigd is voor jouw werken. Een schriftelijke verklaring die jullie allebei ondertekenden, neemt dat weg. De verklaring zegt het andere bedrijf waar het verschuldigd loon gepubliceerd staat, en het andere bedrijf bevestigt dat het dat loon betaalt.',
+    'Bij bouwwerken kan je bedrijf aangesproken worden voor het loon dat een bedrijf dat je inschakelde aan zijn werknemers verschuldigd is voor jouw werken. Een schriftelijke verklaring die jullie allebei ondertekenden, neemt dat weg. De verklaring zegt het andere bedrijf waar het verschuldigd loon gepubliceerd staat, en het andere bedrijf bevestigt dat het dat loon betaalt. Schakelt het bedrijf dat je inschakelde zelf nog anderen in, vraag dan je adviseur welke regel voor jou geldt.',
   'chainWages.none': 'geen ondertekende verklaring genoteerd.',
   'chainWages.signed': 'ondertekend op {date}.',
   'chainWages.signedKept': 'ondertekend op {date}, bewaard als {reference}.',
@@ -2311,6 +2317,8 @@ export const pagesNl: PageMessages = {
   'chainWages.openFor': 'Verklaring om te ondertekenen met {name}',
   'chainWages.limit':
     'De verklaring dekt niet alles. Zodra je bedrijf weet dat het loon niet volledig betaald wordt, kan het aangesproken worden voor werk vanaf 14 werkdagen later. Flie beslist niet of jouw werken onder deze regel vallen, en weet niets van onbetaald loon.',
+  'chainWages.illegal':
+    'Overal in België kan een aannemer ook aangesproken worden voor loon dat zijn rechtstreekse onderaannemer verschuldigd is, tenzij die onderaannemer schriftelijk bevestigde dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt en zal tewerkstellen. Dat is een andere verklaring dan deze, en ze beschermt je niet meer zodra je weet dat ze niet klopt (zelfde wet, art. 35/9 tot 35/11). Vraag je adviseur hoe dit voor jouw keten geldt.',
   'chainWages.source':
     'Wet van 12 april 1965 betreffende de bescherming van het loon, art. 35/6/1 tot 35/6/3. Niet nagekeken door een specialist.',
   'chain.request.open': 'Brief om ze op te vragen',
@@ -6350,7 +6358,7 @@ export const pagesNl: PageMessages = {
   'withholdingProposal.note.before-start':
     'Deze inhouding was nog niet begonnen op de dag van de betaling.',
   'withholdingProposal.refusal.advance':
-    'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over voorschotten. Vraag het je boekhouder.',
+    'Geen bedrag voorgesteld. De wet vraagt een inhouding bij elke betaling van een deel van de prijs, en een voorschot lijkt daaronder te vallen. Vraag het je boekhouder voor je betaalt.',
   'withholdingProposal.refusal.credit-note':
     'Geen bedrag voorgesteld: de teksten die het project las, zeggen niets over creditnota’s. Vraag het je boekhouder.',
   'withholdingProposal.refusal.bad-amount': 'Vul de factuur en de betaling in, zoals 1250,50.',
@@ -10611,7 +10619,7 @@ export const pagesNl: PageMessages = {
   'holds.counted':
     'De laatste dag telt vanaf de dag dat je de brief kreeg: vijftien dagen, verschoven naar de volgende werkdag (Gerechtelijk Wetboek, art. 52, 53 en 1452). Voor een aangetekende brief telt misschien een andere eerste dag, dus wees er vroeg bij.',
   'holds.law':
-    'Een bedrijf dat toch betaalt, of te laat of fout verklaart, kan aansprakelijk zijn (Gerechtelijk Wetboek, art. 1451, 1456, 1540 en 1542). De inhoudingen voor RSZ en fiscus op werken blijven verschuldigd. Niet nagekeken door een jurist.',
+    'Een bedrijf dat toch betaalt, of te laat of fout verklaart, kan aansprakelijk zijn (Gerechtelijk Wetboek, art. 1451, 1456, 1540 en 1542). Na een uitvoerend beslag betaal je het geld pas door als de afzender aantoont dat de schuldenaar verwittigd is, ten vroegste twee dagen na de vijftien dagen die op die verwittiging volgen. Verzet de schuldenaar zich, wacht dan en vraag het je adviseur (art. 1543). De inhoudingen voor RSZ, RSVZ en fiscus op werken blijven verschuldigd. Niet nagekeken door een jurist.',
   'holds.badValue': 'Controleer het ondernemingsnummer en het bedrag.',
   'holds.confirmRemove':
     'Deze brief over {name} verwijderen? Dit kan niet ongedaan gemaakt worden.',
@@ -10635,7 +10643,7 @@ export const pagesNl: PageMessages = {
   'holds.doc.earlierLine': '{claimant}, ontvangen {day}, referentie {reference}',
   'holds.doc.noReference': 'geen',
   'holds.doc.check':
-    'Voeg toe wat Flie niet weet: werk dat nog niet gefactureerd is, ingehouden bedragen, voorwaarden en betwistingen. Vermeld de oorzaak van elke schuld.',
+    'Voeg toe wat Flie niet weet: werk dat nog niet gefactureerd is, ingehouden bedragen, voorwaarden en betwistingen. Vermeld de oorzaak van elke schuld. Voeg voor de afzender kopieën van de bewijsstukken toe (Gerechtelijk Wetboek, art. 1453).',
   'holds.doc.cut': 'De lijst is niet volledig: er zijn te veel facturen of betalingen om te tonen.',
   'holds.sheetFailed': 'De facturen of betalingen konden niet gelezen worden. Probeer opnieuw.',
   'holds.warning': 'Er loopt een beslag: betaal niet uit voor je dit nagekeken hebt.',

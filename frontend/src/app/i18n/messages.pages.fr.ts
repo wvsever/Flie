@@ -2082,14 +2082,20 @@ export const pagesFr: PageMessages = {
   'wageNotices.receivedReference': 'Reçue le {day}, référence {reference}.',
   'wageNotices.from': 'Selon la notification, la responsabilité solidaire commence le {day}.',
   'wageNotices.starts':
-    'La responsabilité solidaire commence après 14 jours ouvrables : le {earliest} si le samedi compte, le {latest} sinon. La loi lue ne le précise pas ; retenez la première date.',
+    'Si elle travaille pour vous plus loin dans la chaîne, la responsabilité solidaire commence après 14 jours ouvrables : le {earliest} si le samedi compte, le {latest} sinon. La loi lue ne le précise pas ; retenez la première date.',
   'wageNotices.longest':
     'Elle dure un an au plus, donc jusqu’au {day} au plus tard. La notification indique la période exacte.',
+  'wageNotices.directRule':
+    'Si votre entreprise a elle-même engagé cette entreprise, une autre règle s’applique. Sans déclaration sur les salaires dus signée par les deux, vous pouvez déjà être responsable des salaires pour vos travaux. Avec cette déclaration, vous pouvez l’être pour le travail effectué à partir de 14 jours ouvrables après avoir eu connaissance des salaires impayés ; la notification prouve que vous le savez. Cette règle ne prévoit pas de limite d’un an.',
   'wageNotices.until': 'Selon la notification, elle prend fin le {day}.',
   'wageNotices.adviserBefore':
     'Parlez à votre conseiller avant le {day}, et avant de payer, de retenir une somme ou de mettre fin à un contrat.',
   'wageNotices.adviserNow':
     'Ce jour est atteint. Parlez à votre conseiller avant de payer, de retenir une somme ou de mettre fin à un contrat.',
+  'wageNotices.adviserDirect':
+    'Parlez-en maintenant à votre conseiller, avant de payer, de retenir de l’argent ou de mettre fin à un contrat.',
+  'wageNotices.demand':
+    'Si un travailleur ou l’inspection vous demande de payer par lettre recommandée, réagissez tout de suite : les intérêts courent dès le cinquième jour ouvrable après l’envoi.',
   'wageNotices.toPost': 'Affichez une copie de la notification là où les travaux sont exécutés.',
   'wageNotices.posted': 'Copie affichée le {day}.',
   'wageNotices.projects': 'Projets où elle est notée',
@@ -2111,7 +2117,7 @@ export const pagesFr: PageMessages = {
   'wageNotices.named':
     'Votre propre entreprise est citée dans une notification ? Affichez alors une copie à chaque endroit où vos travailleurs travaillent.',
   'wageNotices.source':
-    'Loi du 12 avril 1965 sur la protection de la rémunération, art. 35/1 à 35/6 ; Code pénal social, art. 49/1. Aucun spécialiste ne l’a vérifié. Flie ne décide pas si votre entreprise est responsable, ne paie rien et ne met fin à aucun contrat.',
+    'Loi du 12 avril 1965 sur la protection de la rémunération, art. 35/1 à 35/6/4 ; Code pénal social, art. 49/1 et 49/3. Aucun spécialiste ne l’a vérifié. Flie ne décide pas si votre entreprise est responsable, ne paie rien et ne met fin à aucun contrat.',
   'publicContract.source':
     'Arrêté royal du 14 janvier 2013, art. 25, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez si un délai qui se termine un week-end ou un jour férié est prolongé. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
   'publicContract.noGuarantee': 'Aucun cautionnement enregistré.',
@@ -2205,7 +2211,7 @@ export const pagesFr: PageMessages = {
   'publicChain.print': 'Imprimer la liste des sous-traitants',
   'publicChain.noSubcontractors': 'Aucun sous-traitant dans la chaîne d’entreprises de ce projet.',
   'publicChain.source':
-    'Loi du 20 mars 1991, art. 3 ; arrêté royal du 26 septembre 1991, art. 2 à 5 ; arrêté royal du 14 janvier 2013, art. 12/1, 12/3 et 78/1. La limite des niveaux vaut pour les marchés dans un secteur sensible à la fraude passés par un pouvoir adjudicateur. Les fournisseurs sans installation, les organismes de contrôle et les agences d’intérim n’y comptent pas comme sous-traitants. Aucun spécialiste ne l’a vérifié.',
+    'Loi du 20 mars 1991, art. 3 ; arrêté royal du 26 septembre 1991, art. 2 à 5 ; arrêté royal du 14 janvier 2013, art. 12/1, 12/3 et 78/1. La limite des niveaux vaut pour les marchés dans un secteur sensible à la fraude passés par un pouvoir adjudicateur. Les fournisseurs sans installation, les organismes de contrôle et les agences d’intérim n’y comptent pas comme sous-traitants. Flie regarde les agréations valables aujourd’hui ; c’est le jour de la conclusion du marché qui compte. Une société momentanée suit une règle propre (loi, art. 11). Aucun spécialiste ne l’a vérifié.',
   'publicChain.together':
     'Travaux simultanés : la classe {held} permet {max} hors TVA. Les valeurs de contrat enregistrées de vos projets actifs totalisent {total} ({count} comptés).',
   'publicChain.together.withoutValue': 'Projets actifs sans valeur enregistrée : {count}.',
@@ -2242,7 +2248,7 @@ export const pagesFr: PageMessages = {
   'publicChain.class.older':
     'Flie ne connaît que les montants des classes depuis le 1er juin 2024. Vérifiez vous-même la classe de ce marché plus ancien.',
   'publicChain.class.below':
-    'Pas d’agréation nécessaire en {category} jusqu’à une valeur estimée de {amount}.',
+    'Pas d’agréation nécessaire en {category} jusqu’à une valeur estimée de {amount}. Certaines conditions restent valables à la conclusion du marché, comme l’absence d’exclusion et de dettes sociales ou fiscales impayées (loi du 20 mars 1991, art. 3).',
   'publicChain.class.covered':
     'Classe {needed} ou plus nécessaire en {category} pour {amount} ; enregistrée : classe {held}.',
   'publicChain.class.not-covered':
@@ -2319,10 +2325,10 @@ export const pagesFr: PageMessages = {
   'chain.statement.edit': 'Modifier les jours',
   'chain.statement.editFor': 'Modifier les jours pour {name}',
   'chain.statement.hint':
-    'Flandre : une entreprise qui fait appel à un entrepreneur a besoin de sa déclaration écrite qu’il n’occupe pas de ressortissants de pays tiers en séjour illégal. Si les travaux de cet entrepreneur relèvent de la déclaration de travaux, l’entreprise demande aussi des documents et signale les documents manquants à l’Inspection sociale flamande (loi du 30 avril 1999, art. 12/4, § 1er flamand ; arrêté du 7 décembre 2018, art. 79/1 à 79/3). N’enregistrez que les jours : Flie ne conserve aucun document, nom ou nationalité, ne signale rien et ne décide pas de ce qui s’applique. Les autorités flamandes conseillent de conserver les documents cinq ans ; la loi permet dix ans au plus. Non validé par un spécialiste.',
+    'Flandre : une entreprise qui fait appel à un entrepreneur a besoin de sa déclaration écrite qu’il n’occupe pas et n’occupera pas de ressortissants de pays tiers en séjour illégal, et n’exerce pas lui-même d’activité indépendante sans droit de séjour. Si les travaux de cet entrepreneur relèvent de la déclaration de travaux, l’entreprise demande aussi des documents et signale les documents manquants à l’Inspection sociale flamande (loi du 30 avril 1999, art. 12/4, § 1er flamand ; arrêté du 7 décembre 2018, art. 79/1 à 79/3). N’enregistrez que les jours : Flie ne conserve aucun document, nom ou nationalité, ne signale rien et ne décide pas de ce qui s’applique. Les autorités flamandes conseillent de conserver les documents cinq ans ; la loi permet dix ans au plus. Non validé par un spécialiste.',
   'chainWages.title': 'Déclaration sur la rémunération due : {count} sur {total} non notée(s)',
   'chainWages.intro':
-    'Pour des travaux de construction, votre entreprise peut être tenue de payer la rémunération qu’une entreprise que vous avez engagée doit à ses travailleurs pour vos travaux. Une déclaration écrite signée par vous deux l’évite. Elle indique à l’autre entreprise où la rémunération due est publiée, et l’autre entreprise confirme qu’elle la paie.',
+    'Pour des travaux de construction, votre entreprise peut être tenue de payer la rémunération qu’une entreprise que vous avez engagée doit à ses travailleurs pour vos travaux. Une déclaration écrite signée par vous deux l’évite. Elle indique à l’autre entreprise où la rémunération due est publiée, et l’autre entreprise confirme qu’elle la paie. Si l’entreprise que vous avez engagée en engage d’autres à son tour, demandez à votre conseiller quelle règle s’applique à vous.',
   'chainWages.none': 'aucune déclaration signée n’est notée.',
   'chainWages.signed': 'signée le {date}.',
   'chainWages.signedKept': 'signée le {date}, conservée sous {reference}.',
@@ -2334,6 +2340,8 @@ export const pagesFr: PageMessages = {
   'chainWages.openFor': 'Déclaration à signer avec {name}',
   'chainWages.limit':
     'La déclaration ne couvre pas tout. Dès que votre entreprise sait que la rémunération n’est pas payée entièrement, elle peut être tenue de payer pour le travail effectué à partir de 14 jours ouvrables plus tard. Flie ne décide pas si vos travaux relèvent de cette règle et ne connaît aucune rémunération impayée.',
+  'chainWages.illegal':
+    'Partout en Belgique, un entrepreneur peut aussi être tenu de payer la rémunération due par son sous-traitant direct, sauf si celui-ci a confirmé par écrit qu’il n’occupe pas et n’occupera pas de ressortissants de pays tiers en séjour illégal. C’est une autre déclaration que celle-ci, et elle ne vous protège plus dès que vous savez qu’elle est fausse (même loi, art. 35/9 à 35/11). Demandez à votre conseiller comment cela s’applique à votre chaîne.',
   'chainWages.source':
     'Loi du 12 avril 1965 concernant la protection de la rémunération, art. 35/6/1 à 35/6/3. Non validé par un spécialiste.',
   'chain.request.open': 'Lettre pour les demander',
@@ -6405,7 +6413,7 @@ export const pagesFr: PageMessages = {
   'withholdingProposal.note.before-start':
     'Cette retenue n’avait pas encore commencé le jour du paiement.',
   'withholdingProposal.refusal.advance':
-    'Aucun montant proposé : les textes lus par le projet ne disent rien des acomptes. Demandez à votre comptable.',
+    'Aucun montant proposé. La loi demande une retenue à chaque paiement d’une partie du prix, et un acompte semble en faire partie. Demandez à votre comptable avant de payer.',
   'withholdingProposal.refusal.credit-note':
     'Aucun montant proposé : les textes lus par le projet ne disent rien des notes de crédit. Demandez à votre comptable.',
   'withholdingProposal.refusal.bad-amount':
@@ -10715,7 +10723,7 @@ export const pagesFr: PageMessages = {
   'holds.counted':
     'Le dernier jour est compté depuis la réception de la lettre : quinze jours, reportés au jour ouvrable suivant (Code judiciaire, art. 52, 53 et 1452). Pour un recommandé, un autre premier jour peut compter ; déclarez donc tôt.',
   'holds.law':
-    'Une entreprise qui paie quand même, ou qui déclare tard ou mal, peut être tenue responsable (Code judiciaire, art. 1451, 1456, 1540 et 1542). Les retenues ONSS et fiscales sur travaux restent dues. Non vérifié par un juriste.',
+    'Une entreprise qui paie quand même, ou qui déclare tard ou mal, peut être tenue responsable (Code judiciaire, art. 1451, 1456, 1540 et 1542). Après une saisie-arrêt-exécution, vous ne remettez l’argent que si l’expéditeur montre que le débiteur a été averti, au plus tôt deux jours après les quinze jours qui suivent cet avertissement. Si le débiteur s’oppose, attendez et demandez à votre conseiller (art. 1543). Les retenues ONSS, INASTI et fiscales sur travaux restent dues. Non vérifié par un juriste.',
   'holds.badValue': 'Vérifiez le numéro d’entreprise et le montant.',
   'holds.confirmRemove': 'Supprimer cette lettre concernant {name} ? C’est irréversible.',
   'holds.doc.title': 'Données pour la déclaration concernant {name}',
@@ -10738,7 +10746,7 @@ export const pagesFr: PageMessages = {
   'holds.doc.earlierLine': '{claimant}, reçue le {day}, référence {reference}',
   'holds.doc.noReference': 'aucune',
   'holds.doc.check':
-    'Ajoutez ce que Flie ignore : travaux non facturés, montants retenus, conditions et contestations. Indiquez la cause de chaque dette.',
+    'Ajoutez ce que Flie ignore : travaux non facturés, montants retenus, conditions et contestations. Indiquez la cause de chaque dette. Joignez pour l’expéditeur des copies des pièces justificatives (Code judiciaire, art. 1453).',
   'holds.doc.cut':
     'La liste n’est pas complète : il y a trop de factures ou de paiements à afficher.',
   'holds.sheetFailed': 'Les factures ou paiements n’ont pas pu être lus. Réessayez.',
