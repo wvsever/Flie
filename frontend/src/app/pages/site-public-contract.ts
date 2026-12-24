@@ -30,7 +30,12 @@ export interface SiteSubcontractor {
 /** What the server gives a site page: days and names, never an amount or the contract reference. */
 export interface SitePublicContract {
   readonly contract:
-    (AcceptanceDays & Pick<PublicContract, 'authority' | 'category' | 'processingDays'>) | null;
+    | (AcceptanceDays &
+        Pick<PublicContract, 'authority' | 'category' | 'processingDays' | 'verificationDays'> & {
+          /** Whether the royal decree applies by itself; the estimate behind it stays with the office. */
+          readonly decree: 'yes' | 'no' | 'unknown';
+        })
+    | null;
   readonly claims: readonly ClaimDays[];
   readonly subcontractors: readonly SiteSubcontractor[];
 }
@@ -49,6 +54,9 @@ export interface SitePublicContract {
       <section class="card" aria-labelledby="site-public-contract-heading">
         <h2 id="site-public-contract-heading">{{ i18n.t('publicContract.title') }}</h2>
         <p>{{ contract.authority }}</p>
+        @if (contract.decree === 'no') {
+          <p data-no-decree>{{ i18n.t('publicContract.siteNoDecree') }}</p>
+        }
         @if (acceptances().length > 0) {
           <ul>
             @for (line of acceptances(); track line) {
@@ -119,11 +127,11 @@ export class SitePublicContractCard {
   protected readonly claims = computed(() => {
     const found = this.found();
     if (found === null || found.contract === null) return [];
-    const { processingDays } = found.contract;
+    const { contract } = found;
     const today = localToday(this.company.timeZone());
     return found.claims.map((claim) => ({
       label: claim.label,
-      ...claimLines(claim, processingDays, today, this.i18n),
+      ...claimLines(claim, contract, today, this.i18n, contract.decree !== 'no'),
     }));
   });
 

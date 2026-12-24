@@ -1433,6 +1433,8 @@ paths:
                         completedOn,
                         provisionalOn,
                         finalOn,
+                        verificationDays,
+                        decree,
                       ]
                     properties:
                       authority: { type: string }
@@ -1442,6 +1444,12 @@ paths:
                       completedOn: { type: [string, 'null'], format: date }
                       provisionalOn: { type: [string, 'null'], format: date }
                       finalOn: { type: [string, 'null'], format: date }
+                      verificationDays: { type: [integer, 'null'] }
+                      decree:
+                        type: string
+                        enum: ['yes', 'no', unknown]
+                        description: >-
+                          Whether the royal decree of 14 January 2013 applies by itself. The estimate behind it is left out.
                   claims:
                     type: array
                     items:
@@ -18805,6 +18813,7 @@ components:
             taps: { $ref: '#/components/schemas/FacilityAnswer' }
             showers: { $ref: '#/components/schemas/FacilityAnswer' }
             canteen: { $ref: '#/components/schemas/FacilityAnswer' }
+            changing: { $ref: '#/components/schemas/FacilityAnswer' }
             firstAid: { $ref: '#/components/schemas/FacilityAnswer' }
     SiteFacilities:
       allOf:
@@ -22356,6 +22365,17 @@ components:
         category:
           type: [string, 'null']
           description: The recognition category or subcategory the contract documents name, such as D or D13.
+        concludedOn:
+          type: [string, 'null']
+          format: date
+          description: The day the contract was concluded; the guarantee is due thirty days later.
+        guaranteePostedOn: { type: [string, 'null'], format: date }
+        verificationDays:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 30
+          description: >-
+            A separate checking period before the 60 days of payment, only with processingDays 60 (health care).
     PublicContract:
       allOf:
         - $ref: '#/components/schemas/PublicContractFields'

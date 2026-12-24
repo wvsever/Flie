@@ -6,6 +6,7 @@
 import { localDateIn } from '../domain/dates';
 import {
   CLAIMS_PER_CONTRACT,
+  decreeByItself,
   EVENTS_PER_CONTRACT,
   readClaimStatement,
   readPublicClaim,
@@ -120,16 +121,20 @@ export interface SiteSubcontractor {
  * company number, a reference or the guarantee.
  */
 export interface SitePublicContract {
-  readonly contract: Pick<
-    PublicContract,
-    | 'authority'
-    | 'category'
-    | 'processingDays'
-    | 'warrantyMonths'
-    | 'completedOn'
-    | 'provisionalOn'
-    | 'finalOn'
-  > | null;
+  /** Without the estimate: `decree` says only whether the royal decree applies by itself. */
+  readonly contract:
+    | (Pick<
+        PublicContract,
+        | 'authority'
+        | 'category'
+        | 'processingDays'
+        | 'warrantyMonths'
+        | 'completedOn'
+        | 'provisionalOn'
+        | 'finalOn'
+        | 'verificationDays'
+      > & { readonly decree: 'yes' | 'no' | 'unknown' })
+    | null;
   readonly claims: readonly Omit<PublicClaim, 'id' | 'projectId' | 'amountCents' | 'version'>[];
   readonly subcontractors: readonly SiteSubcontractor[];
 }
@@ -161,6 +166,7 @@ export async function getSitePublicContract(
     completedOn,
     provisionalOn,
     finalOn,
+    verificationDays,
   } = contract;
   return ok({
     contract: {
@@ -171,6 +177,8 @@ export async function getSitePublicContract(
       completedOn,
       provisionalOn,
       finalOn,
+      verificationDays,
+      decree: decreeByItself(contract.estimatedValueCents),
     },
     claims: (await deps.contracts.claims(contract.projectId)).map(
       ({ label, receivedOn, recordOn, invoiceOn, suspendedDays, paidOn }) => ({

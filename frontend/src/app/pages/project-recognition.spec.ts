@@ -31,6 +31,9 @@ const CONTRACT: PublicContract = {
   completedOn: null,
   provisionalOn: null,
   finalOn: null,
+  concludedOn: null,
+  guaranteePostedOn: null,
+  verificationDays: null,
   category: 'D13',
   version: 1,
 };

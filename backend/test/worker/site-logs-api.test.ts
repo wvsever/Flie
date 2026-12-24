@@ -125,6 +125,12 @@ describe('the facilities card (BC80)', () => {
     expect((await send('DELETE', path, admin)).status).toBe(404);
   });
 
+  it('keeps who provides the changing rooms (migration 0216)', async () => {
+    const changing = { by: 'subcontractor', from: DAY, paper: 'Binder' };
+    expect((await send('PUT', path, admin, { items: { changing }, version: 0 })).status).toBe(200);
+    expect(await get(path)).toMatchObject({ card: { items: { changing } } });
+  });
+
   it('is the office only, and gives the ready check who gives first aid', async () => {
     for (const cookie of [sam, robin]) expect((await send('GET', path, cookie)).status).toBe(403);
     await send('PUT', path, admin, {
