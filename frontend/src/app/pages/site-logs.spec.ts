@@ -318,6 +318,7 @@ describe('SiteFacilities', () => {
     showers: empty,
     canteen: empty,
     firstAid: empty,
+    changing: empty,
   };
   const page = {
     siteLabel: 'Harbour Lane (demo)',

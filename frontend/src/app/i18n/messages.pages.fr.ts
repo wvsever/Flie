@@ -1515,6 +1515,15 @@ export const pagesFr: PageMessages = {
   'certificates.kind.demolition': 'Attestation de démolition',
   'certificates.kind.warranty': 'Garantie',
   'certificates.kind.other': 'Autre document',
+  'worksCopy.title': 'Copie de la déclaration de travaux',
+  'worksCopy.own':
+    'Votre entreprise a déclaré les travaux. Gardez une copie sur le chantier, à un endroit facilement accessible au personnel et aux autres personnes intéressées, du premier au dernier jour.',
+  'worksCopy.other':
+    '{name} a déclaré les travaux. Si la déclaration mentionne votre entreprise comme première entreprise de construction (commission paritaire 124) à travailler ici, vous recevez une copie et la gardez sur le chantier, à un endroit facilement accessible au personnel et aux autres personnes intéressées.',
+  'worksCopy.reference': 'Référence : {reference}.',
+  'worksCopy.day': 'Déclaré le {day}.',
+  'worksCopy.source':
+    'Convention du 4 décembre 2014 de la commission paritaire 124, art. 4, obligatoire par arrêté royal du 2 juillet 2015. Pour les entreprises de cette commission. Une IA a lu ce texte ; aucun juriste ne l’a vérifié. Flie n’enregistre pas si la copie s’y trouve.',
   'claimStatement.open': 'État détaillé',
   'claimStatement.openOne': 'État détaillé : {name}',
   'claimStatement.back': 'Projets et chantiers',
