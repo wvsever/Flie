@@ -1,6 +1,6 @@
 # ADR 0150 — Pollution on a site: what happened and who was told
 
-Status: accepted by the agent on 24 December 2026 for [BC84](../belgian-construction/bc84.md), which the project owner accepted that day. Migration `0203_pollution_log.sql`. Built locally with synthetic data; nothing is deployed. No legal validation.
+Status: accepted by the agent on 24 December 2026 for [BC84](../belgian-construction/bc84.md), which the project owner accepted that day ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](../decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)). Migration `0203_pollution_log.sql`. Built locally with synthetic data; nothing is deployed. No legal validation.
 
 ## Context
 

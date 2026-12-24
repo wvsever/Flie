@@ -1,4 +1,4 @@
-import type { RecordSealer } from '../../application/sealed-records';
+import type { FileSealer, RecordSealer } from '../../application/sealed-records';
 import { openRecord } from '../../application/sealed-records';
 import type {
   LogLinks,
@@ -359,8 +359,11 @@ class D1SealedLog<F extends object> implements LogStore<F> {
   }
 }
 
-export const d1SignStores = (db: D1Database, sealer: RecordSealer | null): SignStores => ({
-  keyed: sealer !== null,
+export const d1SignStores = (
+  db: D1Database,
+  sealer: (RecordSealer & FileSealer) | null,
+): SignStores => ({
+  files: sealer,
   contacts: new D1SealedLog(db, sealer, {
     kind: 'contact',
     workerId: ({ workerId }) => workerId,

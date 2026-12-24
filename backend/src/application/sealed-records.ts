@@ -12,6 +12,13 @@ export interface RecordSealer {
   open(scope: string, ownerId: string, sealed: string): Promise<unknown>;
 }
 
+/** Files kept the same way, such as a photo that belongs to a sealed record. */
+export interface FileSealer {
+  sealFile(scope: string, ownerId: string, file: Uint8Array): Promise<Uint8Array>;
+  /** Undefined under the same conditions as `RecordSealer.open`. */
+  openFile(scope: string, ownerId: string, sealed: Uint8Array): Promise<Uint8Array | undefined>;
+}
+
 /** The reason of a 503 when the installation has no key: nothing is stored unencrypted instead. */
 export const NO_RECORD_KEY = 'personal-data-key-missing';
 /** The reason of a 503 when a stored text does not open, such as after the key was replaced. */

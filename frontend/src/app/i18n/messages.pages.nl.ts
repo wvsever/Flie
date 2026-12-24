@@ -10009,7 +10009,7 @@ export const pagesNl: PageMessages = {
   'signs.day': 'Dag',
   'signs.keep': 'Hoe lang dit bewaard blijft',
   'signs.keepText':
-    'Namen, nummers, rondes en oproepen worden versleuteld bewaard en na {years} jaar gewist, of vroeger als iemand ze verwijdert. Foto’s zijn niet versleuteld: zet er geen mensen op.',
+    'Namen, nummers, rondes en oproepen worden versleuteld bewaard en na {years} jaar gewist, of vroeger als iemand ze verwijdert. Foto’s ook; zet er toch geen mensen op.',
   'signs.removeAll': 'Alles over de signalisatie van deze werf verwijderen',
   'pumping.title': 'Grondwater bemalen',
   'pumping.hint':

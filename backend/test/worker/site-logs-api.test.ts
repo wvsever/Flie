@@ -62,14 +62,20 @@ const nightly = (): Promise<void> =>
     { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
     workerEnv({ DEV_SIGN_IN: undefined }),
   );
-const photo = (path: string, cookie = sam, id: string = crypto.randomUUID()): Promise<Response> =>
+const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, ...new Array<number>(60).fill(7)]);
+const photo = (
+  path: string,
+  cookie = sam,
+  id: string = crypto.randomUUID(),
+  overrides: EnvOverrides = KEYED,
+): Promise<Response> =>
   worker.fetch(
     new Request(`${ORIGIN}/api/v1${path}/photos/${id}`, {
       method: 'PUT',
       headers: { cookie, 'content-type': 'image/jpeg', 'sec-fetch-site': 'same-origin' },
-      body: new Uint8Array([0xff, 0xd8, 0xff, 0xe0, ...new Array<number>(60).fill(7)]),
+      body: JPEG,
     }),
-    workerEnv(KEYED),
+    workerEnv(overrides),
   );
 const permit = (site = HARBOUR): Promise<unknown> =>
   env.DB.prepare(
@@ -266,6 +272,25 @@ describe('signs (BC87): encrypted, and removed in four ways', () => {
       calls: [caller],
     });
     expect((await send('GET', `${site}/signs`, robin)).status).toBe(404);
+    // The photo is encrypted in the bucket, and comes back as it was sent.
+    const picture = (await env.DB.prepare('SELECT id, object_key FROM site_log_photos').first<{
+      id: string;
+      object_key: string;
+    }>()) ?? { id: '', object_key: '' };
+    const file = new Uint8Array(
+      (await (await env.FILES.get(picture.object_key))?.arrayBuffer()) ?? new ArrayBuffer(0),
+    );
+    expect(file.length).toBe(JPEG.length + 29);
+    expect([...file].join()).not.toContain([...JPEG].slice(0, 12).join());
+    const path = `/sign-records/${id}/photos/${picture.id}`;
+    const shown = await send('GET', path, sam);
+    expect(shown.headers.get('content-type')).toBe('image/jpeg');
+    expect(new Uint8Array(await shown.arrayBuffer())).toEqual(JPEG);
+    for (const missing of [
+      await send('GET', path, sam, undefined, {}),
+      await photo(`/sign-records/${id}`, sam, crypto.randomUUID(), {}),
+    ])
+      expect(await problem(missing)).toEqual([503, null, 'personal-data-key-missing']);
     expect(await problem(await send('GET', `${site}/signs`, admin, undefined, {}))).toEqual([
       503,
       null,

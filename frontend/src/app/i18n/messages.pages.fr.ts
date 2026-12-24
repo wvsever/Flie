@@ -10110,7 +10110,7 @@ export const pagesFr: PageMessages = {
   'signs.day': 'Jour',
   'signs.keep': 'Durée de conservation',
   'signs.keepText':
-    'Les noms, numéros, tournées et appels sont conservés chiffrés et effacés après {years} ans, ou plus tôt si quelqu’un les supprime. Les photos ne sont pas chiffrées : n’y montrez personne.',
+    'Les noms, numéros, tournées et appels sont conservés chiffrés et effacés après {years} ans, ou plus tôt si quelqu’un les supprime. Les photos aussi ; n’y montrez pourtant personne.',
   'signs.removeAll': 'Supprimer tout ce qui concerne la signalisation de ce chantier',
   'pumping.title': 'Rabattement de nappe',
   'pumping.hint':

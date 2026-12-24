@@ -46,10 +46,10 @@ import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
 import type { PhotoStore } from './photo-ports';
-import type { ObjectStore, StoredObject } from './ports';
+import type { ObjectStore } from './ports';
 import { administrator, asBody } from './records';
 import { fail, ok, type Result } from './result';
-import { NO_RECORD_KEY } from './sealed-records';
+import { NO_RECORD_KEY, UnreadableRecord, type FileSealer } from './sealed-records';
 import type { SitePermitStore } from './site-permits';
 import { today, type SiteDeps } from './sites';
 
@@ -290,12 +290,19 @@ export async function removeFromLog<F extends object>(
 
 type PhotoOutcome = Result<{ readonly id: string; readonly replayed: boolean }>;
 
+/** Set for records kept encrypted: their photos are too. Null without the installation's key. */
+interface PhotoFiles {
+  readonly sealer: FileSealer | null;
+}
+const PHOTO_SCOPE = 'site_log_photos.file';
+
 /** Stores a photo of a record: reserved first, marked stored once the object is written. */
 export async function uploadLogPhoto(
   deps: SiteLogDeps,
   log: Pick<SiteLog<object>, 'choice'> & {
     readonly photos: PhotoOwner;
     readonly store: Pick<LogStore<object>, 'links'>;
+    readonly files?: PhotoFiles;
   },
   actor: Actor | null,
   upload: {
@@ -306,6 +313,7 @@ export async function uploadLogPhoto(
   },
 ): Promise<PhotoOutcome> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (log.files?.sealer === null) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
   const { ownerId, photoId, bytes } = upload;
   const links = UUID.test(ownerId) ? await log.store.links(ownerId) : null;
   if (links === null || !UUID.test(photoId)) return fail({ kind: 'not-found' });
@@ -319,7 +327,12 @@ export async function uploadLogPhoto(
   const sha256 = await deps.sha256Hex(bytes);
   const at = now(deps);
   const store = async (photo: LogPhoto, replayed: boolean): Promise<PhotoOutcome> => {
-    await deps.objects.put(photo.objectKey, bytes, { contentType: photo.contentType });
+    const sealer = log.files?.sealer;
+    await (sealer
+      ? deps.objects.put(photo.objectKey, await sealer.sealFile(PHOTO_SCOPE, photo.id, bytes), {
+          contentType: 'application/octet-stream',
+        })
+      : deps.objects.put(photo.objectKey, bytes, { contentType: photo.contentType }));
     await deps.logPhotos.markStored(log.photos, photo, actor.userId, at);
     return ok({ id: photo.id, replayed });
   };
@@ -363,6 +376,7 @@ export async function uploadLogPhoto(
 export type PhotoLog = Pick<SiteLog<object>, 'choice'> & {
   readonly photos: PhotoOwner;
   readonly store: Pick<LogStore<object>, 'links'>;
+  readonly files?: PhotoFiles;
 };
 
 /** A stored photo in the caller's scope; administrators only while the choice is off. */
@@ -392,12 +406,21 @@ export async function readLogPhoto(
   actor: Actor | null,
   ownerId: string,
   photoId: string,
-): Promise<Result<{ readonly photo: LogPhoto; readonly object: StoredObject }>> {
+): Promise<
+  Result<{ readonly photo: LogPhoto; readonly body: ReadableStream<Uint8Array> | Uint8Array }>
+> {
   const found = await photoInScope(deps, log, actor, ownerId, photoId);
   if (!found.ok) return found;
   const { photo } = found.value;
   const object = photo.state === 'stored' ? await deps.objects.get(photo.objectKey) : null;
-  return object === null ? fail({ kind: 'not-found' }) : ok({ photo, object });
+  if (object === null) return fail({ kind: 'not-found' });
+  if (log.files === undefined) return ok({ photo, body: object.body });
+  const { sealer } = log.files;
+  if (sealer === null) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
+  const sealed = new Uint8Array(await new Response(object.body).arrayBuffer());
+  const body = await sealer.openFile(PHOTO_SCOPE, photo.id, sealed);
+  if (body === undefined) throw new UnreadableRecord();
+  return ok({ photo, body });
 }
 
 export async function removeLogPhoto(
@@ -536,8 +559,8 @@ export interface SignStores {
   readonly any: Pick<LogStore<object>, 'links' | 'remove'>;
   /** The records of a site, of every kind. */
   ids(worksiteId: string): Promise<string[]>;
-  /** False where the installation has no key: then nothing is stored or read. */
-  readonly keyed: boolean;
+  /** Null where the installation has no key: then nothing is stored or read. */
+  readonly files: FileSealer | null;
 }
 export interface SignDeps extends SiteLogDeps {
   readonly signs: SignStores;
@@ -551,13 +574,13 @@ const needsPermit =
 
 export interface SignLogs {
   readonly contact: SiteLog<SignContact>;
-  readonly round: SiteLog<SignRound> & { readonly photos: 'sign' };
+  readonly round: SiteLog<SignRound> & { readonly photos: 'sign'; readonly files: PhotoFiles };
   readonly call: SiteLog<SignCall>;
 }
 export const signLogs = (deps: SignDeps): SignLogs => {
   const shared = {
     choice: 'signRounds',
-    locked: !deps.signs.keyed,
+    locked: deps.signs.files === null,
     refuse: needsPermit(deps),
   } as const;
   return {
@@ -577,6 +600,7 @@ export const signLogs = (deps: SignDeps): SignLogs => {
       store: deps.signs.rounds,
       read: readSignRound,
       photos: 'sign',
+      files: { sealer: deps.signs.files },
     },
     call: { ...shared, store: deps.signs.calls, read: readSignCall },
   };
@@ -611,7 +635,7 @@ export async function readSignLog(
   const { page, choices } = found.value;
   const empty = { ...page, years: choices.signRoundYears, permits: [] };
   if (!page.enabled) return ok({ ...empty, contacts: [], rounds: [], calls: [] });
-  if (!deps.signs.keyed) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
+  if (deps.signs.files === null) return fail({ kind: 'unavailable', reason: NO_RECORD_KEY });
   const [permits, contacts, rounds, calls, photos] = await Promise.all([
     deps.permits.list([worksiteId]),
     deps.signs.contacts.list(worksiteId),

@@ -9852,7 +9852,7 @@ export const pagesEn = {
   'signs.day': 'Day',
   'signs.keep': 'How long this is kept',
   'signs.keepText':
-    'Names, numbers, rounds and calls are stored encrypted and deleted after {years} years, or earlier when somebody removes them. Photos are not encrypted, so keep people out of them.',
+    'Names, numbers, rounds and calls are stored encrypted and deleted after {years} years, or earlier when somebody removes them. So are the photos; still, keep people out of them.',
   'signs.removeAll': 'Remove everything about the signs of this site',
   'pumping.title': 'Pumping groundwater',
   'pumping.hint':

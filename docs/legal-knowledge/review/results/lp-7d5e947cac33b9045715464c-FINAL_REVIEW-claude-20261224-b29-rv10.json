@@ -1,0 +1,645 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7d5e947cac33b9045715464c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-rv10"
+  },
+  "baseCommit": "c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+  "startedAt": "2026-12-24T09:00:20Z",
+  "completedAt": "2026-12-24T09:06:32Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    },
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "sourceSha256": "4ff076f13a5a4428d89b6b1e2e9b743c23b07b6470da65e60d35b1accdab2516"
+    }
+  ],
+  "assigned": [
+    "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+    "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+    "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+    "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+      "inputSha256": "d2095608d51b299e6154ba945edc484b595f851f7861ee5dab949acc7067052f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/exceptions/3/text",
+          "explanation": "Article 46(2) also requires that all results and outputs of the use are deleted immediately when the authorisation is refused. The quotation contains this; the text of the exception mentions only that the use stops.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e24"],
+          "proposedCorrection": "Add that all results and outputs of that use are deleted immediately."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/3/text",
+          "explanation": "Annex VII, point 4.7, also has the provider inform the notified body when it otherwise becomes aware of such changes, not only of intended changes. The quotation contains both cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add \"or when it otherwise becomes aware of such changes\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e2d2a9c1eaae77395a4073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85d199b9e2edcdf5c3417dc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82ba88da3531e9da3a7030a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1aaf89203c2be396e0ded12f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30000e57c194c33b3b7ca068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b900341a13885d6cf72fabab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c8d8f6790acb369c67243e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83059fe26d5bf1956c357bfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e01651b0dcb38d30a1e185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7119ee159d6899108fd36773",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e7ec8f1ec44edcda85acc97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b18c6179fe6bcc6cecd89fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba4b2e26fc3a9074923d25ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f6e358da9727b6542d06099",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f60ca74e8f210cb43997ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a77063f84ab0239ca16e520",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d50b9d56f17683a292cd50cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-056d269f64de871a7b6592fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94cf7eeff0294485631d0a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07313550e030a766dcf15d21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-400d6326bb23b0f89df345c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-832a64cb73d3a07d36f3c601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74437c90f0ce84590a81d82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 itself, the authentic Official Journal text, delegated acts and the Commission guidelines under Article 96(1)(c): not found in the archive."
+      ],
+      "notes": "Judged on the current text first; the improvement result was read afterwards. Its two MAJOR findings (actor; continuing-learning exception) are resolved in the text with matching quotations. The statement that Sections 1 to 3 of Chapter III delay the practical operation of Article 43 is marked as a reading and follows from Article 113. Negative scenario checked: a change determined in advance and documented under Annex IV, point 2(f), in a system that continues to learn does not trigger the duty.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d2095608d51b299e6154ba945edc484b595f851f7861ee5dab949acc7067052f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+      "inputSha256": "1236d8b00c39f4f977fdf5d818f1f8f9b5f70a1b2f1880c51d003ea1a9667ef4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the requirement without its qualifier. Annex I, Part I, point 2, applies on the basis of the risk assessment and where applicable; only the first condition says so. The operative fields are correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add \"where applicable on the basis of the risk assessment\" to the title."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "The limitation says that corrigenda are not archived. The archived consolidation states that two corrigenda (C1, OJ L 90555 of 2 July 2025; C2, OJ L 90828 of 17 October 2025) are incorporated; only the separate corrigenda documents are absent.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the consolidation incorporates corrigenda C1 and C2 and that the documents themselves are not archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6750d9992e113273747a6a66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aee8b647a6157ac6d41e562c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429321872cd9df13cd0e37d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa4f3e5c048ef61db54fb1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d445853fecedb4d36358a8b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-024cd3fb60c54c8281103724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-527f15ce20b8758644038fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bac246b027fe8835a6202f20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text, separate corrigenda and delegated acts under Regulation (EU) 2024/2847: not found in the archive."
+      ],
+      "notes": "Judged on the current text first; the improvement result was read afterwards. Its MAJOR finding (authorisation by the user) is resolved in title and action. Negative scenario checked: a product placed on the market before 11 December 2027 and not substantially modified from that date is outside the requirement.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1236d8b00c39f4f977fdf5d818f1f8f9b5f70a1b2f1880c51d003ea1a9667ef4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+      "inputSha256": "b7e13a6256718ce8ea13d042ced458663fef023dbbc31f564646fa5388e830d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/9/text",
+          "explanation": "The EU-UK exception does not mention that Annex 31, Part B, Section 2, has its own scope (Article 1(3): above 3.5 tonnes, and from 1 July 2026 above 2.5 tonnes) and exemptions (Article 1(4)), nor that Article 465(2) returns to the AETR for transport partly outside the Parties. It also does not say that the relation between the two texts is a reading. The linked record lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003 states these limits, so the reader is not misled about the 24-hour or 30-hour rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e41", "e42", "e43", "e44"],
+          "proposedCorrection": "Add the mass thresholds, the existence of exemptions and Article 465(2), or refer to lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003 in the exception."
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/exceptions/6/text",
+          "explanation": "For construction it would help to say that Article 13(1)(q) and (r) lets Member States exempt vehicles carrying construction machinery within 100 km and ready-mixed concrete vehicles, but that the archived list of Article 40 of the Royal Decree contains neither. The text of the record is correct without it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e31", "e32"],
+          "proposedCorrection": "Mention that points (q) and (r) of Article 13(1) do not appear in the archived Belgian list."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-345226454060e9557c296290",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c562f964167e98419e6f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce5e81358f8ce5add6295ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a694eb58040964469d49c634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6316fc95ea0abb21d980d630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4f37bb7faea5ce62cab6e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8523fa06c755b5e67b95210d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcce1177c6d43776cb12719f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba841f428c0b5094a4612144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "AETR text and Regulation (EC) No 1073/2009, Article 2, point 4: not found in the archive.",
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024: not in the archive."
+      ],
+      "notes": "Judged on the current text first; the improvement result was read afterwards. Its MAJOR finding (multi-manning and occasional passenger derogations) is resolved with figures and conditions that match Article 8(2a) and (5). Negative scenario checked: transport under Article 3(aa) or Article 40(f) of the Belgian decree does not trigger the rule. Article 10(2) and the version header were read in the archived page.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b7e13a6256718ce8ea13d042ced458663fef023dbbc31f564646fa5388e830d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+      "inputSha256": "e4756170923d69b3b99cc240bac790ba4fffb67f5d281adbbc44b0852425b5ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The closing subparagraph of Article 2(3) says that the AETR provisions should be aligned with the Regulation so that its main provisions apply, through the AETR, to such vehicles for the part of the journey within the Community. The record does not mention it. It does not change which regime applies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Mention the closing subparagraph of Article 2(3) in a limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee1d6d2d7898596b18cc5e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d19caa3ae5911eeec2c972f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483fc1b4e70cb7186dd01e09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66b639eaab12fb48807e7b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0db17f2263a90993e3322299",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ff0c1e7397c9c4c9bb49df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdd2c8e75b666f73db082cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d32df367b4c59817aa3c709f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7addc1c2f58720f7775614e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca2813d1fb34dc041bfbd6ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 476(5), read for the limitation on passenger transport"
+        }
+      ],
+      "unreadSources": [
+        "AETR text and its list of contracting parties, the Interbus Agreement and the UK Regulations of 2025: not found in the archive."
+      ],
+      "notes": "Judged on the current text first; the improvement result was read afterwards. Its MAJOR finding (territorial limit in the title) is resolved. Negative scenario checked: a Belgium-France journey stays under the Regulation (Article 2(2)). Articles 1 and 2 of the Royal Decree of 17 October 2016 and Article 476(5) of the Trade and Cooperation Agreement support the limitations that name them.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e4756170923d69b3b99cc240bac790ba4fffb67f5d281adbbc44b0852425b5ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.8,
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.5,
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8"
+    }
+  ]
+}

@@ -141,6 +141,9 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
     .getByRole('button', { name: /^Record as paid back to Robin Worker \(demo\)/ })
     .click();
   await expect(office.getByText(/^Recorded as paid back to Robin Worker/)).toBeVisible();
+  // Right under the download button: large enough to tap, whatever font is installed.
+  const link = await office.locator('a[data-invoice-export]').boundingBox();
+  expect(link?.height).toBeGreaterThanOrEqual(24);
   await expectNoAxeViolations(office);
   await officeContext.close();
   await worker.reload();

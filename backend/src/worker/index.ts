@@ -652,7 +652,7 @@ function photoResponse(
   context: Context,
   contentType: string,
   sizeBytes: number,
-  body: ReadableStream<Uint8Array>,
+  body: ReadableStream<Uint8Array> | Uint8Array,
 ): Response {
   return new Response(body, {
     headers: {
@@ -2683,8 +2683,8 @@ const logPhotoHandlers = (
       c.params['photoId'] ?? '',
     );
     if (!result.ok) return respond(c, result, () => null);
-    const { photo, object } = result.value;
-    return photoResponse(c, photo.contentType, photo.sizeBytes, object.body);
+    const { photo, body } = result.value;
+    return photoResponse(c, photo.contentType, photo.sizeBytes, body);
   },
   put: async (c) => {
     if (demoRestricted(c.demo)) return demoDisabled(c);

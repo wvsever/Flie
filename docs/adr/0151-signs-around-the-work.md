@@ -1,6 +1,6 @@
 # ADR 0151 — Signs around the work: who answers, the rounds and the calls
 
-Status: accepted by the agent on 24 December 2026 for [BC87](../belgian-construction/bc87.md), which the project owner accepted that day on condition that personal data "must be encrypted and it must be possible to delete it". Migration `0204_sign_records.sql`. Built locally with synthetic data; nothing is deployed. No legal validation.
+Status: accepted by the agent on 24 December 2026 for [BC87](../belgian-construction/bc87.md), which the project owner accepted that day ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](../decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)) on condition that personal data "must be encrypted and it must be possible to delete it". Migration `0204_sign_records.sql`. Built locally with synthetic data; nothing is deployed. No legal validation.
 
 ## Context
 
@@ -22,7 +22,8 @@ A contractor with a container or a closed lane must keep the signs right the who
 - **Five years is this agent's choice.** No text read gives a period; the page says to ask the insurer.
 - **Export:** a worker's export holds their contact record, and a member's export the rounds, calls and photos they recorded, readable.
 - **After erasure of a member** the rounds, calls and photos they recorded stay under "Former member": they are the company's evidence about signs.
-- **Two limits.** Photos are not encrypted by Flie, and the page asks to keep people out of them. A round recorded without a signal waits readable on that phone until it is sent; otherwise the phone keeps only the permits of this page, not contacts, rounds or calls.
+- **Photos of a round are encrypted too**, with the same key, before they reach the storage bucket, and opened when somebody in scope asks for one. Their size, type and a fingerprint stay readable. The page still asks to keep people out of them.
+- **What stays in clear.** Who recorded a record and which worker a contact is are kept as ids, which the export and erasure need. A round or photo recorded without a signal waits readable on that phone until it is sent; otherwise the phone keeps only the permits of this page, not contacts, rounds or calls.
 
 ## Alternatives considered
 
