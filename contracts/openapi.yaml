@@ -13571,9 +13571,9 @@ paths:
   /office-reminders:
     get:
       operationId: readOfficeReminders
-      summary: Counts for the Overview about money in and out (administrators, ADRs 0133 to 0136).
+      summary: Counts for the Overview about money and open paperwork (administrators, ADRs 0133 to 0136 and 0171).
       description: >-
-        Counts and days only: no customer, supplier or amount. What belongs to a company choice that is off is 0 or empty.
+        Counts and days only: no customer, supplier or amount; a site is named where receipts are missing. What belongs to a company choice that is off is 0 or empty.
       responses:
         '200':
           description: The counts.
@@ -13589,6 +13589,11 @@ paths:
                     claimDays,
                     inspectionDay,
                     pumpingReturns,
+                    wasteReceipts,
+                    privacyRequests,
+                    privacyIncidents,
+                    privacySettingsChanged,
+                    termsPassed,
                   ]
                 properties:
                   lateInvoices: { type: integer, minimum: 0 }
@@ -13603,6 +13608,37 @@ paths:
                     type: integer
                     minimum: 0
                     description: Pumping jobs of last year to check a return for, from 1 January to 14 March (ADR 0152).
+                  wasteReceipts:
+                    type: array
+                    description: >-
+                      Sites with waste removals of 7 to 365 days ago without a receipt recorded, the most first (BC52).
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, count]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        count: { type: integer, minimum: 1 }
+                  privacyRequests:
+                    type: array
+                    description: Privacy requests not finished; the browser works out the last day (BC63, ADR 0119).
+                    items:
+                      type: object
+                      required: [receivedOn, extended]
+                      properties:
+                        receivedOn: { type: string, format: date }
+                        extended: { type: boolean }
+                  privacyIncidents:
+                    type: array
+                    description: When each open data incident without a decision about the authority was noticed.
+                    items: { type: string, format: date-time }
+                  privacySettingsChanged:
+                    type: boolean
+                    description: Whether a setting changed since the draft privacy papers; false without a draft.
+                  termsPassed:
+                    type: integer
+                    minimum: 0
+                    description: Open files whose notice was sent and whose term passed (BC86, ADR 0146).
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:
@@ -16688,6 +16724,24 @@ paths:
                         worksiteId: { type: string, format: uuid }
                         worksiteLabel: { type: string }
                         doubt: { type: boolean }
+                  untoldDevices:
+                    type: array
+                    description: >-
+                      Administrators only, and only while the company's choice installerNotices is on (BC56, ADR 0122):
+                      the day's work orders, not accepted, in Brussels or on a Belgian site without a region, with
+                      equipment of which no day the network operator was told is recorded.
+                    items:
+                      type: object
+                      required: [workOrderId, title, worksiteId, worksiteLabel, region, devices]
+                      properties:
+                        workOrderId: { type: string, format: uuid }
+                        title: { type: string }
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        region: { type: [string, 'null'], enum: [brussels, null] }
+                        devices:
+                          type: array
+                          items: { type: string, enum: [solar, battery, heat-pump, charging-point] }
                   flexiJobs:
                     type: boolean
                     description: >-

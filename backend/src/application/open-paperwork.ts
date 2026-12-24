@@ -1,0 +1,81 @@
+/**
+ * Paperwork that is still open (ADR 0171), for the Overview and the weekly office e-mail: waste
+ * removals without a receipt (BC52), privacy requests and data incidents to answer and settings
+ * that changed since the draft privacy papers (BC63), and terms given to another party that passed
+ * (BC86). What belongs to a company choice that is off is left out. The callers check who asks.
+ */
+import type { CompanyChoiceValues } from '../domain/company-choices';
+import type { LocalDate } from '../domain/dates';
+import type { PhotoPolicy } from '../domain/photos';
+import { settingsChanged, type PrivacySettings } from '../domain/privacy-papers';
+
+import { privacySettings } from './privacy-papers';
+import type { RetentionPolicy } from './retention-ports';
+
+/** A receipt often comes later than the container, so a line is left alone for its first days. */
+export const RECEIPT_AFTER_DAYS = 7;
+/** A receipt that never came is on the site's own list only after this. */
+export const RECEIPT_UNTIL_DAYS = 365;
+
+export interface SiteReceipts {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly count: number;
+}
+export interface OpenRequest {
+  readonly receivedOn: LocalDate;
+  readonly extended: boolean;
+}
+
+/** What the database holds, whatever the company chose. */
+export interface PaperworkFound {
+  /** Sites with waste removals without a receipt recorded, the most first. */
+  readonly wasteReceipts: readonly SiteReceipts[];
+  /** Privacy requests nobody finished. */
+  readonly privacyRequests: readonly OpenRequest[];
+  /** When the company noticed each open incident it has not decided about yet. */
+  readonly privacyIncidents: readonly string[];
+  /** Notices sent to a party whose term passed, on files still open. */
+  readonly termsPassed: number;
+  /** The settings of the last draft of the privacy papers, and which kinds of records exist now. */
+  readonly draft: PrivacySettings | null;
+  readonly holds: Readonly<Record<string, boolean>>;
+}
+
+export interface OpenPaperwork extends Omit<PaperworkFound, 'draft' | 'holds'> {
+  /** Whether a setting changed since the company last kept a draft; false without a draft. */
+  readonly privacySettingsChanged: boolean;
+}
+
+/** What the drafts are compared with, besides the choices; read only when there is a draft. */
+export interface PaperworkSources {
+  readonly retention: { getPolicy(): Promise<RetentionPolicy> };
+  readonly photos: { getPolicy(): Promise<PhotoPolicy | null> };
+  readonly services: Readonly<Record<string, boolean>>;
+}
+
+export async function openPaperwork(
+  found: PaperworkFound,
+  choices: CompanyChoiceValues,
+  sources: PaperworkSources,
+): Promise<OpenPaperwork> {
+  const { draft, holds, ...open } = found;
+  return {
+    wasteReceipts: choices.wasteRegister ? open.wasteReceipts : [],
+    privacyRequests: choices.privacyLog ? open.privacyRequests : [],
+    privacyIncidents: choices.privacyLog ? open.privacyIncidents : [],
+    termsPassed: open.termsPassed,
+    privacySettingsChanged:
+      draft !== null &&
+      settingsChanged(
+        draft,
+        privacySettings(
+          choices,
+          await sources.retention.getPolicy(),
+          await sources.photos.getPolicy(),
+          holds,
+          sources.services,
+        ),
+      ),
+  };
+}

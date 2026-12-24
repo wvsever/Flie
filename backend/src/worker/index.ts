@@ -1969,6 +1969,7 @@ const SITE_PERMIT_HANDLERS = {
           condition: new D1SiteConditionStore(c.env.DB),
           contractChecks: new D1ContractCheckStore(c.env.DB),
           facilities: new D1SiteFacilitiesStore(c.env.DB),
+          devices: new D1InstalledDeviceStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -3810,7 +3811,15 @@ const OFFICE_MONEY_HANDLERS = {
   'officeReminders.read': siteRead(
     async (c) =>
       readOfficeReminders(
-        { ...(await inspectionVisitDeps(c)), officeReminders: new D1OfficeReminderStore(c.env.DB) },
+        {
+          ...(await inspectionVisitDeps(c)),
+          officeReminders: new D1OfficeReminderStore(c.env.DB),
+          paperworkSources: {
+            retention: c.sites.retention,
+            photos: c.sites.photos,
+            services: connectedServices(c.env, providersOffered(c).length > 0),
+          },
+        },
         c.actor,
       ),
     (value) => value,
@@ -4167,6 +4176,18 @@ const PAY_RECORD_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** What the installation is connected to, as the privacy papers list it: never a name or a secret. */
+function connectedServices(env: Env, signIn: boolean): Readonly<Record<string, boolean>> {
+  return {
+    photos: env.FILES !== undefined || env.FILES_KV !== undefined,
+    mail: mailSender(env) !== null,
+    signIn,
+    attendance: env.CIAO_ADAPTER === 'enabled',
+    catena: env.CATENA_ADAPTER === 'enabled',
+    billRetainment: env.BILLRETAINMENT_ADAPTER === 'enabled',
+  };
+}
+
 /** The drafts of the company's privacy papers and its log of requests and incidents (ADR 0119). */
 function privacyPapersDeps(c: Context): privacyPapers.PrivacyPapersDeps {
   return {
@@ -4174,14 +4195,7 @@ function privacyPapersDeps(c: Context): privacyPapers.PrivacyPapersDeps {
     choices: new D1CompanyChoicesStore(c.env.DB),
     retention: c.sites.retention,
     photos: c.sites.photos,
-    services: {
-      photos: c.env.FILES !== undefined || c.env.FILES_KV !== undefined,
-      mail: mailSender(c.env) !== null,
-      signIn: providersOffered(c).length > 0,
-      attendance: c.env.CIAO_ADAPTER === 'enabled',
-      catena: c.env.CATENA_ADAPTER === 'enabled',
-      billRetainment: c.env.BILLRETAINMENT_ADAPTER === 'enabled',
-    },
+    services: connectedServices(c.env, providersOffered(c).length > 0),
     clock: c.sites.clock,
   };
 }
@@ -6091,6 +6105,14 @@ export default {
       paperReminders.run === 'done' ? paperReminders.sent + paperReminders.failed : 0;
     const officeMail = await sendOfficeMail({
       choices: nightlySites.choices,
+      paperworkSources: {
+        retention: nightlySites.retention,
+        photos: nightlySites.photos,
+        services: connectedServices(
+          env,
+          demo !== 'misconfigured' && signInProviders(env).offered.length > 0,
+        ),
+      },
       log: new D1OfficeMailLog(env.DB),
       mail: nightlySites.mail,
       company: () => deps.store.getCompany(),

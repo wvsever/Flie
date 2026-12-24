@@ -518,6 +518,47 @@ describe('OfficeReminder', () => {
     expect(page.text()).toContain('before 15 March');
   });
 
+  it('lists the paperwork that is still open, with the first day to answer (ADR 0171)', async () => {
+    const page = await render(OfficeReminder, [
+      '/office-reminders',
+      {
+        lateInvoices: 0,
+        quotationsToAsk: 0,
+        supplierInvoicesDue: 0,
+        claimDays: [],
+        inspectionDay: null,
+        wasteReceipts: Array.from({ length: 7 }, (_, index) => ({
+          worksiteId: `s${String(index)}`,
+          worksiteLabel: `Site ${String(index)}`,
+          count: index === 0 ? 2 : 1,
+        })),
+        privacyRequests: [
+          { receivedOn: TODAY, extended: false },
+          { receivedOn: '2026-01-31', extended: false },
+        ],
+        privacyIncidents: [new Date().toISOString()],
+        privacySettingsChanged: true,
+        termsPassed: 1,
+      },
+    ]);
+    expect([...page.root.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '/settings/privacy-log',
+      '/settings/privacy-log',
+      '/settings/privacy-papers',
+      '/shortcomings',
+      ...[0, 1, 2, 3, 4].map((index) => `/sites/s${String(index)}`),
+      '/sites',
+    ]);
+    const text = page.text();
+    expect(text).toContain('Data incident: decide by');
+    expect(text).toContain('the last day to answer was');
+    expect(text).toContain('Feb');
+    expect(text).toContain('1 term you gave');
+    expect(text).toContain('Site 0: 2 waste removals without a receipt');
+    expect(text).toContain('Site 1: 1 waste removal without a receipt');
+    expect(text).toContain('on other sites: 2');
+  });
+
   it('shows nothing when there is nothing to do', async () => {
     const page = await render(OfficeReminder, [
       '/office-reminders',

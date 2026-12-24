@@ -12,6 +12,14 @@ it('sends the weekly office e-mail within the calls of one nightly run', async (
   const current = await json<object>(await call('/api/v1/company-choices', { cookie }));
   const body = { ...current, officeMail: true };
   expect((await call('/api/v1/company-choices', { method: 'PUT', cookie, body })).status).toBe(200);
+  // A draft of the privacy papers is compared with today's settings (ADR 0171), without a call more.
+  const papers = await json<{ settings: object; answers: object; version: number }>(
+    await call('/api/v1/privacy-papers', { cookie }),
+  );
+  const kept = { answers: papers.answers, version: papers.version, draftOf: papers.settings };
+  expect((await call('/api/v1/privacy-papers', { method: 'PUT', cookie, body: kept })).status).toBe(
+    200,
+  );
   const at = new Date().toISOString();
   await env.DB.batch([
     env.DB.prepare(

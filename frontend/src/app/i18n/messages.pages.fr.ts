@@ -10168,7 +10168,7 @@ export const pagesFr: PageMessages = {
   'choices.officeMail.off': 'Non : l’aperçu les montre',
   'choices.officeMail.on': 'Oui : au plus un e-mail par semaine',
   'choices.officeMail.what':
-    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
+    'Combien de documents, tâches annuelles, outils et dossiers de dommage sont à vérifier, et combien de documents du dossier, de contrôles d’équipements et d’agréations se terminent bientôt ou sont dépassés. Aussi les évacuations de déchets sans reçu, les demandes et incidents liés aux données à traiter, si des paramètres ont changé depuis le projet de documents de confidentialité, et les délais dépassés donnés à un sous-traitant ou fournisseur. Des nombres seulement, aucun nom. Il va à la boîte de l’entreprise, et seulement si cette installation peut envoyer des e-mails.',
   'choices.officeMail.law':
     'Aucune loi ne demande cet e-mail. Les jours sont ceux que le bureau a saisis.',
   'choices.officeMail.link': 'Ouvrir les documents de l’entreprise',
@@ -11597,6 +11597,28 @@ export const pagesFr: PageMessages = {
   'facilities.doc.signSub': 'Date, nom et signature pour le sous-traitant :',
   'ready.code.first-aid-open':
     '{site} : qui donne les premiers secours ici ? Aucune personne planifiée n’a d’attestation encore valable ou, sans date de fin, datant de l’année écoulée (un recyclage est en principe demandé chaque année : Code du bien-être au travail, art. I.5-9). Si une autre entreprise s’en charge, notez-le sur la page des toilettes, du réfectoire et des premiers secours.',
+  'ready.code.operator-before-placing':
+    '{devices} à {site} : vous et le client devez informer ensemble le gestionnaire de réseau avant le placement (règlement technique électricité de Bruxelles, art. 3.25, § 7, et art. 3.71, § 3). Aucun jour n’est noté. Remplissez « Envoyé le » auprès des appareils placés dès que c’est fait.',
+  'ready.code.operator-before-service':
+    '{devices} à {site} : informez le gestionnaire de réseau, avec le client, avant la mise en service. Le règlement bruxellois cite aussi trente jours après (art. 2.5) ; le gestionnaire de réseau peut dire ce qui s’applique. Aucun jour n’est noté. Remplissez « Envoyé le » auprès des appareils placés dès que c’est fait.',
+  'ready.code.operator-region-unknown':
+    '{devices} à {site} : la région du chantier n’est pas notée, donc Flie ne sait pas s’il faut d’abord informer le gestionnaire de réseau.',
+  'ready.openDevices': 'Ouvrir les appareils placés',
+  'officeReminder.incident':
+    'Incident de données : décidez avant le {at} si vous informez l’autorité',
+  'officeReminder.incidentPassed':
+    'Incident de données : le moment d’informer l’autorité était le {at}, et aucune décision n’est notée',
+  'officeReminder.request': 'Demande sur les données : répondez au plus tard le {day}',
+  'officeReminder.requestPassed':
+    'Demande sur les données : le dernier jour pour répondre était le {day}',
+  'officeReminder.privacyPapers':
+    'Des paramètres ont changé depuis votre projet de documents de confidentialité',
+  'officeReminder.term': '{count} délais donnés à un sous-traitant ou fournisseur sont dépassés',
+  'officeReminder.term.one': '1 délai donné à un sous-traitant ou fournisseur est dépassé',
+  'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
+  'officeReminder.receipts.one': '{site} : 1 évacuation de déchets sans reçu enregistré',
+  'officeReminder.receiptsMore':
+    'Évacuations de déchets sans reçu enregistré sur d’autres chantiers : {count}',
   'officeReminder.pumping':
     '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
   'officeReminder.pumping.one':

@@ -9914,7 +9914,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, and passed terms given to a subcontractor or supplier. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',
@@ -11303,6 +11303,25 @@ export const pagesEn = {
   'facilities.doc.signSub': 'Date, name and signature for the subcontractor:',
   'ready.code.first-aid-open':
     '{site}: who gives first aid here? Nobody planned has a first-aid record that is still valid, or, without an end date, is from the past year (a refresher is asked every year as a rule: Code of well-being at work, art. I.5-9). If another company does, say so on the page about toilets, canteen and first aid.',
+  'ready.code.operator-before-placing':
+    '{devices} at {site}: you and the customer must tell the network operator together before this is placed (Brussels technical regulation for electricity, arts. 3.25, § 7, and 3.71, § 3). No day is recorded. Under the installed equipment, fill in “Sent on” once it is done.',
+  'ready.code.operator-before-service':
+    '{devices} at {site}: tell the network operator, together with the customer, before it goes into service. The Brussels regulation also names thirty days after (art. 2.5); the network operator can say which applies. No day is recorded. Under the installed equipment, fill in “Sent on” once it is done.',
+  'ready.code.operator-region-unknown':
+    '{devices} at {site}: the site’s region is not recorded, so Flie does not know whether the network operator must be told first.',
+  'ready.openDevices': 'Open the installed equipment',
+  'officeReminder.incident': 'Data incident: decide by {at} whether to tell the authority',
+  'officeReminder.incidentPassed':
+    'Data incident: the moment to tell the authority passed on {at}, and no decision is recorded',
+  'officeReminder.request': 'Privacy request: answer by {day}',
+  'officeReminder.requestPassed': 'Privacy request: the last day to answer was {day}',
+  'officeReminder.privacyPapers': 'Settings changed since your draft privacy papers',
+  'officeReminder.term': '{count} terms you gave a subcontractor or supplier have passed',
+  'officeReminder.term.one': '1 term you gave a subcontractor or supplier has passed',
+  'officeReminder.receipts': '{site}: {count} waste removals without a receipt recorded',
+  'officeReminder.receipts.one': '{site}: 1 waste removal without a receipt recorded',
+  'officeReminder.receiptsMore':
+    'Waste removals without a receipt recorded on other sites: {count}',
   'officeReminder.pumping':
     '{count} pumping jobs of last year: check who files the return before 15 March',
   'officeReminder.pumping.one':

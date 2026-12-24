@@ -1,18 +1,20 @@
-import type { OfficeReminders, OfficeReminderStore } from '../../application/office-reminders';
+import type { OfficeReminderStore } from '../../application/office-reminders';
 import { OPEN_INVOICE_CENTS } from './d1-customer-payment-store';
 import { UNANSWERED } from './d1-follow-up-store';
+import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
 
-/** The Overview's counts about money (BC66, BC69, BC70, BC77), read together. */
+/** The Overview's counts about money (BC66, BC69, BC70, BC77), and the open paperwork (ADR 0171), read together. */
 export class D1OfficeReminderStore implements OfficeReminderStore {
   constructor(private readonly db: D1Database) {}
 
   async read(
     days: Parameters<OfficeReminderStore['read']>[0],
   ): ReturnType<OfficeReminderStore['read']> {
-    const row = await this.db
-      .prepare(
-        `SELECT
+    const [money, open, holds] = await this.db.batch([
+      this.db
+        .prepare(
+          `SELECT
            (SELECT count(*) FROM invoices i LEFT JOIN invoice_collections c ON c.invoice_id = i.id
             WHERE i.kind = 'invoice' AND i.state = 'issued' AND i.due_on < ?1
               AND i.issued_on >= ?2 AND c.disputed_since IS NULL
@@ -32,15 +34,18 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
               AND j.litres_per_hour > 10000 AND j.started_on < substr(?1, 1, 4) || '-01-01'
               AND (j.stopped_on IS NULL OR substr(j.stopped_on, 1, 4) >= substr(?1, 1, 4) - 1)
               AND COALESCE(j.return_checked_year, 0) < substr(?1, 1, 4) - 1) AS pumpingReturns`,
-      )
-      .bind(days.today, days.invoicesSince, days.dueUntil, days.claimsUntil)
-      .first<Omit<OfficeReminders, 'claimDays' | 'inspectionDay'> & { claimDays: string }>();
+        )
+        .bind(days.today, days.invoicesSince, days.dueUntil, days.claimsUntil),
+      ...paperworkStatements(this.db, days.today),
+    ]);
+    const row = money?.results[0] as (Record<string, number> & { claimDays: string }) | undefined;
     return {
-      lateInvoices: row?.lateInvoices ?? 0,
-      quotationsToAsk: row?.quotationsToAsk ?? 0,
-      supplierInvoicesDue: row?.supplierInvoicesDue ?? 0,
+      lateInvoices: row?.['lateInvoices'] ?? 0,
+      quotationsToAsk: row?.['quotationsToAsk'] ?? 0,
+      supplierInvoicesDue: row?.['supplierInvoicesDue'] ?? 0,
       claimDays: JSON.parse(row?.claimDays ?? '[]') as string[],
-      pumpingReturns: row?.pumpingReturns ?? 0,
+      pumpingReturns: row?.['pumpingReturns'] ?? 0,
+      paperwork: readPaperwork(open, holds),
     };
   }
 }
