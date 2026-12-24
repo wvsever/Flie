@@ -5787,6 +5787,38 @@ export const pagesEn = {
   'invoices.hint':
     'Draft invoices and credit notes for your customers from approved hours, booked material, accepted work orders and quotation lines, and progress on the contract value. Flie prints them and exports a CSV for your accounting; it sends nothing.',
   'invoices.list': 'Invoices and credit notes',
+  'priceRevision.title': 'Price revision calculator',
+  'priceRevision.hint':
+    'Work out a revised price from the formula in your contract. You type the weights and the index values; Flie holds none and saves nothing on this page.',
+  'priceRevision.contract': 'From your contract',
+  'priceRevision.formula':
+    'Revised price = price × (wage weight × S now / S at signing + material weight × I now / I at signing + the part that is not revised)',
+  'priceRevision.amount': 'Price to revise, excluding VAT (€)',
+  'priceRevision.wageWeight': 'Wage weight (for example 0.4; 0 if wages are not revised)',
+  'priceRevision.wageStart': 'Wage index S at signing',
+  'priceRevision.wageNow': 'Wage index S at the revision',
+  'priceRevision.materialWeight':
+    'Material weight (for example 0.4; 0 if materials are not revised)',
+  'priceRevision.materialStart': 'Material index I at signing',
+  'priceRevision.materialNow': 'Material index I at the revision',
+  'priceRevision.invalid':
+    'Type a positive number, with at most five decimals, or two for the price.',
+  'priceRevision.result': 'Revised price',
+  'priceRevision.revised': 'Revised price: {amount}, excluding VAT',
+  'priceRevision.more': '{amount} more than the price you typed.',
+  'priceRevision.less': '{amount} less than the price you typed.',
+  'priceRevision.same': 'The price does not change.',
+  'priceRevision.weights': 'The two weights together are more than 1. Check them in your contract.',
+  'priceRevision.incomplete': 'Fill in the price, both weights and the index values that count.',
+  'priceRevision.note.contract':
+    'Only your contract says whether the price is revised, with which formula and on which dates. Another formula gives another result. The revised price is rounded once, to the cent; your contract may round differently.',
+  'priceRevision.note.public':
+    'Public works: the contract documents contain a revision clause based on hourly wages with social charges and on elements such as material prices. It is not mandatory for a contract estimated below €120,000 that also takes less than 120 working days or 180 calendar days (royal decree of 14 January 2013, art. 38/7).',
+  'priceRevision.note.private':
+    'Private contracts: article 57 of the Act of 30 March 1976 sets its own rules for price revision. Flie has not read that text and does not check them.',
+  'priceRevision.note.index':
+    'The FPS Economy publishes the indices S and I-2021 on its website. This type of formula comes from its guide on index I-2021, which is guidance, not law. The calculator does not cover the switch from the old index I during a contract.',
+  'priceRevision.note.status': 'Not validated by a specialist.',
   'invoices.none': 'No invoices yet.',
   'invoices.new': 'New invoice',
   'invoices.setupFirst':

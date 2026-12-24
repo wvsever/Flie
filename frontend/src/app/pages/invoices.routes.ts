@@ -11,5 +11,9 @@ export default [
     path: ':id/premium',
     loadComponent: () => import('./premium-sheet').then((m) => m.PremiumSheetPage),
   },
+  {
+    path: 'price-revision',
+    loadComponent: () => import('./price-revision').then((m) => m.PriceRevisionPage),
+  },
   { path: ':id', loadComponent: () => import('./invoice').then((m) => m.InvoicePage) },
 ] satisfies Routes;

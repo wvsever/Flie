@@ -153,3 +153,13 @@ Accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6e
 - **No verdict.** The card never says that an invoice is valid. Issuing is not refused, and the server knows nothing of the list. The French words for the 0% statements are not given, because only the Dutch text is saved.
 
 Not built here: the renovation rate's statement and the reverse-charge proposal (BC10), the check against Peppol BIS, sending and receiving.
+
+## Amendment: a price revision calculator (24 December 2026)
+
+Accepted by the agent on 24 December 2026, from the calculator proposed in the [fifth reading](../legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved) for [BC10](../belgian-construction-plan.md#ticket-bc10). Browser only: no migration, no request, nothing saved.
+
+- **The formula** is `p = P × (x1 × s/S + x2 × i/I + (1 − x1 − x2))`, the type described in the FPS Economy's undated guide on index I-2021 (guidance, not law). The office types the price, the two weights and the four index values from its contract. An index without a weight needs no values.
+- **Exact until the end.** The calculation is exact and rounds the price once, to the cent. The factor is shown to five decimals and is not used. The calculation is written out with the numbers as Flie read them, to check or to copy to an invoice line.
+- **Flie holds no index values** and does not say whether a contract allows a revision. For public works the page cites art. 38/7 of the royal decree of 14 January 2013. For private contracts it says that art. 57 of the Act of 30 March 1976 has its own rules and that Flie has not read them: that text is not saved; its name comes from art. 10 of the public procurement act of 17 June 2016, which sets it aside for public contracts.
+- **Not built:** other formulas, the switch from the old index I to I-2021 during a contract, a revision line added to an invoice or claim, and stored contract weights.
+- **Not validated** by a specialist; the Dutch and French texts need a native speaker's review.

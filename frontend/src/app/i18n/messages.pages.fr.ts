@@ -5946,6 +5946,40 @@ export const pagesFr: PageMessages = {
   'invoices.hint':
     'Préparez des factures et des notes de crédit pour vos clients à partir des heures approuvées, du matériel enregistré, des bons de travail et lignes de devis acceptés, et de l’avancement sur la valeur du contrat. Flie les imprime et exporte un CSV pour votre comptabilité ; il n’envoie rien.',
   'invoices.list': 'Factures et notes de crédit',
+  'priceRevision.title': 'Calculer une révision de prix',
+  'priceRevision.hint':
+    'Calculez un prix révisé avec la formule de votre contrat. Vous encodez les poids et les valeurs des indices ; Flie n’en contient aucune et n’enregistre rien sur cette page.',
+  'priceRevision.contract': 'Dans votre contrat',
+  'priceRevision.formula':
+    'Prix révisé = prix × (poids des salaires × S actuel / S à la signature + poids des matériaux × I actuel / I à la signature + la partie non révisée)',
+  'priceRevision.amount': 'Prix à réviser, hors TVA (€)',
+  'priceRevision.wageWeight':
+    'Poids des salaires (par exemple 0,4 ; 0 si les salaires ne sont pas révisés)',
+  'priceRevision.wageStart': 'Indice des salaires S à la signature',
+  'priceRevision.wageNow': 'Indice des salaires S à la révision',
+  'priceRevision.materialWeight':
+    'Poids des matériaux (par exemple 0,4 ; 0 si les matériaux ne sont pas révisés)',
+  'priceRevision.materialStart': 'Indice des matériaux I à la signature',
+  'priceRevision.materialNow': 'Indice des matériaux I à la révision',
+  'priceRevision.invalid':
+    'Indiquez un nombre positif, avec cinq décimales au maximum, ou deux pour le prix.',
+  'priceRevision.result': 'Prix révisé',
+  'priceRevision.revised': 'Prix révisé : {amount}, hors TVA',
+  'priceRevision.more': '{amount} de plus que le prix indiqué.',
+  'priceRevision.less': '{amount} de moins que le prix indiqué.',
+  'priceRevision.same': 'Le prix ne change pas.',
+  'priceRevision.weights': 'Les deux poids dépassent 1 ensemble. Vérifiez-les dans votre contrat.',
+  'priceRevision.incomplete':
+    'Indiquez le prix, les deux poids et les valeurs des indices qui comptent.',
+  'priceRevision.note.contract':
+    'Seul votre contrat dit si le prix est révisé, avec quelle formule et à quelles dates. Une autre formule donne un autre résultat. Le prix révisé est arrondi une seule fois, au cent ; votre contrat peut arrondir autrement.',
+  'priceRevision.note.public':
+    'Marchés publics de travaux : les documents du marché contiennent une clause de révision fondée sur les salaires horaires avec charges sociales et sur des éléments comme le prix des matériaux. Elle n’est pas obligatoire pour un marché estimé à moins de 120 000 € qui dure aussi moins de 120 jours ouvrables ou 180 jours de calendrier (arrêté royal du 14 janvier 2013, art. 38/7).',
+  'priceRevision.note.private':
+    'Contrats privés : l’article 57 de la loi du 30 mars 1976 fixe ses propres règles pour la révision des prix. Flie n’a pas lu ce texte et ne les vérifie pas.',
+  'priceRevision.note.index':
+    'Le SPF Économie publie les indices S et I-2021 sur son site. Ce type de formule vient de sa note sur l’indice I-2021 : une explication, pas une loi. Le calcul ne couvre pas le passage de l’ancien indice I pendant un contrat.',
+  'priceRevision.note.status': 'Non validé par un spécialiste.',
   'invoices.none': 'Pas encore de factures.',
   'invoices.new': 'Nouvelle facture',
   'invoices.setupFirst':

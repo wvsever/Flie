@@ -54,6 +54,9 @@ const text = (form: FormData, name: string): string => {
       <header class="page-header">
         <h1>{{ i18n.t('invoices.title') }}</h1>
         <p class="muted">{{ i18n.t('invoices.hint') }}</p>
+        <p class="small">
+          <a routerLink="/invoices/price-revision">{{ i18n.t('priceRevision.title') }}</a>
+        </p>
       </header>
 
       @if (error(); as error) {

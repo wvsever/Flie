@@ -5890,6 +5890,38 @@ export const pagesNl: PageMessages = {
   'invoices.hint':
     'Maak facturen en creditnota’s voor je klanten op basis van goedgekeurde uren, geboekt materiaal, aanvaarde werkbonnen en offertelijnen, en vordering op de contractwaarde. Flie drukt ze af en maakt een CSV voor je boekhouding; het verstuurt niets.',
   'invoices.list': 'Facturen en creditnota’s',
+  'priceRevision.title': 'Prijsherziening berekenen',
+  'priceRevision.hint':
+    'Bereken een herziene prijs met de formule uit uw contract. U vult de gewichten en de indexwaarden in; Flie heeft er zelf geen en bewaart niets op deze pagina.',
+  'priceRevision.contract': 'Uit uw contract',
+  'priceRevision.formula':
+    'Herziene prijs = prijs × (gewicht lonen × S nu / S bij ondertekening + gewicht materialen × I nu / I bij ondertekening + het deel dat niet wordt herzien)',
+  'priceRevision.amount': 'Te herziene prijs, zonder btw (€)',
+  'priceRevision.wageWeight': 'Gewicht lonen (bijvoorbeeld 0,4; 0 als lonen niet worden herzien)',
+  'priceRevision.wageStart': 'Loonindex S bij ondertekening',
+  'priceRevision.wageNow': 'Loonindex S bij de herziening',
+  'priceRevision.materialWeight':
+    'Gewicht materialen (bijvoorbeeld 0,4; 0 als materialen niet worden herzien)',
+  'priceRevision.materialStart': 'Materiaalindex I bij ondertekening',
+  'priceRevision.materialNow': 'Materiaalindex I bij de herziening',
+  'priceRevision.invalid':
+    'Vul een positief getal in, met hoogstens vijf decimalen, of twee voor de prijs.',
+  'priceRevision.result': 'Herziene prijs',
+  'priceRevision.revised': 'Herziene prijs: {amount}, zonder btw',
+  'priceRevision.more': '{amount} meer dan de ingevulde prijs.',
+  'priceRevision.less': '{amount} minder dan de ingevulde prijs.',
+  'priceRevision.same': 'De prijs verandert niet.',
+  'priceRevision.weights': 'De twee gewichten zijn samen meer dan 1. Kijk ze na in uw contract.',
+  'priceRevision.incomplete': 'Vul de prijs, beide gewichten en de indexwaarden die meetellen in.',
+  'priceRevision.note.contract':
+    'Alleen uw contract zegt of de prijs wordt herzien, met welke formule en op welke datums. Een andere formule geeft een ander resultaat. De herziene prijs wordt één keer afgerond, op de cent; uw contract kan anders afronden.',
+  'priceRevision.note.public':
+    'Overheidsopdrachten voor werken: de opdrachtdocumenten bevatten een herzieningsclausule op basis van de uurlonen met sociale lasten en van elementen zoals materiaalprijzen. Ze is niet verplicht voor een opdracht die op minder dan € 120.000 is geraamd en ook minder dan 120 werkdagen of 180 kalenderdagen duurt (koninklijk besluit van 14 januari 2013, art. 38/7).',
+  'priceRevision.note.private':
+    'Private contracten: artikel 57 van de wet van 30 maart 1976 legt eigen regels op voor prijsherziening. Flie heeft die tekst niet gelezen en controleert ze niet.',
+  'priceRevision.note.index':
+    'De FOD Economie publiceert de indexen S en I-2021 op haar website. Dit type formule komt uit haar nota over index I-2021: een toelichting, geen wet. De berekening dekt de overschakeling van de oude index I tijdens een contract niet.',
+  'priceRevision.note.status': 'Niet gevalideerd door een specialist.',
   'invoices.none': 'Nog geen facturen.',
   'invoices.new': 'Nieuwe factuur',
   'invoices.setupFirst':
