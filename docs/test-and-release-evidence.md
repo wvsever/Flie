@@ -147,3 +147,4 @@
 | [EV-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03](evidence/ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03.md#ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03) | Declaring a subcontractor in Catena, mock only (BC33) |
 | [EV-43072088-8cb8-4422-9c6b-5672d7f57e5a](evidence/ev-43072088-8cb8-4422-9c6b-5672d7f57e5a.md#ev-43072088-8cb8-4422-9c6b-5672d7f57e5a) | Documents of a project, and photos of events and signed papers (BC40, BC43, BC61, BC62) |
 | [EV-36bea4b1-4fc9-40be-82f9-84dfbb3747a2](evidence/ev-36bea4b1-4fc9-40be-82f9-84dfbb3747a2.md#ev-36bea4b1-4fc9-40be-82f9-84dfbb3747a2) | Letters e-mailed from Flie (BC54, BC64, BC66, BC69) |
+| [EV-7e01a5af-84f0-47e8-b2d9-f18281ee9b96](evidence/ev-7e01a5af-84f0-47e8-b2d9-f18281ee9b96.md#ev-7e01a5af-84f0-47e8-b2d9-f18281ee9b96) | Handover files in one download, later prevention measures, a covering letter, a privacy notice for customers and CSV bank exports (BC40, BC59, BC61, BC63, BC66) |

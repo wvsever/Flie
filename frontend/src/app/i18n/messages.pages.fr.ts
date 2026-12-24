@@ -1151,6 +1151,18 @@ export const pagesFr: PageMessages = {
   'quotes.plan.coordinatorFailed':
     'L’entreprise du coordinateur n’a pas pu être lue. Rechargez la page avant d’imprimer.',
   'quotes.plan.print': 'Imprimer les deux pièces',
+  'extras.measure': 'Commande davantage de la mesure de prévention « {description} » dans',
+  'measures.title': 'Mesures de prévention commandées plus tard',
+  'measures.intro':
+    'Si le client commande davantage d’une mesure marquée, commencez ici le travail supplémentaire. Il devient un devis distinct au prix de la ligne, que le client peut approuver. La version acceptée ne change pas.',
+  'measures.quoted': 'Dans cette version : {amount} hors TVA',
+  'measures.quantity': 'Commandé plus tard ({unit})',
+  'measures.start': 'Commencer un travail supplémentaire',
+  'measures.startNamed': 'Commencer un travail supplémentaire : {description}',
+  'measures.newTitle': 'Supplément : {description}',
+  'measures.noQuantity': 'Indiquez la quantité commandée.',
+  'measures.noTaxCode':
+    'Le code TVA de cette ligne est désactivé et aucun autre n’a son taux. Ajoutez-en un d’abord.',
   'contract.title': 'Client particulier : contrôle du contrat',
   'contract.intro':
     'Pour un contrat avec un client particulier. Conseils tirés des textes de loi cités ci-dessous, non vérifiés par un juriste. Rien ici ne bloque le devis ni une facture.',
@@ -1482,6 +1494,20 @@ export const pagesFr: PageMessages = {
   'handover.gone': 'Ne figure plus dans le dossier. Avant : {before}',
   'handover.changed': 'Avant : {before}. Maintenant : {now}',
   'handover.none': 'Rien d’enregistré.',
+  'handover.bundle': 'Tout en un seul téléchargement',
+  'handover.bundleHint':
+    'Un fichier ZIP avec le dossier, une liste de ses fichiers et ce que vous cochez ici. Des personnes peuvent apparaître sur les photos et une signature contient un nom : vérifiez-les avant de transmettre le fichier.',
+  'handover.bundleWith': 'À mettre dans le fichier',
+  'customerHandover.bundleHint':
+    'Ou tout dans un seul fichier ZIP, avec les documents que vous pouvez ouvrir : {count}.',
+  'bundle.download': 'Télécharger en un seul fichier (ZIP)',
+  'bundle.working': 'Lecture du fichier {done} sur {total}…',
+  'bundle.done': '{name} est enregistré. Fichiers inclus, outre les listes : {count}.',
+  'bundle.missing': '{count} fichiers ne sont plus dans Flie. files.csv les nomme aussi :',
+  'bundle.tooLarge':
+    'Les fichiers dépassent ensemble {max} Mo, plus que ce que cet appareil met dans un fichier.',
+  'bundle.offline': 'Rien n’a été enregistré : pas de connexion. Réessayez une fois en ligne.',
+  'bundle.failed': 'Rien n’a été enregistré, car un fichier n’a pas pu être lu. Réessayez.',
   'handover.notHeld':
     'Absents de Flie : le dossier d’intervention ultérieure du coordinateur, les plans que personne n’a ajoutés ci-dessus et tout ce qui n’a pas de fichier ici. Ajoutez-les vous-même.',
   'handover.open': 'Ouvrir le dossier de réception',
@@ -4376,6 +4402,8 @@ export const pagesFr: PageMessages = {
   'fire.sheet.language.nl': 'Néerlandais',
   'fire.sheet.language.fr': 'Français',
   'fire.sheet.language.en': 'Anglais',
+  'fire.sheet.letter':
+    'Avec une lettre d’accompagnement qui demande au client de remplir sa partie',
   'fire.sheet.print': 'Imprimer',
   'fire.error.stale':
     'Quelqu’un d’autre a enregistré avant vous. Voici sa version ; refaites votre modification.',
@@ -7033,7 +7061,7 @@ export const pagesFr: PageMessages = {
   'privacyPapers.linkHint':
     'Projets de registre des traitements et de déclarations de confidentialité, selon vos paramètres',
   'privacyPapers.intro':
-    'Flie prépare un projet de registre des traitements et deux déclarations de confidentialité à partir de ce que cette installation conserve. Vous complétez, vérifiez, approuvez et distribuez vous-même.',
+    'Flie prépare un projet de registre des traitements et des déclarations de confidentialité pour les travailleurs, les clients et d’autres personnes à partir de ce que cette installation conserve. Vous complétez, vérifiez, approuvez et distribuez vous-même.',
   'privacyPapers.changed': 'Paramètres modifiés depuis votre projet',
   'privacyPapers.change': '{name} : de {before} à {after}',
   'privacyPapers.changeOther': 'Un autre paramètre',
@@ -7049,6 +7077,8 @@ export const pagesFr: PageMessages = {
   'privacyPapers.transfers': 'Transferts hors de l’Espace économique européen, avec les garanties',
   'privacyPapers.duty':
     'Si les travailleurs doivent donner leurs données, et ce qui se passe sinon',
+  'privacyPapers.customerDuty':
+    'Si les clients doivent donner leurs données, et ce qui se passe sinon',
   'privacyPapers.measures': 'Vos propres mesures de sécurité',
   'privacyPapers.bases': 'Base juridique par type de données',
   'privacyPapers.basesHint': 'Demandez à votre conseiller. Flie n’en propose aucune.',
@@ -7059,6 +7089,7 @@ export const pagesFr: PageMessages = {
   'privacyPapers.paper.record': 'Registre des traitements',
   'privacyPapers.paper.workers': 'Déclaration pour vos propres travailleurs',
   'privacyPapers.paper.others': 'Déclaration pour les personnes dont les données viennent d’autres',
+  'privacyPapers.paper.customers': 'Déclaration pour vos clients',
   'privacyPapers.language': 'Langue du document',
   'privacyPapers.language.nl': 'Néerlandais',
   'privacyPapers.language.fr': 'Français',
@@ -9822,7 +9853,7 @@ export const pagesFr: PageMessages = {
     'Ouvrez le fichier d’extraits de votre banque et voyez à quelle facture correspond chaque paiement.',
   'bankFile.choose': 'Fichier d’extraits de votre banque',
   'bankFile.chooseHint':
-    'Un fichier CODA ou camt.053 (XML). Votre banque en ligne peut le créer, ou demandez-le à votre banque.',
+    'Un fichier CODA ou un fichier camt.053 (XML). Votre banque en ligne peut en créer un, ou demandez-le à votre banque. Un fichier CSV convient aussi, si vous vérifiez les colonnes.',
   'bankFile.private':
     'Le fichier reste sur cet appareil et disparaît quand vous quittez la page. Flie ne montre et ne conserve aucun numéro de compte. Seul un paiement que vous notez est conservé, avec son jour et son montant.',
   'bankFile.payments': 'Argent reçu',
@@ -9847,11 +9878,33 @@ export const pagesFr: PageMessages = {
   'bankFile.typed': 'Quelqu’un a peut-être déjà saisi ce paiement : voir {number}.',
   'bankFile.reused': 'Quelqu’un a noté ce paiement entre-temps. La liste est de nouveau à jour.',
   'bankFile.problem.not-a-statement':
-    'Ce n’est pas un fichier CODA ou camt.053. Demandez l’un des deux à votre banque.',
+    'Ce n’est pas un fichier CODA, camt.053 ou CSV avec des noms de colonnes. Demandez l’un d’eux à votre banque.',
   'bankFile.problem.damaged':
     'Le fichier est incomplet ou ses totaux sont faux. Téléchargez-le à nouveau auprès de votre banque.',
   'bankFile.problem.not-euro': 'Le compte de ce fichier n’est pas en euros.',
   'bankFile.problem.too-large': 'Le fichier dépasse 10 Mo. Téléchargez une période plus courte.',
+  'bankCsv.title': 'Quelle colonne contient quoi ?',
+  'bankCsv.hint':
+    'Chaque banque fait son fichier CSV à sa manière. Flie a choisi les colonnes d’après leur nom. Vérifiez-les avec les paiements ci-dessous.',
+  'bankCsv.column.day': 'Jour',
+  'bankCsv.column.amount': 'Montant reçu',
+  'bankCsv.column.payer': 'Nom du payeur',
+  'bankCsv.column.text': 'Communication',
+  'bankCsv.column.moreText': 'Deuxième communication',
+  'bankCsv.column.currency': 'Devise',
+  'bankCsv.column.status': 'Statut',
+  'bankCsv.noColumn': 'Pas dans le fichier',
+  'bankCsv.nameless': 'Colonne {number}',
+  'bankCsv.preview': 'Paiements reçus avec ces colonnes : {count}. Les premiers :',
+  'bankCsv.unsigned':
+    'Cette colonne n’a aucun montant négatif. Si elle contient aussi de l’argent sorti, ne continuez pas : choisissez la colonne avec uniquement l’argent reçu, ou utilisez un fichier CODA ou camt.053.',
+  'bankCsv.noCurrency': 'Sans colonne pour la devise, Flie lit chaque montant en euros.',
+  'bankCsv.confirm': 'Les colonnes sont correctes',
+  'bankCsv.problem.columns': 'Choisissez les colonnes avec le jour et le montant.',
+  'bankCsv.problem.csv-day':
+    'Flie ne peut pas lire « {value} » comme un jour. Choisissez une autre colonne.',
+  'bankCsv.problem.csv-amount':
+    'Flie ne sait pas quel montant est « {value} ». Choisissez une autre colonne, ou utilisez un fichier CODA ou camt.053.',
   'paymentFile.title': 'Fichier de paiement pour la banque',
   'paymentFile.hint':
     'Cochez les factures à payer et créez un seul fichier avec tous les virements.',

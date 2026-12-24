@@ -1904,9 +1904,28 @@ export interface ExtraAnswer {
   readonly reference: string | null;
 }
 export interface QuotationExtraPage {
-  readonly extra: { readonly customerId: string | null; readonly version: number } | null;
+  readonly extra: {
+    readonly customerId: string | null;
+    readonly measureLineId: string | null;
+    readonly version: number;
+  } | null;
   readonly customers: readonly { readonly id: string; readonly displayName: string }[];
   readonly answers: readonly ExtraAnswer[];
+  /** The prevention measure this extra orders more of (BC59, ADR 0196). */
+  readonly measure: {
+    readonly lineId: string;
+    readonly description: string;
+    readonly quotationId: string;
+    readonly title: string;
+  } | null;
+  /** The extras that order more of this quotation's measures, as their newest version is. */
+  readonly ordered: readonly {
+    readonly lineId: string;
+    readonly quotationId: string;
+    readonly title: string;
+    readonly state: 'draft' | 'in-review' | 'accepted' | 'rejected';
+    readonly netCents: number;
+  }[];
 }
 /** The same work as the customer reads it: never what it costs the company. */
 export interface CustomerExtra {

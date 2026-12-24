@@ -171,6 +171,11 @@ test('the office shares the handover file, the customer confirms it, and it can 
   const made = await prepare(admin, tag);
   await admin.goto(`/projects/${made.projectId}/handover`);
   const sharing = admin.getByRole('region', { name: 'Share with the customer' });
+  // One ZIP with the dossier and its files, built on the device (ADR 0195).
+  const saved = admin.waitForEvent('download');
+  await admin.getByRole('button', { name: 'Download as one file (ZIP)' }).click();
+  expect((await saved).suggestedFilename()).toMatch(/^flie-handover-[\d-]{10}\.zip$/);
+  await expect(admin.getByText('Files in it, besides the lists: 0.')).toBeVisible();
   await expect(sharing.getByLabel('Snags')).not.toBeChecked();
   await sharing.getByRole('button', { name: 'Share this version' }).click();
   await expect(sharing.getByRole('status')).toContainText('Flie sends no message');

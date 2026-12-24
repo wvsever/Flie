@@ -1132,6 +1132,18 @@ export const pagesNl: PageMessages = {
   'quotes.plan.coordinatorFailed':
     'Het bedrijf van de coördinator kon niet van de werven gelezen worden. Laad de pagina opnieuw voor u afdrukt.',
   'quotes.plan.print': 'Beide stukken afdrukken',
+  'extras.measure': 'Bestelt meer van de preventiemaatregel “{description}” in',
+  'measures.title': 'Later bestelde preventiemaatregelen',
+  'measures.intro':
+    'Bestelt de klant meer van een aangeduide maatregel, start dan hier het meerwerk. Het wordt een aparte offerte aan de prijs van de lijn, die de klant kan goedkeuren. De aanvaarde versie verandert niet.',
+  'measures.quoted': 'In deze versie: {amount} zonder btw',
+  'measures.quantity': 'Later besteld ({unit})',
+  'measures.start': 'Meerwerk starten',
+  'measures.startNamed': 'Meerwerk starten: {description}',
+  'measures.newTitle': 'Meerwerk: {description}',
+  'measures.noQuantity': 'Vul in hoeveel er besteld is.',
+  'measures.noTaxCode':
+    'De btw-code van deze lijn is uitgeschakeld en geen andere heeft hetzelfde tarief. Voeg er eerst een toe.',
   'contract.title': 'Particuliere klant: contractcontrole',
   'contract.intro':
     'Voor een contract met een particuliere klant. Advies op basis van de wetteksten hieronder, niet nagekeken door een jurist. Niets hier houdt de offerte of een factuur tegen.',
@@ -1462,6 +1474,21 @@ export const pagesNl: PageMessages = {
   'handover.gone': 'Niet meer in het dossier. Voordien: {before}',
   'handover.changed': 'Voordien: {before}. Nu: {now}',
   'handover.none': 'Niets vastgelegd.',
+  'handover.bundle': 'Alles in één download',
+  'handover.bundleHint':
+    'Eén ZIP-bestand met het dossier, een lijst van de bestanden en wat u hier aanvinkt. Op foto’s kunnen mensen staan en een handtekening bevat een naam, dus kijk ze na voor u het bestand doorgeeft.',
+  'handover.bundleWith': 'In het bestand zetten',
+  'customerHandover.bundleHint':
+    'Of alles in één ZIP-bestand, met de documenten die u kunt openen: {count}.',
+  'bundle.download': 'Downloaden als één bestand (ZIP)',
+  'bundle.working': 'Bestand {done} van {total} lezen…',
+  'bundle.done': '{name} is opgeslagen. Bestanden erin, naast de lijsten: {count}.',
+  'bundle.missing': '{count} bestanden staan niet meer in Flie. files.csv noemt ze ook:',
+  'bundle.tooLarge':
+    'De bestanden zijn samen groter dan {max} MB, meer dan dit toestel in één bestand zet.',
+  'bundle.offline': 'Er is niets opgeslagen: geen verbinding. Probeer opnieuw als u online bent.',
+  'bundle.failed':
+    'Er is niets opgeslagen, omdat een bestand niet gelezen kon worden. Probeer opnieuw.',
   'handover.notHeld':
     'Niet in Flie: het postinterventiedossier van de coördinator, plannen die niemand hierboven toevoegde en alles waarvan hier geen bestand is. Voeg die zelf toe.',
   'handover.open': 'Opleverdossier openen',
@@ -4333,6 +4360,7 @@ export const pagesNl: PageMessages = {
   'fire.sheet.language.nl': 'Nederlands',
   'fire.sheet.language.fr': 'Frans',
   'fire.sheet.language.en': 'Engels',
+  'fire.sheet.letter': 'Met een begeleidende brief die de klant vraagt om zijn deel in te vullen',
   'fire.sheet.print': 'Afdrukken',
   'fire.error.stale':
     'Iemand anders heeft dit eerst opgeslagen. Dit is wat die persoon opsloeg; doe uw wijziging opnieuw.',
@@ -6972,7 +7000,7 @@ export const pagesNl: PageMessages = {
   'privacyPapers.linkHint':
     'Ontwerpen van uw verwerkingsregister en privacyverklaringen, uit uw instellingen',
   'privacyPapers.intro':
-    'Flie maakt een ontwerp van uw verwerkingsregister en twee privacyverklaringen uit wat deze installatie bewaart. U vult aan, kijkt na, keurt goed en deelt ze zelf uit.',
+    'Flie maakt een ontwerp van uw verwerkingsregister en privacyverklaringen voor werknemers, klanten en anderen uit wat deze installatie bewaart. U vult aan, kijkt na, keurt goed en deelt ze zelf uit.',
   'privacyPapers.changed': 'Instellingen gewijzigd sinds uw ontwerp',
   'privacyPapers.change': '{name}: van {before} naar {after}',
   'privacyPapers.changeOther': 'Een andere instelling',
@@ -6988,6 +7016,8 @@ export const pagesNl: PageMessages = {
   'privacyPapers.transfers': 'Doorgifte buiten de Europese Economische Ruimte, met de waarborgen',
   'privacyPapers.duty':
     'Of werknemers hun gegevens moeten geven, en wat er gebeurt als ze dat niet doen',
+  'privacyPapers.customerDuty':
+    'Of klanten hun gegevens moeten geven, en wat er gebeurt als ze dat niet doen',
   'privacyPapers.measures': 'Uw eigen beveiligingsmaatregelen',
   'privacyPapers.bases': 'Rechtsgrond per soort gegevens',
   'privacyPapers.basesHint': 'Vraag het aan uw adviseur. Flie stelt er geen voor.',
@@ -6998,6 +7028,7 @@ export const pagesNl: PageMessages = {
   'privacyPapers.paper.record': 'Verwerkingsregister',
   'privacyPapers.paper.workers': 'Verklaring voor uw eigen werknemers',
   'privacyPapers.paper.others': 'Verklaring voor mensen van wie de gegevens via anderen kwamen',
+  'privacyPapers.paper.customers': 'Verklaring voor uw klanten',
   'privacyPapers.language': 'Taal van het document',
   'privacyPapers.language.nl': 'Nederlands',
   'privacyPapers.language.fr': 'Frans',
@@ -9732,7 +9763,7 @@ export const pagesNl: PageMessages = {
     'Open het afschriftbestand van je bank en zie voor welke factuur elke betaling is.',
   'bankFile.choose': 'Afschriftbestand van je bank',
   'bankFile.chooseHint':
-    'Een CODA-bestand of een camt.053-bestand (XML). Je maakt het in je online bankieren, of vraag het je bank.',
+    'Een CODA-bestand of een camt.053-bestand (XML). Je maakt het in je online bankieren, of vraag het je bank. Een CSV-bestand kan ook, als je de kolommen controleert.',
   'bankFile.private':
     'Het bestand blijft op dit toestel en is weg als je de pagina verlaat. Flie toont geen rekeningnummers en bewaart er geen. Alleen een betaling die je noteert wordt bewaard, met dag en bedrag.',
   'bankFile.payments': 'Geld dat binnenkwam',
@@ -9757,11 +9788,32 @@ export const pagesNl: PageMessages = {
   'bankFile.typed': 'Misschien typte iemand deze betaling al in: zie {number}.',
   'bankFile.reused': 'Iemand noteerde deze betaling intussen. De lijst is weer bijgewerkt.',
   'bankFile.problem.not-a-statement':
-    'Dit is geen CODA- of camt.053-bestand. Vraag je bank om een van deze twee.',
+    'Dit is geen CODA-, camt.053- of CSV-bestand met kolomnamen. Vraag je bank om een van deze.',
   'bankFile.problem.damaged':
     'Het bestand is niet volledig of de totalen kloppen niet. Download het opnieuw bij je bank.',
   'bankFile.problem.not-euro': 'De rekening in dit bestand is niet in euro.',
   'bankFile.problem.too-large': 'Het bestand is groter dan 10 MB. Download een kortere periode.',
+  'bankCsv.title': 'Welke kolom is wat?',
+  'bankCsv.hint':
+    'Elke bank maakt haar CSV-bestand op haar eigen manier. Flie koos kolommen op basis van hun naam. Controleer ze met de betalingen hieronder.',
+  'bankCsv.column.day': 'Dag',
+  'bankCsv.column.amount': 'Ontvangen bedrag',
+  'bankCsv.column.payer': 'Naam van de betaler',
+  'bankCsv.column.text': 'Mededeling',
+  'bankCsv.column.moreText': 'Tweede mededeling',
+  'bankCsv.column.currency': 'Munt',
+  'bankCsv.column.status': 'Status',
+  'bankCsv.noColumn': 'Niet in het bestand',
+  'bankCsv.nameless': 'Kolom {number}',
+  'bankCsv.preview': 'Ontvangen betalingen met deze kolommen: {count}. De eerste:',
+  'bankCsv.unsigned':
+    'Deze kolom heeft geen negatieve bedragen. Staat er ook geld in dat buitenging, ga dan niet verder: kies de kolom met alleen ontvangen geld, of gebruik een CODA- of camt.053-bestand.',
+  'bankCsv.noCurrency': 'Zonder kolom met de munt leest Flie elk bedrag als euro.',
+  'bankCsv.confirm': 'De kolommen kloppen',
+  'bankCsv.problem.columns': 'Kies de kolommen met de dag en het bedrag.',
+  'bankCsv.problem.csv-day': 'Flie kan “{value}” niet als dag lezen. Kies een andere kolom.',
+  'bankCsv.problem.csv-amount':
+    'Flie weet niet welk bedrag “{value}” is. Kies een andere kolom, of gebruik een CODA- of camt.053-bestand.',
   'paymentFile.title': 'Betaalbestand voor de bank',
   'paymentFile.hint':
     'Vink de facturen aan die je wilt betalen en maak één bestand met alle overschrijvingen.',

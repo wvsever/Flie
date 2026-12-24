@@ -1121,6 +1121,18 @@ export const pagesEn = {
   'quotes.plan.coordinatorFailed':
     "The coordinator's company could not be read from the sites. Reload the page before printing.",
   'quotes.plan.print': 'Print both papers',
+  'extras.measure': 'Orders more of the prevention measure “{description}” in',
+  'measures.title': 'Prevention measures ordered later',
+  'measures.intro':
+    'When the customer orders more of a marked measure, start extra work here. It becomes a quotation of its own at the price of the line, for the customer to approve. The accepted version does not change.',
+  'measures.quoted': 'In this version: {amount} before tax',
+  'measures.quantity': 'Ordered later ({unit})',
+  'measures.start': 'Start extra work',
+  'measures.startNamed': 'Start extra work: {description}',
+  'measures.newTitle': 'Extra: {description}',
+  'measures.noQuantity': 'Type how much was ordered.',
+  'measures.noTaxCode':
+    'The tax code of this line is switched off and no other one has its rate. Add one first.',
   'contract.title': 'Private customer: contract checks',
   'contract.intro':
     'For a contract with a private customer. Advice from the law texts named below, not checked by a lawyer. Nothing here stops the quotation or an invoice.',
@@ -1439,6 +1451,20 @@ export const pagesEn = {
   'handover.gone': 'No longer in the dossier. Before: {before}',
   'handover.changed': 'Before: {before}. Now: {now}',
   'handover.none': 'Nothing recorded.',
+  'handover.bundle': 'Everything in one download',
+  'handover.bundleHint':
+    'One ZIP file with the dossier, a list of its files and what you tick here. Photos can show people, and signatures hold a name, so check them before you pass the file on.',
+  'handover.bundleWith': 'Put in the file',
+  'customerHandover.bundleHint':
+    'Or everything in one ZIP file, with the documents you can open: {count}.',
+  'bundle.download': 'Download as one file (ZIP)',
+  'bundle.working': 'Reading file {done} of {total}…',
+  'bundle.done': 'Saved {name}. Files in it, besides the lists: {count}.',
+  'bundle.missing': '{count} files are no longer in Flie. files.csv names them too:',
+  'bundle.tooLarge':
+    'The files are larger than {max} MB together, more than this device puts in one file.',
+  'bundle.offline': 'Nothing was saved: no connection. Try again when you are online.',
+  'bundle.failed': 'Nothing was saved, because a file could not be read. Try again.',
   'handover.notHeld':
     'Not held in Flie: the coordinator’s post-intervention file, plans nobody added above, and whatever has no file here. Add those yourself.',
   'handover.open': 'Open the handover dossier',
@@ -4253,6 +4279,7 @@ export const pagesEn = {
   'fire.sheet.language.nl': 'Dutch',
   'fire.sheet.language.fr': 'French',
   'fire.sheet.language.en': 'English',
+  'fire.sheet.letter': 'With a covering letter that asks the customer to fill in their part',
   'fire.sheet.print': 'Print',
   'fire.error.stale':
     'Someone else saved this first. This is what they saved; make your change again.',
@@ -6839,7 +6866,7 @@ export const pagesEn = {
   'privacyPapers.linkHint':
     'Drafts of your processing record and privacy notices, from your settings',
   'privacyPapers.intro':
-    'Flie drafts your processing record and two privacy notices from what this installation keeps. You complete, check and approve them, and hand them out yourself.',
+    'Flie drafts your processing record and privacy notices for workers, customers and others from what this installation keeps. You complete, check and approve them, and hand them out yourself.',
   'privacyPapers.changed': 'Settings changed since your draft',
   'privacyPapers.change': '{name}: from {before} to {after}',
   'privacyPapers.changeOther': 'Another setting',
@@ -6854,6 +6881,8 @@ export const pagesEn = {
   'privacyPapers.officer': 'Data protection officer, or that you have none',
   'privacyPapers.transfers': 'Transfers outside the European Economic Area, with the safeguards',
   'privacyPapers.duty': 'Whether workers must give their data, and what happens if they do not',
+  'privacyPapers.customerDuty':
+    'Whether customers must give their data, and what happens if they do not',
   'privacyPapers.measures': 'Your own security measures',
   'privacyPapers.bases': 'Legal basis per kind of record',
   'privacyPapers.basesHint': 'Ask your adviser. Flie suggests none.',
@@ -6864,6 +6893,7 @@ export const pagesEn = {
   'privacyPapers.paper.record': 'Processing record',
   'privacyPapers.paper.workers': 'Notice for your own workers',
   'privacyPapers.paper.others': 'Notice for people whose data came from others',
+  'privacyPapers.paper.customers': 'Notice for your customers',
   'privacyPapers.language': 'Language of the paper',
   'privacyPapers.language.nl': 'Dutch',
   'privacyPapers.language.fr': 'French',
@@ -9561,7 +9591,7 @@ export const pagesEn = {
     'Open the statement file of your bank and see which invoice each payment is for.',
   'bankFile.choose': 'Statement file of your bank',
   'bankFile.chooseHint':
-    'A CODA file or a camt.053 file (XML). Your online banking can make one, or ask your bank.',
+    'A CODA file or a camt.053 file (XML). Your online banking can make one, or ask your bank. A CSV file works too, once you check its columns.',
   'bankFile.private':
     'The file stays on this device and is gone when you leave the page. Flie shows no account numbers and keeps none. Only a payment you record is stored, with its day and amount.',
   'bankFile.payments': 'Money that came in',
@@ -9586,11 +9616,32 @@ export const pagesEn = {
   'bankFile.typed': 'Somebody may have typed this payment already: see {number}.',
   'bankFile.reused': 'Somebody recorded this payment meanwhile. The list is up to date again.',
   'bankFile.problem.not-a-statement':
-    'This is not a CODA or camt.053 file. Ask your bank for one of these.',
+    'This is not a CODA, camt.053 or CSV file with column names. Ask your bank for one of these.',
   'bankFile.problem.damaged':
     'The file is not complete or its totals are wrong. Download it again from your bank.',
   'bankFile.problem.not-euro': 'The account in this file is not in euro.',
   'bankFile.problem.too-large': 'The file is larger than 10 MB. Download a shorter period.',
+  'bankCsv.title': 'Which column is what?',
+  'bankCsv.hint':
+    'Every bank makes its CSV file in its own way. Flie chose columns by their names. Check them with the payments below.',
+  'bankCsv.column.day': 'Day',
+  'bankCsv.column.amount': 'Amount that came in',
+  'bankCsv.column.payer': 'Name of the payer',
+  'bankCsv.column.text': 'Message',
+  'bankCsv.column.moreText': 'Second message',
+  'bankCsv.column.currency': 'Currency',
+  'bankCsv.column.status': 'Status',
+  'bankCsv.noColumn': 'Not in the file',
+  'bankCsv.nameless': 'Column {number}',
+  'bankCsv.preview': 'Payments that came in with these columns: {count}. The first ones:',
+  'bankCsv.unsigned':
+    'This column has no negative amounts. If it also holds money that went out, do not go on: choose the column with only money that came in, or use a CODA or camt.053 file.',
+  'bankCsv.noCurrency': 'Without a currency column, Flie reads every amount as euro.',
+  'bankCsv.confirm': 'The columns are right',
+  'bankCsv.problem.columns': 'Choose the columns with the day and the amount.',
+  'bankCsv.problem.csv-day': 'Flie cannot read “{value}” as a day. Choose another column.',
+  'bankCsv.problem.csv-amount':
+    'Flie cannot tell which amount “{value}” is. Choose another column, or use a CODA or camt.053 file.',
   'paymentFile.title': 'Payment file for the bank',
   'paymentFile.hint': 'Tick the invoices you want to pay and make one file with all the transfers.',
   'paymentFile.never':

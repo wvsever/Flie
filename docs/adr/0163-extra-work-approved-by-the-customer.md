@@ -35,3 +35,7 @@ The two tables hold the customer's id only, and the reference to the paper is th
 - **A separate register of extras.** Rejected: a second price list with its own versions and its own rule against double billing.
 - **Showing extras to every customer with access.** Rejected: a tenant or a neighbour with access would see the price, and it would be unclear whose approval counts.
 - **Refusing to bill without an approval.** Rejected: turning a legal rule into a block needs the owner.
+
+## Amendment: a prevention measure (24 December 2026)
+
+An extra can name the prevention measure it orders more of ([ADR 0196](0196-later-orders-of-a-prevention-measure.md)).

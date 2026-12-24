@@ -38,6 +38,25 @@ export interface SheetText {
   readonly signature: string;
   readonly otherContractors: string;
   readonly source: string;
+  readonly letter: LetterText;
+}
+
+/** The covering letter that goes with the sheet. `{…}` marks what the page fills in. */
+export interface LetterText {
+  readonly addressee: string;
+  readonly date: string;
+  readonly subject: string;
+  readonly greeting: string;
+  /** What is enclosed: works, place and day. */
+  readonly planned: string;
+  readonly askInformation: string;
+  readonly askPermission: string;
+  /** Why, when the customer employs people there or may do. */
+  readonly law: string;
+  readonly lawPermission: string;
+  readonly otherContractors: string;
+  readonly returnTo: string;
+  readonly closing: string;
 }
 
 export const SHEET_TEXT: Readonly<Record<SheetLanguage, SheetText>> = {
@@ -81,6 +100,26 @@ export const SHEET_TEXT: Readonly<Record<SheetLanguage, SheetText>> = {
       'Er werken ook andere aannemers op dit project: misschien gelden de regels voor bouwplaatsen in plaats van deze. Vraag het aan uw preventieadviseur.',
     source:
       'Codex over het welzijn op het werk, art. III.3-27 en III.3-28; wet van 4 augustus 1996, art. 10, § 1. De Codex legt geen geldigheidsduur of toezichttijd vast.',
+    letter: {
+      addressee: 'Aan',
+      date: 'Datum',
+      subject: 'Betreft: veiligheidsinformatie over de werken “{work}”',
+      greeting: 'Geachte mevrouw, geachte heer,',
+      planned:
+        'Op {day} voeren wij werken uit in uw bedrijf: {work}, {place}. Bij deze brief vindt u een blad met de risico’s die onze werken meebrengen en de maatregelen die wij nemen.',
+      askInformation:
+        'Wilt u deel 2 van het blad invullen? Zo weten onze mensen vóór de start welke risico’s er bij u zijn en wat ze bij brand of alarm moeten doen.',
+      askPermission:
+        'Bij deze werken kan brand ontstaan. Wilt u ook deel 3 invullen en ondertekenen als u de werken toestaat? Wij beginnen er niet aan voor wij uw toestemming hebben.',
+      law: 'Stelt u daar mensen tewerk, dan vraagt de Codex over het welzijn op het werk dat u en wij deze informatie uitwisselen (art. III.3-27).',
+      lawPermission:
+        'Voor werken die een brandrisico toevoegen, vraagt de Codex dan ook uw voorafgaande toestemming (art. III.3-28).',
+      otherContractors:
+        'Er werken ook andere aannemers op dit project. Misschien gelden daarom de regels voor bouwplaatsen. Vraag het aan uw preventieadviseur.',
+      returnTo:
+        'Bezorg ons het ingevulde blad voor de werken beginnen. Voor vragen kunt u terecht bij:',
+      closing: 'Met vriendelijke groeten,',
+    },
   },
   fr: {
     fireTitle: 'Permis de feu et informations de sécurité',
@@ -122,6 +161,26 @@ export const SHEET_TEXT: Readonly<Record<SheetLanguage, SheetText>> = {
       'D’autres entrepreneurs travaillent aussi sur ce projet : les règles des chantiers s’appliquent peut-être à la place de celles-ci. Demandez-le à votre conseiller en prévention.',
     source:
       'Code du bien-être au travail, art. III.3-27 et III.3-28 ; loi du 4 août 1996, art. 10, § 1er. Le Code ne fixe ni durée de validité ni durée de surveillance.',
+    letter: {
+      addressee: 'À',
+      date: 'Date',
+      subject: 'Objet : informations de sécurité sur les travaux « {work} »',
+      greeting: 'Madame, Monsieur,',
+      planned:
+        'Le {day}, nous effectuons des travaux dans votre entreprise : {work}, {place}. Vous trouverez avec cette lettre une feuille qui reprend les risques propres à nos travaux et les mesures que nous prenons.',
+      askInformation:
+        'Pouvez-vous remplir la partie 2 de la feuille ? Nos équipes sauront ainsi, avant de commencer, quels risques existent chez vous et que faire en cas d’incendie ou d’alarme.',
+      askPermission:
+        'Ces travaux peuvent causer un incendie. Pouvez-vous aussi remplir et signer la partie 3 si vous autorisez les travaux ? Nous ne les commençons pas avant d’avoir votre autorisation.',
+      law: 'Si vous occupez du personnel à cet endroit, le Code du bien-être au travail demande que vous et nous échangions ces informations (art. III.3-27).',
+      lawPermission:
+        'Pour des travaux qui ajoutent un risque d’incendie, le Code demande alors aussi votre autorisation préalable (art. III.3-28).',
+      otherContractors:
+        'D’autres entrepreneurs travaillent aussi sur ce projet. Les règles des chantiers s’appliquent donc peut-être. Demandez-le à votre conseiller en prévention.',
+      returnTo:
+        'Merci de nous remettre la feuille remplie avant le début des travaux. Pour toute question, adressez-vous à :',
+      closing: 'Cordialement,',
+    },
   },
   en: {
     fireTitle: 'Fire permission and safety information',
@@ -163,5 +222,25 @@ export const SHEET_TEXT: Readonly<Record<SheetLanguage, SheetText>> = {
       'Other contractors work on this project too: the site rules may apply instead of these. Ask your prevention adviser.',
     source:
       'Code of well-being at work, arts. III.3-27 and III.3-28; Act of 4 August 1996, art. 10, § 1. The Code sets no period of validity and no watching time.',
+    letter: {
+      addressee: 'To',
+      date: 'Date',
+      subject: 'Subject: safety information about the works “{work}”',
+      greeting: 'Dear Sir or Madam,',
+      planned:
+        'On {day} we carry out works in your business: {work}, {place}. With this letter comes a sheet with the risks our works bring and the measures we take.',
+      askInformation:
+        'Could you fill in part 2 of the sheet? Our crew then knows before the start which risks there are at your place and what to do in case of fire or alarm.',
+      askPermission:
+        'These works can cause fire. Could you also fill in and sign part 3 if you allow the works? We do not start them before we have your permission.',
+      law: 'If you employ people there, the Code of well-being at work asks you and us to exchange this information (art. III.3-27).',
+      lawPermission:
+        'For works that add a fire risk, the Code then also asks for your permission beforehand (art. III.3-28).',
+      otherContractors:
+        'Other contractors also work on this project, so the rules for construction sites may apply. Ask your prevention adviser.',
+      returnTo:
+        'Please give us the filled-in sheet before the works begin. For questions, please contact:',
+      closing: 'Yours faithfully,',
+    },
   },
 };
