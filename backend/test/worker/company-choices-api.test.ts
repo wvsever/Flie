@@ -46,6 +46,7 @@ const DEFAULTS = {
   federalAsbestos: false,
   federalElectricalCheck: false,
   regionalBrusselsWaste: false,
+  regionalFinds: false,
   regionalEnergyPapers: false,
   chainCheck: false,
 };
@@ -220,6 +221,7 @@ describe('company choices (ADR 0045)', () => {
         federalAsbestos: 0,
         federalElectricalCheck: 0,
         regionalBrusselsWaste: 0,
+        regionalFinds: 0,
         regionalEnergyPapers: 0,
         chainCheck: 0,
       },
@@ -262,6 +264,7 @@ describe('company choices (ADR 0045)', () => {
         federalAsbestos: 0,
         federalElectricalCheck: 0,
         regionalBrusselsWaste: 0,
+        regionalFinds: 0,
         regionalEnergyPapers: 0,
         chainCheck: 0,
       },

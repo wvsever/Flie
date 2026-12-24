@@ -3740,6 +3740,45 @@ export const pagesNl: PageMessages = {
     'Bewaar de documenten in uw afvalstoffenregister op uw uitbatingszetel, minstens vijf jaar (ordonnantie, art. 45, § 3).',
   'siteWaste.source':
     'Besluit van de Brusselse regering van 1 december 2016 (Brudalex) en afvalstoffenordonnantie van 14 juni 2012, gelezen in de tekst die voor Flie is bewaard. Een selectie: uitgegraven grond en gerecycleerde granulaten hebben eigen regels, en de regels over asbestafval staan er niet in. Niet gevalideerd door een specialist.',
+  'siteFinds.jump': 'Archeologische vondsten',
+  'siteFinds.stop':
+    'Iets in de grond gevonden dat archeologisch kan zijn, zoals een oude muur, een graf, aardewerk of munten? Stop op die plek en verwittig meteen uw werfleider. Dit advies en deze voorbeelden zijn van Flie; de regels hieronder komen uit de tekst.',
+  'siteFinds.office': 'Wat het voor de werken kan betekenen',
+  'siteFinds.flanders.title': 'Archeologische vondsten (Vlaanderen)',
+  'siteFinds.flanders.leave':
+    'Laat de vondst en de grond eromheen onveranderd, bescherm ze tegen beschadiging en hou ze toegankelijk voor het Vlaamse agentschap voor onroerend erfgoed.',
+  'siteFinds.flanders.report':
+    'Wie iets vindt waarvan hij weet of redelijkerwijs moet vermoeden dat het archeologische waarde heeft, geeft dat binnen drie dagen aan bij het agentschap.',
+  'siteFinds.flanders.period':
+    'Dit geldt tot de tiende dag na de aangifte. Het agentschap kan de termijn inkorten of verlengen. Daarna vervalt de plicht om de gemelde vondst te bewaren.',
+  'siteFinds.flanders.compensation':
+    'Verlengt het agentschap de tien dagen, dan kan de zakelijkrechthouder of gebruiker van de grond een vergoeding vragen voor aangetoonde schade vanaf de 31e dag na de aangifte, maar niet als hij deze plichten niet naleefde.',
+  'siteFinds.flanders.source':
+    'Onroerenderfgoeddecreet van 12 juli 2013 en, voor de vergoeding, het besluit van de Vlaamse Regering van 16 mei 2014, gelezen in de tekst die voor Flie is bewaard. Een selectie: archeologisch onderzoek dat vóór een vergunning nodig is, staat er niet in. Niet gevalideerd door een specialist.',
+  'siteFinds.brussels.title': 'Archeologische vondsten (Brussel)',
+  'siteFinds.brussels.leave':
+    'Laat de vondst en de vindplaats zoals ze zijn, bescherm ze tegen schade en hou ze toegankelijk voor het Gewest.',
+  'siteFinds.brussels.report':
+    'Wie de vondst doet, meldt ze binnen drie dagen aan de eigenaar van de vindplaats en aan het Gewest, en ook aan de vergunninghouder als de werken onder een stedenbouwkundige vergunning of verkavelingsvergunning gebeuren.',
+  'siteFinds.brussels.period':
+    'Het Gewest heeft vanaf de melding hoogstens eenentwintig werkdagen om te onderzoeken en op te graven. Die termijn kan worden opgeschort, en de regering kan hem verlengen voor vondsten van uitzonderlijke waarde.',
+  'siteFinds.brussels.permit':
+    'Een vergunning waarvan de uitvoering de vondst geheel of gedeeltelijk dreigt te vernielen, is tijdens die termijnen opgeschort. Ze vervalt als de vindplaats wordt ingeschreven of beschermd.',
+  'siteFinds.brussels.source':
+    'Brussels Wetboek van Ruimtelijke Ordening (BWRO), gelezen in de tekst die voor Flie is bewaard. Een selectie. Niet gevalideerd door een specialist.',
+  'siteFinds.wallonia.title': 'Archeologische vondsten (Wallonië)',
+  'siteFinds.wallonia.leave':
+    'Laat de vondst en de omtrek eromheen zoals ze zijn, bescherm ze tegen schade en hou ze toegankelijk voor een bezoek van de erfgoeddienst.',
+  'siteFinds.wallonia.report':
+    'Wie de vondst doet, meldt ze binnen drie werkdagen aan de gemeente waar ze gebeurde en aan de dienst die de Waalse regering aanwees.',
+  'siteFinds.wallonia.period':
+    'Dit geldt tot en met de vijftiende dag nadat de dienst de melding ontving. De dienst kan de termijn inkorten of verlengen.',
+  'siteFinds.wallonia.permit':
+    'Bij een vondst tijdens de uitvoering van een vergunning kan de regering de vergunning hoogstens zestig dagen opschorten, dagen van slecht weer niet meegerekend, of ze intrekken.',
+  'siteFinds.wallonia.compensation':
+    'Het Gewest vergoedt bepaalde bewezen schade, bijvoorbeeld door een opgeschorte vergunning. Er is geen vergoeding als de eigenaar en de aannemer de vondst niet meldden.',
+  'siteFinds.wallonia.source':
+    'Waals Erfgoedwetboek van 28 september 2023, gelezen in de tekst die voor Flie is bewaard. Een selectie. Niet gevalideerd door een specialist.',
   'siteAsbestos.title': 'Asbest voor en tijdens de werken',
   'siteAsbestos.jump': 'Asbest',
   'siteAsbestos.scope':
@@ -5106,6 +5145,7 @@ export const pagesNl: PageMessages = {
   'choices.regional.flemishSoil': 'Vlaanderen: uitgegraven bodem',
   'choices.regional.flemishCrusher': 'Vlaanderen: puinbreker op de werf',
   'choices.regional.brusselsWaste': 'Brussel: bouwafval',
+  'choices.regional.finds': 'Elk gewest: een archeologische vondst tijdens de werken',
   'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
   'choices.regional.energyPapers': 'Energieprestatie: wat de aannemer bezorgt',
   'choices.regional.asbestos': 'België: asbest voor en tijdens de werken',

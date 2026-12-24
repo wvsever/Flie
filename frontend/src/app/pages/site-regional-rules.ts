@@ -14,6 +14,7 @@ import { SiteAsbestosCard } from './site-asbestos';
 import { SiteCrusherCard } from './site-crusher';
 import { SiteDewateringCard } from './site-dewatering';
 import { hasDustRules, SiteDustCard } from './site-dust';
+import { SiteFindsCard } from './site-finds';
 import { SiteSoilCard } from './site-soil';
 import { SiteWasteCard } from './site-waste';
 
@@ -31,6 +32,7 @@ import { SiteWasteCard } from './site-waste';
     SiteSoilCard,
     SiteCrusherCard,
     SiteWasteCard,
+    SiteFindsCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -57,6 +59,9 @@ import { SiteWasteCard } from './site-waste';
     }
     @if (shown().includes('brussels-waste')) {
       <flie-site-waste />
+    }
+    @if (shown().includes('finds') && site().region; as region) {
+      <flie-site-finds [region]="region" />
     }
   `,
 })

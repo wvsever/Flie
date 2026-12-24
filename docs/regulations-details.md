@@ -733,6 +733,8 @@ The Brussels code was not read for this entry. Proposed, not built: per site, a 
 
 **Progress:** 6 December 2026 ([analysis](legal-analysis-2026-12-05.md#waste-soil-energy-heritage-and-premiums), [legal sources](legal-sources.md)). The status line's "nothing read" is outdated for Wallonia. Read on 5 December 2026: the Walloon Heritage Code of 28 September 2023 (text to 3 July 2026). Whoever finds archaeological goods by chance tells the municipality and the designated service within three working days (art. D.73). The Flemish and Brussels texts were not read for this entry. Status: research candidate; no rule.
 
+**Progress:** 24 December 2026: the three regions' duties after an archaeological find by chance were read, Flanders and Brussels for the first time: decree of 12 July 2013, art. 5.1.4; Brussels Planning Code, art. 246; Walloon Heritage Code, arts. D.73, D.74 and D.101. They are shown as advice on a site with a recorded region when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-24-december-2026-archaeological-finds-in-each-region)). Protected monuments and areas, and the permits they need, are still not read. No engine rule, not validated by a specialist.
+
 ## REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc
 
 **Municipal noise and working-hour limits (P2)**

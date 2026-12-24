@@ -116,6 +116,34 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     expect(root().querySelector('input, button, form, select')).toBeNull();
   });
 
+  for (const [region, title, parts] of [
+    [
+      'flanders',
+      'Archaeological finds (Flanders)',
+      ['within three days', 'until the tenth day', '(art. 5.1.4)', 'from the 31st day'],
+    ],
+    [
+      'brussels',
+      'Archaeological finds (Brussels)',
+      ['to the owner of the site and to the Region', 'twenty-one working days', '(art. 246, § 3)'],
+    ],
+    [
+      'wallonia',
+      'Archaeological finds (Wallonia)',
+      ['within three working days to the municipality', 'fifteenth day', 'at most sixty days'],
+    ],
+  ] as const) {
+    it(`shows what ${region} asks after an archaeological find`, async () => {
+      render(region);
+      http.expectOne(URL).flush({ rules: ['finds'] });
+      await settle(fixture);
+      expect(headings()).toEqual([title]);
+      for (const part of [...parts, 'Stop at that spot', 'Not validated by a specialist'])
+        expect(root().textContent).toContain(part);
+      expect(root().querySelector('input, button, form, select')).toBeNull();
+    });
+  }
+
   it('shows the asbestos rules without a region, and nothing on a site abroad', async () => {
     render(null);
     http.expectOne(URL).flush({ rules: ['asbestos'] });

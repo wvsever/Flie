@@ -323,6 +323,9 @@ export class SiteDetail implements OnInit {
       ...(this.regionalRules().includes('brussels-waste')
         ? [{ id: 'site-waste-heading', label: 'siteWaste.jump' as const }]
         : []),
+      ...(this.regionalRules().includes('finds')
+        ? [{ id: 'site-finds-heading', label: 'siteFinds.jump' as const }]
+        : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },
       { id: `snags-heading-${site.id}`, label: 'snags.title' },

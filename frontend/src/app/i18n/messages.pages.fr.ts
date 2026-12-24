@@ -3776,6 +3776,45 @@ export const pagesFr: PageMessages = {
     'Conservez les documents dans votre registre de déchets à votre siège d’exploitation, au moins cinq ans (ordonnance, art. 45, § 3).',
   'siteWaste.source':
     'Arrêté du gouvernement bruxellois du 1er décembre 2016 (Brudalex) et ordonnance déchets du 14 juin 2012, lus dans le texte néerlandais conservé pour Flie. Une sélection : les terres excavées et les granulats recyclés ont leurs propres règles, et les règles sur les déchets d’amiante n’y figurent pas. Non validé par un spécialiste.',
+  'siteFinds.jump': 'Découvertes archéologiques',
+  'siteFinds.stop':
+    'Vous avez trouvé dans le sol quelque chose qui peut être archéologique, comme un vieux mur, une tombe, de la poterie ou des monnaies ? Arrêtez à cet endroit et prévenez tout de suite votre chef de chantier. Ce conseil et ces exemples viennent de Flie ; les lignes ci-dessous viennent du texte.',
+  'siteFinds.office': 'Ce que cela peut signifier pour les travaux',
+  'siteFinds.flanders.title': 'Découvertes archéologiques (Flandre)',
+  'siteFinds.flanders.leave':
+    'Laissez la découverte et le sol qui l’entoure inchangés, protégez-les des dégâts et gardez-les accessibles pour l’agence flamande du patrimoine immobilier.',
+  'siteFinds.flanders.report':
+    'Celui qui trouve quelque chose dont il sait ou doit raisonnablement supposer qu’il a une valeur archéologique le déclare à l’agence dans les trois jours.',
+  'siteFinds.flanders.period':
+    'Cela vaut jusqu’au dixième jour après la déclaration. L’agence peut raccourcir ou prolonger ce délai. Ensuite, l’obligation de préserver la découverte déclarée prend fin.',
+  'siteFinds.flanders.compensation':
+    'Si l’agence prolonge les dix jours, le titulaire d’un droit réel ou l’utilisateur du terrain peut demander une indemnité pour le dommage prouvé à partir du 31e jour après la déclaration, sauf s’il n’a pas respecté ces obligations.',
+  'siteFinds.flanders.source':
+    'Décret flamand du 12 juillet 2013 sur le patrimoine immobilier et, pour l’indemnité, arrêté du Gouvernement flamand du 16 mai 2014, lus dans le texte néerlandais conservé pour Flie. Une sélection : les recherches archéologiques exigées avant un permis n’y figurent pas. Non validé par un spécialiste.',
+  'siteFinds.brussels.title': 'Découvertes archéologiques (Bruxelles)',
+  'siteFinds.brussels.leave':
+    'Laissez la découverte et son emplacement en l’état, protégez-les des dégâts et gardez-les accessibles pour la Région.',
+  'siteFinds.brussels.report':
+    'L’auteur de la découverte la déclare dans les trois jours au propriétaire du site et à la Région, et aussi au titulaire du permis si les travaux sont exécutés sous un permis d’urbanisme ou de lotir.',
+  'siteFinds.brussels.period':
+    'La Région dispose d’au plus vingt et un jours ouvrables à partir de la déclaration pour examiner et fouiller. Ce délai peut être suspendu, et le gouvernement peut le prolonger pour des découvertes de valeur exceptionnelle.',
+  'siteFinds.brussels.permit':
+    'Un permis dont l’exécution risque de détruire tout ou partie de la découverte est suspendu pendant ces délais. Il est périmé si le site est inscrit ou classé.',
+  'siteFinds.brussels.source':
+    'Code bruxellois de l’aménagement du territoire (CoBAT), lu dans le texte néerlandais conservé pour Flie. Une sélection. Non validé par un spécialiste.',
+  'siteFinds.wallonia.title': 'Découvertes archéologiques (Wallonie)',
+  'siteFinds.wallonia.leave':
+    'Laissez la découverte et le périmètre qui l’entoure en l’état, protégez-les des dégâts et gardez-les accessibles pour une visite du service du patrimoine.',
+  'siteFinds.wallonia.report':
+    'L’auteur de la découverte la déclare dans les trois jours ouvrables à la commune où elle a eu lieu et au service désigné par le Gouvernement wallon.',
+  'siteFinds.wallonia.period':
+    'Cela vaut jusqu’au quinzième jour après la réception de la déclaration par le service. Le service peut raccourcir ou renouveler ce délai.',
+  'siteFinds.wallonia.permit':
+    'Pour une découverte pendant la mise en œuvre d’un permis, le Gouvernement peut suspendre le permis pour soixante jours au plus, jours d’intempérie non comptés, ou le retirer.',
+  'siteFinds.wallonia.compensation':
+    'La Région indemnise certains dommages prouvés, par exemple dus à un permis suspendu. Aucune indemnité n’est due si le propriétaire et l’entrepreneur n’ont pas déclaré la découverte.',
+  'siteFinds.wallonia.source':
+    'Code wallon du Patrimoine du 28 septembre 2023, lu dans le texte conservé pour Flie. Une sélection. Non validé par un spécialiste.',
   'siteAsbestos.title': 'Amiante avant et pendant les travaux',
   'siteAsbestos.jump': 'Amiante',
   'siteAsbestos.scope':
@@ -5148,6 +5187,7 @@ export const pagesFr: PageMessages = {
   'choices.regional.flemishSoil': 'Flandre : terres excavées',
   'choices.regional.flemishCrusher': 'Flandre : concasseur sur chantier',
   'choices.regional.brusselsWaste': 'Bruxelles : déchets de construction',
+  'choices.regional.finds': 'Chaque région : une découverte archéologique pendant les travaux',
   'choices.regional.gasProof':
     'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
   'choices.regional.energyPapers': 'Performance énergétique : ce que l’entrepreneur transmet',

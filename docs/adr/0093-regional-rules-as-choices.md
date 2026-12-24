@@ -89,3 +89,15 @@ Read in Brudalex (`brussels-brudalex-2016`), arts. 1.4 to 1.7, 3.1.1, 3.5.15 and
 - **What the card leaves open.** The sixteen streams of art. 3.7.1, § 1, which bind sites with an environmental permit or notification, are not listed; the extra fields for hazardous waste are only mentioned; asbestos waste, soil and recycled aggregates are outside it. Flie weighs nothing and keeps no register.
 
 This replaces "Not built: the Brussels waste transport document" above as far as the advice goes; Flie still makes no such document.
+
+## Amendment, 24 December 2026: archaeological finds in each region
+
+Status: accepted by the agent on 24 December 2026 on the same terms: one more rule with its own choice, off until the administrator switches it on (`regional_finds`, migration 0152). Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+Read in the saved texts: the Flemish Immovable Heritage Decree of 12 July 2013 (`flemish-heritage-decree-2013`), art. 5.1.4, with art. 5.1.1 of its implementing decree of 16 May 2014 (`flemish-heritage-government-decree-2014`); the Brussels Planning Code (`brussels-planning-code-cobat-2004`), art. 246; and the Walloon Heritage Code (`walloon-heritage-code-2023`), arts. D.73, D.74 and D.101.
+
+- **One choice, three texts.** Every region has its own duty, so one choice shows each site the text of its own region. A site without a recorded region shows none, unlike a federal rule.
+- **The terms differ and are shown as written:** three days in Flanders and Brussels, three working days in Wallonia; the find stays untouched until the tenth day after the report in Flanders, for at most twenty-one working days in Brussels, and until the fifteenth day after the service received the report in Wallonia.
+- **The crew comes first:** leave it, protect it, report it. What it can mean for the permit and for compensation sits below, folded. In Wallonia no compensation is due when the owner and the contractor did not report the find.
+- **Flie's own advice is named as such:** stop at that spot and tell the supervisor, and the examples of what a find can look like, are not in the texts.
+- **What the card leaves open:** the archaeological research a permit can require beforehand, metal detecting, the penalties, and the contact details of the services. Flie does not judge whether something is a find, reports nothing and counts no days.

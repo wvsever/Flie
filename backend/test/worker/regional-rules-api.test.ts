@@ -40,6 +40,22 @@ describe('regional rules on a site', () => {
     expect(await rules()).toEqual([]);
   });
 
+  it('shows the rule on archaeological finds once a region is recorded', async () => {
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, regionalDust: false, regionalFinds: true },
+    });
+    expect(saved.status).toBe(200);
+    for (const region of ['flanders', 'brussels', 'wallonia']) {
+      await set('region', region);
+      expect(await rules()).toEqual(['finds']);
+    }
+    await set('region', null);
+    expect(await rules()).toEqual([]);
+  });
+
   it('shows the Brussels waste rules in Brussels only', async () => {
     const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
     const saved = await call('/api/v1/company-choices', {
