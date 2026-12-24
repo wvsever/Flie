@@ -149,6 +149,7 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156"></a>[Interest on late payment, bank files and payment files (BC66, BC68, BC70)](evidence/ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156.md)
 - <a id="ev-407a92f2-e62a-4ccc-8429-87ca700998d6"></a>[Handing an invoice to a Peppol provider, mock only (BC38)](evidence/ev-407a92f2-e62a-4ccc-8429-87ca700998d6.md)
 - <a id="ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a"></a>[Open parts of BC2 to BC30](evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md)
+- <a id="ev-deff898a-157f-40e9-9584-8be01045b859"></a>[Defects reported by customers (BC64)](evidence/ev-deff898a-157f-40e9-9584-8be01045b859.md)
 - <a id="ev-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44"></a>[Receiving invoices from a Peppol provider, mock only (BC38)](evidence/ev-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44.md)
 - <a id="ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03"></a>[Declaring a subcontractor in Catena, mock only (BC33)](evidence/ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03.md)
 - <a id="ev-43072088-8cb8-4422-9c6b-5672d7f57e5a"></a>[Documents of a project, and photos of events and signed papers (BC40, BC43, BC61, BC62)](evidence/ev-43072088-8cb8-4422-9c6b-5672d7f57e5a.md)

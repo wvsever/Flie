@@ -189,3 +189,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-51ee7866-df6d-47c2-9c36-f392ca096645"></a>[BC40 and BC62: documents of a project](decisions/d-51ee7866-df6d-47c2-9c36-f392ca096645.md)
 - <a id="d-ac5a95c9-ad77-4781-9708-02b38fdc7ba8"></a>[BC43 and BC61: photos of events and signed papers](decisions/d-ac5a95c9-ad77-4781-9708-02b38fdc7ba8.md)
 - <a id="d-8dde4284-b336-4eb6-a03d-f65d8a9f3e36"></a>[Letters e-mailed from Flie (BC54, BC64, BC66, BC69)](decisions/d-8dde4284-b336-4eb6-a03d-f65d8a9f3e36.md)
+- <a id="d-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1"></a>[BC64: defects reported by customers](decisions/d-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1.md)

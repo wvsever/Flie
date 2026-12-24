@@ -12360,6 +12360,30 @@ export const pagesEn = {
     'This letter was written on another day. Reload the page and write it again, with today’s date.',
   'letterMail.error.other-provider':
     'The installation now uses another e-mail service. Write the letter again.',
+  'customerDefects.title': 'Report a defect',
+  'customerDefects.received': 'received',
+  'customerDefects.inProgress': '{company} is working on it',
+  'customerDefects.done': 'done',
+  'customerDefects.notTakenOn': 'not taken on; ask {company} why',
+  'customerDefects.where': 'Where',
+  'customerDefects.choose': 'Choose a place',
+  'customerDefects.note': 'What is wrong?',
+  'customerDefects.hint':
+    'Describe what you see and in which room. {company} reads it and contacts you. For danger, such as a gas smell, call for help at once.',
+  'customerDefects.send': 'Send to the office',
+  'customerDefects.sent': 'The office has your report.',
+  'customerDefects.tooMany':
+    'Ten of your reports are still open, or the list is full. Contact the office.',
+  'afterSales.byCustomer': 'reported by customer {name}',
+  'choices.customerDefects.title': 'Defects reported by customers',
+  'choices.customerDefects.question': 'Can customers report a defect from their own area?',
+  'choices.customerDefects.off': 'No: they call or write',
+  'choices.customerDefects.on': 'Yes: each report opens a complaint file',
+  'choices.customerDefects.what':
+    'A customer with access to a project describes what is wrong. It opens a file under Complaints and repairs, so that choice must be Yes too. The customer sees their own words and how far it is, never your notes or the reason why you refused. Flie says nothing to them about a guarantee and sends no message. Their words go with the file, or when you erase the customer; the file itself then stays, so correct it or remove it if it still names them.',
+  'choices.customerDefects.law':
+    'No law asks for this. A report here may count as a notice of a defect, so look at the list often. An AI reading; no lawyer checked it.',
+  'choices.customerDefects.link': 'Open complaints and repairs',
   'choices.letterMails.title': 'Letters by e-mail',
   'choices.letterMails.question': 'Can administrators e-mail letters from Flie?',
   'choices.letterMails.off': 'No: the office prints or copies them',

@@ -12575,6 +12575,30 @@ export const pagesNl: PageMessages = {
     'Deze brief is op een andere dag geschreven. Laad de pagina opnieuw en schrijf hem met de datum van vandaag.',
   'letterMail.error.other-provider':
     'De installatie gebruikt nu een andere e-maildienst. Schrijf de brief opnieuw.',
+  'customerDefects.title': 'Een gebrek melden',
+  'customerDefects.received': 'ontvangen',
+  'customerDefects.inProgress': '{company} werkt eraan',
+  'customerDefects.done': 'klaar',
+  'customerDefects.notTakenOn': 'niet aanvaard; vraag {company} waarom',
+  'customerDefects.where': 'Waar',
+  'customerDefects.choose': 'Kies een plaats',
+  'customerDefects.note': 'Wat is er mis?',
+  'customerDefects.hint':
+    'Beschrijf wat u ziet en in welke kamer. {company} leest het en neemt contact met u op. Bij gevaar, zoals een gasgeur, belt u meteen om hulp.',
+  'customerDefects.send': 'Naar het kantoor sturen',
+  'customerDefects.sent': 'Het kantoor heeft uw melding.',
+  'customerDefects.tooMany':
+    'Er staan nog tien meldingen van u open, of de lijst is vol. Neem contact op met het kantoor.',
+  'afterSales.byCustomer': 'gemeld door klant {name}',
+  'choices.customerDefects.title': 'Gebreken gemeld door klanten',
+  'choices.customerDefects.question': 'Mogen klanten een gebrek melden vanuit hun eigen pagina?',
+  'choices.customerDefects.off': 'Nee: ze bellen of schrijven',
+  'choices.customerDefects.on': 'Ja: elke melding opent een klachtendossier',
+  'choices.customerDefects.what':
+    'Een klant met toegang tot een project beschrijft wat er mis is. Dat opent een dossier onder Klachten en herstellingen; die keuze moet dus ook op Ja staan. De klant ziet de eigen woorden en hoever het staat, nooit je notities of waarom je weigerde. Flie zegt de klant niets over een waarborg en stuurt geen bericht. De woorden van de klant verdwijnen met het dossier, of wanneer je de klant wist; het dossier zelf blijft dan, dus verbeter of verwijder het als de klant er nog in staat.',
+  'choices.customerDefects.law':
+    'Geen wet vraagt dit. Een melding hier kan tellen als kennisgeving van een gebrek, dus bekijk de lijst vaak. Gelezen door AI; geen jurist keek het na.',
+  'choices.customerDefects.link': 'Klachten en herstellingen openen',
   'choices.letterMails.title': 'Brieven per e-mail',
   'choices.letterMails.question': 'Mogen beheerders brieven mailen vanuit Flie?',
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',

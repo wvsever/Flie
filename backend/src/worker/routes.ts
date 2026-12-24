@@ -613,6 +613,8 @@ export type RouteId =
   // Extra work to approve (ADR 0163) and the handover file (ADR 0164).
   | 'customer.project.extras'
   | 'customer.extra.answer'
+  | 'customer.project.defects'
+  | 'customer.project.defects.add'
   | 'customer.project.handover'
   | 'customer.handover.receive'
   | 'customer.project.document'
@@ -832,6 +834,10 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/customer/visits/:id/flags', methods: { POST: 'customer.visit.flag' } },
   { path: '/customer/projects/:id/extras', methods: { GET: 'customer.project.extras' } },
+  {
+    path: '/customer/projects/:id/defects',
+    methods: { GET: 'customer.project.defects', POST: 'customer.project.defects.add' },
+  },
   { path: '/customer/extras/:id/answer', methods: { POST: 'customer.extra.answer' } },
   { path: '/customer/projects/:id/handover', methods: { GET: 'customer.project.handover' } },
   {

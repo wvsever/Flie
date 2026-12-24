@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { Api } from './api';
 import type {
   Customer,
+  CustomerDefects,
   CustomerExtra,
   CustomerHandoverPage,
   CustomerPhoto,
@@ -179,6 +180,24 @@ export class CustomerApi {
     input: { answer: 'approved' | 'refused'; version: number; digest: string },
   ): Promise<void> {
     await this.api.send('POST', `/customer/extras/${encodeURIComponent(id)}/answer`, input);
+  }
+
+  /** Defects this customer reported and the sites they can choose (ADR 0193). */
+  customerDefects(projectId: string): Promise<CustomerDefects> {
+    return this.api.get<CustomerDefects>(
+      `/customer/projects/${encodeURIComponent(projectId)}/defects`,
+    );
+  }
+
+  async reportDefect(
+    projectId: string,
+    input: { id: string; worksiteId: string; note: string },
+  ): Promise<void> {
+    await this.api.send(
+      'POST',
+      `/customer/projects/${encodeURIComponent(projectId)}/defects`,
+      input,
+    );
   }
 
   /** The handover file the office shared, with the version before it (ADR 0164). */

@@ -87,6 +87,7 @@ describe('company choices', () => {
       workerItems: false,
       officeMail: false,
       letterMails: false,
+      customerDefects: false,
       sickPaySize: null,
       sickPaySizeOn: null,
       sickPayOffice: null,

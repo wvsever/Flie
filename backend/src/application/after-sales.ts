@@ -42,6 +42,8 @@ export interface AfterSalesPhotoView {
 }
 /** A file as listed: with the names and dates of what it refers to. */
 export interface AfterSalesView extends AfterSalesFile {
+  /** The customer who reported it from their own area (ADR 0193). */
+  readonly customerName: string | null;
   readonly siteLabel: string | null;
   readonly siteAddress: string | null;
   readonly siteArchived: boolean;

@@ -699,6 +699,77 @@ paths:
                     items: { $ref: '#/components/schemas/CustomerExtra' }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/defects:
+    get:
+      operationId: listCustomerDefects
+      summary: The defects this customer reported on the project, and the sites they can choose (BC64, ADR 0193).
+      description: >-
+        Their own words and how far it is, never the office's notes or the reason of a refusal. enabled is false and both
+        lists are empty unless the company choices afterSales and customerDefects are on. A project the customer may not
+        see today answers 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The sites and the reports, latest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, sites, reports]
+                properties:
+                  enabled: { type: boolean }
+                  sites:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, label]
+                      properties:
+                        id: { type: string, format: uuid }
+                        label: { type: string }
+                  reports:
+                    type: array
+                    items: { $ref: '#/components/schemas/CustomerDefectReport' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: reportCustomerDefect
+      summary: Report a defect; it opens a complaint file for the office (BC64, ADR 0193).
+      description: >-
+        The browser chooses the id; the same id and words again answer 200, others 409 mutation-reused. 409 switched-off
+        while a choice is off, too-many-reports at ten that the office has not closed.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, worksiteId, note]
+              properties:
+                id: { type: string, format: uuid }
+                worksiteId:
+                  {
+                    type: string,
+                    format: uuid,
+                    description: A site of the project that is not archived.,
+                  }
+                note: { type: string, minLength: 1, maxLength: 1000 }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Reported.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [report, replayed]
+                properties:
+                  report: { $ref: '#/components/schemas/CustomerDefectReport' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /customer/extras/{id}/answer:
     post:
       operationId: answerCustomerExtra
@@ -15748,7 +15819,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, publicSiteEvents, workerCatchUp, weatherReturn, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, publicSiteEvents, workerCatchUp, weatherReturn, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -15869,6 +15940,7 @@ paths:
                 workerItems: { type: boolean }
                 officeMail: { type: boolean }
                 letterMails: { type: boolean }
+                customerDefects: { type: boolean }
                 sickPaySize: { type: [string, 'null'], enum: [below-20, 20-or-more, null] }
                 sickPaySizeOn: { type: [string, 'null'], format: date }
                 sickPayOffice: { type: [string, 'null'], maxLength: 120 }
@@ -21908,6 +21980,15 @@ components:
           properties:
             id: { type: string, format: uuid }
             version: { type: integer, minimum: 1 }
+    CustomerDefectReport:
+      type: object
+      required: [id, siteLabel, note, reportedOn, progress]
+      properties:
+        id: { type: string, format: uuid }
+        siteLabel: { type: [string, 'null'] }
+        note: { type: string, description: The customer's own words. }
+        reportedOn: { type: string, format: date }
+        progress: { type: string, enum: [received, in-progress, done, not-taken-on] }
     AfterSalesPhoto:
       type: object
       required: [id, contentType, sizeBytes, receivedAt]
@@ -21922,6 +22003,7 @@ components:
         - type: object
           required:
             [
+              customerName,
               siteLabel,
               siteAddress,
               siteArchived,
@@ -21935,6 +22017,9 @@ components:
               repairs,
             ]
           properties:
+            customerName:
+              type: [string, 'null']
+              description: The customer who reported it from their own area (ADR 0193).
             siteLabel: { type: [string, 'null'] }
             siteAddress: { type: [string, 'null'] }
             siteArchived: { type: boolean }
@@ -23140,6 +23225,7 @@ components:
           workerItems,
           officeMail,
           letterMails,
+          customerDefects,
           sickPaySize,
           sickPaySizeOn,
           sickPayOffice,
@@ -23471,6 +23557,11 @@ components:
           description: >-
             Whether one e-mail a week tells the company's own mailbox how many papers, yearly tasks, tools and damage
             files ask for a look (BC67, ADR 0137), as counts only. False by default.
+        customerDefects:
+          type: boolean
+          description: >-
+            Whether a customer reports a defect from their own area, which opens a complaint file (BC64, ADR 0193). Needs
+            afterSales too. False by default.
         letterMails:
           type: boolean
           description: >-
@@ -23624,6 +23715,7 @@ components:
               workerItems,
               officeMail,
               letterMails,
+              customerDefects,
               sickPay,
               partTime,
               teamWork,
@@ -23657,6 +23749,7 @@ components:
             workerItems: { $ref: '#/components/schemas/CompanyChoiceChange' }
             officeMail: { $ref: '#/components/schemas/CompanyChoiceChange' }
             letterMails: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            customerDefects: { $ref: '#/components/schemas/CompanyChoiceChange' }
             sickPay: { $ref: '#/components/schemas/CompanyChoiceChange' }
             partTime: { $ref: '#/components/schemas/CompanyChoiceChange' }
             teamWork: { $ref: '#/components/schemas/CompanyChoiceChange' }

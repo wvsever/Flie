@@ -3087,6 +3087,7 @@ async function companyChoices(): Promise<{
     workerEnergyPhoto: true,
     // Complaints and repairs after handover; also on here only (ADR 0130).
     afterSales: true,
+    customerDefects: true,
     // The installer's monthly and quarterly notices; also on here only (ADR 0122).
     installerNotices: true,
     // On in the demo only (ADR 0127).

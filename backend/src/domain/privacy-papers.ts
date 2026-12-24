@@ -109,6 +109,7 @@ export const PRIVACY_CHOICES = {
   workerItems: true,
   officeMail: false,
   letterMails: true,
+  customerDefects: true,
   workerEnergyPhoto: true,
   paySpecialWork: true,
   payShiftHours: true,

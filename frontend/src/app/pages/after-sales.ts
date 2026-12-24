@@ -154,6 +154,9 @@ export class AfterSales implements OnInit {
         ? ''
         : this.i18n.t('maintenance.by', { date: this.i18n.formatLocalDate(nextBy) }),
       file.repeatOf === null ? '' : this.i18n.t('afterSales.repeat'),
+      (file.customerName ?? null) === null
+        ? ''
+        : this.i18n.t('afterSales.byCustomer', { name: file.customerName ?? '' }),
     ]
       .filter((part) => part !== '')
       .join(' · ');

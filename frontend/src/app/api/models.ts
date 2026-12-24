@@ -1894,6 +1894,20 @@ export interface InvoiceMatch {
   } | null;
 }
 
+/** A defect the customer reported, in their own words (BC64, ADR 0193). */
+export interface CustomerDefectReport {
+  readonly id: string;
+  readonly siteLabel: string | null;
+  readonly note: string;
+  readonly reportedOn: string;
+  readonly progress: 'received' | 'in-progress' | 'done' | 'not-taken-on';
+}
+export interface CustomerDefects {
+  readonly enabled: boolean;
+  readonly sites: readonly { readonly id: string; readonly label: string }[];
+  readonly reports: readonly CustomerDefectReport[];
+}
+
 /** Extra work a customer approves, on a quotation (BC10, BC18, ADR 0163). */
 export interface ExtraAnswer {
   readonly revisionId: string;

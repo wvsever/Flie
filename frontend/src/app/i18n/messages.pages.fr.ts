@@ -12699,6 +12699,31 @@ export const pagesFr: PageMessages = {
     'Cette lettre date d’un autre jour. Rechargez la page et écrivez-la à la date d’aujourd’hui.',
   'letterMail.error.other-provider':
     'L’installation utilise maintenant un autre service d’e-mail. Écrivez la lettre à nouveau.',
+  'customerDefects.title': 'Signaler un défaut',
+  'customerDefects.received': 'reçu',
+  'customerDefects.inProgress': '{company} s’en occupe',
+  'customerDefects.done': 'terminé',
+  'customerDefects.notTakenOn': 'non accepté ; demandez pourquoi à {company}',
+  'customerDefects.where': 'Où',
+  'customerDefects.choose': 'Choisissez un lieu',
+  'customerDefects.note': 'Quel est le problème ?',
+  'customerDefects.hint':
+    'Décrivez ce que vous voyez et dans quelle pièce. {company} le lit et vous contacte. En cas de danger, comme une odeur de gaz, appelez tout de suite les secours.',
+  'customerDefects.send': 'Envoyer au bureau',
+  'customerDefects.sent': 'Le bureau a votre signalement.',
+  'customerDefects.tooMany':
+    'Dix de vos signalements sont encore ouverts, ou la liste est pleine. Contactez le bureau.',
+  'afterSales.byCustomer': 'signalé par le client {name}',
+  'choices.customerDefects.title': 'Défauts signalés par les clients',
+  'choices.customerDefects.question':
+    'Les clients peuvent-ils signaler un défaut depuis leur espace ?',
+  'choices.customerDefects.off': 'Non : ils appellent ou écrivent',
+  'choices.customerDefects.on': 'Oui : chaque signalement ouvre un dossier de plainte',
+  'choices.customerDefects.what':
+    'Un client qui a accès à un projet décrit le problème. Cela ouvre un dossier sous Plaintes et réparations ; ce choix doit donc aussi être sur Oui. Le client voit ses propres mots et l’avancement, jamais vos notes ni la raison d’un refus. Flie ne lui dit rien sur une garantie et n’envoie aucun message. Ses mots disparaissent avec le dossier, ou quand vous effacez le client ; le dossier reste alors, donc corrigez-le ou supprimez-le s’il le nomme encore.',
+  'choices.customerDefects.law':
+    'Aucune loi ne le demande. Un signalement ici peut valoir notification d’un défaut : regardez souvent la liste. Lu par une IA ; aucun juriste ne l’a vérifié.',
+  'choices.customerDefects.link': 'Ouvrir les plaintes et réparations',
   'choices.letterMails.title': 'Lettres par e-mail',
   'choices.letterMails.question':
     'Les administrateurs peuvent-ils envoyer des lettres par e-mail depuis Flie ?',

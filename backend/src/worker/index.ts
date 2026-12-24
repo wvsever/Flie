@@ -274,6 +274,8 @@ import * as shortcomings from '../application/shortcomings';
 import { D1ShortcomingStore } from './adapters/d1-shortcoming-store';
 import * as afterSales from '../application/after-sales';
 import { D1AfterSalesStore } from './adapters/d1-after-sales-store';
+import * as customerDefects from '../application/customer-defects';
+import { D1CustomerDefectStore } from './adapters/d1-customer-defect-store';
 import { handoverReminders } from '../application/handover-reminders';
 import * as heldAmounts from '../application/held-amounts';
 import { D1HeldAmountStore } from './adapters/d1-held-amount-store';
@@ -2089,6 +2091,12 @@ const extraDeps = (c: Context): quotationExtras.CustomerExtraDeps => ({
   ...c.sites,
   extras: new D1QuotationExtraStore(c.env.DB),
   quotations: new D1QuotationStore(c.env.DB),
+  customerAccess: customerAccess(c.env.DB),
+});
+
+const defectDeps = (c: Context): customerDefects.CustomerDefectDeps => ({
+  ...c.sites,
+  defects: new D1CustomerDefectStore(c.env.DB),
   customerAccess: customerAccess(c.env.DB),
 });
 
@@ -5795,6 +5803,18 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
         quotationExtras.answerExtra(extraDeps(context), customer, id(context), body),
       )(c),
     ),
+  'customer.project.defects': customerRead((c, customer) =>
+    customerDefects.listDefects(defectDeps(c), customer, id(c)),
+  ),
+  'customer.project.defects.add': (c) => {
+    const customer = c.customer;
+    if (customer === null)
+      return Promise.resolve(failureResponse({ kind: 'unauthenticated' }, c.requestId));
+    return withJson(c, async (body) => {
+      const result = await customerDefects.reportDefect(defectDeps(c), customer, id(c), body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    });
+  },
   'customer.project.handover': customerRead((c, customer) =>
     handoverShares.getCustomerHandover(handoverDeps(c), customer, id(c)),
   ),

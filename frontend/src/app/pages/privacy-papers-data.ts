@@ -782,6 +782,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         },
       },
       {
+        when: 'choice.customerDefects',
+        data: {
+          nl: 'gebreken die een klant zelf meldt, in eigen woorden',
+          fr: 'défauts signalés par un client, dans ses propres mots',
+          en: 'defects a customer reports, in their own words',
+        },
+      },
+      {
         when: 'choice.maintenanceRegister',
         data: {
           nl: 'naam op een onderhoudscontract, looptijd en opzegdagen',

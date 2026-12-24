@@ -57,6 +57,7 @@ export async function resetDatabase(): Promise<void> {
       'invoice_sends',
       'catena_submissions',
       'letter_mails',
+      'customer_defect_reports',
       'invoice_payment_entries',
       'invoice_collections',
       'oauth_records',
