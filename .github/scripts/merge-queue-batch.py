@@ -1202,10 +1202,31 @@ def record_deferrals(q, skipped):
         if not may_defer(q, pr, []):
             return False
     for pr in skipped:
-        q.api("POST", f"/issues/{pr['number']}/comments", {
-            "body": DEFER_MARKER + f"\nA compatible integration batch overtakes this PR. That can happen at most {MAX_OVERTAKES} times; "
-            "after that, batches respect its place in the queue."})
+        comment_deferral(q, pr)
     return True
+
+
+def comment_deferral(q, pr):
+    q.api("POST", f"/issues/{pr['number']}/comments", {
+        "body": DEFER_MARKER + f"\nA compatible integration batch overtakes this PR. That can happen at most {MAX_OVERTAKES} times; "
+        "after that, batches respect its place in the queue."})
+
+
+def record_prepared_overtakes(q, listed, data, deferred):
+    """Count the overtaking that the final scan no longer sees.
+
+    Preparation synchronizes the members, and ranking then puts these current heads
+    before an older PR that is still behind main. The scan reaches a full group without
+    skipping that PR, so it was passed without a limit. The invested group still goes;
+    the count makes the fairness fence stop the next preparation in time.
+    """
+    members = {number for number, _ in data["members"]}
+    counted = {pr["number"] for pr in deferred}
+    queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    last = max((i for i, pr in enumerate(queued) if pr["number"] in members), default=0)
+    for pr in queued[:last]:
+        if pr["number"] not in members | counted and may_defer(q, pr, []):
+            comment_deferral(q, pr)
 
 
 def structural_rejections(q):
@@ -2645,6 +2666,7 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             return "fallback"
         if not record_deferrals(q, deferred):
             return "fallback"
+        record_prepared_overtakes(q, listed, data, deferred)
         if _recovery.blocker(q, data["members"][0][0], branch(data)):
             q.notice("Exact integration group is in infrastructure cooldown; ordinary queue continues")
             return "fallback"
