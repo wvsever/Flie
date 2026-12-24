@@ -1,0 +1,722 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T19:05:05Z",
+  "executorCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+  "requestCommit": "61374045f20598f77ce909e0bf3f7005b6563c7e",
+  "resourceUsage": {
+   "processCpuNanoseconds": 491372790,
+   "processPeakRssBytes": 910753792,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 491372726,
+   "waitedChildCpuNanoseconds": 3867000,
+   "waitedChildPeakRssBytes": 910753792
+  },
+  "runAttempt": "1",
+  "runId": "51649035341",
+  "startedAt": "2026-12-24T19:05:05Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-0ce0a569-073d-402e-a64d-b8a0d72251c3",
+ "requestSha256": "6ba55275033bb5327477c43b3a987d319b33944d5d19e03f75d0315fa0ca8a3a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "32e2bd57a75810415873112947c4083b38ec5ed92219e66b0d9f8df8052f581d",
+   "digestVersion": "2",
+   "executorCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+   "mainCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+   "propositionDigests": {
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a": "8b34423b1a0043cdf8469d5bdd6ce7de07a586c2ec691594933e05c65c0bdec9",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b": "e83b5911bc0303359787bb147562994862ccfce0b779f60f7387b1a30c8af2bc",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c": "41fa72b22c46d2729f132cd638003974abb92d1530dcc70aaeee8818e5651a83",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d": "64cd6211605f16232cae81bae55ba4b168d07cf0044582de78e3a883b91b8461",
+    "lk-267c0d4f-320c-4c56-b01f-44843e281977": "f9e14f91df075310c307ec55cefdc60fb2599953e9869b10ea2d9b1b887c8508",
+    "lk-28ae2a09-0bc4-4a68-a529-b91cfe68cf72": "492b8477f0ad1b80c29fec20e2d403997d2f8ba6c710ad41554139ce744d823b",
+    "lk-33da59a3-4f82-48a5-b687-7b995771d11a": "76c7d65686001a6111c9fab24445ab055fdd7b3a6916310b8ccaac87361761bb"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "0974042a7eabdad1b52a684339fa19c87e44c124b0fcd8572a672309b1c453e1",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "0927dacb35a506f9eefc3f58834d0ceaf6de128bae98d5ababf7a4190c727839",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0927dacb35a5; this record has 8b34423b1a00",
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8b34423b1a0043cdf8469d5bdd6ce7de07a586c2ec691594933e05c65c0bdec9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0c0fb7880965a83132f48876",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0c0fb7880965a83132f48876",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d49c680e04eff7146a085b71",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+    "valid": true
+   },
+   {
+    "currentDigest": "7418178c158fc18ad24a430cd379d4f76485a75d1568a9d0f9da526ab2f567bf",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7418178c158f; this record has e83b5911bc03",
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e83b5911bc0303359787bb147562994862ccfce0b779f60f7387b1a30c8af2bc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0c0fb7880965a83132f48876",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0c0fb7880965a83132f48876",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-e99e147582f9239107ca3408",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+    "valid": true
+   },
+   {
+    "currentDigest": "dae61165320f91824c3a38cf6a8c164e7d2b9a7ace7add548292e3e6beb04a83",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest dae61165320f; this record has 41fa72b22c46",
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "41fa72b22c46d2729f132cd638003974abb92d1530dcc70aaeee8818e5651a83",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-35038b3a021f7d4a09a86547",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0c0fb7880965a83132f48876",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0c0fb7880965a83132f48876",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d49c680e04eff7146a085b71",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+    "valid": true
+   },
+   {
+    "currentDigest": "8e3d2df4035e44c022db5729bdec73b5efa97556aac6d8120d5349ba2ced760e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8e3d2df4035e; this record has 64cd6211605f",
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "64cd6211605f16232cae81bae55ba4b168d07cf0044582de78e3a883b91b8461",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-319a66ef291578190b0e6c61",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-319a66ef291578190b0e6c61",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-319a66ef291578190b0e6c61",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0c0fb7880965a83132f48876",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0c0fb7880965a83132f48876",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-fcc659e703cd72986f0939b7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-d49c680e04eff7146a085b71",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+    "valid": true
+   },
+   {
+    "currentDigest": "6c4a56a365a1525f4f296f2df86adf781151e6ebc731a7bf6553d0416925109a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6c4a56a365a1; this record has f9e14f91df07",
+      "propositionId": "lk-267c0d4f-320c-4c56-b01f-44843e281977",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f9e14f91df075310c307ec55cefdc60fb2599953e9869b10ea2d9b1b887c8508",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0d598006d532b120476fadf5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0d598006d532b120476fadf5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0d598006d532b120476fadf5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0d598006d532b120476fadf5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e99e147582f9239107ca3408",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e99e147582f9239107ca3408",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-82402def7f88840bbc03af64",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-0d598006d532b120476fadf5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-267c0d4f-320c-4c56-b01f-44843e281977",
+    "valid": true
+   },
+   {
+    "currentDigest": "25bf74509e34335bacbbf21841bf83a5968d6d58f893428a6bab641df50099bb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 25bf74509e34; this record has 492b8477f0ad",
+      "propositionId": "lk-28ae2a09-0bc4-4a68-a529-b91cfe68cf72",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "492b8477f0ad1b80c29fec20e2d403997d2f8ba6c710ad41554139ce744d823b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3263ada213a4e01118f846d1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-097bcd5d7ec882c4a7d2202b",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-28ae2a09-0bc4-4a68-a529-b91cfe68cf72",
+    "valid": true
+   },
+   {
+    "currentDigest": "5c1af4924cdb0d174ee469b841fadf35a7ffff6e4e7a06ce97f940ab1900e1f3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5c1af4924cdb; this record has 76c7d6568600",
+      "propositionId": "lk-33da59a3-4f82-48a5-b687-7b995771d11a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "76c7d65686001a6111c9fab24445ab055fdd7b3a6916310b8ccaac87361761bb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3263ada213a4e01118f846d1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-097bcd5d7ec882c4a7d2202b",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-cf0feb19503e93013f112731",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-33da59a3-4f82-48a5-b687-7b995771d11a",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 7
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 7,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 7,
+   "valid": 7
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
