@@ -1617,7 +1617,7 @@ export const pagesFr: PageMessages = {
   'tender.source.reasons':
     'Loi du 17 juin 2013, art. 29/1, § 1er, compté à partir du jour où l’autorité a envoyé sa lettre.',
   'tender.source.suspension':
-    'Loi du 17 juin 2013, art. 23, compté à partir de la dernière lettre envoyée, une fois les motifs donnés.',
+    'Loi du 17 juin 2013, art. 23, compté à partir de la dernière lettre envoyée, une fois les motifs donnés. N’attendez pas ce jour : sans délai d’attente, l’autorité peut conclure le marché tout de suite, et le juge ne peut alors en règle générale plus le suspendre (art. 30). Pour des travaux jusqu’à 2.702.000 € inclus, aucun délai d’attente n’est obligatoire en 2026 et 2027.',
   'tender.other.workingDay':
     'Ce jour n’est pas ouvrable ; le dernier jour ouvrable avant lui est le {date}.',
   'tender.other.short': 'Dans certains cas (art. 18) le délai est de dix jours : {date}.',
@@ -1639,7 +1639,7 @@ export const pagesFr: PageMessages = {
   'tender.before.recognition':
     'Agréation : {own}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
   'tender.before.recognitionClass':
-    'Agréation : {own}. Une estimation de cette taille demande la classe {class}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
+    'Agréation : {own}. C’est le montant de votre offre qui détermine la classe, pas l’estimation ; une offre égale à l’estimation demande la classe {class}. Vous devez avoir l’agréation à la conclusion du marché. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
   'tender.before.noRecognition': 'aucune enregistrée pour ce jour',
   'tender.before.debts':
     'Sous-traitants que vous citez : regardez leur dernier contrôle des dettes.',
@@ -1715,7 +1715,7 @@ export const pagesFr: PageMessages = {
   'siteCondition.why':
     'Des photos prises avant les travaux montrent plus tard ce qui était déjà fissuré ou usé. À côté de voisins particuliers, aucun texte lu ne les demande : c’est votre propre preuve. Flie ne dit jamais qui a causé un dégât.',
   'siteCondition.road.flanders':
-    'Travaux d’infrastructure à Gand : le client ou l’entreprise d’utilité publique peut faire dresser un état des lieux avant le début, avec des photos datées. Invitez la ville au moins une semaine à l’avance. Sans constat accepté par tous, le lieu est présumé avoir été en bon état (règlement communal de 2021, art. 27). Les autres villes n’ont pas été lues.',
+    'Travaux d’infrastructure à Gand : le client ou l’entreprise d’utilité publique peut faire dresser un état des lieux avant le début, avec des photos datées. Si vous invitez la ville, faites-le au moins une semaine à l’avance. Sans constat accepté par tous, le lieu est présumé avoir été en bon état ; pour les travaux de catégorie 3, dans le même état que les alentours (règlement communal de 2021, art. 27). Les autres villes n’ont pas été lues.',
   'siteCondition.road.brussels':
     'Travaux sur la voie publique à Bruxelles : celui qui introduit l’avis de démarrage place d’abord des photos des dégâts existants dans le système de l’administration. Sans elles, le lieu est présumé en bon état (ordonnance du 3 mai 2018, art. 90). Des photos dans Flie ne suffisent pas : téléchargez-les ici et déposez-les là-bas.',
   'siteCondition.road.wallonia':
@@ -2016,6 +2016,8 @@ export const pagesFr: PageMessages = {
   'publicEvents.intro':
     'Notez ce qui coûte du temps ou de l’argent, ou ce que l’autorité vous reproche. Flie indique jusqu’à quand le signaler et prépare la lettre. Vous la vérifiez et l’envoyez vous-même. Ne nommez personne.',
   'publicEvents.none': 'Rien de noté.',
+  'publicEvents.belowDecree':
+    'La valeur estimée est inférieure à 30 000 €. L’arrêté royal du 14 janvier 2013 ne s’applique alors pas d’office : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
   'publicEvents.add': 'Noter un événement',
   'publicEvents.kind': 'Ce qui s’est passé',
   'publicEvents.kind.circumstance': 'Circonstance imprévue',
@@ -2039,14 +2041,22 @@ export const pagesFr: PageMessages = {
     'Signalez-le par écrit au plus tard le {day}, avec l’influence sur le délai et le coût. Ensuite, le droit est perdu.',
   'publicEvents.by.authority':
     'Signalez-le par écrit au plus tard le {day}, avec l’influence sur le délai et le coût. Ensuite, le droit est perdu.',
-  'publicEvents.by.oral-order': 'Confirmez l’ordre par écrit, au plus tard le {day}.',
+  'publicEvents.by.oral-order':
+    'Confirmez l’ordre au fonctionnaire dirigeant, par recommandé ou par un envoi électronique qui prouve la date, au plus tard le {day}.',
   'publicEvents.by.failure-record':
     'Envoyez votre défense au plus tard le {day}. Ensuite, le silence vaut reconnaissance des faits.',
   'publicEvents.by.diary-entry':
     'Envoyez vos remarques au plus tard le {day}. Ensuite, vous êtes réputé d’accord avec la mention.',
-  'publicEvents.byTime': 'Confirmez l’ordre par écrit au plus tard le {day} à {time} (48 heures).',
+  'publicEvents.byTime':
+    'Confirmez l’ordre au fonctionnaire dirigeant, par recommandé ou par un envoi électronique qui prouve la date, au plus tard le {day} à {time} (48 heures).',
   'publicEvents.noTime':
     'L’heure de l’ordre n’est pas notée ; Flie compte donc depuis le début de ce jour.',
+  'publicEvents.newPrices':
+    'Vous voulez d’autres prix unitaires parce que les quantités changent fortement (art. 80, § 2) ? Dites-le de la même manière au plus tard le {day}, 30 jours après l’ordre.',
+  'publicEvents.orderEffect':
+    'Signalez l’influence sur le délai et le coût dès que vous la connaissez ou devriez la connaître (art. 38/15).',
+  'publicEvents.runsOn':
+    'Ce jour n’est pas un jour ouvrable. Selon les règles de calcul, le délai court jusqu’au {day}, mais n’attendez pas ce jour.',
   'publicEvents.sent': 'Envoyée le {day}.',
   'publicEvents.sentLate': 'Envoyée le {day}, après ce délai.',
   'publicEvents.passed': 'Délai dépassé',
@@ -2067,7 +2077,7 @@ export const pagesFr: PageMessages = {
   'publicEvents.keepsMarking':
     'Supprimez d’abord les déclarations de créance, les événements et l’avance.',
   'publicEvents.source':
-    'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez un délai qui se termine un week-end ou un jour férié. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. L’arrêté ne s’applique qu’en partie aux petits marchés.',
+    'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Un délai qui se termine un samedi, un dimanche ou un jour férié court jusqu’au jour ouvrable suivant, sauf les 48 heures (art. 4 et règlement européen 1182/71). Faites-le vérifier pour un délai de déchéance. Pour vos propres délais, Flie montre le jour le plus tôt : n’attendez pas plus longtemps. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. Sous une estimation de 30 000 €, l’arrêté ne s’applique pas, sauf si vos documents du marché le rendent applicable (art. 5 et 6).',
   'wageNotices.title': 'Notifications de salaires impayés',
   'wageNotices.intro':
     'Pour une notification écrite de l’inspection sociale selon laquelle une entreprise qui travaille pour vous, directement ou plus bas dans la chaîne, manque gravement au paiement des salaires. Conservez la notification ailleurs : Flie n’en garde ni noms ni salaires.',
@@ -2123,17 +2133,27 @@ export const pagesFr: PageMessages = {
   'wageNotices.source':
     'Loi du 12 avril 1965 sur la protection de la rémunération, art. 35/1 à 35/6/4 ; Code pénal social, art. 49/1 et 49/3. Aucun spécialiste ne l’a vérifié. Flie ne décide pas si votre entreprise est responsable, ne paie rien et ne met fin à aucun contrat.',
   'publicContract.source':
-    'Arrêté royal du 14 janvier 2013, art. 25, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez si un délai qui se termine un week-end ou un jour férié est prolongé. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
+    'Arrêté royal du 14 janvier 2013, art. 25 à 33, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Un délai qui se termine un samedi, un dimanche ou un jour férié court jusqu’au jour ouvrable suivant (art. 4 et règlement européen 1182/71). Pour vos propres délais, Flie montre le jour le plus tôt : n’attendez pas plus longtemps. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
   'publicContract.noGuarantee': 'Aucun cautionnement enregistré.',
+  'publicContract.belowDecree':
+    'La valeur estimée est inférieure à 30 000 €. L’arrêté royal du 14 janvier 2013 ne s’applique alors pas d’office : seuls vos documents du marché comptent. Sans accord, l’autorité paie dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.estimateMissing':
+    'Indiquez la valeur estimée : sous 30 000 €, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office (art. 5).',
   'publicContract.guaranteeNoValue':
     'Cautionnement de {percentage}. Indiquez la valeur du contrat dans l’étendue du projet pour voir les montants.',
   'publicContract.guaranteeOf': 'Cautionnement de {percentage} de la valeur du contrat : {amount}.',
   'publicContract.guaranteeBelow':
     'Sous un montant d’attribution de 50 000 €, l’autorité ne peut pas exiger de cautionnement.',
+  'publicContract.guaranteePost':
+    'Constituez le cautionnement dans les 30 jours de la conclusion du marché, sauf si les documents du marché donnent plus de temps. La fermeture annuelle de votre entreprise ne compte pas (art. 27). Si vous ne le faites pas, même dans les 15 jours d’une mise en demeure, l’autorité peut retenir le montant avec une pénalité de 2 % du montant du marché, ou prendre une mesure plus sévère (art. 29).',
   'publicContract.dueFirst':
     'Cautionnement à libérer après la réception provisoire : {first} ; après la réception définitive : {second}. Moins ce que vous devez éventuellement à l’autorité.',
   'publicContract.dueAll':
     'Cautionnement à libérer en totalité : {amount}, moins ce que vous devez éventuellement à l’autorité.',
+  'publicContract.releaseBy':
+    'L’autorité libère le cautionnement dû après cette réception au plus tard le {day}, même sans demande de votre part. Ensuite, vous avez droit à des intérêts ou aux frais du cautionnement (art. 33). Si vous avez versé de l’argent, demandez-le quand même : cette demande vaut déclaration de créance pour les intérêts.',
+  'publicContract.askAcceptance':
+    'Terminé avant ou après le jour fixé ? Signalez-le par recommandé, ou par un envoi électronique qui prouve la date, au fonctionnaire dirigeant et demandez en même temps la réception provisoire. Les 15 jours courent alors dès la réception de votre demande (art. 92, § 2).',
   'publicContract.provisionalBy':
     'Procès-verbal de réception provisoire, ou de refus, au plus tard le {day}, dès que les résultats des essais sont connus.',
   'publicContract.provisional': 'Réception provisoire le {day}.',
@@ -2158,8 +2178,12 @@ export const pagesFr: PageMessages = {
   'publicContract.paid': 'Payée le {day}.',
   'publicContract.lateBy':
     'En retard (jours) : {count}. Si vous avez rempli vos propres obligations, un intérêt et 40 € sont dus sans mise en demeure (art. 69, §§ 1 et 2).',
+  'publicContract.lateCount': 'En retard (jours) : {count}.',
   'publicContract.processing.30': '30 jours',
-  'publicContract.processing.60': '60 jours, pour une autorité reconnue pour les soins de santé',
+  'publicContract.processing.60':
+    '60 jours, pour les soins de santé ou si les documents du marché le prévoient avec motivation',
+  'publicContract.careTerm':
+    'Une autorité reconnue pour les soins de santé peut aussi prévoir dans les documents du marché 30 jours de vérification au plus, puis 60 jours de paiement (art. 9, § 3/1). Flie ne suit pas ce cas.',
   'publicContract.field.label': 'Numéro ou nom de la déclaration de créance',
   'publicContract.field.amount': 'Montant hors TVA (€)',
   'publicContract.field.receivedOn': 'Reçue par l’autorité, avec l’état détaillé',
@@ -7302,6 +7326,7 @@ export const pagesFr: PageMessages = {
   'invoices.sellerBank': 'Compte bancaire pour le paiement',
   'invoices.saveSeller': 'Enregistrer vos coordonnées',
   'invoices.taxOn': '{label} ({rate}) sur {net}',
+  'invoices.taxShifted': '{statement} : {net}',
   'invoices.notSent':
     'Flie n’envoie pas de factures et ne dit pas si une facture respecte les règles applicables à votre client. Demandez à votre comptable comment elle doit lui parvenir.',
   'invoices.invoice': 'Facture',
@@ -7549,13 +7574,13 @@ export const pagesFr: PageMessages = {
   'invoices.particular.zero-rate':
     'Une ligne à 0 % n’a pas de mention expliquant pourquoi aucune TVA n’est facturée. Ajoutez-la au code TVA',
   'invoices.particular.zero-rate-wording':
-    'La mention pour les lignes à 0 % : « Btw verlegd » (en néerlandais) si le client doit la TVA, « Bijzondere vrijstellingsregeling van belasting » (en néerlandais) pour le régime des petites entreprises, ou le motif de l’exemption. Demandez la mention française à votre comptable',
+    'La mention pour les lignes à 0 % : « Autoliquidation » si le client doit la TVA, « Régime particulier de la franchise de taxe » pour le régime des petites entreprises, ou le motif de l’exemption',
   'invoices.particular.earlier-documents':
     'Le numéro de la ou des factures antérieures pour les mêmes travaux',
   'invoices.particular.earlier-documents-unknown':
     'Les factures antérieures pour les mêmes travaux, s’il y en a : Flie ne trouve que les états d’avancement antérieurs',
   'invoices.particular.other-statements':
-    'Les mentions qu’exigent d’autres règles de TVA, par exemple pour le taux réduit de rénovation',
+    'Les mentions qu’exigent d’autres règles de TVA, par exemple pour l’autoliquidation de travaux immobiliers et le taux de 6 % pour la rénovation',
   'eInvoice.title': 'Facture électronique structurée',
   'eInvoice.noVatNumber':
     'Cette facture n’indique pas de numéro de TVA du client, donc Flie ne propose pas de fichier structuré. Le numéro de TVA d’un client professionnel s’ajoute aux données du client avant l’émission de la facture.',
@@ -7600,7 +7625,19 @@ export const pagesFr: PageMessages = {
   'eInvoice.hint':
     'Le fichier suit Peppol BIS Billing 3.0 tel que lu par Flie. Votre fournisseur Peppol le contrôle selon toutes les règles avant l’envoi ; Flie ne le fait pas. Il indique la Belgique comme pays des deux adresses et utilise les deux numéros d’entreprise comme adresses Peppol. La règle par défaut vient de l’arrêté royal n° 1 sur la TVA, art. 13ter ; il existe des exceptions, demandez donc à votre comptable.',
   'invoices.advice.no-due-date':
-    'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée.',
+    'Il n’y a pas de délai de paiement, donc aucune échéance n’est imprimée. Entre entreprises, sans accord, c’est 30 jours après la réception de la facture (loi du 2 août 2002, art. 4).',
+  'invoices.advice.long-term':
+    'Entre entreprises, vous pouvez convenir de 60 jours au plus, sauf si un arrêté royal en permet davantage dans votre secteur. Un délai plus long ne compte pas (loi du 2 août 2002, art. 4).',
+  'invoices.advice.issue-by':
+    'Émettez la facture au plus tard le 15 du mois qui suit celui où les travaux ont été terminés ou un acompte payé. Si vous facturez par états d’avancement, c’est le mois qui suit chaque période (arrêté royal n° 1, art. 4).',
+  'invoices.advice.register':
+    'Inscrivez cette note de crédit dans le registre des documents rectificatifs. Si vous ne pouvez pas produire ce registre, vous reversez la TVA récupérée (arrêté royal n° 4, art. 4). Flie ne le tient pas ; demandez à votre comptable.',
+  'invoices.statement.reverse-charge':
+    'Travaux immobiliers en autoliquidation : ajoutez aussi ce texte à la facture si le client ne vous a pas signalé qu’il ne dépose pas de déclaration périodique à la TVA (arrêté royal n° 1, art. 20, § 3). S’il ne le conteste pas par écrit dans le mois, vous n’êtes pas responsable s’il ne devait finalement pas déposer de déclaration périodique, sauf collusion.',
+  'invoices.statement.renovation':
+    'Rénovation d’un logement à 6 % : ce texte sur la facture est une condition du taux (arrêté royal n° 20, tableau A, rubrique XXXI, § 1er, 5°). Indiquez aussi pourquoi le taux s’applique. D’autres règles valent pour d’autres travaux à 6 %.',
+  'invoices.statement.copy':
+    'Copiez le texte dans la remarque de la facture. En cas de doute, demandez à votre comptable.',
   'invoices.creditNotes': 'Notes de crédit pour cette facture :',
   'invoices.lines': 'Lignes',
   'invoices.noLines': 'Pas encore de lignes.',
@@ -8885,6 +8922,8 @@ export const pagesFr: PageMessages = {
   'customerPayments.group.disputed': 'Contestées par le client',
   'customerPayments.group.overpaid': 'Trop payées',
   'customerPayments.group.settled': 'Payées',
+  'customerPayments.noDayHint':
+    'Sans accord entre vous, une entreprise paie dans les 30 jours de la réception de la facture, ou de la livraison ou des travaux s’ils sont venus après. Un accord peut aller jusqu’à 60 jours (loi du 2 août 2002, art. 4).',
   'customerPayments.total': 'Total {amount}',
   'customerPayments.stillOpen': '{amount} à payer',
   'customerPayments.over': '{amount} en trop',
@@ -8929,6 +8968,9 @@ export const pagesFr: PageMessages = {
   'customerPayments.letter': 'Texte du rappel',
   'customerPayments.letterHint':
     'Relisez le texte et envoyez-le vous-même. Le délai suppose une lettre postée aujourd’hui. Notez ensuite ci-dessus que le rappel est envoyé.',
+  'customerPayments.clause': 'Clause pénale de vos conditions : montant et intérêts (facultatif)',
+  'customerPayments.clauseHint':
+    'Si vos conditions contiennent une clause pénale, le premier rappel à un particulier n’est complet qu’avec le montant que vous exigerez s’il ne paie pas à temps. Il décrit aussi les travaux et indique l’échéance : complétez ce qui manque (art. XIX.2, § 3). L’art. XIX.4 limite le montant ; en cas de doute, demandez à votre conseiller. Flie ne conserve pas ce que vous saisissez ici.',
   'customerPayments.letterUnknown':
     'Choisissez d’abord le type de client. D’ici là, le texte suit les règles pour un particulier.',
   'customerPayments.letterDisputed':
@@ -8937,7 +8979,7 @@ export const pagesFr: PageMessages = {
   'customerPayments.kept':
     'Les paiements et rappels disparaissent {years} ans après la facture et la dernière note. La facture elle-même reste.',
   'customerPayments.source':
-    'Code de droit économique, art. I.1, 9° et XIX.2. Non relu par un spécialiste.',
+    'Code de droit économique, art. I.1, 9° et XIX.2 à XIX.4 ; loi du 2 août 2002, art. 4. Non relu par un spécialiste.',
   'customerPayments.failed': 'Cela n’a pas fonctionné. Réessayez.',
   'customerPayments.error.switched-off':
     'Les paiements des clients sont désactivés dans les choix de l’entreprise.',
@@ -8959,6 +9001,8 @@ export const pagesFr: PageMessages = {
   'customerPayments.doc.reference': 'Votre référence : {reference}',
   'customerPayments.doc.earlier': 'Rappel précédent : {days}.',
   'customerPayments.doc.term': 'Vous avez jusqu’au {day} inclus pour payer.',
+  'customerPayments.doc.clause':
+    'Si vous ne payez pas dans ce délai, nous demanderons aussi, selon nos conditions : {clause}. Avant la fin de ce délai, nous ne réclamons ni frais, ni intérêts, ni indemnité.',
   'customerPayments.doc.now': 'Nous vous demandons de payer ce montant maintenant.',
   'customerPayments.doc.account': 'Compte : {account}, avec la mention {number}.',
   'customerPayments.doc.noCosts': 'Ce rappel est gratuit. Nous n’y réclamons ni intérêts ni frais.',
@@ -9016,6 +9060,8 @@ export const pagesFr: PageMessages = {
   'toPay.group.no-day': 'Sans échéance',
   'toPay.group.credit': 'Notes de crédit à imputer',
   'toPay.group.settled': 'Payées',
+  'toPay.noDayHint':
+    'Pas d’accord sur le paiement ? Entre entreprises, vous payez alors dans les 30 jours de la réception de la facture, ou de la livraison ou des travaux s’ils sont venus après. Si vous payez plus tard, le fournisseur peut demander des intérêts et 40 €, même sans mise en demeure (loi du 2 août 2002, art. 4 à 6).',
   'toPay.total': 'Total {amount}',
   'toPay.stillOpen': '{amount} à payer',
   'toPay.gross': '{amount} TVA comprise',
@@ -9080,6 +9126,8 @@ export const pagesFr: PageMessages = {
   'bankruptcy.kind.work': 'Travaux non facturés',
   'bankruptcy.kind.material': 'Matériel à nous sur le chantier',
   'bankruptcy.kind.other': 'Autre chose',
+  'bankruptcy.ownGoods':
+    'Ce matériel est-il encore à vous ? Une déclaration de créance ne le fait pas revenir. L’action en revendication doit être intentée avant que le curateur dépose le premier procès-verbal de vérification des créances, sinon ce droit est perdu (art. XX.194). Ce jour figure dans le jugement et peut suivre de près la déclaration. Appelez votre avocat maintenant.',
   'bankruptcy.description': 'Description',
   'bankruptcy.amount': 'Montant en euros',
   'bankruptcy.removeLine': 'Supprimer la ligne',
@@ -9107,15 +9155,22 @@ export const pagesFr: PageMessages = {
   'bankruptcy.totalWithout': 'Total {amount}, lignes sans montant : {count}',
   'bankruptcy.noAmount': 'pas encore de montant',
   'bankruptcy.late':
-    'Une déclaration tardive ne donne droit qu’à ce qui n’est pas encore réparti, à vos frais. Ce droit prend fin un an après le jugement, vers le {day}. Appelez votre avocat.',
+    'Une déclaration tardive ne donne droit qu’à ce qui n’est pas encore réparti, à vos frais. Ce droit prend fin dès que les créanciers sont convoqués à l’assemblée de clôture, et en règle générale au plus tard un an après le jugement, vers le {day}. Appelez votre avocat maintenant.',
   'bankruptcy.lateOver':
-    'Le droit à une déclaration tardive prend fin un an après le jugement. C’était vers le {day}. Appelez votre avocat.',
+    'En règle générale, le droit à une déclaration tardive prend fin un an après le jugement. C’était vers le {day}. Il existe quelques exceptions, par exemple si un autre tribunal a statué sur votre créance. Appelez votre avocat.',
   'bankruptcy.source':
-    'Code de droit économique, art. XX.155, § 1er et XX.165, § 1er. Non relu par un spécialiste.',
+    'Code de droit économique, art. XX.155, § 1er, XX.156, XX.165, alinéas 2 à 4, et XX.194. Non relu par un spécialiste.',
+  'bankruptcy.vat':
+    'Vous pouvez parfois récupérer la TVA d’une facture que votre client ne paiera plus. En cas de faillite, ce droit naît le jour du jugement (arrêté royal n° 4, art. 3). Demandez à votre comptable ce qu’il faut faire.',
   'bankruptcy.doc.title': 'Créance dans la faillite de {name}',
   'bankruptcy.doc.creditor': 'Créancier',
+  'bankruptcy.doc.ownNumber': 'Numéro d’entreprise du créancier',
+  'bankruptcy.doc.partyNumber': 'Numéro d’entreprise du failli',
+  'bankruptcy.doc.toComplete': '[à compléter]',
   'bankruptcy.doc.attach':
     'À joindre à la déclaration : les factures, la commande ou le devis, et la preuve des travaux et livraisons.',
+  'bankruptcy.doc.state':
+    'Indiquez aussi dans la déclaration votre siège ou domicile, et tout privilège, hypothèque ou sûreté. Sans ces données, le curateur peut rejeter la créance ou la traiter comme ordinaire (art. XX.156). Si un particulier s’est porté garant, indiquez son nom et son adresse dans la déclaration ou dans les trois mois du jugement, sinon il est libéré.',
   'bankruptcy.failed': 'Cela n’a pas fonctionné. Vérifiez les champs et réessayez.',
   'bankruptcy.error.switched-off':
     'Les dossiers de faillite sont désactivés dans les choix de l’entreprise.',
@@ -9163,7 +9218,7 @@ export const pagesFr: PageMessages = {
   'acceptance.guaranteeHint': 'Reprenez-la du contrat. Flie ne la devine pas.',
   'acceptance.follows': 'Ce qui en découle',
   'acceptance.law':
-    'Sources : ancien Code civil, art. 1792 et 2270 ; Code civil, art. 7.4.56 et 7.4.57, pour les contrats conclus dès le 1er septembre 2027 ; loi Breyne, art. 9. Conseil non vérifié par un spécialiste.',
+    'Sources : ancien Code civil, art. 1792 et 2270 ; Code civil, art. 7.4.56 et 7.4.57, pour les contrats conclus dès le 1er septembre 2027 ; pour les marchés publics, l’arrêté royal du 14 janvier 2013, art. 84 ; loi Breyne, art. 9. Conseil non vérifié par un spécialiste.',
   'acceptance.paper': 'Procès-verbal de réception',
   'acceptance.paperHint':
     'Imprimez-le, complétez-le sur chantier et signez-le avec le client. Il reprend les réserves ouvertes du projet.',
@@ -9182,6 +9237,10 @@ export const pagesFr: PageMessages = {
     'Jusqu’au {until}, compté depuis {from} le {start}. L’ancien Code civil ne dit pas depuis quelle réception : demandez à votre conseiller.',
   'acceptance.ten.new':
     'Défauts qui apparaissent jusqu’au {until}, compté depuis {from} le {start}. Une action est possible jusqu’au {claim}.',
+  'acceptance.ten.public':
+    'Jusqu’au {until}, à compter de la réception provisoire du {start}, si l’arrêté royal du 14 janvier 2013 s’applique (art. 84, § 2) et si vos documents du marché ne prévoient rien d’autre.',
+  'acceptance.ten.publicNew':
+    'Le nouveau Code civil compte à partir de la réception définitive, l’arrêté royal à partir de la réception provisoire. Demandez à votre conseiller quel jour compte.',
   'acceptance.ten.from.provisional': 'la réception provisoire',
   'acceptance.ten.from.final': 'la réception définitive',
   'acceptance.ten.from.single': 'la réception',
@@ -10514,7 +10573,7 @@ export const pagesFr: PageMessages = {
   'stop.noClaim.reason':
     'Flie ne prépare pas de feuille ici. Après une rétractation, un manquement grave ou un accord, d’autres règles s’appliquent : voyez les vérifications du contrat dans le devis, ou consultez votre conseiller.',
   'stop.noClaim.public':
-    'Flie ne prépare pas de feuille pour un marché public : d’autres règles s’y appliquent.',
+    'Flie ne prépare pas de feuille pour un marché public : d’autres règles s’y appliquent. Si l’autorité retire du travail ou l’arrête un temps, voyez les art. 80, § 5, et 38/12 de l’arrêté royal du 14 janvier 2013 : vous pouvez avoir droit à une indemnité.',
   'stop.noClaim.contract-day': 'Notez la date du contrat pour voir la feuille.',
   'stop.noClaim.price':
     'L’ancien article concerne les travaux à prix fixe. Notez que le prix est fixe pour voir la feuille, ou consultez votre conseiller.',

@@ -1574,7 +1574,7 @@ export const pagesEn = {
   'tender.source.reasons':
     'Act of 17 June 2013, art. 29/1, § 1, counted from the day the authority sent its letter.',
   'tender.source.suspension':
-    'Act of 17 June 2013, art. 23, counted from the last letter sent, once the reasons were given.',
+    'Act of 17 June 2013, art. 23, counted from the last letter sent, once the reasons were given. Do not wait for this day: without a standstill the authority may sign the contract at once, and as a rule a court can then no longer suspend it (art. 30). For works up to and including €2,702,000 no standstill is mandatory in 2026 and 2027.',
   'tender.other.workingDay': 'That day is not a working day; the last one before it is {date}.',
   'tender.other.short': 'In some cases (art. 18) the period is ten days: {date}.',
   'tender.missing.procedure-unknown': 'not known; choose the procedure.',
@@ -1594,7 +1594,7 @@ export const pagesEn = {
   'tender.before.recognition':
     'Recognition: {own}. Works above €75,000 for a category, or €50,000 for a subcategory, need one.',
   'tender.before.recognitionClass':
-    'Recognition: {own}. An estimate of this size needs class {class}. Works above €75,000 for a category, or €50,000 for a subcategory, need one.',
+    'Recognition: {own}. The amount of your bid decides the class, not the estimate; a bid as high as the estimate needs class {class}. You must hold the recognition when the contract is concluded. Works above €75,000 for a category, or €50,000 for a subcategory, need one.',
   'tender.before.noRecognition': 'none recorded for that day',
   'tender.before.debts': 'Subcontractors you name: look at their last debt check.',
   'tender.before.debtsLink': 'Open the debt checks',
@@ -1667,7 +1667,7 @@ export const pagesEn = {
   'siteCondition.why':
     'Photos from before the work show later what was already cracked or worn. Beside private neighbours no text read asks for them: they are your own evidence. Flie never says who caused damage.',
   'siteCondition.road.flanders':
-    'Infrastructure works in Ghent: the client or utility company may have the state of the place recorded before the works start, with dated photos. Invite the city at least one week ahead. Without a record accepted by all, the place is presumed to have been in good condition (city regulation of 2021, art. 27). Other cities were not read.',
+    'Infrastructure works in Ghent: the client or utility company may have the state of the place recorded before the works start, with dated photos. If you invite the city, do so at least one week ahead. Without a record accepted by all, the place is presumed to have been in good condition; for works of category 3, in the same condition as its surroundings (city regulation of 2021, art. 27). Other cities were not read.',
   'siteCondition.road.brussels':
     'Works on the public road in Brussels: whoever files the start notice first puts photos of existing damage in the government’s own system. Without them the place is presumed to be in good condition (ordinance of 3 May 2018, art. 90). Photos in Flie alone do not do that: download them here and upload them there.',
   'siteCondition.road.wallonia':
@@ -1958,6 +1958,8 @@ export const pagesEn = {
   'publicEvents.intro':
     'Record what costs time or money, or what the authority holds against you. Flie shows until when to report it and drafts the letter. You check and send it yourself. Don’t name people.',
   'publicEvents.none': 'Nothing recorded.',
+  'publicEvents.belowDecree':
+    'The estimated value is below €30,000. The royal decree of 14 January 2013 then does not apply by itself: the periods below hold only if your contract documents say so.',
   'publicEvents.add': 'Record an event',
   'publicEvents.kind': 'What happened',
   'publicEvents.kind.circumstance': 'Unforeseen circumstance',
@@ -1980,14 +1982,22 @@ export const pagesEn = {
     'Report it in writing by {day}, with its effect on time and cost. After that the claim lapses.',
   'publicEvents.by.authority':
     'Report it in writing by {day}, with its effect on time and cost. After that the claim lapses.',
-  'publicEvents.by.oral-order': 'Confirm the order in writing by {day} at the latest.',
+  'publicEvents.by.oral-order':
+    'Confirm the order to the leading official, by registered post or an electronic sending that proves the day, by {day} at the latest.',
   'publicEvents.by.failure-record':
     'Send your answer by {day}. After that, silence counts as acknowledging the facts.',
   'publicEvents.by.diary-entry':
     'Send your remarks by {day}. After that you are taken to agree with the entry.',
-  'publicEvents.byTime': 'Confirm the order in writing by {day} at {time} (48 hours).',
+  'publicEvents.byTime':
+    'Confirm the order to the leading official, by registered post or an electronic sending that proves the day, by {day} at {time} (48 hours).',
   'publicEvents.noTime':
     'The time of the order is not recorded, so Flie counts from the start of that day.',
+  'publicEvents.newPrices':
+    'Do you want other unit prices because the quantities change a lot (art. 80, § 2)? Say so in the same way by {day}, 30 days after the order.',
+  'publicEvents.orderEffect':
+    'Report the effect on time and cost as soon as you know it or should know it (art. 38/15).',
+  'publicEvents.runsOn':
+    'That day is not a working day. Under the counting rules the period runs on to {day}, but do not wait for it.',
   'publicEvents.sent': 'Sent on {day}.',
   'publicEvents.sentLate': 'Sent on {day}, after that period.',
   'publicEvents.passed': 'Period over',
@@ -2007,7 +2017,7 @@ export const pagesEn = {
   'publicEvents.badOrder': 'A day lies before the day it happened.',
   'publicEvents.keepsMarking': 'Remove the claims, the events and the advance first.',
   'publicEvents.source':
-    'Royal decree of 14 January 2013, arts. 38/9 to 38/16, 44, 80 and 83; no specialist has checked this. Calendar days: check a period that ends on a weekend or public holiday. Contract documents cannot change the 30 and 90 days if the decree covers the contract in full. For the other periods, check your contract documents. The decree applies only partly to small contracts.',
+    'Royal decree of 14 January 2013, arts. 38/9 to 38/16, 44, 80 and 83; no specialist has checked this. A period that ends on a Saturday, Sunday or public holiday runs on to the next working day, except the 48 hours (art. 4 and European Regulation 1182/71). Have this checked for a period after which a right lapses. For your own periods Flie shows the earliest day: do not wait longer. Contract documents cannot change the 30 and 90 days if the decree covers the contract in full. For the other periods, check your contract documents. Below an estimate of €30,000 the decree does not apply, unless your contract documents make it apply (arts. 5 and 6).',
   'wageNotices.title': 'Notices about unpaid wages',
   'wageNotices.intro':
     'For a written notice from the social inspection that a company working for yours, directly or further down, seriously fails to pay its workers’ wages. Keep the notice itself elsewhere: Flie stores no names or wages from it.',
@@ -2061,17 +2071,27 @@ export const pagesEn = {
   'wageNotices.source':
     'Wage Protection Act of 12 April 1965, arts. 35/1 to 35/6/4; Social Penal Code, arts. 49/1 and 49/3. No specialist has checked this. Flie does not decide whether your company is liable, pays nothing and ends no contract.',
   'publicContract.source':
-    'Royal decree of 14 January 2013, arts. 25, 69, 92, 93 and 95, as in force since 1 January 2025; no specialist has checked this. Calendar days: check whether a period that ends on a weekend or public holiday runs on. An older contract can follow earlier rules, and your contract documents can set other terms.',
+    'Royal decree of 14 January 2013, arts. 25 to 33, 69, 92, 93 and 95, as in force since 1 January 2025; no specialist has checked this. A period that ends on a Saturday, Sunday or public holiday runs on to the next working day (art. 4 and European Regulation 1182/71). For your own periods Flie shows the earliest day: do not wait longer. An older contract can follow earlier rules, and your contract documents can set other terms.',
   'publicContract.noGuarantee': 'No guarantee recorded.',
+  'publicContract.belowDecree':
+    'The estimated value is below €30,000. The royal decree of 14 January 2013 then does not apply by itself, only what your contract documents say. Without an agreement the authority pays within 30 days of receiving the invoice; after that interest and €40 are due (Act of 2 August 2002, arts. 4 to 6).',
+  'publicContract.estimateMissing':
+    'Fill in the estimated value: below €30,000 the royal decree of 14 January 2013 does not apply by itself (art. 5).',
   'publicContract.guaranteeNoValue':
     'Guarantee of {percentage}. Fill in the contract value under the project’s scope to see the amounts.',
   'publicContract.guaranteeOf': 'Guarantee of {percentage} of the contract value: {amount}.',
   'publicContract.guaranteeBelow':
     'Below an award amount of €50,000 the authority may not ask for a guarantee.',
+  'publicContract.guaranteePost':
+    'Post the guarantee within 30 days after the contract is concluded, unless the contract documents give more time. Your company’s annual closing does not count (art. 27). If you do not, not even within 15 days of a notice of default, the authority can withhold the sum with a penalty of 2% of the contract amount, or take a stricter measure (art. 29).',
   'publicContract.dueFirst':
     'Guarantee to be returned after the provisional acceptance: {first}; after the final acceptance: {second}. Less what you may owe the authority.',
   'publicContract.dueAll':
     'Guarantee to be returned in full: {amount}, less what you may owe the authority.',
+  'publicContract.releaseBy':
+    'The authority releases the part of the guarantee that is due after this acceptance by {day}, also if you do not ask. After that you are entitled to interest or to the cost of the guarantee (art. 33). If you paid in cash, ask for it anyway: that request counts as your claim for the interest.',
+  'publicContract.askAcceptance':
+    'Finished before or after the set day? Tell the leading official by registered post, or by an electronic sending that proves the day, and ask for the provisional acceptance at the same time. The 15 days then run from its receipt (art. 92, § 2).',
   'publicContract.provisionalBy':
     'Record of provisional acceptance, or of its refusal, due by {day}, once the test results are known.',
   'publicContract.provisional': 'Provisional acceptance on {day}.',
@@ -2095,8 +2115,12 @@ export const pagesEn = {
   'publicContract.paid': 'Paid on {day}.',
   'publicContract.lateBy':
     'Late by (days): {count}. If you met your own obligations, interest and €40 are due without a reminder (art. 69, §§ 1 and 2).',
+  'publicContract.lateCount': 'Late by (days): {count}.',
   'publicContract.processing.30': '30 days',
-  'publicContract.processing.60': '60 days, for an authority recognised for health care',
+  'publicContract.processing.60':
+    '60 days, for health care or when the contract documents set it with reasons',
+  'publicContract.careTerm':
+    'An authority recognised for health care can also set at most 30 days of checking and then 60 days for payment in the contract documents (art. 9, § 3/1). Flie does not follow that case.',
   'publicContract.field.label': 'Number or name of the claim',
   'publicContract.field.amount': 'Amount without VAT (€)',
   'publicContract.field.receivedOn': 'Received by the authority, with the detailed statement',
@@ -7104,6 +7128,7 @@ export const pagesEn = {
   'invoices.sellerBank': 'Bank account for payment',
   'invoices.saveSeller': 'Save your details',
   'invoices.taxOn': '{label} ({rate}) on {net}',
+  'invoices.taxShifted': '{statement}: {net}',
   'invoices.notSent':
     'Flie does not send invoices and does not say whether one meets the rules for your customer. Check with your accountant how it must reach them.',
   'invoices.invoice': 'Invoice',
@@ -7352,13 +7377,13 @@ export const pagesEn = {
   'invoices.particular.zero-rate':
     'A line at 0% has no statement that says why no VAT is charged. Add it to the tax code',
   'invoices.particular.zero-rate-wording':
-    'The words for the 0% lines: “Btw verlegd” when the customer owes the VAT, “Bijzondere vrijstellingsregeling van belasting” for the small-business scheme, or the ground of the exemption',
+    'The words for the 0% lines: “Btw verlegd” (French “Autoliquidation”) when the customer owes the VAT, “Bijzondere vrijstellingsregeling van belasting” (French “Régime particulier de la franchise de taxe”) for the small-business scheme, or the ground of the exemption',
   'invoices.particular.earlier-documents':
     'The number of the earlier invoice or invoices for the same work',
   'invoices.particular.earlier-documents-unknown':
     'Earlier invoices for the same work, if there are any: Flie finds only earlier progress claims',
   'invoices.particular.other-statements':
-    'Statements that other VAT rules ask for, such as for the reduced rate for renovation',
+    'Statements that other VAT rules ask for, such as for reverse charge on construction work and the 6% rate for renovation',
   'eInvoice.title': 'Structured e-invoice',
   'eInvoice.noVatNumber':
     'This customer has no VAT number on the invoice, so Flie offers no structured file. A business customer’s VAT number goes in the customer’s details before you issue the invoice.',
@@ -7403,7 +7428,20 @@ export const pagesEn = {
   'eInvoice.about': 'About this file',
   'eInvoice.hint':
     'The file follows Peppol BIS Billing 3.0 as read by Flie. Your Peppol provider checks it against all the rules before sending; Flie does not. It states Belgium as the country of both addresses and uses both company numbers as Peppol addresses. The default comes from royal decree no. 1 on VAT, art. 13ter; exceptions exist, so ask your accountant.',
-  'invoices.advice.no-due-date': 'There is no payment term, so no due date is printed.',
+  'invoices.advice.no-due-date':
+    'There is no payment term, so no due date is printed. Between businesses it is 30 days from receipt of the invoice when nothing was agreed (Act of 2 August 2002, art. 4).',
+  'invoices.advice.long-term':
+    'Between businesses you can agree at most 60 days, unless a royal decree allows more in your sector. A longer term does not count (Act of 2 August 2002, art. 4).',
+  'invoices.advice.issue-by':
+    'Issue the invoice by the 15th of the month after the one in which the work was finished or an advance was paid. If you invoice in stages, it is the month after each period (royal decree no. 1, art. 4).',
+  'invoices.advice.register':
+    'Enter this credit note in the register of correcting documents. If you cannot produce that register, you pay the refunded VAT back (royal decree no. 4, art. 4). Flie does not keep it; ask your accountant.',
+  'invoices.statement.reverse-charge':
+    'Construction work under reverse charge: also put these words on the invoice if the customer did not tell you that they file no periodic VAT return (royal decree no. 1, art. 20, § 3). If they do not contest them in writing within a month, you are not liable if it turns out they need not file one, except in case of collusion.',
+  'invoices.statement.renovation':
+    'Renovation of a home at 6%: these words on the invoice are a condition of the rate (royal decree no. 20, table A, heading XXXI, § 1, 5°). Also state why the rate applies. Other rules apply to other work at 6%.',
+  'invoices.statement.copy':
+    'Copy the text to the note on the invoice. When in doubt, ask your accountant.',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',
   'invoices.noLines': 'No lines yet.',
@@ -8653,6 +8691,8 @@ export const pagesEn = {
   'customerPayments.group.disputed': 'Disputed by the customer',
   'customerPayments.group.overpaid': 'Paid too much',
   'customerPayments.group.settled': 'Paid',
+  'customerPayments.noDayHint':
+    'A business pays within 30 days of receiving the invoice when you agreed nothing, or of the delivery or work if that came later. You can agree up to 60 days (Act of 2 August 2002, art. 4).',
   'customerPayments.total': '{amount} in all',
   'customerPayments.stillOpen': '{amount} open',
   'customerPayments.over': '{amount} too much',
@@ -8697,6 +8737,9 @@ export const pagesEn = {
   'customerPayments.letter': 'Text of the reminder',
   'customerPayments.letterHint':
     'Check the text and send it yourself. The term assumes a letter posted today. Then record above that the reminder was sent.',
+  'customerPayments.clause': 'Penalty clause in your terms: amount and interest (optional)',
+  'customerPayments.clauseHint':
+    'If your terms have a penalty clause, the first reminder to a private person is complete only with the amount you will claim if they do not pay in time. It also names the work and the due day: add what is missing (art. XIX.2, § 3). Art. XIX.4 limits the amount; when in doubt, ask your adviser. Flie does not keep what you type here.',
   'customerPayments.letterUnknown':
     'Choose the kind of customer first. Until then the text follows the rules for a private person.',
   'customerPayments.letterDisputed':
@@ -8705,7 +8748,7 @@ export const pagesEn = {
   'customerPayments.kept':
     'Payments and reminders go {years} years after the invoice and the last entry. The invoice itself stays.',
   'customerPayments.source':
-    'Economic Law Code, arts. I.1, 9° and XIX.2. Not checked by a specialist.',
+    'Economic Law Code, arts. I.1, 9° and XIX.2 to XIX.4; Act of 2 August 2002, art. 4. Not checked by a specialist.',
   'customerPayments.failed': 'That did not work. Try again.',
   'customerPayments.error.switched-off':
     'Payments by customers are switched off under Company choices.',
@@ -8727,6 +8770,8 @@ export const pagesEn = {
   'customerPayments.doc.reference': 'Your reference: {reference}',
   'customerPayments.doc.earlier': 'Earlier reminder: {days}.',
   'customerPayments.doc.term': 'You have up to and including {day} to pay.',
+  'customerPayments.doc.clause':
+    'If you do not pay within that term, we will also claim, under our terms: {clause}. Before that term ends we claim no costs, interest or compensation.',
   'customerPayments.doc.now': 'We ask you to pay this amount now.',
   'customerPayments.doc.account': 'Account: {account}, naming {number}.',
   'customerPayments.doc.noCosts': 'This reminder is free. We ask no interest and no costs in it.',
@@ -8784,6 +8829,8 @@ export const pagesEn = {
   'toPay.group.no-day': 'Without a due day',
   'toPay.group.credit': 'Credit notes to set off',
   'toPay.group.settled': 'Paid',
+  'toPay.noDayHint':
+    'No agreement on payment? Between businesses you then pay within 30 days of receiving the invoice, or of the delivery or work if that came later. If you pay later, the supplier can ask for interest and €40, even without a reminder (Act of 2 August 2002, arts. 4 to 6).',
   'toPay.total': '{amount} in all',
   'toPay.stillOpen': '{amount} open',
   'toPay.gross': '{amount} with VAT',
@@ -8848,6 +8895,8 @@ export const pagesEn = {
   'bankruptcy.kind.work': 'Work not invoiced',
   'bankruptcy.kind.material': 'Our material on site',
   'bankruptcy.kind.other': 'Something else',
+  'bankruptcy.ownGoods':
+    'Is this material still yours? Entering a claim does not get it back. A court action to reclaim it must be started before the trustee files the first report verifying the claims, or that right is lost (art. XX.194). That day is in the judgment and can come soon after the claim. Call your lawyer now.',
   'bankruptcy.description': 'Description',
   'bankruptcy.amount': 'Amount in euro',
   'bankruptcy.removeLine': 'Remove line',
@@ -8875,15 +8924,22 @@ export const pagesEn = {
   'bankruptcy.totalWithout': '{amount} in all, lines without an amount: {count}',
   'bankruptcy.noAmount': 'no amount yet',
   'bankruptcy.late':
-    'A late claim shares only in what was not paid out yet, at your own cost. That right ends one year after the judgment, around {day}. Call your lawyer.',
+    'A late claim shares only in what was not paid out yet, at your own cost. That right ends as soon as the creditors are called to the closing meeting, and as a rule at the latest one year after the judgment, around {day}. Call your lawyer now.',
   'bankruptcy.lateOver':
-    'The right to a late claim ends one year after the judgment. That was around {day}. Call your lawyer.',
+    'As a rule the right to a late claim ends one year after the judgment. That was around {day}. There are a few exceptions, for example if another court decided on your claim. Call your lawyer.',
   'bankruptcy.source':
-    'Economic Law Code, arts. XX.155, § 1 and XX.165, § 1. Not checked by a specialist.',
+    'Economic Law Code, arts. XX.155, § 1, XX.156, XX.165, second to fourth paragraphs, and XX.194. Not checked by a specialist.',
+  'bankruptcy.vat':
+    'You can sometimes get back the VAT on an invoice your customer will no longer pay. In a bankruptcy that right arises on the day of the judgment (royal decree no. 4, art. 3). Ask your accountant what to do.',
   'bankruptcy.doc.title': 'Claim in the bankruptcy of {name}',
   'bankruptcy.doc.creditor': 'Creditor',
+  'bankruptcy.doc.ownNumber': 'Company number of the creditor',
+  'bankruptcy.doc.partyNumber': 'Company number of the bankrupt party',
+  'bankruptcy.doc.toComplete': '[to complete]',
   'bankruptcy.doc.attach':
     'To attach to the claim: the invoices, the order or quotation, and proof of the work and deliveries.',
+  'bankruptcy.doc.state':
+    'Also state in the claim your seat or home address, and any priority, mortgage or security. Without them the trustee can reject the claim or treat it as an ordinary one (art. XX.156). If a private person gave a personal guarantee, name them and their address in the claim or within three months of the judgment, or they are released.',
   'bankruptcy.failed': 'That did not work. Check the fields and try again.',
   'bankruptcy.error.switched-off': 'Files for a bankruptcy are switched off under Company choices.',
   'bankruptcy.error.stale-version':
@@ -8929,7 +8985,7 @@ export const pagesEn = {
   'acceptance.guaranteeHint': 'Take it from the contract. Flie does not guess it.',
   'acceptance.follows': 'What follows',
   'acceptance.law':
-    'Sources: old Civil Code, art. 1792 and 2270; Civil Code, art. 7.4.56 and 7.4.57, for contracts from 1 September 2027; Breyne Act, art. 9. Advice, not checked by a specialist.',
+    'Sources: old Civil Code, art. 1792 and 2270; Civil Code, art. 7.4.56 and 7.4.57, for contracts from 1 September 2027; for public contracts the royal decree of 14 January 2013, art. 84; Breyne Act, art. 9. Advice, not checked by a specialist.',
   'acceptance.paper': 'Acceptance record',
   'acceptance.paperHint':
     'Print it, fill it in on site and sign it with the customer. It lists the open snags of the project.',
@@ -8948,6 +9004,10 @@ export const pagesEn = {
     'Until {until}, counted from {from} on {start}. The old Civil Code does not say from which acceptance it runs: ask your adviser.',
   'acceptance.ten.new':
     'Defects that appear until {until}, counted from {from} on {start}. A claim can come until {claim}.',
+  'acceptance.ten.public':
+    'Until {until}, counted from the provisional acceptance on {start}, if the royal decree of 14 January 2013 applies (art. 84, § 2) and your contract documents set nothing else.',
+  'acceptance.ten.publicNew':
+    'The new Civil Code counts from the final acceptance, the royal decree from the provisional one. Ask your adviser which day counts.',
   'acceptance.ten.from.provisional': 'the provisional acceptance',
   'acceptance.ten.from.final': 'the final acceptance',
   'acceptance.ten.from.single': 'the acceptance',
@@ -10249,7 +10309,8 @@ export const pagesEn = {
   'stop.law.unknown': 'Record the day of the contract: it decides which article applies.',
   'stop.noClaim.reason':
     'Flie prepares no sheet here. After a withdrawal, a serious failure or an agreement other rules apply: see the quotation’s contract checks, or ask your adviser.',
-  'stop.noClaim.public': 'Flie prepares no sheet for a public contract: other rules apply there.',
+  'stop.noClaim.public':
+    'Flie prepares no sheet for a public contract: other rules apply there. If the authority takes work away or stops it for a time, see arts. 80, § 5, and 38/12 of the royal decree of 14 January 2013: you may be entitled to compensation.',
   'stop.noClaim.contract-day': 'Record the day of the contract to see the sheet.',
   'stop.noClaim.price':
     'The old article is about work at a fixed price. Record that the price is fixed to see the sheet, or ask your adviser.',
