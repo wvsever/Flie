@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import type { Worker } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
+import { AgreementLinks } from './agreement-links';
 import { I18n } from '../i18n/i18n.service';
 import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
@@ -54,7 +55,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-travel-days',
-  imports: [RouterLink, TravelYearCard],
+  imports: [RouterLink, TravelYearCard, AgreementLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -217,6 +218,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
         <flie-travel-year [year]="year" [revision]="revision()" [nameOf]="nameOfWorker" />
       }
       <p class="muted small">{{ i18n.t('travelDays.source') }}</p>
+      <flie-agreement-links [numbers]="['156421', '181686', '198496']" />
     </div>
   `,
 })

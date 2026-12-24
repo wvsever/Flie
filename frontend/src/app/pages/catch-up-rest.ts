@@ -8,35 +8,11 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { TimesheetRow } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
-import type { AbsenceCategory } from '../shared/absences';
-import { belgianPublicHolidays } from '../shared/belgian-holidays';
-import type { CalendarEntry } from '../shared/calendar';
-import { replacedHolidayDates } from '../shared/replacement-days';
-import { localToday, mondayOf, shiftDays } from '../shared/today';
-import {
-  catchUpLedger,
-  type RestDay,
-  type RestOwed,
-  type WeekTotals,
-} from '../shared/working-time';
-
-interface PlanAbsence {
-  readonly workerId: string;
-  readonly date: string;
-  readonly category: AbsenceCategory | null;
-  readonly catchUpRest?: boolean;
-  /** Approved as construction catch-up rest (ADR 0024): not counted for Sunday or holiday work. */
-  readonly constructionCatchUp?: boolean;
-  readonly workerName: string;
-}
-
-/** Weeks of recorded time read: this one and the six before, the longest window (six weeks). */
-const WEEKS_BACK = 6;
-/** The plan endpoint takes at most 63 days in one request. */
-const PLAN_SPAN = 62;
+import { localToday } from '../shared/today';
+import type { RestOwed } from '../shared/working-time';
+import { readCatchUp, type PlanAbsence } from './catch-up-ledger';
 
 /**
  * The catch-up rest ledger for administrators (BC22, ADR 0044 amendment of 6 December 2026):
@@ -120,67 +96,10 @@ export class CatchUpRestPage implements OnInit {
   }
 
   private async load(): Promise<void> {
-    const today = localToday(this.company.timeZone());
-    const thisMonday = mondayOf(today);
-    const first = shiftDays(thisMonday, -7 * WEEKS_BACK);
-    // Rest days from the first week read to six weeks after today, the latest a due day can be.
-    const last = shiftDays(today, 42);
-    const spans: [string, string][] = [];
-    for (let from = first; from <= last; from = shiftDays(from, PLAN_SPAN + 1)) {
-      const to = shiftDays(from, PLAN_SPAN);
-      spans.push([from, to < last ? to : last]);
-    }
     try {
-      const [weeks, plans, calendar] = await Promise.all([
-        Promise.all(
-          Array.from({ length: WEEKS_BACK + 1 }, (_, i) => shiftDays(first, 7 * i)).map(
-            async (monday): Promise<WeekTotals> => ({
-              monday,
-              rows: (
-                await this.api.get<{ timesheets: TimesheetRow[] }>(`/timesheets?week=${monday}`)
-              ).timesheets,
-            }),
-          ),
-        ),
-        Promise.all(
-          spans.map(([from, to]) =>
-            this.api.get<{ absences: PlanAbsence[] }>(`/plan?from=${from}&to=${to}`),
-          ),
-        ),
-        // About two months either side, so a replacement day outside the weeks read still shows
-        // that a holiday in them is replaced.
-        this.api.get<{ entries: CalendarEntry[] }>(
-          `/calendar?from=${shiftDays(first, -62)}&to=${shiftDays(thisMonday, 6 + 62)}`,
-        ),
-      ]);
-      const holidays = new Map<string, string>();
-      for (const year of new Set([first.slice(0, 4), today.slice(0, 4)]))
-        for (const { holiday, date } of belgianPublicHolidays(Number(year)))
-          holidays.set(date, this.i18n.t(`calendar.holiday.${holiday}`));
-      for (const entry of calendar.entries) {
-        if (entry.kind !== 'public-holiday') continue;
-        for (let day = entry.startsOn; day <= entry.endsOn; day = shiftDays(day, 1))
-          holidays.set(day, entry.name);
-      }
-      const absences = plans.flatMap((plan) => plan.absences);
-      const construction = absences.filter((a) => a.constructionCatchUp === true);
-      this.construction.set(
-        [...new Map(construction.map((a) => [`${a.workerId} ${a.date}`, a])).values()].sort(
-          (a, b) => a.date.localeCompare(b.date) || a.workerName.localeCompare(b.workerName),
-        ),
-      );
-      const restDays: RestDay[] = absences
-        .filter(
-          (a) =>
-            a.catchUpRest === true ||
-            (a.category === 'compensatory-rest' && a.constructionCatchUp !== true),
-        )
-        .map((a) => ({ workerId: a.workerId, date: a.date }));
-      // A rest day split in parts is one day.
-      const unique = [...new Map(restDays.map((r) => [`${r.workerId} ${r.date}`, r])).values()];
-      const years = new Set([Number(first.slice(0, 4)), Number(today.slice(0, 4))]);
-      const replacedHolidays = replacedHolidayDates(years, calendar.entries);
-      this.lines.set(catchUpLedger({ weeks, holidays, replacedHolidays, restDays: unique, today }));
+      const read = await readCatchUp(this.api, this.i18n, localToday(this.company.timeZone()));
+      this.construction.set(read.construction);
+      this.lines.set(read.lines);
     } catch (error: unknown) {
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     }

@@ -1357,6 +1357,52 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /company-agreements:
+    get:
+      operationId: listCompanyAgreements
+      summary: The collective agreements the company added itself (administrators, BC30, ADR 0074).
+      responses:
+        '200':
+          description: The agreements, by start day, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [agreements]
+                properties:
+                  agreements:
+                    type: array
+                    items: { $ref: '#/components/schemas/CompanyAgreement' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addCompanyAgreement
+      summary: Add a collective agreement (administrators, BC30).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. A registration number already on the list is 409
+        number-taken, and a hundred-and-first agreement is 409 too-many-agreements. No rule reads
+        what is recorded.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CompanyAgreement' }
+      responses:
+        '200': { description: A replay of the same agreement. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /company-agreements/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeCompanyAgreement
+      summary: Remove an agreement the company added (administrators, BC30).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /company-recognitions:
     get:
       operationId: listCompanyRecognitions
@@ -13006,6 +13052,29 @@ components:
           type: [string, 'null']
           format: date
           description: Required for a plan.
+    CompanyAgreement:
+      type: object
+      required: [id, title, concludedOn, startsOn]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string, minLength: 1, maxLength: 160 }
+        number:
+          type: [string, 'null']
+          maxLength: 40
+          description: The whole registration number, such as 123456/CO/124.
+        concludedOn: { type: string, format: date }
+        startsOn: { type: string, format: date }
+        endsOn:
+          { type: [string, 'null'], format: date, description: The last day; not before startsOn. }
+        noticeOn:
+          type: [string, 'null']
+          format: date
+          description: The day of the deposit notice in the Belgian Gazette.
+        decreeSignedOn:
+          type: [string, 'null']
+          format: date
+          description: The royal decree making it generally binding; with decreePublishedOn or neither.
+        decreePublishedOn: { type: [string, 'null'], format: date }
     CompanyRecognition:
       type: object
       required: [id, category, recognitionClass, provisional]

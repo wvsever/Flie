@@ -235,7 +235,9 @@ import * as publicContracts from '../application/public-contracts';
 import { D1PublicContractStore } from './adapters/d1-public-contract-store';
 import * as prevention from '../application/prevention-documents';
 import { D1PreventionDocumentStore } from './adapters/d1-prevention-document-store';
+import * as companyAgreements from '../application/company-agreements';
 import * as recognitions from '../application/recognitions';
+import { D1CompanyAgreementStore } from './adapters/d1-company-agreement-store';
 import { D1RecognitionStore } from './adapters/d1-recognition-store';
 import { D1ProjectCertificateStore } from './adapters/d1-project-certificate-store';
 import { D1TravelDayStore } from './adapters/d1-travel-day-store';
@@ -2371,6 +2373,32 @@ const PREVENTION_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Collective agreements the company adds beside the shipped list (BC30, ADR 0074). */
+function companyAgreementDeps(c: Context): companyAgreements.CompanyAgreementDeps {
+  return { agreements: new D1CompanyAgreementStore(c.env.DB), clock: c.sites.clock };
+}
+
+const COMPANY_AGREEMENT_HANDLERS = {
+  'companyAgreements.list': siteRead(
+    (c) => companyAgreements.listCompanyAgreements(companyAgreementDeps(c), c.actor),
+    (value) => value,
+  ),
+  'companyAgreements.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await companyAgreements.addCompanyAgreement(
+        companyAgreementDeps(c),
+        c.actor,
+        body,
+      );
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'companyAgreement.remove': siteRead(
+    (c) => companyAgreements.removeCompanyAgreement(companyAgreementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Contractor recognitions, the company's own and its chain's (BC31, ADR 0083). */
 function recognitionDeps(c: Context): recognitions.RecognitionDeps {
   return {
@@ -3740,6 +3768,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...TRAVEL_DAY_HANDLERS,
   ...PROJECT_CERTIFICATE_HANDLERS,
   ...PUBLIC_CONTRACT_HANDLERS,
+  ...COMPANY_AGREEMENT_HANDLERS,
   ...RECOGNITION_HANDLERS,
   ...PREVENTION_HANDLERS,
   ...WORK_RULES_HOURS_HANDLERS,

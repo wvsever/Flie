@@ -42,3 +42,16 @@ Decided by the project owner on 24 December 2026 as a setting of the company's a
 - **No hours and no payroll line.** The month list shows the day, the site, the weather, the case and the planned times, without hours lost. The payroll week leaves them out: its weather kind is for a day that had started. Whether the day is paid or is temporary unemployment is for payroll; Flie decides neither and sends nothing to the RVA.
 - **Contradictions are shown, not refused.** When time was recorded that day, the site page and the month list say "time was recorded that day, check". A supervisor sees this only for time at that site.
 - **Not built.** Recording a day ahead (the choice covers today and the six days before), the list for the RVA's monthly notice, and a warning when time is approved on such a day.
+
+## Amendment, 24 December 2026: the facts for the RVA's monthly notice
+
+Status: accepted by the agent on 24 December 2026 on the same terms, for the last two items of [BC6](../belgian-construction-plan.md#ticket-bc6). No migration. Synthetic data only; no legal validation.
+
+- **Where.** The month list under **Payroll** gains a card, for administrators, when whole days not worked are recorded in the month; so only where the company's administrator switched that choice on.
+- **What.** Per worker: the first whole day not worked in the month, the working day after it, the site's full address and the weather. With the employer's name these are what Flie holds of the royal decree of 14 November 2011, art. 1bis. The card names what is missing: the employer's address and enterprise number, the worker's national number, the work under way and why it was impossible. Flie does not show the national number there.
+- **The last day** is the next working day. The decree does not define it; Flie uses leaflet E21's count for economic reasons, as in [ADR 0064](0064-economic-unemployment-pc124.md), and the text says that the first day itself is in time either way.
+- **Catch-up rest first.** Full rest days owed for earlier Sunday or public-holiday work and not given before the day are named (Employment Contracts Act, art. 51bis), from the ledger of [ADR 0044](0044-working-time-advice.md). That ledger reads six weeks of recorded time, so the card says when it cannot cover everything. Rest owed under other rules is not known.
+- **Left out:** other staff, and days with recorded time. Each line names the worker's employer that day, since that employer makes the notice, which for hired or posted workers is another company.
+- **Nothing is decided.** Flie does not know whether a worker is put on temporary unemployment, stores nothing new, sends nothing and refuses nothing.
+
+Not built: keeping the RVA's receipt number for a bad-weather notice, and a warning when time is approved on such a day.

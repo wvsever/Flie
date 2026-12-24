@@ -5468,6 +5468,41 @@ export const pagesFr: PageMessages = {
   'agreements.usedIn': 'Utilisée dans',
   'agreements.law':
     'Calcul des dates : loi du 5 décembre 1968, art. 25, 26, 31 et 32. Un arrêté royal rétroagit au début de la convention, au plus un an avant sa publication. Un avis compte quinze jours après sa publication.',
+  'agreements.behind': 'Convention collective derrière ces chiffres :',
+  'ownAgreements.title': 'Ajoutées par votre entreprise',
+  'ownAgreements.intro':
+    'Les conventions qui ne sont pas dans la liste ci-dessus, comme une convention de votre propre entreprise. Recopiez-les de la convention elle-même ; Flie ne recherche rien, et aucun chiffre dans Flie ne change à cause d’elles.',
+  'ownAgreements.none': 'Aucune convention ajoutée.',
+  'ownAgreements.add': 'Ajouter une convention',
+  'ownAgreements.name': 'Son objet',
+  'ownAgreements.number': 'Numéro d’enregistrement, s’il est connu (par exemple 123456/CO/124)',
+  'ownAgreements.concludedOn': 'Conclue le',
+  'ownAgreements.startsOn': 'En vigueur à partir du',
+  'ownAgreements.endsOn': 'Dernier jour (laisser vide sans date de fin)',
+  'ownAgreements.noticeOn': 'Avis au Moniteur belge, s’il est connu',
+  'ownAgreements.decreeSignedOn': 'Arrêté royal du, s’il existe',
+  'ownAgreements.decreePublishedOn': 'Arrêté royal publié le',
+  'ownAgreements.record': 'Ajouter la convention',
+  'ownAgreements.recorded': 'Ajoutée : {title}.',
+  'ownAgreements.remove': 'Supprimer',
+  'ownAgreements.removeOne': 'Supprimer {title}',
+  'ownAgreements.removed': 'Supprimée : {title}.',
+  'ownAgreements.concluded': 'Conclue le {date}',
+  'ownAgreements.numbered': 'N° {number} du {date}',
+  'ownAgreements.taken': 'Une convention avec ce numéro est déjà dans votre liste.',
+  'ownAgreements.full':
+    'Votre liste est pleine (100 conventions). Supprimez-en une dont vous n’avez plus besoin.',
+  'ownAgreements.titleNeeded': 'Indiquez l’objet de la convention, en 160 caractères au maximum.',
+  'ownAgreements.daysNeeded': 'Indiquez le jour de la conclusion et le jour du début.',
+  'ownAgreements.endBeforeStart': 'Le dernier jour précède le premier jour.',
+  'ownAgreements.decreeDays':
+    'Indiquez les deux jours de l’arrêté royal, ou aucun. Il est publié le jour de sa signature ou après.',
+  'ownAgreements.binds.decree':
+    'Lie tous les employeurs de sa commission paritaire à partir du {from} : arrêté royal du {signed}, Moniteur belge du {published}.',
+  'ownAgreements.binds.notice':
+    'Si elle a été conclue en commission paritaire, elle lie les employeurs non membres des organisations signataires à partir du {from}, sauf clause contraire écrite d’un contrat individuel : avis au Moniteur belge du {published}. Un employeur qui l’a signée est lié dès le début.',
+  'ownAgreements.binds.unknown':
+    'Un employeur qui l’a signée, ou membre d’une organisation signataire, est lié dès le début (loi du 5 décembre 1968, art. 19). Aucun avis ni arrêté royal n’est indiqué.',
   'agreements.version': 'Liste version {number} du {date}.',
   'allowances.title': 'Suppléments et indemnités du secteur',
   'allowances.link': 'Suppléments, chèques-repas, outillage, et nourriture et logement',
@@ -5956,6 +5991,24 @@ export const pagesFr: PageMessages = {
   'weatherMonth.none': 'Aucun arrêt pour intempéries enregistré ce mois-ci.',
   'weatherMonth.note':
     'Les heures perdues concernent les jours où le travail avait commencé puis a été arrêté. Les jours où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer sont indiqués sans heures, si votre entreprise les enregistre (Paramètres, Choix de l’entreprise). Flie n’envoie rien à l’ONEM ni au fonds de sécurité d’existence.',
+  // The facts for the RVA's monthly bad-weather notice (BC6, ADR 0091).
+  'weatherNotice.title': 'Pour la communication mensuelle à l’ONEM',
+  'weatherNotice.intro':
+    'Si votre entreprise met ces ouvriers en chômage temporaire pour intempéries, l’ONEM reçoit une communication électronique par ouvrier et par mois civil, sur le premier jour. Flie n’envoie rien et ne sait pas si vous le faites. Un jour où quelqu’un avait commencé n’est jamais un tel jour.',
+  'weatherNotice.first':
+    'Premier jour complet non travaillé : {first}. Communication ce jour-là ou au plus tard le {due}.',
+  'weatherNotice.employer': 'Employeur : {employer}',
+  'weatherNotice.noEmployer': 'non enregistré',
+  'weatherNotice.place': 'Aurait travaillé à : {place}',
+  'weatherNotice.weather': 'Temps : {weather}',
+  'weatherNotice.owed':
+    'Repos compensatoire à accorder d’abord, pour le travail du : {days}. Le contrat ne peut être suspendu qu’après l’octroi des jours complets de repos dus (loi du 3 juillet 1978, art. 51bis).',
+  'weatherNotice.missing':
+    'À ajouter vous-même : l’adresse et le numéro d’entreprise de l’employeur, le numéro de registre national de l’ouvrier, la nature du travail en cours et la raison pour laquelle ce temps le rendait impossible.',
+  'weatherNotice.partial':
+    'Le repos compensatoire est calculé d’après le temps enregistré des six dernières semaines, et tout n’a pas pu être vérifié pour ces jours. Vérifiez vous-même le travail plus ancien des dimanches et jours fériés.',
+  'weatherNotice.source':
+    'Arrêté royal du 14 novembre 2011, art. 1bis. Si vous êtes certain que le travail s’arrêtera, le jour ouvrable précédent est aussi permis. Le jour ouvrable suivant saute les dimanches, les jours fériés et les jours de repos de votre calendrier, comme la feuille info E21 de l’ONEM compte pour les causes économiques ; le premier jour même, vous êtes à temps dans tous les cas. Aucune communication n’est nécessaire pour un ouvrier déjà signalé ce mois-là pour accident technique ou causes économiques (loi du 3 juillet 1978, art. 50). C’est l’employeur de l’ouvrier qui fait la communication. Le personnel autre qu’ouvrier et les jours avec du temps enregistré ne sont pas repris. Non validé par un spécialiste.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Factures',
   'invoices.hint':

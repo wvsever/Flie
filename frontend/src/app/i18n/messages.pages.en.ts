@@ -5322,6 +5322,40 @@ export const pagesEn = {
   'agreements.usedIn': 'Used in',
   'agreements.law':
     'How the dates are worked out: Act of 5 December 1968, arts. 25, 26, 31 and 32. A royal decree works back to the start of the agreement, at most one year before its publication. A notice counts from fifteen days after it.',
+  'agreements.behind': 'Collective agreement behind these figures:',
+  'ownAgreements.title': 'Added by your company',
+  'ownAgreements.intro':
+    'Agreements that are not on the list above, such as your own company agreement. Type them from the agreement itself; Flie looks nothing up, and no figure in Flie changes because of one.',
+  'ownAgreements.none': 'No agreement added.',
+  'ownAgreements.add': 'Add an agreement',
+  'ownAgreements.name': 'What it is about',
+  'ownAgreements.number': 'Registration number, if known (for example 123456/CO/124)',
+  'ownAgreements.concludedOn': 'Concluded on',
+  'ownAgreements.startsOn': 'In force from',
+  'ownAgreements.endsOn': 'Last day (leave empty without an end date)',
+  'ownAgreements.noticeOn': 'Notice in the Belgian Gazette, if known',
+  'ownAgreements.decreeSignedOn': 'Royal decree of, if any',
+  'ownAgreements.decreePublishedOn': 'Royal decree published on',
+  'ownAgreements.record': 'Add agreement',
+  'ownAgreements.recorded': 'Added: {title}.',
+  'ownAgreements.remove': 'Remove',
+  'ownAgreements.removeOne': 'Remove {title}',
+  'ownAgreements.removed': 'Removed: {title}.',
+  'ownAgreements.concluded': 'Concluded on {date}',
+  'ownAgreements.numbered': 'No. {number} of {date}',
+  'ownAgreements.taken': 'An agreement with this number is already on your list.',
+  'ownAgreements.full': 'Your list is full (100 agreements). Remove one you no longer need.',
+  'ownAgreements.titleNeeded': 'Type what the agreement is about, in at most 160 characters.',
+  'ownAgreements.daysNeeded': 'Fill in the day it was concluded and the day it starts.',
+  'ownAgreements.endBeforeStart': 'The last day is before the first day.',
+  'ownAgreements.decreeDays':
+    'Fill in both days of the royal decree, or neither. It is published on or after the day it was signed.',
+  'ownAgreements.binds.decree':
+    'Binds every employer of its joint committee from {from}: royal decree of {signed}, Belgian Gazette of {published}.',
+  'ownAgreements.binds.notice':
+    'If it was made in a joint committee, it binds employers outside the signing organisations from {from}, unless a written individual contract says otherwise: notice in the Belgian Gazette of {published}. An employer that signed it is bound from its start.',
+  'ownAgreements.binds.unknown':
+    'An employer that signed it, or is a member of an organisation that did, is bound from its start (Act of 5 December 1968, art. 19). No notice or royal decree is recorded.',
   'agreements.version': 'List version {number} of {date}.',
   'allowances.title': 'Sector supplements and allowances',
   'allowances.link': 'Supplements, meal vouchers, tools, and board and lodging',
@@ -5797,6 +5831,24 @@ export const pagesEn = {
   'weatherMonth.none': 'No weather stops recorded in this month.',
   'weatherMonth.note':
     'Hours lost are for days on which work had started and was then stopped. Days on which someone was told not to come or could not start are listed without hours, if your company records them (Settings, Company choices). Flie sends nothing to the RVA or the construction fund.',
+  // The facts for the RVA's monthly bad-weather notice (BC6, ADR 0091).
+  'weatherNotice.title': 'For the monthly notice to the RVA',
+  'weatherNotice.intro':
+    'If your company puts these workers on temporary unemployment for bad weather, the RVA gets one electronic notice per worker and calendar month, about the first day. Flie sends nothing and does not know whether you do. A day someone had started on is never such a day.',
+  'weatherNotice.first':
+    'First whole day not worked: {first}. Notice that day or by {due} at the latest.',
+  'weatherNotice.employer': 'Employer: {employer}',
+  'weatherNotice.noEmployer': 'not recorded',
+  'weatherNotice.place': 'Would have worked at: {place}',
+  'weatherNotice.weather': 'Weather: {weather}',
+  'weatherNotice.owed':
+    'Catch-up rest to give first, for work on: {days}. The contract can be suspended only after full rest days that are owed have been given (Act of 3 July 1978, art. 51bis).',
+  'weatherNotice.missing':
+    'Still to add yourself: the employer’s address and enterprise number, the worker’s national number, the kind of work under way and why this weather made it impossible.',
+  'weatherNotice.partial':
+    'Catch-up rest is worked out from the recorded time of the last six weeks, and not everything could be checked for these days. Check older Sunday and public-holiday work yourself.',
+  'weatherNotice.source':
+    'Royal decree of 14 November 2011, art. 1bis. If you are sure the work will stop, the working day before is allowed too. The next working day skips Sundays, public holidays and the rest days in your calendar, as RVA leaflet E21 counts for economic reasons; sending on the first day itself is in time either way. No notice is needed for a worker already reported that month for a technical breakdown or economic reasons (Act of 3 July 1978, art. 50). The worker’s own employer makes the notice. Other staff and days with recorded time are left out. Not validated by a specialist.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Invoices',
   'invoices.hint':
