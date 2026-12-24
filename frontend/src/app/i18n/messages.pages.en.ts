@@ -998,6 +998,12 @@ export const pagesEn = {
   'taxCodes.added': 'Tax code {name} added.',
   'taxCodes.archivedDone': 'Tax code {name} archived.',
   'taxCodes.restored': 'Tax code {name} restored.',
+  'taxCodes.editNote': 'Change statement',
+  'taxCodes.editNoteOne': 'Change the statement of {name}',
+  'taxCodes.noteOf': 'Statement on invoices with {name}',
+  'taxCodes.noteHint':
+    'At most 2,000 characters. Invoice lines added from now on carry the new statement; lines that already have the old one keep it.',
+  'taxCodes.noteSaved': 'Statement of {name} saved.',
   'quotes.versionState': 'Version {number}: {state}',
   'quotes.state.draft': 'draft',
   'quotes.state.in-review': 'sent for review',
@@ -1090,6 +1096,9 @@ export const pagesEn = {
   'quotes.plan.tooLong':
     'Together the texts are longer than 4,000 characters. Shorten yours first.',
   'quotes.plan.prevention': 'Prevention measure of the safety plan',
+  'quotes.premium.title': 'Facts for a renovation premium',
+  'quotes.premium.hint':
+    'Optional. The premium sheet of the invoice takes these over. They are not on the customer’s copy.',
   'quotes.plan.tag': 'prevention',
   'quotes.plan.total': 'Prevention measures: {amount} before tax, included in the total',
   'quotes.plan.noLines':
@@ -1464,6 +1473,15 @@ export const pagesEn = {
   'certificates.kind.demolition': 'Demolition certificate',
   'certificates.kind.warranty': 'Warranty',
   'certificates.kind.other': 'Other document',
+  'worksCopy.title': 'Copy of the declaration of works',
+  'worksCopy.own':
+    'Your company declared the works. Keep a copy on the site, where staff and others concerned can easily read it, from the first to the last day.',
+  'worksCopy.other':
+    '{name} declared the works. If the declaration names your company as the first construction company (joint committee 124) at work here, you get a copy and keep it on the site, where staff and others concerned can easily read it.',
+  'worksCopy.reference': 'Reference: {reference}.',
+  'worksCopy.day': 'Declared on {day}.',
+  'worksCopy.source':
+    'Agreement of 4 December 2014 of joint committee 124, art. 4, binding by royal decree of 2 July 2015. For companies of that committee. An AI read this text; no lawyer checked it. Flie does not record whether the copy is there.',
   'claimStatement.open': 'Detailed statement',
   'claimStatement.openOne': 'Detailed statement of {name}',
   'claimStatement.back': 'Projects & sites',
@@ -1480,6 +1498,13 @@ export const pagesEn = {
   'claimStatement.quantity': 'Quantity in this claim ({unit})',
   'claimStatement.toDate': 'To date: {quantity} · this claim: {amount}',
   'claimStatement.above': 'Above the listed quantity: {quantity}',
+  'claimStatement.recorded': 'Recorded on work orders',
+  'claimStatement.recordedNone': 'Choose a material',
+  'claimStatement.recordedLeft': 'Recorded to date: {total}. Not in earlier claims: {left}.',
+  'claimStatement.recordedUse': 'Use {quantity}',
+  'claimStatement.recordedHint':
+    'Your crews recorded material on this project’s work orders. What they used is not always what was carried out: check a quantity before you use it.',
+  'claimStatement.recordedCut': 'Only the newest 500 records count here. Add older ones yourself.',
   'claimStatement.others': 'Other lines',
   'claimStatement.kind': 'Kind of line',
   'claimStatement.kind.item': 'Item of the priced list',
@@ -2120,7 +2145,24 @@ export const pagesEn = {
   'publicContract.processing.60':
     '60 days, for health care or when the contract documents set it with reasons',
   'publicContract.careTerm':
-    'An authority recognised for health care can also set at most 30 days of checking and then 60 days for payment in the contract documents (art. 9, § 3/1). Flie does not follow that case.',
+    'If your contract documents set a separate period to check a claim, at most 30 days, fill it in. The 60 days to pay then begin after the check. Only an authority recognised for health care can do this, for that activity (art. 9, § 3/1).',
+  'publicContract.careTermSet':
+    'The authority has its own period to check a claim, in days: {count}. Then it has 60 days to pay. If the check takes longer, the payment period becomes as many days shorter (art. 9, § 3/1).',
+  'publicContract.checkBy':
+    'The authority checks the claim by {day}; then its 60 days to pay begin.',
+  'publicContract.badCheck':
+    'A separate checking period only goes with a payment period of 60 days.',
+  'publicContract.siteNoDecree':
+    'The royal decree of 14 January 2013 does not apply to this contract by itself. The periods here count only if the contract documents set them; ask the office.',
+  'publicContract.postBy':
+    'Post the guarantee by {day}, thirty days after the contract was concluded.',
+  'publicContract.postPassed':
+    'The thirty days to post the guarantee ended on {day}. If you posted it, fill in that day. If not, do it now.',
+  'publicContract.guaranteePosted': 'Guarantee posted on {day}.',
+  'publicContract.field.verificationDays':
+    'Separate period to check a claim, in days (health care only, at most 30, optional)',
+  'publicContract.field.concludedOn': 'Contract concluded on (optional)',
+  'publicContract.field.guaranteePostedOn': 'Guarantee posted on (optional)',
   'publicContract.field.label': 'Number or name of the claim',
   'publicContract.field.amount': 'Amount without VAT (€)',
   'publicContract.field.receivedOn': 'Received by the authority, with the detailed statement',
@@ -3157,7 +3199,7 @@ export const pagesEn = {
     'Totals that differ from the approved figures: {count}. The file cannot be downloaded yet. Reload the page; if a total still differs, open the week in Hours and check the rows in bold.',
   'payroll.download': 'Download payroll file',
   'payroll.downloadHint':
-    'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line. For worked hours the last columns give the minutes above 8 and 9 hours a day, the minutes after 40 hours in the week, and whether the day is a Saturday, a Sunday or a public holiday in your calendar. They are facts: whether they are overtime is for your payroll office.',
+    'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line. For worked hours the last columns give the minutes above 8 and 9 hours a day, the minutes after 40 hours in the week, whether the day is a Saturday, a Sunday or a public holiday in your calendar, and the minutes worked between 20:00 and 22:00 and between 22:00 and 6:00. Work past midnight counts on the day it started. The night minutes are empty for weeks approved before Flie kept them. They are facts: whether they are overtime or earn a supplement is for your payroll office.',
   'payroll.daysOffHint':
     'A day of an approved holiday that the company calendar marks as a public holiday gets a public-holiday line, and a collective rest day gets a rest-day line for a worker marked as a PC 124 blue-collar worker, with the same minutes; the day_off column names the day. A building-holiday day stays a holiday line. The minutes are the time asked for, not counted holiday days.',
   'payroll.restDaysKept':
@@ -3793,8 +3835,22 @@ export const pagesEn = {
   'planZones.withdrawReason': 'Reason (optional)',
   'planZones.withdrawSave': 'Withdraw',
   'planZones.withdrawDone': 'Day pass withdrawn.',
-  'planZones.error.withdrawn': 'This day pass was already withdrawn.',
+  'planZones.error.withdrawn': 'This was already withdrawn.',
   'planZones.error.withdrawReason': 'Keep the reason to 200 characters.',
+  'planZones.recordDerogation': 'Record a derogation or permit',
+  'planZones.derogationHint':
+    'Record it only once the authority has granted it, with the first and last day on the decision. An application that is still open does not count. Flie does not check the decision.',
+  'planZones.firstDay': 'First day',
+  'planZones.lastDay': 'Last day',
+  'planZones.derogationSave': 'Record it',
+  'planZones.derogation': 'Derogation or permit recorded from {from} to {to}.',
+  'planZones.derogationRef': 'Derogation or permit recorded from {from} to {to}: {reference}',
+  'planZones.derogationDone': 'Derogation or permit recorded.',
+  'planZones.derogationWithdraw': 'Withdraw the derogation or permit',
+  'planZones.derogationWithdrawHint':
+    'Withdraw one recorded by mistake. The warning then shows again. Flie keeps it in the audit history.',
+  'planZones.derogationWithdrawn': 'Derogation or permit withdrawn.',
+  'planZones.error.lastDay': 'The last day cannot come before the first day.',
   'crewMessages.title': 'Messages for the crew',
   'crewMessages.waiting': '{count} to confirm',
   'crewMessages.offline': 'No connection: these are the messages from your last visit.',
@@ -5174,7 +5230,7 @@ export const pagesEn = {
   // Site permits (BC16, ADR 0036).
   'sitePermits.title': 'Permits',
   'sitePermits.hint':
-    'Permits a municipality or road authority issued for this site, such as occupying the road with a container, scaffold or crane. Flie keeps the reference and dates, not the document, and requests no permit.',
+    'Permits a municipality or road authority issued for this site, such as occupying the road with a container, scaffold or crane. Flie keeps the reference and dates, and the permit as a PDF if you add it. It requests no permit.',
   'sitePermits.none': 'No permit recorded for this site.',
   'sitePermits.kind.container': 'Container on the public road',
   'sitePermits.kind.scaffold': 'Scaffold on the public road',
@@ -5210,7 +5266,7 @@ export const pagesEn = {
   'sitePermits.remove': 'Remove',
   'sitePermits.removeOne': 'Remove “{name}”',
   'sitePermits.confirmRemove':
-    'Remove “{name}”? Remove only a permit recorded by mistake; extend one that was renewed.',
+    'Remove “{name}”? Remove only a permit recorded by mistake; extend one that was renewed. Its PDF is removed too.',
   'sitePermits.removed': 'Permit removed.',
   'sitePermits.siteArchived': 'This site is archived, so no permit can be recorded for it.',
   'sitePermits.tooMany': 'This site already has 50 permits recorded. Remove old ones first.',
@@ -7275,6 +7331,9 @@ export const pagesEn = {
   'premium.namedHint': 'In Flanders, an adult who lives with that person is fine too.',
   'premium.done': 'Works done on',
   'premium.useOrder': 'Use {date}, from the work order “{title}”',
+  'premium.takeOver': 'Take over from the quotation',
+  'premium.takenOver':
+    'The product facts come from the quotation. Check them against what was placed, then save the sheet.',
   'premium.kind': 'Premium category',
   'premium.kind.none': 'Not for a premium',
   'premium.kind.roof-insulation': 'Roof or attic floor insulation',
@@ -7560,8 +7619,119 @@ export const pagesEn = {
     'Construction work under reverse charge: also put these words on the invoice if the customer did not tell you that they file no periodic VAT return (royal decree no. 1, art. 20, § 3). If they do not contest them in writing within a month, you are not liable if it turns out they need not file one, except in case of collusion.',
   'invoices.statement.renovation':
     'Renovation of a home at 6%: these words on the invoice are a condition of the rate (royal decree no. 20, table A, heading XXXI, § 1, 5°). Also state why the rate applies. Other rules apply to other work at 6%.',
+  'invoices.statement.heat-pump':
+    'Heat pump at 6% in a home of less than ten years: these words on the invoice are a condition of the rate (royal decree no. 20, art. 1quater/1, § 2, 5°). Also state why the rate applies. For a home nobody has lived in yet, ask your accountant which words to use.',
   'invoices.statement.copy':
     'Copy the text to the note on the invoice. When in doubt, ask your accountant.',
+  'invoiceVat.title': 'VAT treatment per line',
+  'invoiceVat.intro':
+    'Answer the questions about the customer, the building and the work. Flie suggests a treatment for each line; you confirm it or choose another.',
+  'invoiceVat.choose': 'Choose',
+  'invoiceVat.customer': 'Who is the customer?',
+  'invoiceVat.customer.returns': 'Files periodic VAT returns in Belgium',
+  'invoiceVat.customer.end-user': 'Uses, lets or sells the home and files no VAT returns',
+  'invoiceVat.customer.other': 'Someone else, for example a company without VAT returns',
+  'invoiceVat.customerHelp':
+    'A self-employed person who has work done only for their own private home belongs with the second choice, even with a VAT number. So does an owners’ association. A business under the small-business scheme files no periodic returns. A member of a VAT unit that files returns belongs with the first choice. Someone who offers hotel or holiday stays there belongs with the third.',
+  'invoiceVat.job': 'What is the work done on?',
+  'invoiceVat.job.existing-home': 'An existing home, or a building turned into one',
+  'invoiceVat.job.rebuild': 'A home demolished and rebuilt, with the customer’s declaration',
+  'invoiceVat.job.rebuild-undeclared': 'A home demolished and rebuilt, without that declaration',
+  'invoiceVat.job.new-home': 'A new home',
+  'invoiceVat.job.special':
+    'A school, boarding school, rest home, shelter, social housing or housing for people with a disability',
+  'invoiceVat.job.other': 'Another building, such as an office or a workshop',
+  'invoiceVat.existingHelp':
+    'An extension only counts as an existing home if the old part stays larger than half of the total area and the new part cannot be used on its own. Rebuilding behind a front wall that stays is a new home. In a heavy conversion the bearing walls that stay must together be clearly longer than the new ones; otherwise it is a new home.',
+  'invoiceVat.rebuildHelp':
+    'Check your copy: form 111/1 (own home), 111/2 (social letting) or 111/5 (letting), not 111/3. The customer sent it before the VAT fell due, and the VAT falls due by 31 December of the year in which the home is first occupied. The new home stands on the same parcel. If one of several builders does not qualify, the amount is split. State the facts of the declaration on the invoice. The habitable area is at most 200 m² (not for 111/2). With 111/1 it is the customer’s only home of their own.',
+  'invoiceVat.year': 'Year in which the home was first occupied',
+  'invoiceVat.yearHelp':
+    'Compared with {year}, the year of this invoice. The law names the first invoice for the work; the examples of the tax administration look at each invoice. Ask your accountant if the two differ. If another building becomes a home, take the year in which that building was first in use. For shared parts of an apartment building, the first occupied apartment counts.',
+  'invoiceVat.use': 'How is the home used after the work?',
+  'invoiceVat.use.private': 'Only or mainly to live in',
+  'invoiceVat.use.mixed':
+    'Half or more for a business, or with a separate unit for one, such as a shop or office',
+  'invoiceVat.workAll': 'What work do the lines cover?',
+  'invoiceVat.work': 'Work on this line',
+  'invoiceVat.asAbove': 'As chosen above',
+  'invoiceVat.work.works': 'Work on the building',
+  'invoiceVat.work.private-part': 'Work on the private part only',
+  'invoiceVat.work.business-rooms': 'Work on business rooms only',
+  'invoiceVat.work.heat-pump': 'Heat pump, supplied and placed',
+  'invoiceVat.work.fossil-heating': 'New or replaced heating on gas, oil or coal',
+  'invoiceVat.work.outside': 'Garden, fence, parking space, or a pool or sauna (indoors too)',
+  'invoiceVat.work.cleaning': 'Ordinary cleaning, such as washing windows',
+  'invoiceVat.work.not-works':
+    'No work on a building: goods only, kitchen appliances, lamps, an inspection or another service',
+  'invoiceVat.workHelp': 'Which work goes where?',
+  'invoiceVat.workHelp.fossil':
+    'Heating on gas, oil or coal: the boiler with its controls, built-in pump and hot-water tank, the burner, the flue, the fuel pipe, the fuel tank or the stove. Replacing one of those parts, or taking the old boiler away, belongs here too. Repairs, servicing, radiators and water pipes are work on the building. One price for everything together is at 21%, so split it.',
+  'invoiceVat.workHelp.pump':
+    'Heat pump: you supply and place it, it does not share its water circuit with a heater that uses anything but electricity, it does more than heat a pool or only cool, and the installer confirms that its energy label meets the rules. In a home of less than ten years, radiators, pipes and repairs are work on the building.',
+  'invoiceVat.workHelp.outside':
+    'Outside: a terrace against the home, the path from the street to the door, and a veranda or pergola fixed to the home may count as work on the building. Fences, gates, parking spaces and garden work do not. The front, the roof, windows and outside painting are work on the building; a garage at the home may be too. A heat pump or solar panels only for a pool belong with the pool.',
+  'invoiceVat.workHelp.mixed':
+    'A home with a business: put the private part and the business rooms on lines of their own.',
+  'invoiceVat.workHelp.other':
+    'Hiring out staff who do building work counts as work on the building.',
+  'invoiceVat.suggested': 'Suggested: {treatment}.',
+  'invoiceVat.treatment': 'VAT treatment',
+  'invoiceVat.treatment.normal': '21%, the normal rate',
+  'invoiceVat.treatment.reverse-charge': 'Reverse charge, the customer owes the VAT',
+  'invoiceVat.treatment.renovation': '6%, home of at least ten years',
+  'invoiceVat.treatment.rebuild': '6%, demolition and rebuilding',
+  'invoiceVat.treatment.heat-pump': '6%, heat pump',
+  'invoiceVat.reason.missing':
+    'Answer the questions above for a suggestion. The normal rate is 21%.',
+  'invoiceVat.reason.not-works':
+    'The reverse charge and the lower rates for building work do not cover it.',
+  'invoiceVat.reason.reverse-charge':
+    'Work on a building for a customer who files periodic returns (royal decree no. 1, art. 20).',
+  'invoiceVat.reason.fossil-heating':
+    'The lower rates leave out new or replaced heating on gas, oil or coal.',
+  'invoiceVat.reason.outside':
+    'The lower rates leave out gardens, fences, parking spaces, pools and saunas.',
+  'invoiceVat.reason.cleaning': 'The lower rates leave out ordinary cleaning.',
+  'invoiceVat.reason.business-rooms': 'The lower rates are only for the private home.',
+  'invoiceVat.reason.special':
+    'A lower rate may apply under rules Flie does not check. Ask your accountant.',
+  'invoiceVat.reason.rebuild':
+    'Demolition and rebuilding with the customer’s declaration (royal decree no. 20, table A, heading XXXVII).',
+  'invoiceVat.reason.customer-other': 'The lower rates for a home are only for the end user.',
+  'invoiceVat.reason.job-other': 'The lower rates are only for a private home.',
+  'invoiceVat.reason.new-home':
+    'A new home has no lower rate without the declaration for demolition and rebuilding.',
+  'invoiceVat.reason.heat-pump-new-home':
+    'For a new home this rests on a circular of the tax administration (2026/C/19), under a contract for works and not a sale. It runs to the end of 2030.',
+  'invoiceVat.reason.split':
+    'Only the private part can have a lower rate. Split the price: one line for the private part, one for the business rooms.',
+  'invoiceVat.reason.renovation':
+    'Work on a private home first occupied at least ten calendar years ago, for the end user (royal decree no. 20, table A, heading XXXI).',
+  'invoiceVat.reason.heat-pump':
+    'A heat pump in a home of less than ten years, when the VAT falls due from 2026 to 2030 (royal decree no. 20, art. 1quater/1).',
+  'invoiceVat.reason.young-home': 'The home was first occupied less than ten calendar years ago.',
+  'invoiceVat.noCode.normal': 'You have no active tax code of 21%.',
+  'invoiceVat.noCode.reverse-charge': 'You have no active tax code of 0%.',
+  'invoiceVat.noCode.reduced': 'You have no active tax code of 6%.',
+  'invoiceVat.addCode': 'Add one on the invoices page',
+  'invoiceVat.confirmed': '{treatment}, confirmed on {date}',
+  'invoiceVat.confirm': 'Confirm for all lines',
+  'invoiceVat.notReady': 'Choose a treatment and a tax code for every line first.',
+  'invoiceVat.saved': 'VAT treatment confirmed.',
+  'invoiceVat.notStored': 'Flie keeps the treatment you confirm, not your answers.',
+  'invoiceVat.limits':
+    'Rules version {version}, read by an AI and not checked by a lawyer. They are for a Belgian seller who charges VAT, not for the small-business scheme or a seller abroad. When in doubt, ask your accountant. They only cover work in Belgium.',
+  'invoiceVat.work.demolition': 'Demolition only, no renovation',
+  'invoiceVat.workHelp.appliances':
+    'Put kitchen appliances and lamps on a line of their own, even if you place them. A lamp built into the ceiling may count as work on the building.',
+  'invoiceVat.workHelp.cleaning':
+    'Cleaning a front, sweeping a chimney and unblocking drains are work on the building.',
+  'invoiceVat.reason.demolition': 'The 6% rate for renovation does not cover demolition alone.',
+  'invoiceVat.earlierYear':
+    'Confirmed in an earlier year. The rate can depend on the year of the invoice, so answer the questions and confirm again.',
+  'invoiceVat.issueEarlierYear':
+    'The VAT treatment was confirmed in an earlier year and may have changed. Issue the invoice anyway?',
   'invoices.creditNotes': 'Credit notes for this invoice:',
   'invoices.lines': 'Lines',
   'invoices.noLines': 'No lines yet.',
@@ -9736,7 +9906,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',
@@ -11085,7 +11255,7 @@ export const pagesEn = {
   'facilities.moving':
     'Exceptionally, on moving or widely spread sites, a small combined unit with a changing room and canteen may do, after advice from the occupational physician. Toilets and showers stay required, nearby or at a central place (art. 30bis).',
   'facilities.changing':
-    'Changing rooms are required too, separate for men and women, with lockers (arts. 2, 14 and 15). Flie does not record who provides them: write it on the agreement.',
+    'Changing rooms must be separate for men and women, with lockers (arts. 2, 14 and 15).',
   'facilities.law':
     'Sources: agreement of 10 March 2016 of joint committee 124 (arts. 2, 3, 14, 15, 17, 23, 24, 27, 30 and 31), amended on 9 November 2017, and the royal decree of 25 January 2001. No specialist checked this reading.',
   'facilities.who': 'Who provides what',
@@ -11099,6 +11269,7 @@ export const pagesEn = {
   'facilities.item.taps': 'Taps',
   'facilities.item.showers': 'Showers',
   'facilities.item.canteen': 'Canteen',
+  'facilities.item.changing': 'Changing rooms',
   'facilities.item.firstAid': 'First aid',
   'facilities.by': 'Provided by',
   'facilities.by.nobody': 'Not agreed yet',
@@ -11120,7 +11291,6 @@ export const pagesEn = {
   'facilities.doc.cleaning': '(cleaned by: {name})',
   'facilities.doc.terms':
     'Both may use the facilities, keep them clean and in good order, and tell each other when something is missing or broken. If the subcontractor does not provide what is agreed, the contractor does so at the subcontractor’s cost.',
-  'facilities.doc.changing': 'Changing rooms',
   'facilities.doc.signMain': 'Date, name and signature for the contractor:',
   'facilities.doc.signSub': 'Date, name and signature for the subcontractor:',
   'ready.code.first-aid-open':
@@ -11154,4 +11324,200 @@ export const pagesEn = {
     'The notification, the pumps, where the water goes and the readings. No levy is worked out.',
   'choices.pumpingLog.law':
     'VLAREM II asks readings in Flanders on the first five working days and then weekly. Other regions were not read.',
+  'extras.title': 'Extra work for the customer to approve',
+  'extras.intro':
+    'Mark this quotation as extra work to ask the customer’s approval of the price and keep it with its day and version.',
+  'extras.mark': 'This is extra work',
+  'extras.unmark': 'This is not extra work',
+  'extras.customer': 'Customer who sees the price and may approve',
+  'extras.customerHint':
+    'Only customers with access to this project. A sent version appears in their own area, without your costs. Choose the person who signed the contract.',
+  'extras.nobody': 'Nobody: approval on paper',
+  'extras.noAccess': 'A customer without access to this project today',
+  'extras.saved': 'Saved.',
+  'extras.notShown': 'Sent, but no customer sees it in Flie. Record the approval on paper below.',
+  'extras.waiting': 'Waiting for an answer from {name}.',
+  'extras.missing': 'Version {version} is accepted, but no approval by the customer is recorded.',
+  'extras.approved':
+    '{name} approved version {version} for {amount} including tax, in the customer area on {day}.',
+  'extras.refused': '{name} refused version {version} in the customer area on {day}.',
+  'extras.approvedOnPaper':
+    'Version {version} was approved on paper on {day}, for {amount} including tax. Paper: {reference}.',
+  'extras.noReference': 'place not noted',
+  'extras.formerCustomer': 'A former customer',
+  'extras.paper': 'Approval of version {version} on paper',
+  'extras.day': 'Day the customer signed',
+  'extras.reference': 'Where the signed paper is kept',
+  'extras.record': 'Record the approval',
+  'extras.correct': 'Correct the approval',
+  'extras.recorded': 'The approval is recorded and the version is accepted.',
+  'extras.law':
+    'For a building at a fixed price on an agreed plan, the law asks the owner’s written approval of the extra work and its price (old Civil Code, art. 1793, for contracts before 1 September 2027). Flie does not say whether an approval in the customer area counts as written: get a signed paper when it matters.',
+  'extras.error.changed': 'This changed since it was shown. Read it again below.',
+  'extras.error.answered': 'The customer already answered this version.',
+  'customerExtras.title': 'Extra work',
+  'customerExtras.name': '{title}, version {version}',
+  'customerExtras.hint':
+    '{company} asks for your approval before doing this work. Questions? Contact the office first.',
+  'customerExtras.approve': 'Approve…',
+  'customerExtras.refuse': 'Refuse…',
+  'customerExtras.askApprove':
+    'You approve this extra work, version {version}, for {amount} including tax. You cannot change your answer here afterwards.',
+  'customerExtras.askRefuse':
+    'You refuse this extra work, version {version}. You cannot change your answer here afterwards.',
+  'customerExtras.confirmApprove': 'Yes, I approve',
+  'customerExtras.confirmRefuse': 'Yes, I refuse',
+  'customerExtras.sent': 'Your answer is recorded.',
+  'customerExtras.approved': 'You approved this on {day}.',
+  'customerExtras.refused': 'You refused this on {day}.',
+  'handoverShare.title': 'Share with the customer',
+  'handoverShare.intro':
+    'Every customer with access to this project reads the ticked parts, as they are listed on this page now. A later change here does not reach them until you share a new version.',
+  'handoverShare.parts': 'Parts to share',
+  'handoverShare.names':
+    'Check titles and texts first: somebody may have typed a person’s name in them.',
+  'handoverShare.share': 'Share this version',
+  'handoverShare.shared': 'Shared. Tell the customer that it is ready: Flie sends no message.',
+  'handoverShare.versions': 'Shared versions',
+  'handoverShare.version': 'Version {version}, shared on {day}. Lines: {count}',
+  'handoverShare.notReceived': 'No customer confirmed having received it yet.',
+  'handoverShare.received': '{name} received it on {day}',
+  'handoverShare.withdrawn': 'Withdrawn on {day}. Its lines are deleted.',
+  'handoverShare.withdraw': 'Withdraw and delete',
+  'handoverShare.withdrawOne': 'Withdraw and delete version {version}',
+  'handoverShare.error.size': 'This is too much for one file. Untick a part and try again.',
+  'customerHandover.title': 'Handover file, version {version} of {day}',
+  'customerHandover.intro':
+    'What {company} recorded for the handover of this project. A part marked “Not recorded” is still open or kept elsewhere.',
+  'customerHandover.changes': 'Changed since version {version}: {count}',
+  'customerHandover.receive': 'I have received this file',
+  'customerHandover.received': 'You confirmed on {day} that you received this version.',
+  'customerHandover.receiveHint':
+    'This only says that you received the file. You do not accept the works with it.',
+  'invoices.extra': 'extra work',
+  'invoices.extraApproved': 'Extra work: the customer approved version {version} on {day}.',
+  'invoices.extraMissing':
+    'Extra work: no approval by the customer is recorded for version {version}. You can still bill it.',
+  'invoices.addWhole': 'Add all {count} unbilled lines of “{title}”',
+  'sitePermits.file.add': 'Add the permit as a PDF (at most 5 MB)',
+  'sitePermits.file.replace': 'Replace the PDF',
+  'sitePermits.file.of': 'PDF of “{name}”',
+  'sitePermits.file.open': 'Download the permit (PDF)',
+  'sitePermits.file.openOne': 'Download “{name}” (PDF)',
+  'sitePermits.file.saved': 'PDF stored, encrypted.',
+  'sitePermits.file.remove': 'Remove the PDF',
+  'sitePermits.file.removeOne': 'Remove the PDF of “{name}”',
+  'sitePermits.file.confirmRemove':
+    'Remove the PDF of “{name}”? The permit’s dates and conditions stay.',
+  'sitePermits.file.removed': 'PDF removed.',
+  'sitePermits.file.noStorage':
+    'This installation has no file storage, so the permit cannot be stored here.',
+  'sitePermits.file.stale':
+    'Somebody changed this permit meanwhile. Reload the page and try again.',
+  'sitePermits.file.copy':
+    'The PDF is a copy to read. For a Brussels execution permit for works on the public road, a digital version or a paper copy is enough on request, together with its changes, its special conditions and the start notice. For other permits we found no rule that a digital version is enough: keep the permit itself at the works. For a planning permit in Brussels or Wallonia, the permit with its file, or a certified copy, must be there. Flie does not check whether this file is complete. An AI reading; no lawyer checked it.',
+  'guiding.open': 'Checklist for the person who guides traffic',
+  'guiding.title.until': 'Guiding traffic at our works',
+  'guiding.title.from': 'Guiding traffic at our works (signal person)',
+  'guiding.law': 'rule',
+  'guiding.advice': 'advice',
+  'guiding.named':
+    'Only the person whom the company named for this task guides traffic. Not sure? Ask the office first.',
+  'guiding.task':
+    'You guide traffic only here, for the safety of the people who work at these works. You are not the police and not a school-crossing supervisor.',
+  'guiding.instructed': 'Start only when someone has explained this task to you.',
+  'guiding.age18': 'You must be at least 18.',
+  'guiding.young': 'Under 18? Ask the office first.',
+  'guiding.disc.until':
+    'Stop traffic with the disc that shows sign C3 on both sides: at least 15 cm across, reflective or lit.',
+  'guiding.disc.from':
+    'Use the disc with sign C3, or a red light that you swing from side to side. Ask the office which disc the new rules want.',
+  'guiding.vest.until':
+    'Wear your high-visibility vest. Everyone who works on or beside the road wears one too.',
+  'guiding.vest.flanders':
+    'Wear a reflective safety vest with “signaalgever” on the front and the back.',
+  'guiding.vest.brussels':
+    'Wear a reflective safety vest with “signaalgever” or “signaleur” on the front and the back.',
+  'guiding.vest.wallonia':
+    'Wear a reflective safety vest with “signaleur” on the front and the back.',
+  'guiding.vest.unknown':
+    'Wear a reflective safety vest with “signaalgever” (Flanders, Brussels) or “signaleur” (Wallonia, Brussels) on the front and the back.',
+  'guiding.powers.until':
+    'You may stop traffic with the disc and give directions that keep the people at the works safe. You do not check papers and do not order parked cars to move: call the police for that.',
+  'guiding.powers.from':
+    'You may stop traffic or send it another way. You do not check papers and do not order parked cars to move: call the police for that.',
+  'guiding.police': 'Orders of the police always come first.',
+  'guiding.lights':
+    'Do not guide traffic where traffic lights work, or on a motorway, an expressway or their slip roads.',
+  'guiding.stand':
+    'Do not stand on a lane that is open to traffic. Stand where drivers see you in time and where you can step away.',
+  'guiding.bothSides':
+    'Do machines or loads hinder road users? Then signal persons stand on both sides of every dangerous spot, unless the permit says otherwise.',
+  'guiding.signsFirst': 'Work starts only when the signs are up.',
+  'guiding.permitKept': 'If the signs need an authorisation, it is at the works.',
+  'guiding.permitShown': 'Show that authorisation when the police or the road authority asks.',
+  'guiding.check':
+    'Look at the signs every day, and after storm or snow. Put right what fell, is dirty or is missing, or call the office.',
+  'guiding.endOfDay':
+    'When you leave: cover or remove signs that are not needed. If there are lamps, switch them on for the dark. If there is a board with a name and telephone number, leave it readable.',
+  'guiding.footer':
+    'An AI reading of the rules, not legal advice; no lawyer checked it. Your permit can ask more. Flie keeps no answers.',
+  'choices.signalChecklist.title': 'Checklist for guiding traffic',
+  'choices.signalChecklist.question':
+    'Do you show crews a checklist for the person who guides traffic?',
+  'choices.signalChecklist.on':
+    'Yes, beside a permit for the street, and to print on the site’s page.',
+  'choices.signalChecklist.what':
+    'Nothing. The checklist is text to read; there is nothing to tick.',
+  'choices.signalChecklist.law':
+    'The Road Code lets the works supervisor stop traffic with a disc. New regional rules start on 1 June 2027, and the checklist follows the site’s region and the date. An AI reading; no lawyer checked it.',
+  'choices.recoveryYear.title': 'Year for catch-up rest',
+  'choices.recoveryYear.question': 'When does your year for giving catch-up rest start?',
+  'choices.recoveryYear.off': 'On 1 April',
+  'choices.recoveryYear.on':
+    'On 1 July: we install heating, ventilation, air conditioning or sanitary fittings.',
+  'choices.recoveryYear.what': 'Only this choice. The page Yearly hours counts from that day.',
+  'choices.recoveryYear.law':
+    'PC 124 agreement of 12 June 2014, art. 6. It does not say which year applies to a company that also does other works: ask your payroll office. An AI reading; no lawyer checked it.',
+  'overtime.loading': 'Reading the recovery year and the rest days…',
+  'overtime.voluntary': 'Voluntary overtime in {year}',
+  'overtime.estimate':
+    'This is an estimate from the recorded time: the real number of voluntary hours can be lower or higher. The maximum is 360 hours a calendar year (Labour Act, art. 25bis).',
+  'overtime.year2026':
+    'For 2026 we count from 1 January. The employment service says that recovery hours (relance-uren) from January to March count towards the 360. For other voluntary hours from those months this is our reading of “per calendar year”.',
+  'overtime.voluntaryHours':
+    'Hours above the limits while a voluntary overtime agreement ran: {hours}',
+  'overtime.voluntaryCompanyWeek':
+    'Counted from your company’s shorter normal week: {hours}. That count applies when a collective agreement sets that week.',
+  'overtime.above':
+    'Above 360 on this count. Check which of these hours were voluntary: hours under royal decree no. 213, an exceptional increase of work, an unforeseen need or a variable schedule do not count.',
+  'overtime.older':
+    'This agreement started before 1 June 2026. If it was given before 1 April 2026, or for six months, it stopped on its end date and was not renewed by itself: a new written agreement for one year is needed (Act of 18 May 2026, art. 8). A one-year agreement signed from 1 April 2026 stays valid.',
+  'overtime.noneAgreed':
+    'No recorded time this year for a worker with a voluntary overtime agreement.',
+  'overtime.without':
+    'Workers with hours above the limits and no voluntary overtime agreement recorded this year: {n}. Without a written agreement beforehand, no hour is voluntary overtime.',
+  'overtime.noArrangements':
+    'The recorded agreements could not be read, so voluntary overtime is not counted.',
+  'overtime.recovery': 'Recovery year {from} to {to}',
+  'overtime.recoveryAbout':
+    'For manual workers of PC 124 (agreement of 12 June 2014, art. 6). An administrator chooses under Company choices whether the year starts on 1 April or 1 July.',
+  'overtime.due':
+    'This period ends on {to}. Workers with 8 hours or more above the limits: {n}. Check whether they still have to get rest.',
+  'overtime.over': 'Hours above the limits: {hours}',
+  'overtime.overAgreed':
+    'Hours above the limits: {hours}, of which {agreed} while a voluntary overtime agreement ran',
+  'overtime.rest': 'Catch-up rest days: {given} given, {planned} planned',
+  'overtime.construction': 'Construction catch-up rest, apart: {n} days',
+  'overtime.internal':
+    'The hours worked may at no time in the period be more than 143 hours above the average (Labour Act, art. 26bis § 1bis; 280 for certain road works). Flie does not calculate this: check it with your payroll office.',
+  'overtime.recoveryNone': 'No hours above the limits and no catch-up rest in this period.',
+  'overtime.noSubtract':
+    'Flie does not subtract the two. Voluntary overtime needs no rest. For some other hours the worker can choose not to take rest. A rest day here may have been given for Sunday or public-holiday work. By law the average over the year may not be above 40 hours a week, or the shorter week of a collective agreement; voluntary overtime is left out, and holidays and absences count as worked.',
+  'overtime.restBy':
+    'As a rule, rest for this period must be given by {to}. In some cases the law allows more time (Labour Act, art. 26bis § 3). Rest chosen under royal decree no. 213 has its own term: twelve months after the period in which the hours were worked.',
+  'overtime.late':
+    'For an exceptional increase of work (art. 25) or urgent work for a third party (art. 26 § 2), at most 65 hours may still be recovered until {until}, but not with a flexible schedule (art. 20bis).',
+  'overtime.source':
+    'Advice only. Counted from the recorded time, approved or not; each hour counts on its own date, so these figures can differ a little from the counts above. Flie does not know on which legal ground an hour above the limits was worked. An AI reading of the official texts; no lawyer checked it.',
 } as const;

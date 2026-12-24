@@ -10,6 +10,15 @@ import { isRecognitionCategory } from './recognitions';
 export const CLAIMS_PER_CONTRACT = 200;
 export const EVENTS_PER_CONTRACT = 200;
 const MAX_CENTS = 100_000_000_000;
+/** Art. 5 of the royal decree of 14 January 2013. */
+const DECREE_FROM_CENTS = 3_000_000;
+
+/**
+ * Whether that decree applies by itself. The browser works this out for the office; a supervisor
+ * may not receive the estimate, so the server answers for the site page.
+ */
+export const decreeByItself = (estimatedValueCents: number | null): 'yes' | 'no' | 'unknown' =>
+  estimatedValueCents === null ? 'unknown' : estimatedValueCents < DECREE_FROM_CENTS ? 'no' : 'yes';
 
 export interface PublicContractFields {
   readonly authority: string;
@@ -26,6 +35,11 @@ export interface PublicContractFields {
   readonly completedOn: LocalDate | null;
   readonly provisionalOn: LocalDate | null;
   readonly finalOn: LocalDate | null;
+  /** The day the contract was concluded; the guarantee is due thirty days later (art. 27). */
+  readonly concludedOn: LocalDate | null;
+  readonly guaranteePostedOn: LocalDate | null;
+  /** A separate checking period before 60 days of payment, for health care (art. 9, § 3/1). */
+  readonly verificationDays: number | null;
   /** The recognition category or subcategory the contract documents name (BC31). */
   readonly category: string | null;
 }
@@ -101,7 +115,19 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
     return bad('estimatedValueCents', 'range');
   const category = body['category'] ?? null;
   if (category !== null && !isRecognitionCategory(category)) return bad('category', 'unknown');
-  const read = days(body, ['orderedOn', 'completedOn', 'provisionalOn', 'finalOn']);
+  const verificationDays = body['verificationDays'] ?? null;
+  if (verificationDays !== null && !whole(verificationDays, 1, 30))
+    return bad('verificationDays', 'range');
+  if (verificationDays !== null && processingDays !== 60)
+    return bad('verificationDays', 'needs-60');
+  const read = days(body, [
+    'orderedOn',
+    'completedOn',
+    'provisionalOn',
+    'finalOn',
+    'concludedOn',
+    'guaranteePostedOn',
+  ]);
   if ('wrong' in read) return bad(read.wrong, 'date');
   const { provisionalOn, finalOn } = read.days;
   if (finalOn !== null && provisionalOn !== null && finalOn < provisionalOn)
@@ -116,6 +142,7 @@ export function readPublicContract(body: Body): Read<PublicContractFields> {
       processingDays,
       estimatedValueCents,
       category,
+      verificationDays,
       ...read.days,
     },
   };

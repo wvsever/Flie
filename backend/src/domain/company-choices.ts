@@ -342,6 +342,15 @@ export interface CompanyChoiceValues {
   readonly signRoundYears: number;
   /** Whether they record pumping groundwater and its meter readings (BC88, ADR 0152). */
   readonly pumpingLog: boolean;
+  /**
+   * Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167).
+   */
+  readonly signalChecklist: boolean;
+  /**
+   * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
+   * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
+   */
+  readonly recoveryYearJuly: boolean;
 }
 
 /** Under ten, fifty and two hundred and fifty people, each with its ceilings; else none of them. */
@@ -457,7 +466,9 @@ export type ChoiceCard =
   | 'inspectionVisits'
   | 'pollutionLog'
   | 'signRounds'
-  | 'pumpingLog';
+  | 'pumpingLog'
+  | 'signalChecklist'
+  | 'recoveryYear';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -508,6 +519,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'pollutionLog',
   'signRounds',
   'pumpingLog',
+  'signalChecklist',
+  'recoveryYear',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -620,6 +633,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   signRounds: false,
   signRoundYears: 5,
   pumpingLog: false,
+  signalChecklist: false,
+  recoveryYearJuly: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -674,6 +689,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     pollutionLog: null,
     signRounds: null,
     pumpingLog: null,
+    signalChecklist: null,
+    recoveryYear: null,
   },
   version: 0,
 };
@@ -733,6 +750,8 @@ type Added = Pick<
   | 'inspectionVisits'
   | 'inspectionVisitYears'
   | SiteLogField
+  | 'signalChecklist'
+  | 'recoveryYearJuly'
 >;
 
 /** The values of BC50, BC55, BC51, the office's registers (ADRs 0141 to 0144, 0154 to 0156) and BC81, BC82 and BC92 (ADRs 0157 to 0159), with the site's logs (ADRs 0150 to 0152); one a body leaves out keeps its current value. */
@@ -817,6 +836,10 @@ function readAddedChoices(
     return { field: 'signRoundYears' };
   const pumpingLog = sent('pumpingLog');
   if (typeof pumpingLog !== 'boolean') return { field: 'pumpingLog' };
+  const signalChecklist = sent('signalChecklist');
+  if (typeof signalChecklist !== 'boolean') return { field: 'signalChecklist' };
+  const recoveryYearJuly = sent('recoveryYearJuly');
+  if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   return {
     values: {
       sickPaySize: size as SickPaySize | null,
@@ -847,6 +870,8 @@ function readAddedChoices(
       signRounds,
       signRoundYears,
       pumpingLog,
+      signalChecklist,
+      recoveryYearJuly,
     },
   };
 }
@@ -857,7 +882,7 @@ function readAddedChoices(
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
  * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, the equipment register, the
- * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144 and 0150 to 0152, from a page saved before that choice existed,
+ * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144, 0150 to 0152, 0167 and 0168, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -1218,6 +1243,8 @@ export function changedCards(
   if (differs('pollutionLog')) changed.push('pollutionLog');
   if (differs('signRounds', 'signRoundYears')) changed.push('signRounds');
   if (differs('pumpingLog')) changed.push('pumpingLog');
+  if (differs('signalChecklist')) changed.push('signalChecklist');
+  if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   return changed;
 }
 

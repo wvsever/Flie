@@ -17,7 +17,7 @@ test('an administrator declares covered cleaning, and the worker registers an ar
   const admin = await adminContext.newPage();
   await signInAs(admin, /Alex Admin/);
   await admin.goto(`/sites/${HARBOUR}`);
-  const card = admin.getByRole('region', { name: 'Declaration of works' });
+  const card = admin.getByRole('region', { name: 'Declaration of works', exact: true });
   await expect(card).toContainText('a person must decide (no declaration of works for today)');
   await card.getByLabel('Activity').selectOption('cleaning');
   await card.getByLabel('Subcontracting').selectOption('0');
@@ -75,7 +75,7 @@ test('an administrator registers a CIAW daily presence through the mock and sees
     testInfo.project.name === 'mobile-chromium' ? 'Robin Worker (demo)' : 'Sam Supervisor (demo)';
   await signInAs(page, /Alex Admin/);
   await page.goto(`/sites/${HARBOUR}`);
-  const card = page.getByRole('region', { name: 'Declaration of works' });
+  const card = page.getByRole('region', { name: 'Declaration of works', exact: true });
   await card.getByLabel('Activity').selectOption('construction');
   await card.getByLabel('Declaration reference').fill('1Y1SYNTHETXC0');
   await card.getByLabel(/^Total amount of the works on this site/).fill('750000');

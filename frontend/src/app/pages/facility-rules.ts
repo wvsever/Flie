@@ -9,6 +9,7 @@ export const FACILITY_ITEMS = [
   'taps',
   'showers',
   'canteen',
+  'changing',
   'firstAid',
 ] as const;
 export type FacilityItem = (typeof FACILITY_ITEMS)[number];

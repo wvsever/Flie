@@ -137,6 +137,8 @@ import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
+import { D1HandoverShareStore } from './adapters/d1-handover-share-store';
+import { D1QuotationExtraStore } from './adapters/d1-quotation-extra-store';
 import { D1RenovationLoanStore } from './adapters/d1-renovation-loan-store';
 import { D1CustomerPrivacyStore } from './adapters/d1-customer-privacy-store';
 import type { PlanningDeps } from '../application/planning';
@@ -149,7 +151,13 @@ import * as purchases from '../application/purchases';
 import { D1PurchaseInvoiceStore } from './adapters/d1-purchase-invoice-store';
 import { D1PurchaseStore } from './adapters/d1-purchase-store';
 import { D1ExpenseReceiptStore } from './adapters/d1-expense-receipt-store';
-import { addChainParty, listChain, updateChainParty, type ChainDeps } from '../application/chain';
+import {
+  addChainParty,
+  getSiteWorksDeclarations,
+  listChain,
+  updateChainParty,
+  type ChainDeps,
+} from '../application/chain';
 import { readCatena } from '../application/catena';
 import { D1ChainStore } from './adapters/d1-chain-store';
 import { catenaReader } from './catena-reader';
@@ -197,6 +205,7 @@ import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
 import * as invoices from '../application/invoices';
 import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
+import { PERMIT_FILE_MAX_BYTES } from '../domain/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SiteFacilitiesStore } from './adapters/d1-site-facilities-store';
 import {
@@ -247,6 +256,8 @@ import { D1DamagePhotoStore } from './adapters/d1-damage-photo-store';
 import { D1OfficeMailLog } from './adapters/d1-office-mail-log';
 import { D1OfficeRegisterStore } from './adapters/d1-office-register-store';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
+import * as handoverShares from '../application/handover-shares';
+import * as quotationExtras from '../application/quotation-extras';
 import * as renovationLoans from '../application/renovation-loans';
 import * as projectStops from '../application/project-stops';
 import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
@@ -917,6 +928,16 @@ function siteRead<T>(
   return async (context) => respond(context, await run(context), wrap);
 }
 
+/** A route of the customer's own: a customer session, or 401. */
+function customerRead<T>(
+  run: (context: Context, customer: CustomerActor) => Promise<Result<T>>,
+): Handler {
+  return async (context) =>
+    context.customer === null
+      ? failureResponse({ kind: 'unauthenticated' }, context.requestId)
+      : respond(context, await run(context, context.customer), (value) => value);
+}
+
 const SITE_HANDLERS = {
   'employers.list': siteRead(
     (c) => sites.listEmployers(c.sites, c.actor),
@@ -1010,6 +1031,9 @@ const SITE_HANDLERS = {
     }),
   'invoice.line.remove': siteMutation((c, b) =>
     invoices.removeInvoiceLine(c.sites, c.actor, id(c), c.params['lineId'] ?? '', b),
+  ),
+  'invoice.vat.confirm': siteMutation((c, b) =>
+    invoices.confirmInvoiceVat(c.sites, c.actor, id(c), b),
   ),
   'project.billable': siteRead(
     (c) => invoices.readBillable(c.sites, c.actor, id(c)),
@@ -1824,6 +1848,25 @@ const SITE_HANDLERS = {
   'lowEmissionDayPass.withdraw': siteMutation((c, b) =>
     zones.withdrawDayPass(zoneDeps(c), c.actor, id(c), b),
   ),
+  'lowEmissionDerogations.list': siteRead(
+    (c) =>
+      zones.listDerogations(
+        zoneDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (list) => ({ derogations: list }),
+  ),
+  'lowEmissionDerogations.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await zones.recordDerogation(zoneDeps(c), c.actor, body);
+      // A replay answers 200 with the stored derogation, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'lowEmissionDerogation.withdraw': siteMutation((c, b) =>
+    zones.withdrawDerogation(zoneDeps(c), c.actor, id(c), b),
+  ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
 /** Low-emission zones (BC21, ADR 0035). */
@@ -1839,6 +1882,11 @@ function zoneDeps(c: Context): zones.ZoneDeps {
 /** Site permits (BC16, ADR 0036). */
 function sitePermitDeps(c: Context): sitePermits.SitePermitDeps {
   return { ...c.sites, permits: new D1SitePermitStore(c.env.DB) };
+}
+
+/** With the installation's key, for the permit itself (ADR 0167). */
+async function permitFileDeps(c: Context): Promise<sitePermits.PermitFileDeps> {
+  return { ...sitePermitDeps(c), sealer: await recordSealer(c.env) };
 }
 
 const SITE_PERMIT_HANDLERS = {
@@ -1857,6 +1905,29 @@ const SITE_PERMIT_HANDLERS = {
   ),
   'sitePermit.remove': siteMutation((c, b) =>
     sitePermits.removeSitePermit(sitePermitDeps(c), c.actor, id(c), b),
+  ),
+  'sitePermit.file.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const bytes = await uploadedBytes(c, PERMIT_FILE_MAX_BYTES);
+    if (bytes instanceof Response) return bytes;
+    const deps = await permitFileDeps(c);
+    const result = await sitePermits.storePermitFile(deps, c.actor, id(c), bytes);
+    return respond(c, result, (value) => value);
+  },
+  // Downloaded, never shown in Flie's own origin: a PDF from outside may hold anything.
+  'sitePermit.file.get': async (c) => {
+    const result = await sitePermits.readPermitFile(await permitFileDeps(c), c.actor, id(c));
+    if (!result.ok) return respond(c, result, () => null);
+    const { value } = result;
+    const response = photoResponse(c, 'application/pdf', value.byteLength, value);
+    response.headers.set('content-disposition', 'attachment; filename="permit.pdf"');
+    response.headers.set('content-security-policy', "default-src 'none'; sandbox");
+    return response;
+  },
+  'sitePermit.file.remove': siteRead(
+    (c) => sitePermits.removePermitFile(sitePermitDeps(c), c.actor, id(c)),
+    (value) => value,
   ),
   'me.sitePermits': siteRead(
     (c) =>
@@ -1961,6 +2032,21 @@ function tenderDeps(c: Context): tenders.TenderDeps {
   };
 }
 
+/** Extra work a customer approves (BC10, BC18, ADR 0163), for the office and the customer. */
+const extraDeps = (c: Context): quotationExtras.CustomerExtraDeps => ({
+  ...c.sites,
+  extras: new D1QuotationExtraStore(c.env.DB),
+  quotations: new D1QuotationStore(c.env.DB),
+  customerAccess: customerAccess(c.env.DB),
+});
+
+/** The handover file shared with a project's customers (BC40, BC18, ADR 0164). */
+const handoverDeps = (c: Context): handoverShares.CustomerHandoverDeps => ({
+  ...c.sites,
+  handovers: new D1HandoverShareStore(c.env.DB),
+  customerAccess: customerAccess(c.env.DB),
+});
+
 /** A customer's renovation loan, stored encrypted (BC83, ADR 0148); administrators only. */
 const loanDeps = async (c: Context): Promise<renovationLoans.RenovationLoanDeps> => ({
   ...c.sites,
@@ -2016,6 +2102,43 @@ const QUOTATION_HANDLERS = {
   'quotation.tender.remove': siteRead(
     (c) => tenders.removeTender(tenderDeps(c), c.actor, id(c)),
     (value) => value,
+  ),
+  'quotation.extra.get': siteRead(
+    (c) => quotationExtras.getExtra(extraDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotation.extra.save': siteMutation((c, b) =>
+    quotationExtras.saveExtra(extraDeps(c), c.actor, id(c), b),
+  ),
+  'quotation.extra.remove': siteRead(
+    (c) => quotationExtras.removeExtra(extraDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotationRevision.approveOnPaper': siteMutation((c, b) =>
+    quotationExtras.approveOnPaper(extraDeps(c), c.actor, id(c), b),
+  ),
+  'project.handoverShares.list': siteRead(
+    (c) => handoverShares.listHandoverShares(handoverDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.handoverShares.create': (c) =>
+    withJson(
+      c,
+      async (body) => {
+        const result = await handoverShares.shareHandover(handoverDeps(c), c.actor, id(c), body);
+        return respond(
+          c,
+          result,
+          (value) => value.share,
+          result.ok && result.value.replayed ? 200 : 201,
+        );
+      },
+      // The lines themselves, and the JSON around them.
+      handoverShares.SHARE_MAX_BYTES + 100_000,
+    ),
+  'handoverShare.withdraw': siteRead(
+    (c) => handoverShares.withdrawHandover(handoverDeps(c), c.actor, id(c)),
+    (value) => value.share,
   ),
   'quotation.renovationLoan.get': siteRead(
     async (c) => renovationLoans.getRenovationLoan(await loanDeps(c), c.actor, id(c)),
@@ -3816,6 +3939,10 @@ const PUBLIC_CONTRACT_HANDLERS = {
     (c) => publicContracts.removePublicContract(publicContractDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  'worksite.worksDeclarations.get': siteRead(
+    (c) => getSiteWorksDeclarations(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
   'worksite.publicContract.get': siteRead(
     (c) => publicContracts.getSitePublicContract(publicContractDeps(c), c.actor, id(c)),
     (value) => value,
@@ -5296,6 +5423,21 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       result.value.object.body,
     );
   },
+  'customer.project.extras': customerRead((c, customer) =>
+    quotationExtras.listCustomerExtras(extraDeps(c), customer, id(c)),
+  ),
+  'customer.extra.answer': (c) =>
+    withJson(c, (body) =>
+      customerRead((context, customer) =>
+        quotationExtras.answerExtra(extraDeps(context), customer, id(context), body),
+      )(c),
+    ),
+  'customer.project.handover': customerRead((c, customer) =>
+    handoverShares.getCustomerHandover(handoverDeps(c), customer, id(c)),
+  ),
+  'customer.handover.receive': customerRead((c, customer) =>
+    handoverShares.receiveHandover(handoverDeps(c), customer, id(c)),
+  ),
   'customer.visit.flag': (c) => {
     const customer = c.customer;
     if (customer === null)

@@ -104,6 +104,8 @@ const DEFAULTS = {
   signRounds: false,
   signRoundYears: 5,
   pumpingLog: false,
+  signalChecklist: false,
+  recoveryYearJuly: false,
 };
 
 let admin = '';
@@ -175,6 +177,8 @@ describe('company choices (ADR 0045)', () => {
         pollutionLog: null,
         signRounds: null,
         pumpingLog: null,
+        signalChecklist: null,
+        recoveryYear: null,
         wasteRegister: null,
       },
       version: 0,
@@ -400,6 +404,8 @@ describe('company choices (ADR 0045)', () => {
         signRounds: 0,
         signRoundYears: 5,
         pumpingLog: 0,
+        signalChecklist: 0,
+        recoveryYearJuly: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -498,6 +504,8 @@ describe('company choices (ADR 0045)', () => {
         signRounds: 0,
         signRoundYears: 5,
         pumpingLog: 0,
+        signalChecklist: 0,
+        recoveryYearJuly: 0,
       },
     ]);
   });

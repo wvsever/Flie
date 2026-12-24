@@ -19,6 +19,7 @@ const PREFIX: Readonly<Record<FacilityItem, string>> = {
   taps: 'taps',
   showers: 'showers',
   canteen: 'canteen',
+  changing: 'changing',
   firstAid: 'first_aid',
 };
 const COLUMNS = [

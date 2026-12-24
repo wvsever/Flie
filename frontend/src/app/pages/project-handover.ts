@@ -12,7 +12,7 @@ import { Api, ApiError } from '../api/api';
 import type { Project, WorkOrder, Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
-import type { MessageKey } from '../i18n/messages';
+import { downloadCsv, HandoverText } from '../shared/handover-text';
 import type { Snag } from '../shared/snags';
 import { localToday } from '../shared/today';
 import {
@@ -25,8 +25,8 @@ import {
   type BookedMaterial,
   type DossierChange,
   type DossierLine,
-  type Section,
 } from './handover-rules';
+import { HandoverSharing } from './handover-sharing';
 import { LISTED, type ProjectCertificate } from './project-certificates';
 
 interface Billable {
@@ -46,7 +46,7 @@ const AT_ONCE = 6;
  */
 @Component({
   selector: 'flie-project-handover',
-  imports: [RouterLink],
+  imports: [HandoverSharing, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -100,8 +100,8 @@ const AT_ONCE = 6;
                 ) {
                   <li class="row">
                     <div class="row-main">
-                      <span class="row-title">{{ name(change.line) }}</span>
-                      <span class="row-meta">{{ changeText(change) }}</span>
+                      <span class="row-title">{{ text.name(change.line) }}</span>
+                      <span class="row-meta">{{ text.change(change) }}</span>
                     </div>
                   </li>
                 }
@@ -109,15 +109,16 @@ const AT_ONCE = 6;
             }
           </div>
         </section>
+        <flie-handover-sharing [projectId]="id()" [lines]="lines" />
         @for (group of groups(); track group.section) {
-          <section class="card" [attr.aria-label]="i18n.t(sectionKey(group.section))">
-            <h2>{{ i18n.t(sectionKey(group.section)) }}</h2>
+          <section class="card" [attr.aria-label]="i18n.t(text.sectionKey(group.section))">
+            <h2>{{ i18n.t(text.sectionKey(group.section)) }}</h2>
             <ul class="rows">
               @for (line of group.lines; track line.key) {
                 <li class="row">
                   <div class="row-main">
-                    <span class="row-title">{{ name(line) }}</span>
-                    <span class="row-meta">{{ status(line) }}</span>
+                    <span class="row-title">{{ text.name(line) }}</span>
+                    <span class="row-meta">{{ text.status(line) }}</span>
                   </div>
                 </li>
               } @empty {
@@ -140,6 +141,7 @@ export class ProjectHandover implements OnInit {
   /** Bound from the route parameter. */
   readonly id = input.required<string>();
 
+  protected readonly text = new HandoverText(this.i18n);
   protected readonly label = signal('');
   protected readonly lines = signal<readonly DossierLine[] | null>(null);
   protected readonly cut = signal(false);
@@ -158,71 +160,18 @@ export class ProjectHandover implements OnInit {
     void this.load();
   }
 
-  protected sectionKey(section: Section): MessageKey {
-    return `handover.section.${section}`;
-  }
-
-  /** A listed certificate shows its name; everything else is as somebody wrote it. */
-  protected name(line: DossierLine): string {
-    if (line.section !== 'certificates') return line.name;
-    const [, kind = '', label = ''] = /^([a-z-]+)(?:: ([^]*))?$/.exec(line.name) ?? [];
-    const known = [...LISTED, 'warranty', 'other'].includes(kind);
-    if (!known) return line.name;
-    const text = this.i18n.t(`certificates.kind.${kind}` as MessageKey);
-    return label === '' ? text : this.i18n.t('certificates.named', { kind: text, label });
-  }
-
-  protected status(line: DossierLine): string {
-    switch (line.section) {
-      case 'photos':
-        return this.i18n.t('handover.photos', { count: line.detail });
-      case 'materials':
-        return `${line.detail.replace('.', this.decimal())} ${this.word('materials.unit', line.state)}`;
-      case 'work':
-        return `${this.word('workOrderState', line.state)} · ${this.day(line.detail)}`;
-      case 'snags':
-        return this.word('snags.state', line.state);
-      default:
-        return [this.word('handover.state', line.state), ...line.detail.split(' · ')]
-          .filter((part) => part !== '')
-          .map((part) => this.day(part))
-          .join(' · ');
-    }
-  }
-
   protected changesTitle(count: number): string {
-    const day = this.day(this.earlierDay());
+    const day = this.text.day(this.earlierDay());
     return count === 0
       ? this.i18n.t('handover.same', { day })
       : this.i18n.t('handover.changes', { count, day });
-  }
-
-  protected changeText(change: DossierChange): string {
-    const now = this.status(change.line);
-    if (change.kind === 'added') return this.i18n.t('handover.added', { now });
-    if (change.before === null) return this.i18n.t('handover.gone', { before: now });
-    const renamed = this.name(change.before) !== this.name(change.line);
-    const before = this.status(change.before);
-    return this.i18n.t('handover.changed', {
-      before: renamed ? `${this.name(change.before)}, ${before}` : before,
-      now,
-    });
   }
 
   /** Built on the device; nothing is sent. */
   protected download(lines: readonly DossierLine[]): void {
     const today = localToday(this.company.timeZone());
     const csv = dossierCsv(this.id(), today, lines);
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `flie-handover-${today}.csv`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-    }, 0);
+    downloadCsv(csv, `flie-handover-${today}.csv`);
   }
 
   /** Reads the chosen file on the device and compares it with today's dossier. */
@@ -238,21 +187,6 @@ export class ProjectHandover implements OnInit {
     }
     this.earlierDay.set(earlier.madeOn);
     this.changes.set(dossierChanges(earlier.lines, lines));
-  }
-
-  private decimal(): string {
-    return (1.5).toLocaleString(this.i18n.locale()).charAt(1);
-  }
-
-  private day(value: string): string {
-    return /^\d{4}-\d\d-\d\d$/.test(value) ? this.i18n.formatLocalDate(value) : value;
-  }
-
-  /** The words for a code; a code an edited file made up shows as it is. */
-  private word(prefix: string, code: string): string {
-    const key = `${prefix}.${code}`;
-    const text = this.i18n.t(key as MessageKey);
-    return text === key ? code : text;
   }
 
   private async load(): Promise<void> {

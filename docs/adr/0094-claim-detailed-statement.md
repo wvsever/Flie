@@ -31,3 +31,7 @@ The Dutch and French texts need a native speaker's review.
 - **Taking quantities from approved hours or booked materials.** They are not the items of a priced list, so a proposal would often be wrong.
 - **Storing the quantity to date.** Correcting an earlier claim would leave it stale; a correction can also be a negative quantity in the next claim.
 - **A separate amount next to the statement.** Two totals for one claim would drift apart.
+
+## Amendment, 24 December 2026: a proposal from recorded material
+
+Accepted by the agent within the ticket. An item can show the material crews recorded on the project's work orders in the same unit, up to the day the authority received the claim. A material with the item's own name is chosen at first; otherwise the office chooses. Flie shows the total to date and what the earlier claims do not hold yet, and one button takes that quantity over. The objection above still stands, so nothing is filled in by itself, the page says that material used is not always work carried out, and the choice is not stored. A booking that was taken back does not count, and with 500 bookings or more the page says that older ones are missing. Approved hours stay out, because they hold no quantity.
