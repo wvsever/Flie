@@ -1,0 +1,1122 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9918b76082176e23948a22a2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "startedAt": "2026-12-24T08:26:11Z",
+  "completedAt": "2026-12-24T08:33:11Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+    "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+    "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+    "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+    "lk-60e5067f-1cc2-4e11-873b-e9d66123b774",
+    "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07",
+    "lk-9e8f9663-f660-440e-8e85-dfc5b3e7546c",
+    "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3",
+    "lk-f74d15f1-dd26-485a-b540-f56eba0b8d07",
+    "lk-ff0353e4-f795-433e-9056-a28b80085b23"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+      "inputSha256": "188072ec3a2b91e1e8eb1b9266bee231ad8f4aae652f9328374b73172614291d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and conditions present the rule without territorial limit (jurisdiction BE). The archived Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020) repeals the 1999 ministerial decree in its art. 72, in force 1 March 2021 (art. 73, first paragraph); art. 73, second paragraph, keeps it usable only for the signalling of non-category-1 works under authorisations issued before 1 March 2021 (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007). The Walloon repeal is stated only in the limitations, so the operative fields tell a company working in Wallonia that this signalling applies (SELF_CONTAINED probe); sibling records of the same decree (for example lk-ff0353e4, lk-00efb3a4, lk-8d2cff6c) carry the repeal in their title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title and the actor or a condition that the rule does not apply in the Walloon Region from 1 March 2021 (Walloon decree of 16 December 2020, art. 72), except for signalling of works other than category 1 works under authorisations issued before that date (art. 73, second paragraph); keep force in Flanders and Brussels on the current date as unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date of the decree as a whole). Art. 13 of the decree makes arts. 3 to 7 enter into force on the first day of the fifth month after publication in the Gazette of 21 May 1999, that is 1 October 1999; this record states a rule of arts. 3 to 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that arts. 3 to 7 entered into force on 1 October 1999 (art. 13), the rest of the decree on 1 July 1999.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1 and 7.1.1 (FR/NL)"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1.1 end, 7.1.2, 7.1.3"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "arts. 7.1.3 end, 7.2 to 7.5"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, same wording"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Art. 7.1.2 verified: D1 at least 0.70 m with arrow at about 45° down showing the mandatory direction, F21 at least 0.60 x 0.40 m in the middle where traffic passes on both sides, facing traffic, where possible at least 1.50 m high; 'de plus' dependency on lk-9adfd369 correct and bound. No duplicate found.",
+      "dependencyDigests": {
+        "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b"
+      }
+    },
+    {
+      "propositionId": "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+      "inputSha256": "f8b2382afee2ffe9b6dfbdaf2495dcc1a85ed2320e2167ba2163a499d5c697bd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and conditions present the rule without territorial limit (jurisdiction BE). The archived Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020) repeals the 1999 ministerial decree in its art. 72, in force 1 March 2021 (art. 73, first paragraph); art. 73, second paragraph, keeps it usable only for the signalling of non-category-1 works under authorisations issued before 1 March 2021 (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007). The Walloon repeal is stated only in the limitations, so the operative fields tell a company working in Wallonia that this signalling applies (SELF_CONTAINED probe); sibling records of the same decree (for example lk-ff0353e4, lk-00efb3a4, lk-8d2cff6c) carry the repeal in their title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title and the actor or a condition that the rule does not apply in the Walloon Region from 1 March 2021 (Walloon decree of 16 December 2020, art. 72), except for signalling of works other than category 1 works under authorisations issued before that date (art. 73, second paragraph); keep force in Flanders and Brussels on the current date as unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date of the decree as a whole). Art. 13 of the decree makes arts. 3 to 7 enter into force on the first day of the fifth month after publication in the Gazette of 21 May 1999, that is 1 October 1999; this record states a rule of arts. 3 to 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that arts. 3 to 7 entered into force on 1 October 1999 (art. 13), the rest of the decree on 1 July 1999.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5 heading and 5.1 start"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.1.3 and 5.1.4"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.2 and 5.2.1"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.2.1.2 and 5.2.1.3"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "arts. 5.2.2 and 5.3"
+        },
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "end of art. 4 before art. 5"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Art. 5.1 verified against FR/NL Gazette and Justel: A31 with type I panel at 50 m, annex 4 device with at least one amber light, corridor 1.50/2 m (exceptionally 1 m), type II annex 2 separation lit, cones at least 0.40 m, >0.20 m solid device or net, <0.20 m cones at most 5 m apart, lateral lighting, F47 about 25 m. The general art. 1.4 substitution of amber flashing lights for white or yellowish lamps is held in lk-48ffbf0a. No duplicate found."
+    },
+    {
+      "propositionId": "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+      "inputSha256": "68b5044e09d7f9f786d5326247389423f882942732b2af7b913b6d25cf9e1cef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and conditions present the rule without territorial limit (jurisdiction BE). The archived Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020) repeals the 1999 ministerial decree in its art. 72, in force 1 March 2021 (art. 73, first paragraph); art. 73, second paragraph, keeps it usable only for the signalling of non-category-1 works under authorisations issued before 1 March 2021 (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007). The Walloon repeal is stated only in the limitations, so the operative fields tell a company working in Wallonia that this signalling applies (SELF_CONTAINED probe); sibling records of the same decree (for example lk-ff0353e4, lk-00efb3a4, lk-8d2cff6c) carry the repeal in their title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title and the actor or a condition that the rule does not apply in the Walloon Region from 1 March 2021 (Walloon decree of 16 December 2020, art. 72), except for signalling of works other than category 1 works under authorisations issued before that date (art. 73, second paragraph); keep force in Flanders and Brussels on the current date as unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date of the decree as a whole). Art. 13 of the decree makes arts. 3 to 7 enter into force on the first day of the fifth month after publication in the Gazette of 21 May 1999, that is 1 October 1999; this record states a rule of arts. 3 to 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that arts. 3 to 7 entered into force on 1 October 1999 (art. 13), the rest of the decree on 1 July 1999.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1 and 7.1.1 (FR/NL)"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1.1 end, 7.1.2, 7.1.3"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "arts. 7.1.3 end, 7.2 to 7.5"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, same wording"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Art. 7.5 verified: road maintenance vehicles whose size and structure prevent the art. 7 signalling carry at least two amber flashing lights on top and an A31 sign of at least 0.40 m side; EXCEPTION_TO edges to the 7.1.1, 7.1.2 and 7.1.3 records correct and bound. No duplicate found.",
+      "dependencyDigests": {
+        "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b",
+        "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec": "188072ec3a2b91e1e8eb1b9266bee231ad8f4aae652f9328374b73172614291d",
+        "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3": "c735d67e5a2c531226804059db12bbdc664e4bf4a76610dd4bd46f1a69559093"
+      }
+    },
+    {
+      "propositionId": "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+      "inputSha256": "607674b24cbd85fa3613df0bad9cb8837d21ebe552a5a84521eb5a8df2932d44",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and conditions present the rule without territorial limit (jurisdiction BE). The archived Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020) repeals the 1999 ministerial decree in its art. 72, in force 1 March 2021 (art. 73, first paragraph); art. 73, second paragraph, keeps it usable only for the signalling of non-category-1 works under authorisations issued before 1 March 2021 (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007). The Walloon repeal is stated only in the limitations, so the operative fields tell a company working in Wallonia that this signalling applies (SELF_CONTAINED probe); sibling records of the same decree (for example lk-ff0353e4, lk-00efb3a4, lk-8d2cff6c) carry the repeal in their title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title and the actor or a condition that the rule does not apply in the Walloon Region from 1 March 2021 (Walloon decree of 16 December 2020, art. 72), except for signalling of works other than category 1 works under authorisations issued before that date (art. 73, second paragraph); keep force in Flanders and Brussels on the current date as unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date of the decree as a whole). Art. 13 of the decree makes arts. 3 to 7 enter into force on the first day of the fifth month after publication in the Gazette of 21 May 1999, that is 1 October 1999; this record states a rule of arts. 3 to 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that arts. 3 to 7 entered into force on 1 October 1999 (art. 13), the rest of the decree on 1 July 1999.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1 and 7.1.1 (FR/NL)"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1.1 end, 7.1.2, 7.1.3"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "arts. 7.1.3 end, 7.2 to 7.5"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, same wording"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Art. 7.4 verified: winter service vehicles carry at least two amber flashing lights on top ('minstens' / 'au moins'). No duplicate found."
+    },
+    {
+      "propositionId": "lk-60e5067f-1cc2-4e11-873b-e9d66123b774",
+      "inputSha256": "c00236fdc0793da72bd2476fb0d0304c760ec85ec7e60ea5bcd4c685a172993a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and conditions present the rule without territorial limit (jurisdiction BE). The archived Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020) repeals the 1999 ministerial decree in its art. 72, in force 1 March 2021 (art. 73, first paragraph); art. 73, second paragraph, keeps it usable only for the signalling of non-category-1 works under authorisations issued before 1 March 2021 (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007). The Walloon repeal is stated only in the limitations, so the operative fields tell a company working in Wallonia that this signalling applies (SELF_CONTAINED probe); sibling records of the same decree (for example lk-ff0353e4, lk-00efb3a4, lk-8d2cff6c) carry the repeal in their title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title and the actor or a condition that the rule does not apply in the Walloon Region from 1 March 2021 (Walloon decree of 16 December 2020, art. 72), except for signalling of works other than category 1 works under authorisations issued before that date (art. 73, second paragraph); keep force in Flanders and Brussels on the current date as unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date of the decree as a whole). Art. 13 of the decree makes arts. 3 to 7 enter into force on the first day of the fifth month after publication in the Gazette of 21 May 1999, that is 1 October 1999; this record states a rule of arts. 3 to 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that arts. 3 to 7 entered into force on 1 October 1999 (art. 13), the rest of the decree on 1 July 1999.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-799b0716c296a5594799a738",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3 heading"
+        },
+        {
+          "passageId": "p-6de9f5236a44d627fa66a190",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.1"
+        },
+        {
+          "passageId": "p-0c39dca13f7374ce97830588",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.1"
+        },
+        {
+          "passageId": "p-83a9a8b91f280c6dce20e0ca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.1"
+        },
+        {
+          "passageId": "p-2fb153a2790d0335b2c51943",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3.2 and 3.2.1"
+        },
+        {
+          "passageId": "p-fe7f43632671ad69e38165a7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3.2.1 c-d, 3.2.2"
+        },
+        {
+          "passageId": "p-7cbed7efae4cd2649f609b53",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3.2.2-3.2.3"
+        },
+        {
+          "passageId": "p-5fb78e4aabd41adbba7c7986",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3.2.3 b and 3.2.4"
+        },
+        {
+          "passageId": "p-e7c965988ff729d493b9bad5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "start of art. 4"
+        },
+        {
+          "passageId": "p-2ff4a3eb69f552100a8f5b3a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 3"
+        },
+        {
+          "passageId": "p-531bee79f0e545f0f4cac297",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 3"
+        },
+        {
+          "passageId": "p-f700156632f75ea2e42c9cdd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 3"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Art. 3.2 verified against FR/NL Gazette and Justel: A31 at 300 m with type I panel, A31 or better danger sign at 150 m, optional 50 km/h C43 announced at 200 m, type I annex 3 option, annex 4 device with D1 only where part of the works is on the carriageway, at least three amber lights at most 1.00 m apart, type II annex 3 alternative, lateral beacons at most 30 m apart with white or yellowish lamps, corridor rule with the 'dans ce cas' ambiguity stated, F47 about 25 m. No duplicate found (art. 3.1 is in lk-645ec2d9)."
+    },
+    {
+      "propositionId": "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07",
+      "inputSha256": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and conditions present the rule without territorial limit (jurisdiction BE). The archived Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020) repeals the 1999 ministerial decree in its art. 72, in force 1 March 2021 (art. 73, first paragraph); art. 73, second paragraph, keeps it usable only for the signalling of non-category-1 works under authorisations issued before 1 March 2021 (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007). The Walloon repeal is stated only in the limitations, so the operative fields tell a company working in Wallonia that this signalling applies (SELF_CONTAINED probe); sibling records of the same decree (for example lk-ff0353e4, lk-00efb3a4, lk-8d2cff6c) carry the repeal in their title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title and the actor or a condition that the rule does not apply in the Walloon Region from 1 March 2021 (Walloon decree of 16 December 2020, art. 72), except for signalling of works other than category 1 works under authorisations issued before that date (art. 73, second paragraph); keep force in Flanders and Brussels on the current date as unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date of the decree as a whole). Art. 13 of the decree makes arts. 3 to 7 enter into force on the first day of the fifth month after publication in the Gazette of 21 May 1999, that is 1 October 1999; this record states a rule of arts. 3 to 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that arts. 3 to 7 entered into force on 1 October 1999 (art. 13), the rest of the decree on 1 July 1999.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'On faster roads arts. 7.1.2 and 7.1.3 apply' can be read as excluding the art. 7.1.1 equipment on roads above 50 up to 90 km/h, whereas art. 7.1.2 opens with 'De plus' / 'bovendien' and adds the D1/F21 signs to that equipment (as lk-0cb75c4b states).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that on roads above 50 up to 90 km/h the art. 7.1.1 equipment is completed by art. 7.1.2, and that whether it also applies above 90 km/h (art. 7.1.3) is not stated.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1 and 7.1.1 (FR/NL)"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1.1 end, 7.1.2, 7.1.3"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "arts. 7.1.3 end, 7.2 to 7.5"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, same wording"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Arts. 7.1.1, 7.2 and 7.3 verified against the Gazette FR/NL text and the Justel consolidation (same wording); stripes, panel, lights and A31 quantities correct. Joining art. 7.2 is justified: it only extends the 7.1.1 equipment to off-carriageway vehicles. No active duplicate found among records citing the 1999 decree."
+    },
+    {
+      "propositionId": "lk-9e8f9663-f660-440e-8e85-dfc5b3e7546c",
+      "inputSha256": "bf8d13c790adc5fb9e82a1ada850b8bbfee8c6c670277e51743adc14ea4def77",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and conditions present the rule without territorial limit (jurisdiction BE). The archived Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020) repeals the 1999 ministerial decree in its art. 72, in force 1 March 2021 (art. 73, first paragraph); art. 73, second paragraph, keeps it usable only for the signalling of non-category-1 works under authorisations issued before 1 March 2021 (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007). The Walloon repeal is stated only in the limitations, so the operative fields tell a company working in Wallonia that this signalling applies (SELF_CONTAINED probe); sibling records of the same decree (for example lk-ff0353e4, lk-00efb3a4, lk-8d2cff6c) carry the repeal in their title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title and the actor or a condition that the rule does not apply in the Walloon Region from 1 March 2021 (Walloon decree of 16 December 2020, art. 72), except for signalling of works other than category 1 works under authorisations issued before that date (art. 73, second paragraph); keep force in Flanders and Brussels on the current date as unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date of the decree as a whole). Art. 13 of the decree makes arts. 3 to 7 enter into force on the first day of the fifth month after publication in the Gazette of 21 May 1999, that is 1 October 1999; this record states a rule of arts. 3 to 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that arts. 3 to 7 entered into force on 1 October 1999 (art. 13), the rest of the decree on 1 July 1999.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5 heading and 5.1 start"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.1.3 and 5.1.4"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.2 and 5.2.1"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.2.1.2 and 5.2.1.3"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "arts. 5.2.2 and 5.3"
+        },
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "end of art. 4 before art. 5"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Art. 5.3 verified: delimitation by annex 4 device, type II annex 2 device or protective net (all three options present in FR and NL), adequate white or yellowish lighting, pedestrian corridor at least 1.00 m. No duplicate found."
+    },
+    {
+      "propositionId": "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3",
+      "inputSha256": "c735d67e5a2c531226804059db12bbdc664e4bf4a76610dd4bd46f1a69559093",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and conditions present the rule without territorial limit (jurisdiction BE). The archived Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020) repeals the 1999 ministerial decree in its art. 72, in force 1 March 2021 (art. 73, first paragraph); art. 73, second paragraph, keeps it usable only for the signalling of non-category-1 works under authorisations issued before 1 March 2021 (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007). The Walloon repeal is stated only in the limitations, so the operative fields tell a company working in Wallonia that this signalling applies (SELF_CONTAINED probe); sibling records of the same decree (for example lk-ff0353e4, lk-00efb3a4, lk-8d2cff6c) carry the repeal in their title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title and the actor or a condition that the rule does not apply in the Walloon Region from 1 March 2021 (Walloon decree of 16 December 2020, art. 72), except for signalling of works other than category 1 works under authorisations issued before that date (art. 73, second paragraph); keep force in Flanders and Brussels on the current date as unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date of the decree as a whole). Art. 13 of the decree makes arts. 3 to 7 enter into force on the first day of the fifth month after publication in the Gazette of 21 May 1999, that is 1 October 1999; this record states a rule of arts. 3 to 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that arts. 3 to 7 entered into force on 1 October 1999 (art. 13), the rest of the decree on 1 July 1999.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1 and 7.1.1 (FR/NL)"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 7.1.1 end, 7.1.2, 7.1.3"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "arts. 7.1.3 end, 7.2 to 7.5"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 7, same wording"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Art. 7.1.3 verified: type II annex 3 device on the works vehicle, warning vehicle about 500 m ahead with type I annex 3 device, A31 and possibly F79; the open question on 7.1.1/7.1.2 equipment above 90 km/h is honestly left unsettled. No duplicate found."
+    },
+    {
+      "propositionId": "lk-f74d15f1-dd26-485a-b540-f56eba0b8d07",
+      "inputSha256": "762ba1a28864c37ab42efaad1c6517695466dfc91bab8de746a855028b485ccf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and conditions present the rule without territorial limit (jurisdiction BE). The archived Walloon government decree of 16 December 2020 (walloon-worksite-signalling-decree-2020) repeals the 1999 ministerial decree in its art. 72, in force 1 March 2021 (art. 73, first paragraph); art. 73, second paragraph, keeps it usable only for the signalling of non-category-1 works under authorisations issued before 1 March 2021 (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007). The Walloon repeal is stated only in the limitations, so the operative fields tell a company working in Wallonia that this signalling applies (SELF_CONTAINED probe); sibling records of the same decree (for example lk-ff0353e4, lk-00efb3a4, lk-8d2cff6c) carry the repeal in their title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title and the actor or a condition that the rule does not apply in the Walloon Region from 1 March 2021 (Walloon decree of 16 December 2020, art. 72), except for signalling of works other than category 1 works under authorisations issued before that date (art. 73, second paragraph); keep force in Flanders and Brussels on the current date as unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation gives entry into force on 1 July 1999 (the Justel header date of the decree as a whole). Art. 13 of the decree makes arts. 3 to 7 enter into force on the first day of the fifth month after publication in the Gazette of 21 May 1999, that is 1 October 1999; this record states a rule of arts. 3 to 7.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that arts. 3 to 7 entered into force on 1 October 1999 (art. 13), the rest of the decree on 1 July 1999.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5 heading and 5.1 start"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.1.3 and 5.1.4"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.2 and 5.2.1"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.2.1.2 and 5.2.1.3"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "arts. 5.2.2 and 5.3"
+        },
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "end of art. 4 before art. 5"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 5"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Art. 5.2 verified: 1.00 m corridor precondition with fallback to art. 5.1 (DEPENDS_ON lk-452e9784, bound), 5.2.1 (>about 20 m) and 5.2.2 (<about 20 m) requirements correct. No duplicate found.",
+      "dependencyDigests": {
+        "lk-452e9784-44b3-46c1-b228-00a94cebaa3a": "f8b2382afee2ffe9b6dfbdaf2495dcc1a85ed2320e2167ba2163a499d5c697bd"
+      }
+    },
+    {
+      "propositionId": "lk-ff0353e4-f795-433e-9056-a28b80085b23",
+      "inputSha256": "a418c9213cc996d1649c01693f2fdeb48827cbe9925f33b1cb2f0edbafdb73bc",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins art. 4.1 (works that strongly hinder traffic) and art. 4.2 (works that hardly hinder traffic), two regimes with their own trigger and partly different, independently amendable requirements: the D1 sign is unconditional in 4.1.2 a but conditional in 4.2.2; the daytime cones, C1 and C3 signs of 4.1.2 b-d exist only for 4.1; the pedestrian/cyclist corridor of 4.2.3 b exists only for 4.2; the name panel is at most 50 m (4.1.4 b) or 30 m (4.2.4 b). The identically built art. 3 was split into lk-645ec2d9 (3.1) and lk-60e5067f (3.2).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e24",
+            "e26"
+          ],
+          "proposedCorrection": "Keep this record as SPLIT history and create two successors: art. 4.1 (strongly hindering) and art. 4.2 (hardly hindering), each with its own advance, start, lateral and end signalling.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition says the rule 'no longer applies to works in the Walloon Region' and that 'the repealing decree itself is not archived'. The Walloon government decree of 16 December 2020 is archived (walloon-worksite-signalling-decree-2020): art. 72 repeals the 1999 decree, art. 73 sets 1 March 2021 and its second paragraph lets the signalling of works other than category 1 works under authorisations issued before that date (Road Code art. 78.1.1 or art. 10, § 2, of the decree of 19 December 2007) still be placed under the 1999 decree. Category 3 works fall under that transitional rule, which the record omits; its sibling records cite it.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e21"
+          ],
+          "proposedCorrection": "Cite the archived Walloon decree arts. 72 and 73 and state the art. 73, second paragraph, transitional exception instead of a categorical non-application; remove 'not archived'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "Material elements of art. 4 are missing from the title and claim arrays: the lateral beacons (type II annex 2) must be lit with white or yellowish lamps (4.1.3, 4.2.3 a); the corridor separations of 4.2.3 b are lit; in 4.1 the daytime cones in the extension of the barrier (4.1.2 b) and the C1 sign with an amber light where traffic is one-way (4.1.2 c) are required; the type I annex 3 device carrying D1 may replace or complete the start device (4.1.2 e, 4.2.2).",
+          "resolution": "OPEN",
+          "proposedCorrection": "In the split successors, state the lighting of the lateral signalling and of the corridor separations, the 4.1.2 b cones and C1 sign, and the type I annex 3 alternatives.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation repeats 'entry into force on 1 July 1999', which conflicts with the record's own timing claim of 1 October 1999 for art. 4 (art. 13), which is correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that 1 July 1999 is the date for the decree as a whole and 1 October 1999 for arts. 3 to 7.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7c965988ff729d493b9bad5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4, 4.1, 4.1.1"
+        },
+        {
+          "passageId": "p-29eacceba3dda7c1ce469a24",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.1.2 a"
+        },
+        {
+          "passageId": "p-26b5d3a4b167b4d65171631b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.1.2 b-e, 4.1.3"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.1.4, 4.2"
+        },
+        {
+          "passageId": "p-5e3eb4f14cb9ba3f295718ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.2.1-4.2.2"
+        },
+        {
+          "passageId": "p-1a298527228db7e6bd4c7a08",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.2.3"
+        },
+        {
+          "passageId": "p-f3114b3d29009e609fb30c25",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.2.3 b, 4.2.4"
+        },
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "end of art. 4"
+        },
+        {
+          "passageId": "p-5fb78e4aabd41adbba7c7986",
+          "outcome": "CONTEXT_ONLY",
+          "note": "end of art. 3"
+        },
+        {
+          "passageId": "p-d0d4966b031a62883b1dc4cb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel signature"
+        },
+        {
+          "passageId": "p-b9f54714fe083f514e858f07",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 4"
+        },
+        {
+          "passageId": "p-09163eaf5d12d26e7e46c833",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 4"
+        },
+        {
+          "passageId": "p-395ec86b3b08b527bf0b65e8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel consolidated art. 4"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 1 general provisions incl. 1.4 lamp substitution and 1.11 categories"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel art. 13: arts. 3 to 7 enter into force on the first day of the fifth month after publication"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 13 (FR/NL)"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel title note: Walloon repeal, text updated to 11-02-2021"
+        },
+        {
+          "passageId": "p-f70259084ced33af36e87607",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree 16 Dec 2020 art. 72: repeal of the 1999 decree"
+        },
+        {
+          "passageId": "p-70e9d5bce4b787b270be14a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Walloon decree art. 73: in force 1 March 2021; second paragraph transitional rule for non-category-1 works under earlier authorisations"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings of additional panels, beacons, devices and barriers; images in the Gazette PDF, not text-extracted and not viewed)",
+        "Any Flemish or Brussels instrument after the Justel text update of 11 February 2021 affecting the 1999 decree (not archived; force on 24 December 2026 in Flanders and Brussels unverified)"
+      ],
+      "notes": "Art. 4 checked line by line against the FR/NL Gazette and Justel; quoted wording, distances and quantities that are stated are correct (A31 about 150 m adaptable with type I panel, optional 30 km/h C43, at least three lights at most 1 m apart, D1 lower edge 1.50 m, cones 0.40 m, beacons 30 m, F47 at most 25 m, corridor 1.50/2/1 m, commencement 1 October 1999). The name panel is held in lk-00efb3a4 and lk-5f1676d3. No duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.8
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Blind final review: no other review results, second opinions or run logs read. Duplicate search over all propositions citing the 1999 decree found no active duplicate. Split originals lk-cb40d343, lk-94099822 and lk-92465e10 are lifecycle SPLIT history."
+}
