@@ -1,0 +1,937 @@
+{
+ "schemaVersion": "1.0.0",
+ "requestId": "fr-2a7534f2-8d16-4582-9412-2f6efde6ddac",
+ "sessionId": "claude-20261223-impunb",
+ "operation": "validate.proposition",
+ "parameters": {
+  "propositions": {
+   "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+    "kind": "threshold",
+    "title": "Codex on well-being at work arts. VII.1-20 to VII.1-22: isolation units with patients or animals infected with group 3 or 4 agents use containment measures from annex VII.1-2 column A; laboratories and animal rooms work with a group 2, 3 or 4 agent only in zones of at least containment level 2, 3 or 4 respectively (the highest group for several agents), with at least level 2 where it is uncertain whether pathogens are present; industrial processes using group 2 to 4 agents apply the same principles with annex VII.1-3",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moeten passende beheersingsmaatregelen uit bijlage VII.1-2, kolom A, worden gekozen"
+     },
+     {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor een biologisch agens van groep 3, in werkzones met ten minste een beheersingsniveau 3;"
+     },
+     {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "mogen slechts worden uitgevoerd in werkzones met ten minste een beheersingsniveau overeenstemmend met het biologisch agens van de hoogste groep;"
+     },
+     {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dient ten minste beheersingsniveau 2 in aanmerking te worden genomen."
+     },
+     {
+      "id": "e5",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-44781ddc99bef33ea9477538",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gelden de beginselen inzake niveau van beheersing uiteengezet in artikel VII.1-21,"
+     }
+    ],
+    "actor": {
+     "text": "Employers running isolation units, laboratories, animal rooms or industrial processes with biological agents.",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ]
+    },
+    "action": {
+     "text": "Match the containment level to the agent group.",
+     "evidenceIds": [
+      "e2",
+      "e3",
+      "e5"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "At least level 2 where pathogens may be present but are not deliberately handled.",
+      "evidenceIds": [
+       "e4"
+      ]
+     }
+    ],
+    "exceptions": [],
+    "timing": [],
+    "quantities": [
+     {
+      "text": "Group 2, 3 or 4 agent: containment level at least 2, 3 or 4.",
+      "evidenceIds": [
+       "e2"
+      ]
+     }
+    ],
+    "limitations": [
+     "Research package rq-30aa1fb2b6778c3cda35e4dccadc0ea8 (wellbeing-at-work-code-2017). Assigned passages p-0ecf1865ee92b2d5d6d85987, p-44781ddc99bef33ea9477538, p-5ebf4230e5610c2c0e0eaf06.",
+     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
+     "Not a typical construction situation; recorded for completeness (for example construction work inside a hospital isolation unit or laboratory may need to respect the operator's containment). Annexes VII.1-2 and VII.1-3 were not read.",
+     "Art. VII.1-26 (assigned, no proposition) concerns sharp medical instruments in health care and is not relevant to construction.",
+     "Research proposition rejected by Fable; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+     "Split on 24 December 2026 into lk-cc5a7a55-2442-45d5-8638-8fcc56b91de5 (isolation units (art. VII.1-20)); lk-463f2473-456a-4bcd-aec2-3424e28af1d4 (laboratories and animal rooms (art. VII.1-21, 1° and 2°)); lk-c2031a8b-c6a6-4d84-b0ae-c911db8983f5 (laboratories with uncertain material (art. VII.1-21, 3°)); lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750 (industrial processes (art. VII.1-22)); lk-d9e0f0fd-50da-4a86-80c7-c75f1a5a9c07 (agents without a definitive assessment (art. VII.1-23)). This record keeps its original text, evidence and history and is no longer the current statement; use the successors."
+    ],
+    "secondOpinions": [
+     {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+     }
+    ],
+    "review": null,
+    "lifecycle": {
+     "state": "SPLIT",
+     "reason": "The record joined the rules for isolation units, laboratories and animal rooms, uncertain material, industrial processes and agents without a definitive assessment. These have their own triggers and annexes. Successors: lk-cc5a7a55-2442-45d5-8638-8fcc56b91de5 (isolation units (art. VII.1-20)); lk-463f2473-456a-4bcd-aec2-3424e28af1d4 (laboratories and animal rooms (art. VII.1-21, 1° and 2°)); lk-c2031a8b-c6a6-4d84-b0ae-c911db8983f5 (laboratories with uncertain material (art. VII.1-21, 3°)); lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750 (industrial processes (art. VII.1-22)); lk-d9e0f0fd-50da-4a86-80c7-c75f1a5a9c07 (agents without a definitive assessment (art. VII.1-23)).",
+     "successorIds": [
+      "lk-cc5a7a55-2442-45d5-8638-8fcc56b91de5",
+      "lk-463f2473-456a-4bcd-aec2-3424e28af1d4",
+      "lk-c2031a8b-c6a6-4d84-b0ae-c911db8983f5",
+      "lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750",
+      "lk-d9e0f0fd-50da-4a86-80c7-c75f1a5a9c07"
+     ]
+    }
+   },
+   "lk-cc5a7a55-2442-45d5-8638-8fcc56b91de5": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-cc5a7a55-2442-45d5-8638-8fcc56b91de5",
+    "kind": "obligation",
+    "title": "Codex on well-being at work, art. VII.1-20: containment measures in isolation units with patients or animals that are or may be infected with agents of group 3 or 4",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-5ebf4230e5610c2c0e0eaf06",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die besmet zijn of zouden zijn met biologische agentia van groep 3 of 4 moeten passende beheersingsmaatregelen uit bijlage VII.1-2, kolom A, worden gekozen om de kans op infectie tot een minimum te beperken."
+     },
+     {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-5a8148887b3828d1b19372f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op werkzaamheden waarbij werknemers ten gevolge van het werk worden of kunnen worden blootgesteld aan biologische agentia."
+     }
+    ],
+    "actor": {
+     "text": "The employer who runs the isolation unit.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Chooses suitable containment measures from annex VII.1-2, column A, to keep the risk of infection to a minimum.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "Title 1 of book VII applies to activities in which workers are or can be exposed to biological agents through their work.",
+      "evidenceIds": [
+       "e2"
+      ]
+     },
+     {
+      "text": "The unit has patients or animals that are, or may be, infected with biological agents of group 3 or 4.",
+      "evidenceIds": [
+       "e1"
+      ]
+     }
+    ],
+    "exceptions": [],
+    "timing": [],
+    "quantities": [],
+    "limitations": [
+     "The article does not name who bears the duty; naming the employer is a reading.",
+     "The tables of the annexes to title 1 are flattened in the archived copy. The individual measures per level were not verified and are not restated.",
+     "Read in the archived Dutch consolidation of the Codex, updated to 3 June 2026. The Official Gazette texts and later amendments were not read.",
+     "Split on 24 December 2026 from lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c; this record states only isolation units (art. VII.1-20).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: isolation units (art. VII.1-20)."
+     }
+    ],
+    "review": null
+   },
+   "lk-463f2473-456a-4bcd-aec2-3424e28af1d4": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-463f2473-456a-4bcd-aec2-3424e28af1d4",
+    "kind": "threshold",
+    "title": "Codex on well-being at work, art. VII.1-21, 1° and 2°: containment level in laboratories and rooms for laboratory animals that work with agents of group 2, 3 or 4",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In laboratoria, met inbegrip van diagnoselaboratoria, en verblijven voor proefdieren die opzettelijk zijn besmet met biologische agentia van de groepen 2, 3 of 4 dan wel dragers zijn of zouden zijn van die agentia, dienen de volgende maatregelen te worden getroffen:"
+     },
+     {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "op grond van de risicoanalyse moeten in overeenstemming met bijlage VII.1-2 maatregelen worden vastgesteld, nadat het voor de biologische agentia vereiste fysieke beheersingsniveau is vastgesteld op basis van de classificatie bedoeld in artikel VII.1-3."
+     },
+     {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-5a8148887b3828d1b19372f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op werkzaamheden waarbij werknemers ten gevolge van het werk worden of kunnen worden blootgesteld aan biologische agentia."
+     },
+     {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in de laboratoria die werkzaamheden verrichten waarbij met biologische agentia van de groepen 2, 3 of 4 wordt gewerkt met het oog op onderzoek, ontwikkeling, onderwijs of diagnose, moeten in overeenstemming met bijlage VII.1-2, beheersingsmaatregelen vastgesteld worden, om de kans op infectie tot een minimum te beperken;"
+     },
+     {
+      "id": "e5",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- voor een biologisch agens van groep 2, in werkzones met ten minste een beheersingsniveau 2;"
+     },
+     {
+      "id": "e6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- voor een biologisch agens van groep 3, in werkzones met ten minste een beheersingsniveau 3;"
+     },
+     {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- voor een biologisch agens van groep 4, in werkzones met ten minste een beheersingsniveau 4."
+     },
+     {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Activiteiten waarbij wordt gewerkt met meerdere biologische agentia mogen slechts worden uitgevoerd in werkzones met ten minste een beheersingsniveau overeenstemmend met het biologisch agens van de hoogste groep;"
+     }
+    ],
+    "actor": {
+     "text": "The employer who runs the laboratory or the animal rooms.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Sets measures in line with annex VII.1-2 on the basis of the risk analysis, after the containment level required for the agents has been determined from their classification.",
+     "evidenceIds": [
+      "e2"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "Title 1 of book VII applies to activities in which workers are or can be exposed to biological agents through their work.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "The work is done in a laboratory, including a diagnostic laboratory, or in rooms for laboratory animals that were deliberately infected with agents of group 2, 3 or 4 or that are or may be carriers of them.",
+      "evidenceIds": [
+       "e1"
+      ]
+     },
+     {
+      "text": "Laboratories that work with these agents for research, development, teaching or diagnosis set containment measures in line with annex VII.1-2 to keep the risk of infection to a minimum.",
+      "evidenceIds": [
+       "e4"
+      ]
+     }
+    ],
+    "exceptions": [],
+    "timing": [],
+    "quantities": [
+     {
+      "text": "Group 2: work zones with at least containment level 2. Group 3: at least level 3. Group 4: at least level 4.",
+      "evidenceIds": [
+       "e5",
+       "e6",
+       "e7"
+      ]
+     },
+     {
+      "text": "Work with several agents: at least the level that matches the agent of the highest group.",
+      "evidenceIds": [
+       "e8"
+      ]
+     }
+    ],
+    "limitations": [
+     "The article does not name who bears the duty; naming the employer is a reading.",
+     "These are minimum levels. The risk analysis remains the basis for the measures.",
+     "The tables of the annexes to title 1 are flattened in the archived copy. The individual measures per level were not verified and are not restated.",
+     "Read in the archived Dutch consolidation of the Codex, updated to 3 June 2026. The Official Gazette texts and later amendments were not read.",
+     "Split on 24 December 2026 from lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c; this record states only laboratories and animal rooms (art. VII.1-21, 1° and 2°).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "evidenceIds": [
+       "e2"
+      ],
+      "note": "Atomic successor: laboratories and animal rooms (art. VII.1-21, 1° and 2°)."
+     }
+    ],
+    "review": null
+   },
+   "lk-c2031a8b-c6a6-4d84-b0ae-c911db8983f5": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-c2031a8b-c6a6-4d84-b0ae-c911db8983f5",
+    "kind": "threshold",
+    "title": "Codex on well-being at work, art. VII.1-21, 3°: at least containment level 2 in laboratories that handle material which may contain pathogens but do not aim to work with them",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in de laboratoria waar wordt omgegaan met materialen waarvan het onzeker is of hierin voor de mens mogelijk ziekteverwekkende biologische agentia aanwezig zijn, maar die zich niet ten doel stellen om met die biologische agentia als zodanig te werken (dat wil zeggen deze te kweken of te concentreren), dient ten minste beheersingsniveau 2 in aanmerking te worden genomen."
+     },
+     {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien nodig moet beheersingsniveau 3 of 4 gelden wanneer bekend is of vermoed wordt dat dit noodzakelijk is"
+     },
+     {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-5a8148887b3828d1b19372f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op werkzaamheden waarbij werknemers ten gevolge van het werk worden of kunnen worden blootgesteld aan biologische agentia."
+     },
+     {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0ecf1865ee92b2d5d6d85987",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tenzij de Minister, op advies van de algemene directie TWW, bepaalt in welke gevallen en onder welke voorwaarden een lager beheersingsniveau mag worden gebruikt."
+     }
+    ],
+    "actor": {
+     "text": "The employer who runs the laboratory.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Applies at least containment level 2, and level 3 or 4 where this is known or suspected to be necessary.",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "Title 1 of book VII applies to activities in which workers are or can be exposed to biological agents through their work.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "It is uncertain whether the material contains biological agents that can cause disease in humans.",
+      "evidenceIds": [
+       "e1"
+      ]
+     },
+     {
+      "text": "The laboratory does not aim to work with those agents as such, that is to culture or concentrate them.",
+      "evidenceIds": [
+       "e1"
+      ]
+     }
+    ],
+    "exceptions": [
+     {
+      "text": "A lower level than 3 or 4 may be used in the cases and under the conditions that the Minister determines on the advice of the directorate-general.",
+      "evidenceIds": [
+       "e4"
+      ]
+     }
+    ],
+    "timing": [],
+    "quantities": [
+     {
+      "text": "At least level 2; level 3 or 4 where known or suspected to be necessary.",
+      "evidenceIds": [
+       "e1",
+       "e2"
+      ]
+     }
+    ],
+    "limitations": [
+     "Whether the Minister has used this power is UNKNOWN. Ministerial decisions were not found in the texts read.",
+     "The article does not name who bears the duty; naming the employer is a reading.",
+     "The tables of the annexes to title 1 are flattened in the archived copy. The individual measures per level were not verified and are not restated.",
+     "Read in the archived Dutch consolidation of the Codex, updated to 3 June 2026. The Official Gazette texts and later amendments were not read.",
+     "Split on 24 December 2026 from lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c; this record states only laboratories with uncertain material (art. VII.1-21, 3°).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: laboratories with uncertain material (art. VII.1-21, 3°)."
+     }
+    ],
+    "review": null
+   },
+   "lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750",
+    "kind": "obligation",
+    "title": "Codex on well-being at work, art. VII.1-22: containment in industrial processes that use agents of group 2, 3 or 4",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-44781ddc99bef33ea9477538",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "biologische agentia van de groepen 2, 3 of 4 gebruiken, moeten de volgende maatregelen worden genomen:"
+     },
+     {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-44781ddc99bef33ea9477538",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gelden de beginselen inzake niveau van beheersing uiteengezet in artikel VII.1-21,"
+     },
+     {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-5a8148887b3828d1b19372f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op werkzaamheden waarbij werknemers ten gevolge van het werk worden of kunnen worden blootgesteld aan biologische agentia."
+     },
+     {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-44781ddc99bef33ea9477538",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "op grond van de risicobeoordeling in verband met het gebruik van biologische agentia van de groepen 2, 3 of 4 kan de Minister op advies van de door hem als bevoegd beschouwde instanties beslissen tot passende maatregelen"
+     }
+    ],
+    "actor": {
+     "text": "The employer who runs the industrial process.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Applies the principles on containment levels of art. VII.1-21, 1°, second paragraph, starting from the measures of annex VII.1-3.",
+     "evidenceIds": [
+      "e2"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "Title 1 of book VII applies to activities in which workers are or can be exposed to biological agents through their work.",
+      "evidenceIds": [
+       "e3"
+      ]
+     },
+     {
+      "text": "The industrial process uses biological agents of group 2, 3 or 4.",
+      "evidenceIds": [
+       "e1"
+      ]
+     },
+     {
+      "text": "On the basis of the risk assessment, the Minister may decide on suitable measures for this industrial use, on the advice of the bodies the Minister considers competent.",
+      "evidenceIds": [
+       "e4"
+      ]
+     }
+    ],
+    "exceptions": [],
+    "timing": [],
+    "quantities": [],
+    "limitations": [
+     "Whether the Minister has taken such a decision is UNKNOWN. Ministerial decisions were not found in the texts read.",
+     "The article does not name who bears the duty; naming the employer is a reading.",
+     "The tables of the annexes to title 1 are flattened in the archived copy. The individual measures per level were not verified and are not restated.",
+     "Read in the archived Dutch consolidation of the Codex, updated to 3 June 2026. The Official Gazette texts and later amendments were not read.",
+     "Split on 24 December 2026 from lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c; this record states only industrial processes (art. VII.1-22).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "evidenceIds": [
+       "e2"
+      ],
+      "note": "Atomic successor: industrial processes (art. VII.1-22)."
+     },
+     {
+      "type": "DEPENDS_ON",
+      "target": "lk-463f2473-456a-4bcd-aec2-3424e28af1d4",
+      "evidenceIds": [
+       "e2"
+      ],
+      "note": "Art. VII.1-22, 1°, applies the containment principles of art. VII.1-21, 1°."
+     }
+    ],
+    "review": null
+   },
+   "lk-d9e0f0fd-50da-4a86-80c7-c75f1a5a9c07": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-d9e0f0fd-50da-4a86-80c7-c75f1a5a9c07",
+    "kind": "threshold",
+    "title": "Codex on well-being at work, art. VII.1-23: at least containment level 3 where an agent cannot yet be definitively assessed and its intended use may cause a serious health risk",
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-3f3e8ac18137d616e24b1270",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Alle onder de artikelen VII.1-21 en VII.1-22 vallende werkzaamheden waaromtrent nog geen definitieve beoordeling van een biologisch agens mogelijk is geweest, maar waarvoor wel aanwijzingen bestaan dat het voorgenomen gebruik ervan tot een ernstig risico voor de gezondheid van de werknemers kan leiden, mogen slechts worden uitgevoerd op arbeidsplaatsen met ten minste een beheersingsniveau 3."
+     },
+     {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-5a8148887b3828d1b19372f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op werkzaamheden waarbij werknemers ten gevolge van het werk worden of kunnen worden blootgesteld aan biologische agentia."
+     }
+    ],
+    "actor": {
+     "text": "The employer who carries out activities within arts. VII.1-21 and VII.1-22.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Has these activities carried out only in workplaces with at least containment level 3.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "Title 1 of book VII applies to activities in which workers are or can be exposed to biological agents through their work.",
+      "evidenceIds": [
+       "e2"
+      ]
+     },
+     {
+      "text": "No definitive assessment of the biological agent has been possible yet.",
+      "evidenceIds": [
+       "e1"
+      ]
+     },
+     {
+      "text": "There are also indications that the intended use can lead to a serious risk to the health of the workers. Both conditions must be met.",
+      "evidenceIds": [
+       "e1"
+      ]
+     }
+    ],
+    "exceptions": [],
+    "timing": [],
+    "quantities": [
+     {
+      "text": "At least containment level 3.",
+      "evidenceIds": [
+       "e1"
+      ]
+     }
+    ],
+    "limitations": [
+     "The article does not name who bears the duty; naming the employer is a reading.",
+     "Read in the archived Dutch consolidation of the Codex, updated to 3 June 2026. The Official Gazette texts and later amendments were not read.",
+     "Split on 24 December 2026 from lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c; this record states only agents without a definitive assessment (art. VII.1-23).",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "authorityType": "LEGISLATION",
+    "relationships": [
+     {
+      "type": "SPLIT_FROM",
+      "target": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Atomic successor: agents without a definitive assessment (art. VII.1-23)."
+     },
+     {
+      "type": "DEPENDS_ON",
+      "target": "lk-463f2473-456a-4bcd-aec2-3424e28af1d4",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Applies to activities within art. VII.1-21."
+     },
+     {
+      "type": "DEPENDS_ON",
+      "target": "lk-c58d2ac1-479a-48ff-8d0a-f6f76ef34750",
+      "evidenceIds": [
+       "e1"
+      ],
+      "note": "Applies to activities within art. VII.1-22."
+     }
+    ],
+    "review": null
+   },
+   "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd": {
+    "schemaVersion": "1.2.0",
+    "id": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+    "kind": "obligation",
+    "title": "Code of Economic Law, art. VII.134, § 1: how a mortgage credit agreement is signed, by hand or electronically, with an extra statement by the consumer for certain credits with a movable purpose",
+    "actor": {
+     "text": "The lender, the consumer and any other party to a mortgage credit agreement.",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "action": {
+     "text": "Conclude the credit agreement by the handwritten or electronic signature of all contracting parties, on a durable medium that contains all contract terms and the statements of the article.",
+     "evidenceIds": [
+      "e1",
+      "e2"
+     ]
+    },
+    "conditions": [
+     {
+      "text": "An electronic signature is a qualified electronic signature or a qualified electronic seal within Regulation (EU) No 910/2014, or another electronic signature that ensures the identity of the parties, their consent to the content of the agreement and its integrity.",
+      "evidenceIds": [
+       "e3",
+       "e4"
+      ]
+     },
+     {
+      "text": "In a dispute the lender proves that the other electronic signature actually does this.",
+      "evidenceIds": [
+       "e5"
+      ]
+     },
+     {
+      "text": "For a credit line with a movable purpose that is subject to the right of withdrawal, the consumer writes before the signature \"Gelezen en goedgekeurd voor... euro op krediet\", with the amount of the credit.",
+      "evidenceIds": [
+       "e6"
+      ]
+     },
+     {
+      "text": "For any other credit agreement with a movable purpose that is subject to the right of withdrawal, the consumer writes before the signature \"Gelezen en goedgekeurd voor... euro terug te betalen\", with the total amount to be repaid.",
+      "evidenceIds": [
+       "e7"
+      ]
+     },
+     {
+      "text": "In both of these cases the consumer states the date and the exact address where the contract is signed.",
+      "evidenceIds": [
+       "e8"
+      ]
+     },
+     {
+      "text": "Every contracting party with a distinct interest receives a copy of the agreement.",
+      "evidenceIds": [
+       "e9"
+      ]
+     }
+    ],
+    "exceptions": [],
+    "timing": [
+     {
+      "text": "The present article applies from 1 December 2016 (Act of 22 April 2016). The wording on qualified signatures and other electronic signatures applies from 4 May 2017 (Act of 18 April 2017).",
+      "evidenceIds": [
+       "e10",
+       "e11"
+      ]
+     }
+    ],
+    "quantities": [],
+    "limitations": [
+     "The King may set criteria for the other electronic signature. No such royal decree was found in the texts read, so whether criteria exist is UNKNOWN.",
+     "Which credits are subject to the right of withdrawal was not examined.",
+     "This is a rule for mortgage credit. It is not a general rule for contracts or for the confirmation of works, and it does not show what the signature of a construction customer proves.",
+     "Read in the archived Dutch consolidation of the Code, updated to 4 August 2026. The Official Gazette texts and later amendments were not read.",
+     "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    ],
+    "jurisdiction": "BE",
+    "regulatoryIds": [
+     "REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d"
+    ],
+    "evidence": [
+     {
+      "id": "e1",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De kredietovereenkomst wordt gesloten door de handmatige handtekening of de elektronische ondertekening, van alle contracterende partijen"
+     },
+     {
+      "id": "e2",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "duurzame gegevensdrager]3 die het geheel van alle contractuele voorwaarden en vermeldingen bedoeld in dit artikel bevat."
+     },
+     {
+      "id": "e3",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "door een gekwalificeerde elektronische handtekening of een gekwalificeerd elektronisch zegel"
+     },
+     {
+      "id": "e4",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "of door een andere elektronische handtekening, die de identiteit van de partijen, hun instemming met de inhoud van de kredietovereenkomst en het behoud van de integriteit van deze overeenkomst verzekert."
+     },
+     {
+      "id": "e5",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval van betwisting is het aan de kredietgever om aan te tonen dat deze elektronische handtekening daadwerkelijk deze functies verzekert."
+     },
+     {
+      "id": "e6",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij een kredietopening met een roerende bestemming en onderworpen aan het herroepingsrecht, laat de consument zijn handtekening voorafgaan door de vermelding van het kredietbedrag : \"Gelezen en goedgekeurd voor... euro op krediet.\""
+     },
+     {
+      "id": "e7",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij alle overige kredietovereenkomsten met een roerende bestemming en onderworpen aan het herroepingsrecht laat de consument zijn handtekening voorafgaan door de vermelding van het totale door de consument terug te betalen bedrag : \"Gelezen en goedgekeurd voor... euro terug te betalen.\""
+     },
+     {
+      "id": "e8",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In beide gevallen vermeldt de consument de datum en het juiste adres van de ondertekening van het contract."
+     },
+     {
+      "id": "e9",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4cd6bfec28816eb40214cf42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Elke overeenkomstsluitende partij die een onderscheiden belang heeft, krijgt een exemplaar van de kredietovereenkomst."
+     },
+     {
+      "id": "e10",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-b05c39d340e12e38068c6d59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<W 2016-04-22/01, art. 24, 038; Inwerkingtreding : 01-12-2016>"
+     },
+     {
+      "id": "e11",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-b05c39d340e12e38068c6d59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2017-04-18/03, art. 11, 046; Inwerkingtreding : 04-05-2017>"
+     }
+    ],
+    "secondOpinions": [
+     {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
+     }
+    ],
+    "review": null,
+    "authorityType": "LEGISLATION"
+   }
+  },
+  "checks": [
+   "schema",
+   "evidence",
+   "graph"
+  ],
+  "expectedDigests": {
+   "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+   "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24"
+  }
+ },
+ "baseCommit": "998796909882ec5698edeb161bcc020234751c1d",
+ "createdAt": "2026-12-24T00:34:46Z",
+ "actor": {
+  "family": "Opus"
+ }
+}
