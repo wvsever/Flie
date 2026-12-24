@@ -1,0 +1,91 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T22:52:43Z",
+  "executorCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
+  "requestCommit": "d550524a37905fe89c38c89336a8241e957dbb22",
+  "resourceUsage": {
+   "processCpuNanoseconds": 13689862445,
+   "processPeakRssBytes": 933900288,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 13689861573,
+   "waitedChildCpuNanoseconds": 1753141000,
+   "waitedChildPeakRssBytes": 933900288
+  },
+  "runAttempt": "1",
+  "runId": "51681454661",
+  "startedAt": "2026-12-24T22:52:27Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2418,
+   "path": "responses/fr-2a8316a6-ad72-46ae-839c-5282c9cad7a2/plan.json",
+   "sha256": "23c79bb2db9aeed8394e4e4839bfbcf22d676e9787f9305e6f69db771b20366e"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-2a8316a6-ad72-46ae-839c-5282c9cad7a2",
+ "requestSha256": "ddd9c35f647384c707999d60f730b2796b7e968261f3dc180bb18861dc538bef",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 2,
+   "NO_EDIT": 0,
+   "RECHECK": 0,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "d285b5d89dc55ff0ea3ee23cc3620d75f5ca5ec1e8f4fc40fd93988ce1579480",
+    "id": "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+    "pinnedDigest": "d285b5d89dc55ff0ea3ee23cc3620d75f5ca5ec1e8f4fc40fd93988ce1579480",
+    "readinessReasons": [
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "52a5022356f1be535733a9ae15a608d343dbc899ab21ac55bee3e000aece7a2a",
+    "id": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+    "pinnedDigest": "52a5022356f1be535733a9ae15a608d343dbc899ab21ac55bee3e000aece7a2a",
+    "readinessReasons": [
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "d285b5d89dc55ff0ea3ee23cc3620d75f5ca5ec1e8f4fc40fd93988ce1579480",
+      "id": "lk-6d247d70-5872-4de5-958e-22991fd638b1"
+     },
+     {
+      "digest": "52a5022356f1be535733a9ae15a608d343dbc899ab21ac55bee3e000aece7a2a",
+      "id": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c"
+     }
+    ],
+    "packageId": "lp-6585fa52df0cf8c0e6f8e6c0",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-3a80dead62113e113bb7d9a3"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
