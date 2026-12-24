@@ -176,3 +176,5 @@
 | [D-8dde4284-b336-4eb6-a03d-f65d8a9f3e36](decisions/d-8dde4284-b336-4eb6-a03d-f65d8a9f3e36.md#d-8dde4284-b336-4eb6-a03d-f65d8a9f3e36) | Letters e-mailed from Flie (BC54, BC64, BC66, BC69) |
 | [D-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1](decisions/d-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1.md#d-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1) | BC64: defects reported by customers |
 | [D-2ae8b125-a1a9-453c-b009-465dc5576fc8](decisions/d-2ae8b125-a1a9-453c-b009-465dc5576fc8.md#d-2ae8b125-a1a9-453c-b009-465dc5576fc8) | BC65: acceptance records per phase and signed on the screen |
+| [D-3def2b35-d131-48b7-b208-45b7d5a2c762](decisions/d-3def2b35-d131-48b7-b208-45b7d5a2c762.md#d-3def2b35-d131-48b7-b208-45b7d5a2c762) | The handover files in one download (BC40) |
+| [D-82a90380-c58e-47e8-8544-f36d59e9b0b6](decisions/d-82a90380-c58e-47e8-8544-f36d59e9b0b6.md#d-82a90380-c58e-47e8-8544-f36d59e9b0b6) | Later orders of a prevention measure (BC59) |

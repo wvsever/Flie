@@ -191,3 +191,5 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-8dde4284-b336-4eb6-a03d-f65d8a9f3e36"></a>[Letters e-mailed from Flie (BC54, BC64, BC66, BC69)](decisions/d-8dde4284-b336-4eb6-a03d-f65d8a9f3e36.md)
 - <a id="d-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1"></a>[BC64: defects reported by customers](decisions/d-3e4bd15e-c3ce-4e3a-a24e-e5c4961edab1.md)
 - <a id="d-2ae8b125-a1a9-453c-b009-465dc5576fc8"></a>[BC65: acceptance records per phase and signed on the screen](decisions/d-2ae8b125-a1a9-453c-b009-465dc5576fc8.md)
+- <a id="d-3def2b35-d131-48b7-b208-45b7d5a2c762"></a>[The handover files in one download (BC40)](decisions/d-3def2b35-d131-48b7-b208-45b7d5a2c762.md)
+- <a id="d-82a90380-c58e-47e8-8544-f36d59e9b0b6"></a>[Later orders of a prevention measure (BC59)](decisions/d-82a90380-c58e-47e8-8544-f36d59e9b0b6.md)

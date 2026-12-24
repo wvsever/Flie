@@ -21,6 +21,7 @@ export interface PrivacyAnswers {
   readonly officer: string;
   readonly transfers: string;
   readonly duty: string;
+  readonly customerDuty: string;
   readonly measures: string;
   readonly bases: Readonly<Partial<Record<KindId, string>>>;
 }
@@ -68,6 +69,9 @@ function groupsPresent(settings: PrivacySettings): Set<Group> {
     settings['holds.installedDevices'] === true ||
     settings['choice.installerNotices'] === true ||
     settings['choice.customerPayments'] === true ||
+    settings['choice.afterSales'] === true ||
+    settings['choice.maintenanceRegister'] === true ||
+    settings['choice.letterMails'] === true ||
     settings['choice.bankruptcyFiles'] === true ||
     settings['choice.renovationLoans'] === true ||
     settings['choice.workerSignature'] === true
@@ -87,6 +91,7 @@ const ABOUT: Readonly<Record<PaperId, readonly Group[]>> = {
   record: ['own', 'agency', 'others', 'customers', 'traders', 'office'],
   workers: ['own'],
   others: ['agency', 'others', 'traders'],
+  customers: ['customers'],
 };
 
 const list = (items: readonly string[], language: PaperLanguage): string =>
@@ -138,6 +143,7 @@ export function writePaper(
       lines(text.contact, [blank(answers.contact, 'contact')]),
       lines(text.officer, [blank(answers.officer, 'officer')]),
       ...(id === 'others' ? [lines(text.source, [{ text: text.sourceText }])] : []),
+      ...(id === 'customers' ? [lines(text.source, [{ text: text.customerSource }])] : []),
       {
         type: 'kinds',
         heading: text.kinds,
@@ -148,7 +154,7 @@ export function writePaper(
           return {
             name: info.name[language],
             rows: [
-              ...(id === 'workers'
+              ...(id === 'workers' || id === 'customers'
                 ? []
                 : [
                     {
@@ -179,13 +185,15 @@ export function writePaper(
       lines(text.recipients, [
         {
           text: list(
-            RECIPIENTS.filter(({ when }) => when === null || settings[when] === true).map(
-              ({ name }) => name[language],
-            ),
+            RECIPIENTS.filter(
+              ({ when, workersOnly }) =>
+                (when === null || settings[when] === true) &&
+                !(id === 'customers' && workersOnly === true),
+            ).map(({ name }) => name[language]),
             language,
           ),
         },
-        { text: text.recipientsNote },
+        { text: id === 'customers' ? text.customerRecipientsNote : text.recipientsNote },
         { text: text.todo.recipients, todo: true },
       ]),
       lines(text.transfers, [blank(answers.transfers, 'transfers')]),
@@ -193,6 +201,9 @@ export function writePaper(
         ? [lines(text.measures, [{ text: text.measuresFlie }, blank(answers.measures, 'measures')])]
         : [
             ...(id === 'workers' ? [lines(text.duty, [blank(answers.duty, 'duty')])] : []),
+            ...(id === 'customers'
+              ? [lines(text.duty, [blank(answers.customerDuty, 'duty')])]
+              : []),
             lines(text.rights, [
               ...text.rightsText.map((line) => ({ text: line })),
               { text: text.automated },

@@ -5915,6 +5915,7 @@ const NOT_IN_SNAPSHOT = new Set([
 ]);
 const DATE_COLUMNS = new Set([
   // After-sales, acceptances, guarantees and held money (BC64 to BC68), and payments (BC66).
+  'accepted_on',
   'contract_on',
   'guarantee_ends_on',
   'held_on',

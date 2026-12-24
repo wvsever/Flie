@@ -53,11 +53,16 @@ test('the office prepares the fire permission, and the supervisor records the si
   await page.getByLabel('Language of the paper').selectOption('nl');
   await expect(sheet).toContainText('Sparks behind the oven (demo)');
   await expect(sheet).toContainText('Vuurvergunning');
+  await page.getByLabel('With a covering letter').check();
+  const letter = page.locator('[data-fire-letter]');
+  await expect(letter).toContainText('Geachte mevrouw');
+  await expectNoAxeViolations(page);
   await page.evaluate(() => {
     document.body.classList.add('printing-fire');
   });
   await page.emulateMedia({ media: 'print' });
   await expect(sheet).toBeVisible();
+  await expect(letter).toBeVisible();
   await expect(page.getByRole('button', { name: 'Save' })).toBeHidden();
   await page.emulateMedia({ media: 'screen' });
   await page.evaluate(() => {

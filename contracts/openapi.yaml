@@ -17439,7 +17439,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [extra, customers, answers]
+                required: [extra, customers, answers, measure, ordered]
                 properties:
                   extra:
                     oneOf:
@@ -17456,6 +17456,29 @@ paths:
                   answers:
                     type: array
                     items: { $ref: '#/components/schemas/ExtraAnswer' }
+                  measure:
+                    description: The prevention measure this extra orders more of (BC59, ADR 0196).
+                    oneOf:
+                      - type: object
+                        required: [lineId, description, quotationId, title]
+                        properties:
+                          lineId: { type: string, format: uuid }
+                          description: { type: string }
+                          quotationId: { type: string, format: uuid }
+                          title: { type: string }
+                      - type: 'null'
+                  ordered:
+                    type: array
+                    description: The extras that order more of this quotation's measures, as their newest version is.
+                    items:
+                      type: object
+                      required: [lineId, quotationId, title, state, netCents]
+                      properties:
+                        lineId: { type: string, format: uuid }
+                        quotationId: { type: string, format: uuid }
+                        title: { type: string }
+                        state: { type: string, enum: [draft, in-review, accepted, rejected] }
+                        netCents: { type: integer }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
@@ -24112,6 +24135,12 @@ components:
           type: [string, 'null']
           format: uuid
           description: The one customer who sees the price and may answer.
+        measureLineId:
+          type: [string, 'null']
+          format: uuid
+          description: >-
+            A line marked as a prevention measure in an accepted version of another quotation of the project, which this
+            orders more of (ADR 0196). Left out, it stays as it is; another line is 422 unknown.
         version: { type: integer, minimum: 0 }
     ExtraAnswer:
       type: object
@@ -24958,6 +24987,7 @@ components:
         officer: { type: string, maxLength: 1000 }
         transfers: { type: string, maxLength: 1000 }
         duty: { type: string, maxLength: 1000 }
+        customerDuty: { type: string, maxLength: 1000 }
         measures: { type: string, maxLength: 1000 }
         bases:
           type: object
