@@ -11724,4 +11724,97 @@ export const pagesEn = {
     'For an exceptional increase of work (art. 25) or urgent work for a third party (art. 26 § 2), at most 65 hours may still be recovered until {until}, but not with a flexible schedule (art. 20bis).',
   'overtime.source':
     'Advice only. Counted from the recorded time, approved or not; each hour counts on its own date, so these figures can differ a little from the counts above. Flie does not know on which legal ground an hour above the limits was worked. An AI reading of the official texts; no lawyer checked it.',
+  'teamWork.listed':
+    'Ticked from your lists of students and apprentices. Untick it if it is wrong.',
+  'teamWork.listsUnread':
+    'Your lists of students and apprentices could not be read, so nobody is ticked for you. Tick them yourself.',
+  'teamWork.notTicked':
+    'On your list of students or apprentices that day, but not ticked here: {names}. Check whether that is right.',
+  'trainings.qualify': 'Record qualifications',
+  'trainings.qualifyOne': 'Record qualifications from {title}',
+  'trainings.qualifyHint':
+    'Tick only who obtained the certificate: following a training is not the same as passing it. The date obtained is the training’s last day.',
+  'trainings.qualifyWho': 'Who obtained it?',
+  'trainings.qualifyPerson': '{name}, {hours} hours on {date}',
+  'trainings.qualifyRecorded': '{name}, {hours} hours on {date} (already recorded)',
+  'trainings.qualifySave': 'Save the qualifications',
+  'trainings.qualifySaved': 'Qualifications saved: {n}.',
+  'trainings.needs': 'Qualifications that need a training',
+  'trainings.needsHint':
+    'Safety qualifications of active workers that ended in the past year or end within {days} days, without a newer one.',
+  'trainings.needsShow': 'Show the list',
+  'trainings.needsPlan': 'Plan a training',
+  'trainings.needsPlanOne': 'Plan a training: {title}',
+  'trainings.needsNone': 'No qualification needs a training now.',
+  'trainings.needsEnded': '{name}: ended on {date}',
+  'trainings.needsEnds': '{name}: ends on {date}',
+  'welcome.mentorPicked':
+    'Chosen for you: the mentor at work from your list of apprentices. Choose somebody else if needed.',
+  'welcome.mentorAway':
+    'The mentor at work from your list of apprentices is not in this list. Choose another colleague.',
+  'contracts.visitMonths': 'A visit every … months',
+  'contracts.visitMonthsHint':
+    'What the contract promises the customer. Leave it empty when it names no visits.',
+  'contracts.visits': 'Visits',
+  'contracts.visits.none': 'No visit planned from this contract yet.',
+  'contracts.visits.planned': 'The visit is in the draft plan.',
+  'contracts.visits.next': 'One visit every {months} months. The next one is planned on {date}.',
+  'contracts.visits.due':
+    'One visit every {months} months. The next one falls on {date} and is not planned yet.',
+  'contracts.visits.unknown':
+    'One visit every {months} months. No visit was planned from here, so Flie does not know when the last one was.',
+  'contracts.visits.plan': 'Plan a visit',
+  'contracts.visits.add': 'Put the visit in the plan',
+  'contracts.visits.crewHint': 'The worker must be assigned to this site on that day.',
+  'contracts.visits.hint':
+    'Workers see a visit once you publish the plan. You move or remove it there. Flie knows what was planned, not whether the visit took place.',
+  'contracts.visits.ended': 'This contract has ended, so no visit can be planned from it.',
+  'contracts.next.visit': 'Visit to plan by {date}',
+  'worksheet.title': 'Worksheet for catch-up rest',
+  'worksheet.about':
+    'Flie fills in what it recorded; you type what it cannot know. Nothing on this worksheet is kept.',
+  'worksheet.rest': 'Hours not yet matched by rest',
+  'worksheet.above': 'Hours above the limits',
+  'worksheet.aboveHint':
+    'Counted in this period. Rest still open from the period before is not included. You can type 12:30 or 12,5.',
+  'worksheet.noRest': 'Of which hours that need no rest here',
+  'worksheet.noRestHint':
+    'Voluntary overtime (art. 25bis), work after an accident or urgent repairs to your own machines (art. 26 § 1, 1° and 2°), hours paid out at the worker’s request (art. 26bis § 2bis) and hours under royal decree no. 213, which has its own rules. Hours above the limits while a voluntary overtime agreement ran: {agreed}.',
+  'worksheet.days': 'Full rest days already given for these hours',
+  'worksheet.daysHint':
+    'Catch-up rest days in Flie: {given} given, {planned} planned. Leave out rest for work on a Sunday or public holiday, and rest days under royal decree no. 213.',
+  'worksheet.left':
+    'Not yet matched by rest: {hours}. That is {days} full days of 8 hours and {remainder} left over.',
+  'worksheet.restNote':
+    'This is a sum, not what the law requires. The real amount can be higher or lower, because the law looks at the average working week over the whole period, in which holidays and absences count as working time. One full rest day goes with each 8 hours (Labour Act, art. 26bis § 3); the act does not say what happens to a smaller remainder.',
+  'worksheet.limit': 'The limit of 143 hours',
+  'worksheet.start': 'Count from',
+  'worksheet.startHint':
+    'The first day of the period, or the worker’s first day of employment if that is later. First day with recorded time: {date}. If work before that day is missing from Flie, this figure is too low.',
+  'worksheet.startNone': 'Flie has no recorded time for this worker in this period.',
+  'worksheet.recorded': 'Recorded from {from} to {to}: {hours}',
+  'worksheet.leftOut': 'Recorded hours the limit leaves out',
+  'worksheet.leftOutHint':
+    'Hours paid out at the worker’s request (art. 26bis § 2bis) and, according to the employment service, voluntary overtime.',
+  'worksheet.average': 'Average hours a week',
+  'worksheet.averageHint':
+    '40, or the shorter week of a collective agreement. Never the contract hours of a part-time worker.',
+  'worksheet.limitHours': 'Limit in hours',
+  'worksheet.limitHint':
+    '143; 280 only for workers on certain road works (agreement of 30 September 2019 in PC 124).',
+  'worksheet.absent': 'Hours of holidays and absences',
+  'worksheet.absentHint':
+    'Whether these count for this limit is not settled. Type them to see a second, stricter figure. Never add catch-up rest days.',
+  'worksheet.higher': 'On {date}: {hours} above the average, beside a limit of {limit}.',
+  'worksheet.lower':
+    'On {date}: not above the average ({hours} below it), beside a limit of {limit}.',
+  'worksheet.strict': 'With holidays and absences counted: {result}',
+  'worksheet.reached':
+    'On these figures the limit is reached. Hours that count towards it may not go above it. According to the employment service, new overtime of that kind is possible only after catch-up rest has been given. Check with your payroll office.',
+  'worksheet.limitNote':
+    'This figure holds for {date} only. The law sets the limit for every moment of the period (Labour Act, art. 26bis § 1bis), and it may have been higher on another day. A part of a week counts by its days, which is Flie’s choice.',
+  'worksheet.tooEarly': 'No full week has passed since that day, or it falls outside the period.',
+  'worksheet.unreadable': 'Fill in every field with a number of hours, such as 12:30 or 12,5.',
+  'worksheet.source':
+    'Advice only: nothing is refused, filed or paid from this. An AI reading of the official texts as saved up to 1 June 2026; no lawyer checked it.',
 } as const;

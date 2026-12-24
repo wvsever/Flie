@@ -58,6 +58,13 @@ export const trainingEnds = (obtainedOn: string): string => shiftDays(addYears(o
  */
 export const signTrainingEnds = (obtainedOn: string): string => addYears(obtainedOn, 5);
 
+/** The last day a form fills in for a kind obtained on a day; '' where Flie suggests none. */
+export function suggestedEnd(kind: SafetyKind, obtainedOn: string): string {
+  if (obtainedOn === '') return '';
+  if (kind === 'road-signs') return signTrainingEnds(obtainedOn);
+  return kind === 'diisocyanate-training' ? trainingEnds(obtainedOn) : '';
+}
+
 /** How a record stands on a day: the dossier's four states, with the same 30-day window. */
 export function safetyValidity(record: SafetyValidity, day: string): Validity {
   if (record.obtainedOn > day) return 'future';

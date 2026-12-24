@@ -10675,13 +10675,44 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /maintenance-contracts/{id}/visits:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: planMaintenanceContractVisit
+      summary: Plan a visit under a contract (administrators, BC76, ADR 0181).
+      description: >-
+        Adds a shift to the draft plan at the contract's site, with the contract's name as its note, by the rules of
+        POST /plan/shifts; workers see it once the plan is published. The browser chooses the id; the same id and
+        fields again answers 200, other fields or another contract 409 mutation-reused. 409 contract-ended for a day
+        after the contract stopped, 409 switched-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, workerId, date, startsAt, endsAt]
+              properties:
+                id: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                date: { type: string, format: date }
+                startsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+                endsAt: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+      responses:
+        '200': { description: The visit was planned before. }
+        '201': { description: Planned. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /handover-reminders:
     get:
       operationId: getHandoverReminders
       summary: What the overview shows administrators about work that was handed over (BC64, BC65, BC68, BC76).
       description: >-
         Guarantees and warranties ending within 60 days, complaints not closed yet, amounts not wholly released and
-        contracts that renew. A part whose company choice is off is empty.
+        contracts that renew or promise visits. A part whose company choice is off is empty.
       responses:
         '200':
           description: The records; the browser works out which day matters.
@@ -16828,6 +16859,11 @@ paths:
                     description: >-
                       Administrators only, and only while the company's choice flexiJobs is on: GET
                       /flexi-jobs/day has the notes for the day (ADR 0154).
+                  apprentices:
+                    type: boolean
+                    description: >-
+                      Administrators only, and only while the company's choice apprentices is on: GET /apprentices
+                      names the mentor to suggest for a newcomer's welcome (ADR 0180).
                   chainChecks:
                     type: array
                     description: >-
@@ -20876,6 +20912,13 @@ components:
             maximum: 10000000000,
             description: The price of one such period without VAT.,
           }
+        visitMonths:
+          {
+            type: [integer, 'null'],
+            minimum: 1,
+            maximum: 120,
+            description: Months between two visits the contract promises (ADR 0181).,
+          }
     MaintenanceContract:
       allOf:
         - $ref: '#/components/schemas/MaintenanceContractFields'
@@ -20888,7 +20931,7 @@ components:
       allOf:
         - $ref: '#/components/schemas/MaintenanceContract'
         - type: object
-          required: [siteLabel, siteAddress, invoices]
+          required: [siteLabel, siteAddress, invoices, visits]
           properties:
             siteLabel: { type: string }
             siteAddress: { type: string }
@@ -20903,6 +20946,20 @@ components:
                   number: { type: [string, 'null'] }
                   from: { type: string, format: date }
                   to: { type: string, format: date }
+            visits:
+              description: The latest shifts planned from the contract (ADR 0181), earliest first.
+              type: array
+              maxItems: 12
+              items:
+                type: object
+                required: [shiftId, date, startsAt, endsAt, workerId, workerName]
+                properties:
+                  shiftId: { type: string, format: uuid }
+                  date: { type: string, format: date }
+                  startsAt: { type: string }
+                  endsAt: { type: string }
+                  workerId: { type: string, format: uuid }
+                  workerName: { type: string }
     MaintainedAppliance:
       allOf:
         - $ref: '#/components/schemas/ApplianceFields'

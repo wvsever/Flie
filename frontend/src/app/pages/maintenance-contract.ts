@@ -24,6 +24,7 @@ import {
 } from './contract-rules';
 import { MaintenanceContractForm } from './maintenance-contract-form';
 import { MaintenanceContractInvoices } from './maintenance-contract-invoices';
+import { MaintenanceContractVisits } from './maintenance-contract-visits';
 import type { Appliance } from './maintenance-rules';
 
 /** One maintenance contract (BC76, ADR 0132): what its renewal asks, its papers and its facts. */
@@ -33,6 +34,7 @@ import type { Appliance } from './maintenance-rules';
     FormField,
     MaintenanceContractForm,
     MaintenanceContractInvoices,
+    MaintenanceContractVisits,
     PrintPaper,
     RouterLink,
   ],
@@ -123,6 +125,8 @@ import type { Appliance } from './maintenance-rules';
         }
       </article>
     }
+
+    <flie-maintenance-contract-visits [contract]="contract()" [today]="today()" [run]="run()" />
 
     <flie-maintenance-contract-invoices
       [contract]="contract()"
@@ -225,7 +229,7 @@ export class MaintenanceContractDetail {
     const { id, version } = this.contract();
     const { worksiteId, label, reference, customer, customerKind, startsOn, endsOn } = fields;
     const { renewalMonths, objectBy, noticeMonths, remindedOn, endedOn } = fields;
-    const { billingMonths, priceCents } = fields;
+    const { billingMonths, priceCents, visitMonths } = fields;
     void this.run().do(
       () =>
         this.api.send('PUT', `/maintenance-contracts/${id}`, {
@@ -243,6 +247,7 @@ export class MaintenanceContractDetail {
           endedOn,
           billingMonths,
           priceCents,
+          visitMonths,
           version,
         }),
       'records.saved',

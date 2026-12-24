@@ -172,6 +172,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Reminders for open paperwork decision | [docs/adr/0171-open-paperwork-reminders.md](adr/0171-open-paperwork-reminders.md) |
 | Links between papers decision | [docs/adr/0172-links-between-papers.md](adr/0172-links-between-papers.md) |
 | Invoices started from a contract period or a stop sheet decision | [docs/adr/0173-invoices-started-from-a-paper.md](adr/0173-invoices-started-from-a-paper.md) |
+| One worker record fills in another decision | [docs/adr/0180-links-between-worker-records.md](adr/0180-links-between-worker-records.md) |
+| Visits planned from a maintenance contract decision | [docs/adr/0181-visits-planned-from-a-contract.md](adr/0181-visits-planned-from-a-contract.md) |
+| Worksheet for catch-up rest and the limit of 143 hours decision | [docs/adr/0182-recovery-worksheet.md](adr/0182-recovery-worksheet.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

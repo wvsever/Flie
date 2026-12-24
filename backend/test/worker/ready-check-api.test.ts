@@ -131,6 +131,20 @@ describe('the ready-to-start check reads', () => {
     expect(await json(await read(supervisor))).not.toHaveProperty('withdrawals');
   });
 
+  it('tells administrators alone that the company keeps apprentices, while it does (ADR 0180)', async () => {
+    expect(await json(await read(admin))).not.toHaveProperty('apprentices');
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, apprentices: true },
+    });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    expect(await json(await read(admin))).toMatchObject({ apprentices: true });
+    await publish();
+    expect(await json(await read(supervisor))).not.toHaveProperty('apprentices');
+  });
+
   it('gives a supervisor the dossier entries the check needs, without references or notes', async () => {
     for (const document of [
       {
