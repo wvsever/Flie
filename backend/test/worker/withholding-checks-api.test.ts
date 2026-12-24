@@ -435,3 +435,47 @@ describe('withholding checks', () => {
     expect(settings?.n).toBe(0);
   });
 });
+
+describe('asking RSZ’s service (BC34, ADR 0081)', () => {
+  const MOCK = { env: { OFFICIAL_ATTENDANCE_MOCK: 'enabled' } } as const;
+  const consult = (body: unknown, cookie = admin, overrides: object = MOCK): Promise<Response> =>
+    call('/api/v1/withholding-consultations', { method: 'POST', cookie, body, ...overrides });
+  const service = async (overrides: object): Promise<string | null> =>
+    (
+      await json<{ service: string | null }>(
+        await call('/api/v1/withholding-checks', { cookie: admin, ...overrides }),
+      )
+    ).service;
+
+  it('is off unless configured, and the listing says so', async () => {
+    expect(await service({})).toBeNull();
+    expect(await service(MOCK)).toBe('mock');
+    const off = await consult({ companyNumber: ROOFER }, admin, {});
+    expect(off.status).toBe(409);
+    expect(await reason(off)).toBe('billretainment-off');
+  });
+
+  it('answers for one company and stores nothing', async () => {
+    const count = async (): Promise<unknown> =>
+      env.DB.prepare(
+        'SELECT (SELECT count(*) FROM withholding_checks) AS checks, (SELECT count(*) FROM audit_events) AS audits',
+      ).first();
+    const before = await count();
+    const answer = await json(await consult({ companyNumber: 'BE 0123.456.749' }));
+    expect(answer).toMatchObject({
+      mode: 'mock',
+      companyNumber: OWN,
+      outcome: 'read',
+      status: { social: { situation: 'obligation', percentage: 35 }, tax: { percentage: 15 } },
+    });
+    expect(await count()).toEqual(before);
+    expect((await consult({ companyNumber: '0123456700' })).status).toBe(422);
+    expect((await consult(null)).status).toBe(422);
+  });
+
+  it('is for administrators only', async () => {
+    for (const cookie of [supervisor, employee])
+      expect((await consult({ companyNumber: ROOFER }, cookie)).status).toBe(403);
+    expect((await consult({ companyNumber: ROOFER }, '')).status).toBe(401);
+  });
+});

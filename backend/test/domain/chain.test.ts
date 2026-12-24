@@ -6,6 +6,10 @@ import {
   readParty,
 } from '../../src/domain/chain';
 
+const TODAY = '2026-12-23';
+const read = (body: Record<string, unknown>, current?: Parameters<typeof readParty>[2]) =>
+  readParty(body, TODAY, current);
+
 // BC2, ADR 0030: the chain of companies on a project. Synthetic numbers only.
 describe('the chain of companies on a project', () => {
   it('reads a Belgian company number with its check digits, as typed', () => {
@@ -18,11 +22,11 @@ describe('the chain of companies on a project', () => {
 
   it('needs what each declaration status says, and keeps nothing it does not', () => {
     const base = { role: 'subcontractor', name: ' Roofing  Ltd ', parentId: 'p1' };
-    expect(readParty({ ...base, declarationStatus: 'declared' })).toMatchObject({
+    expect(read({ ...base, declarationStatus: 'declared' })).toMatchObject({
       ok: false,
       field: 'declarationReference',
     });
-    const declared = readParty({
+    const declared = read({
       ...base,
       declarationStatus: 'declared',
       declarationReference: 'synth30b0000a',
@@ -40,7 +44,7 @@ describe('the chain of companies on a project', () => {
     });
     // One rule with a site's declaration: 13 characters without I or O (ADR 0030 amendment).
     expect(
-      readParty({
+      read({
         ...base,
         declarationStatus: 'declared',
         declarationReference: 'SYNTH-30BIS-1',
@@ -49,23 +53,21 @@ describe('the chain of companies on a project', () => {
     ).toMatchObject({ ok: false, field: 'declarationReference', reason: 'format' });
     // Not checked for a contract not recorded as declared, and not kept either.
     expect(
-      readParty({ ...base, declarationStatus: 'not-declared', declarationReference: 'free text' }),
+      read({ ...base, declarationStatus: 'not-declared', declarationReference: 'free text' }),
     ).toMatchObject({ ok: true, fields: { declarationReference: null } });
     // Why a declaration is not required is optional: no duty asks for the note.
-    expect(readParty({ ...base, declarationStatus: 'not-required' })).toMatchObject({
+    expect(read({ ...base, declarationStatus: 'not-required' })).toMatchObject({
       ok: true,
       fields: { declarationStatus: 'not-required', declarationNote: null },
     });
-    expect(readParty({ ...base, companyNumber: '0123456748' })).toMatchObject({
+    expect(read({ ...base, companyNumber: '0123456748' })).toMatchObject({
       field: 'companyNumber',
     });
-    expect(readParty({ ...base, startsOn: '2026-12-02', endsOn: '2026-12-01' })).toMatchObject({
+    expect(read({ ...base, startsOn: '2026-12-02', endsOn: '2026-12-01' })).toMatchObject({
       field: 'endsOn',
     });
     // The client has no contract above it, so no declaration.
-    expect(
-      readParty({ role: 'client', name: 'Owner', declarationStatus: 'declared' }),
-    ).toMatchObject({
+    expect(read({ role: 'client', name: 'Owner', declarationStatus: 'declared' })).toMatchObject({
       ok: true,
       fields: { parentId: null, declarationStatus: null },
     });
@@ -90,12 +92,12 @@ describe('the chain of companies on a project', () => {
   // BC26, ADR 0047 amendment of 7 December 2026: the art. 31 instructions clause per contract.
   it('reads the instructions clause of a contract, never the client', () => {
     const base = { role: 'subcontractor', name: 'Plastering (synthetic)', parentId: 'p1' };
-    expect(readParty(base)).toMatchObject({
+    expect(read(base)).toMatchObject({
       ok: true,
       fields: { instructionsClause: false, instructionsClauseOn: null },
     });
     expect(
-      readParty({
+      read({
         ...base,
         instructionsClause: true,
         instructionsClauseOn: '2026-11-20',
@@ -110,31 +112,31 @@ describe('the chain of companies on a project', () => {
       },
     });
     // The day and the reference go with the tick.
-    const ticked = readParty({
+    const ticked = read({
       ...base,
       instructionsClause: true,
       instructionsClauseOn: '2026-11-20',
     });
     if (!ticked.ok) throw new Error('expected the clause to be read');
-    const untick = readParty({ instructionsClause: false }, ticked.fields);
+    const untick = read({ instructionsClause: false }, ticked.fields);
     expect(untick).toMatchObject({
       ok: true,
       fields: { instructionsClause: false, instructionsClauseOn: null },
     });
-    expect(readParty({ ...base, instructionsClause: 'yes' })).toMatchObject({
+    expect(read({ ...base, instructionsClause: 'yes' })).toMatchObject({
       ok: false,
       field: 'instructionsClause',
     });
-    expect(readParty({ ...base, instructionsClauseOn: '20-11-2026' })).toMatchObject({
+    expect(read({ ...base, instructionsClauseOn: '20-11-2026' })).toMatchObject({
       ok: false,
       field: 'instructionsClauseOn',
     });
-    expect(readParty({ ...base, instructionsClauseReference: 'x'.repeat(41) })).toMatchObject({
+    expect(read({ ...base, instructionsClauseReference: 'x'.repeat(41) })).toMatchObject({
       ok: false,
       field: 'instructionsClauseReference',
     });
     expect(
-      readParty({ role: 'client', name: 'Owner (synthetic)', instructionsClause: true }),
+      read({ role: 'client', name: 'Owner (synthetic)', instructionsClause: true }),
     ).toMatchObject({ ok: true, fields: { instructionsClause: false } });
   });
 
@@ -155,5 +157,34 @@ describe('the chain of companies on a project', () => {
       instructionsClauseRecorded(tick('plaster').map((party) => ({ ...party, ownCompany: false }))),
     ).toBe(false);
     expect(instructionsClauseRecorded([])).toBe(false);
+  });
+
+  // BC36 with BC4, ADR 0031 amendment of 23 December 2026: days only, never a document.
+  it('reads the days of a statement and its documents, never the client', () => {
+    const base = { role: 'subcontractor', name: 'Roofing (synthetic)', parentId: 'p1' };
+    const asked = read({ ...base, statementReceivedOn: TODAY, evidenceAskedOn: '2026-12-10' });
+    if (!asked.ok) throw new Error('expected the days to be read');
+    expect(asked.fields).toMatchObject({
+      statementReceivedOn: TODAY,
+      evidenceAskedOn: '2026-12-10',
+      evidenceCompleteOn: null,
+      evidenceReportedOn: null,
+    });
+    // A day left out keeps its value; an empty one clears it.
+    expect(read({ evidenceAskedOn: '' }, asked.fields)).toMatchObject({
+      fields: { statementReceivedOn: TODAY, evidenceAskedOn: null },
+    });
+    expect(read({ ...base, evidenceCompleteOn: '2026-12-24' })).toMatchObject({
+      field: 'evidenceCompleteOn',
+      reason: 'future',
+    });
+    expect(read({ ...base, evidenceAskedOn: '10-12-2026' })).toMatchObject({ reason: 'date' });
+    expect(read({ evidenceReportedOn: '2026-12-09' }, asked.fields)).toMatchObject({
+      field: 'evidenceReportedOn',
+      reason: 'before-asked',
+    });
+    expect(
+      read({ role: 'client', name: 'Owner (synthetic)', statementReceivedOn: TODAY }),
+    ).toMatchObject({ ok: true, fields: { statementReceivedOn: null } });
   });
 });

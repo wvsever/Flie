@@ -18,6 +18,7 @@ import { Icon } from '../shared/icon';
 import { DossierReminder } from './dossier-reminder';
 import { ProposalsReminder } from './proposals-reminder';
 import { ObligationsSummary } from './obligations-summary';
+import { RecognitionReminder } from './recognition-reminder';
 import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
 import { VehiclePaperReminder } from './vehicle-paper-reminder';
@@ -31,6 +32,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     ObligationsSummary,
     ProposalsReminder,
     ReadyReminder,
+    RecognitionReminder,
     RouterLink,
     SitePermitReminder,
     VehiclePaperReminder,
@@ -171,6 +173,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
         <flie-dossier-reminder />
         <flie-site-permit-reminder />
         <flie-vehicle-paper-reminder />
+        <flie-recognition-reminder />
       }
       <flie-ready-reminder />
       @if (refusals(); as alerts) {
@@ -297,6 +300,7 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
             <a routerLink="/obligations">{{ i18n.t('compliance.openPage') }}</a>
             <a routerLink="/trips">{{ i18n.t('trips.reviewLink') }}</a>
             <a routerLink="/expense-receipts">{{ i18n.t('expenseReceipts.reviewLink') }}</a>
+            <a routerLink="/purchases">{{ i18n.t('purchases.title') }}</a>
           </p>
         </div>
       }
