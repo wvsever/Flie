@@ -19,6 +19,8 @@ import type {
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { AGENCY_SUBCONTRACTOR_SOURCE, formatCompanyNumber, treeOrder } from './chain';
+import { ChainChecks } from './chain-checks';
+import { ChainLiability } from './chain-liability';
 import { ChainStatement, type StatementDays } from './chain-statement';
 import { ProjectCatena } from './project-catena';
 import { readEuro } from './project-scope';
@@ -31,12 +33,12 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
 
 /**
  * A project's chain of companies, recorded by hand by administrators (BC2, ADR 0030): who hired
- * whom, and what is known of each contract's declaration of works. Nothing is sent anywhere, and
- * the declaration of works stays unknown in the obligations until its law is recorded.
+ * whom, and what is known of each contract's declaration of works. Nothing is sent anywhere.
+ * The declaration-of-works rule of the obligations counts the subcontractors recorded here.
  */
 @Component({
   selector: 'flie-project-chain',
-  imports: [ChainStatement, ProjectCatena, RouterLink],
+  imports: [ChainChecks, ChainLiability, ChainStatement, ProjectCatena, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -318,6 +320,8 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           </button>
         </div>
       </form>
+      <flie-chain-checks [projectId]="project().id" [parties]="parties()" />
+      <flie-chain-liability [parties]="parties()" />
       <p class="small muted">
         {{ i18n.t('chain.noRule') }}
         <a [href]="service" rel="noopener noreferrer" target="_blank">{{

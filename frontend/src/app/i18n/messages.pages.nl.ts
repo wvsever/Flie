@@ -1751,8 +1751,23 @@ export const pagesNl: PageMessages = {
   'chain.companyNumber': 'Ondernemingsnummer (niet verplicht)',
   'chain.value': 'Contractwaarde excl. btw, € (niet verplicht)',
   'chain.isOwn': 'Dit is ons bedrijf',
+  'chainChecks.intro':
+    'Voorstel: controleer de inhoudingsplicht voor deze bedrijven, want er is nog geen controle vastgelegd. De RSZ vraagt een controle bij het sluiten van de overeenkomst en opnieuw voor elke betaling.',
+  'chainLiability.title': 'Voor wiens sociale schulden je bedrijf kan moeten betalen',
+  'chainLiability.intro':
+    'Enkel bij werken in onroerende staat. Flie weet niet of een van deze bedrijven schulden heeft.',
+  'chainLiability.direct':
+    'je bedrijf deed er zelf een beroep op en kan dus rechtstreeks aangesproken worden, tot de prijs van deze werken zonder btw.',
+  'chainLiability.directUpTo':
+    'je bedrijf deed er zelf een beroep op en kan dus rechtstreeks aangesproken worden, tot de prijs van deze werken zonder btw ({amount} vastgelegd).',
+  'chainLiability.after':
+    'eerst {names}, in die volgorde; daarna je bedrijf, als wat gevorderd wordt 30 dagen na een aangetekende ingebrekestelling nog niet betaald is.',
+  'chainLiability.avoid':
+    'Je bedrijf is niet aansprakelijk voor een bedrijf waarop het zelf een beroep deed, als het bij elke betaling correct inhield en aan de RSZ stortte zolang dat bedrijf sociale schulden had. Controleer dat voor elke betaling, bij Controles inhoudingsplicht.',
+  'chainLiability.source':
+    'Wet van 27 juni 1969, art. 30bis, §§ 3, 3/2 en 4. Het gaat om schulden die bestaan bij het sluiten van de overeenkomst en die ontstaan tijdens de werken, en om hoogstens 65% als dezelfde aansprakelijkheid voor fiscale schulden ook toegepast is. Voor fiscale schulden gelden eigen regels (Invorderingswetboek, art. 53 tot 59). Niet gevalideerd door een specialist.',
   'chain.noRule':
-    'Met de hand vastgelegd; Flie verstuurt niets en de aangifte van werken blijft onbekend tot haar wet is vastgelegd.',
+    'Met de hand vastgelegd; Flie verstuurt niets. Of een aangifte van werken nodig is, staat op de pagina Verplichtingen.',
   'chain.service': 'Open de officiële aangiftedienst',
   'chain.valueInvalid': 'Geef een bedrag in euro, met hoogstens twee decimalen.',
   'chain.declaredText': 'Aangegeven: referentie {reference}, op {date}.',
@@ -4823,7 +4838,7 @@ export const pagesNl: PageMessages = {
   'travelDays.hint.passenger':
     'Meegereden naar de werf en terug; het tarief voor passagiers ({article}).',
   'travelDays.hint.driver-staff':
-    'Vervoerde personeel buiten de werkuren met een voertuig van de werkgever. Het tarief voor de chauffeur geldt voor de hele rit, ook het deel alleen ({article}).',
+    'Vervoerde personeel buiten de werkuren met een voertuig van de werkgever. Het tarief voor de chauffeur geldt voor de hele rit, ook het deel alleen ({article}). Duurt een rit langer dan 2 uur, dan zijn er twee chauffeurs.',
   'travelDays.hint.driver-alone':
     'Ging alleen naar de werf met een bedrijfsvoertuig op vraag van de werkgever, toen collectief vervoer niet mogelijk was ({article}).',
   'travelDays.hint.driver-other':
@@ -5936,6 +5951,22 @@ export const pagesNl: PageMessages = {
   'weatherMonth.note':
     'Verloren uren gaan over dagen waarop het werk begonnen was en dan stilviel. Dagen waarop iemand niet moest komen of niet kon beginnen, staan er zonder uren bij, als uw bedrijf ze registreert (Instellingen, Bedrijfskeuzes). Flie stuurt niets naar de RVA of het fonds voor bestaanszekerheid.',
   // The facts for the RVA's monthly bad-weather notice (BC6, ADR 0091).
+  'weatherYear.title': 'Weerverletdagen dit dienstjaar',
+  'weatherYear.intro':
+    'Hele dagen niet gewerkt door het weer, vastgelegd in Flie van {from} tot en met {to}.',
+  'weatherYear.count': 'Tel de dagen per werknemer',
+  'weatherYear.days': 'Vastgelegde dagen: {days}',
+  'weatherYear.none':
+    'Er is geen hele dag niet gewerkt vastgelegd voor een arbeider uit de bouwsector.',
+  'weatherYear.above':
+    'Meer dan 24 dagen: Constructiv kan van de werkgever de vergoedingen terugvorderen die het betaalde voor weerverletdagen boven de 24, tot en met dag 60.',
+  'weatherYear.notCovered':
+    'De overeenkomst die Flie las, loopt van 1 oktober 2025 tot en met 30 september 2027. Deze dagen worden dus niet met de 24 dagen vergeleken.',
+  'weatherYear.unsure':
+    'De categorieën van de werknemers konden niet gelezen worden. Er kunnen dus werknemers buiten PC 124 bij zijn.',
+  'weatherYear.failed': 'De dagen konden niet gelezen worden. Probeer opnieuw.',
+  'weatherYear.limits':
+    'Enkel dagen vastgelegd in Flie: Flie weet niet welke dagen tijdelijke werkloosheid waren of aanvaard zijn. De 24 dagen worden geteld in een zesdagenweek; Flie rekent niet om. Overeenkomst 199120/CO/124 van 5 februari 2026, art. 12. Niet gevalideerd door een specialist.',
   'weatherNotice.title': 'Voor de maandelijkse mededeling aan de RVA',
   'weatherNotice.intro':
     'Als je bedrijf deze arbeiders tijdelijk werkloos stelt wegens slecht weer, krijgt de RVA per arbeider en per kalendermaand één elektronische mededeling, over de eerste dag. Flie stuurt niets en weet niet of je dat doet. Een dag waarop iemand al begonnen was, is nooit zo’n dag.',

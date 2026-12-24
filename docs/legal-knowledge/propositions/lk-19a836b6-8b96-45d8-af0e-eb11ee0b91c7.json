@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-19a836b6-8b96-45d8-af0e-eb11ee0b91c7",
   "kind": "exception",
   "title": "Without an adequacy decision or appropriate safeguards, a transfer of personal data to a third country is allowed only under a listed derogation, such as explicit informed consent, necessity for a contract with or in the interest of the data subject, important public interest or legal claims, or, as a last resort, a non-repetitive transfer of a limited number of persons for compelling legitimate interests with safeguards, notice to the authority and documentation (GDPR art. 49)",
@@ -125,6 +125,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De verwerkingsverantwoordelijke informeert de betrokkene, behalve over de in de artikelen 13 en 14 bedoelde informatie, ook over de doorgifte en de door hem nagestreefde dwingende gerechtvaardigde belangen."
+    },
+    {
+      "id": "e13",
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van 25 mei 2018."
     }
   ],
   "actor": {
@@ -164,14 +174,18 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "1ca8a64cf55a87ca99d45458db9da31a108f9a127127de4631fb6c089771a5bd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 49(1)-(6) read in the saved Dutch text of Regulation (EU) 2016/679; the listed derogations and the last-resort transfer with its notice and record duties match. It applies to a company that would store Flie data with a provider outside the EU without an adequacy decision or safeguards."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-05-25",
+      "evidenceIds": ["e13"],
+      "note": "Date from which the Regulation applies (Art. 99(2)). It entered into force earlier, on the twentieth day after its publication."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

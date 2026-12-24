@@ -49,3 +49,16 @@ Art. 30bis of the Act of 27 June 1969 makes liability run down the chain: when a
 A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
 
 For works contracts placed by a contracting authority, the royal decree of 14 January 2013 limits the chain to three subcontracting levels when the works are classed in a category and two in a subcategory (art. 12/3, § 2, for contracts in a fraud-sensitive sector, which art. 1, 25° defines to include every works contract; one more level only with the authority's prior written consent, or after unforeseeable circumstances reported to it in writing within 30 days; corrected 5 December 2026, law check: the text allows one extra level, not more), has the contractor give the authority every subcontractor's name, contact details and legal representatives at the latest when execution starts (art. 12/1), and has every subcontractor meet the recognition rules for its share (art. 78/1) ([legal sources](../legal-sources.md#contractor-recognition-amounts-and-classes-royal-decree-of-26-september-1991)). The recorded chain is what [BC31](../belgian-construction-plan.md#ticket-bc31), proposed and awaiting the owner, would read to show this.
+
+## Amendment, 24 December 2026: whose social debts the company could be called on for
+
+Status: accepted by the agent on 24 December 2026, as the slice [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](../decisions-details.md#d-3387ca1a-0698-488e-9ad2-d585cd0c9594) allows. No migration and no new data. Synthetic data only; no legal validation.
+
+- **Where.** A closed block in a project's **Chain of companies**, for administrators, once the chain marks the own company and has a company below it.
+- **A company the own company hired** can lead to it directly, up to the price of the works given to that company without VAT (art. 30bis, § 3). The recorded contract value is shown as that price.
+- **A company further down:** the companies in between are named in the order they are called on, starting with the one that hired it, and the own company after them, each after 30 days from a registered notice (§ 3/2). No amount is shown there, because the texts read do not settle which contract's price then limits the own company.
+- **What avoids it:** correct withholding and payment to the RSZ at each payment (§ 4), with a pointer to the withholding checks.
+- **Limits named on the page:** works on immovable property only, the 65% when the same liability for tax debts was applied, and that tax debts have their own rules (Recovery Code, arts. 53 to 59), which this block does not work out.
+- **Nothing is decided.** Flie does not know whether a company has debts, does not read the withholding checks into this block, stores nothing and refuses nothing.
+
+The text under the chain also said that the declaration of works stays unknown until its law is recorded. That was out of date since [ADR 0042](0042-declaration-of-works-rule.md) and now points to the Obligations page.

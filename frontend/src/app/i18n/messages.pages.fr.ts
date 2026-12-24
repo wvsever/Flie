@@ -1771,8 +1771,23 @@ export const pagesFr: PageMessages = {
   'chain.companyNumber': 'Numéro d’entreprise (facultatif)',
   'chain.value': 'Valeur du contrat hors TVA, € (facultatif)',
   'chain.isOwn': 'C’est notre entreprise',
+  'chainChecks.intro':
+    'Suggestion : contrôlez l’obligation de retenue pour ces entreprises, car aucun contrôle n’est enregistré. L’ONSS demande un contrôle à la conclusion du contrat et de nouveau avant chaque paiement.',
+  'chainLiability.title': 'Pour les dettes sociales de qui votre entreprise pourrait devoir payer',
+  'chainLiability.intro':
+    'Uniquement pour les travaux immobiliers. Flie ne sait pas si l’une de ces entreprises a des dettes.',
+  'chainLiability.direct':
+    'votre entreprise a fait appel à elle et peut donc être mise en cause directement, jusqu’au prix de ces travaux hors TVA.',
+  'chainLiability.directUpTo':
+    'votre entreprise a fait appel à elle et peut donc être mise en cause directement, jusqu’au prix de ces travaux hors TVA ({amount} enregistrés).',
+  'chainLiability.after':
+    'd’abord {names}, dans cet ordre ; puis votre entreprise, si les sommes réclamées restent impayées 30 jours après une mise en demeure recommandée.',
+  'chainLiability.avoid':
+    'Votre entreprise n’est pas responsable pour une entreprise à laquelle elle a fait appel si elle a correctement retenu et versé à l’ONSS à chaque paiement tant que celle-ci avait des dettes sociales. Vérifiez-le avant chaque paiement, sous Contrôles de retenue.',
+  'chainLiability.source':
+    'Loi du 27 juin 1969, art. 30bis, §§ 3, 3/2 et 4. Il s’agit des dettes existant à la conclusion du contrat et de celles qui naissent pendant les travaux, et de 65 % au maximum lorsque la même responsabilité pour les dettes fiscales a aussi été appliquée. Les dettes fiscales ont leurs propres règles (Code du recouvrement, art. 53 à 59). Non validé par un spécialiste.',
   'chain.noRule':
-    'Enregistré à la main ; Flie n’envoie rien et la déclaration de travaux reste inconnue jusqu’à ce que sa loi soit enregistrée.',
+    'Enregistré à la main ; Flie n’envoie rien. La page Obligations indique si une déclaration de travaux est nécessaire.',
   'chain.service': 'Ouvrir le service officiel de déclaration',
   'chain.valueInvalid': 'Indiquez un montant en euros, avec deux décimales au plus.',
   'chain.declaredText': 'Déclaré : référence {reference}, le {date}.',
@@ -4862,7 +4877,7 @@ export const pagesFr: PageMessages = {
   'travelDays.hint.passenger':
     'Transporté jusqu’au chantier et retour ; le tarif passager ({article}).',
   'travelDays.hint.driver-staff':
-    'A conduit du personnel en dehors des heures de travail avec un véhicule de l’employeur. Le tarif chauffeur vaut pour tout le trajet, y compris la partie parcourue seul ({article}).',
+    'A conduit du personnel en dehors des heures de travail avec un véhicule de l’employeur. Le tarif chauffeur vaut pour tout le trajet, y compris la partie parcourue seul ({article}). Si un trajet dépasse 2 heures, il doit y avoir deux chauffeurs.',
   'travelDays.hint.driver-alone':
     'S’est rendu seul au chantier avec un véhicule de l’entreprise à la demande de l’employeur, un transport collectif n’étant pas possible ({article}).',
   'travelDays.hint.driver-other':
@@ -5992,6 +6007,22 @@ export const pagesFr: PageMessages = {
   'weatherMonth.note':
     'Les heures perdues concernent les jours où le travail avait commencé puis a été arrêté. Les jours où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer sont indiqués sans heures, si votre entreprise les enregistre (Paramètres, Choix de l’entreprise). Flie n’envoie rien à l’ONEM ni au fonds de sécurité d’existence.',
   // The facts for the RVA's monthly bad-weather notice (BC6, ADR 0091).
+  'weatherYear.title': 'Jours d’intempéries de cet exercice',
+  'weatherYear.intro':
+    'Jours entiers non travaillés à cause du temps, enregistrés dans Flie du {from} au {to}.',
+  'weatherYear.count': 'Compter les jours par travailleur',
+  'weatherYear.days': 'Jours enregistrés : {days}',
+  'weatherYear.none':
+    'Aucun jour entier non travaillé n’est enregistré pour un ouvrier du secteur de la construction.',
+  'weatherYear.above':
+    'Plus de 24 jours : Constructiv peut réclamer à l’employeur les indemnités payées pour les jours d’intempéries au-delà de 24, jusqu’au 60e jour.',
+  'weatherYear.notCovered':
+    'La convention lue par Flie va du 1er octobre 2025 au 30 septembre 2027. Ces jours ne sont donc pas comparés à ses 24 jours.',
+  'weatherYear.unsure':
+    'Les catégories des travailleurs n’ont pas pu être lues : des travailleurs hors CP 124 peuvent être inclus.',
+  'weatherYear.failed': 'Les jours n’ont pas pu être lus. Réessayez.',
+  'weatherYear.limits':
+    'Uniquement les jours enregistrés dans Flie : Flie ne sait pas quels jours étaient du chômage temporaire ni lesquels ont été acceptés. Les 24 jours se comptent en semaine de six jours ; Flie ne convertit pas. Convention 199120/CO/124 du 5 février 2026, art. 12. Non validé par un spécialiste.',
   'weatherNotice.title': 'Pour la communication mensuelle à l’ONEM',
   'weatherNotice.intro':
     'Si votre entreprise met ces ouvriers en chômage temporaire pour intempéries, l’ONEM reçoit une communication électronique par ouvrier et par mois civil, sur le premier jour. Flie n’envoie rien et ne sait pas si vous le faites. Un jour où quelqu’un avait commencé n’est jamais un tel jour.',

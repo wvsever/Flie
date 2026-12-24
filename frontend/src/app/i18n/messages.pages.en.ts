@@ -1724,8 +1724,23 @@ export const pagesEn = {
   'chain.companyNumber': 'Company number (optional)',
   'chain.value': 'Contract value excluding VAT, € (optional)',
   'chain.isOwn': 'This is our company',
+  'chainChecks.intro':
+    'Suggested: a withholding check for these companies, because none is recorded. RSZ says to check when the contract is made and again before each payment.',
+  'chainLiability.title': 'Whose social debts your company could have to pay',
+  'chainLiability.intro':
+    'Works on immovable property only. Flie does not know whether any of these companies has debts.',
+  'chainLiability.direct':
+    'your company hired it, so it can be called on directly, up to the price of these works without VAT.',
+  'chainLiability.directUpTo':
+    'your company hired it, so it can be called on directly, up to the price of these works without VAT ({amount} recorded).',
+  'chainLiability.after':
+    'first {names}, in that order; then your company, if what is claimed is still unpaid 30 days after a registered notice.',
+  'chainLiability.avoid':
+    'Your company is not liable for a company it hired if it withheld and paid to the RSZ correctly at every payment while that company had social debts. Check before each payment, under Withholding checks.',
+  'chainLiability.source':
+    'Act of 27 June 1969, art. 30bis, §§ 3, 3/2 and 4. It covers debts that exist when the contract is made and those that arise during the works, and at most 65% when the same liability for tax debts was also applied. Tax debts have rules of their own (Recovery Code, arts. 53 to 59). Not validated by a specialist.',
   'chain.noRule':
-    'Recorded by hand; Flie sends nothing and the declaration of works stays unknown until its law is recorded.',
+    'Recorded by hand; Flie sends nothing. Whether a declaration of works is needed is shown on the Obligations page.',
   'chain.service': 'Open the official declaration service',
   'chain.valueInvalid': 'Enter an amount in euro, with at most two decimals.',
   'chain.declaredText': 'Declared: reference {reference}, on {date}.',
@@ -4737,7 +4752,7 @@ export const pagesEn = {
   'travelDays.role.bicycle': 'Bicycle',
   'travelDays.hint.passenger': 'Carried to the site and back; the passenger rate ({article}).',
   'travelDays.hint.driver-staff':
-    'Drove staff outside working hours in the employer’s vehicle. The driver’s rate counts for the whole trip, also the part driven alone ({article}).',
+    'Drove staff outside working hours in the employer’s vehicle. The driver’s rate counts for the whole trip, also the part driven alone ({article}). If one trip takes more than 2 hours, there are two drivers.',
   'travelDays.hint.driver-alone':
     'Went to the site alone in a company vehicle at the employer’s request, when shared transport was not possible ({article}).',
   'travelDays.hint.driver-other':
@@ -5832,6 +5847,22 @@ export const pagesEn = {
   'weatherMonth.note':
     'Hours lost are for days on which work had started and was then stopped. Days on which someone was told not to come or could not start are listed without hours, if your company records them (Settings, Company choices). Flie sends nothing to the RVA or the construction fund.',
   // The facts for the RVA's monthly bad-weather notice (BC6, ADR 0091).
+  'weatherYear.title': 'Bad-weather days this service year',
+  'weatherYear.intro':
+    'Whole days not worked because of the weather, recorded in Flie from {from} to {to}.',
+  'weatherYear.count': 'Count the days per worker',
+  'weatherYear.days': 'Days recorded: {days}',
+  'weatherYear.none':
+    'No whole day not worked is recorded for a manual worker of the construction sector.',
+  'weatherYear.above':
+    'Above 24 days: Constructiv may reclaim from the employer the allowances it paid for bad-weather days above 24, up to day 60.',
+  'weatherYear.notCovered':
+    'The agreement Flie read runs from 1 October 2025 to 30 September 2027, so these days are not compared with its 24 days.',
+  'weatherYear.unsure':
+    'The workers’ categories could not be read, so this may include workers outside PC 124.',
+  'weatherYear.failed': 'The days could not be read. Try again.',
+  'weatherYear.limits':
+    'Days recorded in Flie only: Flie does not know which days were temporary unemployment, or were accepted. The 24 days are counted in a six-day week; Flie does not convert. Agreement 199120/CO/124 of 5 February 2026, art. 12. Not validated by a specialist.',
   'weatherNotice.title': 'For the monthly notice to the RVA',
   'weatherNotice.intro':
     'If your company puts these workers on temporary unemployment for bad weather, the RVA gets one electronic notice per worker and calendar month, about the first day. Flie sends nothing and does not know whether you do. A day someone had started on is never such a day.',
