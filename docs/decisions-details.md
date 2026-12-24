@@ -149,8 +149,11 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-b3c14420-5ab2-4d70-8cc5-0739087160c8"></a>[A register of equipment inspections, as a company choice](decisions/d-b3c14420-5ab2-4d70-8cc5-0739087160c8.md)
 - <a id="d-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91"></a>[A log of accidents and first aid, as a company choice](decisions/d-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91.md)
 - <a id="d-5afba837-6dcf-4cd2-a7db-bdd99e1ce606"></a>[BC13, first slice: purchase requests, orders and deliveries](decisions/d-5afba837-6dcf-4cd2-a7db-bdd99e1ce606.md)
+- <a id="d-a416634b-4e6f-4e5b-ac24-41f7df620258"></a>[BC13, second slice: a received invoice against its order](decisions/d-a416634b-4e6f-4e5b-ac24-41f7df620258.md)
 - <a id="d-4ee3c467-462d-4681-9ef7-06ae1665eaee"></a>[BC36 with BC4: the Flemish statement and documents, per direct contract](decisions/d-4ee3c467-462d-4681-9ef7-06ae1665eaee.md)
 - <a id="d-e7df486c-0a62-4385-8f93-bda674c0c838"></a>[BC17: a renovation premium sheet per invoice](decisions/d-e7df486c-0a62-4385-8f93-bda674c0c838.md)
+- <a id="d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915"></a>[BC36 with BC4: the owner accepts the Flemish chain check as a company setting](decisions/d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915.md)
+- <a id="d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18"></a>[Whole days not worked because of the weather become a company setting](decisions/d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18.md)
 
 ## D-81b38daf-017a-4081-88eb-6cad2d4b34a9
 

@@ -204,6 +204,13 @@ test('Kevin Vermeulen sees the prices and a request to order (BC13)', async ({ p
   await page.goto('/purchases');
   await expect(page.getByText('Isolatieplaat 10 cm (demo)').first()).toBeVisible();
   await expect(page.getByText(/11,45/)).toBeVisible();
+  await page
+    .getByRole('region', { name: 'Nog niet goedgekeurde facturen' })
+    .getByRole('link', { name: 'SYNTH-BOUW-0117' })
+    .click();
+  await expect(page.getByRole('region', { name: 'Vergelijking' })).toContainText(
+    /in totaal 10 .* gefactureerd, 8 .* geleverd/,
+  );
 });
 
 test('Dries Aerts finds the drain pipe to receive at Rijwoning Brugge (BC13)', async ({ page }) => {
@@ -745,4 +752,21 @@ test('Kevin Vermeulen finds the company choices under Settings, one changed from
   const counting = page.getByRole('region', { name: /één enkel onderaannemer/ });
   await expect(counting.getByRole('radio', { name: /op elk niveau/ })).toBeChecked();
   await expect(counting).toContainText('Nog niet gewijzigd');
+});
+
+test('Kevin Vermeulen reads which gas papers the flats’ region asks', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/sites');
+  const flats = page
+    .locator('section[aria-labelledby="projects-heading"]')
+    .getByRole('listitem')
+    .filter({ hasText: 'Nieuwbouw appartementen' })
+    .first();
+  await flats.getByText('Attesten en waarborgen').click();
+  await expect(flats.locator('[data-electrical]')).toContainText('erkend organisme');
+  await expect(flats.locator('[data-energy]')).toContainText('startverklaring');
+  const gas = flats.locator('[data-gas]');
+  await expect(gas).toContainText('Vlaanderen');
+  await expect(gas).toContainText('art. 72');
+  await expect(gas).not.toContainText('Wallonië');
 });

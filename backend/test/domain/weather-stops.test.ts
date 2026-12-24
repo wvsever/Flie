@@ -3,6 +3,7 @@ import { applyStopAction, plannedAt, readNewStop } from '../../src/domain/weathe
 
 const DAY = '2027-01-13';
 const NOW = Date.parse('2027-01-13T09:00:00.000Z');
+const START = '2027-01-12T23:00:00.000Z';
 const localDate = (iso: string): string => iso.slice(0, 10);
 const WORKER = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const OTHER = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e01';
@@ -15,10 +16,11 @@ const body = (overrides: Record<string, unknown> = {}): Record<string, unknown> 
 
 describe('reading a new weather stop', () => {
   it('takes the crew once each and nothing told to stay unless said', () => {
-    expect(readNewStop(body(), DAY, NOW, localDate)).toEqual({
+    expect(readNewStop(body(), DAY, NOW, localDate, START)).toEqual({
       ok: true,
       value: {
         date: DAY,
+        kind: 'stopped',
         weather: 'rain',
         stoppedAt: '2027-01-13T09:00:00.000Z',
         keptAvailable: false,
@@ -27,7 +29,19 @@ describe('reading a new weather stop', () => {
     });
   });
 
+  it.each(['told-not-to-come', 'could-not-start'])('takes %s as the whole day', (kind) => {
+    const read = readNewStop(
+      body({ kind, stoppedAt: undefined, keptAvailable: true }),
+      DAY,
+      NOW,
+      localDate,
+      START,
+    );
+    expect(read).toMatchObject({ value: { kind, stoppedAt: START, keptAvailable: false } });
+  });
+
   it.each([
+    [{ kind: 'ill' }, 'kind', 'unknown'],
     [{ weather: 'dry' }, 'weather', 'unknown'],
     [{ stoppedAt: '09:00' }, 'stoppedAt', 'instant'],
     [{ stoppedAt: '2027-01-13T10:00:00.000Z' }, 'stoppedAt', 'future'],
@@ -36,7 +50,7 @@ describe('reading a new weather stop', () => {
     [{ workerIds: [] }, 'workerIds', 'required'],
     [{ workerIds: ['x'] }, 'workerIds', 'uuid'],
   ])('refuses %o', (overrides, field, reason) => {
-    expect(readNewStop(body(overrides), DAY, NOW, localDate)).toEqual({
+    expect(readNewStop(body(overrides), DAY, NOW, localDate, START)).toEqual({
       ok: false,
       refusal: { field, reason },
     });

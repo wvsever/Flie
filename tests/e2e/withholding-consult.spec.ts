@@ -20,8 +20,9 @@ test('an administrator asks the service and records the answer', async ({ page }
   const ask = form.getByRole('button', { name: 'Ask the service' });
   await expect(ask).toBeDisabled();
   await expect(form).toContainText('Test data: nothing comes from RSZ');
+  const number = companyNumber();
   const name = `Consulted ${test.info().project.name} ${String(Date.now())} (demo)`;
-  await form.getByLabel('Company number').fill(companyNumber());
+  await form.getByLabel('Company number').fill(number);
   await form.getByLabel('Company name (optional)').fill(name);
   await ask.click();
   await expect(form.locator('[data-part="social"]')).toContainText('obligation to withhold, 35%');
@@ -33,4 +34,14 @@ test('an administrator asks the service and records the answer', async ({ page }
   const row = page.getByRole('listitem').filter({ hasText: name });
   await expect(row).toContainText('Reported: obligation to withhold');
   await expect(row).toContainText('FOD/SPF: obligation 15%');
+
+  // Before a payment, the same service ticks the debts to withhold for.
+  await page.goto(`/withholding-checks/before-payment?number=${number}`);
+  const proposal = page.getByRole('form', { name: 'Proposed withholding' });
+  await proposal.getByLabel('Whole invoice, without VAT').fill('1000');
+  await proposal.getByLabel('This payment, without VAT').fill('1000');
+  await proposal.getByRole('button', { name: 'Ask the service' }).click();
+  await proposal.getByRole('button', { name: 'Tick these debts' }).click();
+  await expect(proposal.locator('[data-rest]')).toContainText('500.00');
+  await expectNoAxeViolations(page);
 });

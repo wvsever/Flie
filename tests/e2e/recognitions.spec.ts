@@ -53,3 +53,28 @@ test('a public contract shows the class it needs and clears when it is recorded'
   await expect(recognition).toContainText('recorded: class 3.');
   await expect(recognition).not.toContainText('not enough');
 });
+
+test('the Overview names a recognition that ended', async ({ page }) => {
+  await page.route('**/api/v1/company-recognitions', (route) =>
+    route.fulfill({
+      json: {
+        recognitions: [
+          {
+            id: 'r1',
+            category: 'D',
+            recognitionClass: 2,
+            registerNumber: null,
+            provisional: false,
+            validUntil: '2026-01-31',
+          },
+        ],
+      },
+    }),
+  );
+  await signInAs(page, /Alex Admin/);
+  const reminder = page.locator('[data-recognition-reminder]');
+  await expect(reminder).toContainText('D, class 2: Ended on 31 Jan 2026');
+  await expectNoAxeViolations(page);
+  await reminder.getByRole('link', { name: 'Open contractor recognitions' }).click();
+  await expect(page).toHaveURL(/\/settings\/recognitions$/);
+});

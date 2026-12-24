@@ -1389,6 +1389,50 @@ export const pagesNl: PageMessages = {
   'certificates.removed': 'Verwijderd: {name}.',
   'certificates.named': '{kind}: {label}',
   'certificates.taken': 'Dit document is al vastgelegd. Verwijder het eerst om het te verbeteren.',
+  'certificates.electrical.title': 'Elektrische installatie: keuring vóór gebruik',
+  'certificates.electrical.before':
+    'Nieuwe installatie: een erkend organisme controleert ze ter plaatse vóór de ingebruikname (afdeling 6.4.1). Wie de stroom levert, gaat eerst na of het verslag er is (6.4.6.2).',
+  'certificates.electrical.change':
+    'Belangrijke wijziging of uitbreiding: dezelfde controle vóór de ingebruikname, voor het nieuwe of gewijzigde deel (6.4.7.3).',
+  'certificates.electrical.papers':
+    'Woningen: de verantwoordelijke voor de uitvoering maakt de eendraadsschema’s en situatieplannen. Is de installatie in orde, dan ondertekenen en dateren die verantwoordelijke en het erkend organisme ze. De eigenaar krijgt het verslag en de ondertekende plannen (3.1.2.1).',
+  'certificates.electrical.faults':
+    'Inbreuken bij deze controle: gebruik de installatie, of dat deel ervan, niet (9.1.3.1).',
+  'certificates.electrical.site':
+    'Uw eigen tijdelijke installatie op de werf: gecontroleerd vóór elk gebruik als ze uit losse delen bestaat, zoals verdeelborden en kabels, en bij het eerste gebruik als ze één vast geheel is, zoals een werfkeet (6.4.7.2).',
+  'certificates.electrical.again':
+    'Daarna: om de 25 jaar voor woningen, elk jaar voor tijdelijke installaties, om de 5 jaar voor de meeste andere (6.5.2).',
+  'certificates.electrical.note':
+    'AREI, Boek 1, versie 07 van 15 september 2026. Een selectie: buiten woningen bestaan er uitzonderingen voor dwingende bedrijfsvereisten. Niet gevalideerd door een specialist. Flie controleert en verstuurt niets.',
+  'certificates.energy.title': 'EPB-aangifte (energieprestatie)',
+  'certificates.energy.flanders':
+    'Vlaanderen: de werken starten pas nadat de verslaggever de startverklaring heeft ingediend. Vraagt de aangifteplichtige, uw klant, gegevens over de materialen en installaties die echt gebruikt zijn, geef ze dan meteen. Voor een nieuw gebouw moet de aangifte er zijn binnen twaalf maanden na de ingebruikname of het einde van de werken, en ten laatste zes jaar na de vergunning; voor andere werken binnen zes jaar na de vergunning.',
+  'certificates.energy.flanders.source':
+    'Energiedecreet van 8 mei 2009, art. 11.1.7, 11.1.8 en 11.1.11',
+  'certificates.energy.wallonia':
+    'Wallonië: u moet de EPB-verantwoordelijke elk document of gegeven geven dat nodig is, en toegang tot de werf. Voor een nieuw gebouw of een ingrijpende renovatie moet de definitieve aangifte er zijn binnen twaalf maanden na het einde van de werken; bij een nieuw gebouw kan die termijn ook starten bij de bewoning.',
+  'certificates.energy.wallonia.source': 'Decreet van 28 november 2013, art. 20, 24 en 26',
+  'certificates.energy.brussels':
+    'Brussel: de EPB-adviseur heeft vrije toegang tot de werf en krijgt elke wijziging aan het project schriftelijk. Voor nieuwe eenheden en zware renovaties meldt de aangever de start uiterlijk acht dagen vooraf, en dient die de aangifte in uiterlijk twee maanden na het einde van de werken of na de voorlopige oplevering.',
+  'certificates.energy.brussels.source':
+    'Brussels Wetboek van Lucht, Klimaat en Energiebeheersing (BWLKE), art. 2.2.8, 2.2.9 en 2.2.11',
+  'certificates.energy.note':
+    'Gelezen op 23 december 2026 en niet gevalideerd door een specialist. Niet elk project heeft een aangifte nodig, en er zijn uitzonderingen: vraag het aan de verslaggever, verantwoordelijke of adviseur. Flie berekent en verstuurt niets.',
+  'certificates.gas.title': 'Nieuwe gasinstallatie',
+  'certificates.gas.flanders':
+    'Vlaanderen: voor een geheel of gedeeltelijk nieuwe binneninstallatie in gebruik gaat, geeft de netgebruiker de netbeheerder een conformiteitsattest. Daaruit blijkt dat de installatie aan de geldende NBN-normen voldoet. Het besluit zegt niet wie het attest opstelt.',
+  'certificates.gas.flanders.source':
+    'Besluit van de Vlaamse Regering van 29 mei 2026, art. 72, van kracht sinds 26 juli 2026',
+  'certificates.gas.wallonia':
+    'Wallonië: de installateur geeft de netbeheerder een verklaring van conformiteit met een schema van de installatie. Een erkend controleorganisme controleert ter plaatse en bevestigt dat in een verslag. De netbeheerder vraagt dat verslag niet als een gehabiliteerde installateur (“installateur habilité”) het werk deed.',
+  'certificates.gas.wallonia.source':
+    'Besluit van de Waalse Regering van 12 juli 2007, art. 98, § 3',
+  'certificates.gas.brussels':
+    'Brussel: voor de aansluiting in dienst gaat, geeft de netgebruiker de netbeheerder een verslag van een gehabiliteerde installateur (“installateur habilité”) of een erkend controleorganisme. Daaruit blijkt dat de installatie aan de regels voldoet.',
+  'certificates.gas.brussels.source':
+    'Technisch reglement gas, art. 3.20, § 2, in de versie die geldt vanaf 1 januari 2027 (Brugel-beslissing 414). De versie van voor die datum is niet gelezen.',
+  'certificates.gas.note':
+    'Gelezen op 23 december 2026 en niet gevalideerd door een specialist. Flie controleert en verstuurt niets. Vraag de netbeheerder welke papieren hij nodig heeft.',
   'certificates.kind.electrical-inspection': 'Keuringsverslag elektriciteit',
   'certificates.kind.gas-installer': 'Gas: verklaring van de installateur',
   'certificates.kind.gas-inspection': 'Gas: verslag van de keuringsinstelling',
@@ -1548,6 +1592,7 @@ export const pagesNl: PageMessages = {
   'recognitions.validUntil': 'Geldig tot {date}',
   'recognitions.ended': 'Geëindigd op {date}',
   'recognitions.renewBy': 'Vraag de verlenging uiterlijk op {date}, drie maanden vóór het einde.',
+  'recognitions.open': 'Erkenningen openen',
   'recognitions.remove': 'Verwijderen',
   'recognitions.removeOne': '{name} verwijderen',
   'recognitions.removed': '{name} verwijderd.',
@@ -1571,8 +1616,21 @@ export const pagesNl: PageMessages = {
   'publicChain.noSubcontractors': 'Geen onderaannemers in de keten van bedrijven van dit project.',
   'publicChain.source':
     'Wet van 20 maart 1991, art. 3; koninklijk besluit van 26 september 1991, art. 2 tot 5; koninklijk besluit van 14 januari 2013, art. 12/1, 12/3 en 78/1. De beperking van de niveaus geldt voor opdrachten in een fraudegevoelige sector die een aanbestedende overheid plaatst. Leveranciers zonder plaatsing, controle-instellingen en uitzendkantoren tellen daar niet als onderaannemer. Geen specialist heeft dit nagekeken.',
+  'publicChain.together':
+    'Werken tegelijk: klasse {held} laat {max} zonder btw toe. De vastgelegde contractwaarden van uw actieve projecten zijn samen {total} ({count} geteld).',
+  'publicChain.together.withoutValue': 'Actieve projecten zonder vastgelegde waarde: {count}.',
+  'publicChain.together.over': 'Dat is boven de grens.',
+  'publicChain.together.note':
+    'De grens geldt voor al uw werken in uitvoering bij de gunning, openbare en private, ook in het buitenland. Flie weet niet hoe ver elk project staat, dus dit is een ruwe som (koninklijk besluit van 26 september 1991, art. 3, § 3).',
   'publicChain.tooDeep':
     'Dieper dan {max} niveaus. Eén extra niveau kan met voorafgaand schriftelijk akkoord van de overheid, of na onvoorzienbare omstandigheden die binnen dertig dagen schriftelijk gemeld zijn.',
+  'publicChain.siteTitle': 'Onderaannemers op deze opdracht',
+  'publicChain.siteHint':
+    'Uit de keten van bedrijven van het project en hun dossiers. Laat het kantoor weten als hier een ander bedrijf werkt.',
+  'publicChain.siteLevelUnknown': 'niveau niet geregistreerd',
+  'publicChain.site.recorded': 'erkenning geregistreerd',
+  'publicChain.site.ended': 'geregistreerde erkenning afgelopen',
+  'publicChain.site.not-recorded': 'erkenning niet geregistreerd',
   'publicChain.levelOf': 'niveau {level}',
   'publicChain.levelUnknown': 'niveau niet gekend: leg vast wie dit bedrijf inschakelde',
   'publicChain.notRecorded': 'erkenning niet vastgelegd',
@@ -3467,6 +3525,10 @@ export const pagesNl: PageMessages = {
   'coordination.notice.title': 'Voorafgaande kennisgeving aan de arbeidsinspectie',
   'coordination.notice.likelyRisk':
     'Een voorafgaande kennisgeving lijkt nodig: een risicovolle werkzaamheid op een werf van meer dan vijf werkdagen (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+  'coordination.notice.likelyRiskDays':
+    'Een voorafgaande kennisgeving lijkt nodig: de risicovolle werkzaamheden duren samen {days} werkdagen, meer dan vijf (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+  'coordination.notice.readings':
+    'De genoteerde risicovolle werkzaamheden duren samen {days} werkdagen, niet meer dan vijf, maar de werf duurt langer. Art. 45, 1° kan over beide duren gaan. Vraag het na bij je preventieadviseur of de arbeidsinspectie.',
   'coordination.notice.likelySize':
     'Een voorafgaande kennisgeving lijkt nodig: de vermoedelijke omvang van art. 26, § 2 (art. 45, 2°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
   'coordination.notice.notIndicated':
@@ -3489,6 +3551,10 @@ export const pagesNl: PageMessages = {
     'Met één aannemer ingevuld vraagt het besluit geen coördinator.',
   'coordination.coordinator.oneMore':
     'Zodra een bijkomende aannemer wordt ingeschakeld, moet een coördinator worden aangesteld (art. 4nonies en 14).',
+  'coordination.chainNote.one':
+    'In de keten van het project staan {count} aannemers, maar hier is er maar één genoteerd. Werkt er nog een op deze werf, verbeter dan het aantal: zodra door onvoorziene omstandigheden een bijkomende aannemer wordt ingeschakeld, moet een coördinator worden aangesteld, behalve bij overmacht (art. 4nonies en 14).',
+  'coordination.chainNote.unrecorded':
+    'In de keten van het project staan {count} aannemers, maar hier is geen aantal genoteerd. Noteer hoeveel er op deze werf werken: vanaf twee moet een coördinator worden aangesteld (art. 4decies en 15).',
   'coordination.coordinator.unknown':
     'Onbekend of een coördinator nodig is: het aantal aannemers is niet ingevuld (art. 4 en 4septiesdecies). {appointer}',
   'coordination.coordinator.recorded': 'Coördinator genoteerd als aangesteld op {date}.',
@@ -3528,6 +3594,7 @@ export const pagesNl: PageMessages = {
   'coordination.risk.none': 'Geen ervan',
   'coordination.risk.some': 'Eén of meer',
   'coordination.risk.which': 'Welke werkzaamheden',
+  'coordination.risk.days': 'Geplande werkdagen: {activity}',
   'coordination.risk.burial-sinking-falling':
     'Gevaar van bedelving, wegzinken of vallen, zoals sleuven dieper dan 1,20 m, werken bij drijfzand of slib, of een valhoogte van 5 m of meer',
   'coordination.risk.chemical-biological':
@@ -3649,9 +3716,134 @@ export const pagesNl: PageMessages = {
     'De vergunning kan andere voorwaarden opleggen, en voor een bemaling die vóór 1 juli 2025 is vergund of gemeld, gelden soms andere data.',
   'siteWater.source':
     'VLAREM II, bijlage 1, rubriek 53 (versie vanaf 3 november 2026) en art. 5.53.6.1.1 tot 5.53.6.1.6 (vanaf 8 april 2025), zoals gelezen op 23 december 2026. Niet gevalideerd door een specialist. Flie deelt niets in, legt niets vast en dient niets in.',
+  'siteCrusher.jump': 'Puinbreker',
+  'siteWaste.jump': 'Bouwafval',
+  'siteWaste.title': 'Bouwafval (Brussel)',
+  'siteWaste.hazardous':
+    'Hou gevaarlijk afval altijd apart, ook op een werf zonder vergunning of melding.',
+  'siteWaste.sort':
+    'Sorteer het andere bouwafval, of laat het naar een toegelaten inrichting brengen die het sorteert.',
+  'siteWaste.document':
+    'Afval vertrekt met een traceerbaarheidsdocument, ingevuld en ondertekend voor u vertrekt. Het zit in het voertuig, of u kunt het onmiddellijk tonen.',
+  'siteWaste.own':
+    'Uw eigen afval, tot 500 kg, naar een inzamel- of verwerkingsinrichting: geen document in het voertuig en geen registratie als vervoerder. Boven 500 kg is allebei nodig.',
+  'siteWaste.depot':
+    'Naar het inzamelpunt van uw eigen bedrijf in Brussel, met hetzelfde ondernemingsnummer: geen document en geen registratie als vervoerder. Hou een lijst bij van de plaatsen waar het afval vandaan komt.',
+  'siteWaste.office': 'Wat het kantoor regelt en bewaart',
+  'siteWaste.fields':
+    'Het document vermeldt de datum, u als houder en de plaats van ophaling, de inzamelaar en vervoerder met hun nummers, de inrichting, de verwerkingscode (D of R), de hoeveelheid, de omschrijving en de afvalcode. Voor gevaarlijk afval is meer nodig. Een factuur met dit alles kan het vervangen.',
+  'siteWaste.handover':
+    'Wie het afval aanvaardt, ondertekent het document. Voor niet-gevaarlijk afval dat bij u wordt opgehaald, volstaat minstens één document per jaar.',
+  'siteWaste.customer':
+    'Neemt u bij werken bij een klant de verwijdering van het afval op u, geef de eigenaar of beheerder daar dan een traceerbaarheidsdocument.',
+  'siteWaste.register':
+    'Bewaar de documenten in uw afvalstoffenregister op uw uitbatingszetel, minstens vijf jaar (ordonnantie, art. 45, § 3).',
+  'siteWaste.source':
+    'Besluit van de Brusselse regering van 1 december 2016 (Brudalex) en afvalstoffenordonnantie van 14 juni 2012, gelezen in de tekst die voor Flie is bewaard. Een selectie: uitgegraven grond en gerecycleerde granulaten hebben eigen regels, en de regels over asbestafval staan er niet in. Niet gevalideerd door een specialist.',
+  'siteAsbestos.title': 'Asbest voor en tijdens de werken',
+  'siteAsbestos.jump': 'Asbest',
+  'siteAsbestos.scope':
+    'Voor onderhoud, herstellingen, het verwijderen van materialen en sloop, bij elke klant, ook een particulier.',
+  'siteAsbestos.identify':
+    'Neem voor de start alle nodige maatregelen om materialen te herkennen die asbest kunnen bevatten.',
+  'siteAsbestos.inventory':
+    'Is de klant een werkgever, vraag dan de delen van de asbestinventaris die voor uw werken van belang zijn. Zonder die delen mag u niet beginnen. Voor sloop of werken die mensen aan asbest kunnen blootstellen, vult de klant eerst de moeilijk bereikbare delen aan.',
+  'siteAsbestos.doubt': 'Behandel het materiaal bij de geringste twijfel als asbest.',
+  'siteAsbestos.found': 'Als u verdacht materiaal vindt dat niet in de inventaris staat',
+  'siteAsbestos.stop':
+    'Meld het meteen aan de klant. Leg het werk stil overal waar er nog meer kan zitten en in elke zone die besmet kan zijn.',
+  'siteAsbestos.close': 'Duid die zones aan, baken ze af en houd onbevoegden buiten.',
+  'siteAsbestos.resume':
+    'Herneem pas als het materiaal is geanalyseerd, de inventaris is bijgewerkt en uw werknemers beschermd zijn.',
+  'siteAsbestos.works': 'Als de werken zelf met asbest te maken hebben',
+  'siteAsbestos.who':
+    'Alleen erkende ondernemingen mogen asbest slopen of verwijderen. Een onderneming op de lijst van de FOD Werkgelegenheid mag ook de “eenvoudige handelingen” van bijlage VI.3-2 uitvoeren.',
+  'siteAsbestos.notify':
+    'Meld de werken voor de start aan de plaatselijke directie Toezicht op het Welzijn op het Werk (TWW) en aan uw arbeidsarts; bij sloop en verwijdering minstens 15 kalenderdagen vooraf. Bezorg de melding ook aan de werkgever bij wie u werkt. Voor dringende werken is een schriftelijk akkoord van de directie nodig.',
+  'siteAsbestos.plan':
+    'Maak eerst een werkplan. Asbest gaat eruit voor de sloop, tenzij dat het grotere risico is.',
+  'siteAsbestos.training':
+    'Werknemers die blootgesteld kunnen worden, krijgen een opleiding voor de eerste keer en daarna elk jaar. Wie asbest sloopt of verwijdert, volgt een aparte basisopleiding en een jaarlijkse bijscholing.',
+  'siteAsbestos.health': 'Elke werknemer krijgt een gezondheidsbeoordeling voor de blootstelling.',
+  'siteAsbestos.source':
+    'Codex over het welzijn op het werk, boek VI, titels 3 en 4, zoals gewijzigd vanaf 22 december 2025 en gelezen op 23 december 2026. De gewesten hebben eigen asbestregels, die hier niet in staan. Niet gevalideerd door een specialist. Flie meldt niets en legt geen werk stil.',
+  'siteCrusher.title': 'Puinbreker op de werf (Vlaanderen)',
+  'siteCrusher.scope':
+    'Het eigen puin van de werf opslaan en breken vraagt enkel een melding (klasse 3) als dit allemaal klopt:',
+  'siteCrusher.own':
+    'het afval komt van één specifieke bouw- en sloopwerf of één specifiek wegenwerk',
+  'siteCrusher.half':
+    'minstens de helft van het materiaal wordt na behandeling daar nuttig gebruikt',
+  'siteCrusher.near':
+    'ze staat op het perceel of een aangrenzend perceel, of op maximaal 1.000 m van het wegenwerk',
+  'siteCrusher.year': 'ze is niet langer dan één jaar in gebruik',
+  'siteCrusher.other':
+    'Klopt één ervan niet, dan geldt een andere klasse. Vraag het na voor de breker komt.',
+  'siteCrusher.then': 'Onder die melding geldt:',
+  'siteCrusher.hours':
+    'Geen aanvoer, verwerking of afvoer op weekdagen tussen 19 uur en 7 uur, en niet op zaterdagen, zondagen en feestdagen.',
+  'siteCrusher.days':
+    'Verwerk op maximaal zestig werkdagen binnen één jaar. Bewaar puin en granulaten maximaal één jaar na de melding. Geen van beide termijnen kan worden verlengd.',
+  'siteCrusher.material':
+    'Enkel steenachtig puin en asfalt zonder teer. Niets met teer, asbest of ander gevaarlijk afval, en geen ander afval.',
+  'siteCrusher.fence':
+    'Een afsluiting houdt voertuigen de hele periode buiten, en de toegangsweg kan worden afgesloten.',
+  'siteCrusher.person':
+    'Tijdens aanvoer, afvoer en breken is altijd iemand aanwezig met voldoende vakbekwaamheid en kennis van de voorwaarden. De toezichthoudende overheid krijgt die naam schriftelijk.',
+  'siteCrusher.dust':
+    'Voorkom stof: besproei waar nodig de hopen en het stofgevoelige terrein, bij opslag en bij het breken. Dek ladingen af of maak ze vochtig.',
+  'siteCrusher.more': 'Voor de start, uitrusting en het einde',
+  'siteCrusher.before':
+    'Voor het breken start, bezorgt de exploitant aan de overheid waar de melding is ingediend en aan de toezichthoudende overheid de startdatum en duur, de afstand tot de werken en tot de dichtste woning en stiltebehoevende instelling, en de identificatie, het certificaat en de bronsterkte van de breker.',
+  'siteCrusher.board':
+    'Een bord dat vanaf de openbare weg leesbaar is, vermeldt de exploitant met adres en telefoonnummer, de aard van de inrichting, de openingsuren, de begin- en einddatum, de toezichthoudende overheid en het nummer van de brandweer, en dat de toegang verboden is voor onbevoegden.',
+  'siteCrusher.register':
+    'Het afvalstoffenregister bevat ook de geraamde hoeveelheid opgeslagen puin en granulaten, en de dagen en uren waarop wordt gebroken.',
+  'siteCrusher.equipment':
+    'Een vlakke verharde bodem, veilig stapelen, een geijkte weeginstallatie met automatische registratie, machines die geen trillingen naar de omgeving geven, en een breker met een webgebaseerd gps-systeem dat aanstaat zodra hij werkt.',
+  'siteCrusher.noise':
+    'Er gelden geluidsnormen. Overdag mag het breken tot 20 dB(A) boven de richtwaarde gaan, maar niet bij stiltebehoevende instellingen.',
+  'siteCrusher.end':
+    'Voer regelmatig af wat daar niet wordt gebruikt. Maak het terrein volledig schoon binnen dertig dagen na het einde, en binnen datzelfde jaar.',
+  'siteCrusher.source':
+    'VLAREM II, bijlage 1, rubriek 2.2.2, h), en art. 5.2.2.4bis.1 tot 5.2.2.4bis.10, zoals gelezen op 23 december 2026. Het eenheidsreglement voor gerecycleerde granulaten en plaatselijke geluidsregels zijn niet gelezen. Niet gevalideerd door een specialist. Flie telt geen dagen, en meldt en registreert niets.',
   'siteSoil.jump': 'Uitgegraven grond',
   'siteSoil.others':
     'Er zijn nog andere uitzonderingen, bijvoorbeeld voor wegen, spoorwegen en grond uit een sanering.',
+  'siteSoil.flanders.title': 'Uitgegraven bodem (Vlaanderen)',
+  'siteSoil.flanders.scope':
+    'Voor bodem die op deze werf wordt uitgegraven en opnieuw gebruikt, hier of elders: als bodem, in een bouwwerk of weg, of in een vormvast product.',
+  'siteSoil.flanders.free': 'Wanneer er geen technisch verslag nodig is',
+  'siteSoil.flanders.small':
+    'Er wordt in totaal minder dan 250 m³ uitgegraven, op grond die niet verdacht is.',
+  'siteSoil.flanders.zone':
+    'Er wordt minder dan 250 m³ uitgegraven op verdachte grond, en die wordt binnen de afgebakende kadastrale werkzone gebruikt volgens de code van goede praktijk.',
+  'siteSoil.flanders.back':
+    'De bodem gaat terug op dezelfde plaats binnen een afgebakende zone, bijvoorbeeld bij de aanleg van nutsleidingen, volgens de code van goede praktijk.',
+  'siteSoil.flanders.cleanup':
+    'De bodem wordt uitgegraven en gebruikt binnen een goedgekeurd bodemsaneringsproject.',
+  'siteSoil.flanders.report':
+    'De bouwheer laat een technisch verslag opmaken voor de bodem wordt gebruikt, onder leiding van een bodemsaneringsdeskundige. De erkende bodembeheerorganisatie spreekt zich er binnen dertig werkdagen over uit.',
+  'siteSoil.flanders.contract':
+    'De bouwheer zorgt dat het technisch verslag en de conformverklaring deel uitmaken van de aanbestedings- of contractdocumenten.',
+  'siteSoil.flanders.registered':
+    'De aannemer en de vervoerder zijn allebei aangemeld bij een erkende bodembeheerorganisatie.',
+  'siteSoil.flanders.start':
+    'Voor de werken starten, meldt de aannemer de startdatum aan de organisatie.',
+  'siteSoil.flanders.permit':
+    'Voor de bodem wordt verplaatst, vraagt de aannemer een grondverzettoelating aan. De organisatie reikt ze uit binnen vijf werkdagen als de bodem geschikt is voor het beoogde gebruik.',
+  'siteSoil.flanders.transport':
+    'Bij de bodem hoort tijdens het vervoer een transportdocument. De aannemer bewaart het ingevulde document minstens vijf jaar.',
+  'siteSoil.flanders.receipt':
+    'De ontvanger bevestigt de geleverde hoeveelheden. De aannemer bezorgt die ontvangstverklaring aan de organisatie, krijgt het bodembeheerrapport en geeft een kopie aan de bouwheer en de eindgebruiker.',
+  'siteSoil.flanders.noReport':
+    'Geen verslag nodig? De aannemer meldt het vervoer toch aan de organisatie voor het begint en de hoeveelheid achteraf, en heeft de verklaring van de bouwheer dat er geen verslag nodig is. Voertuigen met een maximaal toegelaten massa van minder dan 3,5 ton zijn vrijgesteld van de transportmelding.',
+  'siteSoil.flanders.mix':
+    'Meng geen partijen van verschillende kwaliteit om ze bruikbaar te maken.',
+  'siteSoil.flanders.others':
+    'Ook de openbare weg, een oude wegbedding en een wegberm zijn verdachte grond. Worden kleine partijen van verschillende herkomst samengevoegd tot meer dan 250 m³, dan is er toch een verslag nodig.',
+  'siteSoil.flanders.source':
+    'VLAREBO (besluit van de Vlaamse Regering van 14 december 2007), art. 158 tot 200, zoals gelezen op 23 december 2026. De codes van goede praktijk zijn niet gelezen. Niet gevalideerd door een specialist. Flie weet niet of een grond verdacht is, en meldt en registreert niets.',
   'siteSoil.wallonia.title': 'Uitgegraven grond (Wallonië)',
   'siteSoil.wallonia.scope': 'Voor grond die op deze werf wordt uitgegraven en afgevoerd.',
   'siteSoil.wallonia.free': 'Wanneer deze regels niet gelden',
@@ -3827,6 +4019,11 @@ export const pagesNl: PageMessages = {
   'ready.code.posted-without':
     'gedetacheerd naar België, zonder geldige {kinds} ingevuld. Vraag je adviseur of die nodig is, en vul de referentie in het dossier in.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.chain-check':
+    'voor je rechtstreekse onderaannemer “{name}” is geen dag ingevuld voor {parts}. Vraag dit vóór de start van het werk en vul de dag in de keten van het project in (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van de Vlaamse Regering van 7 december 2018, art. 79/1 tot 79/3). Alleen advies, niet gevalideerd door een specialist.',
+  'ready.chain.statement': 'de schriftelijke verklaring',
+  'ready.chain.documents': 'de documenten over werknemers van buiten de EU',
+  'ready.openChain': 'Open de keten bij Werven',
   'ready.code.limosa-missing':
     'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Vraag vóór de eerste dag het Limosa-ontvangstbewijs van deze persoon, het L-1-document, en vul de referentie in het dossier in. Wordt er vóór de start van het werk geen voorgelegd, dan meldt je bedrijf zelf de identiteitsgegevens van deze persoon: in het portaal van de sociale zekerheid, onder Limosa, de melding die de RSZ-instructies „ontbreken van formulier L-1” noemen.',
   'ready.code.limosa-own':
@@ -3927,6 +4124,7 @@ export const pagesNl: PageMessages = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'In Wallonië moeten de vergunning en de eventuele bijlagen aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is (Waals decreet van 4 april 2019, art. 8, § 2). Flie controleert dit niet. Niet nagekeken door een specialist.',
+  'vehiclePapers.regionalPages': 'Officiële pagina’s van de gewesten over dit document:',
   'vehiclePapers.item': '{name}, tot {date}',
   'vehiclePapers.itemRef': '{name} {reference}, tot {date}',
   'vehiclePapers.state.valid': 'Geldig',
@@ -4222,6 +4420,44 @@ export const pagesNl: PageMessages = {
     'Er werd al iets anders in de plaats verstuurd. Probeer opnieuw.',
   'purchases.refused.http-404': 'Je was die dag niet op deze werf, of ze bestaat niet meer.',
   'purchases.refused.other': 'Het werd geweigerd. Kijk het na en probeer opnieuw.',
+  'purchases.invoicesOpen': 'Nog niet goedgekeurde facturen',
+  'invoiceOrder.open': 'Bestelling',
+  'invoiceOrder.openNamed': '{number} aan een bestelling koppelen',
+  'invoiceOrder.title': 'Factuur en bestelling',
+  'invoiceOrder.hint':
+    'Kies bij welke bestelling dit document hoort en wat het aanrekent. Flie vergelijkt het met wat geleverd is en met de prijzen van de bestelling. Goedkeuren betaalt en boekt niets.',
+  'invoiceOrder.back': 'Terug naar leveranciersfacturen',
+  'invoiceOrder.toPurchases': 'Aankopen',
+  'invoiceOrder.choose': 'Bestelling',
+  'invoiceOrder.none': 'Kies een bestelling',
+  'invoiceOrder.sameSupplier': 'Bestellingen bij deze leverancier',
+  'invoiceOrder.others': 'Andere bestellingen',
+  'invoiceOrder.noOrders':
+    'Er is geen bestelling van het voorbije jaar. Leg ze eerst vast onder Aankopen.',
+  'invoiceOrder.quantity': '{item}: hoeveelheid op het document, in {unit}',
+  'invoiceOrder.lineHint':
+    '{ordered} besteld, {received} geleverd. Laat leeg als het niet op het document staat.',
+  'invoiceOrder.save': 'Bewaren',
+  'invoiceOrder.quantityInvalid': 'Typ een hoeveelheid zoals 8 of 2,5, of laat het veld leeg.',
+  'invoiceOrder.empty': 'Typ de hoeveelheid van minstens één lijn.',
+  'invoiceOrder.compare': 'Vergelijking',
+  'invoiceOrder.state.open': 'Niet goedgekeurd',
+  'invoiceOrder.state.approved': 'Goedgekeurd',
+  'invoiceOrder.approvedBy': 'Goedgekeurd door {name}, {date}',
+  'invoiceOrder.excess': '{item}: in totaal {invoiced} gefactureerd, {received} geleverd',
+  'invoiceOrder.amount':
+    'Het document vraagt {asked} zonder btw; deze hoeveelheden kosten {expected} tegen de prijzen van de bestelling.',
+  'invoiceOrder.noPrice':
+    'De bestelling heeft niet voor elke lijn een prijs, dus het bedrag is niet vergeleken.',
+  'invoiceOrder.matches': 'De hoeveelheden en het bedrag kloppen.',
+  'invoiceOrder.quantitiesMatch': 'Er is niet meer gefactureerd dan geleverd.',
+  'invoiceOrder.otherDocuments': 'Andere documenten bij deze bestelling',
+  'invoiceOrder.reason': 'Waarom keur je het toch goed?',
+  'invoiceOrder.reasonNeeded': 'Er is een verschil. Zeg waarom je het toch goedkeurt.',
+  'invoiceOrder.approve': 'Goedkeuren',
+  'invoiceOrder.reopen': 'Goedkeuring intrekken',
+  'invoiceOrder.clear': 'Loskoppelen van deze bestelling',
+  'invoiceOrder.saved': 'Bewaard.',
   'deliveries.title': 'Leveringen',
   'deliveries.cardHint':
     'Is er besteld materiaal geleverd? Noteer de hoeveelheden en fotografeer de leverbon.',
@@ -4496,6 +4732,13 @@ export const pagesNl: PageMessages = {
   'withholdingConsult.title': 'De dienst van de RSZ bevragen',
   'withholdingConsult.hint':
     'Stuurt alleen dit ondernemingsnummer naar de RSZ. Vraag alleen een bedrijf op waarmee je een contract hebt of overweegt.',
+  'withholdingConsult.paymentHint':
+    'Stuurt alleen dit ondernemingsnummer naar de RSZ en toont voor welke schulden je vandaag moet inhouden. Vraag dit alleen voor een bedrijf waarmee je een contract hebt of overweegt.',
+  'withholdingConsult.useDebts': 'Deze schulden aanvinken',
+  'withholdingConsult.noDebts':
+    'De dienst toont nu geen inhoudingsplicht, anders dan je geregistreerde controle. Registreer een nieuwe controle voor je betaalt.',
+  'withholdingConsult.unknownDebts':
+    'RSZ beschrijft deze combinatie van percentages niet. Kijk op de officiële dienst en vink de schulden zelf aan.',
   'withholdingConsult.ask': 'Bevraag de dienst',
   'withholdingConsult.busy': 'Bezig met vragen…',
   'withholdingConsult.numberFirst': 'Vul eerst een geldig ondernemingsnummer in.',
@@ -4854,14 +5097,21 @@ export const pagesNl: PageMessages = {
   'choices.mobility.count': 'De kilometers van elke arbeider in het jaar, voor de mobiliteitsdag',
   'choices.mobility.note':
     'Standaard uit. Alleen beheerders zien de telling. Ze gebruikt de verplaatsingen die u al vastlegt en bewaart niets extra; uitschakelen verwijdert niets.',
-  'choices.regional.title': 'Regels per gewest op de werfpagina',
-  'choices.regional.question': 'Welke regels toont een werf in haar gewest?',
+  'choices.regional.title': 'Regels per gewest en voor België',
+  'choices.regional.question': 'Welke regels toont Flie?',
   'choices.regional.dust': 'Vlaanderen: stof bij werken in openlucht',
   'choices.regional.dewatering': 'Vlaanderen: grondwater verlagen',
   'choices.regional.walloonSoil': 'Wallonië: uitgegraven grond',
   'choices.regional.brusselsSoil': 'Brussel: uitgegraven grond',
+  'choices.regional.flemishSoil': 'Vlaanderen: uitgegraven bodem',
+  'choices.regional.flemishCrusher': 'Vlaanderen: puinbreker op de werf',
+  'choices.regional.brusselsWaste': 'Brussel: bouwafval',
+  'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
+  'choices.regional.energyPapers': 'Energieprestatie: wat de aannemer bezorgt',
+  'choices.regional.asbestos': 'België: asbest voor en tijdens de werken',
+  'choices.regional.electrical': 'België: keuring van een elektrische installatie vóór gebruik',
   'choices.regional.note':
-    'Beheerders en de werfleiders van de werf zien ze op een actieve werf waarvan het gewest is vastgelegd. Het is advies: er wordt niets vastgelegd of geblokkeerd.',
+    'Beheerders en de werfleiders van de werf zien de werfregels op de pagina van een actieve werf: de gewestelijke als dat gewest is vastgelegd, die over asbest op elke werf in België. De regels over gas, elektriciteit en energieprestatie staan bij de attesten van een project, alleen voor beheerders. Het is advies: er wordt niets vastgelegd of geblokkeerd.',
   'choices.diary.title': 'Werfdagboek: koude en warme dagen',
   'choices.diary.question': 'Wat biedt het werfdagboek aan?',
   'choices.diary.temperature':
@@ -5055,6 +5305,53 @@ export const pagesNl: PageMessages = {
   'agreements.law':
     'Zo berekent Flie de data: wet van 5 december 1968, art. 25, 26, 31 en 32. Een koninklijk besluit werkt terug tot het begin van de cao, hoogstens één jaar vóór de bekendmaking. Een bericht telt vanaf vijftien dagen erna.',
   'agreements.version': 'Lijst versie {number} van {date}.',
+  'allowances.title': 'Sectortoeslagen en -vergoedingen',
+  'allowances.link': 'Toeslagen, maaltijdcheques, gereedschap, en kost en huisvesting',
+  'allowances.intro':
+    'Wat de cao’s van de bouw (paritair comité 124) toevoegen aan het uurloon van arbeiders, met de cao achter elk cijfer.',
+  'allowances.never':
+    'Flie berekent geen loon en legt hiervan niets vast per arbeider. De lijst is niet volledig en geen specialist heeft ze nagekeken: vraag het uw sociaal secretariaat. Voor verplaatsing en mobiliteit geldt een eigen cao.',
+  'allowances.article': 'nr. {agreement}/CO/124, art. {articles}',
+  'allowances.supplements': 'Toeslagen op het uurloon',
+  'allowances.supplements.source':
+    'Cao van 12 juni 2014, van kracht sinds 1 juli 2014 en bindend voor elke werkgever van PC 124 door het koninklijk besluit van 10 april 2015. Gelezen op 23 december 2026.',
+  'allowances.rule.time':
+    'Een toeslag voor bijzonder werk is alleen verschuldigd voor de tijd waarin dat werk echt wordt uitgevoerd (art. 2 en 3).',
+  'allowances.rule.combine':
+    'Twee toeslagen uit hetzelfde artikel kunnen niet worden samengevoegd, en samen zijn toeslagen voor bijzonder werk nooit meer dan 50% van het normale loon (art. 4). De toelichting van de FOD Werkgelegenheid spreekt van dezelfde “rubriek”, wat meer combinaties zou toelaten: vraag het na voor u ongezond en lastig werk samenvoegt.',
+  'allowances.search': 'Zoek het soort werk',
+  'allowances.none':
+    'Geen toeslag in deze lijst komt overeen. Dat betekent niet dat er geen verschuldigd is.',
+  'allowances.hours': 'Ploegen, nacht en getij',
+  'allowances.danger': 'Bijzonder werk: hoogte en gevaar',
+  'allowances.unhealthy': 'Ongezond werk',
+  'allowances.heavy': 'Hinderlijk of lastig werk',
+  'allowances.meals': 'Maaltijdcheques',
+  'allowances.meals.count':
+    'Eén cheque per dag waarop de arbeider echt werkt. Een onderneming met verschillende arbeidsregelingen mag in de plaats uren tellen, volgens de regels van de sociale zekerheid.',
+  'allowances.meals.employer':
+    'Gaf de onderneming voor 1 april 2026 nog geen cheques: de werkgever betaalt vanaf die dag € 1,50 per cheque en vanaf 1 juli 2026 € 2,00; de arbeider minstens € 1,09.',
+  'allowances.meals.already':
+    'Gaf ze al cheques: het werkgeversdeel stijgt met dezelfde bedragen, tot het wettelijke maximum. Er zijn uitzonderingen voor ondernemingen die ze in 2026 invoerden of verhoogden of de ecocheques hadden vervangen.',
+  'allowances.meals.when':
+    'Elke maand gecrediteerd. Het aantal wordt rechtgezet uiterlijk de laatste dag van de maand na het kwartaal.',
+  'allowances.meals.note':
+    'Niet voor studenten of flexi-jobbers. Een koninklijk besluit dat deze twee cao’s voor iedereen bindend maakt, is hier niet bekend. Gelezen op 23 december 2026.',
+  'allowances.kit': 'Gereedschap, kledij, en kost en huisvesting',
+  'allowances.kit.tools':
+    'Eigen gereedschap, € 0,04 per gewerkt uur: marmerbewerkers en steenhouwers, schrijnwerkers, timmerlieden en trapmakers in een schrijnwerkerij, loodgieters-zinkbewerkers, timmerlieden en bekisters van ruwbouwondernemingen op de werf, en witsteenzagers, -houwers en beeldhouwers.',
+  'allowances.kit.toolsLess':
+    'Eigen gereedschap, € 0,035 per gewerkt uur: stukadoors, metselaars op de werf en bevloerders.',
+  'allowances.kit.when':
+    'Alleen voor een arbeider die elk werktuig van de sectorlijst voor dat beroep bezit. Betaald op 15 april en 15 oktober, of met de eindafrekening.',
+  'allowances.kit.provided':
+    'Ruwbouwondernemingen geven grondwerkers en ijzervlechters al het gereedschap dat ze nodig hebben.',
+  'allowances.kit.clothing':
+    'De werkgever stelt kledij tegen regen en koude ter beschikking van arbeiders die eraan zijn blootgesteld.',
+  'allowances.kit.lodging':
+    'Een arbeider die niet elke dag naar huis kan, krijgt kost en huisvesting, of per werkdag € 16,9503 voor huisvesting en € 35,4838 voor kost (bedragen vanaf 1 oktober 2026, elk kwartaal geïndexeerd).',
+  'allowances.kit.note':
+    'Cao van 12 juni 2014. De bedragen voor kost en huisvesting komen uit de loondatabank van de FOD Werkgelegenheid, zoals gewijzigd op 8 oktober 2026. De gereedschapslijsten van de sector en het koninklijk besluit voor deze cao zijn niet gelezen. Gelezen op 23 december 2026.',
   'inventory.title': 'Verplichtingen en wat Flie dekt',
   'inventory.hint':
     'De verplichtingen die een Belgisch bouwbedrijf kan tegenkomen, met wat Flie voor elk doet. Wat niet gedekt is, blijft uw eigen taak.',
@@ -5105,7 +5402,7 @@ export const pagesNl: PageMessages = {
   'supplierInvoices.hint':
     'Leg een ontvangen factuur of creditnota vast, koppel ze aan een project en start de betaling van hieruit.',
   'supplierInvoices.never':
-    'Flie bewaart alleen de hoofdgegevens. Bewaar de factuur zelf in je boekhouding. Flie keurt ze niet goed, boekt of betaalt ze niet, en zegt niet dat ze geldig is.',
+    'Flie bewaart alleen de hoofdgegevens. Bewaar de factuur zelf in je boekhouding. Flie boekt of betaalt ze niet, en zegt niet dat ze geldig is.',
   'supplierInvoices.addTitle': 'Een factuur vastleggen',
   'supplierInvoices.file': 'Factuurbestand (optioneel)',
   'supplierInvoices.fileHint':
@@ -5468,13 +5765,26 @@ export const pagesNl: PageMessages = {
     'Iemand die gekozen is, was die dag niet gepland, ingedeeld of geregistreerd op deze werf.',
   'weatherStop.error.beforeStop': 'Het werk hervat nadat het stilviel. Kijk het tijdstip na.',
   'weatherStop.error.noCrew': 'Niemand was die dag op deze werf gepland of geregistreerd.',
+  'weatherStop.kind': 'Wat is er gebeurd',
+  'weatherStop.kind.stopped': 'Het werk was begonnen en is stilgelegd',
+  'weatherStop.kind.told-not-to-come': 'De ploeg kreeg te horen niet te komen',
+  'weatherStop.kind.could-not-start': 'De ploeg kwam aan en kon niet beginnen',
+  'weatherStop.day.told-not-to-come': 'niet moeten komen',
+  'weatherStop.day.could-not-start': 'aangekomen, kon niet beginnen',
+  'weatherStop.crewAbsent': 'Wie werkte niet',
+  'weatherStop.recordAbsent': 'Dag registreren',
+  'weatherStop.absentWorked': 'er is die dag tijd geregistreerd, kijk dit na',
+  'weatherStop.absentHint':
+    'Een dag waarop iemand niet moest komen of niet kon beginnen, wordt als hele dag geregistreerd, zonder verloren uren. Flie beslist niet of die dag betaald wordt of tijdelijke werkloosheid is, en stuurt geen mededeling naar de RVA.',
+  'weatherStop.error.choiceOff':
+    'Uw bedrijf registreert deze dagen niet meer (Instellingen, Bedrijfskeuzes).',
   'weatherMonth.title': 'Uren verloren door weerstilstand',
   'weatherMonth.intro':
     'Per arbeider en maand, uit de stilstanden die op de werf geregistreerd zijn.',
   'weatherMonth.total': '{hours} uren verloren',
   'weatherMonth.none': 'Geen weerstilstand geregistreerd in deze maand.',
   'weatherMonth.note':
-    'Dit zijn dagen waarop het werk begonnen was en dan stilviel. Dagen waarop niemand kon beginnen, staan niet in deze lijst. Flie stuurt niets naar de RVA of het fonds voor bestaanszekerheid.',
+    'Verloren uren gaan over dagen waarop het werk begonnen was en dan stilviel. Dagen waarop iemand niet moest komen of niet kon beginnen, staan er zonder uren bij, als uw bedrijf ze registreert (Instellingen, Bedrijfskeuzes). Flie stuurt niets naar de RVA of het fonds voor bestaanszekerheid.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Facturen',
   'invoices.hint':
@@ -6178,6 +6488,25 @@ export const pagesNl: PageMessages = {
     'Eén dag per gedetacheerde werknemer, nooit het ontvangstbewijs of het nummer ervan. Beheerders vullen die in het dossier in. Een ingevulde dag haalt de Limosa-vraag weg uit het dossier, de controle vóór de start en de papieren van de werf, ook voor de werfleider van die werf. De dag staat in de gegevensexport van de werknemer. Kies je later Nee, dan worden de dagen verborgen, niet verwijderd.',
   'choices.limosaSeen.law':
     'Een werknemer die naar België gedetacheerd is, moet het Limosa-ontvangstbewijs tonen vóór de start; kan dat niet, dan meldt het bedrijf waarvoor die werkt zelf de identiteitsgegevens (programmawet (I) van 27 december 2006, art. 141). De dag registreren verandert niets aan die plicht en Flie stuurt niets naar een overheid. Niet gevalideerd door een specialist.',
+  'choices.chainCheck.title': 'Vlaamse onderaannemers: verklaring en documenten',
+  'choices.chainCheck.question':
+    'Moet de controle vóór de start een rechtstreekse onderaannemer in Vlaanderen noemen als er geen dag is ingevuld voor de verklaring of de documenten?',
+  'choices.chainCheck.on': 'Ja: toon het als open vraag',
+  'choices.chainCheck.off': 'Nee: laat het weg uit de controle',
+  'choices.chainCheck.shown': 'Wat er getoond wordt',
+  'choices.chainCheck.what':
+    'Op een dag met gepland werk op een Vlaamse werf zien beheerders elk bedrijf dat je rechtstreeks op dat project inschakelde en waarvan het contract die dag loopt. De documenten worden alleen genoemd als een aangifte van werken nodig lijkt. Werfleiders en werknemers zien dit niet, en er wordt niets nieuws geregistreerd.',
+  'choices.chainCheck.law':
+    'Wie in Vlaanderen een aannemer of onderaannemer inschakelt, heeft diens schriftelijke verklaring nodig dat die niemand tewerkstelt die illegaal verblijft, en vraagt bij bouwwerken onder de aangifte van werken ook documenten over werknemers van buiten de EU (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van de Vlaamse Regering van 7 december 2018, art. 79/1 tot 79/3). De melding weglaten verandert daar niets aan. Niet gevalideerd door een specialist.',
+  'choices.weatherAbsences.title': 'Weer: niet moeten komen of niet kunnen beginnen',
+  'choices.weatherAbsences.question':
+    'Wilt u registreren wie door het weer een hele dag niet werkte?',
+  'choices.weatherAbsences.on': 'Ja: registreer het op de weerpagina van de werf',
+  'choices.weatherAbsences.off': 'Nee: registreer alleen werk dat begonnen was en stilviel',
+  'choices.weatherAbsences.what':
+    'Per werknemer en dag: de werf, het soort weer, de geplande uren, en of de werknemer niet moest komen of aankwam en niet kon beginnen. Nooit een reden over de persoon. De werfleider van de werf en beheerders registreren en zien het, en beheerders zien het in de maandlijst; het gaat niet naar het loonbestand. De dagen staan in de gegevensexport van de werknemer en worden samen met de planning verwijderd. Kiest u later Nee, dan worden de dagen verborgen, niet verwijderd.',
+  'choices.weatherAbsences.law':
+    'Het verschil kan tellen voor het dagloon en voor tijdelijke werkloosheid (wet van 3 juli 1978, art. 27 en 50; koninklijk besluit van 16 december 1981, art. 1bis). Flie beslist over geen van beide en stuurt niets naar de RVA. Niet gevalideerd door een specialist.',
   'choices.economic.title': 'Economische werkloosheid: welke dagen tellen voor de kennisgeving',
   'choices.economic.question':
     'Welke telling van de vier werkdagen past je onderneming toe op de kennisgeving van een volledige schorsing?',

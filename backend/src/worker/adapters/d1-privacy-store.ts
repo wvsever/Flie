@@ -88,7 +88,7 @@ const SECTIONS: readonly {
     // Weather stops the person recorded (BC6, ADR 0091): the site, times and weather, no names.
     name: 'weatherStopsRecorded',
     by: 'user',
-    sql: `SELECT t.id, s.label AS worksite, t.stop_date AS date, t.weather,
+    sql: `SELECT t.id, s.label AS worksite, t.stop_date AS date, t.kind, t.weather,
             t.stopped_at AS stoppedAt, t.resumed_at AS resumedAt, t.recorded_at AS recordedAt
           FROM weather_stops t JOIN worksites s ON s.id = t.worksite_id
           WHERE t.recorded_by = ?1 ORDER BY t.stop_date, t.stopped_at`,
@@ -280,7 +280,7 @@ const SECTIONS: readonly {
     // Weather stops that covered them (BC6, ADR 0091), with their planned times of that day.
     name: 'weatherStops',
     by: 'worker',
-    sql: `SELECT t.id, s.label AS worksite, t.stop_date AS date, t.weather,
+    sql: `SELECT t.id, s.label AS worksite, t.stop_date AS date, t.kind, t.weather,
             t.stopped_at AS stoppedAt, t.resumed_at AS resumedAt,
             json(CASE t.kept_available WHEN 1 THEN 'true' ELSE 'false' END) AS keptAvailable,
             json(CASE t.withdrawn WHEN 1 THEN 'true' ELSE 'false' END) AS withdrawn, m.planned

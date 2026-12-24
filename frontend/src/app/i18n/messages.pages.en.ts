@@ -1366,6 +1366,49 @@ export const pagesEn = {
   'certificates.removed': 'Removed: {name}.',
   'certificates.named': '{kind}: {label}',
   'certificates.taken': 'This document is already recorded. Remove it first to correct it.',
+  'certificates.electrical.title': 'Electrical installation: check before use',
+  'certificates.electrical.before':
+    'New installation: a recognised body checks it on site before it is used (section 6.4.1). Whoever supplies the power first makes sure the report is there (6.4.6.2).',
+  'certificates.electrical.change':
+    'Major change or extension: the same check before use, for the new or changed part (6.4.7.3).',
+  'certificates.electrical.papers':
+    'Homes: whoever is responsible for the works draws the single-line diagrams and location plans. When the installation passes, they and the recognised body sign and date them. The owner gets the report and the signed plans (3.1.2.1).',
+  'certificates.electrical.faults':
+    'Faults found at this check: do not use the installation, or that part of it (9.1.3.1).',
+  'certificates.electrical.site':
+    'Your own temporary installation on site: checked before every use when it is put together from separate parts, such as distribution boards and cables, and at first use when it is one fixed unit, such as a site cabin (6.4.7.2).',
+  'certificates.electrical.again':
+    'After that: every 25 years for homes, every year for temporary installations, every 5 years for most others (6.5.2).',
+  'certificates.electrical.note':
+    'AREI, Book 1, version 07 of 15 September 2026. A selection: outside homes there are exceptions for urgent operating needs. Not validated by a specialist. Flie checks and sends nothing.',
+  'certificates.energy.title': 'Energy performance declaration (EPB / PEB)',
+  'certificates.energy.flanders':
+    'Flanders: works start only after the reporter has filed the start declaration. When the client, who owes the declaration, asks for data on the materials and installations really used, give them at once. For a new building the declaration is due within twelve months of first use or the end of the works, and at the latest six years after the permit; for other works, within six years of the permit.',
+  'certificates.energy.flanders.source':
+    'Energy Decree of 8 May 2009, arts. 11.1.7, 11.1.8 and 11.1.11',
+  'certificates.energy.wallonia':
+    'Wallonia: you must give the PEB manager every document or detail that person needs, and let them onto the site. For a new building or a major renovation, the final declaration is due within twelve months of the end of the works; for a new building, first occupation can also start that period.',
+  'certificates.energy.wallonia.source': 'Decree of 28 November 2013, arts. 20, 24 and 26',
+  'certificates.energy.brussels':
+    'Brussels: the PEB adviser has free access to the site and is told in writing of every change to the project. For new units and major renovations, the client gives notice at the latest eight days before the works start, and files the declaration at the latest two months after the works end or after provisional acceptance.',
+  'certificates.energy.brussels.source':
+    'Air, Climate and Energy Code (COBRACE), arts. 2.2.8, 2.2.9 and 2.2.11',
+  'certificates.energy.note':
+    'Read on 23 December 2026 and not validated by a specialist. Not every project needs a declaration, and exceptions exist: ask the reporter, manager or adviser. Flie calculates and sends nothing.',
+  'certificates.gas.title': 'New gas installation',
+  'certificates.gas.flanders':
+    'Flanders: before a wholly or partly new indoor installation is used, the network user gives the network operator a conformity certificate. It shows that the installation meets the NBN standards in force. The decree doesn’t say who issues it.',
+  'certificates.gas.flanders.source':
+    'Flemish government decree of 29 May 2026, art. 72, in force since 26 July 2026',
+  'certificates.gas.wallonia':
+    'Wallonia: the installer gives the network operator a declaration of conformity with a diagram of the installation. An accredited inspection body checks it on site and confirms it in a report. The operator doesn’t ask for that report when a certified installer (“installateur habilité”) did the work.',
+  'certificates.gas.wallonia.source': 'Walloon government decree of 12 July 2007, art. 98, § 3',
+  'certificates.gas.brussels':
+    'Brussels: before the connection is put into service, the network user gives the network operator a report by a certified installer (“installateur habilité”) or an accredited inspection body. The report shows that the installation meets the rules.',
+  'certificates.gas.brussels.source':
+    'Technical regulation for gas, art. 3.20, § 2, in the version that applies from 1 January 2027 (Brugel decision 414). The version before that date was not read.',
+  'certificates.gas.note':
+    'Read on 23 December 2026 and not validated by a specialist. Flie checks and sends nothing. Ask the network operator which papers it needs.',
   'certificates.kind.electrical-inspection': 'Electrical inspection report',
   'certificates.kind.gas-installer': 'Gas: installer’s declaration',
   'certificates.kind.gas-inspection': 'Gas: inspection body’s report',
@@ -1522,6 +1565,7 @@ export const pagesEn = {
   'recognitions.validUntil': 'Valid until {date}',
   'recognitions.ended': 'Ended on {date}',
   'recognitions.renewBy': 'Ask for the extension by {date}, three months before it ends.',
+  'recognitions.open': 'Open contractor recognitions',
   'recognitions.remove': 'Remove',
   'recognitions.removeOne': 'Remove {name}',
   'recognitions.removed': '{name} removed.',
@@ -1545,8 +1589,21 @@ export const pagesEn = {
   'publicChain.noSubcontractors': 'No subcontractors in this project’s chain of companies.',
   'publicChain.source':
     'Act of 20 March 1991, art. 3; royal decree of 26 September 1991, arts. 2 to 5; royal decree of 14 January 2013, arts. 12/1, 12/3 and 78/1. The limit on levels is for contracts in a fraud-sensitive sector placed by a contracting authority. Suppliers without installation, inspection bodies and temporary work agencies do not count as subcontractors there. No specialist has checked this.',
+  'publicChain.together':
+    'Works at the same time: class {held} allows {max} without VAT. The recorded contract values of your active projects add up to {total} ({count} counted).',
+  'publicChain.together.withoutValue': 'Active projects without a recorded value: {count}.',
+  'publicChain.together.over': 'That is above the limit.',
+  'publicChain.together.note':
+    'The limit covers all your works in progress when the contract is awarded, public and private, also abroad. Flie doesn’t know how far each project is, so this is a rough sum (royal decree of 26 September 1991, art. 3, § 3).',
   'publicChain.tooDeep':
     'Deeper than {max} levels. One more level is possible with the authority’s prior written consent, or after unforeseeable circumstances reported to it in writing within thirty days.',
+  'publicChain.siteTitle': 'Subcontractors on this contract',
+  'publicChain.siteHint':
+    'From the project’s chain of companies and their dossiers. Tell the office if another company is working here.',
+  'publicChain.siteLevelUnknown': 'level not recorded',
+  'publicChain.site.recorded': 'recognition recorded',
+  'publicChain.site.ended': 'recorded recognition ended',
+  'publicChain.site.not-recorded': 'recognition not recorded',
   'publicChain.levelOf': 'level {level}',
   'publicChain.levelUnknown': 'level not known: record who hired this company',
   'publicChain.notRecorded': 'recognition not recorded',
@@ -3413,6 +3470,10 @@ export const pagesEn = {
   'coordination.notice.title': 'Prior notice to the labour inspection',
   'coordination.notice.likelyRisk':
     'A prior notice appears to be needed: a risk activity on a site of more than five working days (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+  'coordination.notice.likelyRiskDays':
+    'A prior notice appears to be needed: the risk activities take {days} working days together, more than five (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+  'coordination.notice.readings':
+    'The recorded risk activities take {days} working days together, not more than five, but the site takes longer. Art. 45, 1° can be read as either duration, so check with your prevention adviser or the labour inspection.',
   'coordination.notice.likelySize':
     'A prior notice appears to be needed: the expected size of art. 26, § 2 (art. 45, 2°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
   'coordination.notice.notIndicated':
@@ -3435,6 +3496,10 @@ export const pagesEn = {
     'With one contractor recorded, the decree asks for no coordinator.',
   'coordination.coordinator.oneMore':
     'As soon as another contractor is called in, a coordinator has to be appointed (arts. 4nonies and 14).',
+  'coordination.chainNote.one':
+    'The project’s chain of companies names {count} contractors, but only one is recorded here. If another one works on this site, correct the number: a coordinator has to be appointed as soon as another contractor is called in because of unforeseen circumstances, except in force majeure (arts. 4nonies and 14).',
+  'coordination.chainNote.unrecorded':
+    'The project’s chain of companies names {count} contractors, but no number is recorded here. Record how many work on this site: with two or more, a coordinator has to be appointed (arts. 4decies and 15).',
   'coordination.coordinator.unknown':
     'Unknown whether a coordinator is needed: the number of contractors is not recorded (arts. 4 and 4septiesdecies). {appointer}',
   'coordination.coordinator.recorded': 'Coordinator recorded as appointed on {date}.',
@@ -3474,6 +3539,7 @@ export const pagesEn = {
   'coordination.risk.none': 'None of them',
   'coordination.risk.some': 'One or more',
   'coordination.risk.which': 'Which activities',
+  'coordination.risk.days': 'Planned working days: {activity}',
   'coordination.risk.burial-sinking-falling':
     'Risk of burial, sinking or falling, such as trenches deeper than 1.20 m, work near quicksand or silt, or a fall of 5 m or more',
   'coordination.risk.chemical-biological': 'Chemical or biological agents with a particular risk',
@@ -3592,9 +3658,130 @@ export const pagesEn = {
     'The permit can set other conditions, and some dates differ for a dewatering permitted or notified before 1 July 2025.',
   'siteWater.source':
     'VLAREM II, annex 1, rubric 53 (version from 3 November 2026) and arts. 5.53.6.1.1 to 5.53.6.1.6 (from 8 April 2025), as read on 23 December 2026. Not validated by a specialist. Flie classifies, records and files nothing.',
+  'siteCrusher.jump': 'Rubble crusher',
+  'siteWaste.jump': 'Construction waste',
+  'siteWaste.title': 'Construction waste (Brussels)',
+  'siteWaste.hazardous':
+    'Always keep hazardous waste apart, also on a site without a permit or notification.',
+  'siteWaste.sort':
+    'Sort the other construction waste, or have it taken to a permitted facility that sorts it.',
+  'siteWaste.document':
+    'Waste leaves with a traceability document, filled in and signed before you drive. Have it in the vehicle, or be able to show it at once.',
+  'siteWaste.own':
+    'Your own waste, up to 500 kg, to a collection or processing facility: no document in the vehicle and no registration as a carrier. Above 500 kg, both are needed.',
+  'siteWaste.depot':
+    'To your own company’s collection point in Brussels, under the same company number: no document and no registration as a carrier. Keep a list of the places the waste comes from.',
+  'siteWaste.office': 'What the office arranges and keeps',
+  'siteWaste.fields':
+    'The document states the date, you as the holder and the place of collection, the collector and carrier with their numbers, the facility, the treatment code (D or R), the amount, the description and the waste code. Hazardous waste needs more. An invoice with all of this can replace it.',
+  'siteWaste.handover':
+    'Whoever accepts the waste signs the document. For non-hazardous waste collected from you, one document a year at least is enough.',
+  'siteWaste.customer':
+    'When you take care of the waste from works at a customer’s place, give the owner or manager there a traceability document.',
+  'siteWaste.register':
+    'Keep the documents in your waste register at your place of business, for at least five years (ordinance, art. 45, § 3).',
+  'siteWaste.source':
+    'Brussels government decree of 1 December 2016 (Brudalex) and waste ordinance of 14 June 2012, read in the text saved for Flie. A selection: excavated soil and recycled aggregates have their own rules, and the rules on asbestos waste are not included. Not validated by a specialist.',
+  'siteAsbestos.title': 'Asbestos before and during works',
+  'siteAsbestos.jump': 'Asbestos',
+  'siteAsbestos.scope':
+    'For maintenance, repairs, removing materials and demolition, for any customer, also a private one.',
+  'siteAsbestos.identify':
+    'Before starting, take every measure needed to identify materials that may contain asbestos.',
+  'siteAsbestos.inventory':
+    'If the customer is an employer, ask for the parts of the asbestos inventory that matter for your works. You may not start without them. For demolition or works that can expose people to asbestos, the customer first adds the parts that are hard to reach.',
+  'siteAsbestos.doubt': 'At the slightest doubt, treat the material as asbestos.',
+  'siteAsbestos.found': 'If you find suspect material that isn’t in the inventory',
+  'siteAsbestos.stop':
+    'Tell the customer at once. Stop work wherever more of it may be and in every zone that may be contaminated.',
+  'siteAsbestos.close': 'Mark and fence off those zones and keep unauthorised people out.',
+  'siteAsbestos.resume':
+    'Don’t restart until the material has been analysed, the inventory is up to date and your workers are protected.',
+  'siteAsbestos.works': 'If the works themselves involve asbestos',
+  'siteAsbestos.who':
+    'Only recognised firms may demolish or remove asbestos. A firm on the federal employment service’s list may also do the “simple operations” of annex VI.3-2.',
+  'siteAsbestos.notify':
+    'Notify the local labour inspection for well-being at work (TWW/CBE) and your occupational doctor before the works start; for demolition and removal, at least 15 calendar days before. Also send the notice to the employer where you’ll work. Urgent works need the inspection’s written agreement.',
+  'siteAsbestos.plan':
+    'Make a work plan first. Asbestos goes out before demolition, unless that is the greater risk.',
+  'siteAsbestos.training':
+    'Workers who may be exposed are trained before the first time and every year after. Those who demolish or remove asbestos follow a separate basic course and a yearly refresher.',
+  'siteAsbestos.health': 'Each worker has a health assessment before being exposed.',
+  'siteAsbestos.source':
+    'Code of well-being at work, Book VI, titles 3 and 4, as amended from 22 December 2025 and read on 23 December 2026. The regions have their own asbestos rules, which are not included here. Not validated by a specialist. Flie notifies nobody and stops no work.',
+  'siteCrusher.title': 'Rubble crusher on site (Flanders)',
+  'siteCrusher.scope':
+    'Storing and crushing the site’s own rubble needs a notification only (class 3) if all of this is true:',
+  'siteCrusher.own': 'the waste comes from one specific building or demolition site or road works',
+  'siteCrusher.half': 'at least half of the material is used again there after treatment',
+  'siteCrusher.near':
+    'it stands on the plot or an adjacent one, or at most 1,000 m from the road works',
+  'siteCrusher.year': 'it runs for at most one year',
+  'siteCrusher.other':
+    'If one of these is not true, another class applies. Ask before the crusher arrives.',
+  'siteCrusher.then': 'Under that notification:',
+  'siteCrusher.hours':
+    'No supply, processing or removal between 19:00 and 7:00 on weekdays, or on Saturdays, Sundays and public holidays.',
+  'siteCrusher.days':
+    'Process on at most sixty working days within one year. Store rubble and granulates for at most one year after the notification. Neither period can be extended.',
+  'siteCrusher.material':
+    'Only stony rubble and asphalt without tar. Nothing with tar, asbestos or other hazardous waste, and no other waste.',
+  'siteCrusher.fence':
+    'A fence keeps vehicles out for the whole period, and the access road can be closed.',
+  'siteCrusher.person':
+    'Someone with enough skill and knowledge of the conditions is always present during supply, removal and crushing. The supervising authority gets that person’s name in writing.',
+  'siteCrusher.dust':
+    'Prevent dust: where needed, spray the piles and dusty ground, during storage and crushing. Cover or wet loads.',
+  'siteCrusher.more': 'Before the start, equipment and the end',
+  'siteCrusher.before':
+    'Before crushing starts, the operator gives the authority that got the notification and the supervising authority the start date and duration, the distances to the works and the nearest home or noise-sensitive institution, and the crusher’s identification, certificate and sound power.',
+  'siteCrusher.board':
+    'A board readable from the public road names the operator with address and phone number, the kind of installation, the opening hours, the start and end dates, the supervising authority and the fire service’s number, and says that access is forbidden to unauthorised people.',
+  'siteCrusher.register':
+    'The waste register also shows the estimated amounts of rubble and granulates stored, and the days and hours of crushing.',
+  'siteCrusher.equipment':
+    'Flat, paved ground, safe stacking, a calibrated weighing installation that records automatically, machines placed to avoid vibration, and a crusher with a GPS-linked web system that is on whenever it runs.',
+  'siteCrusher.noise':
+    'Noise limits apply. By day, crushing may go up to 20 dB(A) above the guide value, but not near institutions that need quiet.',
+  'siteCrusher.end':
+    'Regularly remove what is not reused there. Clean the ground completely within thirty days after the work ends, and within that same year.',
+  'siteCrusher.source':
+    'VLAREM II, annex 1, rubric 2.2.2, h), and arts. 5.2.2.4bis.1 to 5.2.2.4bis.10, as read on 23 December 2026. The unit regulation for recycled granulates and local noise rules were not read. Not validated by a specialist. Flie counts no days, and notifies and records nothing.',
   'siteSoil.jump': 'Excavated soil',
   'siteSoil.others':
     'Other exceptions exist, for example for roads, railways and soil from a clean-up.',
+  'siteSoil.flanders.title': 'Excavated soil (Flanders)',
+  'siteSoil.flanders.scope':
+    'For soil dug up on this site and used again, here or elsewhere: as soil, in a building or road structure, or in a bound product.',
+  'siteSoil.flanders.free': 'When no technical report is needed',
+  'siteSoil.flanders.small': 'Less than 250 m³ is dug up in all, on land that is not suspect.',
+  'siteSoil.flanders.zone':
+    'Less than 250 m³ is dug up on suspect land, and it is reused within the marked-out cadastral work zone under the code of good practice.',
+  'siteSoil.flanders.back':
+    'The soil goes back in the same place within a marked-out zone, for example when laying utility pipes, under the code of good practice.',
+  'siteSoil.flanders.cleanup':
+    'The soil is dug up and used under an approved soil clean-up project.',
+  'siteSoil.flanders.report':
+    'The client has a technical report drawn up before the soil is used, under the direction of a soil remediation expert. The recognised soil management organisation decides on it within 30 working days.',
+  'siteSoil.flanders.contract':
+    'The client makes sure the technical report and its declaration of conformity are part of the tender or contract documents.',
+  'siteSoil.flanders.registered':
+    'The contractor and the carrier are both registered with a recognised soil management organisation.',
+  'siteSoil.flanders.start':
+    'Before the works start, the contractor reports the start date to the organisation.',
+  'siteSoil.flanders.permit':
+    'Before the soil moves, the contractor asks for a soil movement permit (grondverzettoelating). The organisation issues it within five working days if the soil suits the intended use.',
+  'siteSoil.flanders.transport':
+    'A transport document travels with the soil. The contractor keeps the completed document for at least five years.',
+  'siteSoil.flanders.receipt':
+    'The recipient confirms the quantities delivered. The contractor sends that receipt to the organisation, gets the soil management report and passes a copy to the client and the end user.',
+  'siteSoil.flanders.noReport':
+    'No report needed? The contractor still reports the transport to the organisation before it starts and the quantity afterwards, and holds the client’s statement that no report is needed. Vehicles with a maximum authorised mass below 3.5 tonnes are exempt from the transport notice.',
+  'siteSoil.flanders.mix': 'Do not mix lots of different quality to make them usable.',
+  'siteSoil.flanders.others':
+    'Suspect land includes public roads, old road beds and verges. If small lots from different places are put together into more than 250 m³, a report is needed after all.',
+  'siteSoil.flanders.source':
+    'VLAREBO (decree of the Flemish Government of 14 December 2007), arts. 158 to 200, as read on 23 December 2026. The codes of good practice were not read. Not validated by a specialist. Flie does not know whether land is suspect, and reports and records nothing.',
   'siteSoil.wallonia.title': 'Excavated soil (Wallonia)',
   'siteSoil.wallonia.scope': 'For soil dug up on this site and taken away.',
   'siteSoil.wallonia.free': 'When these rules do not apply',
@@ -3766,6 +3953,11 @@ export const pagesEn = {
   'ready.code.posted-without':
     'posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one applies, and record the reference in the dossier.',
   // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.chain-check':
+    'your direct subcontractor “{name}” has no day recorded for {parts}. Ask for this before the work starts and record the day in the project’s chain (Act of 30 April 1999, Flemish art. 12/4, § 1; Flemish government decree of 7 December 2018, arts. 79/1 to 79/3). Advice only, not validated by a specialist.',
+  'ready.chain.statement': 'its written statement',
+  'ready.chain.documents': 'its documents about workers from outside the EU',
+  'ready.openChain': 'Open the chain on Sites',
   'ready.code.limosa-missing':
     'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form).',
   'ready.code.limosa-own':
@@ -3864,6 +4056,7 @@ export const pagesEn = {
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
     'In Wallonia the authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one (Walloon decree of 4 April 2019, art. 8, § 2). Flie does not check this. Not checked by a specialist.',
+  'vehiclePapers.regionalPages': 'The regions’ official pages on this paper:',
   'vehiclePapers.item': '{name}, until {date}',
   'vehiclePapers.itemRef': '{name} {reference}, until {date}',
   'vehiclePapers.state.valid': 'Valid',
@@ -4148,6 +4341,42 @@ export const pagesEn = {
   'purchases.refused.mutation-reused': 'Something else was already sent in its place. Try again.',
   'purchases.refused.http-404': 'You were not on this site that day, or it no longer exists.',
   'purchases.refused.other': 'It was refused. Check it and try again.',
+  'purchases.invoicesOpen': 'Invoices not approved yet',
+  'invoiceOrder.open': 'Order',
+  'invoiceOrder.openNamed': 'Match {number} to an order',
+  'invoiceOrder.title': 'Invoice and order',
+  'invoiceOrder.hint':
+    'Choose the order this document belongs to and what it charges. Flie compares it with what arrived and with the prices of the order. Approving pays and books nothing.',
+  'invoiceOrder.back': 'Back to supplier invoices',
+  'invoiceOrder.toPurchases': 'Purchases',
+  'invoiceOrder.choose': 'Order',
+  'invoiceOrder.none': 'Choose an order',
+  'invoiceOrder.sameSupplier': 'Orders from this supplier',
+  'invoiceOrder.others': 'Other orders',
+  'invoiceOrder.noOrders': 'There is no order from the last year. Record it under Purchases first.',
+  'invoiceOrder.quantity': '{item}: quantity on the document, in {unit}',
+  'invoiceOrder.lineHint':
+    '{ordered} ordered, {received} arrived. Leave empty if it is not on the document.',
+  'invoiceOrder.save': 'Save',
+  'invoiceOrder.quantityInvalid': 'Type a quantity such as 8 or 2,5, or leave the field empty.',
+  'invoiceOrder.empty': 'Type the quantity of at least one line.',
+  'invoiceOrder.compare': 'Comparison',
+  'invoiceOrder.state.open': 'Not approved',
+  'invoiceOrder.state.approved': 'Approved',
+  'invoiceOrder.approvedBy': 'Approved by {name}, {date}',
+  'invoiceOrder.excess': '{item}: {invoiced} invoiced in all, {received} arrived',
+  'invoiceOrder.amount':
+    'The document asks {asked} without VAT; these quantities cost {expected} at the prices of the order.',
+  'invoiceOrder.noPrice': 'The order has no price for every line, so the amount was not compared.',
+  'invoiceOrder.matches': 'The quantities and the amount match.',
+  'invoiceOrder.quantitiesMatch': 'No more was invoiced than arrived.',
+  'invoiceOrder.otherDocuments': 'Other documents for this order',
+  'invoiceOrder.reason': 'Why do you approve it anyway?',
+  'invoiceOrder.reasonNeeded': 'Something differs. Say why you approve it anyway.',
+  'invoiceOrder.approve': 'Approve',
+  'invoiceOrder.reopen': 'Take the approval back',
+  'invoiceOrder.clear': 'Take off this order',
+  'invoiceOrder.saved': 'Saved.',
   'deliveries.title': 'Deliveries',
   'deliveries.cardHint':
     'Did ordered material arrive? Note the quantities and photograph the delivery note.',
@@ -4417,6 +4646,13 @@ export const pagesEn = {
   'withholdingConsult.title': 'Ask RSZ’s service',
   'withholdingConsult.hint':
     'Sends only this company number to RSZ. Ask only about a company you have or are considering a contract with.',
+  'withholdingConsult.paymentHint':
+    'Sends only this company number to RSZ and shows which debts to withhold for today. Ask only about a company you have a contract with or are considering one with.',
+  'withholdingConsult.useDebts': 'Tick these debts',
+  'withholdingConsult.noDebts':
+    'The service shows no obligation now, unlike your recorded check. Record a new check before you pay.',
+  'withholdingConsult.unknownDebts':
+    'These percentages are not a combination RSZ describes. Look at the official service and tick the debts yourself.',
   'withholdingConsult.ask': 'Ask the service',
   'withholdingConsult.busy': 'Asking…',
   'withholdingConsult.numberFirst': 'Fill in a valid company number first.',
@@ -4767,14 +5003,21 @@ export const pagesEn = {
   'choices.mobility.count': 'Each worker’s kilometres of the year, towards the mobility day',
   'choices.mobility.note':
     'Off by default. Only administrators see the count. It uses the travel you already record and stores nothing more; switching it off deletes nothing.',
-  'choices.regional.title': 'Regional rules on a site’s page',
-  'choices.regional.question': 'Which rules does a site show in its region?',
+  'choices.regional.title': 'Rules per region and for Belgium',
+  'choices.regional.question': 'Which rules does Flie show?',
   'choices.regional.dust': 'Flanders: dust from works in the open air',
   'choices.regional.dewatering': 'Flanders: lowering groundwater',
   'choices.regional.walloonSoil': 'Wallonia: excavated soil',
   'choices.regional.brusselsSoil': 'Brussels: excavated soil',
+  'choices.regional.flemishSoil': 'Flanders: excavated soil',
+  'choices.regional.flemishCrusher': 'Flanders: rubble crusher on site',
+  'choices.regional.brusselsWaste': 'Brussels: construction waste',
+  'choices.regional.gasProof': 'New gas installation: what the network operator asks',
+  'choices.regional.energyPapers': 'Energy performance: what the contractor hands over',
+  'choices.regional.asbestos': 'Belgium: asbestos before and during works',
+  'choices.regional.electrical': 'Belgium: check of an electrical installation before use',
   'choices.regional.note':
-    'Administrators and the site’s supervisors see them on an active site with that region recorded. They are advice: nothing is recorded or blocked.',
+    'Administrators and the site’s supervisors see the site rules on the page of an active site: the regional ones when that region is recorded, the one on asbestos on every site in Belgium. The lines on gas, electricity and energy performance are beside a project’s certificates, for administrators only. They are advice: nothing is recorded or blocked.',
   'choices.diary.title': 'Site diary: cold and hot days',
   'choices.diary.question': 'What does the site diary offer?',
   'choices.diary.temperature': 'A tick list of measures for a day marked as cold or hot',
@@ -4965,6 +5208,52 @@ export const pagesEn = {
   'agreements.law':
     'How the dates are worked out: Act of 5 December 1968, arts. 25, 26, 31 and 32. A royal decree works back to the start of the agreement, at most one year before its publication. A notice counts from fifteen days after it.',
   'agreements.version': 'List version {number} of {date}.',
+  'allowances.title': 'Sector supplements and allowances',
+  'allowances.link': 'Supplements, meal vouchers, tools, and board and lodging',
+  'allowances.intro':
+    'What the construction agreements (joint committee 124) add to the hourly wage of manual workers, with the agreement behind each figure.',
+  'allowances.never':
+    'Flie calculates no pay and records none of this per worker. The list is not complete and no specialist has checked it: ask your social secretariat. For travel and mobility, see their own agreement.',
+  'allowances.article': 'no. {agreement}/CO/124, art. {articles}',
+  'allowances.supplements': 'Supplements on the hourly wage',
+  'allowances.supplements.source':
+    'Agreement of 12 June 2014, in force since 1 July 2014 and binding on every PC 124 employer by the royal decree of 10 April 2015. Read on 23 December 2026.',
+  'allowances.rule.time':
+    'A supplement for special work is due only for the time that work really takes (arts. 2 and 3).',
+  'allowances.rule.combine':
+    'Two supplements from the same article cannot be combined, and together supplements for special work never exceed 50% of the normal wage (art. 4). The federal labour service’s guidance speaks of the same “section”, which could allow more combinations: ask before you combine unhealthy with heavy work.',
+  'allowances.search': 'Search the kind of work',
+  'allowances.none': 'No supplement in this list matches. That does not mean none is due.',
+  'allowances.hours': 'Shifts, night and tide',
+  'allowances.danger': 'Special work: height and danger',
+  'allowances.unhealthy': 'Unhealthy work',
+  'allowances.heavy': 'Troublesome or heavy work',
+  'allowances.meals': 'Meal vouchers',
+  'allowances.meals.count':
+    'One voucher for each day the worker really works. A company with several working-time schedules may count hours instead, under the social security rules.',
+  'allowances.meals.employer':
+    'If the company gave no vouchers before 1 April 2026: the employer pays €1.50 per voucher from that day and €2.00 from 1 July 2026; the worker at least €1.09.',
+  'allowances.meals.already':
+    'If it already gave vouchers: the employer’s share rises by the same amounts, up to the legal maximum. Exceptions exist for companies that started or raised them during 2026 or that replaced the eco-vouchers.',
+  'allowances.meals.when':
+    'Credited every month. The number is corrected by the last day of the month after the quarter.',
+  'allowances.meals.note':
+    'Not for students or flexi-job workers. No royal decree making these two agreements binding on everyone is known here. Read on 23 December 2026.',
+  'allowances.kit': 'Tools, clothing, and board and lodging',
+  'allowances.kit.tools':
+    'Own tools, €0.04 per hour worked: marble workers and stonemasons, joiners, carpenters and stair makers in a joinery, plumbers and zinc workers, carpenters and formworkers of structural companies on site, and white-stone sawyers, carvers and sculptors.',
+  'allowances.kit.toolsLess':
+    'Own tools, €0.035 per hour worked: plasterers, bricklayers on site and floor layers.',
+  'allowances.kit.when':
+    'Only for a worker who owns every tool on the sector’s list for that trade. Paid on 15 April and 15 October, or with the final pay.',
+  'allowances.kit.provided':
+    'Structural companies give diggers and steel fixers all the tools they need.',
+  'allowances.kit.clothing':
+    'The employer provides clothing against rain and cold to workers exposed to it.',
+  'allowances.kit.lodging':
+    'A worker who cannot go home every day gets board and lodging, or per working day €16.9503 for lodging and €35.4838 for meals (amounts from 1 October 2026, indexed each quarter).',
+  'allowances.kit.note':
+    'Agreement of 12 June 2014. The amounts for board and lodging come from the federal labour service’s wage database, as changed on 8 October 2026. The sector’s tool lists and the royal decree for this agreement were not read. Read on 23 December 2026.',
   'inventory.title': 'Obligations and what Flie covers',
   'inventory.hint':
     'The obligations a Belgian construction company can meet, with what Flie does about each. What is not covered stays your own job.',
@@ -5015,7 +5304,7 @@ export const pagesEn = {
   'supplierInvoices.hint':
     'Record an invoice or credit note you received, link it to a project and start its payment from here.',
   'supplierInvoices.never':
-    'Flie keeps the main facts only. Keep the invoice itself in your accounting. Flie does not approve, book or pay it, and does not say it is valid.',
+    'Flie keeps the main facts only. Keep the invoice itself in your accounting. Flie does not book or pay it, and does not say it is valid.',
   'supplierInvoices.addTitle': 'Record an invoice',
   'supplierInvoices.file': 'Invoice file (optional)',
   'supplierInvoices.fileHint':
@@ -5374,12 +5663,25 @@ export const pagesEn = {
     'Someone chosen was not planned, assigned or recorded at this site that day.',
   'weatherStop.error.beforeStop': 'Work resumes after it stopped. Check the time.',
   'weatherStop.error.noCrew': 'Nobody was planned or recorded at this site that day.',
+  'weatherStop.kind': 'What happened',
+  'weatherStop.kind.stopped': 'The work had started and was stopped',
+  'weatherStop.kind.told-not-to-come': 'The crew was told not to come',
+  'weatherStop.kind.could-not-start': 'The crew arrived and could not start',
+  'weatherStop.day.told-not-to-come': 'told not to come',
+  'weatherStop.day.could-not-start': 'arrived, could not start',
+  'weatherStop.crewAbsent': 'Who did not work',
+  'weatherStop.recordAbsent': 'Record the day',
+  'weatherStop.absentWorked': 'time was recorded that day, check',
+  'weatherStop.absentHint':
+    'A day on which someone was told not to come or could not start is recorded as a whole day, without hours lost. Flie does not decide whether that day is paid or is temporary unemployment, and sends no notice to the RVA.',
+  'weatherStop.error.choiceOff':
+    'Your company no longer records these days (Settings, Company choices).',
   'weatherMonth.title': 'Hours lost to weather stops',
   'weatherMonth.intro': 'Per worker and month, from the stops recorded on site.',
   'weatherMonth.total': '{hours} hours lost',
   'weatherMonth.none': 'No weather stops recorded in this month.',
   'weatherMonth.note':
-    'These are days on which work had started and was then stopped. Days on which nobody could start are not in this list. Flie sends nothing to the RVA or the construction fund.',
+    'Hours lost are for days on which work had started and was then stopped. Days on which someone was told not to come or could not start are listed without hours, if your company records them (Settings, Company choices). Flie sends nothing to the RVA or the construction fund.',
   // Invoices to customers (B3, ADR 0068).
   'invoices.title': 'Invoices',
   'invoices.hint':
@@ -6073,6 +6375,25 @@ export const pagesEn = {
     'One day per posted worker, never the receipt or its number. Administrators record it in the dossier. A recorded day takes the Limosa question off the dossier, the ready-to-start check and the site’s papers, also for that site’s supervisor. The day is in the worker’s data export. If you choose No later, recorded days are hidden, not deleted.',
   'choices.limosaSeen.law':
     'A worker posted to Belgium must show the Limosa receipt before starting; if they cannot, the company they work for reports their identity data itself (Programme Act (I) of 27 December 2006, art. 141). Recording the day changes nothing about that duty, and Flie sends nothing to an authority. Not validated by a specialist.',
+  'choices.chainCheck.title': 'Flemish subcontractors: statement and documents',
+  'choices.chainCheck.question':
+    'Should the ready-to-start check name a direct subcontractor in Flanders whose statement or documents have no day recorded?',
+  'choices.chainCheck.on': 'Yes: show it as an open question',
+  'choices.chainCheck.off': 'No: leave it out of the check',
+  'choices.chainCheck.shown': 'What is shown',
+  'choices.chainCheck.what':
+    'On a day with work planned on a Flemish site, administrators see each company you hired directly on that project whose contract covers the day. The documents are named only where a declaration of works appears to be required. Supervisors and workers do not see it, and nothing new is recorded.',
+  'choices.chainCheck.law':
+    'In Flanders, whoever hires a contractor or subcontractor needs its written statement that it employs no one staying illegally, and in construction works under the declaration of works also asks for documents about its workers from outside the EU (Act of 30 April 1999, Flemish art. 12/4, § 1; Flemish government decree of 7 December 2018, arts. 79/1 to 79/3). Leaving the note out does not change that. Not validated by a specialist.',
+  'choices.weatherAbsences.title': 'Weather: told not to come or could not start',
+  'choices.weatherAbsences.question':
+    'Do you want to record who did not work a whole day because of the weather?',
+  'choices.weatherAbsences.on': 'Yes: record it on the site’s weather page',
+  'choices.weatherAbsences.off': 'No: record only work that had started and was stopped',
+  'choices.weatherAbsences.what':
+    'Per worker and day: the site, the kind of weather, the planned times, and whether the worker was told not to come or arrived and could not start. Never a reason about the person. The site’s supervisor and administrators record and see it, and administrators see it in the month list; it does not go into the payroll file. The days are in the worker’s data export and are deleted with the plan. If you choose No later, recorded days are hidden, not deleted.',
+  'choices.weatherAbsences.law':
+    'The difference can matter for the day’s wage and for temporary unemployment (Act of 3 July 1978, arts. 27 and 50; royal decree of 16 December 1981, art. 1bis). Flie decides neither and sends nothing to the RVA. Not validated by a specialist.',
   'choices.economic.title': 'Economic unemployment: which days count for the notice',
   'choices.economic.question':
     'Which count of the four working days does your company apply to the notice of a full suspension?',

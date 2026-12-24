@@ -38,6 +38,7 @@ import type { SitePermit } from '../domain/site-permits';
 import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { effectiveEvents } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
+import type { ChainStore } from './chain';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import { limosaSeenDays, type DossierStore } from './dossier';
 import type { GroundWorksStore, PipelineWorks } from './ground-works-ports';
@@ -68,6 +69,22 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly groundWorks: GroundWorksStore;
   readonly choices: CompanyChoicesStore;
   readonly coordination: SiteCoordinationStore;
+  readonly chain: ChainStore;
+}
+
+/**
+ * A company hired directly on the project of a planned Flemish site, whose contract covers the
+ * day and whose statement or documents have no day recorded (BC36, ADR 0031 amendment of
+ * 23 December 2026). The browser says which are asked for; nothing here is a block.
+ */
+export interface ReadyChainCheck {
+  readonly partyId: string;
+  readonly name: string;
+  /** The planned Flemish sites of its project; the check names the company once. */
+  readonly worksiteIds: readonly string[];
+  readonly statementReceived: boolean;
+  /** Complete, or reported missing. */
+  readonly documentsSettled: boolean;
 }
 
 /** The dossier kinds the check reads. */
@@ -151,6 +168,7 @@ export interface ReadyCoordination {
   readonly surface: string | null;
   readonly annexV: boolean | null;
   readonly riskActivities: readonly string[] | null;
+  readonly riskActivityDays: Readonly<Partial<Record<string, number>>> | null;
   readonly workingDays: number | null;
   readonly peakWorkers: number | null;
   readonly manDays: number | null;
@@ -196,6 +214,8 @@ export interface ReadyCheckAnswer {
   readonly groundWorks: readonly ReadyGroundWorks[];
   /** Whether the company wants the note on plans not recorded as received (ADR 0069). */
   readonly groundPlansNote: boolean;
+  /** Administrators only, and only while the company switched the check on (ADR 0045). */
+  readonly chainChecks?: readonly ReadyChainCheck[];
   /**
    * Marked orders near a transport pipeline from that day on, up to PIPELINE_LOOKAHEAD_DAYS ahead
    * (BC27, ADR 0090): the phone confirmation is due before the day the works start.
@@ -434,6 +454,14 @@ export async function readyCheckInputs(
   if (unread.length > 0)
     for (const site of await deps.store.listWorksites(unread)) siteOf.set(site.id, site);
 
+  // BC36, ADR 0031 amendment: the chain is the office's to read, so a supervisor gets none of it.
+  const flemish = worksites.filter(
+    (site) =>
+      site.region === 'flanders' && site.country === HOME_COUNTRY && site.projectId !== null,
+  );
+  const chainChecks =
+    admin && choices.chainCheck ? await openChainChecks(deps.chain, flemish, date) : null;
+
   // ADR 0048 amendment: for administrators, the months abroad of the own workers planned that
   // day on a site outside Belgium. The browser counts them; a supervisor reads none of it.
   const abroadSiteIds = new Set(
@@ -537,6 +565,7 @@ export async function readyCheckInputs(
       plansReceived: order.groundPlansReceived,
     })),
     groundPlansNote: choices.groundPlansNote,
+    ...(chainChecks === null ? {} : { chainChecks }),
     pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({
       worksiteId: facts.worksiteId,
@@ -544,6 +573,7 @@ export async function readyCheckInputs(
       surface: facts.surface,
       annexV: facts.annexV,
       riskActivities: facts.riskActivities,
+      riskActivityDays: facts.riskActivityDays,
       workingDays: facts.workingDays,
       peakWorkers: facts.peakWorkers,
       manDays: facts.manDays,
@@ -553,4 +583,27 @@ export async function readyCheckInputs(
     })),
     ...(abroad === null ? {} : { abroad }),
   });
+}
+
+async function openChainChecks(
+  chain: ChainStore,
+  sites: readonly Worksite[],
+  date: LocalDate,
+): Promise<ReadyChainCheck[]> {
+  const projectIds = [...new Set(sites.flatMap((site) => site.projectId ?? []))];
+  const parties = await chain.listDirect(projectIds);
+  return parties
+    .filter(
+      (party) =>
+        (party.startsOn === null || party.startsOn <= date) &&
+        (party.endsOn === null || party.endsOn >= date),
+    )
+    .map((party) => ({
+      partyId: party.id,
+      name: party.name,
+      worksiteIds: sites.filter((site) => site.projectId === party.projectId).map(({ id }) => id),
+      statementReceived: party.statementReceivedOn !== null,
+      documentsSettled: party.evidenceCompleteOn !== null || party.evidenceReportedOn !== null,
+    }))
+    .filter((check) => !check.statementReceived || !check.documentsSettled);
 }
