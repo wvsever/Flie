@@ -1,0 +1,433 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4c34e0eb1db5094ca9029223",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1371a"
+  },
+  "baseCommit": "25b18636b17fd0faf6ea5077a192d45f03f72695",
+  "startedAt": "2026-12-24T02:46:00Z",
+  "completedAt": "2026-12-24T02:49:11Z",
+  "assigned": [
+    "lk-19248318-85b3-4c14-b4ed-e8bcdcaa0bb7",
+    "lk-262168ae-d4cf-47a8-8c10-73ed74866923",
+    "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+    "lk-6b377f42-77a7-401e-ba73-9e498a9c79db",
+    "lk-c9d1660e-b82c-4df5-8607-a93484c6fab9",
+    "lk-d4ccb251-f110-495b-a5d5-2fd0277f6009",
+    "lk-e963c2fa-5587-4ba4-b16a-d2f8170b0c7a",
+    "lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19248318-85b3-4c14-b4ed-e8bcdcaa0bb7",
+      "inputSha256": "c2d419132e73160935e0e222be956c20478a82eea6ee45e37844a2cb9e152fe7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-270644a46b7c5996a2bad960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c5e6089e2a9b7d9eb7f2000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cfb19c555473f239bd16bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c2d419132e73160935e0e222be956c20478a82eea6ee45e37844a2cb9e152fe7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-262168ae-d4cf-47a8-8c10-73ed74866923",
+      "inputSha256": "a4273342970b6ec27a2e13dd21d91d9f1d66dec9542993b806977c16550c5bfc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-658f675f0604877cbfd5d809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eb190e7f6197759aa74b6eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ab5f0f7007b6d3d68729500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6b377f42-77a7-401e-ba73-9e498a9c79db": "c9b0963bc7c70a69d7cd42accb3baf2fb213506693356f2f0c94b6f0c9f8f8c3"
+      },
+      "attestation": {
+        "propositionSha256": "a4273342970b6ec27a2e13dd21d91d9f1d66dec9542993b806977c16550c5bfc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769",
+      "inputSha256": "ad52d9614b1159148234810199f848402374f5b704eb5dba7b27f676b0239065",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 3 (p-ac52bfad5e28fefa8e518381) also makes the applicant show, on simple request, the originals of the documents listed under 3° to 9°, among them the invoices and the contractor's certificate. The record does not mention this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the originals on request.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-964338148644d1b38ef50ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f4848c2cc4d55170fd4bb4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b28655a808fcbd443e7d0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac52bfad5e28fefa8e518381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d167620e95f83a986da6e62",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ad52d9614b1159148234810199f848402374f5b704eb5dba7b27f676b0239065",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6b377f42-77a7-401e-ba73-9e498a9c79db",
+      "inputSha256": "c9b0963bc7c70a69d7cd42accb3baf2fb213506693356f2f0c94b6f0c9f8f8c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef9a74e9026a155273a6102d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-658f675f0604877cbfd5d809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb190e7f6197759aa74b6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64b9a7ea280b2fc2c05d056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fdc9ccd29811a01a3e27779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5b33c7758c2bc53eba3362a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2580b30d47aef9daa76dee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd948d6158d0332701825ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94bf4ad3df8fccfbc363b83f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c9b0963bc7c70a69d7cd42accb3baf2fb213506693356f2f0c94b6f0c9f8f8c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c9d1660e-b82c-4df5-8607-a93484c6fab9",
+      "inputSha256": "6a2b245b4521b646091be98e6a315f5f7b3953a79fbefc6f04a657d24da713e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0ec70c77ebd700de12cfd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac97c80e3da8df41e7829e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0edc0b7bbdbb39abde47daa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49e98d93287c3eaf2b61b0dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6a2b245b4521b646091be98e6a315f5f7b3953a79fbefc6f04a657d24da713e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d4ccb251-f110-495b-a5d5-2fd0277f6009",
+      "inputSha256": "1626480c7420ce3952e5bc4643025bda7c4b9ef31d92433931573463239df75f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-526a541b0af27172ebb57bf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2c6661cf82ab083d844f97b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4404edfb00680ee60e748e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f31e0476c3561a4cfde205b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1bc6233da001780d4fc2d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1626480c7420ce3952e5bc4643025bda7c4b9ef31d92433931573463239df75f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e963c2fa-5587-4ba4-b16a-d2f8170b0c7a",
+      "inputSha256": "5920dc34c146f8d0966a6f60f9939f07565f87c9516506d8a311993d3726acc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5920dc34c146f8d0966a6f60f9939f07565f87c9516506d8a311993d3726acc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb",
+      "inputSha256": "5971ee6b0b7fc6a7052da151e39fd3e0fb38fee96e28ed194eab4ebbfbb2f91f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action says that 'persons working under another's authority without an employment contract count as foreign workers'. Art. 3, second paragraph, 1° (p-b73cf61f936f7c85e56da364) assimilates only foreign nationals ('de buitenlandse onderdanen') who do such work. The record drops this element of the definition, so read as written it also makes Belgians foreign workers, and those who employ them employers under the Act.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'foreign nationals who work under another person's authority other than under an employment contract count as foreign workers'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 3, last paragraph (p-b73cf61f936f7c85e56da364), presumes that performing artists are engaged under an employment contract for white-collar workers unless the contrary is proven. The record covers art. 3 but does not mention this. It does not concern construction.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add it or list it as not covered.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbf3ecfa50fbea22b71ef998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1764289d15457280d71c2d61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b73cf61f936f7c85e56da364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6046419608ca4a7175ee8239",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be80bf939ec0633bff4ee6ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a08cf6df33510f06aa11d66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fddd9f5fc0dcdf94d5123ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 25b18636b17fd0faf6ea5077a192d45f03f72695",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 25b18636b17fd0faf6ea5077a192d45f03f72695",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.5
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "sourceSha256": "c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27-fr",
+      "sourceSha256": "4050e307e6ebfc96ad712caef5ef8ea208aec95a873ac4701c7b9310e06b1569"
+    },
+    {
+      "sourceId": "temporary-work-act-1987-recopy-2026-12",
+      "sourceSha256": "8775b53bc31cbf315cebf626a54907b56c1e0fdb762360ed701593c7cef72f61"
+    }
+  ]
+}
