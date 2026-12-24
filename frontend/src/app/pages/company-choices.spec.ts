@@ -52,6 +52,8 @@ const DEFAULTS: CompanyChoices = {
     equipmentRegister: null,
     accidentLog: null,
     installerNotices: null,
+    neighbourPhotos: null,
+    vehicleLetters: null,
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
@@ -137,6 +139,8 @@ describe('CompanyChoicesPage', () => {
       'Equipment inspections',
       'Accidents and first aid',
       'Installer notices',
+      'Street and neighbours before the work',
+      'Traffic fines of company vehicles',
       'Weather stops: is your work on the 1981 list?',
       'Limosa receipt seen',
       'Flemish subcontractors: statement and documents',
@@ -204,6 +208,7 @@ describe('CompanyChoicesPage', () => {
       'payShiftHours',
       'payOwnTools',
       'privacyLog',
+      'neighbourInteriors',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -239,6 +244,7 @@ describe('CompanyChoicesPage', () => {
       'Hours in shifts, at night or with the tide',
       'Whether the worker uses their own tools',
       'Yes, keep the log',
+      'Also allow photos inside a neighbour’s home, when the neighbour agrees',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -254,6 +260,8 @@ describe('CompanyChoicesPage', () => {
     radio('equipmentRegister', 'true').click();
     radio('accidentLog', 'true').click();
     radio('installerNotices', 'true').click();
+    radio('neighbourPhotos', 'true').click();
+    radio('vehicleLetters', 'true').click();
     for (const name of [
       'workerTimeOff',
       'workerSignature',
@@ -315,6 +323,12 @@ describe('CompanyChoicesPage', () => {
       accidentYears: 10,
       installerNotices: true,
       installerNoticeYears: 5,
+      neighbourPhotos: true,
+      neighbourPhotoYears: 5,
+      neighbourInteriors: false,
+      vehicleLetters: true,
+      vehicleLetterDays: 90,
+      vehicleLetterYears: 3,
       weatherListActivity: null,
       limosaSeen: false,
       weatherAbsences: false,

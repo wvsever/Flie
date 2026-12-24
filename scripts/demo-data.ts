@@ -2861,6 +2861,46 @@ async function safetyPlanQuotation(taxCodeId: string): Promise<{
 }
 
 /**
+ * A quotation in draft for a public tender that closes in nine days (BC58, ADR 0126), so the
+ * Overview names it and the card shows that errors can no longer be reported in time. Invented
+ * authority and amounts; nothing is submitted or sent.
+ */
+async function publicTender(standard: string): Promise<number> {
+  const id = randomUUID();
+  const revisionId = randomUUID();
+  await api('admin', 'POST', '/quotations', {
+    id,
+    revisionId,
+    projectId: projectIds.school,
+    title: text.quotation.tenderTitle,
+  });
+  await api('admin', 'PUT', `/quotation-revisions/${revisionId}`, {
+    version: 1,
+    lines: [
+      {
+        id: randomUUID(),
+        kind: 'labour',
+        description: text.quotation.tiler,
+        quantityThousandths: 320_000,
+        unit: 'hour',
+        unitPriceCents: 4800,
+        unitCostCents: 3300,
+        taxCodeId: standard,
+      },
+    ],
+  });
+  await api('admin', 'PUT', `/quotations/${id}/tender`, {
+    version: 0,
+    authority: text.quotation.tenderAuthority,
+    reference: 'SYNTH-TENDER-01',
+    procedure: 'open',
+    closesOn: addDays(today, 9),
+    estimateCents: 12_000_000,
+  });
+  return (await api<{ tenders: unknown[] }>('admin', 'GET', '/tenders')).tenders.length;
+}
+
+/**
  * A lending note (BC26, ADR 0047 amendment of 6 December 2026): the office recorded that one of
  * the Leuven crew is lent to the school's main contractor, by an invented company number, with
  * an invented permission reference, for this week and the next. The Plan page reads the question
@@ -2941,6 +2981,10 @@ async function companyChoices(): Promise<{
     workerEnergyPhoto: true,
     // The installer's monthly and quarterly notices; also on here only (ADR 0122).
     installerNotices: true,
+    // On in the demo only (ADR 0127).
+    neighbourPhotos: true,
+    // On in the demo only (ADR 0128).
+    vehicleLetters: true,
     weatherListActivity: 'yes',
     // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
     limosaSeen: true,
@@ -4087,6 +4131,78 @@ async function accidentLog(): Promise<number> {
 }
 
 /**
+ * A request to name who drove the first van (BC60, ADR 0128), still to answer, and an answered
+ * parking letter. Invented; the kind of offence, the place and an amount are never recorded.
+ */
+async function vehicleLetters(vehicleId: string): Promise<number> {
+  const common = { vehicleId, holder: 'company', notifiedOn: null, workerId: null, closedOn: null };
+  const letters = [
+    {
+      ...common,
+      factsOn: addDays(today, -14),
+      factsAt: '07:45',
+      sender: 'federal',
+      sentOn: addDays(today, -6),
+      receivedOn: addDays(today, -3),
+      reference: 'SYNTH-2026-0060',
+      outcome: 'open',
+      answeredOn: null,
+    },
+    {
+      ...common,
+      factsOn: addDays(today, -40),
+      factsAt: '11:10',
+      sender: 'parking-charge',
+      sentOn: addDays(today, -30),
+      receivedOn: addDays(today, -27),
+      reference: 'SYNTH-2026-0061',
+      outcome: 'passed-on',
+      answeredOn: addDays(today, -25),
+    },
+  ];
+  for (const letter of letters)
+    await api('admin', 'POST', '/vehicle-letters', { id: randomUUID(), ...letter });
+  return (await api<{ letters: unknown[] }>('admin', 'GET', '/vehicle-letters')).letters.length;
+}
+
+/**
+ * The street and the house next to Mechelen, looked at before the work (BC54, ADR 0127), and a
+ * scaffold on the neighbour's land whose notice is not sent yet. No photos, as the public demo
+ * has no storage. All invented.
+ */
+async function siteCondition(): Promise<{ places: number; notices: number }> {
+  const site = `/worksites/${siteIds.mechelen}`;
+  const roundId = randomUUID();
+  await api('admin', 'POST', `${site}/condition-rounds`, {
+    id: roundId,
+    kind: 'before',
+    takenOn: addDays(today, -20),
+    remarks: text.condition.remarks,
+  });
+  for (const place of text.condition.places)
+    await api('admin', 'POST', `/condition-rounds/${roundId}/places`, {
+      id: randomUUID(),
+      ...place,
+      interior: false,
+    });
+  await api('admin', 'POST', `${site}/access-notices`, {
+    id: randomUUID(),
+    address: text.condition.address,
+    purpose: text.condition.purpose,
+    fromOn: addDays(today, 21),
+    untilOn: addDays(today, 32),
+    area: text.condition.area,
+    protection: text.condition.protection,
+  });
+  const read = await api<{ rounds: { places: unknown[] }[]; access: unknown[] }>(
+    'admin',
+    'GET',
+    `${site}/condition`,
+  );
+  return { places: read.rounds[0]?.places.length ?? 0, notices: read.access.length };
+}
+
+/**
  * The register of equipment inspections (BC37, ADR 0111): Mechelen's hoist, inspected with remarks
  * and due again later, and a forklift whose report named a day that has passed. All invented.
  */
@@ -5081,6 +5197,13 @@ const DATE_COLUMNS = new Set([
   'first_date',
   'last_date',
   'day_date',
+  // The days of a public tender (BC58).
+  'closes_on',
+  'price_question_on',
+  'price_answered_on',
+  'refused_on',
+  'reasons_asked_on',
+  'reasons_sent_on',
   'effective_from',
   'evaluation_date',
   // Low-emission zones (BC21): when a rule's source was read, and a kept plan's day.
@@ -5176,6 +5299,18 @@ const DATE_COLUMNS = new Set([
   'installed_on',
   'in_service_on',
   'sent_on',
+  // Street photos, access notices and vehicle fine letters (BC54, BC60).
+  'answered_on',
+  'closed_on',
+  'facts_on',
+  'from_on',
+  'invited_on',
+  'link_ended_on',
+  'restored_on',
+  'sent_on',
+  'signed_on',
+  'taken_on',
+  'until_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -5198,6 +5333,7 @@ const CLOCK_TIMES = new Set([
   'absence_request_days.starts_at',
   'absence_request_days.ends_at',
   'accident_log.happened_at',
+  'vehicle_letters.facts_at',
 ]);
 const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const STATEMENT_BYTES = 90_000; // D1 allows 100 KB per statement.
@@ -5242,7 +5378,8 @@ async function writeSnapshot(file: string): Promise<string> {
       (table === 'work_order_photos' ||
         table === 'shared_photos' ||
         table === 'snag_photos' ||
-        table === 'ground_finding_photos') &&
+        table === 'ground_finding_photos' ||
+        table === 'condition_photos') &&
       records.length > 0
     ) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
@@ -5401,6 +5538,7 @@ async function main(): Promise<void> {
     const lent = await lendingNote();
     const quoted = await quotation();
     const planned = await safetyPlanQuotation(quoted.codes.standard);
+    const tendered = await publicTender(quoted.codes.standard);
     const withholding = await withholdingChecks();
     const paid = await counterpartyPayments();
     const received = await supplierInvoices();
@@ -5435,6 +5573,8 @@ async function main(): Promise<void> {
     const accidents = await accidentLog();
     const maintained = await appliances();
     const energyKept = await energyEvidence();
+    const condition = await siteCondition();
+    const letters = await vehicleLetters(papers.van1.vehicleId);
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -5798,11 +5938,17 @@ async function main(): Promise<void> {
         coordinationGapShown,
       ],
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
+      ['a quotation for a public tender that is still open', tendered === 1],
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['two appliances in service, one with an unknown leak check', maintained === 2],
       ['energy evidence of the flats, linked to a delivery', energyKept],
       ['two hazardous products in Mechelen, one with diisocyanates', products === 2],
       ['two waste removals in Mechelen, one without its receipt', receiptsMissing === 1],
+      ['a letter about a van to answer, and one answered', letters === 2],
+      [
+        'two places next to Mechelen looked at before the work, and one access notice to send',
+        condition.places === 2 && condition.notices === 1,
+      ],
       ['an accident to declare and one with first aid only', accidents === 2],
       ['a part-time shift announced late', partTimeLate],
       ['one day of team work and one of separate tasks confirmed', teamDays === 2],

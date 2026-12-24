@@ -264,6 +264,30 @@ const SECTIONS: readonly {
           FROM ground_finding_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
+    // Rounds of photos of the street and the neighbours the person recorded (BC54, ADR 0127). They
+    // stay with the site when the person is erased, under the label.
+    name: 'conditionRounds',
+    by: 'user',
+    sql: `SELECT r.id, s.label AS worksite, r.kind, r.taken_on AS takenOn, r.remarks,
+            r.recorded_at AS recordedAt
+          FROM condition_rounds r JOIN worksites s ON s.id = r.worksite_id
+          WHERE r.recorded_by = ?1 ORDER BY r.recorded_at`,
+  },
+  {
+    name: 'conditionPlaces',
+    by: 'user',
+    sql: `SELECT id, round_id AS roundId, place, remark, interior, recorded_at AS recordedAt
+          FROM condition_places WHERE recorded_by = ?1 ORDER BY recorded_at`,
+  },
+  {
+    name: 'conditionPhotos',
+    by: 'user',
+    sql: `SELECT id, place_id AS placeId, content_type AS contentType, size_bytes AS sizeBytes, sha256,
+            state, taken_at AS takenAt, created_at AS createdAt,
+            '/api/v1/condition-places/' || place_id || '/photos/' || id AS download
+          FROM condition_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
+  },
+  {
     // Materials the person booked or reversed on work orders (E1, ADR 0026).
     name: 'materials',
     by: 'user',
@@ -575,6 +599,17 @@ const SECTIONS: readonly {
     sql: `SELECT id, appliance_id AS applianceId, done_on AS doneOn, kind,
             worker_number AS workerNumber, reason, findings, created_at AS recordedAt
           FROM appliance_visits WHERE worker_id = ?1 ORDER BY done_on, id`,
+  },
+  {
+    // Letters about a vehicle's fine that name them (BC60, ADR 0128), also while that is off.
+    name: 'vehicleLetters',
+    by: 'worker',
+    sql: `SELECT l.id, v.label AS vehicle, l.facts_on AS factsOn, l.facts_at AS factsAt, l.sender,
+            l.holder, l.sent_on AS sentOn, l.received_on AS receivedOn,
+            l.notified_on AS notifiedOn, l.reference, l.outcome, l.answered_on AS answeredOn,
+            l.closed_on AS closedOn, l.created_at AS recordedAt
+          FROM vehicle_letters l JOIN vehicles v ON v.id = l.vehicle_id
+          WHERE l.worker_id = ?1 ORDER BY l.facts_on, l.facts_at`,
   },
   {
     // Whether the company marked them a PC 124 blue-collar worker, and when they entered the
@@ -941,6 +976,14 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         )
         .bind(w),
       this.db.prepare('DELETE FROM accident_log WHERE worker_id = ?1').bind(w),
+      // Letters about a vehicle's fine (BC60, ADR 0128): the link to them ends for good, and the
+      // letter no longer shows whom the vehicle was assigned to.
+      this.db
+        .prepare(
+          `UPDATE vehicle_letters SET worker_id = NULL, link_ended_on = date(?2),
+             version = version + 1, updated_at = ?2 WHERE worker_id = ?1`,
+        )
+        .bind(w, at),
       this.db.prepare('DELETE FROM worker_safety_profiles WHERE worker_id = ?1').bind(w),
       // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
       // reference stay as the company's own record until their retention period ends.

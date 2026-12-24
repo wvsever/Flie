@@ -48,7 +48,9 @@ const asBody = (raw: unknown): Body =>
   typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Body) : {};
 
 /** The stored choices, or every default; for the server's own advice and rules. */
-export async function currentChoices(store: CompanyChoicesStore): Promise<CompanyChoicesView> {
+export async function currentChoices(
+  store: Pick<CompanyChoicesStore, 'get'>,
+): Promise<CompanyChoicesView> {
   return (await store.get()) ?? DEFAULT_COMPANY_CHOICES;
 }
 
@@ -81,6 +83,12 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   equipmentRegister: view.equipmentRegister,
   accidentLog: view.accidentLog,
   accidentYears: view.accidentYears,
+  neighbourPhotos: view.neighbourPhotos,
+  neighbourPhotoYears: view.neighbourPhotoYears,
+  neighbourInteriors: view.neighbourInteriors,
+  vehicleLetters: view.vehicleLetters,
+  vehicleLetterDays: view.vehicleLetterDays,
+  vehicleLetterYears: view.vehicleLetterYears,
   weatherListActivity: view.weatherListActivity,
   limosaSeen: view.limosaSeen,
   weatherAbsences: view.weatherAbsences,

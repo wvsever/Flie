@@ -76,6 +76,12 @@ async function fixture(): Promise<void> {
       "INSERT INTO appliance_visits (id, appliance_id, done_on, kind, worker_id, created_at) VALUES (?, '6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c91', '2026-06-02', 'full-service', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
     env.DB.prepare(
+      "INSERT INTO vehicles (id, label, odometer_unit, created_at, updated_at) VALUES ('60606060-1111-4222-8333-444455556666', 'Van 60 (demo)', 'km', ?, ?)",
+    ).bind(at, at),
+    env.DB.prepare(
+      "INSERT INTO vehicle_letters (id, vehicle_id, facts_on, sender, holder, worker_id, outcome, created_at, updated_at) VALUES ('60606060-2222-4222-8333-444455556666', '60606060-1111-4222-8333-444455556666', '2026-06-02', 'federal', 'company', ?, 'open', ?, ?)",
+    ).bind(ROBIN, at, at),
+    env.DB.prepare(
       "INSERT INTO working_time_arrangements (id, kind, worker_id, starts_on, created_at) VALUES (?, 'overtime-agreement', ?, '2026-01-01', ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
     env.DB.prepare(
@@ -269,6 +275,23 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO asbestos_finding_outcomes (finding_id, restart_on, restart_by, version, updated_by, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000f001', '2026-06-02', 'Site management (demo)', 1, ?, ?)",
     ).bind(DEMO.employee, at),
+    // A round of photos of the street Robin recorded (BC54, ADR 0127).
+    env.DB.prepare(
+      "INSERT INTO condition_rounds (id, worksite_id, kind, taken_on, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'before', '2026-06-01', ?, ?, ?)",
+    ).bind(HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO condition_places (id, round_id, place, interior, recorded_by, recorded_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c002', 'd0e1f2a3-0000-4000-8000-00000000c001', 'Number 14 (demo)', 0, ?, ?)",
+    ).bind(DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO condition_photos (id, place_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000c002', ?, ?, 'image/jpeg', 10, ?, 'stored', ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      DEMO.employee,
+      `photos/${crypto.randomUUID()}`,
+      'c'.repeat(64),
+      at,
+      at,
+    ),
     // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason, after an
     // earlier rejection Robin corrected (ADR 0037 amendment).
     env.DB.prepare(
@@ -380,6 +403,9 @@ describe('personal data export', () => {
         'asbestosAnswers',
         'asbestosOutcomes',
         'groundFindingPhotos',
+        'conditionRounds',
+        'conditionPlaces',
+        'conditionPhotos',
         'timeAdjustments',
         'timeEvents',
         'timesheetApprovals',
@@ -394,6 +420,7 @@ describe('personal data export', () => {
         'teamWork',
         'teamWorkConfirmed',
         'vehicleAssignments',
+        'vehicleLetters',
         'trips',
         'tripCorrections',
         'expenseReceipts',

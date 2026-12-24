@@ -108,3 +108,6 @@
 | [EV-251c55e9-cf7c-4ed9-85a7-2158d691bb55](evidence/ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55.md#ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55) | The two safety-plan papers with a quotation (BC59) |
 | [EV-4b9310f0-69f1-470c-ad70-da33b461c6a6](evidence/ev-4b9310f0-69f1-470c-ad70-da33b461c6a6.md#ev-4b9310f0-69f1-470c-ad70-da33b461c6a6) | Fire permission in a customer's business (BC61) |
 | [EV-7d8e443e-c9a9-4398-b8c4-7b393e769a05](evidence/ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05.md#ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05) | Installed equipment and the installer's notices (BC56) |
+| [EV-da502441-a1f2-4d35-a3fc-49b8545aeb34](evidence/ev-da502441-a1f2-4d35-a3fc-49b8545aeb34.md#ev-da502441-a1f2-4d35-a3fc-49b8545aeb34) | Letters about traffic fines on company vehicles (BC60) |
+| [EV-85494e08-c2fe-423b-bbd7-9f910f6c8f58](evidence/ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58.md#ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58) | Photos of the street and the neighbours, and access notices (BC54) |
+| [EV-60ef5106-e5b7-459d-b1ad-7aec2fec9c39](evidence/ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39.md#ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39) | Dates of a public tender on its quotation (BC58) |

@@ -1562,6 +1562,428 @@ export const pagesFr: PageMessages = {
   'claimStatement.signature': 'Nom et signature de l’entrepreneur :',
   'claimStatement.source':
     'Arrêté royal du 14 janvier 2013, art. 95, § 1er ; aucun spécialiste n’a vérifié ceci. L’autorité vérifie l’état et peut le corriger. Vos documents du marché peuvent demander une autre forme.',
+  'tender.title': 'Marché public : la soumission',
+  'tender.intro':
+    'Pour un devis que vous remettez à une autorité publique. Recopiez les jours de l’invitation et des lettres, et Flie calcule le dernier jour pour chaque étape. Flie ne dépose aucune offre, n’envoie rien et ne dit d’aucun prix qu’il est normal.',
+  'tender.mark': 'C’est une offre pour un marché public',
+  'tender.save': 'Enregistrer la soumission',
+  'tender.saved': 'Soumission enregistrée.',
+  'tender.unmark': 'Pas un marché public',
+  'tender.unmarked': 'Les jours de la soumission sont supprimés. Le devis reste.',
+  'tender.confirmUnmark': 'Supprimer les jours de la soumission de ce devis ?',
+  'tender.stale':
+    'Un autre administrateur a modifié cette soumission. Sa version est affichée ; saisissez à nouveau votre changement.',
+  'tender.badValue': 'Vérifiez les montants et les nombres de jours.',
+  'tender.badOrder':
+    'Une réponse ne peut pas précéder la lettre à laquelle elle répond. Vérifiez les jours.',
+  'tender.noDates': 'Indiquez le dernier jour pour remettre l’offre pour voir les dates.',
+  'tender.field.authority': 'Autorité',
+  'tender.field.reference': 'Sa référence (facultatif)',
+  'tender.field.procedure': 'Procédure',
+  'tender.field.closesOn': 'Dernier jour pour remettre l’offre',
+  'tender.field.estimateCents': 'Valeur estimée hors TVA (€)',
+  'tender.field.bindingDays': 'Jours pendant lesquels votre prix vous engage',
+  'tender.field.priceCheck':
+    'Les documents appliquent-ils l’article 36 sur les questions de prix ?',
+  'tender.field.priceQuestionOn': 'Date de la lettre qui interroge un prix',
+  'tender.field.priceAnswerDays': 'Jours que cette lettre vous donne',
+  'tender.field.priceAnsweredOn': 'Répondu le',
+  'tender.field.refusedOn': 'Date de la lettre disant que vous n’êtes pas choisi',
+  'tender.field.awardCents': 'Montant attribué hors TVA (€)',
+  'tender.field.reasonsAskedOn': 'Motifs demandés le',
+  'tender.field.reasonsSentOn': 'Date de la lettre avec les motifs',
+  'tender.procedure.open': 'Procédure ouverte',
+  'tender.procedure.restricted': 'Procédure restreinte',
+  'tender.procedure.competitive-negotiated': 'Procédure concurrentielle avec négociation',
+  'tender.procedure.simplified-negotiated': 'Procédure négociée directe avec publication préalable',
+  'tender.procedure.negotiated-without-notice': 'Procédure négociée sans publication préalable',
+  'tender.procedure.unknown': 'Inconnue',
+  'tender.priceCheck.unknown': 'Inconnu',
+  'tender.priceCheck.yes': 'Oui',
+  'tender.priceCheck.no': 'Non',
+  'tender.date.errors': 'Signalez les erreurs des documents au plus tard le',
+  'tender.date.bound': 'Votre prix vous engage au moins jusqu’au',
+  'tender.date.price': 'Répondez à la question de prix au plus tard le',
+  'tender.date.reasons': 'Demandez les motifs au plus tard le',
+  'tender.date.suspension': 'Demandez la suspension au juge au plus tard le',
+  'tender.source.errors':
+    'Arrêté royal du 18 avril 2017, art. 81. Signalez une erreur dès que vous la trouvez.',
+  'tender.source.bound':
+    'Arrêté royal du 18 avril 2017, art. 58. Le délai peut s’arrêter un temps pendant l’attente avant la conclusion du marché.',
+  'tender.source.price':
+    'Arrêté royal du 18 avril 2017, art. 36, § 2, compté à partir de la date de la lettre. Vous devez pouvoir prouver l’envoi de votre réponse.',
+  'tender.source.reasons':
+    'Loi du 17 juin 2013, art. 29/1, § 1er, compté à partir du jour où l’autorité a envoyé sa lettre.',
+  'tender.source.suspension':
+    'Loi du 17 juin 2013, art. 23, compté à partir de la dernière lettre envoyée, une fois les motifs donnés.',
+  'tender.other.workingDay':
+    'Ce jour n’est pas ouvrable ; le dernier jour ouvrable avant lui est le {date}.',
+  'tender.other.short': 'Dans certains cas (art. 18) le délai est de dix jours : {date}.',
+  'tender.missing.procedure-unknown': 'inconnu ; choisissez la procédure.',
+  'tender.missing.negotiated': 'pas de date légale pour cette procédure ; lisez les documents.',
+  'tender.missing.documents':
+    'pas de date légale pour cette procédure et cette valeur, sauf si les documents appliquent l’article 36. Répondez dans les jours de la lettre.',
+  'tender.missing.estimate-unknown': 'inconnu ; indiquez la valeur estimée.',
+  'tender.missing.award-unknown': 'inconnu ; indiquez le montant attribué.',
+  'tender.missing.amounts-unknown':
+    'inconnu ; les montants légaux de cette année ne sont pas dans Flie.',
+  'tender.missing.low-value': 'pas de date légale, car l’estimation est inférieure à 30.000 €.',
+  'tender.missing.comes-with-letter':
+    'rien à demander. Au-dessus de 140.000 €, l’autorité envoie elle-même ses motifs.',
+  'tender.missing.no-reasons': 'le délai commence quand l’autorité a donné ses motifs.',
+  'tender.contest':
+    'Voulez-vous contester la décision ? Appelez un avocat maintenant. Les délais sont courts et Flie ne connaît pas votre dossier.',
+  'tender.before': 'Avant de remettre l’offre',
+  'tender.before.recognition':
+    'Agréation : {own}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
+  'tender.before.recognitionClass':
+    'Agréation : {own}. Une estimation de cette taille demande la classe {class}. Des travaux de plus de 75.000 € pour une catégorie, ou de 50.000 € pour une sous-catégorie, en demandent une.',
+  'tender.before.noRecognition': 'aucune enregistrée pour ce jour',
+  'tender.before.debts':
+    'Sous-traitants que vous citez : regardez leur dernier contrôle des dettes.',
+  'tender.before.debtsLink': 'Ouvrir les contrôles des dettes',
+  'tender.before.safety':
+    'Plan de sécurité et de santé : regardez si les documents demandent des pièces avec votre prix.',
+  'tender.counting':
+    'Le jour de la lettre ne compte pas. Un dernier jour qui tombe un samedi, un dimanche ou un jour férié passe au jour ouvrable suivant ; un jour compté à rebours ne bouge pas. Aucun spécialiste n’a vérifié ces dates.',
+  'tender.letters': 'Lettres à imprimer',
+  'tender.letter.errors': 'Erreurs dans les documents du marché',
+  'tender.letter.price': 'Justification des prix',
+  'tender.letter.reasons': 'Demande des motifs',
+  'tender.letter.to': 'À : {authority}',
+  'tender.letter.reference': 'Votre référence : {reference}',
+  'tender.letter.notKept':
+    'Ce que vous écrivez ici sert seulement à l’impression. Flie ne le garde pas.',
+  'tender.letter.print': 'Imprimer cette lettre',
+  'tender.letter.sign': 'Nom et signature :',
+  'tender.opening.errors':
+    'Dans les documents du marché dont les offres sont attendues pour le {date}, nous avons trouvé les erreurs ou omissions ci-dessous. Elles rendent impossible le calcul d’un prix ou la comparaison des offres (arrêté royal du 18 avril 2017, art. 81).',
+  'tender.opening.price':
+    'Par votre lettre du {date}, vous nous avez interrogés sur nos prix. Voici notre justification (arrêté royal du 18 avril 2017, art. 36, § 2).',
+  'tender.opening.reasons':
+    'Par votre lettre du {date}, vous nous avez dit que notre offre n’était pas choisie. Nous vous demandons la décision motivée ou, si notre offre a été écartée, les motifs de cette décision (loi du 17 juin 2013, art. 29/1, § 1er). La loi vous donne quinze jours à partir de la réception de cette demande.',
+  'tender.price.choose': 'Postes sur lesquels l’autorité pose des questions',
+  'tender.price.noLines': 'Cette version n’a pas de postes enregistrés.',
+  'tender.price.showCost': 'Montrer le coût et la marge par unité',
+  'tender.price.reveals': 'Cette feuille montre à l’autorité votre propre coût et votre marge.',
+  'tender.part.errors': 'Erreurs ou omissions',
+  'tender.part.process': '1. Économie du procédé de construction',
+  'tender.part.solutions': '2. Solutions techniques ou conditions exceptionnellement favorables',
+  'tender.part.originality': '3. Originalité des travaux',
+  'tender.part.aid': '4. Aide publique reçue',
+  'tender.part.duties':
+    'Obligations sociales, de droit du travail et environnementales, avec le bien-être, les salaires et la sécurité sociale',
+  'tender.reminder.title': 'Marchés publics',
+  'tender.reminder.errors': 'signalez les erreurs des documents au plus tard le {date}',
+  'tender.reminder.closes': 'dernier jour pour remettre l’offre : {date}',
+  'tender.reminder.price': 'répondez à la question de prix au plus tard le {date}',
+  'tender.reminder.reasons': 'demandez les motifs au plus tard le {date}',
+  'tender.reminder.suspension': 'dernier jour pour demander la suspension : {date}',
+  'tender.takenOver':
+    'L’autorité, la référence et l’estimation viennent de la soumission sur le devis de ce projet. Vérifiez-les.',
+  'choices.neighbours.title': 'Rue et voisins avant les travaux',
+  'choices.neighbours.question':
+    'L’entreprise consigne-t-elle dans Flie l’état de la rue et des voisins, avec des photos ?',
+  'choices.neighbours.off': 'Non : nous gardons ces photos ailleurs, ou n’en prenons pas',
+  'choices.neighbours.on':
+    'Oui : les administrateurs et le responsable du chantier font des rondes de photos',
+  'choices.neighbours.note':
+    'La photo d’une habitation liée à une adresse peut être une donnée personnelle de ses habitants. Seuls les administrateurs et le responsable du chantier voient les photos ; les ouvriers non. Flie imprime une note à remettre aux voisins. Demandez à votre conseiller ce que la loi sur la vie privée exige avant d’activer ce choix. Le désactiver masque les photos et ne supprime rien.',
+  'choices.neighbours.neighbourPhotoYears': 'Années de conservation des photos d’un chantier',
+  'choices.neighbours.neighbourPhotoYearsHint':
+    'De 1 à 30, à compter de la fin de l’année de la dernière ronde du chantier. Ensuite elles sont supprimées la nuit, même si ce choix est désactivé.',
+  'choices.neighbours.neighbourInteriors':
+    'Autoriser aussi des photos à l’intérieur de l’habitation d’un voisin, avec son accord',
+  'choices.neighbours.law':
+    'Aucun texte lu n’y oblige un entrepreneur à côté de voisins particuliers, et aucun ne donne un nombre d’années. Pour les travaux de voirie, certaines règles présument que la rue était en bon état faute de constat antérieur.',
+  'choices.neighbours.who':
+    'Votre conseiller en protection des données pour la base légale et la durée, et votre assureur pour ce qu’il veut voir.',
+  'siteCondition.title': 'Rue et voisins',
+  'siteCondition.back': 'Retour au chantier',
+  'siteCondition.open': 'Ouvrir les photos',
+  'siteCondition.none': 'Pas encore de photos de la rue et des voisins.',
+  'siteCondition.lastBefore': 'Avant les travaux, {date} : {count} photo(s).',
+  'siteCondition.lastAfter': 'Après les travaux, {date} : {count} photo(s).',
+  'siteCondition.offline':
+    'Pas de connexion. Ce que vous consignez attend sur ce téléphone et sera envoyé une fois en ligne.',
+  'siteCondition.rejected': 'Non consigné : {reason}',
+  'siteCondition.off': 'L’entreprise ne consigne pas ceci dans Flie.',
+  'siteCondition.openSettings': 'Ouvrir les choix de l’entreprise',
+  'siteCondition.whyTitle': 'À quoi cela sert',
+  'siteCondition.why':
+    'Des photos prises avant les travaux montrent plus tard ce qui était déjà fissuré ou usé. À côté de voisins particuliers, aucun texte lu ne les demande : c’est votre propre preuve. Flie ne dit jamais qui a causé un dégât.',
+  'siteCondition.road.flanders':
+    'Travaux d’infrastructure à Gand : le client ou l’entreprise d’utilité publique peut faire dresser un état des lieux avant le début, avec des photos datées. Invitez la ville au moins une semaine à l’avance. Sans constat accepté par tous, le lieu est présumé avoir été en bon état (règlement communal de 2021, art. 27). Les autres villes n’ont pas été lues.',
+  'siteCondition.road.brussels':
+    'Travaux sur la voie publique à Bruxelles : celui qui introduit l’avis de démarrage place d’abord des photos des dégâts existants dans le système de l’administration. Sans elles, le lieu est présumé en bon état (ordonnance du 3 mai 2018, art. 90). Des photos dans Flie ne suffisent pas : téléchargez-les ici et déposez-les là-bas.',
+  'siteCondition.road.wallonia':
+    'Travaux sur la voie publique en Wallonie : le lieu est présumé correspondre à l’état général du site. Ce n’est que si une partie le conteste qu’un état des lieux commun est dressé, au plus tard sept jours avant le début des travaux, sauf accord des parties (décret du 30 avril 2009, art. 31).',
+  'siteCondition.jointBy':
+    'Si l’état est contesté : constat commun au plus tard le {date}, compté depuis le premier jour planifié, le {start}.',
+  'siteCondition.keep':
+    'Les photos de ce chantier restent jusqu’à {years} an(s) après la fin de l’année de la dernière ronde. Vous pouvez retirer une photo à tout moment.',
+  'siteCondition.invitation': 'Invitation à une visite',
+  'siteCondition.privacyNote': 'Note sur la vie privée pour les voisins',
+  'siteCondition.before': 'Avant les travaux',
+  'siteCondition.after': 'Après les travaux',
+  'siteCondition.takenBy': 'Consigné par {name}',
+  'siteCondition.waiting': 'en attente d’envoi',
+  'siteCondition.interior': 'à l’intérieur',
+  'siteCondition.interiorAsk': 'À l’intérieur de l’habitation d’un voisin, avec son accord',
+  'siteCondition.photoAlt': 'Photo de {place}',
+  'siteCondition.removePhoto': 'Retirer la photo {n} de {place}',
+  'siteCondition.removePlace': 'Retirer {place} avec ses photos',
+  'siteCondition.newPlace': 'Ajouter un endroit',
+  'siteCondition.place': 'Endroit',
+  'siteCondition.placeHint': 'Par exemple : numéro 14, façade avant. Pas de noms de personnes.',
+  'siteCondition.remark': 'Ce que vous voyez',
+  'siteCondition.addPlace': 'Ajouter l’endroit',
+  'siteCondition.facts': 'Invitation, présence et signature',
+  'siteCondition.takenOn': 'Jour de la ronde',
+  'siteCondition.invitedOn': 'Autre partie invitée le',
+  'siteCondition.otherPresent': 'L’autre partie était-elle présente ?',
+  'siteCondition.yes': 'Oui',
+  'siteCondition.no': 'Non',
+  'siteCondition.signedOn': 'Exemplaire signé par les deux reçu le',
+  'siteCondition.remarks': 'Remarques',
+  'siteCondition.saved': 'Enregistré.',
+  'siteCondition.report': 'Rapport à imprimer et signer',
+  'siteCondition.download': 'Télécharger {count} photo(s)',
+  'siteCondition.fileName': 'photos',
+  'siteCondition.removeRound': 'Retirer cette ronde',
+  'siteCondition.confirmRemove': 'Retirer ceci avec les photos ? C’est irréversible.',
+  'siteCondition.newRound': 'Nouvelle ronde',
+  'siteCondition.kind': 'Quand',
+  'siteCondition.start': 'Commencer la ronde',
+  'siteCondition.sideBySide': 'Avant et après',
+  'siteCondition.sideBySideHint':
+    'La dernière ronde avant les travaux à côté de la dernière après, pour les endroits du même nom.',
+  'siteCondition.noPhoto': 'Pas de photo',
+  'siteCondition.error.switched-off': 'l’entreprise a désactivé ceci.',
+  'siteCondition.error.site-archived': 'le chantier est archivé.',
+  'siteCondition.error.too-many-photos':
+    'un endroit contient au plus cinq photos. Ajoutez un autre endroit.',
+  'siteCondition.error.too-many-records': 'le nombre maximum est atteint.',
+  'siteCondition.print': 'Imprimer',
+  'siteCondition.photosLoading': 'Chargement de {count} photo(s)…',
+  'siteCondition.visitOn': 'Jour de la visite',
+  'siteCondition.visitAt': 'Heure',
+  'siteCondition.takenAt': 'Prise le {at} (horloge du téléphone)',
+  'siteCondition.receivedAt': 'Reçue le {at}',
+  'siteCondition.reportNote':
+    'Ce rapport montre ce qui était visible ce jour-là. Il ne dit rien d’une cause ni d’une responsabilité.',
+  'siteCondition.signCompany': 'Date, nom et signature pour l’entreprise :',
+  'siteCondition.signOther':
+    'Date, nom et signature de l’autre partie, avec ses remarques éventuelles :',
+  'siteCondition.invite.body':
+    'Avant le début de nos travaux, nous souhaitons constater l’état de la rue et des bâtiments voisins du chantier, avec des photos. Nous passons le {date} à {time}.',
+  'siteCondition.invite.present':
+    'Vous pouvez être présent et ajouter vos remarques. Ce n’est pas obligatoire. Nous ne prenons des photos à l’intérieur de votre habitation qu’avec votre accord.',
+  'siteCondition.invite.contact': 'Questions : ………………………………………… (nom, téléphone ou e-mail)',
+  'siteCondition.privacy.what':
+    'Nous prenons des photos de la rue et de l’extérieur des bâtiments voisins de notre chantier, avec le numéro et la date. Nous n’en prenons pas à l’intérieur d’une habitation sans l’accord de ses habitants, et nous essayons de ne montrer ni personnes ni plaques d’immatriculation.',
+  'siteCondition.privacy.why':
+    'Pourquoi : pour pouvoir montrer plus tard quel était l’état avant nos travaux. Nous nous fondons sur notre intérêt légitime à disposer de cette preuve (RGPD, art. 6, 1, f).',
+  'siteCondition.privacy.who':
+    'Qui les voit : notre bureau et le responsable du chantier. Nous ne les montrons à d’autres qu’en cas de question sur un dégât, ou si une règle sur les travaux de voirie le demande.',
+  'siteCondition.privacy.years':
+    'Combien de temps : jusqu’à {years} an(s) après la fin de l’année où les dernières photos de ce chantier ont été prises.',
+  'siteCondition.privacy.rights':
+    'Vos droits : vous pouvez demander à voir les photos de votre habitation, vous y opposer ou en demander la suppression. Vous pouvez introduire une plainte auprès de l’Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles.',
+  'siteCondition.accessTitle': 'Accès par le terrain d’un voisin',
+  'siteCondition.accessHint':
+    'Un voisin doit tolérer l’accès nécessaire à des travaux de construction ou de réparation, après notification préalable, sauf motifs légitimes de refus ; le dommage est indemnisé (Code civil, art. 3.67, § 2). Ce droit est celui du propriétaire voisin : c’est donc votre client qui signe la notification. L’article ne fixe ni forme ni nombre de jours. Flie n’envoie rien.',
+  'siteCondition.accessNew': 'Nouvelle notification',
+  'siteCondition.accessNotice': 'Notification d’accès à votre terrain',
+  'siteCondition.confirmAccess': 'Retirer la notification pour {address} ?',
+  'siteCondition.change': 'Modifier',
+  'siteCondition.letterButton': 'Lettre',
+  'siteCondition.access.address': 'Adresse du voisin (sans nom)',
+  'siteCondition.access.purpose': 'Raison de l’accès',
+  'siteCondition.access.fromOn': 'Du',
+  'siteCondition.access.untilOn': 'Au',
+  'siteCondition.access.area': 'Partie du terrain utilisée',
+  'siteCondition.access.protection': 'Protection prévue',
+  'siteCondition.access.sentOn': 'Envoyée le',
+  'siteCondition.access.answer': 'Réponse',
+  'siteCondition.access.answeredOn': 'Réponse reçue le',
+  'siteCondition.access.restoredOn': 'Terrain remis en état le',
+  'siteCondition.access.none': 'Pas encore de réponse',
+  'siteCondition.access.agreed': 'Accord',
+  'siteCondition.access.refused': 'Refus',
+  'siteCondition.access.notSent': 'pas encore envoyée',
+  'siteCondition.access.sent': 'envoyée le {date}, pas encore de réponse',
+  'siteCondition.letter.from': 'De : ………………………………………… (propriétaire)',
+  'siteCondition.letter.owner': 'Adresse : …………………………………………',
+  'siteCondition.letter.to': 'Au propriétaire et à l’occupant de : {address}',
+  'siteCondition.letter.body':
+    'Je fais exécuter des travaux à l’adresse {address}. Pour ces travaux, un accès par votre terrain est nécessaire du {from} au {to}.',
+  'siteCondition.letter.purpose': 'Raison : {purpose}',
+  'siteCondition.letter.area': 'Partie de votre terrain utilisée : {area}',
+  'siteCondition.letter.protection': 'Protection : {protection}',
+  'siteCondition.letter.law':
+    'Je vous adresse cette notification préalable en vertu de l’article 3.67, § 2, du Code civil. L’accès se fait de la manière la moins dommageable pour vous. Si votre terrain subit un dommage, vous avez droit à une indemnisation. Si vous avez des motifs de refus, ou préférez un autre jour ou une autre manière, dites-le-moi.',
+  'siteCondition.letter.contractor': 'Les travaux sont exécutés par {company}.',
+  'siteCondition.letter.sign': 'Date, nom et signature du propriétaire qui notifie :',
+  'siteCondition.letter.answer':
+    'Réponse du voisin (accord, ou motifs de refus), date et signature :',
+  'startNotices.noPhotos':
+    'commence le {start} ; pas encore de photos de la rue et des voisins d’avant les travaux.',
+  'startNotices.accessToSend':
+    'commence le {start} ; une notification d’accès par le terrain d’un voisin n’est pas notée comme envoyée.',
+  'choices.letters.title': 'Amendes de circulation des véhicules de l’entreprise',
+  'choices.letters.question':
+    'L’entreprise consigne-t-elle dans Flie les lettres sur les amendes de ses véhicules, pour répondre à temps ?',
+  'choices.letters.off': 'Non : nous suivons ces lettres ailleurs',
+  'choices.letters.on':
+    'Oui : les administrateurs consignent chaque lettre et voient le dernier jour pour répondre',
+  'choices.letters.note':
+    'Une lettre qui nomme un travailleur porte sur une infraction présumée, que la loi sur la vie privée protège plus strictement. Seuls les administrateurs la voient, chaque lecture est journalisée, et Flie ne demande jamais l’infraction, la vitesse, le lieu ni le montant. Tenez une liste des personnes qui ont accès et faites-leur promettre le secret : la page en imprime une. Désactiver ce choix masque les lettres et ne supprime rien.',
+  'choices.letters.vehicleLetterDays':
+    'Jours pendant lesquels le nom d’un travailleur reste après la réponse',
+  'choices.letters.vehicleLetterDaysHint':
+    'De 30 à 365. Ensuite Flie retire le nom définitivement, même si ce choix est désactivé. Une lettre contestée le garde jusqu’à ce que vous la clôturiez.',
+  'choices.letters.vehicleLetterYears': 'Années de conservation d’une lettre après les faits',
+  'choices.letters.vehicleLetterYearsHint':
+    'De 1 à 3. Ensuite la lettre est supprimée, quel que soit son état.',
+  'choices.letters.law':
+    'Une entreprise doit nommer le conducteur, ou la personne responsable du véhicule, dans les 15 jours (loi sur la circulation routière, art. 67ter). Des données sur des infractions peuvent être conservées pour gérer ses propres litiges, avec une liste des personnes qui ont accès (RGPD, art. 10 ; loi du 30 juillet 2018, art. 10). Que cela couvre ces lettres est notre lecture. Aucun texte lu ne donne un nombre de jours ou d’années.',
+  'choices.letters.who':
+    'Votre conseiller en protection des données, pour la base légale et les durées.',
+  'choices.letters.link': 'Ouvrir les lettres',
+  'vehicleLetters.title': 'Amendes de circulation et lettres de stationnement',
+  'vehicleLetters.hint':
+    'De quel véhicule parle une lettre, qui l’avait ce jour-là, et le dernier jour pour répondre. Vous vérifiez qui conduisait et vous répondez ; Flie n’envoie rien.',
+  'vehicleLetters.off': 'L’entreprise ne consigne pas ces lettres dans Flie.',
+  'vehicleLetters.never':
+    'N’indiquez pas l’infraction, la vitesse, le lieu ni le montant, même dans la référence. Payer ne remplace pas la désignation du conducteur.',
+  'vehicleLetters.add': 'Nouvelle lettre',
+  'vehicleLetters.change': 'Modifier la lettre',
+  'vehicleLetters.vehicle': 'Véhicule',
+  'vehicleLetters.choose': 'Choisissez…',
+  'vehicleLetters.factsOn': 'Jour des faits',
+  'vehicleLetters.factsAt': 'Heure des faits',
+  'vehicleLetters.sender': 'Type de lettre',
+  'vehicleLetters.sender.federal': 'Amende routière fédérale',
+  'vehicleLetters.sender.wallonia': 'Amende administrative wallonne',
+  'vehicleLetters.sender.flemish-zone': 'Zone de basses émissions flamande',
+  'vehicleLetters.sender.brussels-zone': 'Zone de basses émissions bruxelloise',
+  'vehicleLetters.sender.flemish-municipal': 'Amende de vitesse d’une commune flamande',
+  'vehicleLetters.sender.municipal-parking': 'Amende communale de stationnement',
+  'vehicleLetters.sender.parking-charge': 'Redevance de stationnement',
+  'vehicleLetters.sender.other': 'Autre chose',
+  'vehicleLetters.holder': 'Plaque au nom de',
+  'vehicleLetters.holder.company': 'L’entreprise',
+  'vehicleLetters.holder.lessor': 'Une société de leasing',
+  'vehicleLetters.holder.own-name': 'Le propriétaire en personne (indépendant)',
+  'vehicleLetters.sentOn': 'Lettre envoyée le',
+  'vehicleLetters.receivedOn': 'Lettre reçue le',
+  'vehicleLetters.notifiedOn': 'Notifiée le, selon la lettre',
+  'vehicleLetters.reference': 'Référence de la lettre',
+  'vehicleLetters.worker': 'Personne que vous avez confirmée (facultatif)',
+  'vehicleLetters.workerHint':
+    'Le conducteur, ou la personne responsable du véhicule. Demandez d’abord : avoir le véhicule n’est pas le conduire.',
+  'vehicleLetters.nobody': 'Encore personne',
+  'vehicleLetters.outcome': 'Ce que vous avez fait',
+  'vehicleLetters.outcome.open': 'Pas encore répondu',
+  'vehicleLetters.outcome.driver-named': 'Conducteur désigné',
+  'vehicleLetters.outcome.responsible-named': 'Responsable désigné',
+  'vehicleLetters.outcome.passed-on': 'Transmise ou réglée',
+  'vehicleLetters.outcome.contested': 'Contestée',
+  'vehicleLetters.answeredOn': 'Répondu le',
+  'vehicleLetters.closedOn': 'Contestation clôturée le',
+  'vehicleLetters.save': 'Enregistrer la lettre',
+  'vehicleLetters.saved': 'Enregistré.',
+  'vehicleLetters.removed': 'Supprimé.',
+  'vehicleLetters.list': 'Lettres',
+  'vehicleLetters.kept':
+    'Le nom d’un travailleur disparaît {days} jours après la réponse ; la lettre disparaît {years} an(s) après les faits.',
+  'vehicleLetters.none': 'Aucune lettre.',
+  'vehicleLetters.edit': 'Modifier',
+  'vehicleLetters.remove': 'Supprimer',
+  'vehicleLetters.confirmRemove': 'Supprimer la lettre sur {name} ?',
+  'vehicleLetters.assignedTo': 'Attribué ce jour-là à : {names}',
+  'vehicleLetters.tripBy': 'Trajet enregistré ce jour-là par : {names}',
+  'vehicleLetters.nobodyRecorded': 'Personne n’est enregistré pour ce véhicule ce jour-là.',
+  'vehicleLetters.confirmed': 'Vous avez confirmé : {name}',
+  'vehicleLetters.nameUntil': 'Le nom reste jusqu’au {date}.',
+  'vehicleLetters.linkEnded': 'Les noms ne sont plus conservés avec cette lettre.',
+  'vehicleLetters.answerBy': 'Répondez au plus tard le {date}',
+  'vehicleLetters.passed': 'Le dernier jour était le {date}. Répondez maintenant.',
+  'vehicleLetters.noDate': 'Pas de dernier jour connu',
+  'vehicleLetters.payBy':
+    'L’amende doit être payée au plus tard le {date}, même si vous introduisez une réclamation.',
+  'vehicleLetters.why.federal':
+    'Désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours à compter de l’envoi de la lettre (loi sur la circulation routière, art. 67ter). Le texte ne dit pas si ce jour compte : répondez un jour plus tôt par sécurité. Ne pas répondre peut coûter à une entreprise de 1 600 à 32 000 € (art. 29ter).',
+  'vehicleLetters.why.wallonia':
+    'Désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours de la réception de la lettre (décret wallon du 4 avril 2019, art. 38).',
+  'vehicleLetters.why.flemish-zone':
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification ; une entreprise désigne le conducteur (décret flamand du 27 novembre 2015, art. 8/1 et 10).',
+  'vehicleLetters.why.brussels-zone':
+    'Introduisez une réclamation écrite et motivée dans les 30 jours à compter du septième jour après l’envoi (Code bruxellois du 2 mai 2013, art. 3.2.23). Flie compte le septième jour lui-même : c’est la lecture prudente.',
+  'vehicleLetters.why.flemish-municipal':
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification (loi sur la circulation routière, art. 29quater). Cette amende vise une personne physique : une entreprise reçoit normalement d’abord la demande de désigner le conducteur.',
+  'vehicleLetters.why.municipal-parking':
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification. Nous l’avons lu dans un arrêt et dans le règlement d’une commune, pas dans la loi du 24 juin 2013 elle-même. Suivez la lettre si elle dit autre chose.',
+  'vehicleLetters.why.parking-charge':
+    'La commune ou sa société de stationnement fixe ce délai. Suivez le jour indiqué sur la lettre.',
+  'vehicleLetters.why.other': 'Suivez le jour indiqué sur la lettre.',
+  'vehicleLetters.why.own-name':
+    'La plaque est au nom d’une personne : une autre règle que pour une entreprise s’applique. Répondez tout de suite ; nous n’indiquons pas de dernier jour.',
+  'vehicleLetters.missing.sentOn':
+    'Indiquez le jour d’envoi de la lettre pour voir le dernier jour.',
+  'vehicleLetters.missing.receivedOn':
+    'Indiquez le jour de réception de la lettre pour voir le dernier jour.',
+  'vehicleLetters.missing.notifiedOn':
+    'Indiquez le jour de la notification pour voir le dernier jour.',
+  'vehicleLetters.lessor':
+    'La société de leasing reçoit la première lettre. Pour une lettre transmise, prenez le jour d’envoi de l’original. Si un conducteur habituel est enregistré pour le véhicule, c’est lui qui répond.',
+  'vehicleLetters.zoneLink':
+    'Données du véhicule et pass d’un jour pour les zones de basses émissions',
+  'vehicleLetters.justonweb':
+    'Désigner le conducteur en ligne : allez sur justonweb.be/fines, connectez-vous pour l’entreprise avec eID ou itsme, saisissez la référence de la lettre et désignez le conducteur. Faites-le pour chaque amende, même payée. Le conducteur reçoit alors une lettre séparée.',
+  'vehicleLetters.payingForWorker':
+    'Si l’entreprise paie l’amende d’un travailleur, une cotisation de sécurité sociale peut être due. Demandez à votre secrétariat social.',
+  'vehicleLetters.draft': 'Projet de réponse',
+  'vehicleLetters.draftAs': 'Vous désignez',
+  'vehicleLetters.draftDriver': 'le conducteur',
+  'vehicleLetters.draftResponsible': 'la personne responsable du véhicule',
+  'vehicleLetters.print': 'Imprimer',
+  'vehicleLetters.doc.to': 'À : …………………………………………',
+  'vehicleLetters.doc.reference': 'Votre lettre : {reference}',
+  'vehicleLetters.doc.vehicle': 'Véhicule : {vehicle}',
+  'vehicleLetters.doc.when': 'Jour et heure dans votre lettre : {when}',
+  'vehicleLetters.doc.driver':
+    'En réponse à votre demande, nous désignons la personne qui conduisait le véhicule à ce moment :',
+  'vehicleLetters.doc.responsible':
+    'Nous ne savons pas qui conduisait le véhicule à ce moment. Nous désignons la personne responsable du véhicule :',
+  'vehicleLetters.doc.name': 'Nom : {name}',
+  'vehicleLetters.doc.identity': 'Adresse et date de naissance : …………………………………………',
+  'vehicleLetters.doc.sign': 'Date, nom et signature pour l’entreprise :',
+  'vehicleLetters.access': 'Qui a accès à ces lettres',
+  'vehicleLetters.accessPaper': 'Document à imprimer et à signer',
+  'vehicleLetters.accessText':
+    'Administrateurs de {company} dans Flie au {date}. Ils n’utilisent ces lettres que pour répondre à l’autorité et gérer les propres litiges de l’entreprise, et les gardent secrètes (loi du 30 juillet 2018, art. 10, § 2).',
+  'vehicleLetters.accessSign': '{name}, administrateur, signature :',
+  'vehicleLetters.error.switched-off': 'L’entreprise a désactivé ceci.',
+  'vehicleLetters.error.stale-version':
+    'Quelqu’un ou le nettoyage nocturne a modifié cette lettre. Elle a été rechargée.',
+  'vehicleLetters.error.too-many-records': 'Le nombre maximal de lettres est atteint.',
+  'vehicleLetters.error.not-after-today': 'Un jour ne peut pas être dans le futur.',
+  'vehicleLetters.error.before-facts': 'Un jour ne peut pas précéder les faits.',
+  'vehicleLetters.error.before-sent':
+    'La lettre a été reçue avant son envoi. Vérifiez les deux jours.',
+  'vehicleLetters.error.before-answer':
+    'La contestation est clôturée avant la réponse. Vérifiez les deux jours.',
+  'vehicleLetters.error.past-period':
+    'Ces faits sont plus anciens que la durée de conservation choisie par l’entreprise.',
+  'vehicleLetters.error.link-ended':
+    'Les noms ne sont plus conservés avec cette lettre. Laissez la personne vide.',
+  'vehicleLetters.reminder': 'Lettres sur des amendes de véhicules à traiter :',
+  'vehicleLetters.reminderAnswer': '{vehicle} : répondre au plus tard le {date}',
+  'vehicleLetters.reminderPassed': '{vehicle} : le dernier jour était le {date}',
+  'vehicleLetters.reminderNoDate': '{vehicle} : pas de dernier jour connu, vérifiez la lettre',
+  'vehicleLetters.reminderPay': '{vehicle} : payer au plus tard le {date}',
   'publicContract.title': 'Marché public de travaux',
   'publicContract.intro':
     'Pour un marché avec une autorité publique : Flie calcule les délais de paiement et de réception à partir des jours que vous enregistrez. Il n’introduit aucune déclaration de créance, ne calcule aucun intérêt et ne dit rien des autres contrats.',

@@ -59,6 +59,7 @@ import {
 } from './safety';
 import { fail, ok, type Result } from './result';
 import type { SiteCoordinationStore } from './site-coordination';
+import type { ConditionStart, SiteConditionStore } from './site-condition';
 import type { SitePermitStore } from './site-permits';
 import { today } from './sites';
 import type { TimesheetDeps } from './timesheets';
@@ -78,6 +79,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly coordination: SiteCoordinationStore;
   readonly chain: ChainStore;
   readonly products: HazardousProductStore;
+  readonly condition: Pick<SiteConditionStore, 'startFacts'>;
 }
 
 /**
@@ -192,6 +194,8 @@ export interface ComingStart {
   /** The first day anyone is planned there in the draft; nobody was planned before it. */
   readonly firstOn: string;
   readonly permits: readonly SitePermit[];
+  /** Only while the company records the state of the street and neighbours (BC54, ADR 0127). */
+  readonly condition?: ConditionStart;
 }
 
 /** A planned site's coordination facts as the check reads them (BC23, ADR 0046 amendment). */
@@ -677,15 +681,18 @@ async function comingStarts(
   const started = new Set(await deps.planning.sitesPlannedBefore(ahead, first));
   const fresh = ahead.filter((id) => !started.has(id));
   if (fresh.length === 0) return [];
-  const [sites, permits] = await Promise.all([
+  const { neighbourPhotos } = await currentChoices(deps.choices);
+  const [sites, permits, conditions] = await Promise.all([
     deps.store.listWorksites(fresh),
     deps.permits.list(fresh),
+    neighbourPhotos ? deps.condition.startFacts(fresh) : null,
   ]);
   return sites
     .flatMap((site): ComingStart[] => {
       const own = permits.filter((permit) => permit.worksiteId === site.id);
       if (site.state !== 'active' || site.country !== HOME_COUNTRY) return [];
       if (site.region === null || own.length === 0) return [];
+      const condition = conditions?.get(site.id);
       return [
         {
           worksiteId: site.id,
@@ -693,6 +700,7 @@ async function comingStarts(
           region: site.region,
           firstOn: firstOn.get(site.id) ?? first,
           permits: own,
+          ...(condition === undefined ? {} : { condition }),
         },
       ];
     })

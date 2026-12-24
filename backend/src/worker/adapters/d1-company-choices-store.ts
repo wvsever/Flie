@@ -100,6 +100,8 @@ interface Row {
   weather_absences: number;
   weather_absences_changed_at: string | null;
   weather_absences_by: string | null;
+  stored_values: string;
+  stored_cards: string;
   version: number;
 }
 
@@ -122,11 +124,17 @@ const ROW_FLAGS = [
   'workerProductSheets',
   'wasteRegister',
   'installerNotices',
+  'neighbourPhotos',
+  'neighbourInteriors',
+  'vehicleLetters',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
   'privacyLogYears',
   'partTimeNoticeDays',
   'installerNoticeYears',
+  'neighbourPhotoYears',
+  'vehicleLetterDays',
+  'vehicleLetterYears',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 /** Texts and answers from a list; the server checks each before it is stored. */
 const ROW_TEXTS = [
@@ -150,6 +158,8 @@ const ROW_CARDS = [
   'teamWork',
   'wasteRegister',
   'installerNotices',
+  'neighbourPhotos',
+  'vehicleLetters',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>
@@ -231,6 +241,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.chain_check, c.chain_check_changed_at, by_chain_check.display_name AS chain_check_by,
            c.weather_absences, c.weather_absences_changed_at,
            by_weather_absences.display_name AS weather_absences_by,
+           (SELECT json_group_object(v.name, v.value) FROM company_choice_values v) AS stored_values,
+           (SELECT json_group_array(json_object('card', k.card, 'at', k.changed_at, 'byName', u.display_name))
+              FROM company_choice_cards k LEFT JOIN users u ON u.id = k.changed_by) AS stored_cards,
            c.version
          FROM company_choices c
          LEFT JOIN users by_subcontractor_counting ON by_subcontractor_counting.id = c.subcontractor_counting_changed_by
@@ -255,16 +268,15 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       )
       .first<Row>();
     if (row === null) return null;
-    const { results: stored } = await this.db
-      .prepare('SELECT name, value FROM company_choice_values')
-      .all<{ name: string; value: number | string | null }>();
-    const value = new Map(stored.map((one) => [one.name, one.value]));
-    const { results: cards } = await this.db
-      .prepare(
-        `SELECT k.card, k.changed_at AS at, u.display_name AS byName
-         FROM company_choice_cards k LEFT JOIN users u ON u.id = k.changed_by`,
-      )
-      .all<{ card: string; at: string; byName: string | null }>();
+    // The choices kept as rows, read in the same query: the nightly run counts its calls.
+    const value = new Map(
+      Object.entries(JSON.parse(row.stored_values) as Record<string, number | string | null>),
+    );
+    const cards = JSON.parse(row.stored_cards) as {
+      card: string;
+      at: string;
+      byName: string | null;
+    }[];
     const changes = new Map(cards.map((one) => [one.card, change(one.at, one.byName)]));
     // The table's checks allow only known values; anything else reads as the default.
     return {

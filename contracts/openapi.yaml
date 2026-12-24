@@ -8938,6 +8938,403 @@ paths:
         '413': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/condition:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSiteCondition
+      summary: The street and the neighbours before and after the work, and access notices (BC54, ADR 0127).
+      description: >-
+        Administrators, and the site's supervisor today; 404 for anyone else. While the company choice neighbourPhotos is
+        off, enabled is false and the lists are empty; what was recorded stays stored. firstOn is the site's first planned
+        day in the draft plan, for administrators only.
+      responses:
+        '200':
+          description: The rounds with their places and photos, first round first, and the access notices.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteCondition' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/condition-rounds:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addConditionRound
+      summary: Start a round of photos, before or after the work.
+      description: >-
+        The phone chooses the id, so a repeat answers 200 with the stored round. 409 switched-off while the company choice
+        is off, site-archived, too-many-records at 20 rounds, mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ConditionRoundFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ConditionRound' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /condition-rounds/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateConditionRound
+      summary: Change the facts of a round against the version read.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ConditionRoundFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored round.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ConditionRound' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeConditionRound
+      summary: Remove a round with its places and photos, also while the choice is off.
+      description: An administrator removes any; a supervisor only a round where they recorded everything (403 otherwise).
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /condition-rounds/{id}/places:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addConditionPlace
+      summary: Add a place to a round, such as a house number and a wall; its photos follow.
+      description: >-
+        A repeat of the id answers 200 with the stored place. A place inside a home is 422 (interior, switched-off) unless
+        the company allows it. 409 too-many-records at 60 places.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ConditionPlaceFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ConditionPlace' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /condition-places/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeConditionPlace
+      summary: Remove a place with its photos, also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /condition-places/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getConditionPhoto
+      summary: A photo's bytes, with the access of its site; administrators only while the choice is off.
+      description: Served with Cache-Control private, no-store and nosniff.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putConditionPhoto
+      summary: Upload a photo of a place under the work-order photo rules (ADR 0010).
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header (422 otherwise; 413 when
+        too large). A repeat returns 200 with replayed true; the same id with other bytes is 409 mutation-reused. Other 409
+        reasons are switched-off, too-many-photos (5 per place) and storage-budget, shared with the other photos. A demo
+        installation answers 403 demo-disabled; one without photo storage 503.
+      parameters:
+        - name: takenAt
+          in: query
+          description: When the phone says the photo was taken; ignored when it is no instant or lies in the future.
+          schema: { type: string, format: date-time }
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [photo, replayed]
+                properties:
+                  photo: { $ref: '#/components/schemas/ConditionPhoto' }
+                  replayed: { type: boolean }
+        '200': { description: A replay of the same upload. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeConditionPhoto
+      summary: Remove one photo, also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/access-notices:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addAccessNotice
+      summary: Record a notice for access over a neighbour's land.
+      description: >-
+        Flie sends nothing: the notice is printed in the client's name. A repeat of the id with the same fields answers
+        200. 409 switched-off, site-archived, too-many-records at 20 notices, mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AccessNoticeFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccessNotice' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /access-notices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateAccessNotice
+      summary: Change a notice against the version read, such as the day it was sent and the answer.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/AccessNoticeFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored notice.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccessNotice' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeAccessNotice
+      summary: Remove a notice, also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /vehicle-letters:
+    get:
+      operationId: listVehicleLetters
+      summary: Letters about traffic fines on company vehicles (administrators, BC60, ADR 0128).
+      description: >-
+        Latest facts first. Data about alleged offences: each reading that returns a letter is audited
+        (vehicle-letters.viewed). People are those the vehicle was assigned to, or who recorded a trip, that day; never
+        "the driver". Once the link to a worker ended, neither workerId nor people is given. While the company choice
+        vehicleLetters is off, enabled is false and the list is empty.
+      responses:
+        '200':
+          description: Whether the company records letters here, its periods, and the letters.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, days, years, letters]
+                properties:
+                  enabled: { type: boolean }
+                  days: { type: integer, minimum: 30, maximum: 365 }
+                  years: { type: integer, minimum: 1, maximum: 3 }
+                  letters:
+                    type: array
+                    items: { $ref: '#/components/schemas/ListedVehicleLetter' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addVehicleLetter
+      summary: Record one letter (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 switched-off while the company choice is off, too-many-records at 1 000 letters. 422
+        past-period when the facts are older than the letters are kept. Flie answers no authority.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/VehicleLetterFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  letter: { $ref: '#/components/schemas/VehicleLetter' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-letters/due:
+    get:
+      operationId: dueVehicleLetters
+      summary: Open and contested letters for the Overview, without any person or reference (administrators).
+      description: Empty while the company choice is off. Not audited, as it names nobody.
+      responses:
+        '200':
+          description: The vehicle and the days from which the browser works out the last day.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [letters]
+                properties:
+                  letters:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          id,
+                          vehicleId,
+                          factsOn,
+                          sender,
+                          holder,
+                          sentOn,
+                          receivedOn,
+                          notifiedOn,
+                          outcome,
+                        ]
+                      properties:
+                        id: { type: string, format: uuid }
+                        vehicleId: { type: string, format: uuid }
+                        factsOn: { type: string, format: date }
+                        sender: { type: string }
+                        holder: { type: string }
+                        sentOn: { type: [string, 'null'], format: date }
+                        receivedOn: { type: [string, 'null'], format: date }
+                        notifiedOn: { type: [string, 'null'], format: date }
+                        outcome: { type: string, enum: [open, contested] }
+        '403': { $ref: '#/components/responses/Problem' }
+  /vehicle-letters/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateVehicleLetter
+      summary: Change a letter against the version read (administrators).
+      description: >-
+        409 stale-version when somebody or the nightly run changed it since, switched-off while the company choice is
+        off. 422 link-ended when a worker is given for a letter whose link to a worker has ended.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/VehicleLetterFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored letter.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  letter: { $ref: '#/components/schemas/VehicleLetter' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeVehicleLetter
+      summary: Remove a letter (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /accidents:
     get:
       operationId: listAccidents
@@ -9847,7 +10244,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, installerNotices, installerNoticeYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -9905,6 +10302,12 @@ paths:
                 accidentYears: { type: integer, minimum: 1, maximum: 30 }
                 installerNotices: { type: boolean }
                 installerNoticeYears: { type: integer, minimum: 1, maximum: 30 }
+                neighbourPhotos: { type: boolean }
+                neighbourPhotoYears: { type: integer, minimum: 1, maximum: 30 }
+                neighbourInteriors: { type: boolean }
+                vehicleLetters: { type: boolean }
+                vehicleLetterDays: { type: integer, minimum: 30, maximum: 365 }
+                vehicleLetterYears: { type: integer, minimum: 1, maximum: 3 }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
@@ -10609,6 +11012,81 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /tenders:
+    get:
+      operationId: listTenders
+      summary: The public tenders of every quotation, with the project each is for (BC58, ADR 0126; administrators).
+      description: For the Overview's reminder and to begin a project's public contract. At most 500, latest last day first.
+      responses:
+        '200':
+          description: The tenders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tenders]
+                properties:
+                  tenders:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/Tender'
+                        - type: object
+                          required: [projectId]
+                          properties:
+                            projectId: { type: string, format: uuid }
+        '403': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}/tender:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getTender
+      summary: The public tender a quotation is priced for, or null (BC58, ADR 0126; administrators).
+      description: The browser works out every last day from versioned rules; no rule on the server reads these facts.
+      responses:
+        '200':
+          description: The tender.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TenderAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveTender
+      summary: Mark a quotation as a public tender (version 0) or change it (administrators).
+      description: >-
+        A stale version is 409 stale-version; the same request again answers 200. A day that answers a letter cannot
+        come before it. Nothing is refused because a day passed, and nothing is sent to the authority.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TenderFields' }
+      responses:
+        '200':
+          description: The tender as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TenderAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeTender
+      summary: Remove the tender's facts; the quotation stays (administrators).
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [removed]
+                properties:
+                  removed: { type: boolean, const: true }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /quotations/{id}/contract-checks:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -11323,6 +11801,13 @@ paths:
                         permits:
                           type: array
                           items: { $ref: '#/components/schemas/SitePermit' }
+                        condition:
+                          type: object
+                          description: Only while the company choice neighbourPhotos is on (BC54, ADR 0127).
+                          required: [beforeOn, accessToSend]
+                          properties:
+                            beforeOn: { type: [string, 'null'], format: date }
+                            accessToSend: { type: integer }
                   pipelineWorks:
                     type: array
                     description: >-
@@ -13535,6 +14020,109 @@ components:
       type: [object, 'null']
       propertyNames: { $ref: '#/components/schemas/RiskActivity' }
       additionalProperties: { type: integer, minimum: 1, maximum: 3650 }
+    ConditionRoundFields:
+      type: object
+      required: [kind, takenOn]
+      properties:
+        kind: { type: string, enum: [before, after] }
+        takenOn: { type: string, format: date, description: Not after today. }
+        remarks: { type: [string, 'null'], maxLength: 500 }
+        invitedOn: { type: [string, 'null'], format: date, description: Not after today. }
+        otherPresent:
+          type: [boolean, 'null']
+          description: Whether the invited party was there; never who.
+        signedOn: { type: [string, 'null'], format: date, description: Not after today. }
+    ConditionPlaceFields:
+      type: object
+      required: [place]
+      properties:
+        place: { type: string, minLength: 1, maxLength: 120 }
+        remark: { type: [string, 'null'], maxLength: 300 }
+        interior: { type: boolean, default: false }
+    ConditionPhoto:
+      type: object
+      required: [id, contentType, sizeBytes, takenAt, receivedAt]
+      properties:
+        id: { type: string, format: uuid }
+        contentType: { type: string }
+        sizeBytes: { type: integer }
+        takenAt:
+          type: [string, 'null']
+          format: date-time
+          description: By the phone's own clock.
+        receivedAt: { type: string, format: date-time }
+    ConditionPlace:
+      allOf:
+        - $ref: '#/components/schemas/ConditionPlaceFields'
+        - type: object
+          required: [id, roundId, recordedBy, recordedByName, recordedAt, photos]
+          properties:
+            id: { type: string, format: uuid }
+            roundId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            photos:
+              type: array
+              items: { $ref: '#/components/schemas/ConditionPhoto' }
+    ConditionRound:
+      allOf:
+        - $ref: '#/components/schemas/ConditionRoundFields'
+        - type: object
+          required: [id, worksiteId, recordedBy, recordedByName, recordedAt, version, places]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            recordedBy: { type: string, format: uuid }
+            recordedByName: { type: string }
+            recordedAt: { type: string, format: date-time }
+            version: { type: integer, minimum: 1 }
+            places:
+              type: array
+              items: { $ref: '#/components/schemas/ConditionPlace' }
+    AccessNoticeFields:
+      type: object
+      required: [address, purpose, fromOn, untilOn]
+      properties:
+        address: { type: string, minLength: 1, maxLength: 200 }
+        purpose: { type: string, minLength: 1, maxLength: 300 }
+        fromOn: { type: string, format: date }
+        untilOn: { type: string, format: date, description: Not before fromOn. }
+        area: { type: [string, 'null'], maxLength: 300 }
+        protection: { type: [string, 'null'], maxLength: 300 }
+        sentOn: { type: [string, 'null'], format: date, description: Not after today. }
+        answer:
+          type: [string, 'null']
+          enum: [agreed, refused, null]
+          description: Together with answeredOn.
+        answeredOn: { type: [string, 'null'], format: date, description: Not after today. }
+        restoredOn: { type: [string, 'null'], format: date, description: Not after today. }
+    AccessNotice:
+      allOf:
+        - $ref: '#/components/schemas/AccessNoticeFields'
+        - type: object
+          required: [id, worksiteId, version]
+          properties:
+            id: { type: string, format: uuid }
+            worksiteId: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    SiteCondition:
+      type: object
+      required: [enabled, years, interiors, siteLabel, address, region, firstOn, rounds, access]
+      properties:
+        enabled: { type: boolean }
+        years: { type: integer, minimum: 1, maximum: 30 }
+        interiors: { type: boolean }
+        siteLabel: { type: string }
+        address: { type: string }
+        region: { type: [string, 'null'], enum: [flanders, brussels, wallonia, null] }
+        firstOn: { type: [string, 'null'], format: date }
+        rounds:
+          type: array
+          items: { $ref: '#/components/schemas/ConditionRound' }
+        access:
+          type: array
+          items: { $ref: '#/components/schemas/AccessNotice' }
     AccidentFields:
       type: object
       required:
@@ -13613,6 +14201,79 @@ components:
         declaredOn: { type: [string, 'null'], format: date, description: Only with declare. }
         insurerReference: { type: [string, 'null'], maxLength: 60 }
     AccidentAnswer: { type: string, enum: ['yes', 'no', unknown] }
+    VehicleLetterFields:
+      type: object
+      description: The offence, speed, place, amount and payment have no field.
+      required: [vehicleId, factsOn, sender, holder, outcome]
+      properties:
+        vehicleId: { type: string, format: uuid }
+        factsOn: { type: string, format: date, description: Not after today. }
+        factsAt: { type: [string, 'null'], pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
+        sender:
+          type: string
+          enum:
+            - federal
+            - wallonia
+            - flemish-zone
+            - brussels-zone
+            - flemish-municipal
+            - municipal-parking
+            - parking-charge
+            - other
+        holder:
+          type: string
+          enum: [company, lessor, own-name]
+          description: In whose name the plate is registered.
+        sentOn: { type: [string, 'null'], format: date, description: Not before the facts. }
+        receivedOn: { type: [string, 'null'], format: date, description: Not before sentOn. }
+        notifiedOn: { type: [string, 'null'], format: date, description: As the letter says. }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        workerId:
+          type: [string, 'null']
+          format: uuid
+          description: The person the office confirmed; never filled in by Flie.
+        outcome:
+          type: string
+          enum: [open, driver-named, responsible-named, passed-on, contested]
+        answeredOn:
+          {
+            type: [string, 'null'],
+            format: date,
+            description: Required unless the outcome is open.,
+          }
+        closedOn: { type: [string, 'null'], format: date, description: Only on a contested letter. }
+    VehicleLetter:
+      allOf:
+        - $ref: '#/components/schemas/VehicleLetterFields'
+        - type: object
+          required: [id, version, recordedAt, linkEndedOn]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+            recordedAt: { type: string, format: date-time }
+            linkEndedOn:
+              {
+                type: [string, 'null'],
+                format: date,
+                description: The day the link to a worker was removed.,
+              }
+    ListedVehicleLetter:
+      allOf:
+        - $ref: '#/components/schemas/VehicleLetter'
+        - type: object
+          required: [linkEndsOn, people]
+          properties:
+            linkEndsOn:
+              { type: [string, 'null'], format: date, description: The last day the name stays. }
+            people:
+              type: array
+              items:
+                type: object
+                required: [source, workerId, workerName]
+                properties:
+                  source: { type: string, enum: [assignment, trip] }
+                  workerId: { type: string, format: uuid }
+                  workerName: { type: string }
     Accident:
       allOf:
         - $ref: '#/components/schemas/AccidentFields'
@@ -14514,6 +15175,12 @@ components:
           accidentYears,
           installerNotices,
           installerNoticeYears,
+          neighbourPhotos,
+          neighbourPhotoYears,
+          neighbourInteriors,
+          vehicleLetters,
+          vehicleLetterDays,
+          vehicleLetterYears,
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
@@ -14662,6 +15329,30 @@ components:
             maximum: 30,
             description: Years a line of that log is kept; 10 by default.,
           }
+        neighbourPhotos:
+          type: boolean
+          description: Whether the state of the street and the neighbours is recorded with photos (BC54); off by default.
+        neighbourPhotoYears:
+          type: integer
+          minimum: 1
+          maximum: 30
+          description: Years a site's photos are kept after its last round; 5 by default.
+        neighbourInteriors:
+          type: boolean
+          description: Whether photos inside a neighbour's home may be recorded (BC54); off by default.
+        vehicleLetters:
+          type: boolean
+          description: Whether administrators record letters about traffic fines (BC60); off by default.
+        vehicleLetterDays:
+          type: integer
+          minimum: 30
+          maximum: 365
+          description: Days the worker's name stays on a letter after it was answered; 90 by default.
+        vehicleLetterYears:
+          type: integer
+          minimum: 1
+          maximum: 3
+          description: Years after the facts a letter is kept; 3 by default.
         weatherListActivity:
           type: [string, 'null']
           enum: ['yes', 'no', null]
@@ -14834,6 +15525,8 @@ components:
               equipmentRegister,
               accidentLog,
               installerNotices,
+              neighbourPhotos,
+              vehicleLetters,
               weatherList,
               limosaSeen,
               chainCheck,
@@ -14894,6 +15587,8 @@ components:
               name: { type: string }
             equipmentRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
             accidentLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            neighbourPhotos: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            vehicleLetters: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
@@ -17565,6 +18260,53 @@ components:
         rulesVersion: { type: integer, minimum: 1 }
         content: { $ref: '#/components/schemas/PremiumContent' }
         issuedAt: { type: string, format: date-time }
+    TenderAnswer:
+      type: object
+      required: [tender]
+      properties:
+        tender:
+          oneOf:
+            - $ref: '#/components/schemas/Tender'
+            - type: 'null'
+    Tender:
+      allOf:
+        - $ref: '#/components/schemas/TenderFields'
+        - type: object
+          required: [quotationId]
+          properties:
+            quotationId: { type: string, format: uuid }
+    TenderFields:
+      type: object
+      description: Facts typed by the office. Null is not recorded. Amounts are euro cents without VAT.
+      required: [authority, procedure, version]
+      properties:
+        authority: { type: string, minLength: 1, maxLength: 120 }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        procedure:
+          type: string
+          enum:
+            - open
+            - restricted
+            - competitive-negotiated
+            - simplified-negotiated
+            - negotiated-without-notice
+            - unknown
+        closesOn: { type: [string, 'null'], format: date, description: The last day to submit. }
+        estimateCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000000 }
+        bindingDays: { type: integer, minimum: 1, maximum: 3650, default: 90 }
+        priceCheck:
+          type: string
+          enum: ['yes', 'no', unknown]
+          default: unknown
+          description: Whether the tender documents themselves apply the article on price questions.
+        priceQuestionOn: { type: [string, 'null'], format: date }
+        priceAnswerDays: { type: integer, minimum: 1, maximum: 365, default: 12 }
+        priceAnsweredOn: { type: [string, 'null'], format: date }
+        refusedOn: { type: [string, 'null'], format: date }
+        awardCents: { type: [integer, 'null'], minimum: 0, maximum: 100000000000 }
+        reasonsAskedOn: { type: [string, 'null'], format: date }
+        reasonsSentOn: { type: [string, 'null'], format: date }
+        version: { type: integer, minimum: 0 }
     ContractChecks:
       type: object
       description: Facts typed by the office. Null is not recorded. Amounts are euro cents, tax included.

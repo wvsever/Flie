@@ -323,18 +323,12 @@ export interface RetentionStore {
   deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips>;
   /** Deletes received and rejected submissions last changed before `beforeIso`, with their audit events. */
   deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions>;
-  /** Every number of years on the company's choices, in one read: the nightly run has 50 at most. */
-  choiceYears(): Promise<ChoiceYears>;
-  /** How many years the company keeps withholding checks (Company choices, ADR 0045); 7 by default. */
-  withholdingCheckYears(): Promise<number>;
   /**
    * Deletes withholding checks consulted before `beforeIso`, oldest first, with their audit
    * events; the latest check of a company that names a project still active is kept, and so is a
    * check a payment still names.
    */
   deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
-  /** How many years the company keeps payments to counterparties (Company choices); 7 by default. */
-  counterpartyPaymentYears(): Promise<number>;
   /** Deletes accidents before `beforeDay`, oldest first, also while the log is switched off. */
   deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents>;
   /** Deletes lines closed before `beforeDay`, oldest first, also while the log is switched off. */

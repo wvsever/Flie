@@ -1544,6 +1544,425 @@ export const pagesNl: PageMessages = {
   'claimStatement.signature': 'Naam en handtekening van de aannemer:',
   'claimStatement.source':
     'Koninklijk besluit van 14 januari 2013, art. 95, § 1; geen specialist heeft dit nagekeken. De overheid kijkt de staat na en kan hem verbeteren. Je opdrachtdocumenten kunnen een andere vorm vragen.',
+  'tender.title': 'Openbare aanbesteding',
+  'tender.intro':
+    'Voor een offerte die u bij een overheid indient. Neem de dagen over uit de uitnodiging en de brieven, en Flie berekent voor elke stap de laatste dag. Flie dient geen offerte in, verstuurt niets en noemt geen enkele prijs normaal.',
+  'tender.mark': 'Dit is een openbare aanbesteding',
+  'tender.save': 'Aanbesteding bewaren',
+  'tender.saved': 'Aanbesteding bewaard.',
+  'tender.unmark': 'Geen openbare aanbesteding',
+  'tender.unmarked': 'De dagen van de aanbesteding zijn verwijderd. De offerte blijft.',
+  'tender.confirmUnmark': 'De dagen van de aanbesteding van deze offerte verwijderen?',
+  'tender.stale':
+    'Een andere beheerder wijzigde deze aanbesteding. U ziet die versie; voer uw wijziging opnieuw in.',
+  'tender.badValue': 'Controleer de bedragen en het aantal dagen.',
+  'tender.badOrder':
+    'Een antwoord kan niet vóór de brief komen waarop het antwoordt. Controleer de dagen.',
+  'tender.noDates': 'Vul de laatste dag om in te dienen in om de dagen te zien.',
+  'tender.field.authority': 'Overheid',
+  'tender.field.reference': 'Referentie van de overheid (optioneel)',
+  'tender.field.procedure': 'Procedure',
+  'tender.field.closesOn': 'Laatste dag om in te dienen',
+  'tender.field.estimateCents': 'Geraamde waarde zonder btw (€)',
+  'tender.field.bindingDays': 'Dagen dat uw prijs u bindt',
+  'tender.field.priceCheck': 'Passen de documenten artikel 36 over prijsvragen toe?',
+  'tender.field.priceQuestionOn': 'Datum van de brief met een vraag over een prijs',
+  'tender.field.priceAnswerDays': 'Dagen die de brief u geeft',
+  'tender.field.priceAnsweredOn': 'Beantwoord op',
+  'tender.field.refusedOn': 'Datum van de brief dat u niet gekozen bent',
+  'tender.field.awardCents': 'Gegund bedrag zonder btw (€)',
+  'tender.field.reasonsAskedOn': 'Motieven gevraagd op',
+  'tender.field.reasonsSentOn': 'Datum van de brief met de motieven',
+  'tender.procedure.open': 'Openbare procedure',
+  'tender.procedure.restricted': 'Niet-openbare procedure',
+  'tender.procedure.competitive-negotiated': 'Mededingingsprocedure met onderhandeling',
+  'tender.procedure.simplified-negotiated':
+    'Vereenvoudigde onderhandelingsprocedure met voorafgaande bekendmaking',
+  'tender.procedure.negotiated-without-notice':
+    'Onderhandelingsprocedure zonder voorafgaande bekendmaking',
+  'tender.procedure.unknown': 'Niet bekend',
+  'tender.priceCheck.unknown': 'Niet bekend',
+  'tender.priceCheck.yes': 'Ja',
+  'tender.priceCheck.no': 'Nee',
+  'tender.date.errors': 'Meld fouten in de documenten uiterlijk op',
+  'tender.date.bound': 'Uw prijs bindt u minstens tot',
+  'tender.date.price': 'Beantwoord de prijsvraag uiterlijk op',
+  'tender.date.reasons': 'Vraag de motieven uiterlijk op',
+  'tender.date.suspension': 'Vraag de rechter om schorsing uiterlijk op',
+  'tender.source.errors':
+    'Koninklijk besluit van 18 april 2017, art. 81. Meld een fout zodra u ze vindt.',
+  'tender.source.bound':
+    'Koninklijk besluit van 18 april 2017, art. 58. De termijn kan een tijd stilstaan tijdens de wachttermijn vóór de sluiting van het contract.',
+  'tender.source.price':
+    'Koninklijk besluit van 18 april 2017, art. 36, § 2, geteld vanaf de datum van de brief. U moet kunnen bewijzen dat u uw antwoord hebt verstuurd.',
+  'tender.source.reasons':
+    'Wet van 17 juni 2013, art. 29/1, § 1, geteld vanaf de dag waarop de overheid haar brief verstuurde.',
+  'tender.source.suspension':
+    'Wet van 17 juni 2013, art. 23, geteld vanaf de laatst verstuurde brief, zodra de motieven gegeven zijn.',
+  'tender.other.workingDay': 'Die dag is geen werkdag; de laatste werkdag ervoor is {date}.',
+  'tender.other.short': 'In sommige gevallen (art. 18) is de termijn tien dagen: {date}.',
+  'tender.missing.procedure-unknown': 'niet bekend; kies de procedure.',
+  'tender.missing.negotiated': 'geen wettelijke dag voor deze procedure; lees de documenten.',
+  'tender.missing.documents':
+    'geen wettelijke dag voor deze procedure en waarde, tenzij de documenten artikel 36 toepassen. Antwoord binnen de dagen van de brief.',
+  'tender.missing.estimate-unknown': 'niet bekend; vul de geraamde waarde in.',
+  'tender.missing.award-unknown': 'niet bekend; vul het gegunde bedrag in.',
+  'tender.missing.amounts-unknown':
+    'niet bekend; de wettelijke bedragen voor dat jaar staan niet in Flie.',
+  'tender.missing.low-value': 'geen wettelijke dag, omdat de raming lager is dan € 30.000.',
+  'tender.missing.comes-with-letter':
+    'u hoeft niets te vragen. Boven € 140.000 stuurt de overheid haar motieven zelf.',
+  'tender.missing.no-reasons': 'de termijn begint zodra de overheid haar motieven heeft gegeven.',
+  'tender.contest':
+    'Wilt u de beslissing betwisten? Bel nu een advocaat. De termijnen zijn kort en Flie kent uw zaak niet.',
+  'tender.before': 'Voordat u indient',
+  'tender.before.recognition':
+    'Erkenning: {own}. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
+  'tender.before.recognitionClass':
+    'Erkenning: {own}. Een raming van deze grootte vraagt klasse {class}. Werken boven € 75.000 voor een categorie, of € 50.000 voor een ondercategorie, vragen er een.',
+  'tender.before.noRecognition': 'geen opgenomen voor die dag',
+  'tender.before.debts': 'Onderaannemers die u noemt: bekijk hun laatste schuldcontrole.',
+  'tender.before.debtsLink': 'Open de schuldcontroles',
+  'tender.before.safety':
+    'Veiligheids- en gezondheidsplan: kijk of de documenten papieren bij uw prijs vragen.',
+  'tender.counting':
+    'De dag van de brief telt niet mee. Een laatste dag op een zaterdag, zondag of feestdag schuift op naar de volgende werkdag; een dag die achteruit wordt geteld schuift niet op. Geen specialist heeft deze dagen nagekeken.',
+  'tender.letters': 'Brieven om af te drukken',
+  'tender.letter.errors': 'Fouten in de aanbestedingsdocumenten',
+  'tender.letter.price': 'Prijsverantwoording',
+  'tender.letter.reasons': 'Vraag naar de motieven',
+  'tender.letter.to': 'Aan: {authority}',
+  'tender.letter.reference': 'Uw referentie: {reference}',
+  'tender.letter.notKept':
+    'Wat u hier schrijft, dient alleen voor de afdruk. Flie bewaart het niet.',
+  'tender.letter.print': 'Deze brief afdrukken',
+  'tender.letter.sign': 'Naam en handtekening:',
+  'tender.opening.errors':
+    'In de documenten voor de aanbesteding die sluit op {date} vonden wij de onderstaande fouten of leemten. Ze maken het onmogelijk een prijs te berekenen of de offertes te vergelijken (koninklijk besluit van 18 april 2017, art. 81).',
+  'tender.opening.price':
+    'Met uw brief van {date} stelde u vragen over onze prijzen. Dit is onze verantwoording (koninklijk besluit van 18 april 2017, art. 36, § 2).',
+  'tender.opening.reasons':
+    'Met uw brief van {date} meldde u dat onze offerte niet gekozen is. Wij vragen u de gemotiveerde beslissing of, als onze offerte geweerd is, de motieven daarvoor (wet van 17 juni 2013, art. 29/1, § 1). De wet geeft u vijftien dagen vanaf de ontvangst van dit verzoek.',
+  'tender.price.choose': 'Posten waarover de overheid vragen stelt',
+  'tender.price.noLines': 'Deze versie heeft geen bewaarde posten.',
+  'tender.price.showCost': 'Kost en marge per eenheid tonen',
+  'tender.price.reveals': 'Dit blad toont uw eigen kost en marge aan de overheid.',
+  'tender.part.errors': 'Fouten of leemten',
+  'tender.part.process': '1. Doelmatigheid van het bouwproces',
+  'tender.part.solutions': '2. Technische oplossingen of uitzonderlijk gunstige omstandigheden',
+  'tender.part.originality': '3. Originaliteit van de werken',
+  'tender.part.aid': '4. Ontvangen overheidssteun',
+  'tender.part.duties':
+    'Sociale, arbeidsrechtelijke en milieuverplichtingen, met welzijn, lonen en sociale zekerheid',
+  'tender.reminder.title': 'Openbare aanbestedingen',
+  'tender.reminder.errors': 'meld fouten in de documenten uiterlijk op {date}',
+  'tender.reminder.closes': 'laatste dag om in te dienen: {date}',
+  'tender.reminder.price': 'beantwoord de prijsvraag uiterlijk op {date}',
+  'tender.reminder.reasons': 'vraag de motieven uiterlijk op {date}',
+  'tender.reminder.suspension': 'laatste dag om schorsing te vragen: {date}',
+  'tender.takenOver':
+    'Overheid, referentie en raming komen uit de aanbesteding op de offerte van dit project. Kijk ze na.',
+  'choices.neighbours.title': 'Straat en buren vóór het werk',
+  'choices.neighbours.question':
+    'Legt het bedrijf de staat van de straat en de buren vast in Flie, met foto’s?',
+  'choices.neighbours.off': 'Nee: we bewaren zulke foto’s elders, of maken er geen',
+  'choices.neighbours.on': 'Ja: beheerders en de werfverantwoordelijke maken rondes met foto’s',
+  'choices.neighbours.note':
+    'Een foto van een woning met een adres erbij kan een persoonsgegeven zijn van wie er woont. Alleen beheerders en de werfverantwoordelijke zien de foto’s; arbeiders niet. Flie drukt een nota af die u aan de buren kunt geven. Vraag uw adviseur wat de privacywet van u vraagt voor u dit aanzet. Uitzetten verbergt de foto’s en verwijdert niets.',
+  'choices.neighbours.neighbourPhotoYears': 'Aantal jaren dat foto’s van een werf bewaard blijven',
+  'choices.neighbours.neighbourPhotoYearsHint':
+    'Van 1 tot 30, geteld vanaf het einde van het jaar van de laatste ronde op de werf. Daarna worden ze ’s nachts verwijderd, ook als dit uit staat.',
+  'choices.neighbours.neighbourInteriors':
+    'Ook foto’s binnen in de woning van een buur toelaten, als de buur akkoord gaat',
+  'choices.neighbours.law':
+    'Geen gelezen tekst verplicht een aannemer hiertoe naast particuliere buren, en geen enkele geeft een aantal jaren. Voor wegenwerken gaan sommige regels ervan uit dat de straat in goede staat was als er geen eerdere vaststelling is.',
+  'choices.neighbours.who':
+    'Uw adviseur gegevensbescherming voor de rechtsgrond en de termijn, en uw verzekeraar voor wat die wil zien.',
+  'siteCondition.title': 'Straat en buren',
+  'siteCondition.back': 'Terug naar de werf',
+  'siteCondition.open': 'Open de foto’s',
+  'siteCondition.none': 'Nog geen foto’s van de straat en de buren.',
+  'siteCondition.lastBefore': 'Vóór het werk, {date}: {count} foto(’s).',
+  'siteCondition.lastAfter': 'Na het werk, {date}: {count} foto(’s).',
+  'siteCondition.offline':
+    'Geen verbinding. Wat u vastlegt, wacht op deze telefoon en wordt verstuurd zodra u online bent.',
+  'siteCondition.rejected': 'Niet vastgelegd: {reason}',
+  'siteCondition.off': 'Het bedrijf legt dit niet vast in Flie.',
+  'siteCondition.openSettings': 'Open de bedrijfskeuzes',
+  'siteCondition.whyTitle': 'Waarvoor het dient',
+  'siteCondition.why':
+    'Foto’s van vóór het werk tonen later wat al gebarsten of versleten was. Naast particuliere buren vraagt geen gelezen tekst erom: het is uw eigen bewijs. Flie zegt nooit wie schade heeft veroorzaakt.',
+  'siteCondition.road.flanders':
+    'Infrastructuurwerken in Gent: de opdrachtgever of het nutsbedrijf kan voor de start een plaatsbeschrijving laten opmaken, met gedateerde foto’s. Nodig de stad minstens één week vooraf uit. Zonder vaststelling die iedereen aanvaardt, wordt de plaats geacht in goede staat te zijn geweest (stadsreglement van 2021, art. 27). Andere steden zijn niet gelezen.',
+  'siteCondition.road.brussels':
+    'Werken op de openbare weg in Brussel: wie het bericht van opstarting indient, zet eerst foto’s van bestaande schade in het systeem van de overheid. Zonder die foto’s wordt de plaats geacht in goede staat te zijn (ordonnantie van 3 mei 2018, art. 90). Foto’s in Flie volstaan niet: download ze hier en laad ze daar op.',
+  'siteCondition.road.wallonia':
+    'Werken op de openbare weg in Wallonië: de plaats wordt geacht overeen te stemmen met de algemene staat van de site. Alleen als een partij dat betwist, komt er een gezamenlijke vaststelling, uiterlijk zeven dagen voor de start van de werken, tenzij de partijen anders afspreken (decreet van 30 april 2009, art. 31).',
+  'siteCondition.jointBy':
+    'Als de staat betwist wordt: gezamenlijke vaststelling uiterlijk op {date}, geteld vanaf de eerste geplande dag, {start}.',
+  'siteCondition.keep':
+    'De foto’s van deze werf blijven tot {years} jaar na het einde van het jaar van de laatste ronde. U kunt één foto altijd verwijderen.',
+  'siteCondition.invitation': 'Uitnodiging voor een bezoek',
+  'siteCondition.privacyNote': 'Privacynota voor de buren',
+  'siteCondition.before': 'Vóór het werk',
+  'siteCondition.after': 'Na het werk',
+  'siteCondition.takenBy': 'Vastgelegd door {name}',
+  'siteCondition.waiting': 'wacht op verzending',
+  'siteCondition.interior': 'binnen in een woning',
+  'siteCondition.interiorAsk': 'Binnen in de woning van een buur, met diens akkoord',
+  'siteCondition.photoAlt': 'Foto van {place}',
+  'siteCondition.removePhoto': 'Verwijder foto {n} van {place}',
+  'siteCondition.removePlace': 'Verwijder {place} met de foto’s',
+  'siteCondition.newPlace': 'Plaats toevoegen',
+  'siteCondition.place': 'Plaats',
+  'siteCondition.placeHint': 'Bijvoorbeeld: nummer 14, voorgevel. Geen namen van personen.',
+  'siteCondition.remark': 'Wat u ziet',
+  'siteCondition.addPlace': 'Voeg plaats toe',
+  'siteCondition.facts': 'Uitnodiging, aanwezigheid en handtekening',
+  'siteCondition.takenOn': 'Dag van de ronde',
+  'siteCondition.invitedOn': 'Andere partij uitgenodigd op',
+  'siteCondition.otherPresent': 'Was de andere partij erbij?',
+  'siteCondition.yes': 'Ja',
+  'siteCondition.no': 'Nee',
+  'siteCondition.signedOn': 'Door beiden ondertekend exemplaar ontvangen op',
+  'siteCondition.remarks': 'Opmerkingen',
+  'siteCondition.saved': 'Opgeslagen.',
+  'siteCondition.report': 'Verslag om af te drukken en te tekenen',
+  'siteCondition.download': 'Download {count} foto(’s)',
+  'siteCondition.fileName': 'fotos',
+  'siteCondition.removeRound': 'Verwijder deze ronde',
+  'siteCondition.confirmRemove':
+    'Dit met de foto’s verwijderen? Dit kan niet ongedaan worden gemaakt.',
+  'siteCondition.newRound': 'Nieuwe ronde',
+  'siteCondition.kind': 'Wanneer',
+  'siteCondition.start': 'Start de ronde',
+  'siteCondition.sideBySide': 'Vóór en na',
+  'siteCondition.sideBySideHint':
+    'De laatste ronde vóór het werk naast de laatste erna, voor plaatsen met dezelfde naam.',
+  'siteCondition.noPhoto': 'Geen foto',
+  'siteCondition.error.switched-off': 'het bedrijf heeft dit uitgezet.',
+  'siteCondition.error.site-archived': 'de werf is gearchiveerd.',
+  'siteCondition.error.too-many-photos':
+    'een plaats bevat hoogstens vijf foto’s. Voeg een andere plaats toe.',
+  'siteCondition.error.too-many-records': 'het maximumaantal is bereikt.',
+  'siteCondition.print': 'Afdrukken',
+  'siteCondition.photosLoading': '{count} foto(’s) laden…',
+  'siteCondition.visitOn': 'Dag van het bezoek',
+  'siteCondition.visitAt': 'Uur',
+  'siteCondition.takenAt': 'Genomen op {at} (klok van de telefoon)',
+  'siteCondition.receivedAt': 'Ontvangen op {at}',
+  'siteCondition.reportNote':
+    'Dit verslag toont wat die dag zichtbaar was. Het zegt niets over een oorzaak of over wie aansprakelijk is.',
+  'siteCondition.signCompany': 'Datum, naam en handtekening voor het bedrijf:',
+  'siteCondition.signOther':
+    'Datum, naam en handtekening van de andere partij, met eventuele opmerkingen:',
+  'siteCondition.invite.body':
+    'Voor onze werken starten, willen we de staat van de straat en van de gebouwen naast de werf vastleggen, met foto’s. We komen langs op {date} om {time}.',
+  'siteCondition.invite.present':
+    'U mag erbij zijn en uw opmerkingen toevoegen. Dat hoeft niet. We nemen alleen foto’s binnen in uw woning als u akkoord gaat.',
+  'siteCondition.invite.contact': 'Vragen: ………………………………………… (naam, telefoon of e-mail)',
+  'siteCondition.privacy.what':
+    'Wij nemen foto’s van de straat en van de buitenkant van de gebouwen naast onze werf, met huisnummer en datum. Binnen in een woning nemen we er geen zonder akkoord van wie er woont, en we proberen mensen en nummerplaten buiten beeld te houden.',
+  'siteCondition.privacy.why':
+    'Waarom: om later te kunnen tonen wat de staat was vóór onze werken. We steunen op ons gerechtvaardigd belang bij dat bewijs (AVG, art. 6, 1, f).',
+  'siteCondition.privacy.who':
+    'Wie ze ziet: ons kantoor en de werfverantwoordelijke. We tonen ze alleen aan anderen bij een vraag over schade, of als een regel over wegenwerken erom vraagt.',
+  'siteCondition.privacy.years':
+    'Hoelang: tot {years} jaar na het einde van het jaar waarin de laatste foto’s van deze werf zijn genomen.',
+  'siteCondition.privacy.rights':
+    'Uw rechten: u kunt vragen de foto’s van uw woning te zien, bezwaar maken of vragen ze te verwijderen. U kunt een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.',
+  'siteCondition.accessTitle': 'Toegang over het terrein van een buur',
+  'siteCondition.accessHint':
+    'Een buur moet toegang dulden als die nodig is voor bouw- of herstellingswerken, na voorafgaande kennisgeving, tenzij er rechtmatige redenen zijn om te weigeren; schade wordt vergoed (Burgerlijk Wetboek, art. 3.67, § 2). Het recht is dat van de naburige eigenaar, dus uw klant tekent de kennisgeving. Het artikel geeft geen vorm of aantal dagen. Flie verstuurt niets.',
+  'siteCondition.accessNew': 'Nieuwe kennisgeving',
+  'siteCondition.accessNotice': 'Kennisgeving van toegang tot uw terrein',
+  'siteCondition.confirmAccess': 'De kennisgeving voor {address} verwijderen?',
+  'siteCondition.change': 'Wijzigen',
+  'siteCondition.letterButton': 'Brief',
+  'siteCondition.access.address': 'Adres van de buur (geen naam)',
+  'siteCondition.access.purpose': 'Waarvoor de toegang nodig is',
+  'siteCondition.access.fromOn': 'Van',
+  'siteCondition.access.untilOn': 'Tot en met',
+  'siteCondition.access.area': 'Gebruikt deel van het terrein',
+  'siteCondition.access.protection': 'Hoe het beschermd wordt',
+  'siteCondition.access.sentOn': 'Verstuurd op',
+  'siteCondition.access.answer': 'Antwoord',
+  'siteCondition.access.answeredOn': 'Antwoord ontvangen op',
+  'siteCondition.access.restoredOn': 'Terrein hersteld op',
+  'siteCondition.access.none': 'Nog geen antwoord',
+  'siteCondition.access.agreed': 'Akkoord',
+  'siteCondition.access.refused': 'Geweigerd',
+  'siteCondition.access.notSent': 'nog niet verstuurd',
+  'siteCondition.access.sent': 'verstuurd op {date}, nog geen antwoord',
+  'siteCondition.letter.from': 'Van: ………………………………………… (eigenaar)',
+  'siteCondition.letter.owner': 'Adres: …………………………………………',
+  'siteCondition.letter.to': 'Aan de eigenaar en bewoner van: {address}',
+  'siteCondition.letter.body':
+    'Ik laat werken uitvoeren op het adres {address}. Voor deze werken is toegang over uw terrein nodig van {from} tot en met {to}.',
+  'siteCondition.letter.purpose': 'Waarvoor: {purpose}',
+  'siteCondition.letter.area': 'Gebruikt deel van uw terrein: {area}',
+  'siteCondition.letter.protection': 'Bescherming: {protection}',
+  'siteCondition.letter.law':
+    'Ik geef u deze voorafgaande kennisgeving op grond van artikel 3.67, § 2, van het Burgerlijk Wetboek. De toegang gebeurt op de manier die u het minst belast. Als uw terrein schade lijdt, hebt u recht op vergoeding. Hebt u redenen om te weigeren, of verkiest u een andere dag of manier, laat het mij dan weten.',
+  'siteCondition.letter.contractor': 'De werken worden uitgevoerd door {company}.',
+  'siteCondition.letter.sign': 'Datum, naam en handtekening van de eigenaar die kennis geeft:',
+  'siteCondition.letter.answer':
+    'Antwoord van de buur (akkoord, of redenen om te weigeren), datum en handtekening:',
+  'startNotices.noPhotos':
+    'start op {start}; nog geen foto’s van de straat en de buren van vóór het werk.',
+  'startNotices.accessToSend':
+    'start op {start}; een kennisgeving voor toegang over het terrein van een buur staat niet als verstuurd.',
+  'choices.letters.title': 'Verkeersboetes van bedrijfsvoertuigen',
+  'choices.letters.question':
+    'Legt het bedrijf brieven over verkeersboetes van zijn voertuigen vast in Flie, om op tijd te antwoorden?',
+  'choices.letters.off': 'Nee: we volgen deze brieven elders op',
+  'choices.letters.on':
+    'Ja: beheerders leggen elke brief vast en zien de laatste dag om te antwoorden',
+  'choices.letters.note':
+    'Een brief met de naam van een werknemer gaat over een vermoedelijke overtreding, en die beschermt de privacywet strenger. Alleen beheerders zien hem, elke lezing wordt gelogd, en Flie vraagt nooit wat de overtreding was, de snelheid, de plaats of het bedrag. Houd een lijst bij van wie toegang heeft en laat hen geheimhouding beloven: de pagina drukt er een af. Uitzetten verbergt de brieven en verwijdert niets.',
+  'choices.letters.vehicleLetterDays':
+    'Aantal dagen dat de naam van een werknemer blijft na het antwoord',
+  'choices.letters.vehicleLetterDaysHint':
+    'Van 30 tot 365. Daarna verwijdert Flie de naam voorgoed, ook als dit uit staat. Een betwiste brief houdt hem tot u de brief afsluit.',
+  'choices.letters.vehicleLetterYears': 'Aantal jaren dat een brief bewaard blijft na de feiten',
+  'choices.letters.vehicleLetterYearsHint':
+    'Van 1 tot 3. Daarna wordt de brief verwijderd, wat ook de stand is.',
+  'choices.letters.law':
+    'Een bedrijf moet binnen 15 dagen de bestuurder noemen, of de persoon die verantwoordelijk is voor het voertuig (Wegverkeerswet, art. 67ter). Gegevens over overtredingen mogen bewaard worden om de eigen geschillen te beheren, met een lijst van wie toegang heeft (AVG, art. 10; wet van 30 juli 2018, art. 10). Dat dit ook voor deze brieven geldt, is onze lezing. Geen gelezen tekst geeft een aantal dagen of jaren.',
+  'choices.letters.who': 'Uw adviseur gegevensbescherming, voor de rechtsgrond en de termijnen.',
+  'choices.letters.link': 'Open de brieven',
+  'vehicleLetters.title': 'Verkeersboetes en parkeerbrieven',
+  'vehicleLetters.hint':
+    'Over welk voertuig een brief gaat, wie het die dag had, en de laatste dag om te antwoorden. U gaat na wie reed en u antwoordt; Flie verstuurt niets.',
+  'vehicleLetters.off': 'Het bedrijf legt deze brieven niet vast in Flie.',
+  'vehicleLetters.never':
+    'Typ niet de overtreding, de snelheid, de plaats of het bedrag, ook niet bij de referentie. Betalen vervangt het noemen van de bestuurder niet.',
+  'vehicleLetters.add': 'Nieuwe brief',
+  'vehicleLetters.change': 'Brief wijzigen',
+  'vehicleLetters.vehicle': 'Voertuig',
+  'vehicleLetters.choose': 'Kies…',
+  'vehicleLetters.factsOn': 'Dag van de feiten',
+  'vehicleLetters.factsAt': 'Uur van de feiten',
+  'vehicleLetters.sender': 'Soort brief',
+  'vehicleLetters.sender.federal': 'Federale verkeersboete',
+  'vehicleLetters.sender.wallonia': 'Waalse administratieve boete',
+  'vehicleLetters.sender.flemish-zone': 'Vlaamse lage-emissiezone',
+  'vehicleLetters.sender.brussels-zone': 'Brusselse lage-emissiezone',
+  'vehicleLetters.sender.flemish-municipal': 'Snelheidsboete van een Vlaamse gemeente',
+  'vehicleLetters.sender.municipal-parking': 'Gemeentelijke boete voor parkeren',
+  'vehicleLetters.sender.parking-charge': 'Parkeerretributie',
+  'vehicleLetters.sender.other': 'Iets anders',
+  'vehicleLetters.holder': 'Nummerplaat op naam van',
+  'vehicleLetters.holder.company': 'Het bedrijf',
+  'vehicleLetters.holder.lessor': 'Een leasingmaatschappij',
+  'vehicleLetters.holder.own-name': 'De eigenaar persoonlijk (eenmanszaak)',
+  'vehicleLetters.sentOn': 'Brief verstuurd op',
+  'vehicleLetters.receivedOn': 'Brief ontvangen op',
+  'vehicleLetters.notifiedOn': 'Kennisgeving op, volgens de brief',
+  'vehicleLetters.reference': 'Referentie van de brief',
+  'vehicleLetters.worker': 'Persoon die u bevestigde (optioneel)',
+  'vehicleLetters.workerHint':
+    'De bestuurder, of de persoon die verantwoordelijk is voor het voertuig. Vraag het eerst: het voertuig hebben is niet hetzelfde als rijden.',
+  'vehicleLetters.nobody': 'Nog niemand',
+  'vehicleLetters.outcome': 'Wat u deed',
+  'vehicleLetters.outcome.open': 'Nog niet beantwoord',
+  'vehicleLetters.outcome.driver-named': 'Bestuurder genoemd',
+  'vehicleLetters.outcome.responsible-named': 'Verantwoordelijke genoemd',
+  'vehicleLetters.outcome.passed-on': 'Doorgegeven of afgehandeld',
+  'vehicleLetters.outcome.contested': 'Betwist',
+  'vehicleLetters.answeredOn': 'Beantwoord op',
+  'vehicleLetters.closedOn': 'Betwisting afgesloten op',
+  'vehicleLetters.save': 'Brief bewaren',
+  'vehicleLetters.saved': 'Bewaard.',
+  'vehicleLetters.removed': 'Verwijderd.',
+  'vehicleLetters.list': 'Brieven',
+  'vehicleLetters.kept':
+    'De naam van een werknemer verdwijnt {days} dagen na het antwoord; de brief verdwijnt {years} jaar na de feiten.',
+  'vehicleLetters.none': 'Geen brieven.',
+  'vehicleLetters.edit': 'Wijzigen',
+  'vehicleLetters.remove': 'Verwijderen',
+  'vehicleLetters.confirmRemove': 'De brief over {name} verwijderen?',
+  'vehicleLetters.assignedTo': 'Die dag toegewezen aan: {names}',
+  'vehicleLetters.tripBy': 'Rit die dag geregistreerd door: {names}',
+  'vehicleLetters.nobodyRecorded': 'Voor dit voertuig is die dag niemand geregistreerd.',
+  'vehicleLetters.confirmed': 'U bevestigde: {name}',
+  'vehicleLetters.nameUntil': 'De naam blijft tot {date}.',
+  'vehicleLetters.linkEnded': 'Bij deze brief worden geen namen meer bewaard.',
+  'vehicleLetters.answerBy': 'Antwoord uiterlijk op {date}',
+  'vehicleLetters.passed': 'De laatste dag was {date}. Antwoord nu.',
+  'vehicleLetters.noDate': 'Geen laatste dag bekend',
+  'vehicleLetters.payBy':
+    'De boete moet betaald zijn uiterlijk op {date}, ook als u bezwaar indient.',
+  'vehicleLetters.why.federal':
+    'Noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen vanaf de dag van verzending (Wegverkeerswet, art. 67ter). De tekst zegt niet of die dag zelf meetelt: antwoord voor de zekerheid een dag vroeger. Niet antwoorden kan een bedrijf € 1.600 tot € 32.000 kosten (art. 29ter).',
+  'vehicleLetters.why.wallonia':
+    'Noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen na ontvangst van de brief (Waals decreet van 4 april 2019, art. 38).',
+  'vehicleLetters.why.flemish-zone':
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving; een bedrijf noemt de bestuurder (Vlaams decreet van 27 november 2015, art. 8/1 en 10).',
+  'vehicleLetters.why.brussels-zone':
+    'Dien een gemotiveerd schriftelijk bezwaar in binnen 30 dagen vanaf de zevende dag na de verzending (Brussels Wetboek van 2 mei 2013, art. 3.2.23). Flie telt de zevende dag zelf mee: dat is de veilige lezing.',
+  'vehicleLetters.why.flemish-municipal':
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving (Wegverkeerswet, art. 29quater). Deze boete is voor een natuurlijke persoon: een bedrijf krijgt normaal eerst de vraag wie reed.',
+  'vehicleLetters.why.municipal-parking':
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving. We lazen dit in een arrest en in de regels van één gemeente, niet in de wet van 24 juni 2013 zelf. Volg de brief als die iets anders zegt.',
+  'vehicleLetters.why.parking-charge':
+    'De gemeente of haar parkeerbedrijf bepaalt deze termijn. Volg de dag op de brief.',
+  'vehicleLetters.why.other': 'Volg de dag op de brief.',
+  'vehicleLetters.why.own-name':
+    'De nummerplaat staat op naam van een persoon, dus geldt een andere regel dan voor een bedrijf. Antwoord meteen; we tonen geen laatste dag.',
+  'vehicleLetters.missing.sentOn':
+    'Vul in wanneer de brief verstuurd is om de laatste dag te zien.',
+  'vehicleLetters.missing.receivedOn':
+    'Vul in wanneer u de brief ontving om de laatste dag te zien.',
+  'vehicleLetters.missing.notifiedOn':
+    'Vul de dag van de kennisgeving in om de laatste dag te zien.',
+  'vehicleLetters.lessor':
+    'De leasingmaatschappij krijgt de eerste brief. Neem voor een doorgestuurde brief de dag waarop het origineel verstuurd werd. Is er een gebruikelijke bestuurder geregistreerd voor het voertuig, dan antwoordt die persoon.',
+  'vehicleLetters.zoneLink': 'Voertuiggegevens en dagpassen voor lage-emissiezones',
+  'vehicleLetters.justonweb':
+    'De bestuurder online noemen: ga naar justonweb.be/fines, meld u aan voor het bedrijf met eID of itsme, vul de referentie van de brief in en noem de bestuurder. Doe dat voor elke boete, ook een betaalde. De bestuurder krijgt dan een aparte brief.',
+  'vehicleLetters.payingForWorker':
+    'Betaalt het bedrijf de boete van een werknemer, dan kan een bijdrage aan de sociale zekerheid verschuldigd zijn. Vraag het uw sociaal secretariaat.',
+  'vehicleLetters.draft': 'Ontwerp van antwoord',
+  'vehicleLetters.draftAs': 'U noemt',
+  'vehicleLetters.draftDriver': 'de bestuurder',
+  'vehicleLetters.draftResponsible': 'de persoon die verantwoordelijk is voor het voertuig',
+  'vehicleLetters.print': 'Afdrukken',
+  'vehicleLetters.doc.to': 'Aan: …………………………………………',
+  'vehicleLetters.doc.reference': 'Uw brief: {reference}',
+  'vehicleLetters.doc.vehicle': 'Voertuig: {vehicle}',
+  'vehicleLetters.doc.when': 'Dag en uur in uw brief: {when}',
+  'vehicleLetters.doc.driver':
+    'Als antwoord op uw vraag delen wij mee wie op dat moment met het voertuig reed:',
+  'vehicleLetters.doc.responsible':
+    'Wij weten niet wie op dat moment met het voertuig reed. Wij delen mee wie verantwoordelijk is voor het voertuig:',
+  'vehicleLetters.doc.name': 'Naam: {name}',
+  'vehicleLetters.doc.identity': 'Adres en geboortedatum: …………………………………………',
+  'vehicleLetters.doc.sign': 'Datum, naam en handtekening voor het bedrijf:',
+  'vehicleLetters.access': 'Wie toegang heeft tot deze brieven',
+  'vehicleLetters.accessPaper': 'Papier om af te drukken en te tekenen',
+  'vehicleLetters.accessText':
+    'Beheerders van {company} in Flie op {date}. Zij gebruiken deze brieven alleen om de overheid te antwoorden en de eigen geschillen van het bedrijf te beheren, en houden ze geheim (wet van 30 juli 2018, art. 10, § 2).',
+  'vehicleLetters.accessSign': '{name}, beheerder, handtekening:',
+  'vehicleLetters.error.switched-off': 'Het bedrijf zette dit uit.',
+  'vehicleLetters.error.stale-version':
+    'Iemand of de nachtelijke opruiming wijzigde deze brief. Hij is opnieuw geladen.',
+  'vehicleLetters.error.too-many-records': 'Het maximale aantal brieven is bereikt.',
+  'vehicleLetters.error.not-after-today': 'Een dag kan niet in de toekomst liggen.',
+  'vehicleLetters.error.before-facts': 'Een dag kan niet vóór de feiten liggen.',
+  'vehicleLetters.error.before-sent':
+    'De brief is ontvangen voor hij verstuurd werd. Kijk beide dagen na.',
+  'vehicleLetters.error.before-answer':
+    'De betwisting is afgesloten voor het antwoord. Kijk beide dagen na.',
+  'vehicleLetters.error.past-period':
+    'Deze feiten zijn ouder dan het aantal jaren dat het bedrijf brieven bewaart.',
+  'vehicleLetters.error.link-ended':
+    'Bij deze brief worden geen namen meer bewaard. Laat de persoon leeg.',
+  'vehicleLetters.reminder': 'Te beantwoorden brieven over boetes van voertuigen:',
+  'vehicleLetters.reminderAnswer': '{vehicle}: antwoord uiterlijk op {date}',
+  'vehicleLetters.reminderPassed': '{vehicle}: de laatste dag was {date}',
+  'vehicleLetters.reminderNoDate': '{vehicle}: geen laatste dag bekend, kijk de brief na',
+  'vehicleLetters.reminderPay': '{vehicle}: betaal uiterlijk op {date}',
   'publicContract.title': 'Overheidsopdracht voor werken',
   'publicContract.intro':
     'Voor een opdracht van een overheid: Flie berekent de betalings- en opleveringstermijnen uit de dagen die je vastlegt. Het dient geen schuldvordering in, berekent geen intrest en zegt niets over andere contracten.',

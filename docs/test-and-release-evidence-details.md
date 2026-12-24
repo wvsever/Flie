@@ -117,3 +117,6 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55"></a>[The two safety-plan papers with a quotation (BC59)](evidence/ev-251c55e9-cf7c-4ed9-85a7-2158d691bb55.md)
 - <a id="ev-4b9310f0-69f1-470c-ad70-da33b461c6a6"></a>[Fire permission in a customer's business (BC61)](evidence/ev-4b9310f0-69f1-470c-ad70-da33b461c6a6.md)
 - <a id="ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05"></a>[Installed equipment and the installer's notices (BC56)](evidence/ev-7d8e443e-c9a9-4398-b8c4-7b393e769a05.md)
+- <a id="ev-da502441-a1f2-4d35-a3fc-49b8545aeb34"></a>[Letters about traffic fines on company vehicles (BC60)](evidence/ev-da502441-a1f2-4d35-a3fc-49b8545aeb34.md)
+- <a id="ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58"></a>[Photos of the street and the neighbours, and access notices (BC54)](evidence/ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58.md)
+- <a id="ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39"></a>[Dates of a public tender on its quotation (BC58)](evidence/ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39.md)

@@ -177,6 +177,16 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
         'after the approved week',
       ),
     ],
+    extra: [
+      {
+        when: 'choice.teamWork',
+        data: {
+          nl: 'wie op welke dag samen in ploeg werkte, aan welke taak',
+          fr: 'qui a travaillé en équipe, quel jour et à quelle tâche',
+          en: 'who worked in a team on which day, and on which task',
+        },
+      },
+    ],
   },
   planning: {
     name: { nl: 'Planning en afwezigheid', fr: 'Planning et absences', en: 'Planning and absence' },
@@ -194,6 +204,14 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     when: [],
     periods: [PLANS],
     extra: [
+      {
+        when: 'choice.partTime',
+        data: {
+          nl: 'deeltijds contract, uren en afwijkingen van het rooster',
+          fr: 'contrat à temps partiel, heures et dérogations à l’horaire',
+          en: 'part-time contract, hours and deviations from the schedule',
+        },
+      },
       {
         when: 'choice.weatherAbsences',
         data: {
@@ -223,6 +241,16 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     groups: WORKERS,
     when: [],
     periods: [WORK_ORDERS],
+    extra: [
+      {
+        when: 'choice.maintenanceRegister',
+        data: {
+          nl: 'de technicus die een ketel of koeling onderhield, en het nummer van het certificaat',
+          fr: 'le technicien qui a entretenu une chaudière ou un appareil de froid, et le numéro de son certificat',
+          en: 'the technician who serviced a boiler or cooling, and the number of their certificate',
+        },
+      },
+    ],
   },
   photos: {
     name: { nl: 'Foto’s van het werk', fr: 'Photos du travail', en: 'Photos of the work' },
@@ -237,7 +265,7 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Evidence of what was done or found',
     },
     groups: WORKERS,
-    when: ['service.photos', 'holds.photos'],
+    when: ['service.photos', 'holds.photos', 'choice.neighbourPhotos'],
     periods: [
       {
         setting: 'period.photoDays',
@@ -246,6 +274,16 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           nl: 'en tot de werkbon of het opleverpunt is aanvaard',
           fr: 'et jusqu’à l’acceptation du bon de travail ou de la réserve',
           en: 'and until the work order or snag is accepted',
+        },
+      },
+    ],
+    extra: [
+      {
+        when: 'choice.neighbourPhotos',
+        data: {
+          nl: 'foto’s van de straat en de buren vóór de werken',
+          fr: 'photos de la rue et des voisins avant les travaux',
+          en: 'photos of the street and the neighbours before the works',
         },
       },
     ],
@@ -359,8 +397,18 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       en: 'Knowing who drives which vehicle',
     },
     groups: WORKERS,
-    when: ['holds.vehicles'],
+    when: ['holds.vehicles', 'choice.vehicleLetters'],
     periods: [ENDED],
+    extra: [
+      {
+        when: 'choice.vehicleLetters',
+        data: {
+          nl: 'een brief over een boete of lage-emissiezone, met wie het voertuig had',
+          fr: 'une lettre sur une amende ou une zone de basses émissions, avec la personne qui avait le véhicule',
+          en: 'a letter about a fine or low-emission zone, with who had the vehicle',
+        },
+      },
+    ],
   },
   'pay-records': {
     name: {
@@ -835,6 +883,36 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Lijst van ploegwerk op de werf',
     fr: 'Liste du travail en équipe sur chantier',
     en: 'List of team work on site',
+  },
+  'choice.neighbourPhotos': {
+    nl: 'Foto’s van de straat en de buren',
+    fr: 'Photos de la rue et des voisins',
+    en: 'Photos of the street and neighbours',
+  },
+  'choice.neighbourPhotoYears': {
+    nl: 'Bewaartermijn van foto’s van de straat en de buren',
+    fr: 'Conservation des photos de la rue et des voisins',
+    en: 'How long photos of the street and neighbours are kept',
+  },
+  'choice.neighbourInteriors': {
+    nl: 'Foto’s binnen bij de buren',
+    fr: 'Photos à l’intérieur chez les voisins',
+    en: 'Photos inside neighbours’ homes',
+  },
+  'choice.vehicleLetters': {
+    nl: 'Brieven over boetes en lage-emissiezones',
+    fr: 'Lettres sur les amendes et zones de basses émissions',
+    en: 'Letters about fines and low-emission zones',
+  },
+  'choice.vehicleLetterDays': {
+    nl: 'Bewaartermijn van de naam in een brief over een boete',
+    fr: 'Conservation du nom dans une lettre sur une amende',
+    en: 'How long the name in a letter about a fine is kept',
+  },
+  'choice.vehicleLetterYears': {
+    nl: 'Bewaartermijn van brieven over boetes',
+    fr: 'Conservation des lettres sur les amendes',
+    en: 'How long letters about fines are kept',
   },
   'choice.maintenanceRegister': {
     nl: 'Onderhoud van ketels en koeling, met wie het deed',

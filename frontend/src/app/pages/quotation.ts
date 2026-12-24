@@ -39,6 +39,7 @@ import { ContractCopy } from './contract-copy';
 import { parseQuantity } from './materials';
 import { QuotationAsbestos } from './quotation-asbestos';
 import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
+import { TenderCard } from './tender';
 
 /** A line as typed: text fields stay text until saved. */
 interface EditLine {
@@ -77,6 +78,7 @@ type Parsed = TotalsLine & {
     ContractCopy,
     SafetyPlanForm,
     SafetyPlanPapers,
+    TenderCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
@@ -495,6 +497,7 @@ type Parsed = TotalsLine & {
           [priceCents]="totals().grossCents"
           (recorded)="contract.set($event)"
         />
+        <flie-tender [quotationId]="id()" [subject]="subject()" [lines]="shown.lines" />
         @if (shown.state !== 'draft') {
           <article class="card quote-copy" [attr.aria-label]="i18n.t('quotes.copyTitle')">
             <h2>{{ company.name() }} · {{ i18n.t('quotes.copyTitle') }}</h2>
@@ -595,6 +598,11 @@ export class QuotationPage implements OnInit {
   /** The marked lines before tax; a line that cannot be read yet counts once it can. */
   protected readonly preventionCents = computed(() =>
     preventionNetCents(this.parsed().filter((line) => line !== null)),
+  );
+
+  /** What a letter to an authority is about (BC58). */
+  protected readonly subject = computed(() =>
+    [this.shown()?.title, this.project()?.label].filter((part) => part !== undefined).join(' · '),
   );
 
   protected readonly hasOpen = computed(() =>

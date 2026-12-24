@@ -146,6 +146,23 @@ export type RouteId =
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
+  | 'vehicleLetters.list'
+  | 'vehicleLetters.due'
+  | 'vehicleLetters.add'
+  | 'vehicleLetter.update'
+  | 'vehicleLetter.remove'
+  | 'worksite.condition.get'
+  | 'worksite.condition.addRound'
+  | 'conditionRound.update'
+  | 'conditionRound.remove'
+  | 'conditionRound.addPlace'
+  | 'conditionPlace.remove'
+  | 'conditionPhoto.get'
+  | 'conditionPhoto.put'
+  | 'conditionPhoto.remove'
+  | 'worksite.accessNotices.add'
+  | 'accessNotice.update'
+  | 'accessNotice.remove'
   | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
@@ -402,6 +419,10 @@ export type RouteId =
   | 'quotation.get'
   | 'quotation.revisions.create'
   // Private-customer contract checks and the ten-year insurance (BC24, ADR 0087).
+  | 'tenders.list'
+  | 'quotation.tender.get'
+  | 'quotation.tender.save'
+  | 'quotation.tender.remove'
   | 'quotation.contractChecks.get'
   | 'quotation.contractChecks.save'
   | 'liabilityInsurance.get'
@@ -728,6 +749,38 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/waste-removals/:id/photo',
     methods: { GET: 'wasteRemoval.photo.get', PUT: 'wasteRemoval.photo.put' },
   },
+  // The street and the neighbours before and after the work, a company choice (BC54, ADR 0127).
+  { path: '/worksites/:id/condition', methods: { GET: 'worksite.condition.get' } },
+  {
+    path: '/worksites/:id/condition-rounds',
+    methods: { POST: 'worksite.condition.addRound' },
+  },
+  {
+    path: '/condition-rounds/:id',
+    methods: { PUT: 'conditionRound.update', DELETE: 'conditionRound.remove' },
+  },
+  { path: '/condition-rounds/:id/places', methods: { POST: 'conditionRound.addPlace' } },
+  { path: '/condition-places/:id', methods: { DELETE: 'conditionPlace.remove' } },
+  {
+    path: '/condition-places/:id/photos/:photoId',
+    methods: {
+      GET: 'conditionPhoto.get',
+      PUT: 'conditionPhoto.put',
+      DELETE: 'conditionPhoto.remove',
+    },
+  },
+  { path: '/worksites/:id/access-notices', methods: { POST: 'worksite.accessNotices.add' } },
+  {
+    path: '/access-notices/:id',
+    methods: { PUT: 'accessNotice.update', DELETE: 'accessNotice.remove' },
+  },
+  // Letters about a vehicle's traffic fines, a company choice (BC60, ADR 0128): alleged offences.
+  { path: '/vehicle-letters', methods: { GET: 'vehicleLetters.list', POST: 'vehicleLetters.add' } },
+  { path: '/vehicle-letters/due', methods: { GET: 'vehicleLetters.due' } },
+  {
+    path: '/vehicle-letters/:id',
+    methods: { PUT: 'vehicleLetter.update', DELETE: 'vehicleLetter.remove' },
+  },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
   { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
   { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },
@@ -918,6 +971,16 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/quotations', methods: { GET: 'quotations.list', POST: 'quotations.create' } },
   { path: '/quotations/:id', methods: { GET: 'quotation.get' } },
   { path: '/quotations/:id/revisions', methods: { POST: 'quotation.revisions.create' } },
+  // The dates of a public tender (BC58, ADR 0126): administrators only.
+  { path: '/tenders', methods: { GET: 'tenders.list' } },
+  {
+    path: '/quotations/:id/tender',
+    methods: {
+      GET: 'quotation.tender.get',
+      PUT: 'quotation.tender.save',
+      DELETE: 'quotation.tender.remove',
+    },
+  },
   {
     path: '/quotations/:id/contract-checks',
     methods: { GET: 'quotation.contractChecks.get', PUT: 'quotation.contractChecks.save' },

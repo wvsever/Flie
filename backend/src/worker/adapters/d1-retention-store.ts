@@ -19,7 +19,6 @@ import type {
   DeletedWithholdingChecks,
   DeletedAccidents,
   DeletedPrivacyLog,
-  ChoiceYears,
   DeletedInstalledDevices,
   DeletedCounterpartyPayments,
   DeletedSupplierInvoices,
@@ -94,6 +93,9 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   accident: 'SELECT 1 FROM accident_log r WHERE r.id = a.resource_id',
   'privacy-log': 'SELECT 1 FROM privacy_log r WHERE r.id = a.resource_id',
   'maintained-appliance': 'SELECT 1 FROM maintained_appliances r WHERE r.id = a.resource_id',
+  'condition-round': 'SELECT 1 FROM condition_rounds r WHERE r.id = a.resource_id',
+  'access-notice': 'SELECT 1 FROM site_access_notices r WHERE r.id = a.resource_id',
+  'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'purchase-request': 'SELECT 1 FROM purchase_requests r WHERE r.id = a.resource_id',
   'purchase-order': 'SELECT 1 FROM purchase_orders r WHERE r.id = a.resource_id',
@@ -164,6 +166,7 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM privacy_log t WHERE t.worker_id = w.id)
   -- Work on a refrigerant is kept five years at least (BC57), with who did it.
   OR EXISTS (SELECT 1 FROM appliance_visits t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = w.id)
@@ -217,6 +220,9 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
   OR EXISTS (SELECT 1 FROM snag_links t WHERE t.worksite_id = s.id)
+  -- Photos of the street and neighbours, and access notices (BC54), go after their own years.
+  OR EXISTS (SELECT 1 FROM condition_rounds t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM site_access_notices t WHERE t.worksite_id = s.id)
   -- Ground findings (BC27) go with their work order, which keeps the site already.
   OR EXISTS (SELECT 1 FROM ground_findings t WHERE t.worksite_id = s.id)
   -- Expense receipts (BC14) keep their site until the photo retention period removes them.
@@ -701,6 +707,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
   {
@@ -712,6 +719,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_papers t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
@@ -1619,32 +1627,6 @@ export class D1RetentionStore implements RetentionStore {
       trips: changes(trips),
       corrections: changes(corrections),
       auditEvents: changes(auditEvents),
-    };
-  }
-
-  async choiceYears(): Promise<ChoiceYears> {
-    const row = await this.db
-      .prepare(
-        `SELECT withholding_years, payment_years, accident_years,
-           (SELECT value FROM company_choice_values WHERE name = 'installerNoticeYears')
-             AS installer_notice_years,
-           (SELECT value FROM company_choice_values WHERE name = 'privacyLogYears')
-             AS privacy_log_years
-         FROM company_choices WHERE id = 1`,
-      )
-      .first<{
-        withholding_years: number;
-        payment_years: number;
-        accident_years: number;
-        installer_notice_years: number | null;
-        privacy_log_years: number | null;
-      }>();
-    return {
-      withholdingCheckYears: row?.withholding_years ?? DEFAULT_CHOICES.withholdingYears,
-      counterpartyPaymentYears: row?.payment_years ?? DEFAULT_CHOICES.paymentYears,
-      accidentYears: row?.accident_years ?? DEFAULT_CHOICES.accidentYears,
-      installedDeviceYears: row?.installer_notice_years ?? DEFAULT_CHOICES.installerNoticeYears,
-      privacyLogYears: row?.privacy_log_years ?? DEFAULT_CHOICES.privacyLogYears,
     };
   }
 

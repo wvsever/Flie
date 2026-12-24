@@ -192,6 +192,8 @@ import { sendVehiclePaperReminders } from '../application/vehicle-paper-reminder
 import * as lendingNotes from '../application/lending-notes';
 import * as welcome from '../application/welcome';
 import { D1WelcomeStore } from './adapters/d1-welcome-store';
+import * as tenders from '../application/tenders';
+import { D1TenderStore } from './adapters/d1-tender-store';
 import * as contractChecks from '../application/contract-checks';
 import * as premiumSheets from '../application/premium-sheets';
 import { D1ContractCheckStore } from './adapters/d1-contract-check-store';
@@ -230,6 +232,10 @@ import { D1WasteRemovalStore } from './adapters/d1-waste-removal-store';
 import * as accidentLog from '../application/accident-log';
 import * as installedDevices from '../application/installed-devices';
 import { D1AccidentStore } from './adapters/d1-accident-store';
+import * as siteCondition from '../application/site-condition';
+import { D1SiteConditionStore } from './adapters/d1-site-condition-store';
+import * as vehicleLetters from '../application/vehicle-letters';
+import { D1VehicleLetterStore } from './adapters/d1-vehicle-letter-store';
 import * as inspectionDossier from '../application/inspection-dossier';
 import { D1InspectionDossierLog } from './adapters/d1-inspection-dossier-log';
 import * as withholdingChecks from '../application/withholding-checks';
@@ -1816,6 +1822,7 @@ const SITE_PERMIT_HANDLERS = {
           coordination: new D1SiteCoordinationStore(c.env.DB),
           choices: new D1CompanyChoicesStore(c.env.DB),
           products: new D1HazardousProductStore(c.env.DB),
+          condition: new D1SiteConditionStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -1870,6 +1877,15 @@ function quotationDeps(c: Context): quotations.QuotationDeps {
   };
 }
 
+/** The dates of a public tender (BC58, ADR 0126); administrators only. */
+function tenderDeps(c: Context): tenders.TenderDeps {
+  return {
+    tenders: new D1TenderStore(c.env.DB),
+    quotations: new D1QuotationStore(c.env.DB),
+    clock: c.sites.clock,
+  };
+}
+
 /** Private-customer contract checks (BC24, ADR 0087); administrators only. */
 function contractCheckDeps(c: Context): contractChecks.ContractCheckDeps {
   return {
@@ -1903,6 +1919,21 @@ const QUOTATION_HANDLERS = {
         result.ok && result.value.replayed ? 200 : 201,
       );
     }),
+  'tenders.list': siteRead(
+    (c) => tenders.listTenders(tenderDeps(c), c.actor),
+    (value) => value,
+  ),
+  'quotation.tender.get': siteRead(
+    (c) => tenders.getTender(tenderDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotation.tender.save': siteMutation((c, b) =>
+    tenders.saveTender(tenderDeps(c), c.actor, id(c), b),
+  ),
+  'quotation.tender.remove': siteRead(
+    (c) => tenders.removeTender(tenderDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'quotation.contractChecks.get': siteRead(
     (c) => contractChecks.getContractChecks(contractCheckDeps(c), c.actor, id(c)),
     (value) => value,
@@ -2100,6 +2131,144 @@ const INSTALLED_DEVICE_HANDLERS = {
   ),
   'installerNotices.markSent': siteMutation((c, b) =>
     installedDevices.markDevicesSent(deviceDeps(c), c.actor, b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+function vehicleLetterDeps(c: Context): vehicleLetters.VehicleLetterDeps {
+  return {
+    ...c.sites,
+    vehicles: new D1VehicleStore(c.env.DB),
+    letters: new D1VehicleLetterStore(c.env.DB),
+  };
+}
+
+/** Letters about a vehicle's traffic fines, while the company records them (BC60, ADR 0128). */
+const VEHICLE_LETTER_HANDLERS = {
+  'vehicleLetters.list': siteRead(
+    (c) => vehicleLetters.listLetters(vehicleLetterDeps(c), c.actor),
+    (value) => value,
+  ),
+  'vehicleLetters.due': siteRead(
+    (c) => vehicleLetters.dueLetters(vehicleLetterDeps(c), c.actor),
+    (letters) => ({ letters }),
+  ),
+  'vehicleLetters.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehicleLetters.addLetter(vehicleLetterDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+    }),
+  'vehicleLetter.update': siteMutation((c, b) =>
+    vehicleLetters.updateLetter(vehicleLetterDeps(c), c.actor, id(c), b),
+  ),
+  'vehicleLetter.remove': siteRead(
+    (c) => vehicleLetters.removeLetter(vehicleLetterDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+function conditionDeps(c: Context): siteCondition.SiteConditionDeps {
+  return { ...c.sites, condition: new D1SiteConditionStore(c.env.DB) };
+}
+
+/** The street and the neighbours before and after the work, and access notices (BC54, ADR 0127). */
+const CONDITION_HANDLERS = {
+  'worksite.condition.get': siteRead(
+    (c) => siteCondition.readSiteCondition(conditionDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  // A replay answers 200 with the stored record, so a resend from the outbox is safe.
+  'worksite.condition.addRound': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteCondition.addRound(conditionDeps(c), c.actor, id(c), body);
+      return respond(
+        c,
+        result,
+        (outcome) => outcome.value,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'conditionRound.update': siteMutation((c, b) =>
+    siteCondition.updateRound(conditionDeps(c), c.actor, id(c), b),
+  ),
+  'conditionRound.remove': siteRead(
+    (c) => siteCondition.removePart(conditionDeps(c), c.actor, { kind: 'round', id: id(c) }),
+    (value) => value,
+  ),
+  'conditionRound.addPlace': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteCondition.addPlace(conditionDeps(c), c.actor, id(c), body);
+      return respond(
+        c,
+        result,
+        (outcome) => outcome.value,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'conditionPlace.remove': siteRead(
+    (c) => siteCondition.removePart(conditionDeps(c), c.actor, { kind: 'place', id: id(c) }),
+    (value) => value,
+  ),
+  'conditionPhoto.remove': siteRead(
+    (c) =>
+      siteCondition.removePart(
+        conditionDeps(c),
+        c.actor,
+        { kind: 'photo', id: c.params['photoId'] ?? '' },
+        id(c),
+      ),
+    (value) => value,
+  ),
+  'conditionPhoto.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const result = await siteCondition.uploadConditionPhoto(conditionDeps(c), c.actor, {
+      placeId: id(c),
+      photoId: c.params['photoId'] ?? '',
+      declaredType: (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null,
+      takenAt: c.url.searchParams.get('takenAt'),
+      bytes,
+    });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'conditionPhoto.get': async (c) => {
+    const result = await siteCondition.readConditionPhoto(
+      conditionDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.photo.contentType,
+      result.value.photo.sizeBytes,
+      result.value.object.body,
+    );
+  },
+  'worksite.accessNotices.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteCondition.addAccessNotice(conditionDeps(c), c.actor, id(c), body);
+      return respond(
+        c,
+        result,
+        (outcome) => outcome.value,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'accessNotice.update': siteMutation((c, b) =>
+    siteCondition.updateAccessNotice(conditionDeps(c), c.actor, id(c), b),
+  ),
+  'accessNotice.remove': siteRead(
+    (c) => siteCondition.removeAccessNotice(conditionDeps(c), c.actor, id(c)),
+    (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -4224,6 +4393,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...MAINTENANCE_HANDLERS,
   ...ENERGY_EVIDENCE_HANDLERS,
   ...INSTALLED_DEVICE_HANDLERS,
+  ...VEHICLE_LETTER_HANDLERS,
+  ...CONDITION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...SUPPLIER_INVOICE_HANDLERS,
@@ -4564,12 +4735,15 @@ export default {
     const sites = siteDeps(env, deps);
     const timeZone = await sites.companyTimeZone();
     const periods = await sites.retention.getPolicy();
+    // So are the periods under Company choices.
+    const choices = await sites.choices.get();
     const nightlySites = {
       ...sites,
       companyTimeZone: () => Promise.resolve(timeZone),
       retention: Object.assign(new D1RetentionStore(env.DB), {
         getPolicy: () => Promise.resolve(periods),
       }),
+      choices: { get: () => Promise.resolve(choices) },
     };
     const result = await photos.photoMaintenance(nightlySites, now);
     // Snag photos (BC19) follow the same retention, on accepted snags.
@@ -4585,6 +4759,22 @@ export default {
         snagPhotos,
         findingPhotos,
       }),
+    );
+    // The street and the neighbours (BC54, ADR 0127): the years on Company choices. Counts only.
+    const condition = await siteCondition.siteConditionMaintenance(
+      { ...nightlySites, condition: new D1SiteConditionStore(env.DB) },
+      now,
+    );
+    console.log(
+      JSON.stringify({ level: 'info', message: 'site condition maintenance', ...condition }),
+    );
+    // Letters about a vehicle's fines (BC60, ADR 0128): the periods on Company choices. Counts only.
+    const letters = await vehicleLetters.vehicleLetterMaintenance(
+      { ...nightlySites, letters: new D1VehicleLetterStore(env.DB) },
+      now,
+    );
+    console.log(
+      JSON.stringify({ level: 'info', message: 'vehicle letter maintenance', ...letters }),
     );
     // Expense receipts (BC14, ADR 0037): their own period in whole years under Record retention.
     const period = await expenseReceipts.receiptPeriod(nightlySites, now);

@@ -422,6 +422,15 @@ export interface DemoText {
     readonly ladder: { readonly activity: string; readonly event: string };
     readonly pallet: { readonly activity: string; readonly event: string };
   };
+  /** The street and a neighbouring house before the work, and a scaffold there (BC54, ADR 0127). */
+  readonly condition: {
+    readonly remarks: string;
+    readonly places: readonly { readonly place: string; readonly remark: string | null }[];
+    readonly address: string;
+    readonly purpose: string;
+    readonly area: string;
+    readonly protection: string;
+  };
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
   /**
@@ -448,6 +457,9 @@ export interface DemoText {
     readonly scaffold: string;
     readonly edgeProtection: string;
     readonly roofing: string;
+    /** A quotation for a public tender that is still open (BC58, ADR 0126). */
+    readonly tenderTitle: string;
+    readonly tenderAuthority: string;
   };
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
@@ -715,6 +727,20 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         event: 'Een doos gleed van de stapel (demo)',
       },
     },
+    condition: {
+      remarks: 'Droog weer, straat vrij (demo)',
+      places: [
+        {
+          place: 'Voorbeeldstraat 14, voorgevel (demo)',
+          remark: 'Haarscheur boven de deur (demo)',
+        },
+        { place: 'Voetpad en boordsteen (demo)', remark: null },
+      ],
+      address: 'Voorbeeldstraat 14, Mechelen (demo)',
+      purpose: 'Stelling voor de zijgevel (demo)',
+      area: 'Strook van 1,5 m langs de gevel (demo)',
+      protection: 'Platen op het gras (demo)',
+    },
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     quotation: {
       title: 'Badkamer en keuken vernieuwen (demo)',
@@ -734,6 +760,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       scaffold: 'Gevelsteiger plaatsen en weghalen (demo)',
       edgeProtection: 'Randbeveiliging dak, per week (demo)',
       roofing: 'Dakdichting plaatsen (demo)',
+      tenderTitle: 'Refter vernieuwen (demo)',
+      tenderAuthority: 'Scholengroep Voorbeeld (demo)',
     },
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
@@ -995,6 +1023,20 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         event: 'Une boîte a glissé de la pile (démo)',
       },
     },
+    condition: {
+      remarks: 'Temps sec, rue dégagée (démo)',
+      places: [
+        {
+          place: 'Rue de l’Exemple 14, façade avant (démo)',
+          remark: 'Microfissure au-dessus de la porte (démo)',
+        },
+        { place: 'Trottoir et bordure (démo)', remark: null },
+      ],
+      address: 'Rue de l’Exemple 14, Malines (démo)',
+      purpose: 'Échafaudage pour la façade latérale (démo)',
+      area: 'Bande de 1,5 m le long de la façade (démo)',
+      protection: 'Plaques sur la pelouse (démo)',
+    },
     withholdingFacades: 'Façades Exemple (démo)',
     quotation: {
       title: 'Rénovation salle de bains et cuisine (démo)',
@@ -1014,6 +1056,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       scaffold: 'Montage et démontage de l’échafaudage (démo)',
       edgeProtection: 'Garde-corps de toiture, par semaine (démo)',
       roofing: 'Pose de l’étanchéité (démo)',
+      tenderTitle: 'Rénovation du réfectoire (démo)',
+      tenderAuthority: 'Groupe scolaire Exemple (démo)',
     },
     receipts: {
       parking: 'Parking près du chantier (démo)',
