@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-435260bee17ca0e7834395ef",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "49798424a1aa204282dcdd1d9c8981b8bbe9c791",
+  "startedAt": "2026-12-24T01:41:00Z",
+  "completedAt": "2026-12-24T02:01:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    }
+  ],
+  "assigned": [
+    "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+    "lk-6684d369-5dee-42fa-9669-f7b4dcab6007"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+      "inputSha256": "355ced2cb3f74728e1e3c0b494ae3a5b2bab21379c6bd2849b44efb3298acab9",
+      "outputSha256": "08e4f894146f5c54e2928b103c3986dcf7efccd51361832bfc531cf08c2c6217",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The Dutch text of art. 57 gives \"tien dagen\" for programmed worksites and \"drie werkdagen\" for permit worksites. Art. 4 of the same ordinance provides that periods count in working days unless provided otherwise. The record states a bare \"ten days\" without the art. 4 default and without saying that the unit is unsettled. A late notice is punishable (art. 81 § 3, 1°), so a reader who counts calendar days can be late.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the period as ten days in the text, add that art. 4 makes working days the default counting unit, and mark the unit as unsettled if the contrast with \"drie werkdagen\" is considered a contrary provision. Cite art. 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolutionNote": "The timing gives ten days as in the text, the working-day default of art. 4 and the definition of a working day, and marks the unit as UNKNOWN. The fine of art. 81, § 3, 1° is added.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "A limitation still says that the entry into force or the implementing decree was not verified, although art. 49 § 1 of the archived implementing decree of 4 April 2019 puts the ordinance in force on 1 October 2019 with listed exceptions. Arts. 27 and 28 and annex 5 of that decree also bear on the notice.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the limitation by the commencement rule of art. 49 § 1 of the archived implementing decree. Refer to arts. 27 and 28 and annex 5.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolutionNote": "The commencement rule of art. 49, § 1 of the implementing decree is cited and arts. 27 and 28 are recorded.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "A limitation gives the SHA-256 of the superseded file (4b17bfff...) and says that Justel records no amendments. The fresh copy lists the decree of 4 April 2019 under \"Wijziging(en)\". It concerns the commencement; no change of the quoted text was seen.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Give the hash of the fresh copy and mention the listed decree.",
+          "rootCause": "STALE_NOTE",
+          "id": "f3",
+          "resolutionNote": "The limitation gives the hash of the fresh copy and names the listed decree.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-164e0e36f17cf03645e38fc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9be9591df91abc1fd930a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+      "inputSha256": "76a7022f5887cc9f2a13c112a39c13f7dd62778f90d4805229fba7628d266edd",
+      "outputSha256": "00e89837e1ade6980592a279974c350e00509093f94579a3f3184aad64b5e597",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record says without qualification that buffer vessels are excluded. The cited passage continues between brackets: \"reserve aan koelmiddel in een opslagtank waarvan de afnameleiding afgesloten is van het koelcircuit, is wel ingedeeld\". A reserve of refrigerant in a storage tank whose outlet pipe is shut off from the cooling circuit is therefore classified. An operator of such a tank gets the wrong answer. The three classes match the text.",
+          "proposedCorrection": "Add that a reserve of refrigerant in a storage tank whose outlet pipe is shut off from the cooling circuit is classified, and extend quote e1 with that sentence.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quotation e1 now runs to the end of the sentence, and a condition and the exception say that the shut-off refrigerant reserve is classified.",
+          "resolutionEvidence": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-ed937175-3ad6-4731-9ee4-e392369c81ef",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-967e71a2-3c6a-4805-bdb0-5237e13a224f",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}
