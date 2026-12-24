@@ -1,0 +1,807 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8333c920a67a6ed699549419",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+  "startedAt": "2026-12-24T09:06:41Z",
+  "completedAt": "2026-12-24T09:14:25Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": [
+    "lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04",
+    "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650",
+    "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+    "lk-7016b71a-2f4a-42a2-af92-000000000004",
+    "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+    "lk-a0ae05a4-3e08-43e0-bfdf-96884e75f12f",
+    "lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd",
+    "lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432",
+    "lk-dc2eae13-080c-4203-b654-dd5ad382d744",
+    "lk-efeee4bf-ced6-49d3-9e9f-38cc3d562ee4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04",
+      "inputSha256": "89d1323761149f470c8fb7a7bb2ee71fc5e63f44d4a304e3e0065164b24810c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Soil Decree art. 31 also has an archived future version (Codex 1429116, start 3000-01-01, DateToBeDeterminedByFlemishGovernment) that the record does not mention; the current version is correctly used, but the limitation should say that the one-off terms may change when that version commences.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e18",
+            "e19",
+            "e20"
+          ],
+          "proposedCorrection": "Add a limitation that Soil Decree art. 31 has a future version with a commencement still to be set by the Flemish Government, not read as current law.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Rubric 2.3.7 c) and d) cover the same storage awaiting treatment and treatment of dredged material as 2.2.8 a) and b) when linked to a mono-landfill of item a); the record says the rows are marked 'A, I' but does not say what the letter I means (VLAREBO art. 22 refers to installations marked I in the 'Categorie' column for the municipal inventory). Small clarity point; the row-choice question is already left open in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70d53f886007e65e35b939fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a6bbefe1a5dee5e9f26f2ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1f580e7776e7b703968adb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "definitions of the soil-materials chapter; no bearing on the row"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7016b71a-2f4a-42a2-af92-000000000004": "159a259d807491954fbc0aab571f14ee9f5f084502c29616622667a15e622cde",
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d",
+        "lk-7f3e39cc-e918-4491-a7e2-f38299378b16": "e9a663f78e3730aded5e59402a00c5cd898fdad7c1b53e500c3aba17890f54db"
+      },
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (explanations, remarks and exceptions made applicable by annex I footnote (4)): not archived",
+        "Flemish Government designations of temporary and mobile installations (DABM art. 5.1.1, 10° and 11°): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "89d1323761149f470c8fb7a7bb2ee71fc5e63f44d4a304e3e0065164b24810c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or dredging contractor operating a pre-1 June 2015 storage or treatment site for dredged material in Flanders, or transferring such land, falls under this row subject to the art. 21 exclusions.",
+        "blind": true
+      },
+      "notes": "Row 2.2.8 a) and b), category A, checked in Codex annex I versions 1540429 (2016-02-01) and 1356683 (2019-04-01, no end date); legend A identical in all annex versions; art. 21 (1494946, no future version), art. 62 (1553778 from 2026-12-06, in force on review date; earlier 1310286 ended 2026-12-05), art. 64 (1520649) and Soil Decree arts. 2, 31, 164 read in the archived JSON. No other ACTIVE record states row 2.2.8."
+    },
+    {
+      "propositionId": "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650",
+      "inputSha256": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exclusions are summarised loosely ('statutory temporary and mobile activities', 'check full wording') and every claim cites all of e1-e11. The quoted art. 21, second paragraph, is correct; the summary should name the five exclusions precisely (closure before 11 February 1946; temporary installations and activities of DABM art. 5.1.1, 11°; mobile or movable installations of art. 5.1.1, 10°; waste used for a functional hard surface distinguishable from soil material; installations in soil remediation works whose conformity certificate counts as notification or permit) and cite e5-e10 only.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ],
+          "proposedCorrection": "State the five exclusions as in art. 21, second paragraph, with evidence e5-e10."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/evidence/10",
+          "explanation": "e11 quotes art. 21, third paragraph (column 8 indicates which risk installations are under the art. 33bis duty and the one-off deadlines of 7 January 2014 and 7 July 2015), but no claim states it; either drop e11 or say that this paragraph is recorded elsewhere (lk-8a13f9bc covers art. 33bis, § 2).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e11"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'Persons assessing risk installations' is vague; the provision defines the list for the Soil Decree and VLAREBO and so concerns operators, owners and transferors of risk land.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "municipal inventory information"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "soil-materials chapter definitions"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government designations of temporary and mobile installations (DABM art. 5.1.1, 10° and 11°): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that operate or transfer land with risk installations in Flanders need the pre- and post-1 June 2015 list split and the exclusions (temporary building-site installations, mobile installations).",
+        "blind": true
+      },
+      "notes": "Art. 21 read in full in Codex version 1494946 (2024-02-12, no end date, no future version); Soil Decree art. 2, 14° (risk installations are those on the Government's list) and art. 6 checked. Quotes exact. No duplicate ACTIVE record of art. 21 found; many rubric records depend on this one."
+    },
+    {
+      "propositionId": "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+      "inputSha256": "b5a3bd80b2442ea81c9224b9b8bd7fa450e444f379f2f07c0e16464e265630cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Soil Decree art. 31 also has an archived future version (Codex 1429116, start 3000-01-01, DateToBeDeterminedByFlemishGovernment) that the record does not mention; the current version is correctly used, but the limitation should say that the one-off terms may change when that version commences.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e14",
+            "e15",
+            "e16"
+          ],
+          "proposedCorrection": "Add a limitation that Soil Decree art. 31 has a future version with a commencement still to be set.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22816d4edede6200c82a2a4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "legend O/A/B"
+        },
+        {
+          "passageId": "p-cf0b7b9f6252e91e27aeb1ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "legend and annex footnotes"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7016b71a-2f4a-42a2-af92-000000000003": "0297ef66f4d1c06fdc514314c08b8b371335905c56107b994b4752b9ce2bfae7",
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d",
+        "lk-68560b7a-ee04-474c-8c26-c877d10d2a05": "1a940b9b74f52fda0aa0eaa42ad71070b664eb13251f18f3ac6d691a04d0a642"
+      },
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (explanations, remarks and exceptions made applicable by annex I footnote (4)): not archived",
+        "VLAREM I annex 2B (dangerous substances) as in force on 31 May 2015: not archived",
+        "Flemish Government designations of temporary and mobile installations (DABM art. 5.1.1, 10° and 11°): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "b5a3bd80b2442ea81c9224b9b8bd7fa450e444f379f2f07c0e16464e265630cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor discharging industrial waste water indirectly into groundwater inside water abstraction or protection zones at a pre-1 June 2015 site, or transferring such land, is covered.",
+        "blind": true
+      },
+      "notes": "Rubric 52.1.1, 2°, category O, verified in annex versions 1540341 (2014-10-04) and 1356683 (2019-04-01); item 1° absent, 3° is category A as the limitations say. Art. 31 §§ 1-3 terms (31 January 2027 for O) verified. Not a duplicate of lk-c347a932 (different row, 52.2)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000004",
+      "inputSha256": "159a259d807491954fbc0aab571f14ee9f5f084502c29616622667a15e622cde",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The legend is the 'Verklaring van de symbolen' of VLAREBO annex I, i.e. the list for risk installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°). The record speaks of 'the applicable classification list' without saying so; the sibling legend O record (lk-7016b71a-...-000000000003) states this scope. Post-31 May 2015 installations are classified by column 8 of the DABM classification list, which has its own markings (A*, B*).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e5"
+          ],
+          "proposedCorrection": "Title and actor: 'VLAREBO annex I legend A (risk installations whose operation began before 1 June 2015, subject to the art. 21 exclusions)'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "159a259d807491954fbc0aab571f14ee9f5f084502c29616622667a15e622cde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Category A determines periodic exploratory soil investigations for construction-related risk installations such as waste and dredged-material sites.",
+        "blind": true
+      },
+      "notes": "Legend A wording identical in every archived annex I version (2014-10-04, 2016-02-01, 2019-04-01 incl. consolidated 1356683); no end date. Only ACTIVE definition record of legend A."
+    },
+    {
+      "propositionId": "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+      "inputSha256": "7555778b8587bc38717919dec5a46cb33d9aa2c56b442f57c4598191dd7f720f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 23 § 4 appeal, not part of claim"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7555778b8587bc38717919dec5a46cb33d9aa2c56b442f57c4598191dd7f720f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor operating a permit-bound installation on contaminated land can be summoned under art. 22 and needs the appeal route and term.",
+        "blind": true
+      },
+      "notes": "Art. 22 (1510477 from 2024-07-20; future 1429111 without the appeal paragraph, start 3000-01-01), art. 153 (1124492), 154 (1548629) and 155 (1548630) with future versions reading '...', and art. 4 (1329939, no future version) read in full. Claims, terms and inadmissibility conditions match. Sibling appeal records for arts. 11, 12, 27, 122 concern other decisions; not duplicates."
+    },
+    {
+      "propositionId": "lk-a0ae05a4-3e08-43e0-bfdf-96884e75f12f",
+      "inputSha256": "b6b7c8f6025c7aa73179eb5b1c8f2655d5f3297d12423c9004e780ac1bde766d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b51ed21f3af3d19725177c4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae1e9889991d2ea5fa1c5623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e798684dbd816210e1a15012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01db6e6f5e3b37041b7d4428",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-268a926d5ed17ad29ad4e22e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b626190e0ed247c9d1224a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a65c9fa6445f9a26a5102a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8387e0db2304f7b2e170da4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b0036224c24fe3e46cd17d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-872cf3769468a34dd4deb6a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1af062c4eecd6482b8862f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-17685048-6e38-4b93-b391-935ea8d267dc": "d0952976434f49cf73cd036a162c49315d4d818de63de93c4b97b9f31a2dcaf6",
+        "lk-df50f958-d21b-4b53-8ddb-1e20a6504e10": "46b2a62593805d97e28776e0b2cc803377f136e06381e7f344cdfdc179ef9faa"
+      },
+      "attestation": {
+        "propositionSha256": "b6b7c8f6025c7aa73179eb5b1c8f2655d5f3297d12423c9004e780ac1bde766d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company is the person liable to carry out aftercare after soil remediation; the record correctly says a contractor doing the works does not owe the security as such.",
+        "blind": true
+      },
+      "notes": "Soil Decree art. 71 (1083050; future 1429124 keeps § 3), art. 2, 25°, art. 97 § 3, art. 135, art. 161bis (1548631 from 2026-08-20), art. 164 and VLAREBO arts. 8-12 (current versions, no future versions) read. The overlap with art. 161bis is correctly left UNKNOWN. No duplicate ACTIVE record of art. 71 § 3 found."
+    },
+    {
+      "propositionId": "lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd",
+      "inputSha256": "a1da960eee75970d3838959c5d500c20baccffee5e0023c4c81b0cd65f97505f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Soil Decree art. 31 also has an archived future version (Codex 1429116, start 3000-01-01, DateToBeDeterminedByFlemishGovernment) that the record does not mention; the current version is correctly used, but the limitation should say that the one-off terms may change when that version commences.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e14",
+            "e15",
+            "e16"
+          ],
+          "proposedCorrection": "Add a limitation that Soil Decree art. 31 has a future version with a commencement still to be set.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99e973e7180e48e80a4900cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22816d4edede6200c82a2a4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "legend O/A/B"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7016b71a-2f4a-42a2-af92-000000000003": "0297ef66f4d1c06fdc514314c08b8b371335905c56107b994b4752b9ce2bfae7",
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d",
+        "lk-68560b7a-ee04-474c-8c26-c877d10d2a05": "1a940b9b74f52fda0aa0eaa42ad71070b664eb13251f18f3ac6d691a04d0a642"
+      },
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (explanations, remarks and exceptions made applicable by annex I footnote (4)): not archived",
+        "VLAREM I annex 2B (dangerous substances) as in force on 31 May 2015: not archived",
+        "Flemish Government designations of temporary and mobile installations (DABM art. 5.1.1, 10° and 11°): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "a1da960eee75970d3838959c5d500c20baccffee5e0023c4c81b0cd65f97505f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor discharging industrial waste water indirectly into groundwater outside water abstraction and protection zones at a pre-1 June 2015 site, or transferring such land, is covered.",
+        "blind": true
+      },
+      "notes": "Rubric 52.2, 2°, category O, and its agriculture/horticulture fertiliser exception verified in annex versions 1540341 and 1356683. Distinct row from 52.1.1, 2° (lk-6c27854f); not a duplicate."
+    },
+    {
+      "propositionId": "lk-cb1a5a16-e97b-4e9d-8eee-04c0cf74f432",
+      "inputSha256": "fb8c3334804af2959ca29033e4090952144526cad0d487525ae60ff63339153c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 16, § 2 says only that the operator 'is echter aansprakelijk' (is however liable). 'Instead of the person who caused the contamination' in the title is a reading of 'echter'; the limitations state it as a reading, but the title states it as text. Phrase the title as 'the operator, rather than (on the reading of 'echter') the person who caused it, is liable'.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom is KNOWN 2026-11-03, taken from the DABM definition passage, while art. 16 itself is in Codex version 1256766 from 23 February 2017 with no end and no future version. The date misstates when the rule applies; use 2017-02-23 (earliest archived) with a note that earlier versions are not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00f315c45b74f019ecac6e33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-538201fd0ff013232e300e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd3d670d7d2b5fc04d11d1c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-33fd2903-a44e-4262-b76d-eb5a764e732c": "7dcf63658a0334b33dc7dee0dc541b74129a8683dfbc64e0074290db5e812c13"
+      },
+      "attestation": {
+        "propositionSha256": "fb8c3334804af2959ca29033e4090952144526cad0d487525ae60ff63339153c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operating permit- or notification-bound installations or activities in Flanders bear this cost liability for contamination from their emissions.",
+        "blind": true
+      },
+      "notes": "Art. 16 §§ 1-3 read in full (1256766, no future version); art. 2, 12° and DABM art. 5.1.1, 4° checked. Split successor of lk-34b8c8e3; sibling lk-33fd2903 (§ 1) and lk-24e72833 (§ 3) are different rules."
+    },
+    {
+      "propositionId": "lk-dc2eae13-080c-4203-b654-dd5ad382d744",
+      "inputSha256": "50ca10b5fe38c58c5553af1c12dfb56d092e85c407eeab9255a6a6dca3785912",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "50ca10b5fe38c58c5553af1c12dfb56d092e85c407eeab9255a6a6dca3785912",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor operating a permit-bound installation on newly contaminated land may receive OVAM's letter setting the term.",
+        "blind": true
+      },
+      "notes": "Art. 11 current (1329942) and future (1429109) versions compared: first sentence of the second paragraph identical; art. 9 §§ 2-3 (1540453, from 2026-03-23) read. Separate records cover the appeal sentence and art. 11 first paragraph; no duplicate."
+    },
+    {
+      "propositionId": "lk-efeee4bf-ced6-49d3-9e9f-38cc3d562ee4",
+      "inputSha256": "e743160fa249130fd081b1ef67677f5df2ffcc78649eecf55de4e51a61103e93",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 6.8.3.1 is in VLAREM II part 6, chapter 6.8 'Niet ingedeelde installaties met betrekking tot gefluoreerde broeikasgassen', section 6.8.3 'Niet-ingedeelde elektrische schakelinrichtingen'; it applies only to non-classified switchgear. The record states it for 'anyone working on electrical switchgear containing fluorinated greenhouse gases'. For switchgear in classified installations the parallel rule is art. 4.4.8.2 (recorded in lk-3ddd514a); VLAREL art. 6, 2°, g) itself names both articles. As written the record overstates the provision's scope and overlaps the 4.4.8.2 record.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Title and actor: limit to non-classified (niet-ingedeelde) electrical switchgear containing fluorinated greenhouse gases (VLAREM II chapter 6.8, section 6.8.3), quote the section heading, and add a limitation pointing to art. 4.4.8.2 (lk-3ddd514a) for classified installations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The trainee exemption also lapses when the person obtains the recognition, and the person must show proof of enrolment on the supervisor's request (rest of the second paragraph, truncated in e2).",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9cfcd2b9dbb68fb6ec57196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.8.2.1"
+        },
+        {
+          "passageId": "p-6d8a44666367ee5cf66ec5cf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.8.4.1"
+        },
+        {
+          "passageId": "p-919215789a356a0bd74be05b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 6.8 heading: niet ingedeelde installaties"
+        },
+        {
+          "passageId": "p-7c910dfb8b0af24acb6d6dc2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "section 6.8.3 heading: niet-ingedeelde elektrische schakelinrichtingen"
+        },
+        {
+          "passageId": "p-d73e7686a3c03e67cd8bbc35",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.4.8.2, parallel rule for classified installations"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573 provisions on electrical switchgear: not checked against this record"
+      ],
+      "attestation": {
+        "propositionSha256": "e743160fa249130fd081b1ef67677f5df2ffcc78649eecf55de4e51a61103e93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical contractors working on SF6 or other F-gas switchgear outside classified installations need the recognised-technician rule.",
+        "blind": false
+      },
+      "notes": "Wording of art. 6.8.3.1 verified in flemish-vlarem-ii-1995 and unchanged in the 2026-12-13 Codex archive. Attested non-blind because the package lists this member under knownReviewExposure; the law was verified independently."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ]
+}
