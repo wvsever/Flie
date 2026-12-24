@@ -8,8 +8,8 @@
     "evidenceIds": ["e2", "e10"]
   },
   "action": {
-    "text": "Scale A gives, per one-way distance in km, a weekly amount for daily travel (\"Déplacement quotidien – Montant hebdomadaire\") and a daily mobility allowance (\"Indemnité de mobilité – Montant journalier\").",
-    "evidenceIds": ["e3", "e4"]
+    "text": "Scale A gives, per distance in km as shown on the train card or on the NMBS website (arts. 4 and 5 § 2 of the travel CAO of 30 September 2019), a weekly amount for daily travel (\"Déplacement quotidien – Montant hebdomadaire\") and a daily mobility allowance (\"Indemnité de mobilité – Montant journalier\").",
+    "evidenceIds": ["e3", "e4", "e11", "e12"]
   },
   "conditions": [
     {
@@ -36,7 +36,7 @@
   ],
   "limitations": [
     "Research package rq-ae4b8ab095472822ecbd12198e017282 (4 passages, all read; rows 1-11, 32-44, 85-97 and 134-150 are in the assigned passages; the other rows were not individually checked). The source is a copy published by a signatory union (ABVV Algemene Centrale), authority SECONDARY; the underlying deposit and any royal decree making the scales binding are not in this source. The source page states the scales are issued under the PC 124 travel CAO of 30 September 2019 (made generally binding by the royal decree of 6 September 2020, Gazette of 7 October 2020, archived as source pc124-travel-cao-2019-binding-2020-09-06); conditions for entitlement (who receives which allowance, driver categories, 10 km rules, mode of transport) are in that CAO, not in the table.",
-    "Table geometry checked against pdftotext -layout output of the archived PDF: column 1 distance in km, column 2 weekly amount, column 3 daily mobility allowance; rows 1-4 have no third value. The table ends at 150 km. Art. 5, § 2, of the travel CAO of 30 September 2019 (archived in the binding royal decree, source pc124-travel-cao-2019-binding-2020-09-06, passage p-954001785c527da755c820e5) sets the train mobility allowance at EUR 0.0870 times the kilometres shown on the train card or the NMBS website, and art. 5, § 1, makes it due only where the actual total daily distance is at least 10 km, which is consistent with the column starting at 5 km; whether the 2023 and 2026 amending CAOs changed these paragraphs was not checked here. Whether the table distance is one-way and how the weekly amount relates to the actual train-ticket price (e.g. a percentage of the season ticket) is not stated in the table and was not verified.",
+    "Table geometry checked against pdftotext -layout output of the archived PDF: column 1 distance in km, column 2 weekly amount, column 3 daily mobility allowance; rows 1-4 have no third value. The table ends at 150 km. Art. 5, § 2, of the travel CAO of 30 September 2019 (archived in the binding royal decree, source pc124-travel-cao-2019-binding-2020-09-06, passage p-954001785c527da755c820e5) sets the train mobility allowance at EUR 0.0870 times the kilometres shown on the train card or the NMBS website, and art. 5, § 1, makes it due only where the actual total daily distance is at least 10 km, which would fit the column starting at 5 km if the distance is one-way (an inference, not stated in the source); the amending CAOs of 26 June 2023 (pc124-cao-2023-06-26-travel: art. 5, § 4, art. 6 and art. 10) and 5 February 2026 (pc124-cao-2026-02-05-travel: arts. 1, 6 and 10) do not change these paragraphs or art. 4. Arts. 3 and 4 of the travel CAO define the scale A distance as the number of kilometres shown on the train card or on the NMBS website; neither the CAO nor the table says in so many words whether that is the one-way distance. How the weekly amount relates to the actual train-ticket price (e.g. a percentage of the season ticket) is not stated in the table and was not verified.",
     "Amounts are a secondary-source copy valid from 1 February 2026; later indexation (the scales are periodically adjusted) was not verified. Flie computes no pay and must not use these figures as current rates without the company's confirmation. No executable rule; empty collections do not imply absence."
   ],
   "jurisdiction": "BE",
@@ -141,18 +141,29 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "CONSTRUCTION/BOUW - CP/PC 124"
+    },
+    {
+      "id": "e11",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-85a59317d3973ab6969be3e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit barema bepaalt het wekelijks verschuldigd bedrag per afstand in kilometer, zoals vermeld op de treinkaart of op de website van de NMBS."
+    },
+    {
+      "id": "e12",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-954001785c527da755c820e5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is het dagbedrag van de mobiliteitsvergoeding gelijk aan 0,0870 EUR vermenigvuldigd met het aantal kilometers vermeld op de treinkaart of op de website van de NMBS."
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "2e23f5fb07606fd68ae8eb5b4f8627b1ce0eca646c0f85753de5d3989d2e56bd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the amounts match the PC 124 travel-cost table valid from 1 February 2026; the table is a union copy, not the binding instrument, and later indexation is not covered."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
