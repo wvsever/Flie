@@ -1,0 +1,1634 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-24eef71beaffac4f9cc36d42",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-17"
+  },
+  "baseCommit": "7296a53ad6c21026990126b5a96b15aec78d6e05",
+  "startedAt": "2026-12-24T02:29:34Z",
+  "completedAt": "2026-12-24T02:37:03Z",
+  "assigned": [
+    "lk-61cb3c93-7f69-46b9-811f-b511e31d9d87",
+    "lk-655e75b9-e1e0-4dd0-9c69-c6c048be0be8",
+    "lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05",
+    "lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef",
+    "lk-72b6266c-dd27-41f2-ab5f-db19907c521e",
+    "lk-7f5f1785-9353-429a-91e7-9a598bafd168",
+    "lk-80c4b108-dbd6-41c3-a8a2-0fc74775b58d",
+    "lk-835d1f07-f193-4602-9eb1-69c9fd09d9e4",
+    "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+    "lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7",
+    "lk-9833ef01-98de-4980-8e0b-4f8c06c54480",
+    "lk-98628534-b3b9-40be-a772-20a71cb5b72d",
+    "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+    "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+    "lk-c19b412f-f125-42ea-ad4e-25c0357fe0fd",
+    "lk-d75ddb9f-48d7-4808-92a4-06e9ed8e8d6c",
+    "lk-e5258927-66b3-4b7f-942d-c765c6683d7a",
+    "lk-f32cc4e9-5fef-489f-9931-1da7e29b12db"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-61cb3c93-7f69-46b9-811f-b511e31d9d87",
+      "inputSha256": "f633b59ae10c9f2cf73a77360a3b934f022c16c7b71ec090f4cb418688429c64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7bf155de1d511babb4a9e538",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-540370a5781371c6cb256050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-810de7150d9e4e2934dbbe79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ac674d93e127c7d50961746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2a944e169d37944f68e92c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e796c9308e33012be9f24c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "No royal decree declaring 200903/CO/124 generally binding is archived; none was found in a web search on 24 December 2026"
+      ],
+      "notes": "Art. 19 read: fixed term 1 November 2026 to 31 December 2028, no renewal, no provision with another duration. The erratum of 24 November 2026 does not touch the dates. Exclusive end 2029-01-01 is right. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "f633b59ae10c9f2cf73a77360a3b934f022c16c7b71ec090f4cb418688429c64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period November 2026 to December 2028.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-655e75b9-e1e0-4dd0-9c69-c6c048be0be8",
+      "inputSha256": "3c692a0e9559343a26b0b3aabf37fafb6554bf2ffc2268948df576d07eaa4a44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing says the agreement is generally binding by the royal decree published on 30 January 2023 and in force from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d): a binding decree never reaches back more than one year before its publication. General binding effect therefore starts on 30 January 2022; before that the agreement bound the parties of art. 19. The validity note only says that general binding force 'can begin later'. Parallel records of the same agreement state the limit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the sentence on arts. 32 and 19 of the Act of 5 December 1968 used in lk-22b3506c.",
+          "evidenceIds": [
+            "e15"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that the French Gazette text could not be read is out of date: it is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44bc9a532521fa46c0273ac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ec923666cf5e909b3a7840",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3370e2b03b034837c2aa3739",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f480da733cdbc1945baea741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6f0fe2586aaee893ca68cbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 75 of the 2021 agreement read in the deposited text and in the Gazette annex, with the amending agreement of 12 May 2022 (same dates, replaces art. 37 only). First paragraph: 1 September 2021 to 31 December 2022. Second paragraph: continued effect for agreements under Title II and chapter V of Title III. This provision is outside those parts, so the exclusive end 2023-01-01 is right for it. The text presents the rule as historical. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "3c692a0e9559343a26b0b3aabf37fafb6554bf2ffc2268948df576d07eaa4a44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period September 2021 to December 2022.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05",
+      "inputSha256": "3a814e05eaada91ea1c9b16bc1f60684fa99554bdac5bde9e50ff76af20773a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-27500b15bb47e5557b584b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9219f38e369a079b7d443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fcfddc7158fbbb91009d65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7618c1e186327c29e78fd974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No French text of agreement 106850/CO/124 is archived; the Gazette text read is Dutch only"
+      ],
+      "notes": "Arts. 1-3, 35 and 36 read: one fixed term, 1 January 2009 to 31 December 2010, no renewal clause; only art. 17, third paragraph, has a different start (art. 36). Exclusive end 2011-01-01 is right for this provision. The text presents the rule as expired. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "3a814e05eaada91ea1c9b16bc1f60684fa99554bdac5bde9e50ff76af20773a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period 2009-2010.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef",
+      "inputSha256": "1c8b57728904d0ab6e881875e8613cad42f70116fbaee7508cde538fbe1ed330",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ae6897cb1eee89d4cde37bbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5447b9a1501850c1f4d35b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7d89355588ceffcccb2da26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7618c1e186327c29e78fd974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No French text of agreement 106850/CO/124 is archived; the Gazette text read is Dutch only"
+      ],
+      "notes": "Arts. 1-3, 35 and 36 read: one fixed term, 1 January 2009 to 31 December 2010, no renewal clause; only art. 17, third paragraph, has a different start (art. 36). Exclusive end 2011-01-01 is right for this provision. The text presents the rule as expired. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "1c8b57728904d0ab6e881875e8613cad42f70116fbaee7508cde538fbe1ed330",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period 2009-2010.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-72b6266c-dd27-41f2-ab5f-db19907c521e",
+      "inputSha256": "d881245aebd24d462b5b4e03dcb1baa2635227fb96d3ecb562bab8a23d216925",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad1aa5a00544f4043f15c72d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1545778ab61106865117c066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf0463d41abfed834c083a36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4e83977ae0cf4c963569d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8636933c496f96385c8696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab3d13a4ed9a1ff9bfc35116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95db7a1671508ce653c0b498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0613d01be4c6951ec818f51c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403ab7e8ec6d66c1fd6a6116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34e974b62911e2f818487f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a9334d45901d53efca8c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 75 of the 2021 agreement read in the deposited text and in the Gazette annex, with the amending agreement of 12 May 2022 (same dates, replaces art. 37 only). First paragraph: 1 September 2021 to 31 December 2022. Second paragraph: continued effect for agreements under Title II and chapter V of Title III. This provision is outside those parts, so the exclusive end 2023-01-01 is right for it. The text presents the rule as historical. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "d881245aebd24d462b5b4e03dcb1baa2635227fb96d3ecb562bab8a23d216925",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period September 2021 to December 2022.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-7f5f1785-9353-429a-91e7-9a598bafd168",
+      "inputSha256": "ae9c41243692c3b025e43ec916fde7f83167744f7ead97f5830b3e02ea834826",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e2d08947078792eb5449932",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d35f2fce6f441104bb384bc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594f940538117a3cc870862a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No French text of agreement 106850/CO/124 is archived; the Gazette text read is Dutch only"
+      ],
+      "notes": "Arts. 1-3, 35 and 36 read: one fixed term, 1 January 2009 to 31 December 2010, no renewal clause; only art. 17, third paragraph, has a different start (art. 36). Exclusive end 2011-01-01 is right for this provision. The text presents the rule as expired. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "ae9c41243692c3b025e43ec916fde7f83167744f7ead97f5830b3e02ea834826",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period 2009-2010.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-80c4b108-dbd6-41c3-a8a2-0fc74775b58d",
+      "inputSha256": "4378071c62d97ac88c5eff885082017b2924ed610d6f72d01bc63a4823159a72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-34b77234063af1953e621857",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-484d43d3114f13e8a1ad6189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbaf41ad8bc31479443fefae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3083ccfa31ebbd64494e812b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-153ebf54326a9a1a58166e7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-050ea9750804db43f089030d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e796c9308e33012be9f24c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "No royal decree declaring 200903/CO/124 generally binding is archived; none was found in a web search on 24 December 2026"
+      ],
+      "notes": "Art. 19 read: fixed term 1 November 2026 to 31 December 2028, no renewal, no provision with another duration. The erratum of 24 November 2026 does not touch the dates. Exclusive end 2029-01-01 is right. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "4378071c62d97ac88c5eff885082017b2924ed610d6f72d01bc63a4823159a72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period November 2026 to December 2028.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-835d1f07-f193-4602-9eb1-69c9fd09d9e4",
+      "inputSha256": "8aa5ad42258b943ef1bac6278f6db8ebc84f7a05ca417b62f85e3abb774930e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing says the agreement is generally binding by the royal decree published on 30 January 2023 and in force from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d): a binding decree never reaches back more than one year before its publication. General binding effect therefore starts on 30 January 2022; before that the agreement bound the parties of art. 19. The validity note only says that general binding force 'can begin later'. Parallel records of the same agreement state the limit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the sentence on arts. 32 and 19 of the Act of 5 December 1968 used in lk-22b3506c.",
+          "evidenceIds": [
+            "e7"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that the French Gazette text could not be read is out of date: it is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f480da733cdbc1945baea741",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6f0fe2586aaee893ca68cbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69788da4426985f03bda3db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 75 of the 2021 agreement read in the deposited text and in the Gazette annex, with the amending agreement of 12 May 2022 (same dates, replaces art. 37 only). First paragraph: 1 September 2021 to 31 December 2022. Second paragraph: continued effect for agreements under Title II and chapter V of Title III. This provision is outside those parts, so the exclusive end 2023-01-01 is right for it. The text presents the rule as historical. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "8aa5ad42258b943ef1bac6278f6db8ebc84f7a05ca417b62f85e3abb774930e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period September 2021 to December 2022.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+      "inputSha256": "901b34a0f94dae7bdb3c4bf1d5037059685e28455ba23221739dbb3e2aa65edd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c374e5b2223a6ab3f38cda67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c43150ef7933588ce4664905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae6897cb1eee89d4cde37bbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1141c34aa668671e87f6589",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726327e3332f7b2666196682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27500b15bb47e5557b584b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5447b9a1501850c1f4d35b94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7618c1e186327c29e78fd974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No French text of agreement 106850/CO/124 is archived; the Gazette text read is Dutch only"
+      ],
+      "notes": "Arts. 1-3, 35 and 36 read: one fixed term, 1 January 2009 to 31 December 2010, no renewal clause; only art. 17, third paragraph, has a different start (art. 36). Exclusive end 2011-01-01 is right for this provision. The text presents the rule as expired. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "901b34a0f94dae7bdb3c4bf1d5037059685e28455ba23221739dbb3e2aa65edd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period 2009-2010.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7",
+      "inputSha256": "aa5921c906ed6f29a28fb39abbf5815bf0d570a0ac1dfd925c5c2334e1afb5fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The record presents an obligation of every PC 124 employer from 1 January 2009 to 31 December 2010 and calls the agreement 'a sectoral collective agreement made generally binding', with no limit. The royal decree of 20 September 2012 was published on 16 October 2012. Under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) it cannot reach back before 16 October 2011, and under art. 33 (p-6f9801d9ef90a1d85a94b6e4) it ceases when the fixed term expires, here 31 December 2010. On that wording the decree had no general binding effect for the whole period of this record; the agreement bound the parties of art. 19. The validity note ('general binding force can begin later') does not correct this, because on that wording it never began. The other obligation records of the same agreement state the limit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the binding-status entry used in lk-2a2135ab (timing) and qualify 'made generally binding' in the source limitation; keep the statement that general equal-pay law applies independently.",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27500b15bb47e5557b584b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9219f38e369a079b7d443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fcfddc7158fbbb91009d65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No French text of agreement 106850/CO/124 is archived; the Gazette text read is Dutch only"
+      ],
+      "notes": "Arts. 1-3, 35 and 36 read: one fixed term, 1 January 2009 to 31 December 2010, no renewal clause; only art. 17, third paragraph, has a different start (art. 36). Exclusive end 2011-01-01 is right for this provision. The text presents the rule as expired. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "aa5921c906ed6f29a28fb39abbf5815bf0d570a0ac1dfd925c5c2334e1afb5fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period 2009-2010.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-9833ef01-98de-4980-8e0b-4f8c06c54480",
+      "inputSha256": "bfdf383548249d714cf4b64a8a10656cc6cae04303f63c769d75a91ccc829f1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing says the agreement is generally binding by the royal decree published on 30 January 2023 and in force from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d): a binding decree never reaches back more than one year before its publication. General binding effect therefore starts on 30 January 2022; before that the agreement bound the parties of art. 19. The validity note only says that general binding force 'can begin later'. Parallel records of the same agreement state the limit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the sentence on arts. 32 and 19 of the Act of 5 December 1968 used in lk-22b3506c.",
+          "evidenceIds": [
+            "e10"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that the French Gazette text could not be read is out of date: it is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82cf51c9af731379d2ac7c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3d2ede81dc6bb04153e760d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06e3deaebab29c521c5e249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 75 of the 2021 agreement read in the deposited text and in the Gazette annex, with the amending agreement of 12 May 2022 (same dates, replaces art. 37 only). First paragraph: 1 September 2021 to 31 December 2022. Second paragraph: continued effect for agreements under Title II and chapter V of Title III. This provision is outside those parts, so the exclusive end 2023-01-01 is right for it. The text presents the rule as historical. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "bfdf383548249d714cf4b64a8a10656cc6cae04303f63c769d75a91ccc829f1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period September 2021 to December 2022.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-98628534-b3b9-40be-a772-20a71cb5b72d",
+      "inputSha256": "fb7106b309203f9813f83dbfe466a6e9ae7b6155f287b0e7a915bbd5240bc8e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The agreement ends on 31 December 2028, while the 7-month and 6-week periods for work on the rest days of late 2028 run into 2029. The agreement has no survival clause; the recorded end should not be read as extinguishing compensatory rest already earned.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbaf41ad8bc31479443fefae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a94bf975356e4547e441caec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b8091147951353753ffdd62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac674d93e127c7d50961746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee08ed2f68b95b4bcaf935f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3083ccfa31ebbd64494e812b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e796c9308e33012be9f24c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "No royal decree declaring 200903/CO/124 generally binding is archived; none was found in a web search on 24 December 2026"
+      ],
+      "notes": "Art. 19 read: fixed term 1 November 2026 to 31 December 2028, no renewal, no provision with another duration. The erratum of 24 November 2026 does not touch the dates. Exclusive end 2029-01-01 is right. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "fb7106b309203f9813f83dbfe466a6e9ae7b6155f287b0e7a915bbd5240bc8e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period November 2026 to December 2028.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+      "inputSha256": "8ad9ba961173a220325fbae23eb3d4175c104188938e5e25a64dd945272ce00c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d6695e47b10aa76b3a5ed4f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d2263afde0ba370210ec1a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4a821b7c6a9c30383e7bf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-951be539ae8cb7fcb2d451af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7618c1e186327c29e78fd974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No French text of agreement 106850/CO/124 is archived; the Gazette text read is Dutch only"
+      ],
+      "notes": "Arts. 1-3, 35 and 36 read: one fixed term, 1 January 2009 to 31 December 2010, no renewal clause; only art. 17, third paragraph, has a different start (art. 36). Exclusive end 2011-01-01 is right for this provision. The text presents the rule as expired. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "8ad9ba961173a220325fbae23eb3d4175c104188938e5e25a64dd945272ce00c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period 2009-2010.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+      "inputSha256": "8a651df9265248d04b1816c7dd443193febe30aa510a8fed0e0f83579d9f5086",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee090cfdca404488847aa2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a779b891fc0aace5e1de871",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f818e33ccb88efcb4e78851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7618c1e186327c29e78fd974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No French text of agreement 106850/CO/124 is archived; the Gazette text read is Dutch only"
+      ],
+      "notes": "Arts. 1-3, 35 and 36 read: one fixed term, 1 January 2009 to 31 December 2010, no renewal clause; only art. 17, third paragraph, has a different start (art. 36). Exclusive end 2011-01-01 is right for this provision. The text presents the rule as expired. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "8a651df9265248d04b1816c7dd443193febe30aa510a8fed0e0f83579d9f5086",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period 2009-2010.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c19b412f-f125-42ea-ad4e-25c0357fe0fd",
+      "inputSha256": "839d11fc620e170fd4a8669c6bac3e338fed5ac6726b548d024642f06303695f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity",
+          "explanation": "The rule concerns only the 2027 rest days and its decision dates (1 and 15 December 2026) have passed. The recorded end is that of the agreement; a new choice can no longer be made in time. The record states the dates correctly.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e72824f537129fe39b9fc29e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78edadedb095c624f30e634f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25252bcb01422057352db9cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b396287e57d17a4bd18b3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e796c9308e33012be9f24c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "No royal decree declaring 200903/CO/124 generally binding is archived; none was found in a web search on 24 December 2026"
+      ],
+      "notes": "Art. 19 read: fixed term 1 November 2026 to 31 December 2028, no renewal, no provision with another duration. The erratum of 24 November 2026 does not touch the dates. Exclusive end 2029-01-01 is right. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "839d11fc620e170fd4a8669c6bac3e338fed5ac6726b548d024642f06303695f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period November 2026 to December 2028.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d75ddb9f-48d7-4808-92a4-06e9ed8e8d6c",
+      "inputSha256": "725dc4ccaf3e7e688a1da57ffe044bcc14b1f983bd608d366c548d1b99f07b78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing says the agreement is generally binding by the royal decree published on 30 January 2023 and in force from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d): a binding decree never reaches back more than one year before its publication. General binding effect therefore starts on 30 January 2022; before that the agreement bound the parties of art. 19. The validity note only says that general binding force 'can begin later'. Parallel records of the same agreement state the limit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the sentence on arts. 32 and 19 of the Act of 5 December 1968 used in lk-22b3506c.",
+          "evidenceIds": [
+            "e8"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation that the French Gazette text could not be read is out of date: it is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr.",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3d2ede81dc6bb04153e760d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f06e3deaebab29c521c5e249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff4a9d59533416a6be3d028d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 75 of the 2021 agreement read in the deposited text and in the Gazette annex, with the amending agreement of 12 May 2022 (same dates, replaces art. 37 only). First paragraph: 1 September 2021 to 31 December 2022. Second paragraph: continued effect for agreements under Title II and chapter V of Title III. This provision is outside those parts, so the exclusive end 2023-01-01 is right for it. The text presents the rule as historical. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "725dc4ccaf3e7e688a1da57ffe044bcc14b1f983bd608d366c548d1b99f07b78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period September 2021 to December 2022.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e5258927-66b3-4b7f-942d-c765c6683d7a",
+      "inputSha256": "bee235ec4b8cb61e63755d03ea6710bf8ba140e9f138ed5416f87133c74d2ac7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 30 § 4 provides that scales A and B are adapted at every change of the railway tariffs, in documents filed with the registry. The record gives only the scales of 1 February and 1 July 2009, so it suggests that the July 2009 scales held until 31 December 2010.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the adaptation clause of art. 30 § 4 and state that later scales, if any, are not in the archived annexes.",
+          "evidenceIds": [
+            "e14",
+            "e16"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a779b891fc0aace5e1de871",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f818e33ccb88efcb4e78851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebbbbf60f47739c35d6b29ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d5efe218a700c3a7f6f7d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84cc046cd1651c18646e7a28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-027d85355172236bd79669ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdc65da98e08760d0f47616",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8a3eb8ebfedafa01f601243",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d8709ab9f8c7cc0a4eb835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1faa9c33028c2e0ef7d9d32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5eb559f06afd76bed146dd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-786e805b009e4fdab2fc40f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-799243b4fad5c01f519fb8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-230a09cf5286a360dd30e414",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281f185e4acb9a6f71a21801",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96bee57af2769aa29afad7d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9b4f0f18d5ffd8ea7c57d2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7618c1e186327c29e78fd974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No French text of agreement 106850/CO/124 is archived; the Gazette text read is Dutch only"
+      ],
+      "notes": "Arts. 1-3, 35 and 36 read: one fixed term, 1 January 2009 to 31 December 2010, no renewal clause; only art. 17, third paragraph, has a different start (art. 36). Exclusive end 2011-01-01 is right for this provision. The text presents the rule as expired. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "bee235ec4b8cb61e63755d03ea6710bf8ba140e9f138ed5416f87133c74d2ac7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period 2009-2010.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f32cc4e9-5fef-489f-9931-1da7e29b12db",
+      "inputSha256": "7ad4a83c5f2dff6cf03c1c38d88ed5610a2e6c0d4ab645c18105c0c58ab7c51d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-27500b15bb47e5557b584b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9219f38e369a079b7d443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fcfddc7158fbbb91009d65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7618c1e186327c29e78fd974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ee397963296cfa96de9154a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad80bbaaa8d9f9541bf86455",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No French text of agreement 106850/CO/124 is archived; the Gazette text read is Dutch only"
+      ],
+      "notes": "Arts. 1-3, 35 and 36 read: one fixed term, 1 January 2009 to 31 December 2010, no renewal clause; only art. 17, third paragraph, has a different start (art. 36). Exclusive end 2011-01-01 is right for this provision. The text presents the rule as expired. Blind is false because the record text itself carries comments on earlier review work; no verdict or finding of another session on this digest was seen.",
+      "attestation": {
+        "propositionSha256": "7ad4a83c5f2dff6cf03c1c38d88ed5610a2e6c0d4ab645c18105c0c58ab7c51d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the agreement covers employers under Joint Committee 124 (construction) and their manual workers, for its period 2009-2010.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7296a53ad6c21026990126b5a96b15aec78d6e05",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7296a53ad6c21026990126b5a96b15aec78d6e05",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.9
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "cao-deposit-notice-2026-08-17",
+      "sourceSha256": "da639d09f1c9a10abb976cea87e5c225528da42c875719f4730be466d6220327"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "pc124-cao-2026-07-02-rest-days",
+      "sourceSha256": "a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077"
+    },
+    {
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-b",
+      "sourceSha256": "28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407"
+    },
+    {
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "sourceSha256": "0d195f7886967e61d8bf1fd452b47132a55620f6b4351349479d3dd03138ce22"
+    },
+    {
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "sourceSha256": "eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969"
+    }
+  ]
+}
