@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
   "kind": "financial",
-  "title": "Social Penal Code sanctions for cleaning/maintenance presence registration breaches (level 3 per person for contractors, level 1 for workers)",
+  "title": "Social Penal Code sanctions for presence registration breaches on cleaning and/or maintenance activities within Programme Act 2022 art. 22, 2° (level 3, multiplied by the persons concerned, for contractors, subcontractors and employers; level 1 for workers, employers and contractors who do not register themselves)",
   "actor": {
     "text": "Contractors and subcontractors (and their appointees or agents); employers; and individual workers and natural-person employers/contractors who fail to register.",
     "evidenceIds": ["e2", "e3", "e4"]
@@ -11,7 +11,12 @@
     "text": "Infringements are detected, established and punished under the Social Penal Code; new article 137/3 punishes with a level 3 sanction breaches by contractors/subcontractors of articles 24, 34, 35, 36 and 37 second to fourth paragraphs, and by employers of article 37 first paragraph; new article 137/4 punishes with a level 1 sanction failure by workers (article 38 first paragraph) and by employers/contractors/subcontractors (article 38 second paragraph) to register.",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Applies only to cleaning and/or maintenance activities as defined in article 22, 2° (as replaced by the Act of 5 November 2023, art. 17, in force 3 December 2023): a cleaning and/or maintenance activity within article 1 § 1, fifth paragraph, of the royal decree of 9 February 1971 establishing certain joint committees, that is also work in immovable property within article 19 § 2, 2°, third paragraph, of the VAT Code and that is subject to a declaration under article 30bis § 7 of the Act of 27 June 1969, whatever the joint committee of the performing undertaking; the three elements are cumulative (scope recorded in lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8).",
+      "evidenceIds": ["e7", "e8", "e9", "e10"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [
@@ -22,7 +27,7 @@
   ],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
-    "Title 4 Chapter 1 of the archived consolidated Programme Act (I) of 26 December 2022 (NUMAC 2022043127, Dutch text consolidated up to 1 April 2026) governs presence registration at workplaces where cleaning and/or maintenance activities are carried out; it is a regime distinct from the construction-site presence registration in Chapter V Section 4 of the Wellbeing at Work Act of 4 August 1996 (Checkinatwork for construction).",
+    "Title 4 Chapter 1 of the archived consolidated Programme Act (I) of 26 December 2022 (NUMAC 2022043127, Dutch text consolidated up to 1 April 2026) governs presence registration at workplaces where cleaning and/or maintenance activities within art. 22, 2° are carried out (see the scope condition); it is a regime distinct from the construction-site presence registration in Chapter V Section 4 of the Wellbeing at Work Act of 4 August 1996 (Checkinatwork for construction).",
     "The archived eJustice HTML contains legacy-encoded characters rendered as U+FFFD by the current UTF-8 extractor (e.g. the paragraph and degree signs); evidence quotes avoid or retain them exactly as extracted. Consult the original before independent review.",
     "Commencement of Title 4 Chapter 1 depends on a royal decree (article 48, at the latest 1 January 2024). Cross-check 2026-12-08: no commencement royal decree was found in the archive (search for 'programmawet van 26 december 2022' across sources); the Justel annotations of social-penal-code-2010 art. 137/3 (passage p-f4757ca2ab640871041b1e6b, inserted by art. 41 of this Act) and of programme-act-1989-12-22 arts. 157, 159, 164 and 169 (e.g. passage p-a2214e8810700ba60336c21a, arts. 43 to 46 of this Act) give 1 January 2024 as entry into force. The implementing royal decree of 15 May 2024 (executing arts. 24 § 1, 25 § 3, 31 and 37 fifth paragraph) is archived as cleaning-attendance-royal-decree-2024, in force 1 September 2024 (art. 13, passage p-1f28e9376a85a3ca085e3fd0). Current force not certified.",
     "Cross-check 2026-12-08: social-penal-code-2010 art. 137/3 (passage p-f4757ca2ab640871041b1e6b) and art. 137/4 (passage p-c387356c0c7ff835bc958666) contain the inserted level 3 and level 1 offences, annotated in force 1 January 2024. Current force not certified.",
@@ -92,6 +97,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Dit hoofdstuk treedt in werking op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024"
+    },
+    {
+      "id": "e7",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"activiteit van reiniging en/of onderhoud\": elke activiteit van reiniging en/of onderhoud in de zin van artikel 1"
+    },
+    {
+      "id": "e8",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die ook werk in onroerende staat is in de zin van artikel 19"
+    },
+    {
+      "id": "e9",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die onderworpen is aan een verklaring met toepassing van artikel 30bis"
+    },
+    {
+      "id": "e10",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-c5fc14d2c5c093cce4712085",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<W 2023-11-05/04, art. 17, 005; Inwerkingtreding : 03-12-2023>"
     }
   ],
   "secondOpinions": [

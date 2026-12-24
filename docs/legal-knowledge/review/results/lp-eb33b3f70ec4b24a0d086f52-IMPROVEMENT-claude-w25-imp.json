@@ -1,0 +1,406 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eb33b3f70ec4b24a0d086f52",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:00:08Z",
+  "completedAt": "2026-12-24T13:11:07Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-public-road-code-2024",
+      "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7"
+    },
+    {
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45"
+    },
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "road-code-1975",
+      "sourceSha256": "3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    }
+  ],
+  "assigned": [
+    "lk-645ec2d9-fde0-45a9-9c5f-f007107a0af3",
+    "lk-8d2cff6c-b322-4317-a016-32592ce4700f",
+    "lk-d22dd017-de8a-4e51-ab53-33ee3842a95f",
+    "lk-ed05f988-6610-4600-a177-0b3589728e80",
+    "lk-f2c2d730-422b-4198-b29c-6b09e32a826c",
+    "lk-f684bb25-24b0-442d-81e4-9f1528aacaf9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-645ec2d9-fde0-45a9-9c5f-f007107a0af3",
+      "inputSha256": "b3ccc1c6567eb0aeda361bfddf6bb43c35c69999bd7547dd066e1606c62b8cb0",
+      "outputSha256": "80e2a380b59c4575e4522b38d04ffbf31920dbf724c34baacdbf83012e1f1a09",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18", "e19"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 3.1.2 a) also requires an amber flashing light above the D1 sign over the start barrier (French: \"Un feu jaune-orange clignotant est placé au-dessus de ce signal\"; Dutch: \"Een oranjegeel knipperlicht wordt boven dit verkeersbord geplaatst\"); the record states this light for the C1 and C3 signs but not for the D1.",
+          "proposedCorrection": "Add the amber flashing light above the D1 sign to the start-barrier quantity.",
+          "resolutionNote": "Accepted. Art. 3.1.2 a) reads \"1,50 m du sol. Un feu jaune-orange clignotant est placé au-dessus de ce signal\" / \"Een oranjegeel knipperlicht wordt boven dit verkeersbord geplaatst\" for the D1 sign over the start barrier. Quantity 2 and the title now state the amber flashing light above the D1 sign (new evidence e31, e32).",
+          "resolutionEvidence": ["e31", "e32", "p-83a9a8b91f280c6dce20e0ca"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f2] The title and actor do not say that the decree is repealed for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72); the limitations state it, so the scope is bounded but the title alone reads as nationwide.",
+          "proposedCorrection": "Add \"repealed for the Walloon Region from 1 March 2021\" to the title or actor, as in lk-8d2cff6c and lk-d22dd017.",
+          "resolutionNote": "Accepted. The title now reads \"(... Gazette 21 May 1999; repealed for the Walloon Region from 1 March 2021)\" and a timing claim quotes the Justel consolidation: \"opgeheven voor het Waalse Gewest bij BWG 2020-12-16/26, art. 72, 002; Inwerkingtreding : 01-03-2021\". (evidence e35)",
+          "resolutionEvidence": ["e35", "p-63e386793d173c824a48ba9a"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/2",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 3.1.2 a) also requires an amber flashing light above the D1 sign (\"Een oranjegeel knipperlicht wordt boven dit verkeersbord geplaatst\"); the start-barrier quantity omits it. The title's \"a D1 sign at least 1.50 m high\" should read that the sign's lower edge is at least 1.50 m above the ground, as the quantities say.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17", "e18", "e19"],
+          "proposedCorrection": "Add the amber flashing light above the D1 sign to the start-barrier quantity and reword the title to 'a D1 sign with its lower edge at least 1.50 m above the ground'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Quantity 2 adds the amber flashing light above the D1 sign (e31, e32), and the title now reads \"a D1 sign whose lower edge is at least 1.50 m above the ground\", following \"son bord inférieur se trouve au moins à 1,50 m du sol\" (e19, e31).",
+          "resolutionEvidence": ["e18", "e19", "e31", "e32", "p-83a9a8b91f280c6dce20e0ca"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 13 puts arts. 3 to 7 into force on the first day of the fifth month after publication, not with the rest of the decree on 1 July 1999; the shared limitation gives only 1 July 1999 for this art. 3.1 record. Historical only: the rule has applied for decades outside the Walloon Region.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Note that art. 3 entered into force under the art. 13 exception (first day of the fifth month after publication; see lk-f684bb25-24b0-442d-81e4-9f1528aacaf9).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 13 reads \"à l’exception des articles 3 à 7 compris, qui entrent en vigueur le premier jour du cinquième mois qui suit sa publication au Moniteur belge\". A timing claim now says art. 3 follows this rule, not the date of the rest of the decree, and points to lk-f684bb25; the copies do not state the resulting date, so none is given. A dated limitation line explains that the Justel date of 1 July 1999 does not apply to this article.",
+          "resolutionEvidence": ["e33", "e34", "p-95eacb4181f3c5b0b762b9b6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83a9a8b91f280c6dce20e0ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 4 of the decree (drawings) are not captured by the text extraction; regional texts after the archived copies were not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: amber flashing light above the D1 sign, D1 height wording, art. 13 entry into force of art. 3 and the Walloon repeal in the title."
+    },
+    {
+      "propositionId": "lk-8d2cff6c-b322-4317-a016-32592ce4700f",
+      "inputSha256": "795939225fc97eef2ed8d02a3ba0b763915d0bc9abdaabaa00a3204c7a39854f",
+      "outputSha256": "ac22ab2b29cd93512c7a32dfb658a1f263ce432698c3aff4dc136ed8671dd293",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e11"],
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 1.2.1, first paragraph, is a power of the authorising authority (another actor) to prescribe additional signs, not a condition of the executor's duty; joining it is acceptable as context because the executor then places those signs too, but it is stated as a condition.",
+          "proposedCorrection": "Optionally restate it as context: the signalling to place includes any additional signs the art. 78.1.1 authorisation prescribes.",
+          "resolutionNote": "Accepted. Art. 1.2.1, first paragraph, reads \"l’autorisation prévue à l’article 78.1.1. ... peut, outre les mesures imposées par le présent arrêté, prévoir une signalisation routière complémentaire\": a power of the authorising authority. The condition is restated as context, not a prerequisite of the duty: such signs form part of the signalling to place.",
+          "resolutionEvidence": ["e9", "e10", "e11", "p-70e757faf10642c9b880ccfb"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 1.2.1, first paragraph, is a power of the authorisation (the authority) to prescribe additional signs, not a prerequisite of the duty in art. 1.1; as a 'condition' it reads oddly. For the actor the practical consequence is that additional signs prescribed in the authorisation must also be placed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e11"],
+          "proposedCorrection": "Restate as context or as part of the action: 'the signalling includes any additional road signs that the art. 78.1.1 authorisation prescribes (art. 1.2.1, first paragraph)'.",
+          "resolutionNote": "Accepted, as for claude-w25-rev-a f1. The condition now says it is context, not a prerequisite of the duty: the authorisation (a power of the authorising authority) may prescribe additional road signs, which then form part of the signalling to place (art. 1.2.1, first paragraph, \"peut, outre les mesures imposées par le présent arrêté, prévoir une signalisation routière complémentaire\").",
+          "resolutionEvidence": ["e9", "e10", "e11", "p-70e757faf10642c9b880ccfb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 4 of the decree (drawings) are not captured by the text extraction; regional texts after the archived copies were not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 1.2.1, first paragraph, restated as context."
+    },
+    {
+      "propositionId": "lk-d22dd017-de8a-4e51-ab53-33ee3842a95f",
+      "inputSha256": "3d74ca8ae288fb1dab96116bb1f2993f808ed7b7d4c604e44908648638be6e26",
+      "outputSha256": "0844d0d8144a16d1fba57cca300bf84138a5b1c1add8823e99c282b52c7d14f5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f1] The condition restates the authorisation requirement of Road Code art. 78.1.1, second paragraph, which is held as its own ACTIVE record (lk-ed813351-ad08-463d-a170-5de3754575eb, Road Code art. 78.1.1 with the Flemish art. 55 successor); the record has no relationship to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "proposedCorrection": "Consider a DEPENDS_ON relationship to the Road Code art. 78.1.1 record, bound to its digest, instead of restating its content.",
+          "resolutionNote": "Accepted. Art. 1.2.1 refers to \"l’autorisation prévue à l’article 78.1.1. du règlement général sur la police de la circulation routière\"; lk-ed813351-ad08-463d-a170-5de3754575eb (ACTIVE, read at digest 03f996399103) records that Road Code art. 78.1.1 authorisation requirement. A DEPENDS_ON relationship with evidence e9, e10 and e11 now links the record to it. The condition keeps the short restatement, which is quoted from road-code-1975 (e11), as context for the reader.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "p-70e757faf10642c9b880ccfb",
+            "p-2b1dedac0bcd49515cca219d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b1dedac0bcd49515cca219d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ed813351-ad08-463d-a170-5de3754575eb": "03f9963991034999e0cb1a5f4b0e29bac6a631a6e0f114c5703ee713a31fde59"
+      },
+      "unreadSources": [
+        "Annexes 1 to 4 of the decree (drawings) are not captured by the text extraction; regional texts after the archived copies were not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: DEPENDS_ON lk-ed813351 (Road Code art. 78.1.1)."
+    },
+    {
+      "propositionId": "lk-ed05f988-6610-4600-a177-0b3589728e80",
+      "inputSha256": "f04d22fde799c86d779a936e04e4d59d4bb537a2b0c4c97e8c0c3da4e8f6a42a",
+      "outputSha256": "7ed0d3c0ecccef00b64e707ce2c4298bd930b8e1f227f457467f9fc1b85ca35c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 1.3.1, second sentence, requires the red-white stripes of art. 8.1 to be retroreflective; the record does not mention or link this cross-referenced requirement (stated in lk-48ffbf0a).",
+          "proposedCorrection": "Add a limitation pointing to art. 1.3.1 (retroreflective stripes) and lk-48ffbf0a.",
+          "resolutionNote": "Accepted. Art. 1.3.1, second paragraph, reads \"Les bandes alternées de couleur rouge et blanche, prévues aux articles 7.1.1° et 8.1. et aux annexes au présent arrêté, sont munies de produits rétro-réfléchissants\". Quantity 0 now states that the art. 8.1 stripes are retroreflective and points to lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f (new evidence e13, e14).",
+          "resolutionEvidence": ["e13", "e14", "p-70e757faf10642c9b880ccfb"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f2] The title and actor do not say that the decree is repealed for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72); the limitations state it, so the scope is bounded but the title alone reads as nationwide.",
+          "proposedCorrection": "Add \"repealed for the Walloon Region from 1 March 2021\" to the title or actor, as in lk-8d2cff6c and lk-d22dd017.",
+          "resolutionNote": "Accepted. The title now reads \"(... Gazette 21 May 1999; repealed for the Walloon Region from 1 March 2021)\" and a timing claim quotes the Justel consolidation: \"opgeheven voor het Waalse Gewest bij BWG 2020-12-16/26, art. 72, 002; Inwerkingtreding : 01-03-2021\". (evidence e15)",
+          "resolutionEvidence": ["e15", "p-63e386793d173c824a48ba9a"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Unlike the art. 1 successors, the title does not say the decree is repealed for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72), where arts. 70 and 71 of that decree now govern containers; the scope is stated only in the limitations.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add '(repealed for the Walloon Region from 1 March 2021)' to the title or the actor.",
+          "resolutionNote": "Accepted, as for claude-w25-rev-a f2. The title now reads \"(... Gazette 21 May 1999; repealed for the Walloon Region from 1 March 2021)\" and a timing claim quotes the Justel consolidation: \"opgeheven voor het Waalse Gewest bij BWG 2020-12-16/26, art. 72, 002; Inwerkingtreding : 01-03-2021\". (evidence e15). Arts. 70 and 71 of the Walloon decree were not quoted into this record; the existing limitations already point to the Walloon decree.",
+          "resolutionEvidence": ["e15", "p-63e386793d173c824a48ba9a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 4 of the decree (drawings) are not captured by the text extraction; regional texts after the archived copies were not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: retroreflective stripes (art. 1.3.1) and the Walloon repeal in the title."
+    },
+    {
+      "propositionId": "lk-f2c2d730-422b-4198-b29c-6b09e32a826c",
+      "inputSha256": "c0c58175a96f54da5954bc624291fc737091e122a72a9130a9263e8e1c39901d",
+      "outputSha256": "918d402d08eb55778375eb8d71eed1c398e62294656895e938e3712588d76c17",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[Opus claude-w25-rev-a f1] The title says works are classed in six categories \"by the highest authorised speed\", but art. 1.11 uses the highest speed only to fix the speed-based categories 1 to 3; categories 4 to 6 rest on location, daylight/visibility and mobility, and a work may fall in more than one (for example category 5 by reference to arts. 3 and 4 through art. 6).",
+          "proposedCorrection": "Say that the highest authorised speed fixes categories 1 to 3, while categories 4 to 6 depend on location, daylight and mobility.",
+          "resolutionNote": "Accepted. Art. 1.11 uses \"la vitesse maximale autorisée la plus élevée est prise en compte pour fixer la catégorie du chantier\" with speed limits that only categories 1 to 3 use; categories 4 to 6 are defined by location off the carriageway, by daylight with visibility of about 200 m, and by mobile works. The title now ties the speed criterion to categories 1 to 3 and says categories 4 to 6 rest on other criteria. It does not say a work may fall in more than one category, because art. 1.11 does not say so. The title and a new timing claim (e15) also note the Walloon repeal.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e7",
+            "e8",
+            "e9",
+            "p-2370dc931f62dac1d304ba39",
+            "p-110b1d121225e73ac5693b8f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 1.11 classes the works ('De werken worden in zes categorieën gerangschikt'); it states no express duty to classify. Phrasing the action as 'Class the works' is acceptable for a definition record whose categories decide the applicable signalling.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "No change. Art. 1.11 reads \"Les chantiers sont classés en six catégories\" / \"De werken worden in zes categorieën gerangschikt\". The reviewer found it acceptable to phrase the action as classing the works for a definition record whose categories decide the applicable signalling, and the actor text already ties it to determining the category that sets the required signalling.",
+          "resolutionEvidence": ["e3", "p-2370dc931f62dac1d304ba39"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2370dc931f62dac1d304ba39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 4 of the decree (drawings) are not captured by the text extraction; regional texts after the archived copies were not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: category criteria in the title and the Walloon repeal."
+    },
+    {
+      "propositionId": "lk-f684bb25-24b0-442d-81e4-9f1528aacaf9",
+      "inputSha256": "05f1f95175ae6c2600d07a81603bff5ad379e65edfcbbc59640901147a4d0a4d",
+      "outputSha256": "05f1f95175ae6c2600d07a81603bff5ad379e65edfcbbc59640901147a4d0a4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins the repeal of the 1977 decree (art. 11), the transitional rule (art. 12), the entry into force (art. 13) and the regional repeal history; these are final provisions with their own triggers. Acceptable as a currency record, but a split would help if the transitional rules are ever used for applicability.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Kept, not split: the reviewer accepts the record as a currency record of the final provisions. The art. 12 transitional rule covers only authorisations issued before the decree came into force (\"S’agissant des autorisations délivrées conformément à l’article 78.1.1. ... avant la mise en vigueur du présent arrêté\"). An existing limitation already says it \"concerns authorisations issued before mid-1999 and has no practical effect today; recorded as history\". A split is left for whenever the transitional rules are needed for applicability.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-8f01a8b093aaf17488b7d8b8"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/3",
+          "explanation": "[Opus claude-w25-rev-b f2] The archived Road Code (Justel, text updated to 16 October 2026) still carries a note that it is repealed for the Brussels-Capital Region on 1 September 2026, whereas art. 26 of the Brussels decree of 29 August 2024 as amended (BESL 2026-06-18/06, art. 11) sets 1 June 2027; the record correctly follows the amended binding text. The same Road Code copy notes its repeal for the Walloon Region from 1 September 2026 (BESL 2025-07-17/20, art. 29), which does not affect this decree, repealed there since 1 March 2021.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "No defect. The reviewer states that the record correctly follows the amended binding text. The timing claim quotes art. 26 of the Brussels decree as \"Dit besluit treedt in werking op [1 1 juni 2027]1\" (e16) and art. 62 of the Flemish regulation likewise (e14). The note on the Walloon repeal of the Road Code does not affect this decree, which has been repealed there since 1 March 2021 (e11, e12).",
+          "resolutionEvidence": ["e14", "e16", "p-c6188d3a919beb78120e861f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6188d3a919beb78120e861f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 4 of the decree (drawings) are not captured by the text extraction; regional texts after the archived copies were not read."
+      ],
+      "notes": "No change: f1 bounded by the existing history limitation, f2 dismissed (record follows the binding text)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9486 propositions, worktree at main fd10de9b41d7 with the five corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9486 records, 3650 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-334f0776-407a-4a7d-808c-1eb24e30b9fc and validate.history fr-752bcaba-82e5-4184-baac-9783a67877c3",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main ba81ddb46241, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-eb33b3f70ec4b24a0d086f52, fence 1923 (scope improvement:lp-82e9315aa049830b3ad61ac7). Findings handled: the two published Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (both PASS; MINOR and INFO findings only, no MAJOR). Five records corrected; lk-f684bb25 unchanged (one finding bounded, one dismissed); one INFO finding on lk-f2c2d730 dismissed. No split, merge or supersession. Twins not edited (outside the package): lk-ff0353e4-f795-433e-9056-a28b80085b23 (art. 4) omits the amber flashing light above the D1 sign; lk-60e5067f-1cc2-4e11-873b-e9d66123b774 (art. 3.2) has the title wording \"D1 sign at least 1.50 m high\"; many ACTIVE records of this decree lack the Walloon repeal in the title."
+}
