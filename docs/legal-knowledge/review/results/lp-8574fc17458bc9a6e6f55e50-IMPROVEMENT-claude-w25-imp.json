@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8574fc17458bc9a6e6f55e50",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "1e86a847a9e3e62493e3bb5d3d8aa255975604df",
+  "startedAt": "2026-12-24T00:54:26Z",
+  "completedAt": "2026-12-24T01:02:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    }
+  ],
+  "assigned": [
+    "lk-a82406f5-aa48-4379-88ec-e36d3868d06c",
+    "lk-b5e92628-edb9-435d-8135-1bdeaa1dca24"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in worktree at main 1e86a847a9e3 with the corrections; no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9049 records, 3080 edges, 0 errors, 0 dependency cycles, 30 warnings (none names a changed record)"
+    },
+    {
+      "command": "validate.proposition fr-1b9830b0-fdd9-4759-8483-c24818dc704c and validate.history fr-609b6d37-4c57-4e41-a7ef-826730bd309d",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for both records at main 1e86a847a9e3 (expectedDigests matched); history requires an IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a82406f5-aa48-4379-88ec-e36d3868d06c",
+      "inputSha256": "8cbcfa5f6294471d7ec19494329bdc29f76a8be2c0e65b266a018e8c43b61e66",
+      "outputSha256": "1b1a7c72056c25162776e0660455da628c9248d60c0192e05e24b897dc31582e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] The Justel text of the first paragraph also carries amendment marker [2 ...]2 (BVR 2018-09-28/07, art. 26, in force 22 November 2018), so the paragraph was not only inserted on 29 September 2016 but also amended on 22 November 2018.",
+          "proposedCorrection": "Add that the first paragraph was amended from 22 November 2018 (Justel note 2), the current wording dating from then.",
+          "resolutionNote": "Confirmed in the archived Justel consolidation (p-6fa19445bfbc2db0c1c94161): the first paragraph reads 'Art. 12.4.[1 Een [2 ...]2 omgevingsvergunning' and note 2 reads '(2)<BVR 2018-09-28/07, art. 26, 012; Inwerkingtreding : 22-11-2018>'. Added evidence e3 and e4 and rewrote the timing: inserted from 29 September 2016, amended from 22 November 2018 by removing words after 'Een'; which words were removed is not shown and stays unknown.",
+          "resolutionEvidence": ["e3", "e4", "p-6fa19445bfbc2db0c1c94161"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fa19445bfbc2db0c1c94161",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-463649a910e40f0a14e5afb9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The amending Flemish Government decree of 28 September 2018 (BVR 2018-09-28/07) was not read; the words it removed stay unknown."
+      ],
+      "notes": "Timing and evidence only; the exemption itself is unchanged."
+    },
+    {
+      "propositionId": "lk-b5e92628-edb9-435d-8135-1bdeaa1dca24",
+      "inputSha256": "761ee810bc451014f5e448db8ff1a3aecef3ef39ed6b5dc5c9e1e0a69f0e24c7",
+      "outputSha256": "4121962f2fb581fb158bea8336139615a42ad28485275d9d9b8b9aa8c235bce0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1; same finding as Opus claude-w25-rev-b f1] Art. 1.1, 8° of the decree (Codex version 1539331 from 1 March 2026, p-427aa42350050312011d13eb) defines 'open afsluiting' as a fence of wire or wire mesh, and art. 1.1, 2°/1 defines 'afgebakend zeehavengebied' as the area within the limits of the seaports of Ostend, Zeebrugge, Ghent and Antwerp as delineated in a spatial implementation plan or, failing that, under art. 3 of the seaports decree of 2 March 1999. The record states only that the fences are 'open' and in a 'delineated seaport area', so a reader would treat any see-through fence in any port as exempt.",
+          "proposedCorrection": "Add art. 1.1, 8° and 2°/1 (Codex version 1539331, p-427aa42350050312011d13eb) as evidence and state both definitions in the conditions; note that the gates are not subject to the 'open' definition.",
+          "resolutionNote": "Confirmed in the archived Codex art. 1.1 (version 1539331 from 1 March 2026, p-427aa42350050312011d13eb): '8° open afsluiting : afsluiting in draad of draadgaas;' and '2° /1. afgebakend zeehavengebied: gebied binnen de grenzen van de zeehavens van Oostende, Zeebrugge, Gent en Antwerpen, ...'. Added both as evidence e5 and e6; condition 1, action and title now state that an open fence is a fence of wire or wire mesh, that the definition concerns fences only (gates are not defined), and the seaport-area definition. Added a limitation that the 1999 seaports decree and the delineating plans are not archived, so exact boundaries stay unknown.",
+          "resolutionEvidence": ["e5", "e6", "p-427aa42350050312011d13eb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5a02cd361ce32266e5d129",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 2 March 1999 on the policy and management of seaports and the spatial implementation plans delineating the seaports: not archived."
+      ],
+      "notes": "Both blind reviews raised the same MAJOR finding; resolved once. Art. 3.1, 7°/1 and art. 3.2 analysis unchanged."
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6495b420b76e07c5b131107a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "7eb661a36e0b0da101b8366a34ef09508a4ddc3e",
+  "startedAt": "2026-12-24T01:25:10Z",
+  "completedAt": "2026-12-24T01:34:15Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    }
+  ],
+  "assigned": [
+    "lk-6d324318-4de9-4259-832a-4f4ec44387b9",
+    "lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110",
+    "lk-7917db3b-d90e-443e-8227-2a0755406212",
+    "lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9140 propositions (worktree at main 6bfa035cf070 with the corrections); no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9140 records, 3182 edges, 0 errors, 0 dependency cycles, 31 warnings (unresolved references elsewhere)"
+    },
+    {
+      "command": "validate.proposition fr-1692bcfd-e6c3-474d-ad49-c2ae8ca6b446 and validate.history fr-64228b68-0b2e-476b-a4ac-a90ba78c1629",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for all 4 records at main 7eb661a36e0b (expectedDigests matched); history requires an IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6d324318-4de9-4259-832a-4f4ec44387b9",
+      "inputSha256": "f0f19994228eb6ed60bc8b93398f5082ca1b381e00a9a5bd26133ac82d646948",
+      "outputSha256": "f864ce54d7a3182a5daa19d33e3103274e6f6c088beb29319883d6879f284c47",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "explanation": "[Opus claude-w25-rev-b f1] Point 3.3, first paragraph (separators unsuitable for other pollutants, soluble hydrocarbons or hydrocarbons with a density near water) also reaches permit-imposed separators outside tank installations through art. 4.2.3bis.5; the limitations name only the tank articles as the route of application.",
+          "proposedCorrection": "Add a limitation that art. 4.2.3bis.5 makes every separator under section 4.2.3bis comply with annex 5.17.7, citing p-c6c3d3674378628b99850d9e.",
+          "resolutionNote": "Added a limitation citing art. 4.2.3bis.5 and art. 4.2.3bis.1 (passages p-c6c3d3674378628b99850d9e, p-e0a268e1fb586c12b5a395f2): the point 3.3 unsuitability also reaches permit-imposed separators; whether points 3.1 and 3.3, which concern loading floors and the choice of collection system rather than the separator itself, bind outside the tank articles is marked not established. Stated rule unchanged.",
+          "resolutionEvidence": ["p-c6c3d3674378628b99850d9e", "p-e0a268e1fb586c12b5a395f2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II consolidation (the Codex Vlaanderen consolidation and the archived decree of 6 September 2024 were read); annex 5.3.2 points 52-53 not re-read."
+      ],
+      "notes": "Context limitation only; the legal statement is unchanged."
+    },
+    {
+      "propositionId": "lk-78cdc09e-c42a-471f-b12d-d2f1ca1d8110",
+      "inputSha256": "1d67813f39494411b1200c0c69fd82dfc9b39edd3d23194922bc8d6715790983",
+      "outputSha256": "2bbe50decf24f8c924ad7bec6d414a1d80b4bc38d3edbb3d75fe04b4ce4c83b0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.2.3bis.5 VLAREM II (version from 1 January 2025, text line 41315: 'De koolwaterstofafscheider voldoet aan de bepalingen, vermeld in bijlage 5.17.7') makes the annex 5.17.7 separator provisions binding for every hydrocarbon separator within section 4.2.3bis, that is every separator imposed as a condition in the environmental permit of a classified installation (art. 4.2.3bis.1, text line 30240), not only for tank installations. The record limits its actor to 'a tank installation whose liquid-tight areas drain through a hydrocarbon separator' and its scope limitation to chapters 5.6, 5.17.4 and 6.5, and says art. 4.2.3bis was not re-read although it is archived; this understates who is bound (for example construction depots with permit-imposed separators at wash areas, scrap or waste storage). It also leaves the content of the referenced art. 4.2.3bis.4 unstated: the operator inspects the separator at least every three months and keeps a logbook of the inspections, unless the separator has an alarm system (text line 30249), while annex point 3.2.2, 4° requires an alarm system on every separator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Cite art. 4.2.3bis.1 (p-e0a268e1fb586c12b5a395f2) and art. 4.2.3bis.5 (p-c6c3d3674378628b99850d9e) as the scope basis; state the actor as the operator of a classified installation with a hydrocarbon separator imposed in its environmental permit (including tank installations); state the art. 4.2.3bis.4 content (p-d1a60f2fc07852e24641927f) as the referenced inspection rule and remove the 'not re-read' limitation; keep the six-yearly internal inspection, the double-walled exemption and the 1 January 2028 deadline.",
+          "resolutionNote": "Verified art. 4.2.3bis.1 ('Deze afdeling is van toepassing op koolwaterstofafscheiders die als voorwaarde zijn opgelegd in de omgevingsvergunning ...', text line 30240) and art. 4.2.3bis.5 ('De koolwaterstofafscheider voldoet aan de bepalingen, vermeld in bijlage 5.17.7', text line 41315, from 1 January 2025; inserted by art. 2 of the decree of 6 September 2024). Reviewers agree. Actor, title and a new scope condition now cover every separator imposed in the environmental permit, including tank installations (new e12, e13); the art. 4.2.3bis.4 content (three-monthly operator inspection and logbook unless an alarm system, text line 30249) is stated in title, action, condition, exception, timing and quantity (new e14), with point 3.2.2, 4° (alarm system, new e15); the 'not re-read' limitation is replaced by a reference to lk-6dae2550 (DEPENDS_ON) and two bounded open points: how 'het beperkte onderzoek' works for a separator outside a tank regime, and how the alarm exception interacts with the annex reference. Six-yearly internal inspection, double-walled exemption and 1 January 2028 deadline kept.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-e0a268e1fb586c12b5a395f2",
+            "p-c6c3d3674378628b99850d9e",
+            "p-d1a60f2fc07852e24641927f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record limits the rule to the operator of a tank installation and its limitations say annex 5.17.7 applies to tanks of chapter 5.6, section 5.17.4 and chapter 6.5 as those articles refer to it. Art. 4.2.3bis.5 of VLAREM II (version from 1 January 2025, same archived Codex text) separately provides that the hydrocarbon separator complies with annex 5.17.7, and art. 4.2.3bis.1 makes section 4.2.3bis apply to every separator imposed as a condition in the environmental permit of a classified installation. Point 3.2 of the annex therefore also binds operators of permit-imposed separators that do not serve a tank installation (for example a construction depot wash bay, a waste or scrap yard), so the actor and title understate the scope for construction companies and the self-contained probe fails.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Cite art. 4.2.3bis.5 (passage p-c6c3d3674378628b99850d9e) and art. 4.2.3bis.1 (p-e0a268e1fb586c12b5a395f2) as evidence and state two routes of application: (1) a hydrocarbon separator imposed as a permit condition (section 4.2.3bis) and (2) separators at tank installations where the chapter 5.6, section 5.17.4 or chapter 6.5 articles refer to the annex. Rewrite the actor as the operator of a classified installation with such a separator, adjust the title and limitations accordingly, and link the existing record lk-6dae2550-2efe-4010-974f-b8bb62fc12a2 (arts. 4.2.3bis.1-4) rather than saying art. 4.2.3bis was not re-read; mark how the annex reference to \"the limited inspection\" works for a separator outside a tank regime as not established.",
+          "resolutionNote": "Verified art. 4.2.3bis.1 ('Deze afdeling is van toepassing op koolwaterstofafscheiders die als voorwaarde zijn opgelegd in de omgevingsvergunning ...', text line 30240) and art. 4.2.3bis.5 ('De koolwaterstofafscheider voldoet aan de bepalingen, vermeld in bijlage 5.17.7', text line 41315, from 1 January 2025; inserted by art. 2 of the decree of 6 September 2024). Reviewers agree. Actor, title and a new scope condition now cover every separator imposed in the environmental permit, including tank installations (new e12, e13); the art. 4.2.3bis.4 content (three-monthly operator inspection and logbook unless an alarm system, text line 30249) is stated in title, action, condition, exception, timing and quantity (new e14), with point 3.2.2, 4° (alarm system, new e15); the 'not re-read' limitation is replaced by a reference to lk-6dae2550 (DEPENDS_ON) and two bounded open points: how 'het beperkte onderzoek' works for a separator outside a tank regime, and how the alarm exception interacts with the annex reference. Six-yearly internal inspection, double-walled exemption and 1 January 2028 deadline kept.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "p-e0a268e1fb586c12b5a395f2",
+            "p-c6c3d3674378628b99850d9e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1a60f2fc07852e24641927f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f4973c4c515cbeca71bb1be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2": "cbdaf67b2a5360edec5d3bc1f16a57fa5ef48e676425f152f362b117a0bcf308"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II consolidation (the Codex Vlaanderen consolidation and the archived decree of 6 September 2024 were read); annex 5.3.2 points 52-53 not re-read."
+      ],
+      "notes": "Scope widened to permit-imposed separators per art. 4.2.3bis.1 and 4.2.3bis.5; art. 4.2.3bis.4 content stated; DEPENDS_ON lk-6dae2550 added."
+    },
+    {
+      "propositionId": "lk-7917db3b-d90e-443e-8227-2a0755406212",
+      "inputSha256": "2d0c2b58df1213fc90b7aa36f47d8ea7059e102304880772542a7adb74b78cea",
+      "outputSha256": "c4f0fdfa34bf0b306e4ed9445909e556b5367ac346d7af6473e89403d7b7e055",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says the articles that make the liquid-tight standing place a duty were not traced. They are archived: art. 5.6.1.1.10, first subparagraph 6°, and art. 5.17.4.1.16, first subparagraph 6° (versions from 1 January 2025), require the liquid-tight zones with slopes to a collection system \"taking into account annex 5.17.7\" and the removal of collected liquids under the waste rules; they are stated in lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a and lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9.",
+          "proposedCorrection": "Replace \"were not traced\" with a reference to arts. 5.6.1.1.10 and 5.17.4.1.16, 6° (passages p-a4f55eb337eb0996be2c044a, p-6b334ae5b20e77d351934b0b) and the records lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a and lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9 as the operative duties this explanatory annex text supplements.",
+          "resolutionNote": "Verified art. 5.6.1.1.10 and art. 5.17.4.1.16, first subparagraph, 6° a), b), f) and g) (text lines 41347-41366, 41792-41811): liquid-tight zones with slopes to a collection system and the collection system set up 'rekening houdend met' annex 5.17.7, collected liquids removed under the waste rules. The limitation now names those articles, passages and the records lk-5f84b062 and lk-33fb6d9b instead of 'not traced'. Stated rule unchanged.",
+          "resolutionEvidence": ["p-a4f55eb337eb0996be2c044a", "p-6b334ae5b20e77d351934b0b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II consolidation (the Codex Vlaanderen consolidation and the archived decree of 6 September 2024 were read); annex 5.3.2 points 52-53 not re-read."
+      ],
+      "notes": "Context limitation only; the legal statement is unchanged."
+    },
+    {
+      "propositionId": "lk-abac22df-f0e2-4e79-abb8-9b70552eb1ec",
+      "inputSha256": "d2b71427e78eedfc1ad2461fffce7376074a418b9c5969b679841b59f253470b",
+      "outputSha256": "762bb810bd4ac95363417c24522f43535ab305dfb2d7e983f3de1798b27596c8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.2.3bis.5 VLAREM II (version from 1 January 2025, text line 41315: 'De koolwaterstofafscheider voldoet aan de bepalingen, vermeld in bijlage 5.17.7') makes the annex 5.17.7 separator provisions binding for every hydrocarbon separator within section 4.2.3bis, that is every separator imposed as a condition in the environmental permit of a classified installation (art. 4.2.3bis.1, text line 30240), not only for tank installations. The record limits its actor to 'a tank installation whose liquid-tight areas drain through a hydrocarbon separator' and its scope limitation to chapters 5.6, 5.17.4 and 6.5, and says art. 4.2.3bis was not re-read although it is archived; this understates who is bound (for example construction depots with permit-imposed separators at wash areas, scrap or waste storage).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Cite art. 4.2.3bis.1 (p-e0a268e1fb586c12b5a395f2) and art. 4.2.3bis.5 (p-c6c3d3674378628b99850d9e) as the scope basis; state the actor as the operator of a classified installation with a hydrocarbon separator imposed in its environmental permit (including tank installations); note the separate art. 4.2.3bis.4 inspection logbook (p-d1a60f2fc07852e24641927f) as related, and replace the 'not re-read' limitation.",
+          "resolutionNote": "Verified art. 4.2.3bis.1 (text line 30240) and art. 4.2.3bis.5 (text line 41315, from 1 January 2025). Reviewers agree. Actor, title and a new scope condition now cover every hydrocarbon separator imposed as a condition in the environmental permit, including tank installations (new e13, e14); the 'not re-read' limitation is replaced by a reference to lk-6dae2550 (DEPENDS_ON) and a note that art. 4.2.3bis.4 separately requires the three-monthly operator inspection and its logbook unless the separator has an alarm system (p-d1a60f2fc07852e24641927f), stated in lk-6dae2550 and lk-78cdc09e. The point 3.2.3 logbook and document duties are unchanged.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "p-e0a268e1fb586c12b5a395f2",
+            "p-c6c3d3674378628b99850d9e",
+            "p-d1a60f2fc07852e24641927f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record limits the rule to the operator of a tank installation and its limitations say annex 5.17.7 applies to tanks of chapter 5.6, section 5.17.4 and chapter 6.5 as those articles refer to it. Art. 4.2.3bis.5 of VLAREM II (version from 1 January 2025, same archived Codex text) separately provides that the hydrocarbon separator complies with annex 5.17.7, and art. 4.2.3bis.1 makes section 4.2.3bis apply to every separator imposed as a condition in the environmental permit of a classified installation. Point 3.2 of the annex therefore also binds operators of permit-imposed separators that do not serve a tank installation (for example a construction depot wash bay, a waste or scrap yard), so the actor and title understate the scope for construction companies and the self-contained probe fails.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e9", "e10"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Cite art. 4.2.3bis.5 (passage p-c6c3d3674378628b99850d9e) and art. 4.2.3bis.1 (p-e0a268e1fb586c12b5a395f2) as evidence and state two routes of application: (1) a hydrocarbon separator imposed as a permit condition (section 4.2.3bis) and (2) separators at tank installations where the chapter 5.6, section 5.17.4 or chapter 6.5 articles refer to the annex. Rewrite the actor as the operator of a classified installation with such a separator, adjust the title and limitations accordingly, and link the existing record lk-6dae2550-2efe-4010-974f-b8bb62fc12a2 (arts. 4.2.3bis.1-4) rather than saying art. 4.2.3bis was not re-read; mark how the annex reference to \"the limited inspection\" works for a separator outside a tank regime as not established.",
+          "resolutionNote": "Verified art. 4.2.3bis.1 (text line 30240) and art. 4.2.3bis.5 (text line 41315, from 1 January 2025). Reviewers agree. Actor, title and a new scope condition now cover every hydrocarbon separator imposed as a condition in the environmental permit, including tank installations (new e13, e14); the 'not re-read' limitation is replaced by a reference to lk-6dae2550 (DEPENDS_ON) and a note that art. 4.2.3bis.4 separately requires the three-monthly operator inspection and its logbook unless the separator has an alarm system (p-d1a60f2fc07852e24641927f), stated in lk-6dae2550 and lk-78cdc09e. The point 3.2.3 logbook and document duties are unchanged. The 'limited inspection' point raised by this finding does not arise in this record, which states no inspection interval; it is bounded in lk-78cdc09e.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "p-e0a268e1fb586c12b5a395f2",
+            "p-c6c3d3674378628b99850d9e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1a60f2fc07852e24641927f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f4973c4c515cbeca71bb1be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2": "cbdaf67b2a5360edec5d3bc1f16a57fa5ef48e676425f152f362b117a0bcf308"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the VLAREM II consolidation (the Codex Vlaanderen consolidation and the archived decree of 6 September 2024 were read); annex 5.3.2 points 52-53 not re-read."
+      ],
+      "notes": "Scope widened to permit-imposed separators per art. 4.2.3bis.1 and 4.2.3bis.5; DEPENDS_ON lk-6dae2550 added."
+    }
+  ]
+}
