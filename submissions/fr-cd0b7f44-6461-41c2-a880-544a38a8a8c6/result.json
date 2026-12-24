@@ -1,0 +1,423 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1a9aa942027a3ccddcd8985c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr25"
+  },
+  "baseCommit": "4df862de4c3eb383058526999d55a375ffe99871",
+  "startedAt": "2026-12-24T10:33:28Z",
+  "completedAt": "2026-12-24T10:39:44Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-1e651c7a-c802-4bd2-9427-8fad2710b9c4",
+    "lk-28a2f735-a333-4832-a1fa-e03a3e7b34fd",
+    "lk-4164935e-71d2-41ff-a5f6-f3d8518bcb1f",
+    "lk-e23a9b7c-6acb-4efa-9fc8-eb5bcc39dbca"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e651c7a-c802-4bd2-9427-8fad2710b9c4",
+      "inputSha256": "734e255d6d6df5f30696ec1196fa1624be7afb18915ecf044b03185e00879064",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "evidenceIds": [
+            "e21",
+            "e22"
+          ],
+          "explanation": "The record lists only the first compliance dates of art. 6.7.3, § 1 as the last date for participation. Art. 6.7.4, § 2, second paragraph says \"the date on which the solar panels must be put into service\" without naming § 1. Art. 6.7.3, § 2 raises the power from 1 January 2030 and 1 January 2035, art. 6.7.4, § 2, fourth paragraph applies participation to those steps, and art. 6.7.5, § 2/3, second paragraph, 2° and 3° (p-25a9cedfdbcd4a0f56a72efa) treats a participation agreement for a later step as possible. A reader could conclude that no participation can be entered into for the extra power of a later step. The text does not expressly set the last date for that case.",
+          "proposedCorrection": "Add a limitation: for the extra power of the 2030 and 2035 steps, § 2 does not expressly say which date is the last date for entering into the participation and for commissioning; art. 6.7.5, § 2/3 presupposes that participation for a later step is possible.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": [],
+          "explanation": "Art. 6.7.1 (p-526ebff5237d81539f6cb1ae) has two chapter-wide rules that also affect participation and are not mentioned: installations that have been or are taken out of service do not count for the obligation, and the date of commissioning is the date of the admissible and complete notification of the operational installation to the grid operator (for a heat pump, the date in the first complete inspection report).",
+          "proposedCorrection": "Add both rules with a quotation from art. 6.7.1, or link the record that states them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/3",
+          "evidenceIds": [
+            "e20"
+          ],
+          "explanation": "The record names the exception of art. 6.7.5/1 but not the one in art. 6.7.3, § 1, sixth paragraph (average consumption of the three years before the first exceedance more than 10% below 1 GWh). The linked record lk-bfc7f4a5-788b-45e7-a0f3-c6ba0fd4e612 states it, so nothing is lost for a reader who follows the link.",
+          "proposedCorrection": "Name both exceptions to the underlying obligation, or refer to the linked record for them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b53d295704c5ef91b0464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052ed4e978a23e481a05aeee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e8c750b8a27bbf7adc7bf86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd47b2d1a1ec044027e27134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e8ac2213e0959c6c71c97d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.4, § 1"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.1"
+        },
+        {
+          "passageId": "p-4564493775c1c64a44f3c9fc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.3, § 2"
+        },
+        {
+          "passageId": "p-eead70fd32cd38618467da73",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5/1, § 2"
+        },
+        {
+          "passageId": "p-deda41d559a8b5b6a7f0934b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, § 1"
+        },
+        {
+          "passageId": "p-24b2e2bc79c2d47c91312df3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, §§ 2 and 2/1"
+        },
+        {
+          "passageId": "p-ede52e90e3340a2fd650a4f0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, §§ 2/1 to 2/3"
+        },
+        {
+          "passageId": "p-25a9cedfdbcd4a0f56a72efa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, § 2/3"
+        },
+        {
+          "passageId": "p-f804915527686c10fcfb393d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, § 2/3"
+        },
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energy Decree art. 7.7.3, § 1"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the orders that inserted and amended art. 6.7.4 of the Energy Order: not in the archive. Effect: the wording and the commencement date of each sentence rest on the Flemish Codex consolidation, as the record says.",
+        "Further VEKA rules on participation (art. 6.7.4, § 2, last paragraph): not found in the archive. Effect: whether such rules exist stays UNKNOWN, as the record says."
+      ],
+      "notes": "Checked item by item against art. 6.7.4, § 2 and § 3: eight categories of installation, region, power, count-once rule and its limits for solar panels and other technologies, public organisations, dates. Agrees with the three other records of the package and with the linked records. Negative case: a holder below the 1 GWh threshold has no obligation to meet by participation. Blindness: no review, result file or conclusion on this digest was seen. A limitation dated 2026-12-24 in the record says what an earlier correction changed; it gives no conclusion about the present text.",
+      "dependencyDigests": {
+        "lk-43f4b55c-c793-4bc7-83de-615fae72be61": "05ea52ed1905975dc09858576db372aa496a0187246827fd88dd7e9622f3606f",
+        "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972": "dd56a19ed55724c062cc50323150fefcbee2241c5a2567252d9797683e55cfb0",
+        "lk-bfc7f4a5-788b-45e7-a0f3-c6ba0fd4e612": "c59eb52b257834e6a11aa97f0de7d1fd966d1efac29bee7e3213cb19a95cf4f3"
+      },
+      "attestation": {
+        "propositionSha256": "734e255d6d6df5f30696ec1196fa1624be7afb18915ecf044b03185e00879064",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Flemish Codex consolidation: art. 6.7.4 version from 8 January 2026 without end date; arts. 6.7.1, 6.7.3, 6.7.5 and 6.7.5/1 read in their current archived versions. Not compared with the Belgian Official Gazette.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-28a2f735-a333-4832-a1fa-e03a3e7b34fd",
+      "inputSha256": "283db297bf19e09d1c87059ac7a5257e3eaa2ffe1f511668ca606b4435cceaf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "evidenceIds": [
+            "e3",
+            "e4"
+          ],
+          "explanation": "The payment date is correctly tied to art. 6.7.3, § 1. The record marks the calculation base for the 2030 and 2035 steps as UNKNOWN, but not the payment date for a contribution towards a later step: the paragraph refers only to art. 6.7.3, § 1, whose first dates can by then have passed.",
+          "proposedCorrection": "Extend the existing UNKNOWN limitation to the last payment date for a contribution towards the 2030 or 2035 step.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b53d295704c5ef91b0464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e8ac2213e0959c6c71c97d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.4, § 1"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.1"
+        },
+        {
+          "passageId": "p-4564493775c1c64a44f3c9fc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.3, § 2"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.4, § 3"
+        },
+        {
+          "passageId": "p-24b2e2bc79c2d47c91312df3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, §§ 2 and 2/1"
+        },
+        {
+          "passageId": "p-ede52e90e3340a2fd650a4f0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, §§ 2/1 to 2/3"
+        },
+        {
+          "passageId": "p-25a9cedfdbcd4a0f56a72efa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, § 2/3"
+        },
+        {
+          "passageId": "p-f804915527686c10fcfb393d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, § 2/3"
+        },
+        {
+          "passageId": "p-052ed4e978a23e481a05aeee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.4, § 2, ninth to last paragraphs"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the orders that inserted and amended art. 6.7.4 of the Energy Order: not in the archive. Effect: the wording and the commencement date of each sentence rest on the Flemish Codex consolidation, as the record says.",
+        "Further VEKA rules on participation (art. 6.7.4, § 2, last paragraph): not found in the archive. Effect: whether such rules exist stays UNKNOWN, as the record says."
+      ],
+      "notes": "The three amounts, \"from\" 2 April 2026, \"after\" 1 January 2030, the unit, the calculation base, the payee and the payment date match the seventh paragraph. An agreement of 1 April 2026 falls under 800 euro, of 2 April 2026 under 750 euro, of 1 January 2030 under 750 euro, of 2 January 2030 under 700 euro. Negative case: a holder who only installs its own panels owes no contribution. Blindness: no review, result file or conclusion on this digest was seen. A limitation dated 2026-12-24 in the record says what an earlier correction changed; it gives no conclusion about the present text.",
+      "dependencyDigests": {
+        "lk-1e651c7a-c802-4bd2-9427-8fad2710b9c4": "734e255d6d6df5f30696ec1196fa1624be7afb18915ecf044b03185e00879064",
+        "lk-bfc7f4a5-788b-45e7-a0f3-c6ba0fd4e612": "c59eb52b257834e6a11aa97f0de7d1fd966d1efac29bee7e3213cb19a95cf4f3"
+      },
+      "attestation": {
+        "propositionSha256": "283db297bf19e09d1c87059ac7a5257e3eaa2ffe1f511668ca606b4435cceaf8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Flemish Codex consolidation: art. 6.7.4 version from 8 January 2026 without end date; arts. 6.7.1, 6.7.3, 6.7.5 and 6.7.5/1 read in their current archived versions. Not compared with the Belgian Official Gazette.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4164935e-71d2-41ff-a5f6-f3d8518bcb1f",
+      "inputSha256": "0fcd5df99062ced5cf4cb327849a1f4682099409e47bfe56b727c14de0dd657b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "evidenceIds": [],
+          "explanation": "The open point on the daily penalty can be described more precisely. Art. 13.4.15, § 2 of the Energy Decree (p-c427ca9e2e4c7ba4780ca44e) covers the notifications of art. 7.7.3, §§ 2, 3 and 4. Those paragraphs name owners, lessees and holders, grid operators, and electricity users. They do not name a project executor.",
+          "proposedCorrection": "State that the notifications in art. 7.7.3, §§ 2 to 4 are addressed to other persons than the project executor, so that no penalty for a missing list was found; keep the point open.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b53d295704c5ef91b0464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052ed4e978a23e481a05aeee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.3, § 1, read in full"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energy Decree art. 7.7.3, § 2"
+        },
+        {
+          "passageId": "p-5f55b0278c70c54f2d7909d7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energy Decree art. 7.7.3"
+        },
+        {
+          "passageId": "p-e7475cc176ed6a07fe00ca6e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energy Decree art. 7.7.3"
+        },
+        {
+          "passageId": "p-c427ca9e2e4c7ba4780ca44e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energy Decree art. 13.4.15, § 2"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the orders that inserted and amended art. 6.7.4 of the Energy Order: not in the archive. Effect: the wording and the commencement date of each sentence rest on the Flemish Codex consolidation, as the record says.",
+        "Further VEKA rules on participation (art. 6.7.4, § 2, last paragraph): not found in the archive. Effect: whether such rules exist stays UNKNOWN, as the record says."
+      ],
+      "notes": "The three list items, the actor, the addressee and the electronic form (art. 6.7.1, item g) match the text. The description of the actor is marked as derived. Negative case: an installer that is not the party to the participation agreements does not send the list. Blindness: no review, result file or conclusion on this digest was seen.",
+      "dependencyDigests": {
+        "lk-e23a9b7c-6acb-4efa-9fc8-eb5bcc39dbca": "3832ff9b8e4fc3a0657dad274b10efa0a050a1690664f768f47c136f757a13af"
+      },
+      "attestation": {
+        "propositionSha256": "0fcd5df99062ced5cf4cb327849a1f4682099409e47bfe56b727c14de0dd657b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Flemish Codex consolidation: art. 6.7.4 version from 8 January 2026 without end date; arts. 6.7.1, 6.7.3, 6.7.5 and 6.7.5/1 read in their current archived versions. Not compared with the Belgian Official Gazette.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e23a9b7c-6acb-4efa-9fc8-eb5bcc39dbca",
+      "inputSha256": "3832ff9b8e4fc3a0657dad274b10efa0a050a1690664f768f47c136f757a13af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-284b53d295704c5ef91b0464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052ed4e978a23e481a05aeee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.3, § 1, read in full"
+        },
+        {
+          "passageId": "p-92e8ac2213e0959c6c71c97d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.4, § 1"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.4, § 3"
+        },
+        {
+          "passageId": "p-25a9cedfdbcd4a0f56a72efa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 6.7.5, § 2/3"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the orders that inserted and amended art. 6.7.4 of the Energy Order: not in the archive. Effect: the wording and the commencement date of each sentence rest on the Flemish Codex consolidation, as the record says.",
+        "Further VEKA rules on participation (art. 6.7.4, § 2, last paragraph): not found in the archive. Effect: whether such rules exist stays UNKNOWN, as the record says."
+      ],
+      "notes": "All eight items, the fifteen-year ban and its starting point, the repowering statement, the person who submits and the electronic form (art. 6.7.1, item f) match the text. Negative case: a holder who meets the obligation only with its own installation submits no participation agreement. Blindness: no review, result file or conclusion on this digest was seen. A limitation dated 2026-12-24 in the record says what an earlier correction changed; it gives no conclusion about the present text.",
+      "dependencyDigests": {
+        "lk-1e651c7a-c802-4bd2-9427-8fad2710b9c4": "734e255d6d6df5f30696ec1196fa1624be7afb18915ecf044b03185e00879064"
+      },
+      "attestation": {
+        "propositionSha256": "3832ff9b8e4fc3a0657dad274b10efa0a050a1690664f768f47c136f757a13af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Flemish Codex consolidation: art. 6.7.4 version from 8 January 2026 without end date; arts. 6.7.1, 6.7.3, 6.7.5 and 6.7.5/1 read in their current archived versions. Not compared with the Belgian Official Gazette.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ]
+}
