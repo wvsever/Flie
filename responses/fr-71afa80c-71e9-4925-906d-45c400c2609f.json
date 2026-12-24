@@ -1,0 +1,970 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T15:29:43Z",
+  "executorCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+  "requestCommit": "7ff262b1ad20e66ea825476c0a7dabb2159edb37",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8313411039,
+   "processPeakRssBytes": 850100224,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8313411394,
+   "waitedChildCpuNanoseconds": 1629808000,
+   "waitedChildPeakRssBytes": 850100224
+  },
+  "runAttempt": "1",
+  "runId": "51614880720",
+  "startedAt": "2026-12-24T15:29:33Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-71afa80c-71e9-4925-906d-45c400c2609f",
+ "requestSha256": "fb28d9a34caf26e291ccb3d5dcf1d7361a92180fb526d96ec7aab1ae335e684d",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "4abed41021235d2a0853e85808d26ade1b4cf616a05d70baa78cfbb0424ab2cb",
+   "digestVersion": "2",
+   "executorCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+   "mainCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+   "propositionDigests": {
+    "lk-2d59dacc-316d-43b8-8aa5-df50206d408b": "74c728d10c009605b1d6a888095cb88e64f89a7ba9b7a19aa8c25d1d5b7395f5",
+    "lk-5c5e4f08-f7a9-4553-bc96-6b40fe19682f": "b9ba590f07bdadfc72fa1dbe27fbe8484a948bd92ecdec94bb70b087e2a5755a",
+    "lk-5f556457-747f-4095-b871-2f47c6a22c5c": "fcfba11b3defd08f2a45d1764cdd6e3790b8f1fcb9404c31b3163b7bbfe4a8fa",
+    "lk-62477b7a-ac87-437d-ba62-9c869c834b7e": "fde48a4e8c98ce73270ac88ce8af217d07a8307a1f05c5cd404f3b6f44f34372",
+    "lk-67681ac8-7140-410f-83d1-85c52ec9e465": "0598a0284748ec760779b48f63c32b836995fe1e48155abeb360353a0f1ad375",
+    "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4": "a374f575d78548dbd84a03b829c01965b60bef66cf8af1acada61de5949de7fd",
+    "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778": "7d05a8db80e254dc45d5160e4a5aa6325da7d247f150ddbd035f1f8fe5d2ca20",
+    "lk-fe4cb416-2d88-43ce-8909-a44bf828749b": "38d7ca711601005325be991f1564766a6a2d26186ba620c37a4452099dfd756f"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "a370752e55a99dc38c83d4362e3b11270bbb8cab19ef0bc7024af30a0901e19e",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1dde4e8ceb80dc679fac784a09dd3f955e880f9f52150e619bc45983dea028d5"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "787e3f3cfaeb7e8acf64a75eb26947cb3ef7539d0ce58791b6127977819684ca",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 787e3f3cfaeb; this record has 7d05a8db80e2",
+      "propositionId": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7d05a8db80e254dc45d5160e4a5aa6325da7d247f150ddbd035f1f8fe5d2ca20",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-979efdf8ebc0919ef15bd0f7",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-14e3b232f9a256117ed87c60",
+      "sourceId": "flemish-energy-chp-green-power-amendment-2020-07-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-923d4e83d916477823739f3f",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a6a3363f70ac64f5cd87eb51",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bff377a4-0ae5-4798-9a7c-9e555bd2a778",
+    "valid": true
+   },
+   {
+    "currentDigest": "7cc047d93f5d97a5e79613828cb7ce1342166975afec0ac8e75cd54a59f59f5d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7cc047d93f5d; this record has b9ba590f07bd",
+      "propositionId": "lk-5c5e4f08-f7a9-4553-bc96-6b40fe19682f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b9ba590f07bdadfc72fa1dbe27fbe8484a948bd92ecdec94bb70b087e2a5755a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a6ed129b25d42fd3032830cf",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-90dfdb131f812d849c0c7bc2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-90dfdb131f812d849c0c7bc2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-90dfdb131f812d849c0c7bc2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4f66e7158cf3eaa0d41c2f8e",
+      "sourceId": "flemish-energy-chp-green-power-amendment-2020-07-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-923d4e83d916477823739f3f",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a6a3363f70ac64f5cd87eb51",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5c5e4f08-f7a9-4553-bc96-6b40fe19682f",
+    "valid": true
+   },
+   {
+    "currentDigest": "50b9f9ffe665f9bac5eff6917dea1e8c7aa0c97195926a168cb775fab90a83b3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 50b9f9ffe665; this record has 38d7ca711601",
+      "propositionId": "lk-fe4cb416-2d88-43ce-8909-a44bf828749b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "38d7ca711601005325be991f1564766a6a2d26186ba620c37a4452099dfd756f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-82269a31f96e0840b7a98f19",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-82269a31f96e0840b7a98f19",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-71169da0a13a160cd8fd9d59",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-30639d5980fe62756e87e7b2",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-252103293b09c6628950e610",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0a9d505770b5c8e9218ce5f3",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7ba4de92bbc8481ebffeec65",
+      "sourceId": "flemish-vlarema-art-4-3-2-2027-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7ba4de92bbc8481ebffeec65",
+      "sourceId": "flemish-vlarema-art-4-3-2-2027-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-8f488e816cd02e7ebaea103e",
+      "sourceId": "flemish-vlarema-art-4-3-2-2027-01-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-30639d5980fe62756e87e7b2",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-882e66e082e820c47e4f227a",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-882e66e082e820c47e4f227a",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-882e66e082e820c47e4f227a",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-8c4d49dc9b4d69836b47340a",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-8c4d49dc9b4d69836b47340a",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-8c4d49dc9b4d69836b47340a",
+      "sourceId": "flemish-vlarema-2012",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-60a4ceec91ce32caefc18b07",
+      "sourceId": "flemish-materials-regulation-amendment-decree-2024-06-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-0cdccb72878fbd7a3aa242ce",
+      "sourceId": "flemish-vlarema-amendment-2021-07-02",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fe4cb416-2d88-43ce-8909-a44bf828749b",
+    "valid": true
+   },
+   {
+    "currentDigest": "06155c0b238b958f4bfc296b89e74385fd1dbd1c62fc1c062d2ee2a331858971",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 06155c0b238b; this record has a374f575d785",
+      "propositionId": "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a374f575d78548dbd84a03b829c01965b60bef66cf8af1acada61de5949de7fd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f0e12d2f86d0b78adbeaa24c",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-fc12d8b5553c0fedae2f55b9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-5c2fb5b5be282664ca75eeae",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-5c2fb5b5be282664ca75eeae",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-6f2e0a27b7c1424efe1e5e1f",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-c2d1848bb1cfd535734573e9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-c2d1848bb1cfd535734573e9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-6f2e0a27b7c1424efe1e5e1f",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-3feac6f7500d37d111cf7ff5",
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-3feac6f7500d37d111cf7ff5",
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-3feac6f7500d37d111cf7ff5",
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-3feac6f7500d37d111cf7ff5",
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-3feac6f7500d37d111cf7ff5",
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-3feac6f7500d37d111cf7ff5",
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-c2ed3987868894e8634e2c68",
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-c2ed3987868894e8634e2c68",
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-cf088cdd027ef4c683a74bc9",
+      "sourceId": "attachable-wage-amounts-royal-decree-2025-12-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-fc12d8b5553c0fedae2f55b9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-fc12d8b5553c0fedae2f55b9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-fc12d8b5553c0fedae2f55b9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-5c2fb5b5be282664ca75eeae",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-71d6d8441780414e81ba8cf5",
+      "sourceId": "wage-seizure-amounts-royal-decree-2026-12-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-9bb49e9a79604ba3229b7452",
+      "sourceId": "wage-seizure-amounts-royal-decree-2026-12-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-0dff0abc44776f6f7b75c740",
+      "sourceId": "wage-seizure-amounts-royal-decree-2026-12-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-475aca67bda4801a7cec0ac1",
+      "sourceId": "wage-seizure-amounts-royal-decree-2026-12-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-909881aa5c4c86e7ca8eabb9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-c2d1848bb1cfd535734573e9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-c2d1848bb1cfd535734573e9",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+    "valid": true
+   },
+   {
+    "currentDigest": "52499f11e1ed7e4fbc31344f846c96641315c9b00878734cc7735285cfaac1ca",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 52499f11e1ed; this record has fcfba11b3def",
+      "propositionId": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fcfba11b3defd08f2a45d1764cdd6e3790b8f1fcb9404c31b3163b7bbfe4a8fa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-979efdf8ebc0919ef15bd0f7",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-14e3b232f9a256117ed87c60",
+      "sourceId": "flemish-energy-chp-green-power-amendment-2020-07-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-923d4e83d916477823739f3f",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a6a3363f70ac64f5cd87eb51",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5f556457-747f-4095-b871-2f47c6a22c5c",
+    "valid": true
+   },
+   {
+    "currentDigest": "4005b441c07bc613f61f36a7222d7d44f6b05a691d04e305f8b751ab8116156e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4005b441c07b; this record has fde48a4e8c98",
+      "propositionId": "lk-62477b7a-ac87-437d-ba62-9c869c834b7e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fde48a4e8c98ce73270ac88ce8af217d07a8307a1f05c5cd404f3b6f44f34372",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-974534895b6a2ab570e698d5",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2ef28a7bf54b006eec38006f",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a6ed129b25d42fd3032830cf",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-90dfdb131f812d849c0c7bc2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-90dfdb131f812d849c0c7bc2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-4f66e7158cf3eaa0d41c2f8e",
+      "sourceId": "flemish-energy-chp-green-power-amendment-2020-07-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-923d4e83d916477823739f3f",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a6a3363f70ac64f5cd87eb51",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-62477b7a-ac87-437d-ba62-9c869c834b7e",
+    "valid": true
+   },
+   {
+    "currentDigest": "8c976e56872684356bef9dfc2a3bb78295d93ccb0c573b30185b691253ef7f6e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8c976e568726; this record has 0598a0284748",
+      "propositionId": "lk-67681ac8-7140-410f-83d1-85c52ec9e465",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0598a0284748ec760779b48f63c32b836995fe1e48155abeb360353a0f1ad375",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-979efdf8ebc0919ef15bd0f7",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cddfc91c6c86e121c0db5633",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-45ebfb52dac74f3e4ba5991a",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fb6c9cafc75113798a9697da",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-891ed3edc4e3fb3cafc42768",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-14e3b232f9a256117ed87c60",
+      "sourceId": "flemish-energy-chp-green-power-amendment-2020-07-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-923d4e83d916477823739f3f",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a6a3363f70ac64f5cd87eb51",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-67681ac8-7140-410f-83d1-85c52ec9e465",
+    "valid": true
+   },
+   {
+    "currentDigest": "733aff4cb3701500432c06ee8a7e93550444e075e6e68cbb88ff47f7df89a429",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 733aff4cb370; this record has 74c728d10c00",
+      "propositionId": "lk-2d59dacc-316d-43b8-8aa5-df50206d408b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "74c728d10c009605b1d6a888095cb88e64f89a7ba9b7a19aa8c25d1d5b7395f5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-90dfdb131f812d849c0c7bc2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-90dfdb131f812d849c0c7bc2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-90dfdb131f812d849c0c7bc2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e780fc308fad666b0da5cca4",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9e23a406631f1739405a0ee7",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2390aefe683dad093559bc8c",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-45ebfb52dac74f3e4ba5991a",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2f7f8f71cd7ffedbe5a19a20",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-4f66e7158cf3eaa0d41c2f8e",
+      "sourceId": "flemish-energy-chp-green-power-amendment-2020-07-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-923d4e83d916477823739f3f",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a6a3363f70ac64f5cd87eb51",
+      "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2d59dacc-316d-43b8-8aa5-df50206d408b",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 8
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 8,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 8,
+   "valid": 8
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-jan1-imp",
+ "status": "OK"
+}
