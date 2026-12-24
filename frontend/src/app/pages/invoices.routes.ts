@@ -15,5 +15,14 @@ export default [
     path: 'price-revision',
     loadComponent: () => import('./price-revision').then((m) => m.PriceRevisionPage),
   },
+  // What customers paid, and claims in a bankruptcy: company choices (BC66, BC77; ADRs 0133, 0136).
+  {
+    path: 'payments',
+    loadComponent: () => import('./customer-payments').then((m) => m.CustomerPaymentsPage),
+  },
+  {
+    path: 'bankruptcies',
+    loadComponent: () => import('./bankruptcies').then((m) => m.Bankruptcies),
+  },
   { path: ':id', loadComponent: () => import('./invoice').then((m) => m.InvoicePage) },
 ] satisfies Routes;

@@ -22,7 +22,7 @@ A payroll office that reads the file by position sees two more columns at the en
 
 The nightly clean-up now also deletes a former worker's overtime and Saturday agreements ([ADR 0044](0044-working-time-advice.md)). Before, such an agreement stopped the deletion of that worker with a database error.
 
-Not in this slice: daily travel (see the amendment), sector allowances, dated minimum wages, a reminder when a starter's term ends, and the change of category as an adjustment after a week was exported. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
+Not in this slice: daily travel (see the amendment), sector allowances, dated minimum wages, a reminder when a starter's term ends (dates shown since, see the last amendment), and the change of category as an adjustment after a week was exported. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 
@@ -66,3 +66,15 @@ Not built: planning or recording the mobility day itself, its pay, and the count
 ## Amendment: supplements and own tools (24 December 2026)
 
 [ADR 0118](0118-pay-records-per-worker.md) records hours with a sector supplement and own tools per worker, as company choices. They are a separate file; the columns of the payroll file do not change.
+
+## Amendment, 24 December 2026: dates for a worker who is starting out
+
+Accepted by the agent; nothing new is stored. Built locally with synthetic data.
+
+The page already repeated the terms of the categories agreement; it now works out the dates per active worker from the categories recorded:
+
+- **Category I since the first record:** assess by nine months after that day at the latest (art. 4).
+- **Category I A as the first record:** at least category II from six months, and II A by 24 months at the latest (art. 5, with the amendments of 2019 and 2020 for individual training). Once category II is recorded, only the last date stays.
+- **Nothing** for someone who came to I A from I, because that follows from an assessment, or for any other history.
+
+**Limits, shown on the page:** each line starts with "if this worker is starting out", because Flie does not know who is. The dates count from the first category recorded, so an earlier hiring date makes them earlier. The separate assessments for asbestos work (art. 6 as amended in 2022) are named, not worked out. Flie suggests no category and sends no reminder.

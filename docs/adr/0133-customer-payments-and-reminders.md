@@ -1,0 +1,39 @@
+# ADR 0133 — What customers paid, and the reminder of a late invoice
+
+Status: the owner accepted ticket [BC66](../belgian-construction-plan.md#ticket-bc66) on 24 December 2026, with the other fourteen of BC64 to BC78, under [D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5). The details here were accepted by the agent on 2026-12-24 and have not been put to the owner one by one. Built locally with synthetic data; nothing is deployed. Migration `0186_invoice_payments.sql`.
+
+## Context
+
+Flie issues invoices ([ADR 0068](0068-invoices.md)) and did not know which were paid. A private customer's payments are personal data. For a debt of a consumer, art. XIX.2 of the Economic Law Code allows costs only after a first, free reminder and a term of at least fourteen calendar days.
+
+## Decision
+
+- **A company choice, off by default** (`customerPayments`): **Settings → Company choices → Payments by customers** ([ADR 0045](0045-company-choices.md)). While it is off nothing is listed or added; an entry can still be removed and the period keeps running.
+- **Four kinds of entry per issued invoice:** a payment, a part the customer paid to RSZ or the tax service, a refund, and a reminder that was sent. An entry is never changed: it is removed and recorded again. The withheld part counts as paid.
+- **What is open** is the invoice, less its issued credit notes, payments and withheld parts, plus refunds. The browser works it out and groups the invoices: not due, 1 to 30, 31 to 60 and more than 60 days late, without a due day, disputed, paid too much, paid. The due day itself is not late.
+- **The office chooses the kind of customer** (private person, business, public authority). Until it does, the reminder follows the rules for a private person.
+- **A disputed invoice gets no reminder**, and does not count as late on the Overview.
+- **The reminder is a text to print or copy.** It names the seller and its number, the invoice, what is open and the last day to pay, and says that it is free, with no interest and no costs. Flie sends nothing; the office records that it was sent.
+- **Administrators only.** Anyone else gets 404, as for the invoices. Audit events hold the kind of entry, never an amount or a day.
+- **Kept as long as payments to subcontractors** (`payment_years`), counted from the invoice and its last entry. The invoice stays.
+
+## How the texts are read
+
+Not checked by a specialist.
+
+| Text | Reading |
+| --- | --- |
+| Economic Law Code, art. XIX.2 (`economic-law-code-2013`, `p-4af995514d12ed5891750bbc`) | At least fourteen calendar days that begin on the third working day after posting, or the day after sending electronically. The first and the last day are both in the term: it ends thirteen days after it began |
+| The same Code, art. I.1, 9° | Working days are all days but Sundays and public holidays, so a Saturday counts. A term in working days that ends on a Saturday moves to the next working day |
+
+A letter posted on Wednesday 23 December 2026 gives a term from 28 December to 10 January. The text of the reminder always uses the later, postal term.
+
+## Not in this slice
+
+Interest and costs (art. XIX.4; the law on late payment between businesses), reading a bank file, sending the reminder, asking a customer for proof of what they withheld, and an e-mailed reminder to the office. The Dutch and French texts need a native speaker's review.
+
+## Alternatives considered
+
+- **A second number of years.** Rejected: one more setting for the same kind of record.
+- **"Paid" as a tick.** Rejected: it cannot hold a part payment, a withheld part or a refund.
+- **Proposing costs after the term.** Rejected: whether the contract allows them, and how much, is not something Flie can know.

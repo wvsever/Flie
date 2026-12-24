@@ -120,6 +120,45 @@ beforeEach(async () => {
 });
 
 describe('erasing a person', () => {
+  it('removes the office’s records about them and ends their link as a mentor (ADRs 0141 to 0144)', async () => {
+    const { workerId } = await formerWorker();
+    const [claim, training] = [crypto.randomUUID(), crypto.randomUUID()];
+    const at = '2026-03-03T07:00:00.000Z';
+    const apprentice =
+      "INSERT INTO apprentices (id, worker_id, mentor_worker_id, kind, starts_on, created_at, updated_at) VALUES (?, ?, ?, 'alternating', '2026-03-02', ?, ?)";
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO sick_pay_claims (id, worker_id, first_day, kind, created_at, updated_at) VALUES (?, ?, '2026-03-02', 'one-day', ?, ?)",
+      ).bind(claim, workerId, at, at),
+      env.DB.prepare(
+        "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES (?, ?, 'sick-pay-claim.add', 'sick-pay-claim', ?, ?, '{}')",
+      ).bind(crypto.randomUUID(), DEMO.admin, claim, at),
+      env.DB.prepare(
+        'INSERT INTO leave_allowances (id, worker_id, year, half_days, created_at, updated_at) VALUES (?, ?, 2026, 40, ?, ?)',
+      ).bind(crypto.randomUUID(), workerId, at, at),
+      env.DB.prepare(
+        "INSERT INTO trainings (id, title, kind, formal, starts_on, ends_on, created_at, updated_at) VALUES (?, 'Height (demo)', 'weekday', 1, '2026-03-02', '2026-03-02', ?, ?)",
+      ).bind(training, at, at),
+      ...[workerId, ROBIN].map((id) =>
+        env.DB.prepare(
+          "INSERT INTO training_attendance (training_id, worker_id, training_date, minutes) VALUES (?, ?, '2026-03-02', 240)",
+        ).bind(training, id),
+      ),
+      env.DB.prepare(apprentice).bind(crypto.randomUUID(), workerId, ROBIN, at, at),
+      env.DB.prepare(apprentice).bind(crypto.randomUUID(), ROBIN, workerId, at, at),
+    ]);
+    expect((await erase(admin, { workerId, confirmName: NAME })).status).toBe(200);
+    for (const table of ['sick_pay_claims', 'leave_allowances']) expect(await count(table)).toBe(0);
+    expect(await count("audit_events WHERE resource_type = 'sick-pay-claim'")).toBe(0);
+    expect(await count('trainings')).toBe(1);
+    expect(await count('training_attendance WHERE worker_id = ?', ROBIN)).toBe(1);
+    expect(await count('training_attendance')).toBe(1);
+    expect(await count('apprentices')).toBe(1);
+    expect(await count('apprentices WHERE worker_id = ? AND mentor_worker_id IS NULL', ROBIN)).toBe(
+      1,
+    );
+  });
+
   it('replaces the name everywhere and removes what is only about them', async () => {
     const person = await formerWorker();
     expect(await mentions(NAME)).toBeGreaterThan(0);
@@ -149,6 +188,9 @@ describe('erasing a person', () => {
       ).bind(crypto.randomUUID(), person.workerId),
       env.DB.prepare(
         "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'bricklaying', '2026-03-02', '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), person.workerId),
+      env.DB.prepare(
+        "INSERT INTO worker_items (id, worker_id, kind, name, quantity, given_on, created_at, updated_at) VALUES (?, ?, 'key', 'Shed key (demo)', 1, '2026-03-02', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
       ).bind(crypto.randomUUID(), person.workerId),
       env.DB.prepare(
         "INSERT INTO privacy_log (id, kind, received_on, request_type, worker_id, note, created_at, updated_at) VALUES (?, 'request', '2026-03-02', 'erasure', ?, 'Asked by letter', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
@@ -247,6 +289,7 @@ describe('erasing a person', () => {
     expect(await count('travel_days WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('supplement_hours WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('own_tools WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('worker_items WHERE worker_id = ?', person.workerId)).toBe(0);
     // Their privacy request keeps its dates, without what the office noted.
     expect(await count('privacy_log WHERE worker_id = ? AND note IS NULL', person.workerId)).toBe(
       1,

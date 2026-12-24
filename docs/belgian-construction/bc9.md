@@ -16,4 +16,4 @@ Track applicable contract/insurance/permit conditions, defects and acceptance, P
 
 Flemish, Brussels and Walloon examples, unknown scope, phased handover, expired permit and file authorisation.
 
-**Where this stands, 24 December 2026:** both acceptance dates and the earliest final acceptance exist for a home sold under the Breyne Act ([BC24](bc24.md)) and for public works ([BC25](bc25.md)), and the handover dossier per project is [BC40](bc40.md). Acceptance dates on any other project are not built.
+**Where this stands, 24 December 2026:** both acceptance dates and the earliest final acceptance exist for a home sold under the Breyne Act ([BC24](bc24.md)) and for public works ([BC25](bc25.md)), and the handover dossier per project is [BC40](bc40.md). Since the same day every other project has them too ([BC65](bc65.md)).

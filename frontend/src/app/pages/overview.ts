@@ -20,10 +20,14 @@ import { ProposalsReminder } from './proposals-reminder';
 import { ObligationsSummary } from './obligations-summary';
 import { InstallerNoticesReminder } from './installer-notices-reminder';
 import { RecognitionReminder } from './recognition-reminder';
+import { HandoverReminder } from './handover-reminder';
 import { TenderReminder } from './tender-reminder';
 import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
+import { OfficeReminder } from './office-reminder';
+import { SickPayReminder } from './sick-pay-reminder';
 import { VehicleLetterReminder } from './vehicle-letter-reminder';
+import { OfficeDue } from './office-due';
 import { VehiclePaperReminder } from './vehicle-paper-reminder';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
@@ -38,9 +42,13 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
     InstallerNoticesReminder,
     RecognitionReminder,
     TenderReminder,
+    HandoverReminder,
     RouterLink,
     SitePermitReminder,
+    SickPayReminder,
     VehicleLetterReminder,
+    OfficeReminder,
+    OfficeDue,
     VehiclePaperReminder,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -180,9 +188,13 @@ import { VehiclePaperReminder } from './vehicle-paper-reminder';
         <flie-site-permit-reminder />
         <flie-vehicle-paper-reminder />
         <flie-vehicle-letter-reminder />
+        <flie-office-reminder />
+        <flie-office-due />
+        <flie-sick-pay-reminder />
         <flie-recognition-reminder />
         <flie-installer-notices-reminder />
         <flie-tender-reminder />
+        <flie-handover-reminder />
       }
       <flie-ready-reminder />
       @if (refusals(); as alerts) {

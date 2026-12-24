@@ -26,4 +26,21 @@ export const PLAN_ROUTES: Routes = [
     path: 'sick-pay-refund',
     loadComponent: () => import('./sick-pay-refund').then((m) => m.SickPayRefund),
   },
+  // The office's registers about workers, each a company choice (ADRs 0141 to 0144).
+  {
+    path: 'sick-pay-list',
+    loadComponent: () => import('./sick-pay-list').then((m) => m.SickPayList),
+  },
+  {
+    path: 'leave-balances',
+    loadComponent: () => import('./leave-balances').then((m) => m.LeaveBalances),
+  },
+  {
+    path: 'trainings',
+    loadComponent: () => import('./trainings').then((m) => m.TrainingsPage),
+  },
+  {
+    path: 'apprentices',
+    loadComponent: () => import('./apprentices').then((m) => m.ApprenticesPage),
+  },
 ];

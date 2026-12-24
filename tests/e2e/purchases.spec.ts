@@ -100,7 +100,10 @@ test('ten asked, ten ordered, eight delivered offline with a photographed note: 
     return response.text();
   });
   expect(answer).toContain(supplier);
-  expect(answer).not.toContain('1250');
+  // By field: the item's name holds the clock's digits, which can look like the price.
+  const prices = [...answer.matchAll(/"[A-Za-z]*(?:price|cents|amount)[A-Za-z]*":([^,}\]]+)/gi)];
+  expect(prices.length).toBeGreaterThan(0);
+  expect(prices.map((match) => match[1])).toEqual(prices.map(() => 'null'));
 
   await admin.reload();
   const differences = admin.getByRole('region', { name: 'Differences per project' });

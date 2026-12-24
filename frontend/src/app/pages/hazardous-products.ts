@@ -6,6 +6,7 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
@@ -29,6 +30,7 @@ interface Draft {
   sheetOn: string;
   sheetLanguage: string;
   diisocyanates: string;
+  transportLine: string;
 }
 const EMPTY: Draft = {
   name: '',
@@ -37,6 +39,7 @@ const EMPTY: Draft = {
   sheetOn: '',
   sheetLanguage: '',
   diisocyanates: 'unknown',
+  transportLine: '',
 };
 
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
@@ -59,13 +62,16 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-hazardous-products',
-  imports: [ProductSheetLinks],
+  imports: [RouterLink, ProductSheetLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
       <header class="page-header">
         <h1>{{ i18n.t('products.title') }}</h1>
         <p class="muted">{{ i18n.t('products.hint') }}</p>
+        <p>
+          <a routerLink="/vehicle-loads">{{ i18n.t('loads.title') }}</a>
+        </p>
       </header>
       @if (message(); as message) {
         <p
@@ -125,6 +131,21 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
             </select>
             <span id="product-diisocyanates-hint" class="muted small">{{
               i18n.t('products.diisocyanatesHint')
+            }}</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="product-transport">{{
+              i18n.t('products.transport')
+            }}</label>
+            <input
+              id="product-transport"
+              maxlength="160"
+              aria-describedby="product-transport-hint"
+              [value]="draft().transportLine"
+              (input)="set('transportLine', $any($event.target).value)"
+            />
+            <span id="product-transport-hint" class="muted small">{{
+              i18n.t('products.transportHint')
             }}</span>
           </div>
           <div class="field">
@@ -289,6 +310,7 @@ export class HazardousProducts implements OnInit {
       sheetOn: product.sheetOn ?? '',
       sheetLanguage: product.sheetLanguage ?? '',
       diisocyanates: product.diisocyanates,
+      transportLine: product.transportLine ?? '',
     });
     document.getElementById('product-name')?.focus();
   }
@@ -310,6 +332,7 @@ export class HazardousProducts implements OnInit {
       sheetOn: optional(draft.sheetOn),
       sheetLanguage: optional(draft.sheetLanguage),
       diisocyanates: draft.diisocyanates,
+      transportLine: optional(draft.transportLine),
     };
     const editing = this.editing();
     await this.run(async () => {

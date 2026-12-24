@@ -99,6 +99,15 @@ const answers = (request: TestRequest): void => {
         },
       ],
     });
+  else if (url === '/api/v1/worker-items')
+    request.flush({
+      enabled: true,
+      records: [
+        { workerId: 'w1', name: 'Harness', returnedOn: null },
+        { workerId: 'w1', name: 'Helmet', returnedOn: '2027-01-29' },
+        { workerId: 'w2', name: 'Shed key', returnedOn: null },
+      ],
+    });
   else if (url === '/api/v1/members') request.flush({ members: [{ id: 'u1', status: 'active' }] });
   else request.flush({ status: 503 }, { status: 503, statusText: 'Service Unavailable' });
 };
@@ -122,6 +131,7 @@ describe('WorkerLeaving', () => {
     expect(text()).toContain('Vehicle still assigned: Van 3.');
     expect(text()).not.toContain('Van 4');
     expect(text()).toContain('sign-in is still active');
+    expect(text()).toContain('Not returned yet: Harness.');
     expect(text()).not.toContain('Could not be read');
   });
 

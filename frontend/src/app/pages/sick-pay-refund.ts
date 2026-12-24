@@ -23,7 +23,8 @@ const CHECKS = ['joined', 'contributions', 'unaltered', 'extensions', 'confirmed
 /**
  * The last day to send a sick worker's certificate for PC 124's refund (BC50, ADR 0123), for
  * administrators from the Plan page. Everything typed stays on this page and is gone when it is
- * left: ADR 0024 keeps sickness outside Flie. The page only reads the company's own choices.
+ * left. The list per worker is a separate page and company choice (ADR 0141); this page links to
+ * it once it is on, and otherwise only reads the company's own choices.
  */
 @Component({
   selector: 'flie-sick-pay-refund',
@@ -44,6 +45,11 @@ const CHECKS = ['joined', 'contributions', 'unaltered', 'extensions', 'confirmed
         <p class="notice" role="note" data-size="20-or-more">{{ i18n.t('sickPay.tooLarge') }}</p>
       } @else if (choices() !== null && !choices()?.sickPaySize) {
         <p class="notice" role="note" data-size="unknown">{{ i18n.t('sickPay.sizeUnknown') }}</p>
+      }
+      @if (choices()?.sickPayList) {
+        <p>
+          <a routerLink="/plan/sick-pay-list" data-list>{{ i18n.t('sickList.title') }}</a>
+        </p>
       }
       <p class="small">
         <a routerLink="/settings/choices">{{ i18n.t('sickPay.settings') }}</a>

@@ -1,0 +1,36 @@
+# ADR 0136 — The file for the claim in a bankruptcy
+
+Status: the owner accepted ticket [BC77](../belgian-construction-plan.md#ticket-bc77) on 24 December 2026, with the other fourteen of BC64 to BC78, under [D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5). The details here were accepted by the agent on 2026-12-24 and have not been put to the owner one by one. Built locally with synthetic data; nothing is deployed. Migration `0189_bankruptcy_files.sql`.
+
+## Context
+
+When a customer or subcontractor goes bankrupt, the judgment sets the last day to enter a claim. The office must then find open invoices, work without an invoice and its material on site. A sole trader's bankruptcy is personal data.
+
+## Decision
+
+- **A company choice, off by default** (`bankruptcyFiles`): **Settings → Company choices → Files for a bankruptcy** ([ADR 0045](0045-company-choices.md)). While it is off nothing is listed, added or changed; a file can still be removed and the period keeps running.
+- **What a file holds:** the party, its company number, the day of the judgment, the last day to enter the claim, the court, the trustee, the day and number of the claim, the day the file was closed, and up to 100 lines: invoice, work without an invoice, material on site, other.
+- **The last day is typed from the judgment.** Flie does not work it out.
+- **Lines from invoices:** the page offers the open invoices of a customer with the same name, with what is still open while payments are recorded ([ADR 0133](0133-customer-payments-and-reminders.md)), or their full amount with a warning.
+- **A claim entered late is recorded as it happened.** After the last day the page says what the Code gives a late creditor, and to call a lawyer.
+- **A list to print or copy.** Flie enters no claim, and says nothing about priority, set-off or stopping the work.
+- **Administrators only.** Each reading that returns a file is audited; audit events hold no name. The Overview shows the day only, from thirty days before it.
+- **Kept** for the company's years for payments after it was closed. An open file stays.
+
+## How the texts are read
+
+Not checked by a specialist.
+
+| Text | Reading |
+| --- | --- |
+| Economic Law Code, art. XX.155, § 1 (`economic-law-code-2013`, `p-8d6d16c2f6aafe8bca728e37`) | The claim is entered at the latest on the day the judgment sets |
+| The same Code, art. XX.165, § 1 (`p-e9fdaff5af7dac862100f195`) | A late creditor shares only in what is not yet paid out, at its own cost; that right ends one year after the judgment. The page says "around" that day |
+
+## Not in this slice
+
+Entering the claim in the court's register, looking up bankruptcies, the open remarks of [BC64](../belgian-construction-plan.md#ticket-bc64) in the file, other insolvency procedures, and e-mailed reminders.
+
+## Alternatives considered
+
+- **Working out the last day.** Rejected: only the judgment sets it.
+- **Marking the customer as bankrupt elsewhere in Flie.** Rejected: it would show the fact to people who do not need it.

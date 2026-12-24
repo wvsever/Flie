@@ -20,6 +20,11 @@ const SCREENS: Readonly<
       '/plan/economic-unemployment',
       // BC50, BC55 and BC51 (ADR 0123, ADR 0124, ADR 0125).
       '/plan/sick-pay-refund',
+      // The office's lists about workers (ADRs 0141 to 0144).
+      '/plan/sick-pay-list',
+      '/plan/leave-balances',
+      '/plan/trainings',
+      '/plan/apprentices',
       '/part-time',
       '/payroll/team-work',
       '/obligations/inventory',

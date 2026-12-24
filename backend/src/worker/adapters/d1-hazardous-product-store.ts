@@ -19,6 +19,7 @@ interface Row {
   sheet_on: string | null;
   sheet_language: SheetLanguage | null;
   diisocyanates: Diisocyanates;
+  transport_line: string | null;
   stored_at: string | null;
   version: number;
 }
@@ -31,6 +32,7 @@ const toProduct = (r: Row): HazardousProduct => ({
   sheetOn: r.sheet_on,
   sheetLanguage: r.sheet_language,
   diisocyanates: r.diisocyanates,
+  transportLine: r.transport_line,
   hasFile: r.stored_at !== null,
   version: r.version,
 });
@@ -92,8 +94,8 @@ export class D1HazardousProductStore implements HazardousProductStore {
       this.db
         .prepare(
           `INSERT INTO hazardous_products (id, name, supplier, sheet_url, sheet_on, sheet_language,
-             diisocyanates, created_at, updated_at)
-           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8) ON CONFLICT DO NOTHING`,
+             diisocyanates, transport_line, created_at, updated_at)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9) ON CONFLICT DO NOTHING`,
         )
         .bind(
           product.id,
@@ -103,6 +105,7 @@ export class D1HazardousProductStore implements HazardousProductStore {
           product.sheetOn,
           product.sheetLanguage,
           product.diisocyanates,
+          product.transportLine,
           at,
         ),
       this.audit('hazardous-product.added', product.id, actorId, at),
@@ -120,7 +123,7 @@ export class D1HazardousProductStore implements HazardousProductStore {
       this.db
         .prepare(
           `UPDATE hazardous_products SET name = ?, supplier = ?, sheet_url = ?, sheet_on = ?,
-             sheet_language = ?, diisocyanates = ?, version = version + 1, updated_at = ?
+             sheet_language = ?, diisocyanates = ?, transport_line = ?, version = version + 1, updated_at = ?
            WHERE id = ? AND version = ?`,
         )
         .bind(
@@ -130,6 +133,7 @@ export class D1HazardousProductStore implements HazardousProductStore {
           product.sheetOn,
           product.sheetLanguage,
           product.diisocyanates,
+          product.transportLine,
           at,
           product.id,
           expectedVersion,
