@@ -3060,7 +3060,7 @@ export const pagesNl: PageMessages = {
     'Totalen die verschillen van de goedgekeurde cijfers: {count}. Het bestand kan nog niet gedownload worden. Laad de pagina opnieuw; verschilt een totaal nog, open dan de week in Uren en bekijk de vetgedrukte rijen.',
   'payroll.download': 'Loonbestand downloaden',
   'payroll.downloadHint':
-    'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel.',
+    'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel. Bij gewerkte uren geven de laatste kolommen de minuten boven 8 en 9 uur per dag, de minuten na 40 uur in de week, en of het een zaterdag, een zondag of een feestdag uit je kalender is. Het zijn feiten: of het overuren zijn, beslist je loonadministratie.',
   'payroll.daysOffHint':
     'Een dag van een goedgekeurde vakantie die de bedrijfskalender als feestdag aanduidt, krijgt een feestdaglijn, en een collectieve rustdag krijgt een rustdaglijn voor een werknemer die als arbeider van een PC 124-werkgever is aangeduid, met dezelfde minuten; de kolom day_off noemt de dag. Een dag bouwverlof blijft een vakantielijn. De minuten zijn de aangevraagde tijd, geen getelde vakantiedagen.',
   'payroll.restDaysKept':

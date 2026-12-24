@@ -20,6 +20,8 @@ Effective-dated joint committee, CBA and provider mappings; approved hours, over
 
 **Two drivers, 24 December 2026:** the daily travel page says, for a driver carrying staff, that a trip of more than 2 hours has two drivers (travel agreement of 30 September 2019, art. 5, § 5; [EV-4b1f965f-95e6-4eef-8a29-83b806f5f626](../test-and-release-evidence-details.md#ev-4b1f965f-95e6-4eef-8a29-83b806f5f626)). A note only: Flie records no trip times.
 
+**Time facts, 24 December 2026:** on lines of worked hours the payroll file gives the minutes above 8 and 9 hours a day, the minutes after 40 hours in the week, and Saturday, Sunday or public holiday ([ADR 0023 amendment](../adr/0023-payroll-mappings.md#amendment-facts-about-the-worked-minutes-24-december-2026)). Night and travel minutes are not in it.
+
 ## Acceptance evidence
 
 Rate boundary, driver/passenger, own vehicle, non-PC124, revisions, payroll reconciliation against approved synthetic examples.
