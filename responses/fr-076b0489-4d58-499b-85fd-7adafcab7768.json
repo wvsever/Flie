@@ -1,0 +1,81 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T19:04:11Z",
+  "executorCommit": "b9e05b99d7e3bacb348e29dbc25243de4fa3db5d",
+  "requestCommit": "0c4ba7f234dd823b49b546ae263b7751cff88829",
+  "resourceUsage": {
+   "processCpuNanoseconds": 10728416406,
+   "processPeakRssBytes": 888569856,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 10728416136,
+   "waitedChildCpuNanoseconds": 1488104000,
+   "waitedChildPeakRssBytes": 888569856
+  },
+  "runAttempt": "1",
+  "runId": "51649162641",
+  "startedAt": "2026-12-24T19:03:58Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 1317,
+   "path": "responses/fr-076b0489-4d58-499b-85fd-7adafcab7768/plan.json",
+   "sha256": "1cfaf9adb8802841f9e358777f09d8cc140073faceed06a423e98e7c2715eea0"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-076b0489-4d58-499b-85fd-7adafcab7768",
+ "requestSha256": "69f06fbdb9e7d80c06f669dda8c90babe8d8ba53b9fe165cfbe5e9f6a9a16e28",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 0,
+   "RECHECK": 0,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "d960344d13e56ac198ae19f4d3830f0d1a5d13350dd4304815f36d6cb5255dac",
+    "id": "lk-577ae462-a20c-410c-817e-be20f4f4774e",
+    "pinnedDigest": "d960344d13e56ac198ae19f4d3830f0d1a5d13350dd4304815f36d6cb5255dac",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-0388ff70de85cde638ee2ba5-FINAL_REVIEW-claude-20261224-lr7-dates-116.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-b0dfc3d549a34d57f4b1bf01-FINAL_REVIEW-claude-20261224-lr7-dates-118.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "d960344d13e56ac198ae19f4d3830f0d1a5d13350dd4304815f36d6cb5255dac",
+      "id": "lk-577ae462-a20c-410c-817e-be20f4f4774e"
+     }
+    ],
+    "packageId": "lp-27c6ea930962e69e8bd48c2d",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-f8eded6e0cd7015840c64d17"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7g2-imp",
+ "status": "OK"
+}
