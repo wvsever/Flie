@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-960e4cdba0fbf0a1707f5a76",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "451198054bfc6a2d44c4738fe9e9a695e64d15a3",
+  "startedAt": "2026-12-24T01:52:55Z",
+  "completedAt": "2026-12-24T02:17:06Z",
+  "assigned": [
+    "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+    "lk-394430ff-54aa-450b-a0c7-e4f68cf480d6",
+    "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+    "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+    "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+    "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+    "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+    "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+    "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no warning for the assigned records or their 16 successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 9156 records, 0 errors, 0 cycles; no other record has a typed edge to the five split originals"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scr-imp-lp-960e/stage",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+      "inputSha256": "fcfc2d631e4ac14eaeab1af300574c8cd4a0610e2d07c3054c01c58a57f06cfc",
+      "outputSha256": "63b86f22a65d8551a05a520dcddc77fc553e7d6daa0a641a9db7159618e49dfe",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18"
+          ],
+          "explanation": "[GPT-6.2 chatgpt-20261220-1723-lr7c-c8e2 f1] Article 13 expressly delays arts. 3–7 until the first day of the fifth month after publication (1 October 1999); arts. 2,8,9 commence 1 July 1999. The single commencement date in limitations is materially incomplete. Art. 5.2 requires the at-least-one-metre corridor for its specific signage regime, otherwise art. 5.1 applies. Art. 5.2.2 short works do not specify the same end-panel obligation. Art. 8.5 container side panel and art. 9.2 optional repetition are distinct effects. Art. 1.5.1 requires removal of signs and identification panels on completion.",
+          "proposedCorrection": "Bind commencement per article and applicable region; separate category-specific end panel, container marking, optional repetition and removal; preserve art. 5.2 corridor and short-work conditions.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the Justel consolidation (road-works-signalling-ministerial-decree-1999): art. 13 (p-a5189d61b69a91c56a96fb0a) puts the decree in force on the first day of the second month after publication (Gazette of 21 May 1999, p-63e386793d173c824a48ba9a), i.e. 1 July 1999, but arts. 3 to 7 on the first day of the fifth month, i.e. 1 October 1999; timing now gives this per article, and the Walloon repeal from 1 March 2021 per region. Added the art. 5.2 corridor condition (at least 1.00 m, otherwise art. 5.1 signalling, p-a6c26dea559ef1f11c046861), the art. 5.2.2 short-works and art. 7 no-panel cases as an exception, and the art. 1.5.1 removal duty (p-e4a64397e1703f69fb0c56e1). The art. 8.5 container rule is moved out to lk-ed05f988-6610-4600-a177-0b3589728e80; the art. 9.2 optional repetition stays as its own condition.",
+          "resolutionEvidence": [
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e32",
+            "p-a5189d61b69a91c56a96fb0a",
+            "p-63e386793d173c824a48ba9a",
+            "p-a6c26dea559ef1f11c046861",
+            "p-e4a64397e1703f69fb0c56e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The container clause (art. 8.5: name and telephone number on a side wall of a container) is a separate trigger, and it is already stated by the container record lk-ed05f988-6610-4600-a177-0b3589728e80 (art. 8). Keeping it here partly duplicates that record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Drop the art. 8.5 condition (and e15) or reduce it to a pointer to lk-ed05f988-6610-4600-a177-0b3589728e80.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Container condition and its quotation removed; a limitation points to lk-ed05f988-6610-4600-a177-0b3589728e80, which holds art. 8 including 8.5 (p-88f1ea93476c2b7c054a6eb5).",
+          "resolutionEvidence": ["p-88f1ea93476c2b7c054a6eb5"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The title and jurisdiction BE read as nationwide, while the Justel consolidation notes repeal for the Walloon Region from 1 March 2021; this is only said in the limitations.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State in the title that the decree is repealed for Wallonia from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72).",
+          "rootCause": "OTHER",
+          "resolutionNote": "The title now states the repeal for the Walloon Region from 1 March 2021, with a timing claim quoting the Justel note (BWG 2020-12-16/26, art. 72; in force 01-03-2021).",
+          "resolutionEvidence": ["e21", "p-63e386793d173c824a48ba9a"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The container rule (art. 8.5: inscription or panel with the same details on a side wall of a container on the public road) has its own trigger and is already carried by lk-ed05f988-6610-4600-a177-0b3589728e80 (art. 8); keeping it here partly duplicates that record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Drop the container condition or replace it by a reference to lk-ed05f988-6610-4600-a177-0b3589728e80.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same correction as f2: the art. 8.5 container clause is replaced by a pointer to lk-ed05f988-6610-4600-a177-0b3589728e80.",
+          "resolutionEvidence": ["p-88f1ea93476c2b7c054a6eb5"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The category 5 sentence that the F47 sign and the panel are placed according to the rules of each category is in art. 6.5, the case where daytime visibility fails and normal traffic cannot be restored; otherwise art. 6.1-6.4 apply the signalling of arts. 2-5, which already include the panel. The result is the same but the provision is misdescribed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Say that category 5 works follow the signalling of the matching speed category (arts. 6.1-6.4), and art. 6.5 repeats it for the visibility-failure case.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in the Justel text: arts. 6.1 to 6.4 (p-bfd8f4a98f237b4cfc1906c1, p-8920ea556138f9cdc68bea61) apply the signalling of arts. 2.1.1-2.1.2, 2.2, 3, 4 and 5, which include the panel, and art. 6.5 repeats the panel rule for the visibility-failure case; the condition is restated accordingly with quotes e27 to e31 and the existing Gazette quotes e13 and e14.",
+          "resolutionEvidence": [
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "p-bfd8f4a98f237b4cfc1906c1",
+            "p-8920ea556138f9cdc68bea61"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/jurisdiction",
+          "explanation": "[Opus claude-w25-rev-b f3] Jurisdiction BE while the Justel consolidation records repeal for the Walloon Region from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72); the limitation says so but the title and jurisdiction do not. Category 4 works shorter than about 20 m that leave pedestrians on the pavement (art. 5.2.2) and category 6 mobile works need no panel; a negative scenario is not stated.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Limit the title to Flanders and Brussels (Wallonia repealed from 1 March 2021) and add the no-panel cases of arts. 5.2.2 and 7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The title states the Walloon repeal; the jurisdiction field takes one value and stays BE, and whether the decree still applies in Flanders and Brussels on 9 December 2026 remains unknown (limitation kept), so the title is not narrowed to those regions. The no-panel cases of art. 5.2.2 and art. 7 are added as an exception (p-a6c26dea559ef1f11c046861, p-8bb67c271bc860135daf8eca).",
+          "resolutionEvidence": [
+            "e21",
+            "e25",
+            "e32",
+            "p-a6c26dea559ef1f11c046861",
+            "p-8bb67c271bc860135daf8eca"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f7d76d77f6ce8d92a7ebb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bcddb812225bb75c0e92373",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0ea9bc2c303776ee07b102e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-186b5b51ba86cadcc7612ea6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b245ed458a04f704990fc2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8920ea556138f9cdc68bea61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f1ea93476c2b7c054a6eb5",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-2c02ea6f53a00df8f1f235a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 4 of the decree (drawings, not in the text extraction)",
+        "Flemish and Brussels instruments that may have replaced the decree after 11 February 2021 (not archived or not read)"
+      ],
+      "notes": "Twins with the same commencement statement (entry into force 1 July 1999 for arts. 3 to 7) are reported to the orchestrator, not edited."
+    },
+    {
+      "propositionId": "lk-394430ff-54aa-450b-a0c7-e4f68cf480d6",
+      "inputSha256": "a833f4cea8e81a052138bc56747e6fd65883a454aba537fcd30f7841ff3c0076",
+      "outputSha256": "a833f4cea8e81a052138bc56747e6fd65883a454aba537fcd30f7841ff3c0076",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins four articles (laying, maintenance, mat replacement, decommissioning). Read as the conditions of one permission (art. 5.3.6.1 permits the infill only under the conditions of the subsection), the non-split is justified.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "No change needed: the reviewer itself finds the non-split justified, and art. 5.3.6.1 (p-260e8a93758cdd9994ba9218, quote e1) permits the infill only under the conditions of the subsection, so the four articles are the conditions of one permission.",
+          "resolutionEvidence": ["e1", "p-260e8a93758cdd9994ba9218"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-260e8a93758cdd9994ba9218",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+      "inputSha256": "64294e9e6e998feca8b68a97307faaf0f8e236a2491ab79437c782973a3c9385",
+      "outputSha256": "b58c0863c18ef666f9e808b9d3acfa2640864257a375b5efecdea24f5e82f2e0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-d64b050a-80c8-47d3-8c44-27be80ee3059",
+        "lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines two independently amendable rules with different consequences: the landfill ban of art. 4.5.1 (D1/D5) and the incineration ban of art. 4.5.2 § 1 (R1/D10), each with its own exceptions. The two were amended separately by the decree of 5 June 2026 (arts. 5 and 6).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split into one record for the art. 4.5.1 landfill ban with its exceptions and art. 4.5.3 derogation, and one for the art. 4.5.2 § 1 incineration ban with the § 3 exceptions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-d64b050a-80c8-47d3-8c44-27be80ee3059 (art. 4.5.2 §§ 1 and 3, incineration ban) and lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2 (art. 4.5.1, landfill ban with its two derogations), each with its own exceptions; verified in the versions from 23 July 2026 (p-25671b7be07839f285fc56ea, p-39017511f6cc8f214b79f0c2, p-bc6957d7fe149e803d4f172f). The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "p-25671b7be07839f285fc56ea",
+            "p-39017511f6cc8f214b79f0c2",
+            "p-bc6957d7fe149e803d4f172f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The incineration-ban exceptions list only art. 4.5.2 § 3. Art. 4.5.3 § 1 also lets the minister grant individual, reasoned derogations from art. 4.5.2 § 1 (and from art. 4.5.1, first paragraph), on written application to OVAM by the operator of the incinerator or, for export, the producer, dealer or broker, for at most five years. As written, the record suggests the derogation route exists only for landfill.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add to the incineration-ban exceptions the individual ministerial derogation under art. 4.5.3 §§ 1-2 (applicant, OVAM opinion within 45 days, decision within 90 days, at most five years).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 4.5.3 §§ 1-2 (version from 1 January 2020; p-c05058fa02474c55fb9dea10, p-b792fa05eecb9531c7ce0340): the minister may grant individual reasoned derogations from art. 4.5.1, first paragraph, and art. 4.5.2, § 1, on written application to OVAM by the installation operator or, for export, the producer, broker or dealer; OVAM advice within 45 calendar days, decision within ninety, at most five years. Added to the incineration successor lk-d64b050a-80c8-47d3-8c44-27be80ee3059 (and stated for the landfill successor).",
+          "resolutionEvidence": ["p-c05058fa02474c55fb9dea10", "p-b792fa05eecb9531c7ce0340"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two independently amendable prohibitions with different triggers and their own exception sets: the incineration ban of art. 4.5.2 § 1 (exceptions § 3) and the landfill ban of art. 4.5.1 (exceptions in its second and third paragraphs). Art. 4.5.1 was itself amended separately by the decree of 5 June 2026 (art. 5).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split into one record for the art. 4.5.2 incineration ban with § 3 exceptions and one for the art. 4.5.1 landfill ban with its two derogations, linked by DEPENDS_ON (4.5.1, 1° refers to the incineration ban).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as f1; the landfill successor lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2 carries a DEPENDS_ON edge to lk-d64b050a-80c8-47d3-8c44-27be80ee3059 because art. 4.5.1, first paragraph, 1° refers to the incineration ban of art. 4.5.2 (p-bc6957d7fe149e803d4f172f).",
+          "resolutionEvidence": ["p-bc6957d7fe149e803d4f172f"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 4.5.3 § 1 lets the minister grant individual reasoned derogations from art. 4.5.2 § 1 as well as from art. 4.5.1, first paragraph (application to OVAM, advice within 45 days, decision within 90 days, at most five years, published in the Gazette). The record gives the art. 4.5.3 route only for the landfill ban and presents the incineration exceptions as complete.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the incineration-ban record the individual ministerial derogation of art. 4.5.3 §§ 1-2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as f2: the art. 4.5.3 §§ 1-2 derogation is now an exception of the incineration-ban successor, with its timing and five-year limit.",
+          "resolutionEvidence": ["p-c05058fa02474c55fb9dea10", "p-b792fa05eecb9531c7ce0340"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f3] The lists are selective without saying so: art. 4.5.2 § 1, 3° (household residual waste) and 5° (unsorted bulky waste) and art. 4.5.1, 2° (expired medicines) are left out, and § 2 (animal fats) is not mentioned although the title cites § 1 and § 3.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that only the items relevant to a construction company are listed.",
+          "resolutionNote": "The incineration successor states that art. 4.5.2, § 1, 3° and 5° and § 2 are not restated (p-25671b7be07839f285fc56ea, p-ceda38bcd8ed90aefee83e6c); the landfill successor lk-51b9487c-8e51-45df-8d3a-f8450e1b2de2 now lists all three items of art. 4.5.1, including 2° (expired medicines).",
+          "resolutionEvidence": [
+            "p-25671b7be07839f285fc56ea",
+            "p-ceda38bcd8ed90aefee83e6c",
+            "p-bc6957d7fe149e803d4f172f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ceda38bcd8ed90aefee83e6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39017511f6cc8f214b79f0c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c05058fa02474c55fb9dea10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b792fa05eecb9531c7ce0340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a417c9457cb8c098d3c15df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d333ff0fb01c53658f39aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Materials Decree art. 46 (levy categories referred to by the exceptions; not read)"
+      ],
+      "notes": "No other record has a typed edge to the split original."
+    },
+    {
+      "propositionId": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+      "inputSha256": "d55bfd98360f44f10b05f4619d7c58ab31ddbf8113240f5a5393939ed43c3c5f",
+      "outputSha256": "32448e08e47596680a05db26ed6eeaf817c1389a70f9d8902e0d9553fab363f1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-fce8ee9a-2183-40f1-987d-baacb275bedd",
+        "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+        "lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0",
+        "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+        "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+        "lk-197725ac-abff-45a3-8d64-b9f34c5b531d"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins several rules with different actors and triggers from three subsections: the visual check before loading (5.5.3.1), the non-conformity register and its contents (5.5.3.4, 5.5.4.2), the next-working-day notice to the producer (5.5.3.5, 5.5.4.3), the collector refusal options (5.5.3.7, 5.5.4.5) and the processor refusal at the gate (5.5.5.1). These are independently amendable (versions from 2021 and 2024) and art. 5.5.6.1 makes the governing subsection a choice to be documented.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e10", "e11", "e12"],
+          "proposedCorrection": "Split per actor and trigger: (a) collector visual check and non-conformity register (5.5.3), (b) notice to the producer, (c) refusal and its consequences for the producer at collection (5.5.3.6, 5.5.3.7, 5.5.4.5), (d) the processor refusal at the site (5.5.5.1).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per subsection, actor and trigger: lk-fce8ee9a-2183-40f1-987d-baacb275bedd (5.5.3 check at the producer and register), lk-f7911266-c211-4ef2-b246-36f2bcba1472 (5.5.4 check after tipping and register), lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0 (notice to the producer by the next working day, arts. 5.5.3.5 and 5.5.4.3, identical wording), lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38 (5.5.3.6-5.5.3.8 refusal and acceptance options), lk-d38e2623-953b-4500-bf39-7752ef58bf61 (5.5.4.5 refusal at the customer) and lk-197725ac-abff-45a3-8d64-b9f34c5b531d (5.5.5.1 processor refusal at the site); art. 5.5.6.1 (p-c6da8c91f95933fd5e8979b9) is stated as the scope condition.",
+          "resolutionEvidence": [
+            "p-2066c36fb08e4da78d182688",
+            "p-90eeb527fd467758cc27710e",
+            "p-20bf80a7d81f9007a355e5a7",
+            "p-f8b55085cb1296314994b909",
+            "p-2a304bfa8860d8b819899652",
+            "p-9c4125a6f86801415c79de18",
+            "p-2bb47cb7147d59dea3836b96",
+            "p-c6da8c91f95933fd5e8979b9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f2] The record says the collector may refuse the waste. Under art. 5.5.3.6, when hazardous waste is observed at the visual check the waste must be refused and may not be loaded; refusal is optional only for non-hazardous sorted fractions (art. 5.5.3.7), where the collector may instead take the waste and register the non-conformity centrally (2°) or tip and post-sort the load (3°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e10"],
+          "proposedCorrection": "State that refusal is mandatory for hazardous waste (art. 5.5.3.6) and that for non-hazardous sorting errors the collector chooses among the three options of art. 5.5.3.7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.5.3.6 (p-30676c7506b7b276b6797f7a) makes refusal mandatory when hazardous waste is seen; art. 5.5.3.7 (p-2a304bfa8860d8b819899652) gives three options for non-hazardous sorting errors. Both are stated in lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38.",
+          "resolutionEvidence": ["p-30676c7506b7b276b6797f7a", "p-2a304bfa8860d8b819899652"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f3] Only the 18-month erasure of the central OVAM register is given; arts. 5.5.3.9 and 5.5.4.6 require the collector's own register to be updated every working day and kept for at least five years.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the five-year retention of the collector's own register.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Arts. 5.5.3.9 and 5.5.4.6 (p-f486e231faa8f3a68ee0e09b, p-7385820d021f903d5d89085b): register updated at least every working day and kept at least five years; added as timing in lk-fce8ee9a-2183-40f1-987d-baacb275bedd and lk-f7911266-c211-4ef2-b246-36f2bcba1472.",
+          "resolutionEvidence": ["p-f486e231faa8f3a68ee0e09b", "p-7385820d021f903d5d89085b"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title states as a general rule that business residual waste is visually checked at collection. That is only the regime of subsection 5.5.3, which the collector may choose (art. 5.5.6.1); under subsection 5.5.4 the waste is tipped at a permitted location where the visual check takes place (art. 5.5.4.1), and a processor accepting directly follows 5.5.4 (art. 5.5.5.1). If the choice is unclear, 5.5.4 applies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e10", "e11"],
+          "proposedCorrection": "Present the three regimes separately and state that the check at the producer applies only under subsection 5.5.3.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The three regimes are separate records; lk-fce8ee9a-2183-40f1-987d-baacb275bedd applies only where the waste is shown to fall under subsection 5.5.3, and lk-f7911266-c211-4ef2-b246-36f2bcba1472 states that subsection 5.5.4 (tipping at a permitted location, art. 5.5.4.1, p-926a3ee84e32955fd3f9e56c) applies when it is unclear, for mixed loads and to a processor accepting directly (art. 5.5.6.1, p-c6da8c91f95933fd5e8979b9; art. 5.5.5.1, p-2bb47cb7147d59dea3836b96).",
+          "resolutionEvidence": [
+            "p-c6da8c91f95933fd5e8979b9",
+            "p-926a3ee84e32955fd3f9e56c",
+            "p-2bb47cb7147d59dea3836b96"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f2] The record combines distinct actors and triggers that are independently amendable: the collector under 5.5.3 (check before loading, register, notification, refusal options of 5.5.3.7), the collector under 5.5.4 (refusal at the customer under 5.5.4.5, register kept at least five years under 5.5.4.6) and the directly accepting processor under 5.5.5.1 (refusal at the site, producer returns with the load).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e10", "e11"],
+          "proposedCorrection": "Split by subsection (5.5.3, 5.5.4, 5.5.5) with shared definitions, and link lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d for the non-transparent bag ban.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as f1 (by subsection 5.5.3, 5.5.4 and 5.5.5, with the notice shared); lk-fce8ee9a-2183-40f1-987d-baacb275bedd points to lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d for the non-transparent bag ban in a limitation, without a typed edge.",
+          "resolutionEvidence": [
+            "p-f74ac3fa10fe68fa7a898b7d",
+            "p-46b672e302a16e7e2c2770cb",
+            "p-9c4125a6f86801415c79de18",
+            "p-2bb47cb7147d59dea3836b96"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f3] Art. 5.5.3.6 makes refusal mandatory when hazardous waste is seen, and art. 5.5.3.1 allows a check during emptying by an OVAM-approved camera system; neither is mentioned. Art. 5.5.4.6 keeps register data at least five years; only the 18-month erasure of the central OVAM register is given.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add these points to the successor records.",
+          "resolutionNote": "Mandatory refusal of hazardous waste (art. 5.5.3.6) is in lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38, the OVAM-approved camera derogation (art. 5.5.3.1, second paragraph, p-2066c36fb08e4da78d182688) is an exception in lk-fce8ee9a-2183-40f1-987d-baacb275bedd, and the five-year retention (arts. 5.5.3.9, 5.5.4.6) is timing in lk-fce8ee9a-2183-40f1-987d-baacb275bedd and lk-f7911266-c211-4ef2-b246-36f2bcba1472.",
+          "resolutionEvidence": [
+            "p-30676c7506b7b276b6797f7a",
+            "p-2066c36fb08e4da78d182688",
+            "p-7385820d021f903d5d89085b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2066c36fb08e4da78d182688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56807515f260a3ab92c9b1ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17213489d33d9f37626cffc1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20bf80a7d81f9007a355e5a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f486e231faa8f3a68ee0e09b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b55085cb1296314994b909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c4125a6f86801415c79de18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7385820d021f903d5d89085b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b262e72dfe7335bca03fe065",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "OVAM standard format of the non-conformity register (website; not archived)"
+      ],
+      "notes": "No other record has a typed edge to the split original."
+    },
+    {
+      "propositionId": "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+      "inputSha256": "3d62e0a72b2af61153e34abc224ef1be26320a096e5afd0d7446c3bde4cbad4b",
+      "outputSha256": "572d88b4c5f5e22d2ee41cddc68c3fe2abcd7308567d7785692ee2b32ddf5b93",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-603d6b11-2227-4e87-a454-747a986b4232",
+        "lk-06b7c1d9-6ede-4310-8c4f-ab7848f6419f",
+        "lk-df45988d-de70-4dbf-a08b-545769de3fa3"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the demolition-certificate duty of art. 4.3.5 § 2 with several distinct content requirements of the ministerial standard procedure in § 3 that have different triggers and actors: the conformity declaration on receipt of the demolition follow-up plan (2°, 2°/1), the processing permit on request before removal (4°), the transport control system and acceptance register (5°), the destination's receipt confirmation (6°) and the certificate on application (7°, 8°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep this record for § 2 and § 3, first paragraph, with 7° and 8° (certificate within 30 working days of the application, suspension on requests for additions), and move the plan conformity declaration (2°, 2°/1) and the traceability elements (4° to 6°) into their own records or into lk-273488b2-e463-4484-85b6-daf04dc5887d where they concern the processing permit.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-603d6b11-2227-4e87-a454-747a986b4232 (certificate: § 2, § 3 first paragraph, 7° and 8°), lk-06b7c1d9-6ede-4310-8c4f-ab7848f6419f (plan conformity declaration, 2° and 2°/1) and lk-df45988d-de70-4dbf-a08b-545769de3fa3 (transport control system and receipt confirmation, 5° and 6°), verified in art. 4.3.5 (version from 8 April 2024, p-d20245a7032a40666e3a4b65, p-5d36d7d7d0e10300824aebc2). The processing permit (4°) is not repeated because lk-273488b2-e463-4484-85b6-daf04dc5887d (unassigned) already states it; the successors point to it.",
+          "resolutionEvidence": [
+            "p-d20245a7032a40666e3a4b65",
+            "p-5d36d7d7d0e10300824aebc2",
+            "p-34cd0b34f2846e73073c99e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The title states that the standard procedure provides for a processing permit within 5 working days, but no evidence item quotes art. 4.3.5 § 3, 4°.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote § 3, 4° or drop the clause from the title.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The unquoted five-day processing-permit clause is dropped from the successors' titles; it is held, with its quotation of § 3, 4°, in lk-273488b2-e463-4484-85b6-daf04dc5887d.",
+          "resolutionEvidence": ["p-5d36d7d7d0e10300824aebc2"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines the duty that a recognised organisation issues a demolition certificate for works within art. 4.3.3 § 1 after the traceability system has been completed (§ 2 and § 3, first paragraph) with the content the ministerial standard procedure must lay down (§ 3, third paragraph, 2° to 8°): the plan conformity declaration within 30 working days, the processing permit within 5 working days, identification-form and acceptance-register mentions, the destination's receipt confirmation and the certificate within 30 working days. These have different actors (organisation, destination, carrier) and triggers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split the certificate requirement from the standard-procedure timing record(s); keep the plan conformity declaration with art. 4.3.3.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as f1. The reviewer's option of keeping the plan conformity declaration with art. 4.3.3 would need an edit of the unassigned lk-1b318abc-476d-4c28-a902-0282c603ec68, so it is its own successor lk-06b7c1d9-6ede-4310-8c4f-ab7848f6419f, pointing to that record.",
+          "resolutionEvidence": ["p-5d36d7d7d0e10300824aebc2", "p-a835f8c9af82e0e3fa81124b"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The title claims a processing permit within 5 working days (art. 4.3.5 § 3, 4°), but no evidence or claim supports it; the text is in the cited passage p-5d36d7d7d0e10300824aebc2.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote 4° or drop it from the title.",
+          "resolutionNote": "Same as f2: the five-day clause is not claimed without its quotation; lk-273488b2-e463-4484-85b6-daf04dc5887d holds it.",
+          "resolutionEvidence": ["p-5d36d7d7d0e10300824aebc2"]
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f3] Items 5° and 6° are what the standard procedure must provide; the article does not itself impose them on a named actor. The condition states them as direct duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Phrase them as content of the ministerial standard procedure.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "lk-df45988d-de70-4dbf-a08b-545769de3fa3 states 5° and 6° as contents the ministerial standard procedure must lay down (§ 3, second and third paragraphs), not as direct duties of a named actor, and says the standard procedure was not read.",
+          "resolutionEvidence": ["p-5d36d7d7d0e10300824aebc2"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f4] The works within art. 4.3.3 § 1 (permitted works on non-residential buildings above 1000 m3, mainly residential buildings above 5000 m3 except single-family dwellings, infrastructure works above 250 m3) are not stated, so the title alone suggests all demolition works.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the art. 4.3.3 § 1 thresholds or link lk-1b318abc-476d-4c28-a902-0282c603ec68.",
+          "resolutionNote": "lk-603d6b11-2227-4e87-a454-747a986b4232 states the art. 4.3.3 § 1 thresholds in a limitation (read in p-a835f8c9af82e0e3fa81124b, version from 1 July 2024) and has a DEPENDS_ON edge to lk-1b318abc-476d-4c28-a902-0282c603ec68, which states them.",
+          "resolutionEvidence": ["p-a835f8c9af82e0e3fa81124b", "p-d20245a7032a40666e3a4b65"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34cd0b34f2846e73073c99e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20245a7032a40666e3a4b65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d36d7d7d0e10300824aebc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a835f8c9af82e0e3fa81124b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bffe2a427e8157e565a5fa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f05327b10511bba4ea2bff7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d118c3cc1dd61af6247c608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1b318abc-476d-4c28-a902-0282c603ec68": "b561c8c6bca45c726dc551691c6fe1a6ad2064c7922d5005020c8ff2421e4af8"
+      },
+      "unreadSources": [
+        "Ministerial standard procedure for demolition follow-up plans and the traceability system (not archived)"
+      ],
+      "notes": "No other record has a typed edge to the split original."
+    },
+    {
+      "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+      "inputSha256": "f742e4b261bcf946a69d05cb251a1a8ab20787ed6c4e980d6049d21a6f438d7a",
+      "outputSha256": "967b016e2ecbc8fd855fcdfe94672dacd2b7faa3ba26a1d8af5b66588825d0ba",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The VLAREMA further-rule summary gives only the producer exclusion of art. 6.1.3.1; art. 6.1.2.1 § 2 also registers municipalities collecting household waste by law and excludes the actors of art. 6.1.1.2 § 1, first paragraph, 5° to 7° from carrier registration. These rules are already stated in lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Either complete the exclusions or reduce the VLAREMA condition to a pointer to lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a and lk-98967093-2fbd-482e-8a41-02c99d9e0050.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The VLAREMA condition is reduced to a limitation pointing to lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a and lk-98967093-2fbd-482e-8a41-02c99d9e0050 and naming the exclusions of art. 6.1.2.1, § 2 (municipalities registered by law, actors of art. 6.1.1.2, § 1, first paragraph, 5° to 7°; p-be01e6a2ede72a0d4baa74ad) and art. 6.1.3.1 (p-42d024095c1cc18de079bb61); the three VLAREMA quotations are dropped because no claim uses them any more.",
+          "resolutionEvidence": [
+            "p-be01e6a2ede72a0d4baa74ad",
+            "p-42d024095c1cc18de079bb61",
+            "p-7ba4fac81b153dd72a1dfaca"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The second condition restates VLAREMA implementing rules (carrier registration of art. 6.1.2.1 § 1 and the producer exclusion of art. 6.1.3.1) that are separate rules with their own records (lk-98967093-2fbd-482e-8a41-02c99d9e0050, lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a); it is context, not part of art. 13 § 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Move the VLAREMA content to a limitation or relationship to those records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same correction as f1: the VLAREMA content is moved to a limitation with pointers to those records; the art. 13 § 1 claims are unchanged.",
+          "resolutionEvidence": ["e1", "e2", "p-6e0b408765cfe8e106438e83"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e0b408765cfe8e106438e83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d024095c1cc18de079bb61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+      "inputSha256": "8eebcce4a4a0ff9eb22eea2db9a3f4590babe831d31f6a26a1253fc119ae3250",
+      "outputSha256": "90cd0ae7ef066e0bc18a574a39219c0e9daf6830568fa80ca74328bba922ee55",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-dc842b32-fd3e-4308-b671-1444d5b69e64",
+        "lk-3c832af6-c6b5-44f2-9569-ebdc49b9eabc"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states two independently amendable prohibitions with different definitions: the fly-tipping ban (art. 4.6.1, defined in art. 1.2.1 § 2, 77°/2, which requires deliberate evasion of collection) and the ban on creating litter (art. 4.6.2, defined in 91°, which has no intent element). They are separate articles and separate infringements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record for art. 4.6.1 with definition 77°/2 and one for art. 4.6.2 with definition 91°.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-dc842b32-fd3e-4308-b671-1444d5b69e64 (art. 4.6.1 with definition 77°/2, which requires deliberate evasion of collection) and lk-3c832af6-c6b5-44f2-9569-ebdc49b9eabc (art. 4.6.2 with definition 91°, no intent element), quoting the same archived passages (p-bd6903efacd8a7d94611490d, p-483a7feb88a9f61dad92e702, p-77b86ac4a5256143eb42db1e, p-1e5fa9937a4ce347a11bc178).",
+          "resolutionEvidence": [
+            "p-bd6903efacd8a7d94611490d",
+            "p-483a7feb88a9f61dad92e702",
+            "p-77b86ac4a5256143eb42db1e",
+            "p-1e5fa9937a4ce347a11bc178"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Two separate prohibitions in two articles (4.6.1 fly-tipping, 4.6.2 litter) with their own definitions are joined. Same actor and no conditions or exceptions, so the join is not material, but they are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally split into one record per article.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as f1: one record per article.",
+          "resolutionEvidence": ["p-bd6903efacd8a7d94611490d", "p-483a7feb88a9f61dad92e702"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd6903efacd8a7d94611490d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483a7feb88a9f61dad92e702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Sanction provisions for arts. 4.6.1 and 4.6.2 (not examined)"],
+      "notes": "No other record has a typed edge to the split original."
+    },
+    {
+      "propositionId": "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+      "inputSha256": "630a1ec9afc92c4a8d50c86c57df94ae625e02ec394ff033770d21b9a2347956",
+      "outputSha256": "f3374e3bef8a0fa94b5783c579ff94897fcee9f09a890fb03c0999e91f6954b1",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record does not mention that the take-back obligation behind this financing rule excludes, among others, large fixed installations and large non-mobile industrial tools (art. 3.4.4.1 §§ 2-3), which matters for equipment a construction company installs.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation pointing to the scope exclusions of art. 3.4.4.1 §§ 2-3 (see lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a limitation that the financing rule concerns the take-back obligation (art. 3.4.4.4, opening words, p-b3bb8c5985fe17a69492d81b), which art. 3.4.4.1 § 2 and, from 15 August 2018, § 3 exclude for some equipment, including large stationary industrial tools and large fixed installations (p-6e6e53a96c51f31501956aeb, p-193e116f8440408c8b4db640), pointing to lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e.",
+          "resolutionEvidence": [
+            "p-b3bb8c5985fe17a69492d81b",
+            "p-6e6e53a96c51f31501956aeb",
+            "p-193e116f8440408c8b4db640"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3bb8c5985fe17a69492d81b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-269e5311950169d74869f1b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e6e53a96c51f31501956aeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-193e116f8440408c8b4db640",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1",
+      "inputSha256": "02398234c32889c9b97a0c37db3638a71dd477d080ab3d4520d17db3a11b4449",
+      "outputSha256": "569b983126d4f8968954911e9078ebd6fbf02cc34b54b7287393c1bfb7b0c043",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-815cb006-c17d-4baf-b8bb-92787a73684e",
+        "lk-1d9be1b2-6f99-488f-800f-fcf7f7354251",
+        "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins five separate duties of the holder with different triggers and deadlines (notification as soon as possible, reporting changes within three months, labelling above 1 litre, removal of used PCBs, cleaning or removal of devices) and adds the infringement classification from another instrument (Omgevingshandhavingsbesluit annex 1, art. 24), which itself treats § 1, 1° to 3° and § 2 differently from § 1, 4° and 5°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e13"],
+          "proposedCorrection": "Split into: notification and change reporting (§ 1, 1°-2° and § 2); labelling (§ 1, 3°); removal and cleaning as soon as possible (§ 1, 4°-5°); and keep the infringement listing as its own record or a relationship to the enforcement records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-815cb006-c17d-4baf-b8bb-92787a73684e (§ 1, 1° and 2°, and § 2: notification and changes), lk-1d9be1b2-6f99-488f-800f-fcf7f7354251 (§ 1, 3°: labelling) and lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd (§ 1, 4° and 5°: removal and cleaning as soon as possible), verified in art. 5.2.8.4 (p-3111f2c840b02baaa6de3ca8, p-9542163719486bb27636377c). The infringement listing of annex 1, art. 24, to the Omgevingshandhavingsbesluit (p-a2544eca13cd09b72fab724f), which covers § 1, 1° to 3° and § 2 but not 4° and 5°, is kept as a limitation in each successor; its quotations stay in the original.",
+          "resolutionEvidence": [
+            "p-3111f2c840b02baaa6de3ca8",
+            "p-9542163719486bb27636377c",
+            "p-a2544eca13cd09b72fab724f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] For devices with more than 1 litre of PCBs, art. 5.2.8.5 § 1 (version from 27 August 2021) requires immediate taking out of use and cleaning or removal within six months, and § 3 puts separate collection of devices freed during demolition on the executor of the works; the general \"as soon as possible\" duty of art. 5.2.8.4 § 1, 4° and 5° should point to these.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a relationship to lk-a12c5c98-b242-47b9-a639-ba164c465ab6 (art. 5.2.8.5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd points in a limitation to lk-a12c5c98-b242-47b9-a639-ba164c465ab6 for art. 5.2.8.5 (version from 27 August 2021): immediate taking out of use and cleaning or disposal within six months for devices to be inventoried (more than 1 litre, art. 5.2.8.1), and separate collection by the demolition executor (§ 3); no typed edge is added because 5.2.8.5 is a separate duty, not a condition of 5.2.8.4.",
+          "resolutionEvidence": [
+            "p-3c9c0ada545d8e0344a64f72",
+            "p-7c0339db5043f14de81a1a4f",
+            "p-6f3e2a93dd504db865be6e2d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f2] The infringement classification in annex 1, art. 24, of the Omgevingshandhavingsbesluit is a separate rule of another instrument, already carried by lk-32b7c52c-c59e-4f59-8800-471756cac39b.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Move it to a limitation or a relationship.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The infringement classification is no longer a condition; it is a limitation in the successors. lk-32b7c52c-c59e-4f59-8800-471756cac39b is itself SPLIT and none of its successors names art. 5.2.8.4, so the listing is not delegated to it.",
+          "resolutionEvidence": ["p-a2544eca13cd09b72fab724f", "p-7f3ee4ef34cf42ca67fcc971"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f3e2a93dd504db865be6e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c9c0ada545d8e0344a64f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c0339db5043f14de81a1a4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2544eca13cd09b72fab724f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No other record has a typed edge to the split original."
+    }
+  ],
+  "notes": "Factory validate.proposition fr-9620228e-3b92-4e45-884f-13afecc10e96 and validate.history fr-86632156-4239-4d39-ab71-25f74a38ddca answered OK (allValid) for the 24 changed and new records. Twins with the same commencement statement in their limitations (arts. 3 to 7 said to apply from 1 July 1999 although art. 13 defers them to 1 October 1999): lk-92465e10-7f67-4a21-9c61-989dcf7b0c4b, lk-ff0353e4-f795-433e-9056-a28b80085b23, lk-94099822-b5fb-4d1f-b7ff-c38e33ac50ca, lk-76337821-244e-43b9-8ee9-336b82f17a63, lk-cb40d343-1559-4359-9d51-a88bb8cf3523 (not edited)."
+}
