@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5c78aabd00c199f186e2b349",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "25b18636b17fd0faf6ea5077a192d45f03f72695",
+  "startedAt": "2026-12-24T02:48:24Z",
+  "completedAt": "2026-12-24T02:51:02Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    }
+  ],
+  "assigned": [
+    "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+    "lk-d3bc81f3-c1db-4419-b2c8-b108e5b6ee3c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+      "inputSha256": "3b74e8d87a3eb0f27cd86448339d373152004781e0921af6e0b1ab3380ebfb57",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 3 m / 1 m split depends on where the outbuilding stands; the decree defines 'zijtuin' (art. 1.1, 16°: part of the property level with a side façade) and 'achtertuin' (art. 1.1, 2°: garden part that is neither front nor side garden), and 11° gives no exemption in the front garden. The record states the property definition but not these two.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Optionally add the art. 1.1, 2° and 16° definitions of rear and side garden as a condition note, and say that 11° does not cover the front garden.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbd7e860d2a5a3d63def2606",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631feb2638258d60253e727a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3b74e8d87a3eb0f27cd86448339d373152004781e0921af6e0b1ab3380ebfb57",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or landscaping company erecting garden sheds, carports or other detached outbuildings at Flemish dwellings needs to know whether the works are permit-free.",
+        "blind": true
+      },
+      "notes": "Verified against the full archived Justel text (header: updates to 26-11-2026): art. 2.1 chapeau and 11° verbatim (footnotes 1 BVR 2014-01-17, 5 BVR 2023-02-10, 6 BVR 2024-06-07), art. 2.2, 1°, 2°, 3°, 5° (as amended to 01-03-2026; 4° repealed; 6° does not cover 11°), art. 1.1 definitions, arts. 1.2-1.6, ch. 14-15 (no transitional rule). Amending decrees of 6 Feb 2026 (art. 2 changes other items of 2.1, art. 3 changes 2.2) and 10 Jul 2026 (art. 14 adds the architect sentence to 2.1, 2° and 4° only; annulment appeals pending against arts. 14-15) leave 11° unchanged. Codex lists 2.1 from 05-09-2026 and 2.2 from 01-03-2026 open-ended. No other ACTIVE record states art. 2.1, 11° (predecessor lk-44311a43 is SPLIT; lk-b3170017 is historical rainwater wording). One rule, scope, actor and exceptions correctly stated; limitations accurate."
+    },
+    {
+      "propositionId": "lk-d3bc81f3-c1db-4419-b2c8-b108e5b6ee3c",
+      "inputSha256": "363d47bd0d31af3ea1121b7895f12a7d48cf15c387cee724773682b892d33683",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 12.1, 2° is not limited to telecom operators or their installers; it applies to whoever places such an installation (including a building owner or a general contractor). The actor text reads narrower than the decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Describe the actor as anyone placing a telecom transmitting or receiving installation on the outside of an existing building or construction (for example an operator, installer, owner or contractor).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-631feb2638258d60253e727a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II radiation standards for transmitting antennas and any operating environmental permit (not researched; correctly stated as a limitation)"
+      ],
+      "attestation": {
+        "propositionSha256": "363d47bd0d31af3ea1121b7895f12a7d48cf15c387cee724773682b892d33683",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction and installation companies place telecom antennas and equipment on the outside of existing Flemish buildings and need to know when no permit is needed.",
+        "blind": true
+      },
+      "notes": "Verified against the full archived Justel text: art. 12.1 chapeau and 2° verbatim with footnote (1) BVR 2016-07-15/42 art. 29 in force 29-09-2016; neighbouring 12.1 items, 12.2-12.4, 11.9 (limited to 11.1-11.8), 1.2-1.6 and ch. 14-15 read; no chapter-12 condition like art. 2.2 and no transitional rule. Amending decrees of 6 Feb 2026 (changes 12.4 only in ch. 12) and 10 Jul 2026 do not touch 12.1. Codex lists 12.1 from 22-11-2018 open-ended. No duplicate: sibling successors cover 12.1, 1°, 3°-9° and 12.4 separately; predecessors lk-52495d4d and lk-9eb4fc78 are SPLIT."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 25b18636b17fd0faf6ea5077a192d45f03f72695",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 25b18636b17fd0faf6ea5077a192d45f03f72695",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.4
+    }
+  ]
+}
