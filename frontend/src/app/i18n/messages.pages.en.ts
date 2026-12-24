@@ -1948,6 +1948,60 @@ export const pagesEn = {
   'publicContract.badOrder':
     'A day comes too early: nothing on a claim can be before the authority received it, and the final acceptance cannot be before the provisional one.',
   'publicContract.late': 'Late',
+  'publicEvents.title': 'Events, deadlines and letters',
+  'publicEvents.intro':
+    'Record what costs time or money, or what the authority holds against you. Flie shows until when to report it and drafts the letter. You check and send it yourself. Don’t name people.',
+  'publicEvents.none': 'Nothing recorded.',
+  'publicEvents.add': 'Record an event',
+  'publicEvents.kind': 'What happened',
+  'publicEvents.kind.circumstance': 'Unforeseen circumstance',
+  'publicEvents.kind.authority': 'Delay or fault of the authority',
+  'publicEvents.kind.oral-order': 'Oral order to change the work',
+  'publicEvents.kind.failure-record': 'Record of failure received',
+  'publicEvents.kind.diary-entry': 'Entry in the works diary you dispute',
+  'publicEvents.day.circumstance': 'Day it happened, or you could have known',
+  'publicEvents.day.authority': 'Day it happened, or you could have known',
+  'publicEvents.day.oral-order': 'Day of the order',
+  'publicEvents.day.failure-record': 'Day the authority sent the record',
+  'publicEvents.day.diary-entry': 'Day of the entry',
+  'publicEvents.time': 'Time of the order (optional)',
+  'publicEvents.description': 'What happened, or your answer',
+  'publicEvents.effect': 'Effect on time and cost, in brief (optional)',
+  'publicEvents.answerBy': 'Last day to answer, if the authority set a shorter one (optional)',
+  'publicEvents.sentOn': 'Day you sent the letter (optional)',
+  'publicEvents.figuresSentOn': 'Day you sent the figures (optional)',
+  'publicEvents.by.circumstance':
+    'Report it in writing by {day}, with its effect on time and cost. After that the claim lapses.',
+  'publicEvents.by.authority':
+    'Report it in writing by {day}, with its effect on time and cost. After that the claim lapses.',
+  'publicEvents.by.oral-order': 'Confirm the order in writing by {day} at the latest.',
+  'publicEvents.by.failure-record':
+    'Send your answer by {day}. After that, silence counts as acknowledging the facts.',
+  'publicEvents.by.diary-entry':
+    'Send your remarks by {day}. After that you are taken to agree with the entry.',
+  'publicEvents.byTime': 'Confirm the order in writing by {day} at {time} (48 hours).',
+  'publicEvents.noTime':
+    'The time of the order is not recorded, so Flie counts from the start of that day.',
+  'publicEvents.sent': 'Sent on {day}.',
+  'publicEvents.sentLate': 'Sent on {day}, after that period.',
+  'publicEvents.passed': 'Period over',
+  'publicEvents.figures.acceptance':
+    'Send the figures for compensation by {day}: 90 days after you were notified of the provisional acceptance. Flie counts from the acceptance day you recorded.',
+  'publicEvents.figures.warranty':
+    'Send the figures for compensation by {day}: 90 days after the warranty ends, because it happened during the warranty.',
+  'publicEvents.figuresLater':
+    'Send the figures for compensation within 90 days after you are notified of the provisional acceptance.',
+  'publicEvents.figuresTime':
+    'To ask for more time or to end the contract, send the figures before the contract’s own term ends. Flie does not know that term.',
+  'publicEvents.figuresSent': 'Figures sent on {day}.',
+  'publicEvents.letter': 'Draft letter',
+  'publicEvents.letterHint':
+    'A draft. Complete it, have it checked if much is at stake, and send it yourself by registered post or an electronic sending that proves the day.',
+  'publicEvents.removed': 'The event is removed.',
+  'publicEvents.badOrder': 'A day lies before the day it happened.',
+  'publicEvents.keepsMarking': 'Remove the claims and events first.',
+  'publicEvents.source':
+    'Royal decree of 14 January 2013, arts. 38/9 to 38/16, 44, 80 and 83; no specialist has checked this. Calendar days: check a period that ends on a weekend or public holiday. Contract documents cannot change the 30 and 90 days if the decree covers the contract in full. For the other periods, check your contract documents. The decree applies only partly to small contracts.',
   'publicContract.source':
     'Royal decree of 14 January 2013, arts. 25, 69, 92, 93 and 95, as in force since 1 January 2025; no specialist has checked this. Calendar days: check whether a period that ends on a weekend or public holiday runs on. An older contract can follow earlier rules, and your contract documents can set other terms.',
   'publicContract.noGuarantee': 'No guarantee recorded.',

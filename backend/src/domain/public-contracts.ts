@@ -8,6 +8,7 @@ import { isQuotationUnit, type QuotationUnit } from './quotations';
 import { isRecognitionCategory } from './recognitions';
 
 export const CLAIMS_PER_CONTRACT = 200;
+export const EVENTS_PER_CONTRACT = 200;
 const MAX_CENTS = 100_000_000_000;
 
 export interface PublicContractFields {
@@ -244,3 +245,94 @@ export const sameLines = (a: readonly ClaimLine[], b: readonly ClaimLine[]): boo
       (Object.keys(one) as (keyof ClaimLine)[]).every((key) => one[key] === other[key])
     );
   });
+
+/** What happened on a public contract and starts a period (BC43, ADR 0097). */
+export const PUBLIC_EVENT_KINDS = [
+  'circumstance',
+  'authority',
+  'oral-order',
+  'failure-record',
+  'diary-entry',
+] as const;
+export type PublicEventKind = (typeof PUBLIC_EVENT_KINDS)[number];
+
+export interface PublicEventFields {
+  readonly kind: PublicEventKind;
+  /** When it happened or could have been known; the day the authority sent a record of failure. */
+  readonly occurredOn: LocalDate;
+  /** Local clock time, only for an oral order: its period runs in hours. */
+  readonly occurredAt: string | null;
+  readonly description: string;
+  /** Its effect on time and cost, in brief. */
+  readonly effect: string | null;
+  /** A shorter period the authority set for the answer to its record of failure. */
+  readonly answerBy: LocalDate | null;
+  /** The day the office sent its notice, confirmation, answer or remarks. */
+  readonly sentOn: LocalDate | null;
+  /** The day the office sent the request with its figures. */
+  readonly figuresSentOn: LocalDate | null;
+}
+export interface PublicEvent extends PublicEventFields {
+  readonly id: string;
+  readonly projectId: string;
+  readonly version: number;
+}
+
+/** Reads an event. Nothing in it lies in the future but the authority's own last day to answer. */
+export function readPublicEvent(body: Body, today: LocalDate): Read<PublicEventFields> {
+  const kind = PUBLIC_EVENT_KINDS.find((one) => one === body['kind']);
+  if (kind === undefined) return bad('kind', 'unknown');
+  const description = line(body['description'], 500);
+  if (description === undefined) return bad('description', 'length');
+  if (description === null) return bad('description', 'required');
+  const effect = line(body['effect'], 500);
+  if (effect === undefined) return bad('effect', 'length');
+  const read = days(body, ['occurredOn', 'answerBy', 'sentOn', 'figuresSentOn']);
+  if ('wrong' in read) return bad(read.wrong, 'date');
+  const { occurredOn } = read.days;
+  if (occurredOn === null) return bad('occurredOn', 'required');
+  // What does not belong to the kind is left out, so changing the kind keeps nothing hidden.
+  const answerBy = kind === 'failure-record' ? read.days.answerBy : null;
+  const claims = kind === 'circumstance' || kind === 'authority';
+  const figuresSentOn = claims ? read.days.figuresSentOn : null;
+  const { sentOn } = read.days;
+  for (const [name, day] of Object.entries({ occurredOn, sentOn, figuresSentOn }))
+    if (day !== null && day > today) return bad(name, 'future');
+  for (const [name, day] of Object.entries({ answerBy, sentOn, figuresSentOn }))
+    if (day !== null && day < occurredOn) return bad(name, 'order');
+  const occurredAt = kind === 'oral-order' ? (body['occurredAt'] ?? null) : null;
+  if (
+    occurredAt !== null &&
+    (typeof occurredAt !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(occurredAt))
+  )
+    return bad('occurredAt', 'time');
+  return {
+    ok: true,
+    fields: {
+      kind,
+      occurredOn,
+      occurredAt,
+      description,
+      effect,
+      answerBy,
+      sentOn,
+      figuresSentOn,
+    },
+  };
+}
+
+export function sameEvent(a: PublicEvent, b: PublicEvent): boolean {
+  return (
+    [
+      'projectId',
+      'kind',
+      'occurredOn',
+      'occurredAt',
+      'description',
+      'effect',
+      'answerBy',
+      'sentOn',
+      'figuresSentOn',
+    ] as const
+  ).every((key) => a[key] === b[key]);
+}

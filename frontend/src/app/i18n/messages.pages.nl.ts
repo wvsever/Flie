@@ -1985,6 +1985,61 @@ export const pagesNl: PageMessages = {
   'publicContract.badOrder':
     'Een dag valt te vroeg: niets bij een schuldvordering kan vóór de ontvangst door de overheid vallen, en de definitieve oplevering niet vóór de voorlopige.',
   'publicContract.late': 'Te laat',
+  'publicEvents.title': 'Gebeurtenissen, termijnen en brieven',
+  'publicEvents.intro':
+    'Noteer wat tijd of geld kost, of wat de overheid je verwijt. Flie toont tot wanneer je het moet melden en maakt een ontwerp van brief. Je kijkt die zelf na en verstuurt ze zelf. Noem geen personen.',
+  'publicEvents.none': 'Niets genoteerd.',
+  'publicEvents.add': 'Gebeurtenis noteren',
+  'publicEvents.kind': 'Wat er gebeurde',
+  'publicEvents.kind.circumstance': 'Onvoorziene omstandigheid',
+  'publicEvents.kind.authority': 'Vertraging of fout van de overheid',
+  'publicEvents.kind.oral-order': 'Mondeling bevel om het werk te wijzigen',
+  'publicEvents.kind.failure-record': 'Proces-verbaal van ingebrekestelling ontvangen',
+  'publicEvents.kind.diary-entry': 'Vermelding in het dagboek van de werken die je betwist',
+  'publicEvents.day.circumstance': 'Dag waarop het gebeurde, of je het kon weten',
+  'publicEvents.day.authority': 'Dag waarop het gebeurde, of je het kon weten',
+  'publicEvents.day.oral-order': 'Dag van het bevel',
+  'publicEvents.day.failure-record': 'Dag waarop de overheid het proces-verbaal verstuurde',
+  'publicEvents.day.diary-entry': 'Dag van de vermelding',
+  'publicEvents.time': 'Uur van het bevel (optioneel)',
+  'publicEvents.description': 'Wat er gebeurde, of je antwoord',
+  'publicEvents.effect': 'Invloed op termijn en kostprijs, kort (optioneel)',
+  'publicEvents.answerBy':
+    'Laatste dag om te antwoorden, als de overheid een kortere termijn gaf (optioneel)',
+  'publicEvents.sentOn': 'Dag waarop je de brief verstuurde (optioneel)',
+  'publicEvents.figuresSentOn': 'Dag waarop je de cijfers verstuurde (optioneel)',
+  'publicEvents.by.circumstance':
+    'Meld het schriftelijk uiterlijk op {day}, met de invloed op termijn en kostprijs. Daarna vervalt je recht.',
+  'publicEvents.by.authority':
+    'Meld het schriftelijk uiterlijk op {day}, met de invloed op termijn en kostprijs. Daarna vervalt je recht.',
+  'publicEvents.by.oral-order': 'Bevestig het bevel schriftelijk, uiterlijk op {day}.',
+  'publicEvents.by.failure-record':
+    'Verstuur je verweer uiterlijk op {day}. Daarna geldt zwijgen als erkenning van de feiten.',
+  'publicEvents.by.diary-entry':
+    'Verstuur je opmerkingen uiterlijk op {day}. Daarna word je geacht akkoord te gaan met de vermelding.',
+  'publicEvents.byTime': 'Bevestig het bevel schriftelijk, uiterlijk op {day} om {time} (48 uur).',
+  'publicEvents.noTime':
+    'Het uur van het bevel is niet genoteerd; daarom telt Flie vanaf het begin van die dag.',
+  'publicEvents.sent': 'Verstuurd op {day}.',
+  'publicEvents.sentLate': 'Verstuurd op {day}, na die termijn.',
+  'publicEvents.passed': 'Termijn voorbij',
+  'publicEvents.figures.acceptance':
+    'Verstuur de cijfers voor een vergoeding uiterlijk op {day}: 90 dagen na de kennisgeving van de voorlopige oplevering. Flie telt vanaf de opleveringsdag die je noteerde.',
+  'publicEvents.figures.warranty':
+    'Verstuur de cijfers voor een vergoeding uiterlijk op {day}: 90 dagen na het einde van de waarborg, omdat het tijdens de waarborg gebeurde.',
+  'publicEvents.figuresLater':
+    'Verstuur de cijfers voor een vergoeding binnen 90 dagen na de kennisgeving van de voorlopige oplevering.',
+  'publicEvents.figuresTime':
+    'Vraag je meer tijd of de verbreking, verstuur de cijfers dan voor de uitvoeringstermijn van de opdracht afloopt. Flie kent die termijn niet.',
+  'publicEvents.figuresSent': 'Cijfers verstuurd op {day}.',
+  'publicEvents.letter': 'Ontwerp van brief',
+  'publicEvents.letterHint':
+    'Een ontwerp. Vul het aan, laat het nakijken als er veel op het spel staat, en verstuur het zelf aangetekend of met een elektronische zending die de dag bewijst.',
+  'publicEvents.removed': 'De gebeurtenis is verwijderd.',
+  'publicEvents.badOrder': 'Een dag ligt voor de dag waarop het gebeurde.',
+  'publicEvents.keepsMarking': 'Verwijder eerst de schuldvorderingen en gebeurtenissen.',
+  'publicEvents.source':
+    'Koninklijk besluit van 14 januari 2013, art. 38/9 tot 38/16, 44, 80 en 83; geen specialist heeft dit nagekeken. Kalenderdagen: kijk een termijn na die op een weekend of feestdag eindigt. De opdrachtdocumenten kunnen de 30 en 90 dagen niet wijzigen als het besluit volledig op de opdracht van toepassing is. Kijk voor de andere termijnen je opdrachtdocumenten na. Voor kleine opdrachten geldt het besluit maar gedeeltelijk.',
   'publicContract.source':
     'Koninklijk besluit van 14 januari 2013, art. 25, 69, 92, 93 en 95, zoals van kracht sinds 1 januari 2025; geen specialist heeft dit nagekeken. Kalenderdagen: ga na of een termijn die op een weekend of feestdag eindigt, doorloopt. Een oudere opdracht kan vroegere regels volgen, en je opdrachtdocumenten kunnen iets anders bepalen.',
   'publicContract.noGuarantee': 'Geen borgtocht vastgelegd.',
@@ -2193,7 +2248,7 @@ export const pagesNl: PageMessages = {
     'Vlaanderen: een onderneming die een aannemer inschakelt, heeft zijn schriftelijke verklaring nodig dat hij geen illegaal verblijvende onderdanen van derde landen tewerkstelt. Vallen de werken van die aannemer onder de aangifte van werken, dan vraagt de onderneming ook documenten op en meldt ze ontbrekende documenten aan de Vlaamse Sociale Inspectie (wet van 30 april 1999, Vlaams art. 12/4, § 1; besluit van 7 december 2018, art. 79/1 tot 79/3). Leg alleen de dagen vast: Flie bewaart geen document, naam of nationaliteit, meldt niets en beslist niet wat van toepassing is. De Vlaamse overheid raadt aan de documenten vijf jaar te bewaren; de wet staat hoogstens tien jaar toe. Niet nagekeken door een specialist.',
   'chainWages.title': 'Verklaring over het verschuldigd loon: {count} van {total} niet genoteerd',
   'chainWages.intro':
-    'Bij bouwwerken kan uw bedrijf aangesproken worden voor het loon dat een bedrijf dat u inschakelde aan zijn werknemers verschuldigd is voor uw werken. Een schriftelijke verklaring die u allebei ondertekende, neemt dat weg. De verklaring zegt het andere bedrijf waar het verschuldigd loon gepubliceerd staat, en het andere bedrijf bevestigt dat het dat loon betaalt.',
+    'Bij bouwwerken kan je bedrijf aangesproken worden voor het loon dat een bedrijf dat je inschakelde aan zijn werknemers verschuldigd is voor jouw werken. Een schriftelijke verklaring die jullie allebei ondertekenden, neemt dat weg. De verklaring zegt het andere bedrijf waar het verschuldigd loon gepubliceerd staat, en het andere bedrijf bevestigt dat het dat loon betaalt.',
   'chainWages.none': 'geen ondertekende verklaring genoteerd.',
   'chainWages.signed': 'ondertekend op {date}.',
   'chainWages.signedKept': 'ondertekend op {date}, bewaard als {reference}.',
@@ -2204,7 +2259,7 @@ export const pagesNl: PageMessages = {
   'chainWages.open': 'Verklaring om te ondertekenen',
   'chainWages.openFor': 'Verklaring om te ondertekenen met {name}',
   'chainWages.limit':
-    'De verklaring dekt niet alles. Zodra uw bedrijf weet dat het loon niet volledig betaald wordt, kan het aangesproken worden voor werk vanaf 14 werkdagen later. Flie beslist niet of uw werken onder deze regel vallen, en weet niets van onbetaald loon.',
+    'De verklaring dekt niet alles. Zodra je bedrijf weet dat het loon niet volledig betaald wordt, kan het aangesproken worden voor werk vanaf 14 werkdagen later. Flie beslist niet of jouw werken onder deze regel vallen, en weet niets van onbetaald loon.',
   'chainWages.source':
     'Wet van 12 april 1965 betreffende de bescherming van het loon, art. 35/6/1 tot 35/6/3. Niet nagekeken door een specialist.',
   'chain.request.open': 'Brief om ze op te vragen',

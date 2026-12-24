@@ -207,6 +207,12 @@ export interface DemoText {
   readonly sickPayOffice: string;
   /** What the two at the house did together (BC51). */
   readonly teamTask: string;
+  readonly publicEvents: {
+    readonly pipe: string;
+    readonly pipeEffect: string;
+    readonly order: string;
+    readonly record: string;
+  };
   readonly claimLines: {
     readonly gutter: string;
     readonly scaffold: string;
@@ -578,6 +584,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Eigen cao over het gereedschap van arbeiders (demo)',
     sickPayOffice: 'Vereveningsdienst Voorbeeld (demo)',
     teamTask: 'Samen de dakgoot vernieuwd',
+    publicEvents: {
+      pipe: 'Onder de gevel ligt een niet getekende leiding (demo)',
+      pipeEffect: 'De steiger kan drie dagen later geplaatst worden',
+      order: 'Extra regenafvoer aan de achtergevel (demo)',
+      record:
+        'Volgens het proces-verbaal ontbrak een veiligheidsnet; het hing er sinds de ochtend (demo)',
+    },
     claimLines: {
       gutter: 'Zinken dakgoot plaatsen',
       scaffold: 'Steiger plaatsen en verwijderen',
@@ -872,6 +885,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Convention d’entreprise sur l’outillage des ouvriers (démo)',
     sickPayOffice: 'Service de péréquation Exemple (démo)',
     teamTask: 'Remplacé ensemble la gouttière',
+    publicEvents: {
+      pipe: 'Une conduite non dessinée passe sous la façade (démo)',
+      pipeEffect: 'L’échafaudage peut être monté trois jours plus tard',
+      order: 'Descente d’eau supplémentaire à l’arrière (démo)',
+      record:
+        'Selon le procès-verbal, un filet de sécurité manquait ; il était en place depuis le matin (démo)',
+    },
     claimLines: {
       gutter: 'Pose de gouttières en zinc',
       scaffold: 'Montage et démontage de l’échafaudage',

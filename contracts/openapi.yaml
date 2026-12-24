@@ -1609,6 +1609,65 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/public-events:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listPublicEvents
+      summary: What happened on a public works contract and starts a period (administrators, BC43).
+      description: Facts only; the browser works out every deadline (ADR 0097).
+      responses:
+        '200':
+          description: The events, latest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [events]
+                properties:
+                  events:
+                    type: array
+                    maxItems: 200
+                    items: { $ref: '#/components/schemas/PublicEvent' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /public-events/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: savePublicEvent
+      summary: Record an event on a public works contract, or change it (administrators, BC43).
+      description: >-
+        The browser chooses the id. version is the one read, 0 for a new event; a repeat of the same
+        save answers alike, another stored version is 409 stale-version. 409 no-public-contract when
+        the project is not marked; 409 too-many-events at 200. A day before occurredOn is 422 order,
+        a day to come 422 future (except answerBy). Fields that do not belong to the kind are left out.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PublicEventFields' }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [event]
+                properties:
+                  event: { $ref: '#/components/schemas/PublicEvent' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePublicEvent
+      summary: Remove an event (administrators, BC43).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /project-certificates/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -16019,6 +16078,36 @@ components:
         - $ref: '#/components/schemas/PublicClaimFields'
         - type: object
           required: [id, recordOn, invoiceOn, suspendedDays, paidOn]
+          properties:
+            id: { type: string, format: uuid }
+    PublicEventFields:
+      type: object
+      required: [projectId, version, kind, occurredOn, description]
+      properties:
+        projectId: { type: string, format: uuid }
+        version: { type: integer, minimum: 0 }
+        kind:
+          type: string
+          enum: [circumstance, authority, oral-order, failure-record, diary-entry]
+        occurredOn:
+          allOf: [{ $ref: '#/components/schemas/LocalDate' }]
+          description: >-
+            The day it happened or could have been known; the day the authority sent a record of failure.
+        occurredAt:
+          type: [string, 'null']
+          description: Local clock time (HH:MM), only for an oral order.
+        description: { type: string, minLength: 1, maxLength: 500 }
+        effect: { type: [string, 'null'], maxLength: 500 }
+        answerBy:
+          oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+          description: Only for a record of failure, when the authority set a shorter period.
+        sentOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        figuresSentOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+    PublicEvent:
+      allOf:
+        - $ref: '#/components/schemas/PublicEventFields'
+        - type: object
+          required: [id, occurredAt, effect, answerBy, sentOn, figuresSentOn]
           properties:
             id: { type: string, format: uuid }
     PublicClaimLine:

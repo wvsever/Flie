@@ -1551,6 +1551,34 @@ async function publicContract(): Promise<void> {
     invoiceOn: null,
     paidOn: null,
   });
+  // What happened on the contract (BC43, ADR 0097): one still to report, two already answered.
+  for (const event of [
+    {
+      kind: 'circumstance',
+      occurredOn: addDays(today, -12),
+      description: text.publicEvents.pipe,
+      effect: text.publicEvents.pipeEffect,
+    },
+    {
+      kind: 'oral-order',
+      occurredOn: addDays(today, -40),
+      occurredAt: '10:00',
+      description: text.publicEvents.order,
+      sentOn: addDays(today, -39),
+    },
+    {
+      kind: 'failure-record',
+      occurredOn: addDays(today, -30),
+      description: text.publicEvents.record,
+      answerBy: addDays(today, -22),
+      sentOn: addDays(today, -25),
+    },
+  ])
+    await api('admin', 'PUT', `/public-events/${randomUUID()}`, {
+      projectId: project,
+      version: 0,
+      ...event,
+    });
   // The statements behind both claims (ADR 0094): the gutters pass the listed length in the second.
   const item = (
     description: string,
@@ -5164,6 +5192,10 @@ const NOT_IN_SNAPSHOT = new Set([
   'rate_limit_refusals',
 ]);
 const DATE_COLUMNS = new Set([
+  // Events on public works (BC43).
+  'occurred_on',
+  'answer_by',
+  'figures_sent_on',
   // The statement on wages due in the chain (BC36).
   'wage_statement_signed_on',
   // Appliances in service and energy evidence (BC57, BC62).
@@ -5328,6 +5360,7 @@ const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
 };
 /** `_at` columns that hold a local clock time (HH:MM), which never moves. */
 const CLOCK_TIMES = new Set([
+  'public_events.occurred_at',
   'weekend_work_notices.starts_at',
   'weekend_work_notices.ends_at',
   'shifts.starts_at',

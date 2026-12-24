@@ -199,8 +199,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
             </button>
           </div>
           <p class="muted small">{{ i18n.t('privacyPapers.keepHint') }}</p>
-          @let paper = this.paper();
-          @if (paper !== null) {
+          @if (paper(); as paper) {
             <article
               class="privacy-paper"
               data-testid="privacy-paper"

@@ -2006,6 +2006,61 @@ export const pagesFr: PageMessages = {
   'publicContract.badOrder':
     'Un jour est trop tôt : rien dans une déclaration de créance ne peut précéder sa réception par l’autorité, et la réception définitive ne peut précéder la réception provisoire.',
   'publicContract.late': 'En retard',
+  'publicEvents.title': 'Événements, délais et lettres',
+  'publicEvents.intro':
+    'Notez ce qui coûte du temps ou de l’argent, ou ce que l’autorité vous reproche. Flie indique jusqu’à quand le signaler et prépare la lettre. Vous la vérifiez et l’envoyez vous-même. Ne nommez personne.',
+  'publicEvents.none': 'Rien de noté.',
+  'publicEvents.add': 'Noter un événement',
+  'publicEvents.kind': 'Ce qui s’est passé',
+  'publicEvents.kind.circumstance': 'Circonstance imprévue',
+  'publicEvents.kind.authority': 'Retard ou faute de l’autorité',
+  'publicEvents.kind.oral-order': 'Ordre verbal de modifier les travaux',
+  'publicEvents.kind.failure-record': 'Procès-verbal de manquement reçu',
+  'publicEvents.kind.diary-entry': 'Mention du journal des travaux que vous contestez',
+  'publicEvents.day.circumstance': 'Jour où c’est arrivé, ou où vous pouviez le savoir',
+  'publicEvents.day.authority': 'Jour où c’est arrivé, ou où vous pouviez le savoir',
+  'publicEvents.day.oral-order': 'Jour de l’ordre',
+  'publicEvents.day.failure-record': 'Jour où l’autorité a envoyé le procès-verbal',
+  'publicEvents.day.diary-entry': 'Jour de la mention',
+  'publicEvents.time': 'Heure de l’ordre (facultatif)',
+  'publicEvents.description': 'Ce qui s’est passé, ou votre réponse',
+  'publicEvents.effect': 'Influence sur le délai et le coût, en bref (facultatif)',
+  'publicEvents.answerBy':
+    'Dernier jour pour répondre, si l’autorité a fixé un délai plus court (facultatif)',
+  'publicEvents.sentOn': 'Jour où vous avez envoyé la lettre (facultatif)',
+  'publicEvents.figuresSentOn': 'Jour où vous avez envoyé les chiffres (facultatif)',
+  'publicEvents.by.circumstance':
+    'Signalez-le par écrit au plus tard le {day}, avec l’influence sur le délai et le coût. Ensuite, le droit est perdu.',
+  'publicEvents.by.authority':
+    'Signalez-le par écrit au plus tard le {day}, avec l’influence sur le délai et le coût. Ensuite, le droit est perdu.',
+  'publicEvents.by.oral-order': 'Confirmez l’ordre par écrit, au plus tard le {day}.',
+  'publicEvents.by.failure-record':
+    'Envoyez votre défense au plus tard le {day}. Ensuite, le silence vaut reconnaissance des faits.',
+  'publicEvents.by.diary-entry':
+    'Envoyez vos remarques au plus tard le {day}. Ensuite, vous êtes réputé d’accord avec la mention.',
+  'publicEvents.byTime': 'Confirmez l’ordre par écrit au plus tard le {day} à {time} (48 heures).',
+  'publicEvents.noTime':
+    'L’heure de l’ordre n’est pas notée ; Flie compte donc depuis le début de ce jour.',
+  'publicEvents.sent': 'Envoyée le {day}.',
+  'publicEvents.sentLate': 'Envoyée le {day}, après ce délai.',
+  'publicEvents.passed': 'Délai dépassé',
+  'publicEvents.figures.acceptance':
+    'Envoyez les chiffres pour une indemnisation au plus tard le {day} : 90 jours après la notification de la réception provisoire. Flie compte depuis le jour de réception que vous avez noté.',
+  'publicEvents.figures.warranty':
+    'Envoyez les chiffres pour une indemnisation au plus tard le {day} : 90 jours après la fin de la garantie, car c’est arrivé pendant la garantie.',
+  'publicEvents.figuresLater':
+    'Envoyez les chiffres pour une indemnisation dans les 90 jours de la notification de la réception provisoire.',
+  'publicEvents.figuresTime':
+    'Pour demander une prolongation ou la résiliation, envoyez les chiffres avant la fin du délai d’exécution du marché. Flie ne connaît pas ce délai.',
+  'publicEvents.figuresSent': 'Chiffres envoyés le {day}.',
+  'publicEvents.letter': 'Projet de lettre',
+  'publicEvents.letterHint':
+    'Un projet. Complétez-le, faites-le vérifier si l’enjeu est important, et envoyez-le vous-même par recommandé ou par un envoi électronique qui prouve la date.',
+  'publicEvents.removed': 'L’événement est supprimé.',
+  'publicEvents.badOrder': 'Un jour précède le jour des faits.',
+  'publicEvents.keepsMarking': 'Supprimez d’abord les déclarations de créance et les événements.',
+  'publicEvents.source':
+    'Arrêté royal du 14 janvier 2013, art. 38/9 à 38/16, 44, 80 et 83 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez un délai qui se termine un week-end ou un jour férié. Les documents du marché ne peuvent pas modifier les 30 et 90 jours si l’arrêté s’applique entièrement au marché. Pour les autres délais, vérifiez vos documents du marché. L’arrêté ne s’applique qu’en partie aux petits marchés.',
   'publicContract.source':
     'Arrêté royal du 14 janvier 2013, art. 25, 69, 92, 93 et 95, en vigueur depuis le 1er janvier 2025 ; aucun spécialiste ne l’a vérifié. Jours de calendrier : vérifiez si un délai qui se termine un week-end ou un jour férié est prolongé. Un marché plus ancien peut suivre des règles antérieures, et vos documents du marché peuvent prévoir autre chose.',
   'publicContract.noGuarantee': 'Aucun cautionnement enregistré.',

@@ -51,6 +51,9 @@ export type RouteId =
   | 'project.publicContract.save'
   | 'project.publicContract.remove'
   | 'worksite.publicContract.get'
+  | 'project.publicEvents.list'
+  | 'publicEvent.save'
+  | 'publicEvent.remove'
   | 'publicClaim.save'
   | 'publicClaim.remove'
   | 'project.claimStatements.get'
@@ -826,6 +829,12 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/company-agreements/:id', methods: { DELETE: 'companyAgreement.remove' } },
   { path: '/company-recognitions/:id', methods: { DELETE: 'companyRecognition.remove' } },
+  // What happened on a public contract (BC43, ADR 0097).
+  { path: '/projects/:id/public-events', methods: { GET: 'project.publicEvents.list' } },
+  {
+    path: '/public-events/:id',
+    methods: { PUT: 'publicEvent.save', DELETE: 'publicEvent.remove' },
+  },
   { path: '/projects/:id/claim-statements', methods: { GET: 'project.claimStatements.get' } },
   { path: '/public-claims/:id/statement', methods: { PUT: 'publicClaim.statement.save' } },
   {

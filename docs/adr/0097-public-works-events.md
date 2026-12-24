@@ -1,0 +1,42 @@
+# ADR 0097 — Events on public works and their deadlines
+
+Status: accepted by the agent on 24 December 2026, for the first slice of [BC43](../belgian-construction/bc43.md), which the project owner accepted on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](../decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)). Built locally with synthetic data; nothing is deployed. Migration `0157_public_events.sql`. No legal validation.
+
+## Context
+
+The royal decree of 14 January 2013 (`procurement-execution-rules-2013`) ends a contractor's claim when it is reported late. The office learns of the event from the site and has to remember the period. [ADR 0082](0082-public-works-contracts.md) already marks a project as a public works contract.
+
+| Event | Period, in calendar days (art. 4) | Article |
+|---|---|---|
+| Unforeseen circumstance, or the authority's delay or fault | 30 days to report it in writing with its brief effect on time and cost, or the claim lapses | 38/14, 38/15 |
+| Its figures | 90 days after notification of the provisional acceptance; 90 days after the warranty for what happened during it; before the contract's term ends for more time or termination | 38/16 |
+| Oral order to change the work | 48 hours to confirm it | 80, § 1 |
+| Record of failure | 15 days from its sending; the authority may set fewer | 44, § 2 |
+| Entry in the works diary | 15 days for remarks | 83, § 4 |
+
+Contracts cannot depart from arts. 38/11 to 38/18 when the decree covers them in full (art. 9, § 1). For arts. 44, 80 and 83 this is not settled, so the screen says to check the contract documents.
+
+## Decision
+
+- **One record per event** (`public_events`), on a project marked as public works: kind, day, the hour of an oral order, a text, the effect, a shorter last day set by the authority, and the days the letter and the figures were sent. Administrators only, with a version and an audit event that repeats no text.
+- **Deadlines are worked out in the browser and never stored.** An oral order without an hour counts from the start of its day, the earliest reading. The 48 hours are elapsed hours, also when the clock changes. No day is moved for a weekend: the screen says to check.
+- **Figures count from the recorded acceptance day**, while the decree counts from the notification of the record. That is the same day or earlier, and the screen says so. Flie does not know the contract's term and says that too.
+- **A draft letter** in Dutch, French or English, to print. A missing effect stays a visible blank. The office completes and sends it.
+- **Nothing blocks.** A late letter can be recorded; the page then says it was sent after the period.
+- **A contract with events cannot be unmarked**, as with claims.
+- **No company choice yet.** The page is for administrators and only on a project they marked themselves. The choice comes with the entry for supervisors.
+
+The texts can describe a dispute. The form asks not to name people. They go with the project under its retention.
+
+## Consequences
+
+A letter recorded as sent is what the office typed; Flie has no proof of sending. An event nobody records has no deadline in Flie.
+
+## Alternatives considered
+
+- **Storing the last day.** A corrected day or acceptance would leave a wrong one behind.
+- **Moving a weekend day to the next working day.** The text read does not say so for these periods; the earliest day is safe.
+
+## Not built
+
+The entry by a supervisor on site, offline and with photos, as a company choice; reminders outside the page; the three working days in which the authority can refute an oral order.

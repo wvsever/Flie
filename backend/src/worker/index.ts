@@ -2816,6 +2816,17 @@ const PUBLIC_CONTRACT_HANDLERS = {
     200,
     MAX_LINES_JSON_BYTES,
   ),
+  'project.publicEvents.list': siteRead(
+    (c) => publicContracts.getPublicEvents(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'publicEvent.save': siteMutation((c, b) =>
+    publicContracts.savePublicEvent(publicContractDeps(c), c.actor, id(c), b),
+  ),
+  'publicEvent.remove': siteRead(
+    (c) => publicContracts.removePublicEvent(publicContractDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'publicClaim.remove': siteRead(
     (c) => publicContracts.removePublicClaim(publicContractDeps(c), c.actor, id(c)),
     (value) => value,
