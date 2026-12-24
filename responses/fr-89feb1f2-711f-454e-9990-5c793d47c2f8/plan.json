@@ -1,0 +1,116 @@
+{
+ "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+ "counts": {
+  "EXCLUDED": 1,
+  "IMPROVE": 0,
+  "NO_EDIT": 1,
+  "RECHECK": 4
+ },
+ "items": [
+  {
+   "currentDigest": "39a9728739cb41cf4142c6ee1cbf14f88e4fd6b0d7be3065b968e17f4a34b539",
+   "id": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+   "pinnedDigest": "f7b313f3f4617e7039a87a7c0ad173de5a6b5d17074ddb1bbe6dc36114bdfe0a",
+   "readinessReasons": [
+    "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+    "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+    "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+   ],
+   "reason": "missing or changed package revision",
+   "reviewResults": [],
+   "route": "RECHECK"
+  },
+  {
+   "currentDigest": "a66a07798e2eef30b19353de733dd2c97d3265d749f022599dcfffa5aa93034f",
+   "id": "lk-5eeea191-519c-437c-8d76-832016aeb6f5",
+   "pinnedDigest": "a66a07798e2eef30b19353de733dd2c97d3265d749f022599dcfffa5aa93034f",
+   "readinessReasons": [],
+   "reason": "current gate met and no review findings or follow-ups",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-f65e1615d0b11a456402e6d7-FINAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "PASS",
+     "findingIds": [],
+     "result": "lp-f65e1615d0b11a456402e6d7-FINAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "NO_EDIT"
+  },
+  {
+   "currentDigest": "1a1697588a6c0ec1f3ecadbe8ba8b487d75621cb3c049f6f9c7e2f91c85f1dd1",
+   "id": "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+   "pinnedDigest": "495aed3fa04f203ebc320411630b6d495b47fde829ce616ab860e2ae706063a6",
+   "readinessReasons": [
+    "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+    "needs an independent audit PASS from Opus on this digest",
+    "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+    "needs an independent audit PASS from Opus on this digest [policy 2.0.0, honoured]",
+    "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+   ],
+   "reason": "missing or changed package revision",
+   "reviewResults": [],
+   "route": "RECHECK"
+  },
+  {
+   "currentDigest": "22c65feffbfed22a9c628aaeb338816f3b1bfc911c6490d0a2fd7bca2a086874",
+   "id": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+   "pinnedDigest": "89925910fcbff69defcb4b1418d7752a17a3370bbc0d3370730cad2b65a48b2f",
+   "readinessReasons": [
+    "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+    "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+    "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+   ],
+   "reason": "missing or changed package revision",
+   "reviewResults": [],
+   "route": "RECHECK"
+  },
+  {
+   "currentDigest": "6a10c552bb79e950906fca2ad6ed7ebc6512070620f75dd5bde5de01820be0b4",
+   "id": "lk-db736c56-3905-4760-ae71-413eda225edd",
+   "pinnedDigest": "1122652b318e43fc28a9c61d66592a1153e923b19dce35e4845d92fb3dfea0a4",
+   "readinessReasons": [
+    "needs an independent PASS from Opus on this digest",
+    "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+    "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+    "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+   ],
+   "reason": "missing or changed package revision",
+   "reviewResults": [],
+   "route": "RECHECK"
+  },
+  {
+   "currentDigest": "93dce71130e1456e4e270d77844fa286107e5c73804a97e05f4d24f9fc25cdd7",
+   "id": "lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c",
+   "pinnedDigest": "93dce71130e1456e4e270d77844fa286107e5c73804a97e05f4d24f9fc25cdd7",
+   "readinessReasons": [
+    "lifecycle SPLIT",
+    "Opus claude-w25-rev-b: SPLIT with 1 open material finding(s)"
+   ],
+   "reason": "SPLIT / PROPOSED; not an ordinary improvement",
+   "reviewResults": [
+    {
+     "disposition": "PASS",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-f65e1615d0b11a456402e6d7-FINAL_REVIEW-claude-w25-rev-a.json"
+    },
+    {
+     "disposition": "SPLIT",
+     "findingIds": [
+      "f1"
+     ],
+     "result": "lp-f65e1615d0b11a456402e6d7-FINAL_REVIEW-claude-w25-rev-b.json"
+    }
+   ],
+   "route": "EXCLUDED"
+  }
+ ],
+ "packages": [],
+ "parentPackageId": "lp-f65e1615d0b11a456402e6d7",
+ "schemaVersion": "1.0.0"
+}
