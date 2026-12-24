@@ -21,7 +21,7 @@
 | [lk-de435268-4c6b-456c-b1cb-b5b45d35e8d8](../../propositions/lk-de435268-4c6b-456c-b1cb-b5b45d35e8d8.json) | Administrative sanction register holds identity and decision data, deleted after ten… | PROPOSED | ACTIVE |
 | [lk-75196dff-6918-45a3-8d9f-dcc8cfd81037](../../propositions/lk-75196dff-6918-45a3-8d9f-dcc8cfd81037.json) | Alternative administrative fine for offences from 8 September 2026: half the criminal… | PROPOSED | ACTIVE |
 | [lk-7ca013f2-cf35-4a20-9e32-bd6de5c9f66d](../../propositions/lk-7ca013f2-cf35-4a20-9e32-bd6de5c9f66d.json) | Appeal against administrative seizure to the president of the court of first instance in… | PROPOSED | ACTIVE |
-| [lk-c9d1660e-b82c-4df5-8607-a93484c6fab9](../../propositions/lk-c9d1660e-b82c-4df5-8607-a93484c6fab9.json) | Appeal against refusal or withdrawal of a Flemish work permit or card: within one month… | PROPOSED | ACTIVE |
+| [lk-c9d1660e-b82c-4df5-8607-a93484c6fab9](../../propositions/lk-c9d1660e-b82c-4df5-8607-a93484c6fab9.json) | Appeal against refusal or withdrawal of a Flemish work authorisation: by the worker for… | PROPOSED | ACTIVE |
 | [lk-9f9d1348-0fc6-42ad-85f4-7b93dc691fd6](../../propositions/lk-9f9d1348-0fc6-42ad-85f4-7b93dc691fd6.json) | Appeals to the Handhavingscollege against sanction, restoration and security decisions… | PROPOSED | ACTIVE |
 | [lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff](../../propositions/lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff.json) | Arbitrary dismissal of a blue-collar worker: six months' wage, burden of proof on… | PROPOSED | ACTIVE |
 | [lk-16843c81-8e65-4d76-a17c-c969e5dbe2d6](../../propositions/lk-16843c81-8e65-4d76-a17c-c969e5dbe2d6.json) | Besluit Vlaamse Codex Wonen art. 3.2 §§ 1, 3 and 4 (version from 8 January 2024): Flemish… | PROPOSED | ACTIVE |
@@ -85,7 +85,7 @@
 | [lk-317e501f-a6ea-40d1-8053-bbc8ce5c0076](../../propositions/lk-317e501f-a6ea-40d1-8053-bbc8ce5c0076.json) | Flemish enforcement: separate notarial deed on definitive public remedial measures when… | PROPOSED | ACTIVE |
 | [lk-31d69acb-9e8d-40df-a483-cbb80006aa9d](../../propositions/lk-31d69acb-9e8d-40df-a483-cbb80006aa9d.json) | Flemish enforcement: strict confidentiality for persons obtaining information under the… | PROPOSED | ACTIVE |
 | [lk-068b20f7-a371-4487-a2fa-2fa98fb8615f](../../propositions/lk-068b20f7-a371-4487-a2fa-2fa98fb8615f.json) | Flemish enforcement: when time limits in sanction, remedial and security decisions start… | PROPOSED | ACTIVE |
-| [lk-842279bd-850a-4375-a146-ceba09eb904b](../../propositions/lk-842279bd-850a-4375-a146-ceba09eb904b.json) | Flemish flat-rate fee for combined-procedure work authorisation applications: at most EUR… | PROPOSED | ACTIVE |
+| [lk-842279bd-850a-4375-a146-ceba09eb904b](../../propositions/lk-842279bd-850a-4375-a146-ceba09eb904b.json) | Flemish fee for work authorisation applications in the combined procedure: due for every… | PROPOSED | ACTIVE |
 | [lk-acf16f9b-c8c9-4fc7-bdda-984b6aec4bd9](../../propositions/lk-acf16f9b-c8c9-4fc7-bdda-984b6aec4bd9.json) | Flemish Housing Code art. 1.8: framework enforcement decree applies to housing quality… | PROPOSED | ACTIVE |
 | [lk-3bee567f-d9da-48e5-9662-4a802f68d611](../../propositions/lk-3bee567f-d9da-48e5-9662-4a802f68d611.json) | Flemish Housing Code arts. 3.34 to 3.36: housing offences move to level 2/level 1 (EUR… | PROPOSED | ACTIVE |
 | [lk-664bb649-300d-499a-9685-fa9caaaa95c4](../../propositions/lk-664bb649-300d-499a-9685-fa9caaaa95c4.json) | Flemish inspection staff may use the decree's powers to assist OLAF | PROPOSED | ACTIVE |
@@ -94,7 +94,7 @@
 | [lk-4507ce66-a324-4708-b30a-779fc487d6cf](../../propositions/lk-4507ce66-a324-4708-b30a-779fc487d6cf.json) | Flemish work authorisation reform of 28 November 2025: in force 1 January 2026… | PROPOSED | ACTIVE |
 | [lk-e5d49643-38d4-4629-a05e-38c0e92e45bb](../../propositions/lk-e5d49643-38d4-4629-a05e-38c0e92e45bb.json) | For up to five years, officials previously competent keep or obtain supervisor, fining or… | PROPOSED | ACTIVE |
 | [lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3](../../propositions/lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3.json) | Foreign Workers Act (Flemish variant): employer needs a prior work permit and the worker… | PROPOSED | ACTIVE |
-| [lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb](../../propositions/lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb.json) | Foreign Workers Act arts. 2 and 3: foreign national, third-country national, and… | PROPOSED | ACTIVE |
+| [lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb](../../propositions/lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb.json) | Foreign Workers Act of 30 April 1999 arts. 2 and 3, for the regional variants still in… | PROPOSED | ACTIVE |
 | [lk-1c250071-45c3-4ed2-aad2-a0613d62aedb](../../propositions/lk-1c250071-45c3-4ed2-aad2-a0613d62aedb.json) | GDPR data-subject rights may be restricted during a Flemish enforcement investigation… | PROPOSED | ACTIVE |
 | [lk-7a6d1957-32b5-4f95-a53b-7299cb106de2](../../propositions/lk-7a6d1957-32b5-4f95-a53b-7299cb106de2.json) | Guarantee deposit for restoration equal to estimated execution cost or financial… | PROPOSED | ACTIVE |
 | [lk-d98dd94e-8c3a-4991-8b73-efc786f4b246](../../propositions/lk-d98dd94e-8c3a-4991-8b73-efc786f4b246.json) | Homework contract in writing per worker by the start of work, with mandatory particulars… | PROPOSED | ACTIVE |
