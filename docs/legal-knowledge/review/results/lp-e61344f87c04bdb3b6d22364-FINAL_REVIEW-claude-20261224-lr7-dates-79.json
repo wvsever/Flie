@@ -1,0 +1,780 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e61344f87c04bdb3b6d22364",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-79"
+  },
+  "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "startedAt": "2026-12-24T07:33:16Z",
+  "completedAt": "2026-12-24T07:48:47Z",
+  "assigned": [
+    "lk-c3a91862-41ec-4473-b2ea-d82d1fabbc31",
+    "lk-c757a9a7-dd4e-4286-97d0-94d069afc5dc",
+    "lk-d8846aa0-8bd9-40f5-adb9-3a48f40073f3",
+    "lk-de38d7ac-c88b-4ec9-b693-233bdb2b14b3",
+    "lk-df7fac0b-8e88-4d97-85fc-ac4caed69c34",
+    "lk-dff0b74a-1108-4865-8401-e5edad941436",
+    "lk-e15ff631-ff39-4f9f-9389-8932cf0e33f5",
+    "lk-eaa8aebf-461e-4416-8e65-b8557f9aefe6",
+    "lk-f2229055-7513-4e82-b1b6-ce95891bd8fb",
+    "lk-f3123f09-40db-4803-be6c-72739041e58d",
+    "lk-f44d1176-7571-473c-a022-b1c1f1200c72",
+    "lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c3a91862-41ec-4473-b2ea-d82d1fabbc31",
+      "inputSha256": "a5e2e88d86dc5d4518fb1d984bf10da560c7146bb2231118ed718098340f831f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-15db2b915912afec182e4de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e8b506bc912ad98520a083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4159bcd85783cf64eb1cbfc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce88b6173587764d8cba9e3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e752788d2b1b42b4c9b44620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b95da91d9684c196853ff9ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "a5e2e88d86dc5d4518fb1d984bf10da560c7146bb2231118ed718098340f831f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies make work equipment available to workers.",
+        "blind": false
+      },
+      "notes": "Art. 104 of the royal decree of 12 May 2024 changed only points 2.1, 3.6 and 3.7 of annex IV.2-2, which this record does not state; art. IV.2-12 carries no marker. 12 June 2017 is right for the stated points.",
+      "dependencyDigests": {
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7": "f8020904abffa00bf1f0acf1aa523cdf6df2dc726c173a5668623d324c5823dd"
+      }
+    },
+    {
+      "propositionId": "lk-c757a9a7-dd4e-4286-97d0-94d069afc5dc",
+      "inputSha256": "27532fb904cc74e7c1bba54090fde73e6973fc75ddc5d6e3acb0f4e2faf039f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says that the archive shows no later amendment for the quoted parts of art. VIII.1-6. That article is not quoted and was inserted only from 25 May 2024. The record quotes art. VIII.2-1, printed in the same passage, which carries no marker.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'Art. VIII.1-6' by 'Art. VIII.2-1' in the note. The date stays 12 June 2017.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72c493d192676a8f37e35596",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89e860f50072edaff5d037cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cb14f4490bac2715001a47c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be02572c2c98692724073dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-511390b734f4f1704d5754d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775b658c9ba44fef40be8e37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "27532fb904cc74e7c1bba54090fde73e6973fc75ddc5d6e3acb0f4e2faf039f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Office staff of construction companies who habitually work at a screen.",
+        "blind": true
+      },
+      "notes": "No bracket marker or footnote touches the quoted parts, and the archived list of amending decrees does not name the quoted provision as changed; the start of the Codex, 12 June 2017, is the start of this wording. The 2019 marker in art. VIII.2-5 is in 1°, which the record does not state."
+    },
+    {
+      "propositionId": "lk-d8846aa0-8bd9-40f5-adb9-3a48f40073f3",
+      "inputSha256": "b656cd8ae3d6ea4fed21b2fb0232eadc11d74ad2b3ae63900574d30fe733dc08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9680a75755740e732a5689ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8953d75623f46481b32edbc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-144a236f295e33301f87ab61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 14 May 2019 (2019-05-14/07), not archived; date taken from the Justel marker, consistent with publication on 11 June 2019 plus ten days",
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "b656cd8ae3d6ea4fed21b2fb0232eadc11d74ad2b3ae63900574d30fe733dc08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers provide PPE and instructions.",
+        "blind": true
+      },
+      "notes": "Only the physician's title in art. IX.2-23, par. 3 changed, from 21 June 2019, and the record states that advice; the date is right."
+    },
+    {
+      "propositionId": "lk-de38d7ac-c88b-4ec9-b693-233bdb2b14b3",
+      "inputSha256": "f118448e1905b1aa5527db0590cb1cade73c4359226bd342d5e168ac3356b875",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b01f47a96e0ad132888118b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff689fac8d1002b20e3392ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c17d9be33ca30fd722732be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex X.1-1 (image not reproduced in the archived text)",
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "f118448e1905b1aa5527db0590cb1cade73c4359226bd342d5e168ac3356b875",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Night work occurs on road and rail works.",
+        "blind": true
+      },
+      "notes": "No bracket marker or footnote touches the quoted parts, and the archived list of amending decrees does not name the quoted provision as changed; the start of the Codex, 12 June 2017, is the start of this wording.",
+      "dependencyDigests": {
+        "lk-4d04814a-a8bf-48f9-89ac-db4e7103ccc1": "fbb350f6946d80951cd809d1927c34e6f0a2a62ad263ad161ba34aa9408f42f2"
+      }
+    },
+    {
+      "propositionId": "lk-df7fac0b-8e88-4d97-85fc-ac4caed69c34",
+      "inputSha256": "923194d66dee0861d734797b14d1b15d6c64437b8aa7958b08be4aa2043536ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24aa1117893cacca03ac5cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08435fca4ce01504b64dfcce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0af8b3e6ca4a313999728e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a917575c2fb90896b6f865c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de9c96586444cd9b458b747b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e2e757b33f065c5fb6b2145",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112002c55ae3b2875aa30d23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "923194d66dee0861d734797b14d1b15d6c64437b8aa7958b08be4aa2043536ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers provide PPE.",
+        "blind": true
+      },
+      "notes": "Art. IX.2-9 carries no marker; the stated scope uses art. IX.2-1, a) as worded from 20 June 2024. The latest wording start is right.",
+      "dependencyDigests": {
+        "lk-bcf27f5c-513f-48f3-877c-d5aee0e60cef": "781ecf278b461b5401b7a97e257f9af87d83ca49413330e2a1af563fe4cabc25"
+      }
+    },
+    {
+      "propositionId": "lk-dff0b74a-1108-4865-8401-e5edad941436",
+      "inputSha256": "69fa9deca5a6b970f2944054947dd843b9d27f21f8ae88af4b9d981222088c2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date is later than necessary. The requirements on the clothing apply in this wording from 1 August 2023. The 20 June 2024 marker belongs to art. IX.3-3, cited only to show that the employer provides the clothing. Art. 129 of the royal decree of 12 May 2024 only dropped the introductory words 'Onverminderd de toepassing van artikel I.2-14, tweede lid, stelt de werkgever,' in favour of 'De werkgever stelt'; the employer already provided the clothing, and the quoted words did not change. The later date does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set the start date to 2023-08-01, with the evidence of arts. IX.3-1 and IX.3-2 (e15, e16).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e8", "e14", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-420c1171c6e51b8783b725d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d00fbcc373fc1768252c4a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a0708a07465d43696a1539",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-164ac1f41e2e040aee5046e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-734670898330594a72b68665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa2c3be74764f57e074010bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 11 June 2023 (2023-06-11/05), not archived; date taken from the Justel marker and the reference to 1 August 2023 in art. IX.3-4",
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "69fa9deca5a6b970f2944054947dd843b9d27f21f8ae88af4b9d981222088c2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers provide work clothing.",
+        "blind": true
+      },
+      "notes": "Arts. IX.3-1 and IX.3-2 give the stated wording from 1 August 2023. See the finding on the later date."
+    },
+    {
+      "propositionId": "lk-e15ff631-ff39-4f9f-9389-8932cf0e33f5",
+      "inputSha256": "0f09f6438523c1d118c1bb46ccfe7cc015264bd5cf5c5be7a9574fe27d579699",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44eaf19339b2822e6b3f6a27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b57d005042e78362282c4565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab7fd6afb7948387b197b1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bd7fd7726e22f29f9942cf0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "REACH annex XVII",
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "0f09f6438523c1d118c1bb46ccfe7cc015264bd5cf5c5be7a9574fe27d579699",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers handle hazardous products, including diisocyanates in foams and glues.",
+        "blind": false
+      },
+      "notes": "Item 2° (risks to well-being) was reworded from 20 June 2024 and the diisocyanate sentence was inserted from 14 December 2023; the record states both parts, so the later date is right."
+    },
+    {
+      "propositionId": "lk-eaa8aebf-461e-4416-8e65-b8557f9aefe6",
+      "inputSha256": "12e272a009ae69026f469590c3dce05bdea8a142abefaf42dd1072d8c1784ae9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2bc10ead59aab953bb2db727",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc3bc507f3b3517f96362a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79646b20a768223b3f102023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c383ec9a53865e4d5f9c24d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47958023bd3d7e37e64a6fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb446d9983ddbdc858c89cf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "12e272a009ae69026f469590c3dce05bdea8a142abefaf42dd1072d8c1784ae9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Adhesives are used in construction work.",
+        "blind": true
+      },
+      "notes": "No bracket marker or footnote touches the quoted parts, and the archived list of amending decrees does not name the quoted provision as changed; the start of the Codex, 12 June 2017, is the start of this wording."
+    },
+    {
+      "propositionId": "lk-f2229055-7513-4e82-b1b6-ce95891bd8fb",
+      "inputSha256": "5d4882ef85b20aaf5ca3aa168f30c0754f37432264539384e85f6cc7105f2980",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac97b1ac5ba49c1cc99468f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-575b3a7fbd7b03203d831793",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef756fd49661ab3563aaa0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fac31ca15e05925591276a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd27f0124239f38da31999f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e1ce46b0e0603f66f354f30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex VI.3-2, A (not reproduced in the archived text)",
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "5d4882ef85b20aaf5ca3aa168f30c0754f37432264539384e85f6cc7105f2980",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removal of asbestos cement and similar materials in construction work.",
+        "blind": true
+      },
+      "notes": "Art. 27 of the royal decree of 19 December 2025 replaced the first and second paragraphs of art. VI.3-54; art. 64 sets 22 December 2025, without a transitional rule for this article. The definition used from art. VI.3-2, 2° carries no marker, and the future version of art. VI.3-2 (21 December 2029) changes only the limit value. The decree was published on 30 December 2025, after its start date.",
+      "dependencyDigests": {
+        "lk-68e530d1-c2d5-4eef-8b01-b03ad98db04b": "113f4b694cc2edb664f3d6a28daa5d5d385c00d5df3de9f3be83318864dac8fc"
+      }
+    },
+    {
+      "propositionId": "lk-f3123f09-40db-4803-be6c-72739041e58d",
+      "inputSha256": "175435a4cffdae607ef5c83d4b29d75724c369ea1be89eb050ec0e6b04e5e60e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9afd5046753ba15b713fd067",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24aa1117893cacca03ac5cfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08435fca4ce01504b64dfcce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a917575c2fb90896b6f865c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de9c96586444cd9b458b747b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e2e757b33f065c5fb6b2145",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112002c55ae3b2875aa30d23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2016/425",
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "175435a4cffdae607ef5c83d4b29d75724c369ea1be89eb050ec0e6b04e5e60e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers provide PPE.",
+        "blind": true
+      },
+      "notes": "Art. IX.2-8 carries no marker; the stated scope uses art. IX.2-1, a) as worded from 20 June 2024. The latest wording start is right.",
+      "dependencyDigests": {
+        "lk-bcf27f5c-513f-48f3-877c-d5aee0e60cef": "781ecf278b461b5401b7a97e257f9af87d83ca49413330e2a1af563fe4cabc25",
+        "lk-df7fac0b-8e88-4d97-85fc-ac4caed69c34": "923194d66dee0861d734797b14d1b15d6c64437b8aa7958b08be4aa2043536ce"
+      }
+    },
+    {
+      "propositionId": "lk-f44d1176-7571-473c-a022-b1c1f1200c72",
+      "inputSha256": "f5991c7e61664c471c21b05c7da88e0d1d0cd2be75cdc85087c7b92020d633a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f53f90ab7c9a29334865f3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e79a34b46b31611ab3c568ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb78cd6c8d3c1521327196c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c383ec9a53865e4d5f9c24d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47958023bd3d7e37e64a6fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb446d9983ddbdc858c89cf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 14 May 2019 (2019-05-14/07), not archived; date taken from the Justel marker, consistent with publication on 11 June 2019 plus ten days",
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "f5991c7e61664c471c21b05c7da88e0d1d0cd2be75cdc85087c7b92020d633a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers under health surveillance for chemical agents.",
+        "blind": true
+      },
+      "notes": "The physician's title, which names the actor, changed from 21 June 2019; art. VI.1-1 carries no marker. The date is right.",
+      "dependencyDigests": {
+        "lk-2ad3be53-a61f-4bc4-802d-704827eb38d3": "b316bb3c10a96145cc3fd334cebca1a8f6d206ecd006ca01be5ba378cc952477"
+      }
+    },
+    {
+      "propositionId": "lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc",
+      "inputSha256": "a2ec3782ae4496c2764565d91c0feed46a9a8ab048bc2a234d01ed36dcb06952",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4ca5166393446c3050cd98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cc82c5e816fbafe4b43e215",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bd7fd7726e22f29f9942cf0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 February 2023 (2023-02-12/02), not archived; date taken from the Justel marker",
+        "Belgian Official Gazette and Justel after the archived update of 3 June 2026 (not checked online)"
+      ],
+      "attestation": {
+        "propositionSha256": "a2ec3782ae4496c2764565d91c0feed46a9a8ab048bc2a234d01ed36dcb06952",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Repair and maintenance work with asbestos in buildings.",
+        "blind": true
+      },
+      "notes": "The scope in art. VI.3-41 states words inserted by art. 22 of the royal decree of 19 December 2025, in force 22 December 2025 (art. 64), without a transitional rule for works in progress; the art. VI.3-43 changes of 2023 and 2024 are earlier. The decree was published on 30 December 2025, after its start date."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.6,
+      "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.5,
+      "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2"
+    },
+    {
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    },
+    {
+      "sourceId": "wellbeing-codex-simplification-royal-decree-2024-05-12",
+      "sourceSha256": "bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28"
+    }
+  ]
+}
