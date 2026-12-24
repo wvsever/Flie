@@ -6253,6 +6253,10 @@ export const pagesEn = {
     'Successor not known: check the date with your social secretariat.',
   'agreements.binds.decree':
     'Binds every PC 124 employer from {from}: royal decree of {signed}, Belgian Gazette of {published}.',
+  'agreements.checkMonth':
+    'If you did not apply this agreement before the decree was published, ask your payroll office to check the pay of {month}.',
+  'agreements.checkMonths':
+    'If you did not apply this agreement before the decree was published, ask your payroll office to check the pay of {from} to {to}.',
   'agreements.binds.noDecree': 'Royal decree making it binding on everyone: not known.',
   'agreements.binds.notice':
     'Without that decree it binds employers outside the signing organisations from {from}, unless a written individual contract says otherwise: notice in the Belgian Gazette of {published}.',

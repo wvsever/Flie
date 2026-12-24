@@ -42,7 +42,7 @@ Checked on 24 December 2026 against the code at `f645009c` by text search. I ran
 | 20 | **Regional rules left over** (BC39, BC16, BC27) | Discharge of pumped water, Brussels road-works notices, Ghent help text, signal-person checklist | One rule at a time by the owner's method. Each needs its text read first | S each |
 | 21 | **Diary: deliveries and offline writing** (BC7) | Shows the day's deliveries already recorded; note works without signal | Not reached. Delivery records exist since BC13 | S |
 | 22 | **Handover file in the customer's area** (BC40) | Fewer "please send it again" mails | Not reached. The office picks what is shared | M |
-| 23 | **Payroll periods a later agreement changes** (BC30) | Lists months to re-check with the payroll office | Waited for dated rates in the export. A plain list by date needs no rates | S |
+| 23 | **Payroll periods a later agreement changes** (BC30) | Lists months to re-check with the payroll office | Built on 24 December 2026 as a line on the agreement, by month | S |
 | 24 | **Low-emission derogations and permits** (BC21) | Record the paper and its end; answers the plan warning | Not reached. Add the newer Euro steps at the same time | S |
 | 25 | **Small wording and view gaps** | Copy of the declaration on site (BC2); an "outside scope" check result (BC3); catch-up rest on the worker's Today (BC22); more than one work window a day (BC41); French withdrawal text (BC24); recording "no sheet" (BC44) | Not reached. Save the official French text first | S each |
 
@@ -109,9 +109,9 @@ No saved text answers: the new Walloon premium regime (BC17), the deposited trav
 
 - **BC46:** decree saved; both posting duties; "nothing built" is right, the gate is not.
 - **BC43:** art. 9 is readable; add the warranty case of art. 38/16 and the authority's three working days.
-- **BC42:** the 6 December "nothing built" paragraph contradicts the later built slices.
-- **BC27:** the fifth reading calls the gas lines "not built"; they are built (`groundWorks.gas.*`).
-- **BC4:** the "not built" notes on the Flemish statement are out of date (migrations 0142, 0146, 0148).
+- **BC42:** the 6 December "nothing built" paragraph contradicts the later built slices. Corrected on 24 December 2026.
+- **BC27:** the fifth reading calls the gas lines "not built"; they are built (`groundWorks.gas.*`). Corrected on 24 December 2026.
+- **BC4:** the "not built" notes on the Flemish statement are out of date (migrations 0142, 0146, 0148). Corrected on 24 December 2026.
 - **BC29:** the wage category is called "not built"; it is built (migration 0129). *Corrected on 24 December 2026.*
 - **Obligation list (BC32):** add the wage liability of arts. 35/1 to 35/6/5; no row exists.
 

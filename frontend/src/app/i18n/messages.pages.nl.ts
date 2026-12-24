@@ -6368,6 +6368,10 @@ export const pagesNl: PageMessages = {
   'agreements.successorUnknown': 'Opvolger niet bekend: vraag het na bij je sociaal secretariaat.',
   'agreements.binds.decree':
     'Bindt elke werkgever van PC 124 vanaf {from}: koninklijk besluit van {signed}, Belgisch Staatsblad van {published}.',
+  'agreements.checkMonth':
+    'Paste je deze cao nog niet toe voor het besluit verscheen, vraag je loonadministratie dan om de lonen van {month} na te kijken.',
+  'agreements.checkMonths':
+    'Paste je deze cao nog niet toe voor het besluit verscheen, vraag je loonadministratie dan om de lonen van {from} tot en met {to} na te kijken.',
   'agreements.binds.noDecree':
     'Koninklijk besluit dat de cao algemeen verbindend maakt: niet bekend.',
   'agreements.binds.notice':

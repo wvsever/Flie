@@ -6426,6 +6426,10 @@ export const pagesFr: PageMessages = {
     'Successeur inconnu : vérifiez auprès de votre secrétariat social.',
   'agreements.binds.decree':
     'Lie tous les employeurs de la CP 124 à partir du {from} : arrêté royal du {signed}, Moniteur belge du {published}.',
+  'agreements.checkMonth':
+    'Si vous n’appliquiez pas encore cette convention avant la publication de l’arrêté, demandez à votre service de paie de vérifier les salaires de {month}.',
+  'agreements.checkMonths':
+    'Si vous n’appliquiez pas encore cette convention avant la publication de l’arrêté, demandez à votre service de paie de vérifier les salaires de {from} à {to}.',
   'agreements.binds.noDecree': 'Arrêté royal la rendant obligatoire pour tous : inconnu.',
   'agreements.binds.notice':
     'Sans cet arrêté, elle lie les employeurs non membres des organisations signataires à partir du {from}, sauf clause contraire écrite d’un contrat individuel : avis au Moniteur belge du {published}.',
