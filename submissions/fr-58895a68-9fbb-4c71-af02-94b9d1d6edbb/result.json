@@ -1,0 +1,279 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-726a5b37b0aa4e07a6a435a3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a8baa6d61782358c9633202355ac846f644d9b3a",
+  "startedAt": "2026-12-24T05:24:57Z",
+  "completedAt": "2026-12-24T05:33:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-materials-decree-2011",
+      "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398"
+    },
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    }
+  ],
+  "assigned": [
+    "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+    "lk-644eca9e-32fe-49be-be9d-c3509adfcbab"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9235 propositions, worktree at main a8baa6d61782 with the two corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9235 records, 3313 edges, 0 errors, 0 dependency cycles, 32 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-a4a8788a-ceb1-479c-9c57-c547991870e9 and validate.history fr-5515e45e-a557-46a8-8b54-76ecbeb7d142",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main 02ea781060a1, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+      "inputSha256": "63b86f22a65d8551a05a520dcddc77fc553e7d6daa0a641a9db7159618e49dfe",
+      "outputSha256": "67fa528eb77f0648085f01bf81d8a7a460766629b30513d0a9a3c86a10d8ef72",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "proposedCorrection": "Keep lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5; mark lk-5f1676d3-256b-46be-a49b-90427d0fef67 MERGED into it (its Ghent art. 21 condition, if kept, as a separate Ghent record or a limitation here).",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE lk-5f1676d3-256b-46be-a49b-90427d0fef67 states the same contractor obligation (yellow-on-black panel with the name and telephone number of the person responsible for the signalling beyond the works, arts. 3.1.4/3.2.4 and 4.1.4/4.2.4 of the ministerial decree of 7 May 1999, same distances and letter heights); this record covers it as a subset for all categories, and lk-5f1676d3 even gives category 3 only as 'at most 30 m', omitting the 50 m of art. 4.1.4 b) for strongly hindering works.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted that two ACTIVE records stated the same rule; verified in the Gazette (art. 4.1.4 b), passage p-23aa6f252b711503fac6d435) and the Justel consolidation (arts. 3.1.4, 3.2.4, 4.1.4, 4.2.4). The proposed direction (mark lk-5f1676d3-256b-46be-a49b-90427d0fef67 MERGED into this record) needs an edit of that unassigned ACTIVE record, which is outside this claim. Instead this record is narrowed to what lk-5f1676d3 does not hold: the category 2 quantity (50-100 m, 0.12 m) and the hardly hindering category 3 quantity (at most 30 m) with their evidence e5, e6 and e9 were removed and a limitation points to lk-5f1676d3; categories 1, 4 and 5 and the 50 m of art. 4.1.4 b) for strongly hindering category 3 works, which lk-5f1676d3 omits, stay here. The defect of lk-5f1676d3 (category 3 only 'at most 30 m'; jurisdiction BE-VLG although the Justel consolidation notes a repeal only for the Walloon Region) is reported for its own improvement.",
+          "resolutionEvidence": [
+            "p-2fb153a2790d0335b2c51943",
+            "p-23aa6f252b711503fac6d435",
+            "p-f3114b3d29009e609fb30c25",
+            "p-f700156632f75ea2e42c9cdd",
+            "p-395ec86b3b08b527bf0b65e8"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "proposedCorrection": "Keep lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5 (it covers arts. 2 to 6 with both category 3 distances); merge lk-5f1676d3-256b-46be-a49b-90427d0fef67 into it (lifecycle MERGED, successor this record), moving any Ghent-specific context of that record to a limitation or to the Ghent records.",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE lk-5f1676d3-256b-46be-a49b-90427d0fef67 states the same rule of the ministerial decree of 7 May 1999 (contractor places past the works the yellow-on-black board with the signalling responsible's name and telephone number; arts. 3 and 4, distances and letter heights) for categories 2 and 3, which this record already covers together with categories 1, 4 and 5. Two ACTIVE records now state one rule; the other record also gives only 'at most 30 m' for category 3, whereas art. 4.1.4° b) sets at most 50 m for strongly hindering works.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted that two ACTIVE records stated the same rule; verified in the Gazette (art. 4.1.4 b), passage p-23aa6f252b711503fac6d435) and the Justel consolidation (arts. 3.1.4, 3.2.4, 4.1.4, 4.2.4). The proposed direction (mark lk-5f1676d3-256b-46be-a49b-90427d0fef67 MERGED into this record) needs an edit of that unassigned ACTIVE record, which is outside this claim. Instead this record is narrowed to what lk-5f1676d3 does not hold: the category 2 quantity (50-100 m, 0.12 m) and the hardly hindering category 3 quantity (at most 30 m) with their evidence e5, e6 and e9 were removed and a limitation points to lk-5f1676d3; categories 1, 4 and 5 and the 50 m of art. 4.1.4 b) for strongly hindering category 3 works, which lk-5f1676d3 omits, stay here. The defect of lk-5f1676d3 (category 3 only 'at most 30 m'; jurisdiction BE-VLG although the Justel consolidation notes a repeal only for the Walloon Region) is reported for its own improvement.",
+          "resolutionEvidence": [
+            "p-2fb153a2790d0335b2c51943",
+            "p-23aa6f252b711503fac6d435",
+            "p-f3114b3d29009e609fb30c25",
+            "p-f700156632f75ea2e42c9cdd",
+            "p-395ec86b3b08b527bf0b65e8"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "proposedCorrection": "Drop the removal clause from the title and conditions and point to lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891 in a limitation.",
+          "explanation": "[Opus claude-w25-rev-a f2] The removal duty of art. 1.5.1 (panels removed once the works are finished) is a separately amendable rule already held in ACTIVE lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891; repeating it here and in the title creates an overlap.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 1.5.1 (removal of the signs, the signalling material and the name/telephone panels as soon as the works end, with reference to art. 78.1.2 of the Road Code) is a separate obligation with its own trigger, and ACTIVE lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891 already states it from the same article. The removal clause was dropped from the title, conditions[3] and evidence e22 removed, and a limitation points to lk-c14d8b30.",
+          "resolutionEvidence": [
+            "p-e4a64397e1703f69fb0c56e1",
+            "p-74e9eca71d87a283a22c3ade"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "proposedCorrection": "Remove 'the panel is removed once the works are finished' from the title and drop conditions[3] and evidence e22; add a limitation pointing to lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891 for removal.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f2] The removal duty of art. 1.5.1 (signs, signalling material and the name/telephone panels are removed as soon as the works end) is a separate obligation with its own trigger (end of works) and its own cross-reference to art. 78.1.2 of the Road Code, and it is already stated by ACTIVE lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891 (art. 1.5). Adding it here, in the title and conditions, makes this record compound and duplicates that record.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 1.5.1 (removal of the signs, the signalling material and the name/telephone panels as soon as the works end, with reference to art. 78.1.2 of the Road Code) is a separate obligation with its own trigger, and ACTIVE lk-c14d8b30-381e-47d6-9d09-a06f6dbc7891 already states it from the same article. The removal clause was dropped from the title, conditions[3] and evidence e22 removed, and a limitation points to lk-c14d8b30.",
+          "resolutionEvidence": [
+            "p-e4a64397e1703f69fb0c56e1",
+            "p-74e9eca71d87a283a22c3ade"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "proposedCorrection": "Add art. 5.3 to the no-panel cases.",
+          "explanation": "[Opus claude-w25-rev-a f3] Art. 5.3 (category 4 works on verges that pedestrians must use for want of a pavement: delimitation, lighting and a 1.00 m corridor) also provides no panel, but is not listed with arts. 5.2.2 and 7 as a no-panel case.",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.3 (Gazette p. 17819; Justel art. 5.3.1 and 5.3.2) prescribes for works on verges that pedestrians must use for want of a pavement only delimitation, lighting and a pedestrian corridor of at least 1.00 m, with no panel; it was added to the no-panel exception with quotations e33 and e34. The art. 12 transitional rule is historical and was not added, as reviewer b noted.",
+          "resolutionEvidence": [
+            "p-b5181ad4f03523b5b29a6329"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "proposedCorrection": "Add art. 5.3 to the list of category 4 cases without the panel.",
+          "explanation": "[Opus claude-w25-rev-b f3] Art. 5.3 (category 4 works on verges that pedestrians must use for lack of a pavement: delimitation, lighting, 1.00 m corridor) also provides no panel, but is not listed with arts. 5.2.2 and 7 among the no-panel cases. The transitional rule of art. 12 (permits issued before entry into force could use the 1977 signalling, except category 1) is historical and need not be added.",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.3 (Gazette p. 17819; Justel art. 5.3.1 and 5.3.2) prescribes for works on verges that pedestrians must use for want of a pavement only delimitation, lighting and a pedestrian corridor of at least 1.00 m, with no panel; it was added to the no-panel exception with quotations e33 and e34. The art. 12 transitional rule is historical and was not added, as reviewer b noted.",
+          "resolutionEvidence": [
+            "p-b5181ad4f03523b5b29a6329"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b74f3016156e42ccc442db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6c26dea559ef1f11c046861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60f4bf01e0b014bb43515700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd8f4a98f237b4cfc1906c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8920ea556138f9cdc68bea61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bb67c271bc860135daf8eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb153a2790d0335b2c51943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3114b3d29009e609fb30c25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a64397e1703f69fb0c56e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f700156632f75ea2e42c9cdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395ec86b3b08b527bf0b65e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings, not extracted as text): not read.",
+        "Any Flemish or Brussels act replacing the 1999 decree after 1 June 2027: not archived; stays unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-24: narrowed to the panel rules not held in lk-5f1676d3 (categories 1, 4, 5 and the 50 m of art. 4.1.4 b)); art. 1.5.1 removal left to lk-c14d8b30; art. 5.3 added to the no-panel cases."
+    },
+    {
+      "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+      "inputSha256": "967b016e2ecbc8fd855fcdfe94672dacd2b7faa3ba26a1d8af5b66588825d0ba",
+      "outputSha256": "2f32b09873e5b0abb30a83a8b6242bb53fa11f4edd579b84077810fac4d69528",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "proposedCorrection": "Move the enabling power to a limitation or note; leave conditions empty.",
+          "explanation": "[Opus claude-w25-rev-b f1] The second paragraph of art. 13 § 1 is an enabling power of the Flemish Government, not a condition of the registration duty.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The second paragraph of art. 13 § 1 ('De Vlaamse Regering kan nadere regels vaststellen voor de registratieplicht en de opmaak van het register, vermeld in het eerste lid.') empowers the Flemish Government and is no condition of the duty. It was removed from the conditions and the title, its quotation e2 dropped, and a limitation now describes the enabling power; the registration duty of the first paragraph is unchanged.",
+          "resolutionEvidence": [
+            "p-6e0b408765cfe8e106438e83"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e0b408765cfe8e106438e83",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-24: enabling power of art. 13 § 1, second paragraph, moved from the conditions and the title to a limitation."
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-726a5b37b0aa4e07a6a435a3, fence 1498 (scope improvement:lp-75356b78c49b4a3f5fc909f3), routed by improvement.plan fr-6862c55b-4210-4c38-ba07-dba033b11b56. Findings handled: the published Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (no unpublished results); all findings resolved, none dismissed. MERGE disposition on lk-00efb3a4: the reviewers proposed merging unassigned ACTIVE lk-5f1676d3-256b-46be-a49b-90427d0fef67 into it; that record is outside this claim and was not edited, so lk-00efb3a4 was narrowed to the rules lk-5f1676d3 does not hold. Reported for lk-5f1676d3: its category 3 quantity gives only at most 30 m (art. 4.2.4 b)) and omits the 50 m of art. 4.1.4 b) for strongly hindering works, and its jurisdiction is BE-VLG although the Justel consolidation notes a repeal only for the Walloon Region. No split; no records added."
+}
