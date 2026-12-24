@@ -7,7 +7,7 @@ import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { CompanyPapers } from './company-papers';
 import { DamageFiles } from './damage-files';
-import { OfficeReminder } from './office-reminder';
+import { OfficeDue } from './office-due';
 import { OfficeYear } from './office-year';
 import { Tools } from './tools';
 import { VehicleLoads } from './vehicle-loads';
@@ -346,7 +346,7 @@ describe('office pages', () => {
   });
 
   it('reminds on the Overview with counts, and stays away when nothing is due', async () => {
-    const some = await render(OfficeReminder, {
+    const some = await render(OfficeDue, {
       '/office-due': { papers: 2, tasks: 0, tools: 1, damage: 0 },
     });
     expect([...some.root.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
@@ -354,7 +354,7 @@ describe('office pages', () => {
       '/tools',
     ]);
     TestBed.resetTestingModule();
-    const none = await render(OfficeReminder, {
+    const none = await render(OfficeDue, {
       '/office-due': { papers: 0, tasks: 0, tools: 0, damage: 0 },
     });
     expect(none.root.textContent.trim()).toBe('');

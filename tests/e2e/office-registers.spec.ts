@@ -27,7 +27,7 @@ test('company papers, the office year and the reminder on the Overview', async (
   await expectNoAxeViolations(page);
 
   await page.goto('/');
-  await expect(page.locator('[data-office-reminder]')).toContainText(
+  await expect(page.locator('[data-office-due]')).toContainText(
     'Company papers that end or need notice: 1',
   );
   await page.goto('/company-papers');

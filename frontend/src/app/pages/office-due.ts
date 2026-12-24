@@ -16,12 +16,12 @@ type Counts = Readonly<Record<(typeof LINES)[number]['kind'], number>>;
  * 0137), on the Overview for administrators. Counts only; a failure leaves them out.
  */
 @Component({
-  selector: 'flie-office-reminder',
+  selector: 'flie-office-due',
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (lines().length > 0) {
-      <div class="notice" role="status" data-office-reminder>
+      <div class="notice" role="status" data-office-due>
         <p>{{ i18n.t('office.reminder') }}</p>
         <ul>
           @for (line of lines(); track line.kind) {
@@ -34,7 +34,7 @@ type Counts = Readonly<Record<(typeof LINES)[number]['kind'], number>>;
     }
   `,
 })
-export class OfficeReminder implements OnInit {
+export class OfficeDue implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   protected readonly lines = signal<
