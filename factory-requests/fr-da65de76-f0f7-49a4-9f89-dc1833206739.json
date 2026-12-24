@@ -1,0 +1,816 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-da65de76-f0f7-49a4-9f89-dc1833206739",
+  "sessionId": "claude-w25-rev-a",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1563,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-223124e6db20dd24702922c7",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-a"
+      },
+      "baseCommit": "025ad299b6203a19c0db83e39851e8e05743697e",
+      "startedAt": "2026-12-24T07:00:23Z",
+      "completedAt": "2026-12-24T07:10:43Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+          "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+        },
+        {
+          "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+          "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+        },
+        {
+          "sourceId": "brussels-air-climate-energy-code-2013",
+          "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+        },
+        {
+          "sourceId": "brussels-air-climate-energy-code-2013-fr",
+          "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+        }
+      ],
+      "assigned": [
+        "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+        "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+        "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+        "lk-4417537f-e4be-4711-af21-026b962bd593",
+        "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+        "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-027670f8-8353-4067-81e2-4f9016623cfd",
+          "inputSha256": "8a8741af4472baab4d6b26bb00ba109c6d6d728054a8f79a310822b0a831dcd3",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "Limitation 2 says that whether the imp\u00e9trant is the contractor, its client or both on a given site 'is not settled here'. Ordinance art. 2, 6\u00b0 (p-b51de4c08855bebdeffe11ad) defines the verzoeker as every person who intends to carry out, carries out or has carried out the site or for whose account it is carried out, and art. 55 makes all verzoekers of one site jointly liable, so both the executing contractor and the client are verzoeker; the twin records lk-4417537f and lk-02ce0e79 state this. The hedge understates the text but the actor field itself is not wrong.",
+              "proposedCorrection": "Replace the hedge with: under art. 2, 6\u00b0 both the contractor that carries out the site and the person for whose account it is carried out are verzoeker, and art. 55 makes them jointly liable.",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-657425483305795fa8dcb986",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3545b53a685f09a3a77e9b16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0cffdbec3f23f698ee8e3028",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0feb4e2c164e7e1facb1785",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb3c02aa292529715ed5aeb0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b4b4352cffcf2d6be29d10a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b51de4c08855bebdeffe11ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5d800fe704f720602f9ff44a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63bd9d1523fbc46c063470d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cdc55ee8012da0243efcc159",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd8a89de1a2e778e114add9f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a510a8eda572446286a27ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b16f69443a65b86f904b37fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-49bf503d2da41f35070c11a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5ddd191bd54c475d2df97c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a96fc111150d2f862d311cd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9731d3d25c302b95cf23506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ebb616b0a1c3e50665abd2d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff84e32696285717241b7bb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5808ddedaacb651a390e9227",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c80d4272e852ed84996a179e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa610eddad0f5acf8bb009b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-266d91ea2e1f6065dfa7cced",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "French text of the ordinance of 3 May 2018: not archived (only the Dutch Justel text was read).",
+            "Annex 1 (road classes) and annex 5 of the decree of 4 April 2019: images in the Gazette PDF, not read.",
+            "Any amendment or commencement act after the archived Justel copies of the ordinance and decree: not archived; the implementing-decree lists were read as secondary navigation only."
+          ],
+          "attestation": {
+            "propositionSha256": "8a8741af4472baab4d6b26bb00ba109c6d6d728054a8f79a310822b0a831dcd3",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that carries out or commissions works on the Brussels public road is a verzoeker under ordinance art. 2, 6\u00b0 and bound by these Book III site rules.",
+            "blind": true
+          },
+          "notes": "Art. 39, \u00a7 2 (tunnel 0:00-6:00; tram lines min. 7 h 30 within 22-6 or 7-19, 6/22 extension) and \u00a7 3 derogation match the archived French Justel text and the bilingual Gazette text; in force 1 October 2019 (art. 49, \u00a7 2); art. 53 scope stated as a reading; art. 54 coordination caveat correct; no ACTIVE duplicate found (\u00a7\u00a7 1 and 4 are in separate records)."
+        },
+        {
+          "propositionId": "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2",
+          "inputSha256": "626ce772af4c949af907bd6cbbebe268398f677010af1248e51dff218c337d4c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "Limitation 2 says that whether the imp\u00e9trant is the contractor, its client or both on a given site 'is not settled here'. Ordinance art. 2, 6\u00b0 (p-b51de4c08855bebdeffe11ad) defines the verzoeker as every person who intends to carry out, carries out or has carried out the site or for whose account it is carried out, and art. 55 makes all verzoekers of one site jointly liable, so both the executing contractor and the client are verzoeker; the twin records lk-4417537f and lk-02ce0e79 state this. The hedge understates the text but the actor field itself is not wrong.",
+              "proposedCorrection": "Replace the hedge with: under art. 2, 6\u00b0 both the contractor that carries out the site and the person for whose account it is carried out are verzoeker, and art. 55 makes them jointly liable.",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-657425483305795fa8dcb986",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3545b53a685f09a3a77e9b16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0cffdbec3f23f698ee8e3028",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0feb4e2c164e7e1facb1785",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb3c02aa292529715ed5aeb0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b4b4352cffcf2d6be29d10a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b51de4c08855bebdeffe11ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5d800fe704f720602f9ff44a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63bd9d1523fbc46c063470d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cdc55ee8012da0243efcc159",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd8a89de1a2e778e114add9f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a510a8eda572446286a27ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b16f69443a65b86f904b37fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-49bf503d2da41f35070c11a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5ddd191bd54c475d2df97c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a96fc111150d2f862d311cd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9731d3d25c302b95cf23506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ebb616b0a1c3e50665abd2d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff84e32696285717241b7bb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5808ddedaacb651a390e9227",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c80d4272e852ed84996a179e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa610eddad0f5acf8bb009b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-266d91ea2e1f6065dfa7cced",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "French text of the ordinance of 3 May 2018: not archived (only the Dutch Justel text was read).",
+            "Annex 1 (road classes) and annex 5 of the decree of 4 April 2019: images in the Gazette PDF, not read.",
+            "Any amendment or commencement act after the archived Justel copies of the ordinance and decree: not archived; the implementing-decree lists were read as secondary navigation only."
+          ],
+          "attestation": {
+            "propositionSha256": "626ce772af4c949af907bd6cbbebe268398f677010af1248e51dff218c337d4c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that carries out or commissions works on the Brussels public road is a verzoeker under ordinance art. 2, 6\u00b0 and bound by these Book III site rules.",
+            "blind": true
+          },
+          "notes": "Art. 39, \u00a7 4 (pile and sheet-pile driving, debris crushing, jackhammers: 9-18 Sunday, 7-18 other days; except urgency or express wider authorisation within \u00a7\u00a7 1-3) matches the French and Dutch texts; reading of the mayor's art. 64, \u00a7 3 exception is flagged as a reading; no ACTIVE duplicate."
+        },
+        {
+          "propositionId": "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0",
+          "inputSha256": "7ccf8942fc0bf9f2ef390f83e3871e524acbf897cf72a3f86a02058b6de47729",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "Limitation 2 says that whether the imp\u00e9trant is the contractor, its client or both on a given site 'is not settled here'. Ordinance art. 2, 6\u00b0 (p-b51de4c08855bebdeffe11ad) defines the verzoeker as every person who intends to carry out, carries out or has carried out the site or for whose account it is carried out, and art. 55 makes all verzoekers of one site jointly liable, so both the executing contractor and the client are verzoeker; the twin records lk-4417537f and lk-02ce0e79 state this. The hedge understates the text but the actor field itself is not wrong.",
+              "proposedCorrection": "Replace the hedge with: under art. 2, 6\u00b0 both the contractor that carries out the site and the person for whose account it is carried out are verzoeker, and art. 55 makes them jointly liable.",
+              "rootCause": "MISREAD_TEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-657425483305795fa8dcb986",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3545b53a685f09a3a77e9b16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0cffdbec3f23f698ee8e3028",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0feb4e2c164e7e1facb1785",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb3c02aa292529715ed5aeb0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b4b4352cffcf2d6be29d10a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b51de4c08855bebdeffe11ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5d800fe704f720602f9ff44a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63bd9d1523fbc46c063470d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cdc55ee8012da0243efcc159",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd8a89de1a2e778e114add9f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a510a8eda572446286a27ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b16f69443a65b86f904b37fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-49bf503d2da41f35070c11a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5ddd191bd54c475d2df97c3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a96fc111150d2f862d311cd0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9731d3d25c302b95cf23506",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ebb616b0a1c3e50665abd2d9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2ff84e32696285717241b7bb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5808ddedaacb651a390e9227",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c80d4272e852ed84996a179e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa610eddad0f5acf8bb009b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-266d91ea2e1f6065dfa7cced",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2e84ba9eb92ad5172f43d09f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d5c034c47412483c9ad0af1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-693bace06edd06251c7763d4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "French text of the ordinance of 3 May 2018: not archived (only the Dutch Justel text was read).",
+            "Annex 1 (road classes) and annex 5 of the decree of 4 April 2019: images in the Gazette PDF, not read.",
+            "Any amendment or commencement act after the archived Justel copies of the ordinance and decree: not archived; the implementing-decree lists were read as secondary navigation only."
+          ],
+          "attestation": {
+            "propositionSha256": "7ccf8942fc0bf9f2ef390f83e3871e524acbf897cf72a3f86a02058b6de47729",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that carries out or commissions works on the Brussels public road is a verzoeker under ordinance art. 2, 6\u00b0 and bound by these Book III site rules.",
+            "blind": true
+          },
+          "notes": "Art. 39, \u00a7 1 (6-22 continuous for level 1/2 and programmed A0-A2 / A3 hyper-coordination sites; otherwise min. 7 h 30 within 7-19 institutional or 6-22 non-institutional) and the deferred commencement of \u00a7 1, 1\u00b0 and 2\u00b0, a) to 1 December 2020 match the archived texts; art. 85 levels quoted correctly; decree art. 3 reading stated as a reading; no ACTIVE duplicate."
+        },
+        {
+          "propositionId": "lk-02ce0e79-b046-4161-92a9-0fbdd36813fc",
+          "inputSha256": "85a215747d07e8d2f2e080f117e22317d90eef4170a7167cecf17cfd341034dc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "Which worksites 'require programming' also depends on art. 14 of the decree of 4 April 2019 (p-693bace06edd06251c7763d4), which exempts from programming worksites not subject to coordination, small worksites between two crossroads (300 m2 on A0 roads, 2,500 m2 on other roads) executed in at most 30 working days, and mobile worksites; for those, the ten-day and forty-working-day deadlines do not apply and the three-working-day permit deadline does. Conditions[1] cites only ordinance art. 22.",
+              "proposedCorrection": "Add to conditions[1] that decree art. 14 exempts those worksites from programming, so that the art. 57 permit deadline (three working days) applies to them.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The art. 81, \u00a7 3 amounts (100 to 12,500 euro) are indexed under art. 44 of the decree of 4 April 2019 (p-5a2a07d7d8478d7442d84e68) and doubled or tripled for repeat offences within a year (art. 81, \u00a7 7, p-824536317db737657474fcad); the limitation gives the bare range.",
+              "proposedCorrection": "Add that the amounts are indexed under decree art. 44 and raised for repeat offences under art. 81, \u00a7 7.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b51de4c08855bebdeffe11ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5d800fe704f720602f9ff44a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-63bd9d1523fbc46c063470d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0cffdbec3f23f698ee8e3028",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0feb4e2c164e7e1facb1785",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb3c02aa292529715ed5aeb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-22678cf9c041b49c760bdd54",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-021edcfc3de4b0053de8b77e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bf1e836742e6b8e9d9425bc1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-48c52cb02a0ad50d49ef815a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d5c034c47412483c9ad0af1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cef10f737ad79ff95ee7ab64",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4badd7aecc225654b2b96b1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-30d06b2470ce2a867278862b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3545b53a685f09a3a77e9b16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-164e0e36f17cf03645e38fc8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c9be9591df91abc1fd930a2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8e30988cd35e99dc0de78b63",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-baf1bb067ede9ae91a286b66",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-85751883cfbf07f6cb100a2b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b774b981fd1356c7cd9919fe",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-040749da36fb7d940c0050d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-693bace06edd06251c7763d4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e0c237156d1c4842af08d0c8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-824536317db737657474fcad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a2a07d7d8478d7442d84e68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa610eddad0f5acf8bb009b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-266d91ea2e1f6065dfa7cced",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "French text of the ordinance of 3 May 2018: not archived (only the Dutch Justel text was read).",
+            "Annex 1 (road classes) and annex 5 of the decree of 4 April 2019: images in the Gazette PDF, not read.",
+            "Any amendment or commencement act after the archived Justel copies of the ordinance and decree: not archived; the implementing-decree lists were read as secondary navigation only."
+          ],
+          "attestation": {
+            "propositionSha256": "85a215747d07e8d2f2e080f117e22317d90eef4170a7167cecf17cfd341034dc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that carries out or commissions works on the Brussels public road is a verzoeker under ordinance art. 2, 6\u00b0 and bound by these Book III site rules.",
+            "blind": true
+          },
+          "notes": "Art. 57 content items, four deadlines, forty-working-day notice and its carve-out match the archived Dutch text; the art. 4 counting question is correctly left UNKNOWN; art. 53 reading supported by the contrast with art. 59, second paragraph; decree arts. 27-28 correctly stated; no ACTIVE duplicate."
+        },
+        {
+          "propositionId": "lk-4417537f-e4be-4711-af21-026b962bd593",
+          "inputSha256": "c61293a026d55d567af213306f24b4941bb4a87d8df97a4281449be6c44bfc53",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "explanation": "The art. 81, \u00a7 2 amounts (100 to 18,750 euro) are indexed under art. 44 of the decree of 4 April 2019 (p-5a2a07d7d8478d7442d84e68) and raised for repeat offences under art. 81, \u00a7 7 (p-824536317db737657474fcad); the limitation gives the bare range.",
+              "proposedCorrection": "Add that the amounts are indexed under decree art. 44 and raised for repeat offences under art. 81, \u00a7 7.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4b4b4352cffcf2d6be29d10a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b51de4c08855bebdeffe11ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0cffdbec3f23f698ee8e3028",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0feb4e2c164e7e1facb1785",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cb3c02aa292529715ed5aeb0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3545b53a685f09a3a77e9b16",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-657425483305795fa8dcb986",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0c237156d1c4842af08d0c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-824536317db737657474fcad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a2a07d7d8478d7442d84e68",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b16f69443a65b86f904b37fa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-49bf503d2da41f35070c11a9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4badd7aecc225654b2b96b1e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd8a89de1a2e778e114add9f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a510a8eda572446286a27ed",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cdc55ee8012da0243efcc159",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa610eddad0f5acf8bb009b6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-266d91ea2e1f6065dfa7cced",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0": "7ccf8942fc0bf9f2ef390f83e3871e524acbf897cf72a3f86a02058b6de47729",
+            "lk-027670f8-8353-4067-81e2-4f9016623cfd": "8a8741af4472baab4d6b26bb00ba109c6d6d728054a8f79a310822b0a831dcd3",
+            "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2": "626ce772af4c949af907bd6cbbebe268398f677010af1248e51dff218c337d4c"
+          },
+          "unreadSources": [
+            "French text of the ordinance of 3 May 2018: not archived (only the Dutch Justel text was read).",
+            "Annex 1 (road classes) and annex 5 of the decree of 4 April 2019: images in the Gazette PDF, not read.",
+            "Any amendment or commencement act after the archived Justel copies of the ordinance and decree: not archived; the implementing-decree lists were read as secondary navigation only."
+          ],
+          "attestation": {
+            "propositionSha256": "c61293a026d55d567af213306f24b4941bb4a87d8df97a4281449be6c44bfc53",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that carries out or commissions works on the Brussels public road is a verzoeker under ordinance art. 2, 6\u00b0 and bound by these Book III site rules.",
+            "blind": false
+          },
+          "notes": "Listed in knownReviewExposure, so attested non-blind; the law was verified independently. Art. 64, \u00a7 1 duty, justification on request and Government exemption power match the Dutch text; no exemption found in the decree; 'op alle werven' versus art. 53 correctly left open; DEPENDS_ON targets reviewed in this package at the bound digests."
+        },
+        {
+          "propositionId": "lk-a6449655-17d4-4c76-9724-d23dda17df94",
+          "inputSha256": "25ea6f0b3a912013eaaab78c77508964d75b2bf95e162ba2da045090ce7a0349",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "explanation": "Art. 2.6.6, e) of the Code (p-7aaa73ba367d79bfd9562935, inserted by ORD 2015-12-18/51 from 23 January 2016) makes an enterprise subject to art. 2.5.7, \u00a7 1 that does not comply punishable with the penalty of art. 31, \u00a7 1 of the Brussels environmental inspection code; the record does not mention the sanction. The penalty amount was not checked here.",
+              "proposedCorrection": "Add a limitation naming art. 2.6.6, e) as the sanction provision (penalty under art. 31, \u00a7 1 of the environmental inspection code, not stated here).",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-18c42f0ca0528422d5005130",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-23d30ae2ca6dc6084c8739d3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6d6ae1fdcf9f148cff21d883",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-008d2d314f2a415b4a60c865",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7aaa73ba367d79bfd9562935",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Amendments of the CoBrACE after the 28 March 2025 consolidation and any Brussels transposition of Directive (EU) 2023/1791: not archived.",
+            "CoBrACE title 5, chapter 1 (recognition of auditors) and the Brussels environmental inspection code art. 31, \u00a7 1 (penalty level): not read."
+          ],
+          "attestation": {
+            "propositionSha256": "25ea6f0b3a912013eaaab78c77508964d75b2bf95e162ba2da045090ce7a0349",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction company that is a large enterprise (250 persons, or more than EUR 50 million turnover and EUR 43 million balance sheet) carries on an economic activity and falls under art. 2.5.7 in Brussels.",
+            "blind": true
+          },
+          "notes": "Art. 2.5.7 duty, definition, deadlines, exemptions and Justel notes match the Dutch and French texts consolidated to 28 March 2025; applicationUntil UNKNOWN is justified; no ACTIVE duplicate found."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 12.7,
+          "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 6.1,
+          "detail": "run by the remote factory executor at 025ad299b6203a19c0db83e39851e8e05743697e"
+        }
+      ],
+      "notes": "Blind final review of six changed revisions against the archived Justel texts of the Brussels road-works ordinance (Dutch recopy) and decree of 4 April 2019 (French, with the bilingual Gazette text) and the CoBrACE (Dutch and French). No MAJOR or CRITICAL finding."
+    }
+  },
+  "baseCommit": "a95a266ebeb95016a4f9130b57e66e77037aa56d",
+  "createdAt": "2026-12-24T07:10:43Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
