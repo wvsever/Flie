@@ -35,6 +35,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "wordt het vakantiegeld aan de werknemer via overschrijving uitbetaald."
+    },
+    {
+      "id": "e4",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-2c9931ca088087dbd3792716",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste lid kan op aanvraag van de werknemer, ingediend met een gewone brief, de betaling ook gebeuren per circulaire cheque of door middel van elk ander internationaal betaalmiddel."
+    },
+    {
+      "id": "e5",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-2c9931ca088087dbd3792716",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De eventuele uitgiftekosten zijn ten laste van de werknemer."
     }
   ],
   "actor": {
@@ -42,11 +62,16 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Holiday pay is paid to the manual worker when the holiday (or the main holiday, if split) is taken, by bank transfer; the employer notifies the holiday fund of the holiday or main holiday date.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Holiday pay is paid to the manual worker when the holiday (or the main holiday, if split) is taken, by bank transfer unless the worker has asked for another means of payment (see the exceptions); the employer notifies the holiday fund of the holiday or main holiday date.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "At the worker's request, made by ordinary letter, holiday pay can also be paid by circular cheque or any other international means of payment; any issuing costs are borne by the worker (art. 23, § 3).",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
   "timing": [
     {
       "text": "Payment at the earliest on 2 May of the holiday year.",
@@ -71,14 +96,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-annual-holidays"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "5f7cee8719fd27a09acfa008e7cc564b3c966c93087f81e57764d57fa817e6fd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 23 of the royal decree of 30 March 1967 was read in full with art. 22; a manual worker's holiday pay is paid when the holiday is taken, not before 2 May, and the employer tells the holiday fund the date at least six weeks before, which applies to employers of manual workers. Not legal advice."
-  }
+  "review": null
 }
