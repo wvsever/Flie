@@ -39,7 +39,10 @@ test('an administrator records the clauses of a contract and opens the cost of t
   await block
     .getByRole('button', { name: `Record clauses of the contract with Roofing ${tag}` })
     .click();
-  for (const box of await block.getByRole('checkbox').all()) await box.check();
+  // all() does not wait: before the form is on screen it finds no box, and Save records nothing.
+  const boxes = block.getByRole('checkbox');
+  await expect(boxes).toHaveCount(4);
+  for (const box of await boxes.all()) await box.check();
   await expectNoAxeViolations(page);
   await block.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(block).toContainText('all four clauses recorded');
