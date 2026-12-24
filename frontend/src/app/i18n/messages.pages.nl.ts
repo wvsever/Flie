@@ -10085,7 +10085,7 @@ export const pagesNl: PageMessages = {
   'choices.officeMail.off': 'Nee: het Overzicht toont ze',
   'choices.officeMail.on': 'Ja: hoogstens één mail per week',
   'choices.officeMail.what':
-    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
+    'Hoeveel bedrijfspapieren, jaarlijkse taken, gereedschap en schadedossiers na te kijken zijn, en hoeveel dossierdocumenten, keuringen van arbeidsmiddelen en erkenningen binnenkort aflopen of voorbij zijn. Ook afvalafvoeren zonder ontvangstbewijs, privacyvragen en incidenten om te beantwoorden, of instellingen wijzigden sinds het ontwerp van de privacypapieren, en verstreken termijnen voor een onderaannemer of leverancier. Alleen aantallen, geen namen. De mail gaat naar de mailbox van het bedrijf, en alleen als deze installatie mails kan sturen.',
   'choices.officeMail.law': 'Geen wet vraagt deze mail. De dagen zijn die van het kantoor.',
   'choices.officeMail.link': 'Bedrijfspapieren openen',
   'officeRecords.save': 'Bewaren',
@@ -11510,6 +11510,26 @@ export const pagesNl: PageMessages = {
   'facilities.doc.signSub': 'Datum, naam en handtekening voor de onderaannemer:',
   'ready.code.first-aid-open':
     '{site}: wie geeft hier eerste hulp? Niemand van de geplande mensen heeft een attest eerste hulp dat nog geldig is of, zonder einddatum, van het voorbije jaar is (bijscholing is in principe elk jaar nodig: Codex welzijn op het werk, art. I.5-9). Doet een ander bedrijf het, noteer dat op de pagina over toiletten, refter en eerste hulp.',
+  'ready.code.operator-before-placing':
+    '{devices} op {site}: jij en de klant moeten de netbeheerder samen inlichten vóór de plaatsing (technisch reglement elektriciteit van Brussel, art. 3.25, § 7, en art. 3.71, § 3). Er is geen dag genoteerd. Vul bij de geplaatste toestellen ‘Verstuurd op’ in zodra het gebeurd is.',
+  'ready.code.operator-before-service':
+    '{devices} op {site}: licht samen met de klant de netbeheerder in vóór de indienststelling. Het Brusselse reglement noemt ook dertig dagen erna (art. 2.5); de netbeheerder kan zeggen wat geldt. Er is geen dag genoteerd. Vul bij de geplaatste toestellen ‘Verstuurd op’ in zodra het gebeurd is.',
+  'ready.code.operator-region-unknown':
+    '{devices} op {site}: het gewest van de werf is niet genoteerd, dus Flie weet niet of de netbeheerder vooraf ingelicht moet worden.',
+  'ready.openDevices': 'Open de geplaatste toestellen',
+  'officeReminder.incident': 'Datalek: beslis tegen {at} of je de autoriteit inlicht',
+  'officeReminder.incidentPassed':
+    'Datalek: het moment om de autoriteit in te lichten was {at}, en er is geen beslissing genoteerd',
+  'officeReminder.request': 'Privacyvraag: antwoord ten laatste op {day}',
+  'officeReminder.requestPassed': 'Privacyvraag: de laatste dag om te antwoorden was {day}',
+  'officeReminder.privacyPapers': 'Instellingen gewijzigd sinds je ontwerp van de privacypapieren',
+  'officeReminder.term':
+    '{count} termijnen die je een onderaannemer of leverancier gaf, zijn verstreken',
+  'officeReminder.term.one': '1 termijn die je een onderaannemer of leverancier gaf, is verstreken',
+  'officeReminder.receipts': '{site}: {count} afvalafvoeren zonder geregistreerd ontvangstbewijs',
+  'officeReminder.receipts.one': '{site}: 1 afvalafvoer zonder geregistreerd ontvangstbewijs',
+  'officeReminder.receiptsMore':
+    'Afvalafvoeren zonder geregistreerd ontvangstbewijs op andere werven: {count}',
   'officeReminder.pumping':
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':

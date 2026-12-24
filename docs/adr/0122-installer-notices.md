@@ -23,7 +23,7 @@ In Flanders an installer tells the network operator every month which solar pane
 
 A device is not linked to a customer account, so an administrator removes it by hand when a customer asks for erasure.
 
-Not built: lists for Brussels and Wallonia, a note on the ready-to-start check, and advice on when an oil boiler may still be placed.
+The ready-to-start check notes the network operator for Brussels ([ADR 0171](0171-open-paperwork-reminders.md)). Not built: lists for Brussels and Wallonia, and advice on when an oil boiler may still be placed.
 
 Unknown: whether Fluvius accepts the file as it is, which only a real upload shows; whether VEKA takes a file; whether the new Walloon technical regulation applies; and how long the facts should be kept. The Dutch and French texts need a native speaker's review.
 

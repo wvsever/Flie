@@ -1,7 +1,8 @@
 /**
  * The weekly e-mail about the office's own dates (BC67, ADR 0137), in the company's language: how
  * many papers, yearly tasks, tools, damage files, dossier documents, equipment inspections,
- * recognitions and letters on public works ask for a look, and where to find them. Counts
+ * recognitions and letters on public works ask for a look, which paperwork is still open (ADR
+ * 0171), and where to find them. Counts
  * only: never the name of a paper, a site or a person. Pure functions, no I/O.
  */
 import type { MailLanguage } from './signature-mail';
@@ -19,6 +20,14 @@ export interface OfficeCounts {
   readonly recognitions: number;
   /** Letters still to send about something that happened on a public works contract. */
   readonly publicLetters: number;
+  /** Waste removals without a receipt recorded (BC52). */
+  readonly receipts: number;
+  /** Privacy requests to finish and data incidents to decide about (BC63). */
+  readonly privacyLog: number;
+  /** 1 when a setting changed since the draft privacy papers (BC63). */
+  readonly privacyPapers: number;
+  /** Terms given to a subcontractor or supplier that passed (BC86). */
+  readonly terms: number;
 }
 
 const KINDS = [
@@ -30,6 +39,10 @@ const KINDS = [
   'inspections',
   'recognitions',
   'publicLetters',
+  'receipts',
+  'privacyLog',
+  'privacyPapers',
+  'terms',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -41,7 +54,25 @@ export const NOTHING_DUE: OfficeCounts = {
   inspections: 0,
   recognitions: 0,
   publicLetters: 0,
+  receipts: 0,
+  privacyLog: 0,
+  privacyPapers: 0,
+  terms: 0,
 };
+
+/** The open paperwork as the e-mail counts it. */
+export const paperworkCounts = (open: {
+  readonly wasteReceipts: readonly { readonly count: number }[];
+  readonly privacyRequests: readonly unknown[];
+  readonly privacyIncidents: readonly unknown[];
+  readonly privacySettingsChanged: boolean;
+  readonly termsPassed: number;
+}): Pick<OfficeCounts, 'receipts' | 'privacyLog' | 'privacyPapers' | 'terms'> => ({
+  receipts: open.wasteReceipts.reduce((sum, { count }) => sum + count, 0),
+  privacyLog: open.privacyRequests.length + open.privacyIncidents.length,
+  privacyPapers: open.privacySettingsChanged ? 1 : 0,
+  terms: open.termsPassed,
+});
 
 export const officeTotal = (counts: OfficeCounts): number =>
   KINDS.reduce((sum, kind) => sum + counts[kind], 0);
@@ -70,6 +101,10 @@ const WORDS: Readonly<
       inspections: 'Equipment inspections',
       recognitions: 'Recognitions as a contractor',
       publicLetters: 'Letters still to send on public works',
+      receipts: 'Waste removals without a receipt recorded',
+      privacyLog: 'Privacy requests and data incidents to answer',
+      privacyPapers: 'Privacy papers to look at again, because settings changed',
+      terms: 'Terms given to a subcontractor or supplier that have passed',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -86,6 +121,10 @@ const WORDS: Readonly<
       inspections: 'Keuringen van arbeidsmiddelen',
       recognitions: 'Erkenningen als aannemer',
       publicLetters: 'Brieven die nog weg moeten bij overheidsopdrachten',
+      receipts: 'Afvalafvoeren zonder geregistreerd ontvangstbewijs',
+      privacyLog: 'Privacyvragen en datalekken om te beantwoorden',
+      privacyPapers: 'Privacypapieren om opnieuw te bekijken, omdat instellingen wijzigden',
+      terms: 'Verstreken termijnen voor een onderaannemer of leverancier',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -102,6 +141,10 @@ const WORDS: Readonly<
       inspections: 'Contrôles d’équipements',
       recognitions: 'Agréations comme entrepreneur',
       publicLetters: 'Lettres encore à envoyer pour des marchés publics',
+      receipts: 'Évacuations de déchets sans reçu enregistré',
+      privacyLog: 'Demandes et incidents liés aux données à traiter',
+      privacyPapers: 'Documents de confidentialité à revoir, car des paramètres ont changé',
+      terms: 'Délais dépassés donnés à un sous-traitant ou fournisseur',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

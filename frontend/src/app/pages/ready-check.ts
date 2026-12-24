@@ -404,6 +404,16 @@ export class ReadyCheckSection {
             (item.parts ?? []).map((part) => this.i18n.t(`ready.chain.${part}`)),
           ),
         });
+      // BC56, ADR 0122: advice with its source, until the day it was told is recorded.
+      case 'operator-before-placing':
+      case 'operator-before-service':
+      case 'operator-region-unknown':
+        return this.i18n.t(`ready.code.${item.code}`, {
+          site: item.site ?? '',
+          devices: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+            (item.devices ?? []).map((device) => this.i18n.t(`installed.device.${device}`)),
+          ),
+        });
       case 'first-aid-open':
         return this.i18n.t('ready.code.first-aid-open', { site: item.name });
       case 'diisocyanate-training':
@@ -504,6 +514,7 @@ export class ReadyCheckSection {
     if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
       return `/work-orders/${item.id}/asbestos`;
     if (item.code.startsWith('fire-')) return `/work-orders/${item.id}/fire-permission`;
+    if (item.code.startsWith('operator-')) return `/work-orders/${item.id}/installed-devices`;
     if (item.subject === 'order') return `/work-orders/${item.id}/ground-works`;
     // The chain of companies is on the Sites page, under its project.
     if (item.code === 'chain-check') return '/sites';
@@ -516,6 +527,7 @@ export class ReadyCheckSection {
     if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
       return 'ready.openAsbestos';
     if (item.code.startsWith('fire-')) return 'ready.openFire';
+    if (item.code.startsWith('operator-')) return 'ready.openDevices';
     if (item.subject === 'order') return 'ready.openGroundWorks';
     if (item.code === 'chain-check') return 'ready.openChain';
     if (item.quotationId !== undefined) return 'early.open';
