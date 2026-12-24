@@ -1,0 +1,859 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-34c49b1ccd0671af12d163d5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:58:20Z",
+  "completedAt": "2026-12-24T14:05:12Z",
+  "assigned": [
+    "lk-0599a99c-3242-4017-9e2b-65fce119e045",
+    "lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f",
+    "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+    "lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de",
+    "lk-754a5c77-51e7-4028-87d3-5102248bdeaa",
+    "lk-8c199137-4f83-46dc-9cc6-64e5c2247610",
+    "lk-93ea4eb6-8729-4e87-8697-adf1901daa87",
+    "lk-bb53e5e4-c4e0-468d-83a6-d48143ae5505",
+    "lk-e73145bd-8fe0-4d7b-9c44-3a22b20687c2",
+    "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0599a99c-3242-4017-9e2b-65fce119e045",
+      "inputSha256": "6b88bad542d9986de772305ad1735ba1f98f04587dff10a2a74033c4751e06d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The note says, from a non-archived reading of the Codex website, that a decree of 13 November 2026 gave arts. 3 and 30 a new version from 24 December 2026 and that the quoted sentences are unchanged. That amending decree and the new versions are not archived, so whether art. 30, § 1 keeps its wording from 24 December 2026 is unverified; the claim should be stated as UNKNOWN rather than as a fact.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Archive the decree of 13 November 2026 (or the Codex version of art. 30 from 24 December 2026) and re-check § 1; until then state in the note that the continuity of the wording after 23 December 2026 is not verified.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffcb4c20684b0f80da055998",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3afe76ecf447ffae6b41cc0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b1732a9c5966f94c7547bf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 13 November 2026 amending the Materials Decree (new versions of arts. 3 and 30 from 24 December 2026), not archived",
+        "VLAREMA implementing rules on registration and identification of hazardous waste (not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "6b88bad542d9986de772305ad1735ba1f98f04587dff10a2a74033c4751e06d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that produces hazardous waste (for example asbestos-containing or contaminated materials) which is disposed of in Flanders falls under the registration and identification duty of Materials Decree art. 30, § 1.",
+        "blind": true
+      },
+      "notes": "Verified art. 30 §§ 1-5 (version 1422349) and art. 3 § 1, 13° and 26° (version 1548713) in the archived Codex JSON; art. 31 exempts household mixed waste only from art. 30 §§ 2 and 5, not § 1. Only the SPLIT predecessor lk-4792c5ea states the same rule; no active duplicate."
+    },
+    {
+      "propositionId": "lk-49c64236-ae95-4e90-b3ff-e7d1a721b29f",
+      "inputSha256": "893916938d450667645fa55e50a89657938f2593552f67fabeeb8f5b1eed4e6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe0e29b23293dcc16f12a2a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f84fe9513c688118879b18b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0742d1f64debd12f65494ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be79421e793b3cc04e4d659a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cffda78b85437176cf7d1e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the decree of 23 May 2025 and any amendment after the archive date"
+      ],
+      "attestation": {
+        "propositionSha256": "893916938d450667645fa55e50a89657938f2593552f67fabeeb8f5b1eed4e6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Supervisors may sample materials, waste, soil or water at a construction site; the two-part rule and its single-part exceptions determine whether the company receives a counter-sample part.",
+        "blind": true
+      },
+      "notes": "Annex 2, arts. 1-19 read in the consolidated annex (vanaf 2026-04-01); art. 12 § 1 quotations and the three single-part exceptions match; arts. 20-25 of the decree checked for transitional rules; later amending decrees (5 June 2026, 1 October 2026 air quality and industrial emissions) touch art. 2/3, annexes 1, 3 and 5, not annex 2."
+    },
+    {
+      "propositionId": "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+      "inputSha256": "eb2799db941c81590f574f9b5786b563dbc2425a81aeebdf0e87fff41b9450c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says that lk-61c62134 does not cite the amending decree or the 1 versus 15 February 2026 entry-into-force point. In its current digest (3dfe04aa…) lk-61c62134 cites arts. 2 and 3 of the decree of 30 January 2026 (its e14 to e16) and discusses the 15 February 2026 Justel date, and it refers back to this record for the amending act. The statement is stale, though the two records keep different roles (amending act versus fee rule) and are not true duplicates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e13"],
+          "proposedCorrection": "Replace the last sentence of the fourth limitation with a statement that lk-61c62134 cites the commencement for its fee rule and that this record states the amending act itself.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The 15 February 2026 date is attributed only to the Justel header, a database annotation. It is consistent with the default rule for Flemish government decrees (entry into force ten days after publication on 5 February 2026), but that rule is not cited; the record correctly lets art. 3 govern art. 2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Say that the Justel header date is an annotation and that, for art. 2, the binding commencement is art. 3 of the decree.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d5658dbca37d468bb57da7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81d32dcfc1e1ced4e7cf3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14677bf6c033592689fcdd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1295051e5331fdf89b09b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-360d849d67e2c853a928d4f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bff9ea39f2525e70793d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b28d94bda027d27dcda66b7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd31c70529b645641435535",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4a3105d9fc7ac8b04ed4a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc299b641db6edae23fe7011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd2f38406cc4d384dc499ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba42d4895f00703105b50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971a6d55b1076d174c45ac60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc37b7b2fbb6a624608a8adb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecfe14413a6262a88d89394c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad": "3dfe04aa6ea294c1499f1a909f42054baf4df22b94077ca8f4f4df12d7a159cb"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publication of 5 February 2026 (numac 2026000794) as such; only the Justel text is archived"
+      ],
+      "attestation": {
+        "propositionSha256": "eb2799db941c81590f574f9b5786b563dbc2425a81aeebdf0e87fff41b9450c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that files KLIP plan requests before excavation pays the KLIP fees whose indexation this amending act introduced.",
+        "blind": true
+      },
+      "notes": "Verified Justel text of the decree of 30 January 2026 (arts. 1 to 4 and header) and the Codex art. 3/1 of the fee decree (version 1538510 from 1 February 2026); quotations match, with the garbled characters noted in the record."
+    },
+    {
+      "propositionId": "lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de",
+      "inputSha256": "228fb114af2c3f1651feaad788d96c7671bf1640d2d1b2c726e88a098c2bd55c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f835b318c6f78e5c1cc394f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50262597b9939577d1552427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cda132b27b724c7d918d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35dead060dd53ed2a6223cde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e25b2617549f239ff6b21ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bfaff509c05d9c6c3201d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f86274be90df6d394ade2a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-334c873324bb2d825de12c97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-796435ee4cf006be340ed31d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the decree of 23 May 2025 and of the second implementation decree of 5 June 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "228fb114af2c3f1651feaad788d96c7671bf1640d2d1b2c726e88a098c2bd55c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor whose equipment or materials are removed and stored during ex officio execution of a restoration or security measure is the person who receives the custody-report copy.",
+        "blind": true
+      },
+      "notes": "Art. 17 §§ 1-3 read in full; Kaderdecreet art. 71 (version 1544797) read in full; the 2026 implementing decree amends only the further-rules sentence of art. 71 § 1, second paragraph. No other active record states § 1."
+    },
+    {
+      "propositionId": "lk-754a5c77-51e7-4028-87d3-5102248bdeaa",
+      "inputSha256": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The record joins the reference-method rule (method and its hierarchy, with the reasoned departure and the no-method fallback) with the separate rule on who may perform a technical control when no recognised person exists. Both sit in art. 9, § 2 and share actors, so this is not blocking, but the performer fallback could be amended on its own.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Optionally split the performer rule (supervisors or recognised persons; accredited laboratory or accepted person as fallback) into its own record, or state in limitations why it is kept together.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4a397bd758eb19e2824ab09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd7dad47800ba41b337a4bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7857ef7e0903e40f841d6a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e9030d6358a574e5425159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c962169505f2cd2d3e43e78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5063b5080b0cabee414c8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "NBN, CEN, ISO and VITO standards referred to as reference methods (not archived)",
+        "VLAREL recognitions for technical controls (not researched)"
+      ],
+      "attestation": {
+        "propositionSha256": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Technical controls by environmental supervisors at a construction site (sampling of waste or soil, noise or vibration measurements) must follow these reference methods, which a company may rely on when contesting a result.",
+        "blind": true
+      },
+      "notes": "Art. 9 §§ 1-2 and art. 2, 9° (version from 23 July 2026) read; the decree of 5 June 2026 arts. 25-26 change art. 2, 8° and art. 3 only."
+    },
+    {
+      "propositionId": "lk-8c199137-4f83-46dc-9cc6-64e5c2247610",
+      "inputSha256": "ff9d9e30e426dc986d5c73938e75c3643f1d47c624d773689f01fd437952f99d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a1cda132b27b724c7d918d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76aea3365bdd8ad7183fccf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12346bfad00a80e84e5d5947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f835b318c6f78e5c1cc394f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50262597b9939577d1552427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65140e5d0bf78a1c44a531f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5e3f5dcc-4099-4c37-8889-7d5b8c3006de": "228fb114af2c3f1651feaad788d96c7671bf1640d2d1b2c726e88a098c2bd55c"
+      },
+      "unreadSources": ["Authentic Belgian Official Gazette text of the decree of 23 May 2025"],
+      "attestation": {
+        "propositionSha256": "ff9d9e30e426dc986d5c73938e75c3643f1d47c624d773689f01fd437952f99d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor whose removed equipment or materials are stored after ex officio execution must claim them within ninety days or risk sale, free transfer or destruction.",
+        "blind": true
+      },
+      "notes": "Art. 17 § 3 read in full with § 1; quotations, the cost-disproportion exception and the fourteen-day bar with its hazardous/perishable exception match. lk-0b160003 states the same wording for the heritage decree (a different instrument), not a duplicate."
+    },
+    {
+      "propositionId": "lk-93ea4eb6-8729-4e87-8697-adf1901daa87",
+      "inputSha256": "547bd5d736be45ea9279ab0ceb60d9789d2527bba62b668d8a05868e143e6ece",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe0e29b23293dcc16f12a2a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f84fe9513c688118879b18b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0742d1f64debd12f65494ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91d6d360cfef761b39496894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435b3901223b83abc1e1f40b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-900dda3a57ed527dcefafaae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd"
+      },
+      "unreadSources": ["Authentic Belgian Official Gazette text of the decree of 23 May 2025"],
+      "attestation": {
+        "propositionSha256": "547bd5d736be45ea9279ab0ceb60d9789d2527bba62b668d8a05868e143e6ece",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "When supervisors sample at a construction site, the company may check that parts not analysed on site were packed and sealed on site.",
+        "blind": true
+      },
+      "notes": "Annex 2, art. 13 §§ 1-2 read; quotations match; the odd reference to contractors of annex 2, art. 9 is correctly flagged as unresolved."
+    },
+    {
+      "propositionId": "lk-bb53e5e4-c4e0-468d-83a6-d48143ae5505",
+      "inputSha256": "02f69d6790229afb313e668bd325ab606bb785517a6c8917235268a8f5f4bd4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 6, § 3 grants the leading official a power to appoint categories of supervisors with a limited remit; it is not a definition. The kind \"definition\" misclassifies it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use a kind that fits an empowerment (for example reference or obligation per the schema conventions) and state the modality as a permission.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the decree of 5 June 2026 only extended a cross-reference in art. 2, 8°. Its art. 26 also added points 33° and 34° to art. 3, which is what the extended cross-reference now covers, so the content of environmental-hygiene regulations changed from 23 July 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e11"],
+          "proposedCorrection": "Mention that art. 26 of the decree of 5 June 2026 added art. 3, 33° and 34° (batteries and ecodesign regulations), now within art. 2, 8°.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548a34ad5d3120a2ee3a649a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbfc212d3baa59eb8e754aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1698f167eae7aac6f3de50cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85cf009726543395cffa4a18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36cb6dd20526b411b2997663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd7dad47800ba41b337a4bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbe20897bfbece1a8e09a80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e9030d6358a574e5425159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c962169505f2cd2d3e43e78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5063b5080b0cabee414c8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0ae81321-b37c-442a-847c-1e8a8ac54858": "3aa7911a29e44434da0c6c9d1afacc823353a087dd06dda76faf5888a08a451e"
+      },
+      "unreadSources": ["Appointment decisions of the leading officials (not archived)"],
+      "attestation": {
+        "propositionSha256": "02f69d6790229afb313e668bd325ab606bb785517a6c8917235268a8f5f4bd4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company inspected by an environmental supervisor may need to know that the supervisor's remit can be limited to particular competence packages.",
+        "blind": true
+      },
+      "notes": "Art. 6 §§ 1-5, art. 2 (version from 23 July 2026) and the decree of 5 June 2026 arts. 25-26 read."
+    },
+    {
+      "propositionId": "lk-e73145bd-8fe0-4d7b-9c44-3a22b20687c2",
+      "inputSha256": "354e835e95d35bf2fe1b540cc5b096bd32f3df8fb17c7b31d06b47971909e8c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c1b6cdf958fe2ecf13fcf13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ff74b44b45e4c0915ce7a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0ae58501d3e2733aef2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-72c24059-7615-4b25-bf23-d6aafedfb9d7": "be9cf4c45bf699542234adf64d5f88ad7fd3057e23ec5dd7e025cccb2b753fab"
+      },
+      "unreadSources": [
+        "Flemish Government implementing rules on GIPOD data and periods (not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "354e835e95d35bf2fe1b540cc5b096bd32f3df8fb17c7b31d06b47971909e8c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor carrying out an occupation of the public road in Flanders is an initiator who applies for the signalisation permit.",
+        "blind": true
+      },
+      "notes": "Art. 9/3 (version 1440060), arts. 8, 9, 9/1, 9/2 (versions from 23 July 2026) and the definitions of art. 3 read; no future version of art. 9/3 in the archive. lk-72c24059 states the e-desk route of arts. 8 § 5 and 9 § 3, a different provision; not a duplicate."
+    },
+    {
+      "propositionId": "lk-ef8d34e5-d1d0-4d76-a0d1-5d28ae09b6ed",
+      "inputSha256": "ab2174b35f352cb546e7bb693a3c3a9b357133c7b8d86bb4b4b734be18340fe3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record joins two rules with different actors: the operator bears the calibration costs (annex 2, art. 18, § 2, second paragraph) and the supervisor must invite the operator to attend before calibrating (art. 18, § 3). It presents the supervisor's invitation duty as a condition of the operator's cost liability, a Boolean link the text does not make: § 2 puts the costs on the operator without making them depend on the invitation, and § 3 is a separate procedural duty of the supervisor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Keep this record for the operator-borne calibration cost (§ 2), with the invitation removed from conditions; state the supervisor's duty to invite the operator or its representative before calibration (§ 3) in a separate obligation record, linked by a relationship.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a0bc733404cb3bcdb975903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce2508610037774e3a23e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8025923a30e177d7540711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae4c7b84f4b66858b660471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd"
+      },
+      "unreadSources": [
+        "Applicable limit values and measuring obligations under VLAREM II or permits (not researched)"
+      ],
+      "notes": "Annex 2, arts. 5-7 and 18-19 read; quotations match the archived consolidated annex (vanaf 2026-04-01)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 17.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.9
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  }
+}

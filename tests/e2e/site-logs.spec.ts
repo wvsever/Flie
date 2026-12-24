@@ -35,9 +35,12 @@ test('the office counts the facilities and writes down who provides them', async
   const toilets = page.getByRole('group', { name: 'Toilets' });
   await toilets.getByLabel('Provided by').selectOption({ label: 'Main contractor' });
   await toilets.getByLabel('Where the written agreement is kept').fill('Site binder (demo)');
+  const changing = page.getByRole('group', { name: 'Changing rooms' });
+  await changing.getByLabel('Provided by').selectOption({ label: 'Our company' });
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('Saved.');
   await expect(page.getByRole('article')).toContainText('Main contractor');
+  await expect(page.getByRole('article')).toContainText('Changing rooms: Our company');
   await expectNoAxeViolations(page);
 });
 
