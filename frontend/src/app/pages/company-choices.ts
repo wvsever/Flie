@@ -4,6 +4,7 @@ import {
   computed,
   inject,
   signal,
+  viewChild,
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -12,6 +13,11 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import type { AgencyPayrollChoice } from '../shared/payroll';
 import type { WeatherListActivity } from '../shared/weather-stops';
+import {
+  CompanyChoicesPayroll,
+  type PayrollChoiceCard,
+  type PayrollChoices,
+} from './company-choices-payroll';
 
 export type SubcontractorCounting = 'every-level' | 'direct-only';
 export type AgencyAttendance = 'rsz-service' | 'flie';
@@ -37,10 +43,20 @@ export type ChoiceCard =
   | 'groundPlansNote'
   | 'equipmentRegister'
   | 'accidentLog'
+  | 'installerNotices'
+  | 'neighbourPhotos'
+  | 'vehicleLetters'
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
-  | 'weatherAbsences';
+  | 'weatherAbsences'
+  | 'asbestosCheck'
+  | 'payRecords'
+  | 'privacyLog'
+  | 'maintenanceRegister'
+  | 'energyEvidence'
+  | PayrollChoiceCard
+  | 'wasteRegister';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -61,6 +77,8 @@ export const WORKER_SCREEN_FIELDS = [
   'workerFirstAid',
   'workerDeliveries',
   'workerVehiclePapers',
+  'workerEnergyPhoto',
+  'workerProductSheets',
 ] as const;
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 type WorkerScreenValues = Readonly<Record<WorkerScreenField, boolean>>;
@@ -74,6 +92,8 @@ const SCREEN_LABELS: Readonly<Record<WorkerScreenField, MessageKey>> = {
   workerFirstAid: 'choices.workerScreens.firstAid',
   workerDeliveries: 'choices.workerScreens.deliveries',
   workerVehiclePapers: 'choices.workerScreens.vehiclePapers',
+  workerEnergyPhoto: 'choices.workerScreens.energyPhoto',
+  workerProductSheets: 'choices.workerScreens.productSheets',
 };
 const NO_SCREENS: WorkerScreenValues = {
   workerExpenseReceipts: false,
@@ -85,6 +105,8 @@ const NO_SCREENS: WorkerScreenValues = {
   workerFirstAid: false,
   workerDeliveries: false,
   workerVehiclePapers: false,
+  workerEnergyPhoto: false,
+  workerProductSheets: false,
 };
 
 export interface ChoiceChange {
@@ -93,7 +115,7 @@ export interface ChoiceChange {
 }
 
 /** The company's choices as the server stores them (ADR 0045). */
-export interface CompanyChoices {
+export interface CompanyChoices extends Partial<PayrollChoices> {
   readonly subcontractorCounting: SubcontractorCounting;
   readonly agencyAttendance: AgencyAttendance;
   readonly withholdingYears: number;
@@ -113,6 +135,8 @@ export interface CompanyChoices {
   readonly workerFirstAid?: boolean;
   readonly workerDeliveries?: boolean;
   readonly workerVehiclePapers?: boolean;
+  readonly workerEnergyPhoto?: boolean;
+  readonly workerProductSheets?: boolean;
   /** The company's own notice count, or null (unknown); absent from an older server. */
   readonly economicNoticeCount?: EconomicNoticeCount | null;
   readonly economicNoticeAdvice?: ChoiceAdvice | null;
@@ -130,12 +154,31 @@ export interface CompanyChoices {
   /** Whether Flie keeps the accident and first-aid log, and for how many years. */
   readonly accidentLog?: boolean;
   readonly accidentYears?: number;
+  /** Whether installed devices and their notices are kept (ADR 0122), and for how many years. */
+  readonly installerNotices?: boolean;
+  readonly installerNoticeYears?: number;
+  /** Whether the state of the street and the neighbours is recorded with photos (BC54); off by default. */
+  readonly neighbourPhotos?: boolean;
+  readonly neighbourPhotoYears?: number;
+  readonly neighbourInteriors?: boolean;
+  /** Whether administrators record letters about traffic fines (BC60); off by default. */
+  readonly vehicleLetters?: boolean;
+  readonly vehicleLetterDays?: number;
+  readonly vehicleLetterYears?: number;
   /** Is the work on the 1981 weather decree's list (BC6, ADR 0091)? Null while not known. */
   readonly weatherListActivity?: WeatherListActivity | null;
   /** Whether the day a Limosa receipt was seen is recorded; off by default. */
   readonly limosaSeen?: boolean;
   /** Whether whole days not worked because of the weather are recorded (BC6); off by default. */
   readonly weatherAbsences?: boolean;
+  readonly asbestosCheck?: boolean;
+  readonly paySpecialWork?: boolean;
+  readonly payShiftHours?: boolean;
+  readonly payOwnTools?: boolean;
+  readonly privacyLog?: boolean;
+  readonly privacyLogYears?: number;
+  /** Whether Flie keeps the waste removals per site (BC52); off by default. */
+  readonly wasteRegister?: boolean;
   readonly regionalWalloonSoil?: boolean;
   readonly regionalBrusselsSoil?: boolean;
   readonly regionalFlemishSoil?: boolean;
@@ -150,6 +193,9 @@ export interface CompanyChoices {
   readonly regionalEnergyPapers?: boolean;
   /** Whether the ready-to-start check names the Flemish chain check; off by default. */
   readonly chainCheck?: boolean;
+  /** Boilers and cooling in service (BC57), and energy evidence per project (BC62); both off by default. */
+  readonly maintenanceRegister?: boolean;
+  readonly energyEvidence?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -191,6 +237,18 @@ const EQUIPMENT: readonly Option<boolean>[] = [
   { value: false, label: 'choices.equipment.off', isDefault: true },
   { value: true, label: 'choices.equipment.on', isDefault: false },
 ];
+const INSTALLER_NOTICES: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.installed.off', isDefault: true },
+  { value: true, label: 'choices.installed.on', isDefault: false },
+];
+const NEIGHBOURS: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.neighbours.off', isDefault: true },
+  { value: true, label: 'choices.neighbours.on', isDefault: false },
+];
+const LETTERS: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.letters.off', isDefault: true },
+  { value: true, label: 'choices.letters.on', isDefault: false },
+];
 const ACCIDENTS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.accidents.off', isDefault: true },
   { value: true, label: 'choices.accidents.on', isDefault: false },
@@ -212,6 +270,20 @@ const WEATHER_ABSENCES: readonly Option<boolean>[] = [
   { value: false, label: 'choices.weatherAbsences.off', isDefault: true },
   { value: true, label: 'choices.weatherAbsences.on', isDefault: false },
 ];
+const ASBESTOS_CHECK: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.asbestosCheck.off', isDefault: true },
+  { value: true, label: 'choices.asbestosCheck.on', isDefault: false },
+];
+/** Registers the company switches on whole, one card each. */
+const REGISTERS = [
+  { field: 'maintenanceRegister', key: 'maintenance', link: '/maintenance' },
+  { field: 'energyEvidence', key: 'energy', link: '/sites' },
+] as const;
+type RegisterField = (typeof REGISTERS)[number]['field'];
+const WASTE_REGISTER: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.wasteRegister.off', isDefault: true },
+  { value: true, label: 'choices.wasteRegister.on', isDefault: false },
+];
 const WORKER_FIELDS: readonly Option<boolean>[] = [
   { value: false, label: 'choices.workerFields.off', isDefault: true },
   { value: true, label: 'choices.workerFields.on', isDefault: false },
@@ -226,7 +298,7 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
  */
 @Component({
   selector: 'flie-company-choices',
-  imports: [RouterLink],
+  imports: [RouterLink, CompanyChoicesPayroll],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .cards {
@@ -887,6 +959,193 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('accidentLog') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-installed">
+            <h2 id="choice-installed">{{ i18n.t('choices.installed.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.installed.question') }}</legend>
+              @for (option of installerNotices; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="installerNotices"
+                    [value]="option.value"
+                    [checked]="draftInstaller() === option.value"
+                    (change)="draftInstaller.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <p class="notice small" role="note">{{ i18n.t('choices.installed.note') }}</p>
+            <div class="field">
+              <label class="field-label" for="installer-years">{{
+                i18n.t('choices.installed.years')
+              }}</label>
+              <input
+                id="installer-years"
+                type="number"
+                min="1"
+                max="30"
+                required
+                aria-describedby="installer-years-hint"
+                [value]="draftInstallerYears()"
+                (input)="draftInstallerYears.set(+$any($event.target).value)"
+              />
+              <span id="installer-years-hint" class="muted small">{{
+                i18n.t('choices.installed.yearsHint')
+              }}</span>
+            </div>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.installed.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.installed.who') }}</dd>
+            </dl>
+            @if (stored.installerNotices) {
+              <p>
+                <a routerLink="/installer-notices">{{ i18n.t('choices.installed.link') }}</a>
+              </p>
+            }
+            <p class="muted small" data-changed>{{ changed('installerNotices') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-neighbours">
+            <h2 id="choice-neighbours">{{ i18n.t('choices.neighbours.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.neighbours.question') }}</legend>
+              @for (option of neighbours; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="neighbourPhotos"
+                    [value]="option.value"
+                    [checked]="draftNeighbourPhotos() === option.value"
+                    (change)="draftNeighbourPhotos.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <p class="notice small" role="note">{{ i18n.t('choices.neighbours.note') }}</p>
+            <div class="field">
+              <label class="field-label" for="neighbour-photo-years">{{
+                i18n.t('choices.neighbours.neighbourPhotoYears')
+              }}</label>
+              <input
+                id="neighbour-photo-years"
+                type="number"
+                min="1"
+                max="30"
+                required
+                aria-describedby="neighbour-photo-years-hint"
+                [value]="draftNeighbourPhotoYears()"
+                (input)="draftNeighbourPhotoYears.set(+$any($event.target).value)"
+              />
+              <span id="neighbour-photo-years-hint" class="muted small">{{
+                i18n.t('choices.neighbours.neighbourPhotoYearsHint')
+              }}</span>
+            </div>
+            <label class="choice">
+              <input
+                type="checkbox"
+                name="neighbourInteriors"
+                [checked]="draftNeighbourInteriors()"
+                (change)="draftNeighbourInteriors.set($any($event.target).checked)"
+              />
+              <span>{{ i18n.t('choices.neighbours.neighbourInteriors') }}</span>
+            </label>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.neighbours.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.neighbours.who') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('neighbourPhotos') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-letters">
+            <h2 id="choice-letters">{{ i18n.t('choices.letters.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.letters.question') }}</legend>
+              @for (option of letters; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="vehicleLetters"
+                    [value]="option.value"
+                    [checked]="draftVehicleLetters() === option.value"
+                    (change)="draftVehicleLetters.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <p class="notice small" role="note">{{ i18n.t('choices.letters.note') }}</p>
+            <div class="field">
+              <label class="field-label" for="vehicle-letter-days">{{
+                i18n.t('choices.letters.vehicleLetterDays')
+              }}</label>
+              <input
+                id="vehicle-letter-days"
+                type="number"
+                min="30"
+                max="365"
+                required
+                aria-describedby="vehicle-letter-days-hint"
+                [value]="draftVehicleLetterDays()"
+                (input)="draftVehicleLetterDays.set(+$any($event.target).value)"
+              />
+              <span id="vehicle-letter-days-hint" class="muted small">{{
+                i18n.t('choices.letters.vehicleLetterDaysHint')
+              }}</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="vehicle-letter-years">{{
+                i18n.t('choices.letters.vehicleLetterYears')
+              }}</label>
+              <input
+                id="vehicle-letter-years"
+                type="number"
+                min="1"
+                max="3"
+                required
+                aria-describedby="vehicle-letter-years-hint"
+                [value]="draftVehicleLetterYears()"
+                (input)="draftVehicleLetterYears.set(+$any($event.target).value)"
+              />
+              <span id="vehicle-letter-years-hint" class="muted small">{{
+                i18n.t('choices.letters.vehicleLetterYearsHint')
+              }}</span>
+            </div>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.letters.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.letters.who') }}</dd>
+            </dl>
+            @if (stored.vehicleLetters) {
+              <p>
+                <a routerLink="/vehicle-letters">{{ i18n.t('choices.letters.link') }}</a>
+              </p>
+            }
+            <p class="muted small" data-changed>{{ changed('vehicleLetters') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-weather">
             <h2 id="choice-weather">{{ i18n.t('choices.weather.title') }}</h2>
             <fieldset>
@@ -1011,6 +1270,201 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('weatherAbsences') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-asbestos-check">
+            <h2 id="choice-asbestos-check">{{ i18n.t('choices.asbestosCheck.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.asbestosCheck.question') }}</legend>
+              @for (option of asbestosCheck; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="asbestosCheck"
+                    [value]="option.value"
+                    [checked]="draftAsbestosCheck() === option.value"
+                    (change)="draftAsbestosCheck.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.chainCheck.shown') }}</dt>
+              <dd>{{ i18n.t('choices.asbestosCheck.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.asbestosCheck.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('asbestosCheck') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-pay-records">
+            <h2 id="choice-pay-records">{{ i18n.t('choices.payRecords.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.payRecords.question') }}</legend>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="paySpecialWork"
+                  [checked]="draftSpecialWork()"
+                  (change)="draftSpecialWork.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.payRecords.special') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="payShiftHours"
+                  [checked]="draftShiftHours()"
+                  (change)="draftShiftHours.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.payRecords.shifts') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="payOwnTools"
+                  [checked]="draftOwnTools()"
+                  (change)="draftOwnTools.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.payRecords.tools') }}</span>
+              </label>
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+              <dd>{{ i18n.t('choices.payRecords.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.payRecords.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('payRecords') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-privacy-log">
+            <h2 id="choice-privacy-log">{{ i18n.t('choices.privacyLog.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.privacyLog.question') }}</legend>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="privacyLog"
+                  [checked]="draftPrivacyLog()"
+                  (change)="draftPrivacyLog.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.privacyLog.on') }}</span>
+              </label>
+            </fieldset>
+            <div class="field">
+              <label class="field-label" for="privacy-log-years">{{
+                i18n.t('choices.privacyLog.years')
+              }}</label>
+              <input
+                id="privacy-log-years"
+                type="number"
+                min="1"
+                max="30"
+                required
+                aria-describedby="privacy-log-years-hint"
+                [value]="draftPrivacyLogYears()"
+                (input)="draftPrivacyLogYears.set(+$any($event.target).value)"
+              />
+              <span id="privacy-log-years-hint" class="muted small">{{
+                i18n.t('choices.privacyLog.yearsHint')
+              }}</span>
+            </div>
+            <dl>
+              <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+              <dd>{{ i18n.t('choices.privacyLog.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.privacyLog.law') }}</dd>
+            </dl>
+            @if (stored.privacyLog) {
+              <p>
+                <a routerLink="/settings/privacy-log">{{ i18n.t('privacyLog.title') }}</a>
+              </p>
+            }
+            <p class="muted small" data-changed>{{ changed('privacyLog') }}</p>
+          </section>
+
+          @for (register of registers; track register.field) {
+            <section class="card" [attr.aria-labelledby]="'choice-' + register.key">
+              <h2 [id]="'choice-' + register.key">
+                {{ i18n.t(registerKey(register.key, 'title')) }}
+              </h2>
+              <fieldset>
+                <legend class="field-label">
+                  {{ i18n.t(registerKey(register.key, 'question')) }}
+                </legend>
+                @for (on of [false, true]; track on) {
+                  <label class="choice">
+                    <input
+                      type="radio"
+                      [name]="register.field"
+                      [value]="on"
+                      [checked]="draftRegisters()[register.field] === on"
+                      (change)="setRegister(register.field, on)"
+                    />
+                    <span
+                      >{{ i18n.t(registerKey(register.key, on ? 'on' : 'off')) }}
+                      @if (!on) {
+                        <span class="badge">{{ i18n.t('choices.default') }}</span>
+                      }
+                    </span>
+                  </label>
+                }
+              </fieldset>
+              <dl>
+                <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+                <dd>{{ i18n.t(registerKey(register.key, 'what')) }}</dd>
+                <dt>{{ i18n.t('choices.law') }}</dt>
+                <dd>{{ i18n.t(registerKey(register.key, 'law')) }}</dd>
+              </dl>
+              @if (stored[register.field]) {
+                <p>
+                  <a [routerLink]="register.link">{{
+                    i18n.t(registerKey(register.key, 'link'))
+                  }}</a>
+                </p>
+              }
+              <p class="muted small" data-changed>{{ changed(register.field) }}</p>
+            </section>
+          }
+
+          <flie-company-choices-payroll [stored]="stored" [changed]="changedOf" />
+
+          <section class="card" aria-labelledby="choice-waste-register">
+            <h2 id="choice-waste-register">{{ i18n.t('choices.wasteRegister.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.wasteRegister.question') }}</legend>
+              @for (option of wasteRegister; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="wasteRegister"
+                    [value]="option.value"
+                    [checked]="draftWasteRegister() === option.value"
+                    (change)="draftWasteRegister.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+              <dd>{{ i18n.t('choices.wasteRegister.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.wasteRegister.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('wasteRegister') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -1078,12 +1532,18 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly noticeCount = NOTICE_COUNT;
   protected readonly equipment = EQUIPMENT;
   protected readonly accidents = ACCIDENTS;
+  protected readonly installerNotices = INSTALLER_NOTICES;
+  protected readonly letters = LETTERS;
+  protected readonly neighbours = NEIGHBOURS;
   protected readonly advices = ADVICES;
   protected readonly plansNote = PLANS_NOTE;
   protected readonly weatherList = WEATHER_LIST;
   protected readonly limosaSeen = LIMOSA_SEEN;
   protected readonly chainCheck = CHAIN_CHECK;
   protected readonly weatherAbsences = WEATHER_ABSENCES;
+  protected readonly asbestosCheck = ASBESTOS_CHECK;
+  protected readonly registers = REGISTERS;
+  protected readonly wasteRegister = WASTE_REGISTER;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -1116,10 +1576,29 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftEquipment = signal(false);
   protected readonly draftAccidents = signal(false);
   protected readonly draftAccidentYears = signal(10);
+  protected readonly draftInstaller = signal(false);
+  protected readonly draftInstallerYears = signal(5);
+  protected readonly draftNeighbourPhotos = signal(false);
+  protected readonly draftNeighbourPhotoYears = signal(5);
+  protected readonly draftNeighbourInteriors = signal(false);
+  protected readonly draftVehicleLetters = signal(false);
+  protected readonly draftVehicleLetterDays = signal(90);
+  protected readonly draftVehicleLetterYears = signal(3);
   protected readonly draftWeatherList = signal<WeatherListActivity | null>(null);
   protected readonly draftLimosaSeen = signal(false);
   protected readonly draftChainCheck = signal(false);
   protected readonly draftWeatherAbsences = signal(false);
+  protected readonly draftAsbestosCheck = signal(false);
+  protected readonly draftSpecialWork = signal(false);
+  protected readonly draftShiftHours = signal(false);
+  protected readonly draftOwnTools = signal(false);
+  protected readonly draftPrivacyLog = signal(false);
+  protected readonly draftPrivacyLogYears = signal(5);
+  protected readonly draftRegisters = signal<Readonly<Record<RegisterField, boolean>>>({
+    maintenanceRegister: false,
+    energyEvidence: false,
+  });
+  protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -1149,6 +1628,8 @@ export class CompanyChoicesPage implements OnInit {
       ? this.i18n.t('choices.payments.deletesNone', { years })
       : this.i18n.t('choices.payments.deletes', { years, year, count });
   });
+  private readonly payrollCards = viewChild(CompanyChoicesPayroll);
+  protected readonly changedOf = (card: ChoiceCard): string => this.changed(card);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -1156,7 +1637,13 @@ export class CompanyChoicesPage implements OnInit {
     () =>
       this.validYears(this.draftYears()) &&
       this.validYears(this.draftPaymentYears()) &&
-      this.validYears(this.draftAccidentYears()),
+      this.validYears(this.draftAccidentYears()) &&
+      this.validYears(this.draftPrivacyLogYears()) &&
+      (this.payrollCards()?.valid() ?? true) &&
+      this.validYears(this.draftInstallerYears()) &&
+      this.within(this.draftVehicleLetterDays(), 30, 365) &&
+      this.within(this.draftVehicleLetterYears(), 1, 3) &&
+      this.within(this.draftNeighbourPhotoYears(), 1, 30),
   );
 
   ngOnInit(): void {
@@ -1190,7 +1677,11 @@ export class CompanyChoicesPage implements OnInit {
   }
 
   protected validYears(years: number): boolean {
-    return Number.isInteger(years) && years >= 1 && years <= 30;
+    return this.within(years, 1, 30);
+  }
+
+  protected within(value: number, min: number, max: number): boolean {
+    return Number.isInteger(value) && value >= min && value <= max;
   }
 
   protected payrollKey(choice: AgencyPayrollChoice): MessageKey {
@@ -1207,6 +1698,17 @@ export class CompanyChoicesPage implements OnInit {
 
   protected screenLabel(field: WorkerScreenField): MessageKey {
     return SCREEN_LABELS[field];
+  }
+
+  protected registerKey(
+    key: (typeof REGISTERS)[number]['key'],
+    part: 'title' | 'question' | 'on' | 'off' | 'what' | 'law' | 'link',
+  ): MessageKey {
+    return `choices.${key}.${part}`;
+  }
+
+  protected setRegister(field: RegisterField, on: boolean): void {
+    this.draftRegisters.update((registers) => ({ ...registers, [field]: on }));
   }
 
   protected setScreen(field: WorkerScreenField, on: boolean): void {
@@ -1263,10 +1765,29 @@ export class CompanyChoicesPage implements OnInit {
     this.draftEquipment.set(choices.equipmentRegister ?? false);
     this.draftAccidents.set(choices.accidentLog ?? false);
     this.draftAccidentYears.set(choices.accidentYears ?? 10);
+    this.draftInstaller.set(choices.installerNotices ?? false);
+    this.draftInstallerYears.set(choices.installerNoticeYears ?? 5);
+    this.draftNeighbourPhotos.set(choices.neighbourPhotos ?? false);
+    this.draftNeighbourPhotoYears.set(choices.neighbourPhotoYears ?? 5);
+    this.draftNeighbourInteriors.set(choices.neighbourInteriors ?? false);
+    this.draftVehicleLetters.set(choices.vehicleLetters ?? false);
+    this.draftVehicleLetterDays.set(choices.vehicleLetterDays ?? 90);
+    this.draftVehicleLetterYears.set(choices.vehicleLetterYears ?? 3);
     this.draftWeatherList.set(choices.weatherListActivity ?? null);
     this.draftLimosaSeen.set(choices.limosaSeen ?? false);
     this.draftChainCheck.set(choices.chainCheck ?? false);
     this.draftWeatherAbsences.set(choices.weatherAbsences ?? false);
+    this.draftAsbestosCheck.set(choices.asbestosCheck ?? false);
+    this.draftSpecialWork.set(choices.paySpecialWork ?? false);
+    this.draftShiftHours.set(choices.payShiftHours ?? false);
+    this.draftOwnTools.set(choices.payOwnTools ?? false);
+    this.draftPrivacyLog.set(choices.privacyLog ?? false);
+    this.draftPrivacyLogYears.set(choices.privacyLogYears ?? 5);
+    this.draftRegisters.set({
+      maintenanceRegister: choices.maintenanceRegister ?? false,
+      energyEvidence: choices.energyEvidence ?? false,
+    });
+    this.draftWasteRegister.set(choices.wasteRegister ?? false);
   }
 
   private text(error: unknown): string {
@@ -1307,9 +1828,24 @@ export class CompanyChoicesPage implements OnInit {
           equipmentRegister: this.draftEquipment(),
           accidentLog: this.draftAccidents(),
           accidentYears: this.draftAccidentYears(),
+          installerNotices: this.draftInstaller(),
+          installerNoticeYears: this.draftInstallerYears(),
+          neighbourPhotos: this.draftNeighbourPhotos(),
+          neighbourPhotoYears: this.draftNeighbourPhotoYears(),
+          neighbourInteriors: this.draftNeighbourInteriors(),
+          vehicleLetters: this.draftVehicleLetters(),
+          vehicleLetterDays: this.draftVehicleLetterDays(),
+          vehicleLetterYears: this.draftVehicleLetterYears(),
           weatherListActivity: this.draftWeatherList(),
           limosaSeen: this.draftLimosaSeen(),
           weatherAbsences: this.draftWeatherAbsences(),
+          asbestosCheck: this.draftAsbestosCheck(),
+          paySpecialWork: this.draftSpecialWork(),
+          payShiftHours: this.draftShiftHours(),
+          payOwnTools: this.draftOwnTools(),
+          privacyLog: this.draftPrivacyLog(),
+          privacyLogYears: this.draftPrivacyLogYears(),
+          wasteRegister: this.draftWasteRegister(),
           regionalWalloonSoil: this.draftWalloonSoil(),
           regionalBrusselsSoil: this.draftBrusselsSoil(),
           regionalFlemishSoil: this.draftFlemishSoil(),
@@ -1323,6 +1859,8 @@ export class CompanyChoicesPage implements OnInit {
           regionalFinds: this.draftFinds(),
           regionalEnergyPapers: this.draftEnergyPapers(),
           chainCheck: this.draftChainCheck(),
+          ...this.draftRegisters(),
+          ...this.payrollCards()?.values(),
           version: current.version,
         }),
       );

@@ -4,6 +4,7 @@
  * reading. A choice changes advice, wording and defaults only; nothing reads one to refuse a
  * user's action. Pure functions, no I/O.
  */
+import { isLocalDate, type LocalDate } from './dates';
 
 /** Who counts for the "one single subcontractor" exemption of the declaration of works. */
 export type SubcontractorCounting = 'every-level' | 'direct-only';
@@ -44,6 +45,22 @@ export const WEATHER_LIST_ACTIVITIES: readonly WeatherListActivity[] = ['yes', '
 export const WITHHOLDING_YEARS_MIN = 1;
 export const WITHHOLDING_YEARS_MAX = 30;
 
+/** The RSZ size class that decides whether PC 124's sick-pay refund exists for the company (BC50). */
+export type SickPaySize = 'below-20' | '20-or-more';
+/** Who sends the certificates to the compensation office. */
+export type SickPaySender = 'company' | 'social-secretariat';
+export const SICK_PAY_SIZES: readonly SickPaySize[] = ['below-20', '20-or-more'];
+export const SICK_PAY_SENDERS: readonly SickPaySender[] = ['company', 'social-secretariat'];
+/** Whether the work rules name Flie as the way a variable schedule is notified (BC55). */
+export type PartTimeAppNotice = 'yes' | 'no';
+export const PART_TIME_APP_NOTICES: readonly PartTimeAppNotice[] = ['yes', 'no'];
+/** Working days of notice for a variable schedule: never under three (Work Rules Act, art. 6). */
+export const PART_TIME_NOTICE_MIN = 3;
+export const PART_TIME_NOTICE_MAX = 30;
+/** Longest office name or agreement number, and longest web address. */
+export const CHOICE_TEXT_MAX = 120;
+export const CHOICE_URL_MAX = 300;
+
 /** The values an administrator chooses. */
 export interface CompanyChoiceValues {
   readonly subcontractorCounting: SubcontractorCounting;
@@ -77,6 +94,13 @@ export interface CompanyChoiceValues {
   readonly workerDeliveries: boolean;
   /** Drivers read until when their vehicle's inspection certificate is valid (ADR 0049). */
   readonly workerVehiclePapers: boolean;
+  /** Workers open the safety data sheets of their sites of today (BC49, ADR 0114). */
+  readonly workerProductSheets: boolean;
+  /**
+   * A work order asks for a photo of the insulation before it is covered, on a project whose energy
+   * evidence names insulation (BC62, ADR 0117).
+   */
+  readonly workerEnergyPhoto: boolean;
   /**
    * The company's own count for the economic-unemployment notice, or null (unknown, the default).
    * Shown as the company's unvalidated value; it changes the page's advice only.
@@ -112,6 +136,24 @@ export interface CompanyChoiceValues {
   /** Years a line of that log is kept, also while it is off; the company's own choice. */
   readonly accidentYears: number;
   /**
+   * Whether supervisors and the office record the state of the street and the neighbours before the
+   * work, with photos (BC54, ADR 0127). Off by default; while off nothing is listed or added.
+   */
+  readonly neighbourPhotos: boolean;
+  /** Years a site's photos are kept after its last round, also while it is off. */
+  readonly neighbourPhotoYears: number;
+  /** Whether photos inside a neighbour's home may be recorded too; off by default. */
+  readonly neighbourInteriors: boolean;
+  /**
+   * Whether administrators record letters about a vehicle's traffic fines, with the last day to
+   * answer (BC60, ADR 0128). Off by default; while off nothing is listed or added.
+   */
+  readonly vehicleLetters: boolean;
+  /** Days the worker's name stays on a letter after it was answered. */
+  readonly vehicleLetterDays: number;
+  /** Years after the facts a letter is kept, also while it is off; never more than three. */
+  readonly vehicleLetterYears: number;
+  /**
    * Whether the 1981 decree's list covers the company's work, as the company answers. Null only
    * changes wording; 'no' also keeps hours lost to a weather stop out of the payroll file.
    */
@@ -127,6 +169,27 @@ export interface CompanyChoiceValues {
    * shown.
    */
   readonly weatherAbsences: boolean;
+  /**
+   * What administrators record per manual worker for the payroll office beside the wage category
+   * and travel (BC35, ADR 0118), each its own choice: the hours of special, unhealthy or heavy
+   * work, the hours in shifts, at night or with the tide, and whose tools the worker uses. All off
+   * by default; while one is off, the server lists and adds none of it, and what is there stays.
+   */
+  readonly paySpecialWork: boolean;
+  readonly payShiftHours: boolean;
+  readonly payOwnTools: boolean;
+  /**
+   * Whether administrators keep a log of privacy requests and data incidents (BC63, ADR 0119).
+   * Off by default; while off the server lists and adds nothing.
+   */
+  readonly privacyLog: boolean;
+  /** Years a closed line of that log is kept, also while it is off; the company's own choice. */
+  readonly privacyLogYears: number;
+  /**
+   * Whether the company keeps its waste removals per site in Flie (BC52, ADR 0115). Off by default;
+   * while off the server lists, adds and changes none, and what is there stays.
+   */
+  readonly wasteRegister: boolean;
   readonly regionalWalloonSoil: boolean;
   readonly regionalBrusselsSoil: boolean;
   readonly regionalFlemishSoil: boolean;
@@ -148,6 +211,53 @@ export interface CompanyChoiceValues {
    * default; administrators only, advice only.
    */
   readonly chainCheck: boolean;
+  /**
+   * Whether work orders ask what is known about asbestos before the job, and take a find during it
+   * (BC48, ADR 0096; Code of well-being at work, art. VI.3-10). Advice only; off by default.
+   */
+  readonly asbestosCheck: boolean;
+  /**
+   * Whether the company keeps the boilers and cooling it has in service in Flie (BC57, ADR 0116).
+   * Off by default; while off the server lists and takes nothing, and what is there stays.
+   */
+  readonly maintenanceRegister: boolean;
+  /**
+   * Whether administrators collect, per project, what counts for the energy performance
+   * declaration (BC62, ADR 0117). Off by default, on the same terms.
+   */
+  readonly energyEvidence: boolean;
+  /**
+   * The sick-pay refund page's own facts about the company (BC50, ADR 0123): the size class and
+   * the day it is known from, the compensation office and who sends the certificates. Null is not
+   * known. Nothing about a worker or an absence is stored.
+   */
+  readonly sickPaySize: SickPaySize | null;
+  readonly sickPaySizeOn: LocalDate | null;
+  readonly sickPayOffice: string | null;
+  readonly sickPayOfficeUrl: string | null;
+  readonly sickPaySender: SickPaySender | null;
+  /**
+   * Whether administrators record part-time engagements and see their notice days and deviations
+   * (BC55, ADR 0124). Off by default: nothing is recorded or shown.
+   */
+  readonly partTime: boolean;
+  /** Working days of notice for a variable schedule, copied from the work rules. */
+  readonly partTimeNoticeDays: number;
+  /** The generally binding agreement that shortens the seven days, as the company typed it. */
+  readonly partTimeAgreement: string | null;
+  readonly partTimeAppNotice: PartTimeAppNotice | null;
+  /**
+   * Whether administrators confirm who worked as a team on site, for the list the wage-tax
+   * exemption asks (BC51, ADR 0125). Off by default: nothing is recorded or shown.
+   */
+  readonly teamWork: boolean;
+  /**
+   * Whether the office records installed devices and the notices about them in Flie (BC56,
+   * ADR 0122): customers' contact facts. Off by default; while off the server lists and adds none.
+   */
+  readonly installerNotices: boolean;
+  /** Years a device is kept, also while it is off; the company's own choice. */
+  readonly installerNoticeYears: number;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -161,6 +271,8 @@ export const WORKER_SCREEN_FIELDS = [
   'workerFirstAid',
   'workerDeliveries',
   'workerVehiclePapers',
+  'workerEnergyPhoto',
+  'workerProductSheets',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
@@ -192,6 +304,14 @@ export function workerScreens(values: CompanyChoiceValues): WorkerScreens {
   };
 }
 
+/** The range an administrator can choose from. */
+export const SITE_PHOTO_YEARS = [1, 30] as const;
+
+/** The range an administrator can choose from. */
+export const VEHICLE_LETTER_DAYS = [30, 365] as const;
+/** The range an administrator can choose from. */
+export const VEHICLE_LETTER_YEARS = [1, 3] as const;
+
 /** The cards whose last change is recorded; the withholding card holds two values. */
 export type ChoiceCard =
   | 'subcontractorCounting'
@@ -208,10 +328,22 @@ export type ChoiceCard =
   | 'groundPlansNote'
   | 'equipmentRegister'
   | 'accidentLog'
+  | 'neighbourPhotos'
+  | 'vehicleLetters'
   | 'weatherList'
   | 'limosaSeen'
   | 'chainCheck'
-  | 'weatherAbsences';
+  | 'weatherAbsences'
+  | 'asbestosCheck'
+  | 'payRecords'
+  | 'privacyLog'
+  | 'maintenanceRegister'
+  | 'energyEvidence'
+  | 'sickPay'
+  | 'partTime'
+  | 'teamWork'
+  | 'wasteRegister'
+  | 'installerNotices';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -227,10 +359,22 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'groundPlansNote',
   'equipmentRegister',
   'accidentLog',
+  'neighbourPhotos',
+  'vehicleLetters',
   'weatherList',
   'limosaSeen',
   'chainCheck',
   'weatherAbsences',
+  'asbestosCheck',
+  'payRecords',
+  'privacyLog',
+  'maintenanceRegister',
+  'energyEvidence',
+  'sickPay',
+  'partTime',
+  'teamWork',
+  'wasteRegister',
+  'installerNotices',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -263,6 +407,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerFirstAid: false,
   workerDeliveries: false,
   workerVehiclePapers: false,
+  workerEnergyPhoto: false,
+  workerProductSheets: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,
@@ -274,9 +420,21 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   equipmentRegister: false,
   accidentLog: false,
   accidentYears: 10,
+  neighbourPhotos: false,
+  neighbourPhotoYears: 5,
+  neighbourInteriors: false,
+  vehicleLetters: false,
+  vehicleLetterDays: 90,
+  vehicleLetterYears: 3,
   weatherListActivity: null,
   limosaSeen: false,
   weatherAbsences: false,
+  paySpecialWork: false,
+  payShiftHours: false,
+  payOwnTools: false,
+  privacyLog: false,
+  privacyLogYears: 5,
+  wasteRegister: false,
   regionalWalloonSoil: false,
   regionalBrusselsSoil: false,
   regionalFlemishSoil: false,
@@ -290,6 +448,21 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalFinds: false,
   regionalEnergyPapers: false,
   chainCheck: false,
+  asbestosCheck: false,
+  maintenanceRegister: false,
+  energyEvidence: false,
+  sickPaySize: null,
+  sickPaySizeOn: null,
+  sickPayOffice: null,
+  sickPayOfficeUrl: null,
+  sickPaySender: null,
+  partTime: false,
+  partTimeNoticeDays: 7,
+  partTimeAgreement: null,
+  partTimeAppNotice: null,
+  teamWork: false,
+  installerNotices: false,
+  installerNoticeYears: 5,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -309,21 +482,121 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     groundPlansNote: null,
     equipmentRegister: null,
     accidentLog: null,
+    neighbourPhotos: null,
+    vehicleLetters: null,
     weatherList: null,
     limosaSeen: null,
     chainCheck: null,
     weatherAbsences: null,
+    asbestosCheck: null,
+    payRecords: null,
+    privacyLog: null,
+    maintenanceRegister: null,
+    energyEvidence: null,
+    sickPay: null,
+    partTime: null,
+    teamWork: null,
+    wasteRegister: null,
+    installerNotices: null,
   },
   version: 0,
 };
 
 type Field = keyof CompanyChoiceValues;
 
+/** A trimmed text, null when empty, or undefined when it is no text or too long. */
+function choiceText(value: unknown, max: number): string | null | undefined {
+  if (value === null) return null;
+  if (typeof value !== 'string') return undefined;
+  const text = value.trim();
+  if (text === '') return null;
+  return text.length <= max ? text : undefined;
+}
+
+/** A web address over https without a user name or password. */
+function isHttpsUrl(value: string): boolean {
+  if (!value.startsWith('https://') || /\s/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.hostname !== '' && url.username === '' && url.password === '';
+  } catch {
+    return false;
+  }
+}
+
+type Added = Pick<
+  CompanyChoiceValues,
+  | 'sickPaySize'
+  | 'sickPaySizeOn'
+  | 'sickPayOffice'
+  | 'sickPayOfficeUrl'
+  | 'sickPaySender'
+  | 'partTime'
+  | 'partTimeNoticeDays'
+  | 'partTimeAgreement'
+  | 'partTimeAppNotice'
+  | 'teamWork'
+>;
+
+/** The values of BC50, BC55 and BC51; one a body leaves out keeps its current value. */
+function readAddedChoices(
+  body: Readonly<Record<string, unknown>>,
+  current: CompanyChoiceValues,
+): { readonly values: Added } | { readonly field: Field } {
+  const sent = (field: keyof Added): unknown => (field in body ? body[field] : current[field]);
+  const size = sent('sickPaySize');
+  if (size !== null && !(SICK_PAY_SIZES as readonly unknown[]).includes(size))
+    return { field: 'sickPaySize' };
+  const sizeOn = sent('sickPaySizeOn');
+  if (sizeOn !== null && !isLocalDate(sizeOn)) return { field: 'sickPaySizeOn' };
+  const office = choiceText(sent('sickPayOffice'), CHOICE_TEXT_MAX);
+  if (office === undefined) return { field: 'sickPayOffice' };
+  const url = choiceText(sent('sickPayOfficeUrl'), CHOICE_URL_MAX);
+  if (url === undefined || (url !== null && !isHttpsUrl(url))) return { field: 'sickPayOfficeUrl' };
+  const sender = sent('sickPaySender');
+  if (sender !== null && !(SICK_PAY_SENDERS as readonly unknown[]).includes(sender))
+    return { field: 'sickPaySender' };
+  const partTime = sent('partTime');
+  if (typeof partTime !== 'boolean') return { field: 'partTime' };
+  const days = sent('partTimeNoticeDays');
+  if (
+    typeof days !== 'number' ||
+    !Number.isInteger(days) ||
+    days < PART_TIME_NOTICE_MIN ||
+    days > PART_TIME_NOTICE_MAX
+  )
+    return { field: 'partTimeNoticeDays' };
+  const agreement = choiceText(sent('partTimeAgreement'), CHOICE_TEXT_MAX);
+  if (agreement === undefined) return { field: 'partTimeAgreement' };
+  const appNotice = sent('partTimeAppNotice');
+  if (appNotice !== null && !(PART_TIME_APP_NOTICES as readonly unknown[]).includes(appNotice))
+    return { field: 'partTimeAppNotice' };
+  const teamWork = sent('teamWork');
+  if (typeof teamWork !== 'boolean') return { field: 'teamWork' };
+  return {
+    values: {
+      sickPaySize: size as SickPaySize | null,
+      // A day without a class says nothing.
+      sickPaySizeOn: size === null ? null : sizeOn,
+      sickPayOffice: office,
+      sickPayOfficeUrl: url,
+      sickPaySender: sender as SickPaySender | null,
+      partTime,
+      partTimeNoticeDays: days,
+      partTimeAgreement: agreement,
+      partTimeAppNotice: appNotice as PartTimeAppNotice | null,
+      teamWork,
+    },
+  };
+}
+
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
- * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, the equipment register, the
- * accident log or its years or the weather-list answer, from a page saved before that choice existed,
+ * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
+ * `asbestosCheck`, `wasteRegister`, the pay records, the
+ * privacy log or its years, `maintenanceRegister`, `energyEvidence`, the equipment register, the
+ * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51 or BC55, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
 export function readChoiceValues(
@@ -397,6 +670,36 @@ export function readChoiceValues(
     accidentYears > WITHHOLDING_YEARS_MAX
   )
     return { ok: false, field: 'accidentYears' };
+  const neighbourPhotos = body['neighbourPhotos'] ?? current.neighbourPhotos;
+  if (typeof neighbourPhotos !== 'boolean') return { ok: false, field: 'neighbourPhotos' };
+  const neighbourPhotoYears = body['neighbourPhotoYears'] ?? current.neighbourPhotoYears;
+  if (
+    typeof neighbourPhotoYears !== 'number' ||
+    !Number.isInteger(neighbourPhotoYears) ||
+    neighbourPhotoYears < SITE_PHOTO_YEARS[0] ||
+    neighbourPhotoYears > SITE_PHOTO_YEARS[1]
+  )
+    return { ok: false, field: 'neighbourPhotoYears' };
+  const neighbourInteriors = body['neighbourInteriors'] ?? current.neighbourInteriors;
+  if (typeof neighbourInteriors !== 'boolean') return { ok: false, field: 'neighbourInteriors' };
+  const vehicleLetters = body['vehicleLetters'] ?? current.vehicleLetters;
+  if (typeof vehicleLetters !== 'boolean') return { ok: false, field: 'vehicleLetters' };
+  const vehicleLetterDays = body['vehicleLetterDays'] ?? current.vehicleLetterDays;
+  if (
+    typeof vehicleLetterDays !== 'number' ||
+    !Number.isInteger(vehicleLetterDays) ||
+    vehicleLetterDays < VEHICLE_LETTER_DAYS[0] ||
+    vehicleLetterDays > VEHICLE_LETTER_DAYS[1]
+  )
+    return { ok: false, field: 'vehicleLetterDays' };
+  const vehicleLetterYears = body['vehicleLetterYears'] ?? current.vehicleLetterYears;
+  if (
+    typeof vehicleLetterYears !== 'number' ||
+    !Number.isInteger(vehicleLetterYears) ||
+    vehicleLetterYears < VEHICLE_LETTER_YEARS[0] ||
+    vehicleLetterYears > VEHICLE_LETTER_YEARS[1]
+  )
+    return { ok: false, field: 'vehicleLetterYears' };
   const weatherList =
     'weatherListActivity' in body ? body['weatherListActivity'] : current.weatherListActivity;
   if (
@@ -408,6 +711,24 @@ export function readChoiceValues(
   if (typeof limosaSeen !== 'boolean') return { ok: false, field: 'limosaSeen' };
   const weatherAbsences = body['weatherAbsences'] ?? current.weatherAbsences;
   if (typeof weatherAbsences !== 'boolean') return { ok: false, field: 'weatherAbsences' };
+  const paySpecialWork = body['paySpecialWork'] ?? current.paySpecialWork;
+  if (typeof paySpecialWork !== 'boolean') return { ok: false, field: 'paySpecialWork' };
+  const payShiftHours = body['payShiftHours'] ?? current.payShiftHours;
+  if (typeof payShiftHours !== 'boolean') return { ok: false, field: 'payShiftHours' };
+  const payOwnTools = body['payOwnTools'] ?? current.payOwnTools;
+  if (typeof payOwnTools !== 'boolean') return { ok: false, field: 'payOwnTools' };
+  const privacyLog = body['privacyLog'] ?? current.privacyLog;
+  if (typeof privacyLog !== 'boolean') return { ok: false, field: 'privacyLog' };
+  const privacyLogYears = body['privacyLogYears'] ?? current.privacyLogYears;
+  if (
+    typeof privacyLogYears !== 'number' ||
+    !Number.isInteger(privacyLogYears) ||
+    privacyLogYears < WITHHOLDING_YEARS_MIN ||
+    privacyLogYears > WITHHOLDING_YEARS_MAX
+  )
+    return { ok: false, field: 'privacyLogYears' };
+  const wasteRegister = body['wasteRegister'] ?? current.wasteRegister;
+  if (typeof wasteRegister !== 'boolean') return { ok: false, field: 'wasteRegister' };
   const walloonSoil = body['regionalWalloonSoil'] ?? current.regionalWalloonSoil;
   if (typeof walloonSoil !== 'boolean') return { ok: false, field: 'regionalWalloonSoil' };
   const brusselsSoil = body['regionalBrusselsSoil'] ?? current.regionalBrusselsSoil;
@@ -434,6 +755,24 @@ export function readChoiceValues(
   if (typeof energyPapers !== 'boolean') return { ok: false, field: 'regionalEnergyPapers' };
   const chainCheck = body['chainCheck'] ?? current.chainCheck;
   if (typeof chainCheck !== 'boolean') return { ok: false, field: 'chainCheck' };
+  const asbestosCheck = body['asbestosCheck'] ?? current.asbestosCheck;
+  if (typeof asbestosCheck !== 'boolean') return { ok: false, field: 'asbestosCheck' };
+  const maintenanceRegister = body['maintenanceRegister'] ?? current.maintenanceRegister;
+  if (typeof maintenanceRegister !== 'boolean') return { ok: false, field: 'maintenanceRegister' };
+  const energyEvidence = body['energyEvidence'] ?? current.energyEvidence;
+  if (typeof energyEvidence !== 'boolean') return { ok: false, field: 'energyEvidence' };
+  const added = readAddedChoices(body, current);
+  if ('field' in added) return { ok: false, field: added.field };
+  const installerNotices = body['installerNotices'] ?? current.installerNotices;
+  if (typeof installerNotices !== 'boolean') return { ok: false, field: 'installerNotices' };
+  const installerNoticeYears = body['installerNoticeYears'] ?? current.installerNoticeYears;
+  if (
+    typeof installerNoticeYears !== 'number' ||
+    !Number.isInteger(installerNoticeYears) ||
+    installerNoticeYears < WITHHOLDING_YEARS_MIN ||
+    installerNoticeYears > WITHHOLDING_YEARS_MAX
+  )
+    return { ok: false, field: 'installerNoticeYears' };
   return {
     ok: true,
     values: {
@@ -456,9 +795,21 @@ export function readChoiceValues(
       equipmentRegister,
       accidentLog,
       accidentYears,
+      neighbourPhotos,
+      neighbourPhotoYears,
+      neighbourInteriors,
+      vehicleLetters,
+      vehicleLetterDays,
+      vehicleLetterYears,
       weatherListActivity: weatherList as WeatherListActivity | null,
       limosaSeen,
       weatherAbsences,
+      paySpecialWork,
+      payShiftHours,
+      payOwnTools,
+      privacyLog,
+      privacyLogYears,
+      wasteRegister,
       regionalWalloonSoil: walloonSoil,
       regionalBrusselsSoil: brusselsSoil,
       regionalFlemishSoil: flemishSoil,
@@ -472,6 +823,12 @@ export function readChoiceValues(
       regionalFinds: finds,
       regionalEnergyPapers: energyPapers,
       chainCheck,
+      asbestosCheck,
+      maintenanceRegister,
+      energyEvidence,
+      ...added.values,
+      installerNotices,
+      installerNoticeYears,
     },
   };
 }
@@ -513,10 +870,46 @@ export function changedCards(
   if (before.equipmentRegister !== after.equipmentRegister) changed.push('equipmentRegister');
   if (before.accidentLog !== after.accidentLog || before.accidentYears !== after.accidentYears)
     changed.push('accidentLog');
+  if (
+    before.neighbourPhotos !== after.neighbourPhotos ||
+    before.neighbourPhotoYears !== after.neighbourPhotoYears ||
+    before.neighbourInteriors !== after.neighbourInteriors
+  )
+    changed.push('neighbourPhotos');
+  if (
+    before.vehicleLetters !== after.vehicleLetters ||
+    before.vehicleLetterDays !== after.vehicleLetterDays ||
+    before.vehicleLetterYears !== after.vehicleLetterYears
+  )
+    changed.push('vehicleLetters');
   if (before.weatherListActivity !== after.weatherListActivity) changed.push('weatherList');
   if (before.limosaSeen !== after.limosaSeen) changed.push('limosaSeen');
   if (before.chainCheck !== after.chainCheck) changed.push('chainCheck');
   if (before.weatherAbsences !== after.weatherAbsences) changed.push('weatherAbsences');
+  if (before.asbestosCheck !== after.asbestosCheck) changed.push('asbestosCheck');
+  if (
+    before.paySpecialWork !== after.paySpecialWork ||
+    before.payShiftHours !== after.payShiftHours ||
+    before.payOwnTools !== after.payOwnTools
+  )
+    changed.push('payRecords');
+  if (before.privacyLog !== after.privacyLog || before.privacyLogYears !== after.privacyLogYears)
+    changed.push('privacyLog');
+  if (before.maintenanceRegister !== after.maintenanceRegister) changed.push('maintenanceRegister');
+  if (before.energyEvidence !== after.energyEvidence) changed.push('energyEvidence');
+  const differs = (...fields: readonly Field[]): boolean =>
+    fields.some((field) => before[field] !== after[field]);
+  if (differs('sickPaySize', 'sickPaySizeOn', 'sickPayOffice', 'sickPayOfficeUrl', 'sickPaySender'))
+    changed.push('sickPay');
+  if (differs('partTime', 'partTimeNoticeDays', 'partTimeAgreement', 'partTimeAppNotice'))
+    changed.push('partTime');
+  if (differs('teamWork')) changed.push('teamWork');
+  if (before.wasteRegister !== after.wasteRegister) changed.push('wasteRegister');
+  if (
+    before.installerNotices !== after.installerNotices ||
+    before.installerNoticeYears !== after.installerNoticeYears
+  )
+    changed.push('installerNotices');
   return changed;
 }
 

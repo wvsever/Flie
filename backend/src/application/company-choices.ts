@@ -48,7 +48,9 @@ const asBody = (raw: unknown): Body =>
   typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Body) : {};
 
 /** The stored choices, or every default; for the server's own advice and rules. */
-export async function currentChoices(store: CompanyChoicesStore): Promise<CompanyChoicesView> {
+export async function currentChoices(
+  store: Pick<CompanyChoicesStore, 'get'>,
+): Promise<CompanyChoicesView> {
   return (await store.get()) ?? DEFAULT_COMPANY_CHOICES;
 }
 
@@ -69,6 +71,8 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   workerFirstAid: view.workerFirstAid,
   workerDeliveries: view.workerDeliveries,
   workerVehiclePapers: view.workerVehiclePapers,
+  workerEnergyPhoto: view.workerEnergyPhoto,
+  workerProductSheets: view.workerProductSheets,
   economicNoticeCount: view.economicNoticeCount,
   economicNoticeAdvice: view.economicNoticeAdvice,
   diaryTemperature: view.diaryTemperature,
@@ -79,9 +83,21 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   equipmentRegister: view.equipmentRegister,
   accidentLog: view.accidentLog,
   accidentYears: view.accidentYears,
+  neighbourPhotos: view.neighbourPhotos,
+  neighbourPhotoYears: view.neighbourPhotoYears,
+  neighbourInteriors: view.neighbourInteriors,
+  vehicleLetters: view.vehicleLetters,
+  vehicleLetterDays: view.vehicleLetterDays,
+  vehicleLetterYears: view.vehicleLetterYears,
   weatherListActivity: view.weatherListActivity,
   limosaSeen: view.limosaSeen,
   weatherAbsences: view.weatherAbsences,
+  paySpecialWork: view.paySpecialWork,
+  payShiftHours: view.payShiftHours,
+  payOwnTools: view.payOwnTools,
+  privacyLog: view.privacyLog,
+  privacyLogYears: view.privacyLogYears,
+  wasteRegister: view.wasteRegister,
   regionalWalloonSoil: view.regionalWalloonSoil,
   regionalBrusselsSoil: view.regionalBrusselsSoil,
   regionalFlemishSoil: view.regionalFlemishSoil,
@@ -95,6 +111,21 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   regionalFinds: view.regionalFinds,
   regionalEnergyPapers: view.regionalEnergyPapers,
   chainCheck: view.chainCheck,
+  asbestosCheck: view.asbestosCheck,
+  maintenanceRegister: view.maintenanceRegister,
+  energyEvidence: view.energyEvidence,
+  sickPaySize: view.sickPaySize,
+  sickPaySizeOn: view.sickPaySizeOn,
+  sickPayOffice: view.sickPayOffice,
+  sickPayOfficeUrl: view.sickPayOfficeUrl,
+  sickPaySender: view.sickPaySender,
+  partTime: view.partTime,
+  partTimeNoticeDays: view.partTimeNoticeDays,
+  partTimeAgreement: view.partTimeAgreement,
+  partTimeAppNotice: view.partTimeAppNotice,
+  teamWork: view.teamWork,
+  installerNotices: view.installerNotices,
+  installerNoticeYears: view.installerNoticeYears,
 });
 
 export async function getCompanyChoices(

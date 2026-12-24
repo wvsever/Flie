@@ -355,6 +355,8 @@ export class ReadyCheckSection {
       // BC27, ADR 0069: advice with its source, no penalty and no exemption decided.
       case 'ground-plans-missing':
       case 'ground-region-unknown':
+      case 'asbestos-open':
+      case 'asbestos-doubt':
         return this.i18n.t(`ready.code.${item.code}`, { site: item.site ?? '' });
       // BC27, ADR 0090: what has no day recorded, and the last day to phone where that is open.
       case 'pipeline-steps': {
@@ -373,6 +375,15 @@ export class ReadyCheckSection {
           : '';
         return `${text}${by} ${this.i18n.t('ready.pipeline.source')}`;
       }
+      // BC61, ADR 0121: a question about the customer's paper, with its source.
+      case 'fire-permission-missing':
+      case 'fire-permission-ended':
+      case 'fire-permission-early':
+      case 'fire-employer-unknown':
+        return `${this.i18n.t(`ready.code.${item.code}`, {
+          site: item.site ?? '',
+          date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
+        })} ${this.i18n.t('ready.fire.source')}`;
       // BC36, ADR 0031 amendment: advice with its source, only where the company asked for it.
       case 'chain-check':
         return this.i18n.t('ready.code.chain-check', {
@@ -380,6 +391,12 @@ export class ReadyCheckSection {
           parts: new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
             (item.parts ?? []).map((part) => this.i18n.t(`ready.chain.${part}`)),
           ),
+        });
+      case 'diisocyanate-training':
+      case 'diisocyanates-unknown':
+        return this.i18n.t(`ready.code.${item.code}`, {
+          site: item.site ?? item.name,
+          products: item.label ?? '',
         });
       case 'safety-missing':
         return this.i18n.t('ready.code.safety-missing', {
@@ -465,6 +482,9 @@ export class ReadyCheckSection {
   }
 
   protected link(item: ReadyItem): string {
+    if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
+      return `/work-orders/${item.id}/asbestos`;
+    if (item.code.startsWith('fire-')) return `/work-orders/${item.id}/fire-permission`;
     if (item.subject === 'order') return `/work-orders/${item.id}/ground-works`;
     // The chain of companies is on the Sites page, under its project.
     if (item.code === 'chain-check') return '/sites';
@@ -473,6 +493,9 @@ export class ReadyCheckSection {
   }
 
   protected linkKey(item: ReadyItem): MessageKey {
+    if (item.code === 'asbestos-open' || item.code === 'asbestos-doubt')
+      return 'ready.openAsbestos';
+    if (item.code.startsWith('fire-')) return 'ready.openFire';
     if (item.subject === 'order') return 'ready.openGroundWorks';
     if (item.code === 'chain-check') return 'ready.openChain';
     if (item.subject === 'site') return 'ready.openSite';

@@ -10,17 +10,54 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./official-identifiers').then((m) => m.OfficialIdentifiers),
   },
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
+  // A worker leaves: dates and loose ends (BC53, ADR 0095).
+  {
+    path: 'workers/leaving/:id',
+    loadComponent: () => import('./worker-leaving').then((m) => m.WorkerLeaving),
+  },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  // Part-time workers: notice and deviations, a company choice (BC55, ADR 0124).
+  { path: 'part-time', loadComponent: () => import('./part-time').then((m) => m.PartTimePage) },
   // The register of equipment inspections, a company choice (BC37, ADR 0111).
   {
     path: 'equipment-inspections',
     loadComponent: () => import('./equipment-inspections').then((m) => m.EquipmentInspections),
   },
+  // Boilers and cooling in service for customers, a company choice (BC57, ADR 0116).
+  {
+    path: 'maintenance',
+    loadComponent: () => import('./maintenance').then((m) => m.Maintenance),
+  },
+  {
+    path: 'maintenance/:id',
+    loadComponent: () => import('./appliance-detail').then((m) => m.ApplianceDetail),
+  },
+  // Evidence for the energy performance declaration, a company choice (BC62, ADR 0117).
+  {
+    path: 'projects/:id/energy',
+    loadComponent: () => import('./project-energy').then((m) => m.ProjectEnergy),
+  },
+  // Hazardous products and their safety data sheets (BC49, ADR 0114).
+  {
+    path: 'hazardous-products',
+    loadComponent: () => import('./hazardous-products').then((m) => m.HazardousProducts),
+  },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112).
   {
     path: 'accidents',
     loadComponent: () => import('./accidents').then((m) => m.Accidents),
+  },
+  // Installed devices and the installer's notices, a company choice (BC56, ADR 0122).
+  {
+    path: 'work-orders/:id/installed-devices',
+    loadComponent: () => import('./installed-devices'),
+  },
+  { path: 'installer-notices', loadComponent: () => import('./installer-notices') },
+  // Letters about vehicles' traffic fines, a company choice (BC60, ADR 0128).
+  {
+    path: 'vehicle-letters',
+    loadComponent: () => import('./vehicle-letters').then((m) => m.VehicleLetters),
   },
   // An inspection dossier per site (BC37, ADR 0110), opened from the site page.
   {
@@ -73,6 +110,15 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
+  },
+  // The company's privacy papers, and its log of requests and incidents (BC63, ADR 0119).
+  {
+    path: 'settings/privacy-papers',
+    loadComponent: () => import('./privacy-papers').then((m) => m.PrivacyPapersPage),
+  },
+  {
+    path: 'settings/privacy-log',
+    loadComponent: () => import('./privacy-log').then((m) => m.PrivacyLogPage),
   },
   // A public claim's detailed statement (BC25, ADR 0094), linked from the claim.
   {

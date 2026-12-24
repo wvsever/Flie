@@ -154,6 +154,14 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-e7df486c-0a62-4385-8f93-bda674c0c838"></a>[BC17: a renovation premium sheet per invoice](decisions/d-e7df486c-0a62-4385-8f93-bda674c0c838.md)
 - <a id="d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915"></a>[BC36 with BC4: the owner accepts the Flemish chain check as a company setting](decisions/d-c2b7f0d4-5e19-4a86-b3f1-8d60e7a4c915.md)
 - <a id="d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18"></a>[Whole days not worked because of the weather become a company setting](decisions/d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18.md)
+- <a id="d-95f0c843-acdb-4f1d-833b-f4830b14a1e8"></a>[The owner wants all sixteen proposed tickets, after-sales included](decisions/d-95f0c843-acdb-4f1d-833b-f4830b14a1e8.md)
+- <a id="d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017"></a>[Boilers and cooling in service, as a company choice (BC57)](decisions/d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017.md)
+- <a id="d-893a0911-4651-4eba-821c-17be861549dc"></a>[Energy performance evidence per project, as a company choice (BC62)](decisions/d-893a0911-4651-4eba-821c-17be861549dc.md)
+- <a id="d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39"></a>[BC49: hazardous products per site, their safety data sheets and the diisocyanate training](decisions/d-66e75aa4-ed2d-43e3-acaf-fcb84388ca39.md)
+- <a id="d-89e333c7-c8f0-421a-8c9f-1c471a5cf456"></a>[BC52: waste removals per site as a company choice, off by default](decisions/d-89e333c7-c8f0-421a-8c9f-1c471a5cf456.md)
+- <a id="d-1911626c-faf3-4a3a-998b-56b040001a63"></a>[BC60: letters about traffic fines on company vehicles](decisions/d-1911626c-faf3-4a3a-998b-56b040001a63.md)
+- <a id="d-8378d60c-46f1-455a-9146-4c18e0b8330a"></a>[BC54: photos of the street and the neighbours, and access over their land](decisions/d-8378d60c-46f1-455a-9146-4c18e0b8330a.md)
+- <a id="d-3014674e-b56e-448a-bdf1-d3d249093464"></a>[BC58: the dates of a public tender, on its quotation](decisions/d-3014674e-b56e-448a-bdf1-d3d249093464.md)
 
 ## D-81b38daf-017a-4081-88eb-6cad2d4b34a9
 
@@ -168,3 +176,6 @@ Each entry has its own page. The links below keep older links to this page worki
 **Alternatives considered** — Two full reviews for every dated record; leaving the dates out.
 
 **Owning detail** — [ADR 0058](adr/0058-legal-review-factory.md#amendment--one-review-when-only-a-start-date-is-added-23-december-2026).
+- <a id="d-f140303d-50e2-48de-9706-6d4f4d025302"></a>[The two safety-plan papers with a quotation](decisions/d-f140303d-50e2-48de-9706-6d4f4d025302.md)
+- <a id="d-1c8d5f27-b794-43f5-a891-a863cdf7c359"></a>[Fire permission in a customer's business](decisions/d-1c8d5f27-b794-43f5-a891-a863cdf7c359.md)
+- <a id="d-0efe550f-352e-48ae-9965-2aa8d6e8219a"></a>[Installed equipment and the installer's notices](decisions/d-0efe550f-352e-48ae-9965-2aa8d6e8219a.md)

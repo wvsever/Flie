@@ -68,7 +68,7 @@ describe('ObligationInventoryPage (BC32, ADR 0072)', () => {
     expect(root.querySelector('[role="note"]')?.textContent).toContain(
       'not a statement of compliance',
     );
-    expect(root.textContent).toContain('Version 13, 24 December 2026');
+    expect(root.textContent).toContain('Version 15, 24 December 2026');
   });
 
   it('shows a rule’s facts, its end and its ticket', async () => {
@@ -82,7 +82,7 @@ describe('ObligationInventoryPage (BC32, ADR 0072)', () => {
 
   it('shows unknown where nothing is recorded, and not covered without a ticket', async () => {
     await render();
-    const title = 'Keep safety data sheets';
+    const title = 'Use machinery with a declaration of conf';
     for (const name of [
       'instrument',
       'from',
