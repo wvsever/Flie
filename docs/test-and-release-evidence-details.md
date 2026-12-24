@@ -120,3 +120,7 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-da502441-a1f2-4d35-a3fc-49b8545aeb34"></a>[Letters about traffic fines on company vehicles (BC60)](evidence/ev-da502441-a1f2-4d35-a3fc-49b8545aeb34.md)
 - <a id="ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58"></a>[Photos of the street and the neighbours, and access notices (BC54)](evidence/ev-85494e08-c2fe-423b-bbd7-9f910f6c8f58.md)
 - <a id="ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39"></a>[Dates of a public tender on its quotation (BC58)](evidence/ev-60ef5106-e5b7-459d-b1ad-7aec2fec9c39.md)
+- <a id="ev-d033f2ae-c285-4b33-b663-5a82982aaacb"></a>[Acceptance and guarantee dates (BC65)](evidence/ev-d033f2ae-c285-4b33-b663-5a82982aaacb.md)
+- <a id="ev-7c43f621-36a2-419e-a729-6508987d836f"></a>[Complaints and repairs after handover (BC64)](evidence/ev-7c43f621-36a2-419e-a729-6508987d836f.md)
+- <a id="ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511"></a>[Money held back and guarantees (BC68)](evidence/ev-b3871fb5-c1ba-4a38-bcca-0026baf6c511.md)
+- <a id="ev-171bd4c7-a348-4160-bde6-037e586b011d"></a>[Maintenance contracts and their renewal (BC76)](evidence/ev-171bd4c7-a348-4160-bde6-037e586b011d.md)

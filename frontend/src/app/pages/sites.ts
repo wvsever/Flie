@@ -29,6 +29,12 @@ import { SitePermitReminder } from './site-permit-reminder';
     SitePermitReminder,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    /* A project's links sit under each other, so each is a full touch target. */
+    .row-main > a.small {
+      padding: 0.375rem 0;
+    }
+  `,
   template: `
     <div class="page page-split page-split-form">
       <header class="page-header">

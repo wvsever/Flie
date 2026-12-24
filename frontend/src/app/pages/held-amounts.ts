@@ -37,6 +37,11 @@ import {
   selector: 'flie-held-amounts',
   imports: [FormField, HeldAmountDetail, HeldAmountForm, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .row-title {
+      text-align: start;
+    }
+  `,
   template: `
     <div class="page">
       <header class="page-header">

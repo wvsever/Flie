@@ -2979,6 +2979,8 @@ async function companyChoices(): Promise<{
     maintenanceRegister: true,
     energyEvidence: true,
     workerEnergyPhoto: true,
+    // Complaints and repairs after handover; also on here only (ADR 0130).
+    afterSales: true,
     // The installer's monthly and quarterly notices; also on here only (ADR 0122).
     installerNotices: true,
     // On in the demo only (ADR 0127).
@@ -4288,6 +4290,76 @@ async function appliances(): Promise<number> {
 }
 
 /**
+ * Work that was handed over (BC64, BC65, BC68, BC76): the house accepted with a reservation under a
+ * Breyne deposit whose first half was asked eighteen days ago, a leak on the archived site of a
+ * finished project with a step that is late, and a consumer's maintenance contract that renews.
+ * All invented. Counts what the Overview then names.
+ */
+async function afterHandover(): Promise<number> {
+  await api('admin', 'PUT', `/projects/${projectIds.house}/acceptance`, {
+    version: 0,
+    contractOn: addDays(today, -700),
+    singleAcceptance: false,
+    provisionalOn: addDays(today, -325),
+    reserved: true,
+    reservations: text.afterHandover.reservation,
+    finalOn: null,
+    guaranteeEndsOn: addDays(today, 40),
+  });
+  const heldId = randomUUID();
+  await api('admin', 'POST', '/held-amounts', {
+    id: heldId,
+    projectId: projectIds.house,
+    side: 'ours',
+    party: text.afterHandover.buyer,
+    form: 'bank-guarantee',
+    amountCents: 1_250_000,
+    rule: 'breyne',
+    reference: 'SYNTH-BANK-1',
+    heldOn: addDays(today, -700),
+  });
+  await api('admin', 'POST', `/held-amounts/${heldId}/releases`, {
+    id: randomUUID(),
+    part: 'provisional',
+    amountCents: 625_000,
+    askedOn: addDays(today, -18),
+  });
+  await api('admin', 'POST', '/after-sales', {
+    id: randomUUID(),
+    worksiteId: siteIds.mons,
+    reportedOn: addDays(today, -9),
+    reportedBy: text.afterHandover.customer,
+    description: text.afterHandover.leak,
+    basis: 'undecided',
+    state: 'waiting',
+    nextStep: text.afterHandover.nextStep,
+    nextBy: addDays(today, -1),
+    employerId: employerIds.roofer,
+  });
+  await api('admin', 'POST', '/maintenance-contracts', {
+    id: randomUUID(),
+    worksiteId: siteIds.mechelen,
+    label: text.afterHandover.contract,
+    reference: 'SYNTH-CONTRACT-1',
+    customer: text.afterHandover.customer,
+    customerKind: 'consumer',
+    startsOn: addDays(today, -300),
+    endsOn: addDays(today, 64),
+    renewalMonths: 12,
+    objectBy: addDays(today, 34),
+    noticeMonths: 2,
+  });
+  const reminders = await api<{
+    ending: { guarantees: unknown[] };
+    afterSales: unknown[];
+    held: unknown[];
+    contracts: unknown[];
+  }>('admin', 'GET', '/handover-reminders');
+  const { ending, afterSales, held, contracts } = reminders;
+  return ending.guarantees.length + afterSales.length + held.length + contracts.length;
+}
+
+/**
  * Energy evidence of the flats project (BC62, ADR 0117): insulation with a product, a thickness
  * and the first record Flie offers, and glazing with nothing, which the sheet names. True once kept.
  */
@@ -5378,7 +5450,8 @@ async function writeSnapshot(file: string): Promise<string> {
         table === 'shared_photos' ||
         table === 'snag_photos' ||
         table === 'ground_finding_photos' ||
-        table === 'condition_photos') &&
+        table === 'condition_photos' ||
+        table === 'after_sales_photos') &&
       records.length > 0
     ) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
@@ -5579,6 +5652,7 @@ async function main(): Promise<void> {
     const receiptsMissing = await wasteRemovals();
     const accidents = await accidentLog();
     const maintained = await appliances();
+    const handedOver = await afterHandover();
     const energyKept = await energyEvidence();
     const condition = await siteCondition();
     const letters = await vehicleLetters(papers.van1.vehicleId);
@@ -5948,6 +6022,10 @@ async function main(): Promise<void> {
       ['a quotation for a public tender that is still open', tendered === 1],
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['two appliances in service, one with an unknown leak check', maintained === 2],
+      [
+        'a guarantee ending, an open complaint, a deposit and a contract that renews',
+        handedOver === 4,
+      ],
       ['energy evidence of the flats, linked to a delivery', energyKept],
       ['two hazardous products in Mechelen, one with diisocyanates', products === 2],
       ['two waste removals in Mechelen, one without its receipt', receiptsMissing === 1],

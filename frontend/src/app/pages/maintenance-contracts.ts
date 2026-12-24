@@ -32,6 +32,11 @@ interface ContractList {
   selector: 'flie-maintenance-contracts',
   imports: [MaintenanceContractDetail, MaintenanceContractForm, RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .row-title {
+      text-align: start;
+    }
+  `,
   template: `
     <div class="page">
       <a class="back-link" routerLink="/maintenance">← {{ i18n.t('maintenance.title') }}</a>
