@@ -41,6 +41,13 @@ They are of low importance for a construction company. Growth of the record set 
 | `p-d081d5a9740fe4967f7af705` | Art. 33 | A company that tests its own IBCs under permission also needs suitable, calibrated equipment and a manual, and the inspector and the head of the company sign and date a declaration that the guidelines were followed. | LOW |
 | `p-632cec2f0d94240eeccc779b` | Art. 60 | A company that takes part, as (prospective) deployer, in a provider's real-world test of a high-risk AI system must be told what is relevant to its decision, receive the instructions for use, sign an agreement on tasks and responsibilities, and supervise the test through qualified persons. Test subjects may withdraw at any time without disadvantage. | LOW |
 
+## Closing state, 24 December 2026
+
+- **Coverage:** each of the 169 assigned passages is cited by a record, covered by a published review or has a recorded outcome. That does not prove that every rule in a passage was extracted.
+- **Records:** the batch has 232 current records, including successors of split records. 184 have all required independent reviews with no open objection and 47 are rejected. One (`lk-1f61bce9`) has all required passes but stays held by an older incomplete review of the same text; the owner decided on 24 December to keep it that way. State computed with the Factory's review rules on main `beacd6b59`.
+- **Rejected records:** they stay rejected and were not examined again in this round.
+- **Not established:** applicability to a specific company was not checked. Points that depend on a source outside the archive stay UNKNOWN or carry a limitation; the status comment on [issue #26](https://github.com/wvsever/Flie/issues/26) lists those sources.
+
 ## All outcomes
 
 | Passage | Article | Outcome | Reason | Records |

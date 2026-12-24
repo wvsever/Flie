@@ -19,6 +19,13 @@ COVERED: existing records state the relevant claims. NO_RELEVANT_CLAIM: nothing 
 
 One Claude Opus agent read every passage in full and compared it with the existing records. A second agent then read all passages again and formed its own outcome; its corrections are included. A script confirmed that every passage has exactly one outcome, that every record ID exists and that every gap quotation is in its passage. A claim worded very differently in another record may have been missed.
 
+## Closing state, 24 December 2026
+
+- **Coverage:** each of the 196 assigned passages is cited by a record, covered by a published review or has a recorded outcome. That does not prove that every rule in a passage was extracted.
+- **Records:** the batch has 163 current records, including successors of split records. 77 have all required independent reviews with no open objection and 86 are rejected. None is open. State computed with the Factory's review rules on main `beacd6b59`.
+- **Rejected records:** they stay rejected and were not examined again in this round.
+- **Not established:** applicability to a specific company was not checked. Points that depend on a source outside the archive stay UNKNOWN or carry a limitation; the status comment on [issue #39](https://github.com/wvsever/Flie/issues/39) lists those sources.
+
 ## All outcomes
 
 | Passage | Article | Outcome | Reason | Records |
