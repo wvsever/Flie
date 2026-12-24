@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-49a8f8ff-493b-4d3d-8696-fe8efaafe4ae",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), section III.b: in new buildings or buildings undergoing major renovation within the meaning of art. 26 § 3 of the Walloon gas decree that are occupied by several URDs, the meters are individual (save derogations under art. 26 § 3 of the decree) and placed grouped, save exceptions; the meter is supplied and installed by the GRD, which sets its characteristics and owns it",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-d0d127b90871b35f057e8c1f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dans\nles immeubles neufs ou faisant l’objet de travaux de rénovation importants tels que définis par l’article\n26, §3 du décret et qui sont occupés par plusieurs URD, les dispositifs de comptage sont"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "individualisés sauf dérogations visées à l’article 26 § 3 du Décret et placés groupés, sauf exceptions."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-d0d127b90871b35f057e8c1f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le volume de gaz prélevé est enregistré par un dispositif de comptage, conforme aux exigences\nimposées par les directives européennes et la législation belge transposant ces directives, qui est fourni\net installé par le GRD qui en fixe les caractéristiques et en a la propriété."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l’URD est le seul tenu et bénéficiaire des obligations et droits le concernant issus du\nprésent Règlement"
+    }
+  ],
+  "actor": {
+    "text": "The text is passive ('sont individualisés … et placés groupés') and the GRD supplies and installs the meters; the URD, the only party bound by the regulation (section II), must accommodate them. Who prepares the building for this (for example a developer) is not stated.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "action": {
+    "text": "In such buildings the meters are individual and placed grouped.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "New buildings, or buildings undergoing major renovation as defined by art. 26 § 3 of the decree, occupied by several URDs.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The meter is supplied and installed by the GRD, which sets its characteristics and owns it.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Derogations under art. 26 § 3 of the decree (individual meters) and unspecified exceptions (grouped placement).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "What counts as 'major renovation', and the derogations, follow art. 26 § 3 of the Walloon gas decree of 19 December 2002, which was not read. The GRD's ownership of the meter is stated here as context of who installs it.",
+    "ORES sheets G-02 (ores-gas-meter-location-g02) and G-04 (ores-gas-meter-room-g04) are archived and set the operator's detailed meter-location and meter-room prescriptions (not law); they are covered by their own records, for example lk-91c54c9c-bb98-4c92-b931-3dcf15e68ee2, lk-3e463c4f-0b35-480e-982b-90b278e96a69 and lk-e1d19b0a-c3f0-4941-b6ff-72203ff2d402.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-77eba064-8a55-49b9-bd5f-371e62b8cabf (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-77eba064-8a55-49b9-bd5f-371e62b8cabf",
+      "evidenceIds": ["e1", "e2", "e3", "e4"],
+      "note": "Atomic successor: III.b, individual grouped meters in new or majorly renovated multi-URD buildings."
+    }
+  ]
+}

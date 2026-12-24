@@ -1,0 +1,748 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c96a79a1b7c9c8a897300977",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "eeaacb431c8367a5c20e0528c542e84d1bfc8951",
+  "startedAt": "2026-12-24T05:54:45Z",
+  "completedAt": "2026-12-24T06:10:06Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "gazette-2025-04-29-codt-r-iv-1-1",
+      "sourceSha256": "fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66"
+    },
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "walloon-codt-r-iv-1-1-nomenclature-wallex-2025",
+      "sourceSha256": "ca46acd205dde75f100fa089709a04264888d68c30a2d477dc6d1675d75b3517"
+    }
+  ],
+  "assigned": [
+    "lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e",
+    "lk-1523da15-b2a3-4f68-9f9e-2871ab862fd1",
+    "lk-1e42c036-4160-4262-9141-4c927da01c22",
+    "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d",
+    "lk-2e5efb75-96bb-480c-8066-0756152ae4c4",
+    "lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197",
+    "lk-ff0353e4-f795-433e-9056-a28b80085b23"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e",
+      "inputSha256": "f46a5060b6f7ad6b03b92cc2271a26a0cf07f00f690c245698c815b14a7f106f",
+      "outputSha256": "7835f8516e75126a84c3a18cd282587f7041c812d2bc0ef8d9721d18be91fe4a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.1 (b) makes the 5-year blocking period after an upgraded surface above a utility synergy work subject to the condition that the synergy request was launched again (art. 13.3: 'Voorwaarde is dat de synergie-aanvraag opnieuw gelanceerd werd'). The operative condition states the 5-year period for that case without the condition; it is only mentioned in the limitations, so the claim overstates when the longer period applies.",
+          "evidenceIds": ["e4", "e19"],
+          "proposedCorrection": "Add to condition 2 (and the title): for the upgraded-surface case, provided the synergy request was launched again (art. 13.3); cite the passage sentence that states this condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Art. 5.1 (p-af2f6ba40463dfd35af265d6) ends case b with 'Voorwaarde is dat de synergie-aanvraag opnieuw gelanceerd werd (art. 13.3).' Quoted as e20 (with e21 for the road manager's decision to join the coordination); condition 2 and the title now make the 5-year period after an upgraded surface subject to the relaunched synergy request.",
+          "resolutionEvidence": ["e19", "e20", "e21", "p-af2f6ba40463dfd35af265d6"],
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 5.3, point 3 (the City may not refuse a work solely because of the blocking period where its permit for domain to be added to the public domain did not require all utilities and the client shows the work is therefore needed) is a further exception-like rule kept only in the limitations; art. 5.2 (publicity of blocking periods, GIPOD entry by the client) is in the source although the limitations say it was not read.",
+          "proposedCorrection": "Move art. 5.3, point 3, into the exceptions and correct the limitation about art. 5.2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.3, point 3 (p-65b3ff26a99451306139a728) bars a negative answer 'louter omwille van de sperperiode' where the permit for domain to be added to the public domain did not require the utilities of all utility companies and the client shows the work is therefore needed; quoted as e22 to e26 and added as an exception. Art. 5.2 (p-1674e4b145961627904ea04d) was read: the limitation that said it was not read now summarises it (City list until GIPOD, then entry by each client after provisional acceptance).",
+          "resolutionEvidence": [
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "p-65b3ff26a99451306139a728",
+            "p-1674e4b145961627904ea04d"
+          ],
+          "id": "f2"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.1(b) makes the 5-year period after an upgraded surface conditional ('Voorwaarde is dat de synergie-aanvraag opnieuw gelanceerd werd (art. 13.3)'), and art. 5.3, point 3, bars a refusal solely because of the blocking period in the stated case. Both are disclosed in the limitations but missing from the claim arrays.",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Add the art. 13.3 relaunched-synergy condition to /conditions/1 and art. 5.3, point 3, as an exception, citing p-af2f6ba40463dfd35af265d6 and p-7c1a42bba8555b215941cff1/p-1674e4b145961627904ea04d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same correction as rev-a f1 and f2: the art. 13.3 condition is in condition 2 (e20) and art. 5.3, point 3 is an exception (e22 to e26), each cited from its passage.",
+          "resolutionEvidence": [
+            "e20",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "p-af2f6ba40463dfd35af265d6",
+            "p-65b3ff26a99451306139a728"
+          ],
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af2f6ba40463dfd35af265d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1674e4b145961627904ea04d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1a42bba8555b215941cff1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b3ff26a99451306139a728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: art. 13.3 condition for the 5-year period after an upgraded surface, art. 5.3, point 3 exception, art. 5.2 limitation corrected."
+    },
+    {
+      "propositionId": "lk-1523da15-b2a3-4f68-9f9e-2871ab862fd1",
+      "inputSha256": "ce0abe79be357c9b244cd81269df1293d95831826fe90604a052a14ba534b7b6",
+      "outputSha256": "0f242cadedd65ba66daa02bc430a767e289d0625b4295ee922decfc1859acda8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two unrelated definitions (high flood-risk zone, technical cabinet) and an observation on which nomenclature rows carry the flood-zone situation condition. The flood definition and the row condition belong together; the technical cabinet definition is independently amendable and unrelated.",
+          "proposedCorrection": "Consider moving the technical cabinet definition (point 1°) to its own definition record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Definitions 1° (armoire technique, p-f96512b5e0e375bbdfa7fc53) and 16° (zone soumise à un aléa élevé d'inondation, p-9b0a102d692cf54184863bc5) are separate numbered definitions of art. R.IV.1-1 with unrelated subject matter, independently amendable; rev-b raised no atomicity point but the protocol's ATOMICITY rule supports the split. Split into lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff (16° with the rows carrying the flood condition) and lk-63a7db1e-f6e3-462a-96eb-43baf5e67963 (1°); the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e9",
+            "p-f96512b5e0e375bbdfa7fc53",
+            "p-9b0a102d692cf54184863bc5"
+          ],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b0a102d692cf54184863bc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10683a9cccc0438d9f27f8ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7239f1abcd0bd6ab4f3e6465",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: split into lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff (definition 16°, high flood-risk zone) and lk-63a7db1e-f6e3-462a-96eb-43baf5e67963 (definition 1°, technical cabinet); original marked SPLIT.",
+      "successorIds": [
+        "lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff",
+        "lk-63a7db1e-f6e3-462a-96eb-43baf5e67963"
+      ]
+    },
+    {
+      "propositionId": "lk-1e42c036-4160-4262-9141-4c927da01c22",
+      "inputSha256": "8b901473203faa4e8738de0bbae635179177832188b47763e6d8a5fcb3aa40ae",
+      "outputSha256": "0aee89737b3d8728a387d0dd7a43a8b6f299f2f62a73ca48862b0bd1137fc979",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins art. 9 (the client's duty to appoint an independent, reachable, Dutch-speaking supervisor and to give notice of a change, plus the general compliance duty) with art. 28 (a Dutch speaker always present on site and a works diary for category 1 works). The art. 28 rules are separate execution requirements with a different actor context (art. 28 addresses the contractor) and can be amended independently.",
+          "evidenceIds": ["e1", "e12", "e13"],
+          "proposedCorrection": "Split into (1) art. 9: client's supervisor and contact duties, change notice; (2) art. 28: Dutch speaker on site and works diary for category 1 works, with the actor left as unnamed in the text (contractor context).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 9 (p-b229b762b6d4de838b74b80e, p-3b4196d25a73748592b0b1aa) sets the client's supervisor duties, while art. 28 (p-7ef260ef3c287ae5df51e714, p-6d7c6a72b01f5aaf54291b50) sets site rules that name no actor and follow a sentence addressed to the contractor. Split, one rule per successor, into lk-5e86d9f5-b1c0-4e06-9ce9-b2be974066ba (art. 9 supervisor and contact person), lk-710a62e7-dc10-4ad4-b237-b26956862549 (art. 9 compliance duty and its enforcement on the executor), lk-6efc732b-10ae-4cd6-bb78-fb71582c6e9e (art. 28 Dutch speaker on site) and lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40 (art. 28 works diary for category 1 works), the art. 28 actor left as unnamed in the text. The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e12",
+            "e13",
+            "p-b229b762b6d4de838b74b80e",
+            "p-7ef260ef3c287ae5df51e714",
+            "p-6d7c6a72b01f5aaf54291b50"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 9 also requires clients carrying out works in synergy (including connections) to appoint jointly one contact person independent of the contractor; this is not stated.",
+          "proposedCorrection": "Add the joint contact person for synergy works to the art. 9 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. 'Als verscheidene opdrachtgevers werken in synergie (inclusief overkoppelingen) uitvoeren, dan stellen zij samen één contactpersoon aan, onafhankelijk van de aannemer' (p-3b4196d25a73748592b0b1aa) is now a condition of the art. 9 successor lk-5e86d9f5-b1c0-4e06-9ce9-b2be974066ba.",
+          "resolutionEvidence": ["p-3b4196d25a73748592b0b1aa"],
+          "id": "f2"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two independently amendable rules from different articles with different actors and triggers: the client's duty under art. 9 to appoint and notify an independent, reachable, Dutch-speaking supervisor, and the art. 28 site rules (someone who speaks Dutch always present on site; a works diary always available on site for category 1 works), which sit among execution rules addressed to the contractor and name no actor.",
+          "evidenceIds": ["e1", "e5", "e9", "e12", "e13"],
+          "proposedCorrection": "Split into (1) art. 9: client appoints a qualified supervisor independent of the contractor, reachable in office hours with an after-hours number, mastering Dutch, change notified in writing beforehand, category 3 and urgent works included; and (2) art. 28: a Dutch speaker always present on site and, for category 1 works, the works diary always available on site. Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them: art. 9 (p-b229b762b6d4de838b74b80e, p-3b4196d25a73748592b0b1aa) sets the client's supervisor duties, while art. 28 (p-7ef260ef3c287ae5df51e714, p-6d7c6a72b01f5aaf54291b50) sets site rules that name no actor and follow a sentence addressed to the contractor. Split, one rule per successor, into lk-5e86d9f5-b1c0-4e06-9ce9-b2be974066ba (art. 9 supervisor and contact person), lk-710a62e7-dc10-4ad4-b237-b26956862549 (art. 9 compliance duty and its enforcement on the executor), lk-6efc732b-10ae-4cd6-bb78-fb71582c6e9e (art. 28 Dutch speaker on site) and lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40 (art. 28 works diary for category 1 works), the art. 28 actor left as unnamed in the text. The original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e9",
+            "e12",
+            "e13",
+            "p-b229b762b6d4de838b74b80e",
+            "p-3b4196d25a73748592b0b1aa",
+            "p-6d7c6a72b01f5aaf54291b50"
+          ],
+          "id": "f3"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 9 also requires the client to include compliance with the code in the contractor's assignment and to check and enforce it, and, for synergy works by several clients, one joint contact person independent of the contractor; not stated.",
+          "proposedCorrection": "Add these two art. 9 rules to the art. 9 successor, citing p-b229b762b6d4de838b74b80e and p-3b4196d25a73748592b0b1aa.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The client's duty to include compliance with the code in the executor's assignment and to check and enforce it (p-b229b762b6d4de838b74b80e) is in the art. 9 successor lk-710a62e7-dc10-4ad4-b237-b26956862549; the joint contact person for synergy works (p-3b4196d25a73748592b0b1aa) is in lk-5e86d9f5-b1c0-4e06-9ce9-b2be974066ba.",
+          "resolutionEvidence": ["p-b229b762b6d4de838b74b80e", "p-3b4196d25a73748592b0b1aa"],
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b229b762b6d4de838b74b80e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4196d25a73748592b0b1aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: split into four atomic successors (art. 9 supervisor; art. 9 compliance; art. 28 Dutch speaker; art. 28 works diary); original marked SPLIT.",
+      "successorIds": [
+        "lk-5e86d9f5-b1c0-4e06-9ce9-b2be974066ba",
+        "lk-710a62e7-dc10-4ad4-b237-b26956862549",
+        "lk-6efc732b-10ae-4cd6-bb78-fb71582c6e9e",
+        "lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40"
+      ]
+    },
+    {
+      "propositionId": "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d",
+      "inputSha256": "c6771f1952db8d7d0c663829076568507122aebabcf031507dbdf5dd8d3c19f5",
+      "outputSha256": "f1cae0611c6a36d38800db7a3d66859b57ca20d2b95e5e9a816f7f935e18bfc9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 38 also requires the stacking place to be set in consultation with the City contact person or police, and the storage to be secured and signalled under their permission; the City may remove storage at once in an acute safety problem. These are not stated.",
+          "proposedCorrection": "Add the consultation, securing and signalling requirements and the immediate removal for acute safety problems.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 38 (p-28c65a554e44af7eabfbf693) requires stacking in a safe place set in consultation with the City's contact person or the police (e14, e15) and securing and signalling under their permission (e16, e17); p-40ebc12a29a94fcbca3a6684 allows immediate ex officio removal in an acute safety problem (e21, with e20 for removal after the set term). Added as conditions; the standstill timing now carries its signalling-permit proviso (e18, e19).",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "p-28c65a554e44af7eabfbf693",
+            "p-40ebc12a29a94fcbca3a6684"
+          ],
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: safe stacking place, securing and signalling, standstill proviso and immediate removal for acute safety problems added."
+    },
+    {
+      "propositionId": "lk-2e5efb75-96bb-480c-8066-0756152ae4c4",
+      "inputSha256": "7054d26b861ffa5668ba85e52a7d8c7db3ed64362978cf521806520c03eed21e",
+      "outputSha256": "fd8a8d954391090922cbb5632300c2a37733803be0c5f162276b719e5d3aaf1c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 37.3 lets the client ask for a derogation from the ten-working-day term for improved repair with thorough reasons, and art. 37.4 lets the ten-working-day start term for City-ordered repair be extended with thorough reasons and consultation; the exception claim names only the extension of the definitive-repair term. The art. 37.4 claim also omits the listed cases in which the City may order the repair.",
+          "proposedCorrection": "Add both extensions and refer to the art. 37.4 cases (category 1, 2 and specific works in the 5-year blocking period; specified materials).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 37.3 lets the client request a deviation from the ten-working-day improved-repair term with thorough reasons (e14, e15); art. 37.4 lets the ten-working-day start term be extended with thorough reasons and consultation (e16, e17) and lists the cases in which the City may order the repair (e18 to e23). Both extensions are exceptions and the art. 37.4 cases a condition.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-9de581a0ae088f528ecc8275",
+            "p-7838b0f4d7fb1ee176e188a5",
+            "p-71ba7e7ffb082b70e2ef16be"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 37.3 also lets the client request a deviation from the ten-working-day improved-repair term with thorough reasons (for example weather); only the extension of the definitive-repair term is listed.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add: 'With thorough reasons (for example weather) the client may request a deviation from the ten-working-day term for improved repair (art. 37.3).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the art. 37.3 deviation for the improved-repair term is added as an exception, quoted from p-9de581a0ae088f528ecc8275 and p-7838b0f4d7fb1ee176e188a5.",
+          "resolutionEvidence": ["e6", "e14", "e15"],
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ba7e7ffb082b70e2ef16be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: art. 37.3 improved-repair deviation, art. 37.4 extension and cases added."
+    },
+    {
+      "propositionId": "lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197",
+      "inputSha256": "c6ab738b7353e3616a93bdf4540386b396c2d2b5a8b08cafc3cca662a3511659",
+      "outputSha256": "5fdea04ef6c3bf8e3b3d4f74f99e94821e1c3114e78bfa5522cd026991f9b1ef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4 of the same decree gives a transitional nomenclature effect until 30 June 2025 ('Sans préjudice de l'article 1er, la nomenclature qui suit produit ses effets jusqu'au 30 juin 2025'), which bridges the delayed entry into force of U1, V1 and V2. The limitation says no transitional rules were found. Arts. 2, 3, 5 and 6 also amend R.IV.4-3, R.IV.35-1 and the decree of 25 April 2024. The period has now expired, so this is a historical gap.",
+          "proposedCorrection": "Mention art. 4 (interim table until 30 June 2025, an image that does not extract) and correct the limitation and the Flie note.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4 (p-0e53278068c0a07add82da94) reads 'Sans préjudice de l'article 1er, la nomenclature qui suit produit ses effets jusqu'au 30 juin 2025'; its table does not extract. Quoted as e31 and added as timing; the limitation that no transitional rule was found and the Flie note are corrected, and arts. 2, 3, 5 and 6 (p-e67da76f9a42bee3c95a10b1, p-52aef291b22cc3abaa5801b3, p-a8ab4775f2fee0128032e300, p-7941befad215c45d62493969) are mentioned as consequential changes.",
+          "resolutionEvidence": [
+            "e31",
+            "p-0e53278068c0a07add82da94",
+            "p-e67da76f9a42bee3c95a10b1",
+            "p-52aef291b22cc3abaa5801b3",
+            "p-a8ab4775f2fee0128032e300",
+            "p-7941befad215c45d62493969"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The layout extraction confirms the U1, V1 and V2 marks (exempt, no architect). But the rows hold further conditions that are omitted: U1 must conform to the sector plan; V1 requires no significant change of soil relief; V2 must meet art. 249 of the Tourism Code (AGW), be at ground level and need no relief change; all three are not in a high flood-risk zone.",
+          "proposedCorrection": "State that the marks apply only under the row conditions, or cite the related row records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted, see rev-b f1: each row's conditions are now stated (U1 sector plan; V1 cumulative conditions; V2 art. 249 AGW, ground level, no significant relief change) and all three carry the high-flood-risk situation condition.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30"
+          ],
+          "id": "f2"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The claim states that rows U1, V1 and V2 are marked exempt from a planning permit and architect-free but leaves out the conditions those rows set for the exemption: U1 only 'pour autant qu'elle soit conforme aux prescriptions décrétales et règlementaires du plan de secteur' and only outside a zone subject to a high flood risk; V1 only under cumulative conditions (shelter at most 50 m², no significant relief change, in an authorised tourist or farm campsite, caravan site or German-speaking Community campsite) and outside a high flood-risk zone; V2 only for a terrace meeting art. 249 AGW, para. 1, 3° and para. 2 of the Walloon Tourism Code, at ground level, without significant relief change and outside a high flood-risk zone. Read as it stands, the record overstates the exemptions.",
+          "evidenceIds": ["e8", "e10", "e11", "e13"],
+          "proposedCorrection": "Either drop the description of what U1, V1 and V2 exempt (keep only that these three headings enter into force on 1 July 2025) or state each row's situation and other conditions from p-7239f1abcd0bd6ab4f3e6465, p-3e9e2de9493bbbb6a50c8851 and p-98a541db009ed06cb06cfe7a.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the Wallex rows support it. U1 applies 'pour autant qu'elle soit conforme aux prescriptions décrétales et règlementaires du plan de secteur' (p-7239f1abcd0bd6ab4f3e6465); V1 'aux conditions cumulatives suivantes' (at most 50 m², no significant relief change, located in an authorised tourist or farm campsite, caravan site or German-speaking Community campsite; p-8b00f5507d8df4d335200e61, p-3e9e2de9493bbbb6a50c8851, p-98a541db009ed06cb06cfe7a); V2 under art. 249 AGW, at ground level and without significant relief change (p-98a541db009ed06cb06cfe7a, p-96b304cae3af762884f18318); each with the situation 'Les actes et travaux ne sont pas situés dans une zone soumise à un aléa élevé d'inondation'. Stated in conditions 1 to 4 and the title. The exempt and no-architect marks were rechecked in a layout extraction of the archived Wallex PDF.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "p-7239f1abcd0bd6ab4f3e6465",
+            "p-8b00f5507d8df4d335200e61",
+            "p-3e9e2de9493bbbb6a50c8851",
+            "p-98a541db009ed06cb06cfe7a"
+          ],
+          "id": "f3"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 4 of the same decree is a transitional rule: 'Sans préjudice de l'article 1er, la nomenclature qui suit produit ses effets jusqu'au 30 juin 2025' (its table does not extract from the Gazette copy). The limitation says no transitional rules were found. Arts. 2, 3, 5 and 6 (consequential changes to arts. R.IV.4-3 and R.IV.35-1 and to the decree of 25 April 2024) are also not mentioned. All lapsed or historical by now.",
+          "proposedCorrection": "Mention art. 4 (a nomenclature producing effects until 30 June 2025, table to be read in the original) and that arts. 2-3 and 5-6 make consequential changes, citing p-0e53278068c0a07add82da94, p-e67da76f9a42bee3c95a10b1, p-52aef291b22cc3abaa5801b3, p-a8ab4775f2fee0128032e300 and p-7941befad215c45d62493969.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same correction as rev-a f1 (art. 4 quoted as e31 and stated as timing; arts. 2, 3, 5 and 6 recorded in the limitations).",
+          "resolutionEvidence": [
+            "e31",
+            "p-0e53278068c0a07add82da94",
+            "p-e67da76f9a42bee3c95a10b1",
+            "p-52aef291b22cc3abaa5801b3",
+            "p-a8ab4775f2fee0128032e300",
+            "p-7941befad215c45d62493969"
+          ],
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7958dccc94889f3bb6142e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ab354a5fdcc528aa76cd8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e53278068c0a07add82da94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e67da76f9a42bee3c95a10b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52aef291b22cc3abaa5801b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ab4775f2fee0128032e300",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7239f1abcd0bd6ab4f3e6465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b00f5507d8df4d335200e61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e9e2de9493bbbb6a50c8851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98a541db009ed06cb06cfe7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96b304cae3af762884f18318",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: U1, V1 and V2 row conditions and flood situation stated; art. 4 transitional nomenclature and arts. 2, 3, 5, 6 recorded.",
+      "unreadSources": [
+        "The table of art. 4 of the decree of 10 April 2025 (nomenclature producing effects until 30 June 2025) does not extract as text from the archived Gazette copy; its content was not read."
+      ]
+    },
+    {
+      "propositionId": "lk-ff0353e4-f795-433e-9056-a28b80085b23",
+      "inputSha256": "e88ad1012e88770fe313ac53e82ec0d16fca6591b2a13aafb32ec8e5b563adea",
+      "outputSha256": "a418c9213cc996d1649c01693f2fdeb48827cbe9925f33b1cb2f0edbafdb73bc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus claude-w25-rev-a f1] For hardly hindering works (art. 4.2.2°) the D1 sign above the barrier is required only if at least part of the works lies on the carriageway; for strongly hindering works (4.1.2°) it is always required. The title and quantity claim state the D1 sign without that condition. The A31 distance may also be adapted to the layout, with an additional type I panel.",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Qualify the D1 requirement for art. 4.2 works and mention the adaptable A31 distance.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4.2.2° (p-5e3eb4f14cb9ba3f295718ef) places the D1 sign above the device only 'Si une partie du chantier au moins est aménagée sur la chaussée' (e29), whereas art. 4.1.2° (p-29eacceba3dda7c1ce469a24) always requires it (e18); the 4.1 and 4.2 definitions are quoted (e24 to e28) and the distinction is a new condition and in the title and quantity. The A31 distance may be adapted to the layout with a type I additional panel (p-e7c965988ff729d493b9bad5, e30, e31), now a condition.",
+          "resolutionEvidence": [
+            "e18",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "p-5e3eb4f14cb9ba3f295718ef",
+            "p-29eacceba3dda7c1ce469a24",
+            "p-e7c965988ff729d493b9bad5"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The decree has been repealed for the Walloon Region since 1 March 2021. Only the limitations say so; the actor and title read as Belgium-wide.",
+          "proposedCorrection": "Add 'in the Flemish and Brussels-Capital Regions (repealed for Wallonia from 1 March 2021)' to the actor or title.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; see rev-b f1: the Walloon repeal is now in the title, the actor and a scope condition (e21).",
+          "resolutionEvidence": ["e21", "p-63e386793d173c824a48ba9a"],
+          "id": "f2"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/jurisdiction",
+          "explanation": "[Opus claude-w25-rev-b f1] The record is stated for jurisdiction BE with no territorial condition in title or claims, but the Justel consolidation notes that the ministerial decree of 7 May 1999 was repealed for the Walloon Region by the Walloon government decree of 16 December 2020, art. 72, in force 1 March 2021. Only a limitation mentions this; a Walloon site would be shown a repealed obligation as current law.",
+          "missingSource": "Brussels-Capital Region status of the 1999 decree after 2021 (no Brussels instrument archived)",
+          "proposedCorrection": "State in the title and as a condition that the rule no longer applies in the Walloon Region since 1 March 2021 (and keep the 1 June 2027 Flemish change as an open currency point), citing p-63e386793d173c824a48ba9a; narrow the jurisdiction if the schema allows.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The Justel title note (p-63e386793d173c824a48ba9a) reads 'opgeheven voor het Waalse Gewest bij BWG 2020-12-16/26, art. 72, 002; Inwerkingtreding : 01-03-2021'; quoted as e21. The title, the actor and a first condition now state that the decree no longer applies in the Walloon Region from 1 March 2021, attributing it to the Justel note because the repealing decree is not archived; the jurisdiction field stays BE (one value only). The Brussels status and the 1 June 2027 Flemish change stay open in limitation 2. Commencement of art. 4 on 1 October 1999 (art. 13, e22, e23) is also added.",
+          "resolutionEvidence": [
+            "e21",
+            "e22",
+            "e23",
+            "p-63e386793d173c824a48ba9a",
+            "p-a5189d61b69a91c56a96fb0a"
+          ],
+          "id": "f3"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus claude-w25-rev-b f2] For works that hardly hinder traffic (art. 4.2.2°), the D1 sign above the start device is required only 'indien minstens een gedeelte van het werk op de rijbaan ligt'; the claim states it for all category 3 works and does not distinguish 4.1 from 4.2.",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add that, for hardly hindering works, the D1 sign is needed only if at least part of the works lies on the carriageway.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; same correction as rev-a f1 (D1 for hardly hindering works only if at least part of the works lies on the carriageway, e29).",
+          "resolutionEvidence": ["e29", "p-5e3eb4f14cb9ba3f295718ef"],
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7c965988ff729d493b9bad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29eacceba3dda7c1ce469a24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b5d3a4b167b4d65171631b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e3eb4f14cb9ba3f295718ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a298527228db7e6bd4c7a08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3114b3d29009e609fb30c25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5189d61b69a91c56a96fb0a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: Walloon repeal in title, actor and condition; D1 limited for hardly hindering works; adaptable A31 distance; art. 4 commencement.",
+      "unreadSources": [
+        "Walloon government decree of 16 December 2020 (repeal, art. 72) and any Brussels-Capital Region instrument on the 1999 decree: not archived."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9266 propositions, worktree at main eeaacb431c83 with the 7 corrected records and 6 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9266 records, 3351 edges, 0 errors, 0 dependency cycles, 32 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-ffa4fd88-34e4-4f04-8630-bfeb898fe35b and validate.history fr-ff94ce9b-f69a-4280-8018-5cf1c8b0365e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 13 records at main 0d72445ec930, no WARNING or ERROR diagnostic from validate.proposition; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-c96a79a1b7c9c8a897300977, fence 1503 (scope improvement:lp-139a3a75f0c298d27ef33cf8), routed by improvement.plan fr-071a4b56-5608-43cc-ae9f-17ceb5386877. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. lk-1e42c036 split into lk-5e86d9f5-b1c0-4e06-9ce9-b2be974066ba, lk-710a62e7-dc10-4ad4-b237-b26956862549, lk-6efc732b-10ae-4cd6-bb78-fb71582c6e9e and lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40; lk-1523da15 split into lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff and lk-63a7db1e-f6e3-462a-96eb-43baf5e67963 (review null, no secondOpinions); five records corrected. No typed edge in the corpus points to either split original. Twins not edited (outside the package): the other 1999 signalling-decree records with jurisdiction BE that do not state the Walloon repeal in their claims (lk-040b1ce8, lk-38edc5f9, lk-48ffbf0a, lk-76337821, lk-8ad904c6, lk-92465e10, lk-94099822, lk-9479acc3, lk-a4a83b26, lk-c14d8b30, lk-cb40d343, lk-ed05f988, lk-f2c2d730, lk-f684bb25); lk-dec778f0 (NO_EDIT) also groups several R.IV.1-1 definitions in one record."
+}

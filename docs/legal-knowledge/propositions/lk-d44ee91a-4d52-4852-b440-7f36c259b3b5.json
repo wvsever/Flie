@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+  "kind": "obligation",
+  "title": "Ghent police regulation on the execution of works, art. 11, § 2: the public road may not be occupied earlier than one working day before the works begin, save an exception by the mayor in duly justified circumstances; after the works and at the latest on the permit's expiry date the occupation ends immediately",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. De openbare weg mag niet vroeger worden ingenomen dan één werkdag voor\nde aanvang van de werken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In behoorlijk verantwoorde omstandigheden kan de\nburgemeester hierop een uitzondering toestaan."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+      "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Na de uitvoering van de werken en uiterlijk op de vervaldag van de vergunning\ndient de inname onmiddellijk op te houden."
+    }
+  ],
+  "actor": {
+    "text": "The holder of an occupation of the public road for works in Ghent.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Occupies the public road no earlier than one working day before the works begin and ends the occupation immediately after the works, at the latest on the permit's expiry date.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "In duly justified circumstances the mayor may allow an exception to the one-working-day limit.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Start of the occupation: at the earliest one working day before the works begin.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "End: immediately after the works, and at the latest on the permit's expiry date.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94…85e, no version IDs and no per-article dates; later amendments not verified.",
+    "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-c23f12fe-4d00-444f-8cb8-89a55ef45ed4, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found joined independently amendable rules (ATOMICITY, MAJOR). This record states § 2 of art. 11 only. Quotations re-checked against the archived text.",
+    "§ 5 (notice to the city when the occupation ends wholly or partly; extension on a reasoned application before the expiry date) is stated in lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c. The mayor's exception in § 2 is attached to the one-working-day limit; the text does not state one for the end of the occupation.",
+    "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-c23f12fe-4d00-444f-8cb8-89a55ef45ed4",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 11, § 2 (start and end of the occupation)."
+    }
+  ]
+}
