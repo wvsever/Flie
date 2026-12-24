@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-82265e82-499a-4045-a6e5-d0856527f986",
+  "kind": "prohibition",
+  "title": "ORES gas connection regulation (2014), section III.c.1: the connection may not be exposed to any harmful effect or put in contact with a metal or product that may damage it, may not be used to earth an electrical installation, and may not be embedded (made inaccessible by objects or materials that cannot be moved without damage) without the GRD's agreement, in which case it must be effectively protected",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le raccordement ne peut être soumis à aucun effet nuisible ni mis en contact avec un métal ou\nproduit risquant de provoquer sa détérioration. Il ne peut être utilisé pour la mise à la terre d'une\ninstallation électrique.\nLe raccordement ne peut être encastré à savoir être rendu inaccessible par des objets ou matériaux\nnon déplaçables sans être endommagés, sans l'accord du GRD et, dans ce cas, il doit être\nefficacement protégé."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l’URD est le seul tenu et bénéficiaire des obligations et droits le concernant issus du\nprésent Règlement"
+    }
+  ],
+  "actor": {
+    "text": "The URD (network user). The text is impersonal ('le raccordement ne peut…'); under section II the URD is the only party bound by the regulation's obligations. A contractor working on the building is bound only through its contract with the URD or owner.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "Does not expose the connection to harmful effects or to contact with damaging metals or products, does not use it to earth an electrical installation, and does not embed it without the GRD's agreement.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Embedding is allowed with the GRD's agreement; the connection must then be effectively protected.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "Other rules of III.c.1 (installations and appliances must meet the rules in force; proof of conformity) are in lk-e8d19deb-d1e5-42cc-912d-831f6cfbd5c3.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Atomic successor: III.c.1, protection of the connection and no embedding without the GRD's agreement."
+    }
+  ]
+}

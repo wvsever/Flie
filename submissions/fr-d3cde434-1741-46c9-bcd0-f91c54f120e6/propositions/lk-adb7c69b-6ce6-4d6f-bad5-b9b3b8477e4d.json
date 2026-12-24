@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-adb7c69b-6ce6-4d6f-bad5-b9b3b8477e4d",
+  "kind": "deadline",
+  "title": "ORES gas connection regulation (2014), section IX.c: any GRD invoice other than the one for the connection must be paid within 15 days of its receipt, the GRD's bank account being credited in euro within that period",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-2b1a42446c288b18d374092c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toute facture du GRD autre que celle concernant le raccordement doit être payée dans les 15 jours à\ndater de la date de sa réception."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-2b1a42446c288b18d374092c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dans ce délai, le compte bancaire du gestionnaire du réseau doit\nêtre crédité en Euro."
+    }
+  ],
+  "actor": {
+    "text": "The URD receiving a GRD invoice other than the connection invoice.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Pays the invoice so that the GRD's account is credited in euro within 15 days of receipt.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Within 15 days from the date of receipt of the invoice.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "15 days.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
+    "Late-payment interest and interruption for non-payment (IX.d to IX.f) are in lk-1b320aad-917a-4ce2-ab4c-62886aa5b353 and were not re-read for this record.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Atomic successor: IX.c, 15-day payment term for other GRD invoices."
+    }
+  ]
+}

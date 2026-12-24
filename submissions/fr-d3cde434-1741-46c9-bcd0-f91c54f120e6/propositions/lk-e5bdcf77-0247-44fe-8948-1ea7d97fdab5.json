@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-e5bdcf77-0247-44fe-8948-1ea7d97fdab5",
+  "kind": "financial",
+  "title": "ORES gas connection regulation (2014), section IX.c: unless the offer provides special terms, the URD or its agent pays the full amount of the offer before the connection works are carried out; except where payment of the connection amounts to ordering it, the connection is put or kept in service only after full payment of the related invoices; invoicing is based on the offer amount and any supplements (IX.b)",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A défaut de modalités particulières prévues dans l’offre, l’URD ou son mandataire s’engage à verser\nla totalité du montant prévu dans l’offre avant réalisation des travaux de raccordement."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sauf lorsque le paiement du raccordement équivaut commande d’un raccordement, le raccordement"
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-2b1a42446c288b18d374092c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ne pourra être mis en service ou maintenu en service qu’après le paiement intégral des factures y\nafférentes."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La facturation est établie sur base du montant de l’offre et des suppléments éventuels et est envoyée\nà l’URD ou son mandataire."
+    }
+  ],
+  "actor": {
+    "text": "The URD or its agent (mandataire), for example a contractor ordering the connection on the client's behalf.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Pays the full offer amount before the connection works, unless the offer provides otherwise.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Except where payment of the connection amounts to ordering it, the connection is put or kept in service only after full payment of the related invoices.",
+      "evidenceIds": [
+        "e2",
+        "e3"
+      ]
+    },
+    {
+      "text": "Invoicing is based on the offer amount and any supplements and is sent to the URD or its agent.",
+      "evidenceIds": [
+        "e4"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Special payment terms in the offer take precedence.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
+    "Tariffs: the archived text (IX.a) refers to tariffs approved or imposed by the CREG under the Royal Decree of 2 September 2008; which authority sets gas distribution tariffs in December 2026 is not stated in the archived sources, and the amounts are not in this source.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "note": "Atomic successor: IX.c, prepayment of the offer and commissioning only after full payment."
+    }
+  ]
+}

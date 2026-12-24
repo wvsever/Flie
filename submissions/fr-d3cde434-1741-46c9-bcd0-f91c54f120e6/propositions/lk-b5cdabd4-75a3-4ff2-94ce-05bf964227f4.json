@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-b5cdabd4-75a3-4ff2-94ce-05bf964227f4",
+  "kind": "financial",
+  "title": "ORES gas connection regulation (2014), section IX.a: the costs of renewing a connection at the end of its life are included in the transport tariff for the part owned by the GRD, provided the replacement is not a pretext for a reinforcement or a change of route requested by the URD; if it is, a contribution is invoiced to the URD",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "les coûts du renouvellement d’un raccordement arrivé en fin de vie sont également compris dans le\ntarif d’acheminement - en ce qui concerne la partie dont le GRD est propriétaire - pour autant que ce\nremplacement ne soit pas prétexte à un renforcement ni à une modification du tracé de raccordement\ndemandé par l’URD. Si tel était le cas, une intervention serait facturée à l’URD."
+    }
+  ],
+  "actor": {
+    "text": "The GRD (renewal at its cost within the tariff) and the URD (invoiced where the renewal serves a reinforcement or route change it requested).",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Renewal of an end-of-life connection (GRD-owned part) is covered by the transport tariff; where it is a pretext for a reinforcement or route change requested by the URD, a contribution ('une intervention') is invoiced to the URD.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Not covered where the replacement is a pretext for a reinforcement or a change of connection route requested by the URD; a contribution is then invoiced to the URD.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
+    "Tariffs: the archived text (IX.a) refers to tariffs approved or imposed by the CREG under the Royal Decree of 2 September 2008; which authority sets gas distribution tariffs in December 2026 is not stated in the archived sources, and the amounts are not in this source.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: IX.a, end-of-life renewal within the transport tariff."
+    }
+  ]
+}

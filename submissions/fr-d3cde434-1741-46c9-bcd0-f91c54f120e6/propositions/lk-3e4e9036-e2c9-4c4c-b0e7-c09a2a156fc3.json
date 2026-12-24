@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-3e4e9036-e2c9-4c4c-b0e7-c09a2a156fc3",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), section IV.k: to give the GRD the facilities it needs to intervene efficiently, the URD must consult the GRD and follow its advice on works or constructions to be carried out in the immediate vicinity of the pipes, to find a solution acceptable to both parties for the safety and proper operation of the connection, and bears the costs of the resulting connection changes",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-30601f05a5444b8100abacbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l’URD est tenu de consulter le GRD et de suivre son avis au sujet de travaux\nou de construction(s) qui devraient être effectués à proximité immédiate des canalisations afin de\ntrouver une solution acceptable pour les deux Parties en ce qui concerne la sécurité et le bon"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "fonctionnement du raccordement. L’URD s’engage à supporter les coûts afférant à ces modifications\ndu raccordement."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l’URD est le seul tenu et bénéficiaire des obligations et droits le concernant issus du\nprésent Règlement"
+    }
+  ],
+  "actor": {
+    "text": "The URD (network user), the only party bound by the regulation's obligations (section II); a contractor or the owner acting for it is bound only through its contract with the URD.",
+    "evidenceIds": [
+      "e1",
+      "e3"
+    ]
+  },
+  "action": {
+    "text": "Consults the GRD and follows its advice on works or constructions in the immediate vicinity of the pipes, and bears the costs of the resulting connection changes.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Works or constructions to be carried out in the immediate vicinity of the pipes.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "The URD bears the costs of the connection changes.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "'Immediate vicinity' is not defined. A related consultation duty for works near the connection in sections IV.e and IV.f is in lk-e8a45c5b-e92e-4329-9570-c2836e548b95.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-4110802e-d69f-46a6-8c7e-223eb57b7be2 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-4110802e-d69f-46a6-8c7e-223eb57b7be2",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ],
+      "note": "Atomic successor: IV.k, consultation on works near the pipes and cost of the resulting connection changes."
+    }
+  ]
+}
