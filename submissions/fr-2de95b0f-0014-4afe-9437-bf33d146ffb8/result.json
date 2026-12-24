@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-67f73fc47245e28fbda94605",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+  "startedAt": "2026-12-24T11:44:30Z",
+  "completedAt": "2026-12-24T11:50:44Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e"
+    },
+    {
+      "sourceId": "ghent-public-road-occupation-police-regulation",
+      "sourceSha256": "ff8505b68e1d4700450494f0a87005e1bc03c875a0dd7db5b1e90f2eb94e0063"
+    }
+  ],
+  "assigned": [
+    "lk-aa19facf-60a6-4907-87de-0c497303fbd5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-aa19facf-60a6-4907-87de-0c497303fbd5",
+      "inputSha256": "2f4b31bbe13e7bc2d860b3974582be287d6185d201700d4329fb4c281e4383d0",
+      "outputSha256": "6a2e60cc32f5adaefd81e5c643be867524bfd6c53b1b1209fbe1a8acba499fe3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1, final review lp-2eb6930d3ffe741a60f591ec] Art. 1bis, § 2 of the private-occupation regulation grants its exemptions 'onverminderd de eventuele toepassing van specifieke regels zoals bedoeld de laatste paragraaf van artikel 1', and art. 1, § 3 names building sites and utility and infrastructure works among those specific rules. The record lists art. 1, § 3 as an 'exception' to the art. 10 permit, whereas it is a saving clause, and it does not mention the 'onverminderd' proviso of § 2.",
+          "evidenceIds": [
+            "e3",
+            "e5"
+          ],
+          "proposedCorrection": "Describe art. 1, § 3 as a saving clause rather than an exception, and add to the limitation on art. 1bis that its § 2 exemptions apply without prejudice to the specific rules for building sites referred to in art. 1, § 3, so they are not read as lifting the art. 10 works permit.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after re-reading the archived private-occupation regulation (chapter 6, SHA-256 ff8505b6…063). Art. 1bis, § 2 (p-62d0062aa4ea2d64879c3f65) opens 'Zijn vrijgesteld van de vergunningsplicht onder dit reglement, onverminderd de eventuele toepassing van specifieke regels zoals bedoeld de laatste paragraaf van artikel 1', and art. 1, § 3 (p-cb19bc4a7fae699348ae3d6c) reads 'Dit reglement doet geen afbreuk aan de specifieke regels ... zoals nut- en infrastructuurwerken, bouwwerven'. The separate art. 1, § 3 exception item is removed; the remaining exception now states the proviso (new evidence e6, quoted from that passage) and describes art. 1, § 3 as a saving clause, not an exemption. The title gains the proviso. Neither text says whether art. 10 of the works regulation is itself one of those specific rules, so the reviewer's 'so they are not read as lifting the art. 10 works permit' is not stated as law; the open-question limitation now records that point as unknown. The second final review (claude-w25-rev-b) raised no finding; the text supports rev-a.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-62d0062aa4ea2d64879c3f65",
+            "p-cb19bc4a7fae699348ae3d6c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c625551aba8685cd5784181",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-335f73dac3e5810809d55969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e49ee7b1d5cfaed702659469",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb19bc4a7fae699348ae3d6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d0062aa4ea2d64879c3f65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f314f8f27704d7f778bca723",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4a39188c-ed04-4655-b3e9-187007d8d19c": "f9608e18045e10601d5afe1796a92aaf8629ad490b44406eb9777a8eafabb834",
+        "lk-b4fbffc8-606a-41f7-8647-b0eff378670b": "716d8111ed59a0dee16fe1818fdedd477fda39dbef0b0ee010153d400c40dae5"
+      },
+      "unreadSources": [
+        "Ghent council decisions amending the private-occupation police regulation after 20 December 2021 and the works-execution police regulation after 27 June 2023, if any: not archived, not checked."
+      ],
+      "notes": "Art. 10, first and second paragraphs, of the works regulation and arts. 1 and 1bis, §§ 1-2 (opening words) of the private-occupation regulation re-read in the archived PDFs. Only the finding of claude-w25-rev-a was open; the record stays atomic (other art. 10 paragraphs are separate ACTIVE records). Dependency targets lk-4a39188c and lk-b4fbffc8 are ACTIVE and unchanged on main 625fe0f89e60."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9482 propositions, worktree at main 625fe0f89e60 with the one corrected record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9482 records, 3623 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the corrected record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-fecf1bf3-8f6f-4261-aa17-38cb3be2fffe; validate.history fr-eaeed327-f3f8-4758-b0d1-f5f796a05ecc",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 625fe0f89e60, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 2f4b31bbe13e -> 6a2e60cc32f5"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-67f73fc47245e28fbda94605, fence 1888 (scope improvement:lp-2eb6930d3ffe741a60f591ec), routed by improvement.plan fr-79b5bd78-7824-4581-a5b9-b6c37cd7bf84. Findings handled: the two published Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of package lp-2eb6930d3ffe741a60f591ec; one MINOR finding resolved, none dismissed; no split, merge or new record."
+}
