@@ -59,7 +59,7 @@ Low importance for a construction company, or outside the scope chosen for this 
 
 ## Follow-up, 24 December 2026
 
-Every gap in the table above was researched on 24 December 2026. The table keeps the state of 23 December. The new records are PROPOSED with `review: null` and need an independent reviewer. A record can cite a passage as context only.
+Every gap in the table above was researched on 24 December 2026. The table keeps the state of 23 December. Independent sessions then reviewed every new record, corrected ones again after the correction; the results are in `docs/legal-knowledge/review/results/` (sessions claude-20261224-fr16 to fr30). Two of the new records were later split, so the table can name a parent record that is kept as history. Older records that cite the same passages can still wait for their own review. The records stay PROPOSED. A record can cite a passage as context only.
 
 | Passage | Article | Records that cite it now |
 |---|---|---|
