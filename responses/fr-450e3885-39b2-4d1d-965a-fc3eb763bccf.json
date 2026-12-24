@@ -1,0 +1,708 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T14:59:10Z",
+  "executorCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+  "requestCommit": "5ce031947c91df75ff3599b085be96b68be3851e",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1300262247,
+   "processPeakRssBytes": 838332416,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1300261626,
+   "waitedChildCpuNanoseconds": 1405288000,
+   "waitedChildPeakRssBytes": 838332416
+  },
+  "runAttempt": "1",
+  "runId": "51609617808",
+  "startedAt": "2026-12-24T14:59:04Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-450e3885-39b2-4d1d-965a-fc3eb763bccf",
+ "requestSha256": "48cf76a5225027a881fe441e4e556e7d340a2c0e80d012c6401111edef76e90c",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "90d9d2e6abc3bf4acecfcf8e079aa8885fd947800e0d4780ede62bb694620d1d",
+   "digestVersion": "2",
+   "executorCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+   "mainCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+   "propositionDigests": {
+    "lk-6151b72a-c291-41ba-99b0-febad2804ce7": "c57c37235d0097f10895795a8799c87ae02b2524384af9e7026ad3bdf1058542",
+    "lk-7617a483-8306-4b02-a0d1-0e82138c4c13": "0fb99bd3fc7e0e92e67e57a37a73e29d5263fce66336d807be42ed2f9717e970",
+    "lk-85725166-d918-4cf5-b130-1879661daa97": "c1135bf29e1b513e94462e2b3cafcf108c8d96093808987295f944c186845796",
+    "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37": "91ed23e798e1712f8dc0cc8dbdb6abb8d0379640e7aef4b33e77c6264b2e63c9",
+    "lk-bee6f095-281a-404c-abcb-fe60eac26c79": "cec0df8b7363deb92ed7c483af9863d34db2bc669bcd13e97088c161f9ff706d",
+    "lk-c22859ae-a81d-499a-98d7-278a0f046960": "64b2ebe626329b51ebd335658854a14652ac49991e375067471b9b4da82ac434"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "da617a194f308587c6a4823ceb622e5605ea220db4748678ff995c5089d13b5b",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "01c3683db27c3bb00cbcdc47b513aa6acc9256738fa7b41105fccf4b600c0654",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 01c3683db27c; this record has c57c37235d00",
+      "propositionId": "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c57c37235d0097f10895795a8799c87ae02b2524384af9e7026ad3bdf1058542",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6ce5dd2390983c235d4ca200",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6ce5dd2390983c235d4ca200",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6ce5dd2390983c235d4ca200",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6ce5dd2390983c235d4ca200",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-00af2ccf78e3347a516ed916",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7369de9097f82bead196f68d",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1ba85ef08a11d2f6708239f4",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-edceb24f1bbd94dae9296874",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-edceb24f1bbd94dae9296874",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-edceb24f1bbd94dae9296874",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2a1acc49ff737f3dd350cc60",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6ce5dd2390983c235d4ca200",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-8b96a4e8fc53106f21a3956f",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+    "valid": true
+   },
+   {
+    "currentDigest": "b08a063e4f7a532fa29cf64ba3b9de2266fbcbbf3240f6edcf957d7187125955",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b08a063e4f7a; this record has c1135bf29e1b",
+      "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c1135bf29e1b513e94462e2b3cafcf108c8d96093808987295f944c186845796",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-dec522fca0e66c93a5707fad",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-91d486a8f2424b81759715ab",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fbed6e0233fbbd314169feed",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-96e6aad92c96d0198f0095d5",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-646a3be8246e447e1298a380",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3a08cf6df33510f06aa11d66",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+    "valid": true
+   },
+   {
+    "currentDigest": "5254dd75ea1fd03268b4394633dd061d5b92bdcac17edc0e0641dde06bf74d65",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5254dd75ea1f; this record has cec0df8b7363",
+      "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "cec0df8b7363deb92ed7c483af9863d34db2bc669bcd13e97088c161f9ff706d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e4fd9011c2bfd869e0941e3f",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e4fd9011c2bfd869e0941e3f",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-71ad866bf10517fd958372bf",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f0677303d073b8693cb1a5ef",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dec522fca0e66c93a5707fad",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e4fd9011c2bfd869e0941e3f",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-91d486a8f2424b81759715ab",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3a08cf6df33510f06aa11d66",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-6b3554452f87b1d10e6c4af1",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-646a3be8246e447e1298a380",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-fbed6e0233fbbd314169feed",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6b3554452f87b1d10e6c4af1",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-6b3554452f87b1d10e6c4af1",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-d66ec4e2bf1ca56eb9c04510",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+    "valid": true
+   },
+   {
+    "currentDigest": "17d583629e4e1e24ae32e3bfe7c73bc06105bdd1e9f2c3f500884e4bb43443fb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 17d583629e4e; this record has 91ed23e798e1",
+      "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "91ed23e798e1712f8dc0cc8dbdb6abb8d0379640e7aef4b33e77c6264b2e63c9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e8e046a2d64c8cee7989f67d",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e8e046a2d64c8cee7989f67d",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+    "valid": true
+   },
+   {
+    "currentDigest": "5e1b7ef7d4f06d5571cf1994a87f75419ed3ae17d08305b8470b617e7d0437ec",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5e1b7ef7d4f0; this record has 64b2ebe62632",
+      "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "64b2ebe626329b51ebd335658854a14652ac49991e375067471b9b4da82ac434",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e6700de650fb39b7273ac7e5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d13d23dfb8956ebdd57e2157",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-89d8ac88c232e05d48a5d32e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-118839aca43a2b1cecc96324",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-118839aca43a2b1cecc96324",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-9ed12691025f1ef4842e925e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-10523f7b748b47e05a62ce8e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-e6700de650fb39b7273ac7e5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-3c0b92def43f006596ace872",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-0cec444a09157796a2c4b234",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-0cec444a09157796a2c4b234",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b601f9541df3cbfb722e0b31",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-3c0b92def43f006596ace872",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-3c0b92def43f006596ace872",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+    "valid": true
+   },
+   {
+    "currentDigest": "896509e2d814866519601df57c0dc1fedb75346a5caa533a813dd0d6682243dd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 896509e2d814; this record has 0fb99bd3fc7e",
+      "propositionId": "lk-7617a483-8306-4b02-a0d1-0e82138c4c13",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0fb99bd3fc7e0e92e67e57a37a73e29d5263fce66336d807be42ed2f9717e970",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+      "sourceId": "temporary-work-act-1987",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+      "sourceId": "temporary-work-act-1987",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+      "sourceId": "temporary-work-act-1987",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+      "sourceId": "temporary-work-act-1987",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+      "sourceId": "temporary-work-act-1987",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a533d12b2cc87b0e69fa385a",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a533d12b2cc87b0e69fa385a",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a533d12b2cc87b0e69fa385a",
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-2eddfc6f108e84c0434cd3f5",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2eddfc6f108e84c0434cd3f5",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2eddfc6f108e84c0434cd3f5",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2eddfc6f108e84c0434cd3f5",
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-39a3c8128c903413f00bfe78",
+      "sourceId": "temporary-work-act-1987",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7617a483-8306-4b02-a0d1-0e82138c4c13",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 6
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 6,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 6,
+   "valid": 6
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
