@@ -1,0 +1,700 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-06545a4367fe482f5a2e4969",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+  "startedAt": "2026-12-24T09:06:41Z",
+  "completedAt": "2026-12-24T09:10:47Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+    "lk-2239b610-2796-49e6-8b7c-f04f09e9e70b",
+    "lk-22b34796-4318-404c-a5fb-31834c94cec4",
+    "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+    "lk-34370481-46ae-4766-975a-19b841a024ea",
+    "lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7",
+    "lk-3822e406-7c93-48de-b95e-4255060ffcd3",
+    "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+    "lk-559556db-805e-4e65-980d-3c3041ca8258",
+    "lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17",
+      "inputSha256": "79a574a314cc610b1330fdf59848422bcd99b81857bde59e0429bf987b783443",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de6bbf06a80c74fe81ddaa29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9de2e42bd7975cfad06ed3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cae5b4346306e9a63ed4371",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "79a574a314cc610b1330fdf59848422bcd99b81857bde59e0429bf987b783443",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "Art. 7, § 1, first sentence (Codex 1256764, only archived version, no future version) and art. 2, 13° match the quotes; one actor, one duty; §§ 2-3 and the deputation sentence correctly left to other records. No duplicate found among active records."
+    },
+    {
+      "propositionId": "lk-2239b610-2796-49e6-8b7c-f04f09e9e70b",
+      "inputSha256": "d89927976dc70b87eaf095adb1bbf2fdc3b747677ca8ce31f3909215ad1dc089",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls Chapter XIV 'site-level soil remediation', but 'dit hoofdstuk' in art. 145 is Title III, Chapter XIV 'Sites' as a whole (site designation, site investigation, site-level remediation and Section IV 'Site versus grond'); the action text ('the site chapter') is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'Site-level soil remediation (Soil Decree Chapter XIV)' in the title by 'Applying the Sites chapter (Soil Decree Chapter XIV)'.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-292473e84b99ea6b00d6bbdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6126be75542f236d9435a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "d89927976dc70b87eaf095adb1bbf2fdc3b747677ca8ce31f3909215ad1dc089",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "Art. 145, first paragraph (Codex 1248672, only archived version) matches; the second-paragraph exemption is held in another active record (lk-c31aa239), not duplicated here. Art. 2, 15° matches."
+    },
+    {
+      "propositionId": "lk-22b34796-4318-404c-a5fb-31834c94cec4",
+      "inputSha256": "2372abf5f69d75d9e494f5062688012da939688a9c458eee1d5d68fc5b3ced6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "VLAREBO art. 18 (version 1277547) also gives the applicant sixty days after receiving the inadmissibility decision to make the request meet the admissibility requirements, failing which the request is deemed definitively inadmissible; the exception says only that the delivery term does not run, which omits the cure period and leaves open when a cured request counts as admissible.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the exception: the applicant may within sixty days after receipt of the inadmissibility decision make the request compliant; otherwise it is deemed definitively inadmissible (VLAREBO art. 18, second sentence). When the 14/60-day delivery term starts for a cured request is not stated in the text and is unknown.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c870695c216e9a8f05b3be6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040af99ade28440742236ad6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7272f128589dc8e07b0445f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc73c9266de8d92c73dd1553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8387e0db2304f7b2e170da4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76be2f9b6b5921836e87a65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-977b991269fdb33a9884f033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b26fc459ce7cdc5cd230500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bcf20b7265bf527b3f20c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77c250263c1fb2133e3aa4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "2372abf5f69d75d9e494f5062688012da939688a9c458eee1d5d68fc5b3ced6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "Art. 5, § 2, third paragraph (Codex 1280392), art. 5, § 1, art. 4, § 1 and art. 101, § 1 match; VLAREBO art. 17 (version from 2026-01-01) and art. 18 read. No other active record states the delivery term."
+    },
+    {
+      "propositionId": "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+      "inputSha256": "8de8c034e128723f989e269b61688c0f5752ef7ff9174c4b4c30fa4063bea363",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-826913472e6f9978d714cb7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea7c1ab433fc8f6b0b2ad8c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e534a73a551ea978e1634366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-292473e84b99ea6b00d6bbdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-872cf3769468a34dd4deb6a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738fe7806669ccfa14b8fc23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "8de8c034e128723f989e269b61688c0f5752ef7ff9174c4b4c30fa4063bea363",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "Art. 140, §§ 1-2 (Codex 1248666), art. 141 (1248667) and art. 138, § 1 (1540454) match; the derogation and art. 141 disapplication are discretionary parts of the same Government designation power, so the record is one rule. Art. 141, second and third paragraphs (voluntary site investigation by another person; term set in the site decision) are context only."
+    },
+    {
+      "propositionId": "lk-34370481-46ae-4766-975a-19b841a024ea",
+      "inputSha256": "f55525d7c71446a7fb0da934ec4d50d21199fdea71ddd6fffbcc418e762c94be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says whether the Flemish Government prescribed other documents was not verified and is unknown, but the archived VLAREBO art. 211 (version 1553785 from 6 December 2026, before that version 1106268) implements the appeal of art. 146: it is sent by registered post or delivered against receipt to the Flemish Government at the address of the legal service, and prescribes a copy of the contested decision only for the art. 153 appeal; no further document is prescribed for the art. 146 appeal in that article.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the 'unknown' sentence by: VLAREBO art. 211 (version from 6 December 2026) addresses the appeal to the Flemish Government at the address of its legal service and prescribes no further document for the art. 146 appeal; other implementing rules were not searched.",
+          "evidenceIds": [
+            "e4"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54328e26f8c5f5eeced4336a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf2f5cc5dee46a43a8444b11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11d8792084093fbbea00f789",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6126be75542f236d9435a1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 211, Codex version 1553785 from 2026-12-06 (listed as a future version in the archive; start date already passed); earlier version p-6dd40e711064aa0886ad8a63 ended 2026-12-05."
+        },
+        {
+          "passageId": "p-6dd40e711064aa0886ad8a63",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 211, version 1106268, ended 2026-12-05."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "f55525d7c71446a7fb0da934ec4d50d21199fdea71ddd6fffbcc418e762c94be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "Art. 148 (Codex 1248675), art. 146 (1248673), art. 147 and art. 153 match; the Chapter XV, Section I scope (appeals on soil remediation projects) and the Section II regime for other appeals are correctly separated."
+    },
+    {
+      "propositionId": "lk-37c6075d-50ed-48a1-aa11-0bcc5251e9b7",
+      "inputSha256": "103f45629d51145f6cb9368d8166c487ac12a0bb4558997598c98ea30f2774ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13e51997d1c93dcd4f24d7c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77998c50b6b7b940c7ccf92c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 143 (version from 2019-04-01): OVAM decides on the reasoned position within sixty days."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "103f45629d51145f6cb9368d8166c487ac12a0bb4558997598c98ea30f2774ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 152/1, first paragraph (version 1356528, only archived version) and Soil Decree art. 122, §§ 4-5 (Codex 1319827; future version 1429130 has identical § 5) match. The decree's 'onontvankelijkheid' vs VLAREBO's 'verval' wording is reported accurately. OVAM's 60-day decision is in another record; no duplicate."
+    },
+    {
+      "propositionId": "lk-3822e406-7c93-48de-b95e-4255060ffcd3",
+      "inputSha256": "4148d33401b5286d20e7bf42126b608142aa130699b1ab320739e55e78d35d89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d39862839ecea9f602fc9987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "4148d33401b5286d20e7bf42126b608142aa130699b1ab320739e55e78d35d89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "Art. 27, § 1, first and second sentences (Codex 1248593; future version 1429113 identical for those sentences) and art. 2, 8° match; § 2 and the appeal sentence are held in separate records (lk-0cbb4de1, lk-71fc7c4a); no duplicate."
+    },
+    {
+      "propositionId": "lk-3e3d3584-9640-4857-83b6-8f016afb774a",
+      "inputSha256": "42e86dcf7ba3f18e308817ee26a9b4051f4becaa8fd4ec0991a86289a6711767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "VLAREBO art. 143 (OVAM informs the transferor of its decision on the reasoned position within sixty days) and art. 144 (the risk land may be transferred once OVAM has communicated that an art. 105, § 1 element is met and the § 2 derogation does not apply) implement this exemption and govern when the transfer may take place; the record does not mention them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: the procedure is in VLAREBO arts. 143-144: the transferor sends its reasoned position to OVAM, OVAM decides within sixty days, and the transfer may take place once OVAM has communicated its decision that the ground is met and § 2 does not apply.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f02d650f177625ccc07565eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-653956a194dfd0d17bd96fe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60b98cefc002b168be51130b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57b7c3e74700a3ce3dc6c76c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a65ed5a9624097630a8dc00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8c64e199667b75fc2b93c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c7dcb6c51ce0a8740627f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77998c50b6b7b940c7ccf92c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 143 (version from 2019-04-01): OVAM decides on the reasoned position within sixty days."
+        },
+        {
+          "passageId": "p-3b651ae05f059a743c466d68",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 144: the risk land may be transferred once OVAM has communicated its decision under art. 105, § 1, and that § 2 does not apply."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "42e86dcf7ba3f18e308817ee26a9b4051f4becaa8fd4ec0991a86289a6711767",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "Art. 105, §§ 1-3 (Codex 1511877) and art. 104, §§ 1-4 (1505131) match; the ground 1° and the § 2 counter-exception are correctly scoped, and § 3's inadmissibility deadline is correctly limited to grounds 2° and 3°."
+    },
+    {
+      "propositionId": "lk-559556db-805e-4e65-980d-3c3041ca8258",
+      "inputSha256": "1edc475077de19c22644af02ab30d1bbe0583b87cdaf8616c439d67517020cb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de6bbf06a80c74fe81ddaa29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9de2e42bd7975cfad06ed3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cae5b4346306e9a63ed4371",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "1edc475077de19c22644af02ab30d1bbe0583b87cdaf8616c439d67517020cb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "Art. 7, § 1, second sentence (Codex 1256764) matches; DEPENDS_ON target lk-1c1ed843 read at its current digest (unchanged on origin/main).",
+      "dependencyDigests": {
+        "lk-1c1ed843-af6a-452a-b5c6-3a102a2dfa17": "79a574a314cc610b1330fdf59848422bcd99b81857bde59e0429bf987b783443"
+      }
+    },
+    {
+      "propositionId": "lk-71fc7c4a-acc1-4cf1-976f-aa9bb231ea06",
+      "inputSha256": "6ea52e5cf7225d4d1bbf7a95d49ad02f95ee0705cbfed325bce61929f0074127",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The condition says whether the Flemish Government prescribed other documents was not read and is unknown, but the archived VLAREBO art. 211 (version 1553785 from 6 December 2026) implements the art. 153 appeal: it is sent by registered post or delivered against receipt to the Flemish Government at the address of its legal service, with a copy of the contested decision on pain of inadmissibility; it prescribes no other document.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the condition that VLAREBO art. 211 (version from 6 December 2026) addresses the appeal to the Flemish Government at the address of its legal service and requires only the copy of the contested decision; other implementing rules were not searched.",
+          "evidenceIds": [
+            "e5"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d39862839ecea9f602fc9987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 211, Codex version 1553785 from 2026-12-06 (listed as a future version in the archive; start date already passed); earlier version p-6dd40e711064aa0886ad8a63 ended 2026-12-05."
+        },
+        {
+          "passageId": "p-6dd40e711064aa0886ad8a63",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 211, version 1106268, ended 2026-12-05."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts and amending acts: not archived; consolidation read only in Codex Vlaanderen open data (flemish-soil-decree-2006, flemish-vlarebo-2007)."
+      ],
+      "attestation": {
+        "propositionSha256": "6ea52e5cf7225d4d1bbf7a95d49ad02f95ee0705cbfed325bce61929f0074127",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region rule read in the Codex consolidation of the Soil Decree / VLAREBO in force on the review date; applies to a Belgian construction company only in the role the record names.",
+        "blind": true
+      },
+      "notes": "Art. 27, § 1, last sentence, art. 153, art. 154, § 1 and art. 155, § 1 (Codex 1548629/1548630 from 2026-08-20) and art. 4, § 1 match; the review-intensity reading is labelled as a reading. Distinct from the general art. 154 record lk-8603465a and the parallel appeal records (arts. 11, 12, 22, 122), which concern other OVAM decisions; no true duplicate. DEPENDS_ON target lk-3822e406 read at its current digest.",
+      "dependencyDigests": {
+        "lk-3822e406-7c93-48de-b95e-4255060ffcd3": "4148d33401b5286d20e7bf42126b608142aa130699b1ab320739e55e78d35d89"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 336d42bee4ea7340ba7f9d0db5c2a169424feda6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.4
+    }
+  ],
+  "notes": "Blind initial review: each record verified against the full archived Codex Vlaanderen article texts (current and future versions) of the Soil Decree and VLAREBO; no MAJOR or CRITICAL finding."
+}
