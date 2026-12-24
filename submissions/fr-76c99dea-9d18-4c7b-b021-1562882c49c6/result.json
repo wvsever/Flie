@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-82014ecf027208bc2320f79a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+  "startedAt": "2026-12-24T08:58:00Z",
+  "completedAt": "2026-12-24T09:00:47Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "subcontracting-act-2024-05-15",
+      "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    }
+  ],
+  "assigned": [
+    "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b",
+      "inputSha256": "6c50adcd99f96daace2f46e982582ca68f01f6867df077dca9d820b646f08073",
+      "outputSha256": "d3f74139ebabce64727f62692043efbfc5a7cba52ea2066d17ca30f054088d27",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e states the same rule from the inserting Act. The record says a merge is pending.",
+          "proposedCorrection": "Merge the two records.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The duplicate is merged into this record and its quotation of the inserting article is carried over (e6, e7).",
+          "resolutionEvidence": [
+            "e6",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Receives the merged record and its evidence. The rule itself did not change."
+    },
+    {
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "inputSha256": "ac687f34dcffb63a8a62b8260a0f30cc9b27620783a2def3e97fd1cf4e57f1b6",
+      "outputSha256": "4af6519f02295fd5fb8bd9ffa66f09104c7efbb95770e5cfc0c5441b5c82e74b",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "MERGE",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-5ecbc2c1-e122-4669-ac15-610ec208a24b"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "explanation": "This record states the same rule as lk-5ecbc2c1-e122-4669-ac15-610ec208a24b: same actor (RSZ), same data, same three-year limit, same three starting points and the same commencement clause. This record quotes the inserting Act (art. 203 of the Act of 15 May 2024), the other one the inserted paragraph in the consolidated Act of 27 June 1969 (art. 30bis, § 7/1, passage p-932230bae82cddc3a1f7442d); the wording is identical. Two active records for one rule can drift apart. lk-5ecbc2c1-e122-4669-ac15-610ec208a24b should stay: it quotes the Act that carries the rule, quotes all three starting points in full and states that § 7/1 is future law, dated 1 January 2027 by the publisher.",
+          "proposedCorrection": "Merge this record into lk-5ecbc2c1-e122-4669-ac15-610ec208a24b. Carry over the evidence from art. 203 of the Act of 15 May 2024 (e1 to e3, with the full sentence), because the kept record names art. 203 without quoting it.",
+          "resolutionNote": "Both records are in this package now: this one is merged into the kept record, which carries over the quotation of art. 203.",
+          "resolutionEvidence": [
+            "e1",
+            "e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Merged into the record that quotes the consolidated Act."
+    },
+    {
+      "propositionId": "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae",
+      "inputSha256": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d",
+      "outputSha256": "0eb35ac49020d6c58cfecb4f80526006270559911e85f6c0ba511eab88b01394",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a31bbc9bbc5890e622724305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "The record it depended on was split; the DEPENDS_ON link and one limitation now name the successor that holds the definition of art. 1. Two notes about the history of the record were replaced by one neutral note. The statement and the quotations did not change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-0b3942f9-e6ac-40fa-9e16-7bbca7b98397",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-e8f368e8-3436-48f7-8340-809bfdfb672f",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}
