@@ -15,6 +15,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'workers/leaving/:id',
     loadComponent: () => import('./worker-leaving').then((m) => m.WorkerLeaving),
   },
+  // The nine points for a self-employed person in the crew (BC85, ADR 0160).
+  {
+    path: 'workers/nine-points/:id',
+    loadComponent: () => import('./nine-points').then((m) => m.NinePoints),
+  },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
   // Part-time workers: notice and deviations, a company choice (BC55, ADR 0124).
@@ -29,6 +34,15 @@ export const ADMIN_ROUTES: Routes = [
     path: 'projects/:id/acceptance',
     loadComponent: () => import('./project-acceptance').then((m) => m.ProjectAcceptance),
   },
+  // The advance on a public works contract (BC81, ADR 0157).
+  {
+    path: 'projects/:id/public-advance',
+    loadComponent: () => import('./public-advance').then((m) => m.PublicAdvancePage),
+  },
+  // Toilets, washing place, canteen and first aid on a site (BC80, ADR 0149).
+  { path: 'sites/:id/facilities', loadComponent: () => import('./site-facilities') },
+  // Pumped groundwater of a calendar year (BC88, ADR 0152).
+  { path: 'pumping-years', loadComponent: () => import('./pumping-year') },
   // Complaints and repairs after handover, a company choice (BC64, ADR 0130).
   {
     path: 'after-sales',
@@ -124,6 +138,16 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'withholding-checks/before-payment',
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
+  },
+  // Creditors' claims on what the company owes, a company choice (BC82, ADR 0158).
+  {
+    path: 'payment-holds',
+    loadComponent: () => import('./payment-holds').then((m) => m.PaymentHoldsPage),
+  },
+  // Visits by an inspectorate, a company choice (BC92, ADR 0159), linked from the sites.
+  {
+    path: 'inspection-visits',
+    loadComponent: () => import('./inspection-visits').then((m) => m.InspectionVisitsPage),
   },
   // The obligation inventory and coverage matrix (BC32, ADR 0072), linked from Obligations.
   {

@@ -133,7 +133,7 @@ describe('PremiumSheetPage (BC17, ADR 0088)', () => {
     page.button('Keep as issued').click();
     const issued = page.http.expectOne('/api/v1/invoices/i1/premium-statements');
     const body = issued.request.body as { id: string; content: PremiumContent };
-    expect(body).toMatchObject({ sheetVersion: 5, rulesVersion: 1 });
+    expect(body).toMatchObject({ sheetVersion: 5, rulesVersion: 2 });
     expect(JSON.stringify(body.content)).toContain('25 Nov 2026');
     issued.flush({ ...body, issuedAt: '2026-12-02T09:00:00Z' });
     await settle(page.fixture);
@@ -142,7 +142,7 @@ describe('PremiumSheetPage (BC17, ADR 0088)', () => {
 
   it('shows no premium questions for Wallonia', async () => {
     const page = await render(premiumRecord('wallonia'));
-    expect(page.advice()).toContain('Not supported');
+    expect(page.advice()).toContain('apply by 30 September 2027');
     expect(page.element.querySelector('#premium-kind-l1')).toBeNull();
     expect(page.element.querySelector('[data-premium-draft]')).toBeNull();
   });

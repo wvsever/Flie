@@ -22,6 +22,7 @@ import {
   liabilityPeriod,
   placesOf,
   type WageNotice,
+  type ChainCompany,
   type WageNoticeAnswer,
 } from './wage-notice-rules';
 
@@ -245,20 +246,29 @@ export class WageNotices implements OnInit {
   protected readonly items = computed(() => {
     const answer = this.answer();
     if (answer === null) return [];
-    return answer.notices.map((notice) => ({
-      notice,
-      lines: this.lines(notice),
-      places: placesOf(notice, answer.companies),
-      employer: employerOf(notice, answer.employers),
-      months: hourMonths(notice.receivedOn, this.today()),
-    }));
+    return answer.notices.map((notice) => {
+      const places = placesOf(notice, answer.companies);
+      return {
+        notice,
+        lines: this.lines(notice, places),
+        places,
+        employer: employerOf(notice, answer.employers),
+        months: hourMonths(notice.receivedOn, this.today()),
+      };
+    });
   });
 
   ngOnInit(): void {
     void this.load();
   }
 
-  private lines(notice: WageNotice): string[] {
+  /**
+   * A company hired directly follows arts. 35/6/1 to 35/6/4, without 14 working days or one year; one
+   * further down follows art. 35/3. In no recorded chain, Flie cannot tell, so it shows both.
+   */
+  private lines(notice: WageNotice, places: readonly ChainCompany[]): string[] {
+    const direct = places.length === 0 || places.some((place) => place.direct);
+    const further = places.length === 0 || places.some((place) => !place.direct);
     const t = this.i18n.t.bind(this.i18n);
     const day = (date: string): string => this.i18n.formatLocalDate(date);
     const { earliest, latest, longestUntil } = liabilityPeriod(notice.receivedOn);
@@ -272,18 +282,20 @@ export class WageNotices implements OnInit {
           }),
     ];
     if (from !== null) lines.push(t('wageNotices.from', { day: day(from) }));
-    if (from === null || from < earliest)
+    if (further && (from === null || from < earliest))
       lines.push(t('wageNotices.starts', { earliest: day(earliest), latest: day(latest) }));
-    lines.push(
-      notice.liabilityUntil === null
-        ? t('wageNotices.longest', { day: day(longestUntil) })
-        : t('wageNotices.until', { day: day(notice.liabilityUntil) }),
-    );
+    if (notice.liabilityUntil !== null)
+      lines.push(t('wageNotices.until', { day: day(notice.liabilityUntil) }));
+    else if (further) lines.push(t('wageNotices.longest', { day: day(longestUntil) }));
+    if (direct) lines.push(t('wageNotices.directRule'));
     const begins = from ?? earliest;
     lines.push(
-      this.today() < begins
-        ? t('wageNotices.adviserBefore', { day: day(begins) })
-        : t('wageNotices.adviserNow'),
+      direct
+        ? t('wageNotices.adviserDirect')
+        : this.today() < begins
+          ? t('wageNotices.adviserBefore', { day: day(begins) })
+          : t('wageNotices.adviserNow'),
+      t('wageNotices.demand'),
       notice.postedOn === null
         ? t('wageNotices.toPost')
         : t('wageNotices.posted', { day: day(notice.postedOn) }),

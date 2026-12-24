@@ -168,10 +168,22 @@ describe('ApplianceDetail', () => {
     expect(root.textContent).not.toContain('Reported today');
   });
 
-  it('says that no rule is recorded for a boiler in Brussels', async () => {
+  it('names the Brussels rule for a boiler in words, without a date', async () => {
     const { root } = await detail(appliance({ worksiteId: 's2', visits: [visit({})] }));
-    expect(root.textContent).toContain('Flie does not hold a rule');
+    expect(root.textContent).toContain('decree of 21 June 2018, art. 2.2.1');
+    expect(root.textContent).not.toContain('Flie does not hold a rule');
+    expect(root.textContent).not.toContain('Flemish decree');
     expect(root.textContent).not.toContain('energy agency by');
+  });
+
+  it('names the Brussels decrees for a heat pump, not only a guide', async () => {
+    const { root } = await detail(
+      appliance({ worksiteId: 's2', kind: 'heat-pump', fuel: null, visits: [] }),
+    );
+    expect(root.textContent).toContain('decree of 29 November 2018');
+    expect(root.textContent).toContain('from 3 kg of a refrigerant in safety group A2L');
+    expect(root.textContent).toContain('acceptance check within a month');
+    expect(root.textContent).not.toContain('That guide explains the rules');
   });
 
   it('makes a work order in one tap', async () => {
