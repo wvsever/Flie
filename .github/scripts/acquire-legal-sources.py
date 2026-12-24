@@ -64,6 +64,37 @@ BLOCK_PAGE = re.compile(
     re.IGNORECASE,
 )
 
+# The federal publisher answers HTTP 200 with a human check or a "no result" help page.
+BELGIAN_CHALLENGE = re.compile(rb'/TSPD/|window\["bobcmn"\]|your support id is', re.IGNORECASE)
+
+
+def belgian_number(url):
+    """The document number (NUMAC) that a federal publisher address asks for, if it names one."""
+    parsed = urllib.parse.urlsplit(url)
+    eli = re.match(r"/eli/[^/]+/\d{4}/\d{2}/\d{2}/(\w{10})(?:/|$)", parsed.path)
+    if eli:
+        return eli[1]
+    query = urllib.parse.parse_qs(parsed.query)
+    return next((query[name][0] for name in ("numac", "numac_search") if name in query), None)
+
+
+def belgian_page_problem(url, data):
+    """Why a federal page is not the requested text, or None.
+
+    Every Justel and Gazette page prints its own document number, so a page whose
+    visible text lacks it is something else, whatever its HTTP status or length.
+    """
+    challenge = BELGIAN_CHALLENGE.search(data)
+    number = belgian_number(url)
+    if number:
+        text = re.sub(rb"(?is)<(script|style)\b.*?</\1\s*>", b" ", data)
+        text = re.sub(rb"https?://\S+", b" ", re.sub(rb"<[^>]+>", b" ", text))
+        if number.encode() in text:
+            return None
+        if not challenge:
+            return "publisher page does not show the requested document number"
+    return "access challenge or error page" if challenge else None
+
 
 class Redirects(urllib.request.HTTPRedirectHandler):
     def __init__(self, hosts):
@@ -160,6 +191,9 @@ def acquire_manifestation(source, output, hosts, cellar_pdf=False):
                 return dict(result, outcome="REJECTED", reason="access challenge or error page")
             if re.search(rb"cf-chl-|challenge-platform|<title>\\s*(403|404|503)", data, re.I):
                 return dict(result, outcome="REJECTED", reason="access challenge or error page")
+            problem = belgian_page_problem(source["url"], data) if publisher.hostname in BELGIAN_HOSTS else None
+            if problem:
+                return dict(result, outcome="REJECTED", reason=problem)
             if SECRET.search(data):
                 return dict(result, outcome="MANUAL_REVIEW", reason="possible embedded credential; raw page not retained")
         else:

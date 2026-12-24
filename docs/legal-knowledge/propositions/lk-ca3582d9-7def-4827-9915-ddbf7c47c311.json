@@ -8,33 +8,42 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Withhold 35% where only RSZ/OPOC/FSEG social debts exist, 15% where only self-employed social debts exist, and 50% where both apply (which implies no tax debts); the total of all withholdings never exceeds 50% of the invoice excluding VAT.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "Withhold 35% where only RSZ/OPOC/FSEG social debts exist, 15% where only self-employed social debts exist, and 50% where both apply (which implies no tax debts); the total of all withholdings never exceeds 50% of the invoice excluding VAT. The 35% part is limited, where applicable, to the amount of the contractor's debts at the moment of payment (see conditions).",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The 35% social-security withholding is limited, where applicable, to the amount of the contractor's or subcontractor's debts at the moment of payment (art. 30bis, § 4, third paragraph, Act of 27 June 1969). For an invoice of EUR 7,143 or more the payer asks the co-contractor for a certificate of the debt; if the co-contractor confirms that the debts exceed the withholding, or does not supply the certificate within one month of the request, 35% of the invoice amount is withheld.",
+      "evidenceIds": ["e6", "e7", "e8"]
+    },
+    {
+      "text": "The 15% self-employed withholding has no such limit in art. 15/1, § 6, of royal decree no. 38: the text requires 15% of the amount due excluding VAT and leaves to the King the repayment of any payment above the debts.",
+      "evidenceIds": ["e9", "e10"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [
     {
-      "text": "35% / 15% / 50%; overall maximum 50% of the invoice excluding VAT.",
-      "evidenceIds": ["e1", "e2", "e4", "e5"]
+      "text": "35% / 15% / 50%; overall maximum 50% of the invoice excluding VAT; the 35% part at most the contractor's debts at the moment of payment.",
+      "evidenceIds": ["e1", "e2", "e4", "e5", "e6"]
     }
   ],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
     "INASTI/RSVZ web page (French), administrative guidance, not law. It names the Programme Act of 22 December 2023 (arts. 65 to 78) and royal decree no. 38 of 27 July 1967 as sources; read art. 15/1 and art. 17bis of royal decree no. 38 and the implementing royal decree of 17 July 2024 before relying on any element.",
     "Embuild Antwerpen news item of 30 October 2026: a trade federation's secondary commentary, not law and not an official administrative position.",
-    "Cross-check 2026-12-08: no 50% overall cap appears in royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026, copy dated 9 June 2026) art. 15/1 (passages p-2568cc1f49a6be9966f4b97e to p-d1fd1bc5f33efbce48d7361d) or in royal-decree-2024-07-17. The cap is stated in RSZ guidance (rsz-withholding-overview p-bd351af719a370b01b85c3c9; rsz-withholding-faq-other p-978d12cecfdd5777c072eb8b), which adds that the RSVZ status is sometimes (temporarily) 'neutralised' to stay within 50%; that neutralisation is the last indent of art. 15/1, § 1, 5° applied (see below). With the statutory rates of 35% (social-security-act-1969 art. 30bis, § 4, p-07a31f6a647d23be01194a45), 15% (recovery-code-art-55, p-0092b24d6492a5a0f04cfbbd) and 15% (art. 15/1, § 6), the possible combinations are 35, 15, 15, 50 (RSZ + tax), 50 (RSZ + RSVZ) and 30 (tax + RSVZ); the only combination above 50% (all three, 65%) is the one that indent removes (debtor with both a 30bis/30ter and an art. 55 Recovery Code debt, p-598ed73ca5f65638c93131da). The 50% maximum therefore follows from the archived texts, although no text states it as a cap. The online service, not Flie, indicates the percentage. (corrected after the Fable review of 2026-12-08)",
+    "Cross-check 2026-12-08: no 50% overall cap appears in royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026, copy dated 9 June 2026) art. 15/1 (passages p-2568cc1f49a6be9966f4b97e to p-d1fd1bc5f33efbce48d7361d) or in royal-decree-2024-07-17. The cap is stated in RSZ guidance (rsz-withholding-overview p-bd351af719a370b01b85c3c9; rsz-withholding-faq-other p-978d12cecfdd5777c072eb8b), which adds that the RSVZ status is sometimes (temporarily) 'neutralised' to stay within 50%; that neutralisation is the last indent of art. 15/1, § 1, 5° applied (see below). With the statutory rates of 35% (social-security-act-1969 art. 30bis, § 4, p-07a31f6a647d23be01194a45), 15% (recovery-code-art-55, p-0092b24d6492a5a0f04cfbbd) and 15% (art. 15/1, § 6), the possible combinations are 35, 15, 15, 50 (RSZ + tax), 50 (RSZ + RSVZ) and 30 (tax + RSVZ); the only combination above 50% (all three, 65%) is the one that indent removes (debtor with both a 30bis/30ter and an art. 55 Recovery Code debt, p-598ed73ca5f65638c93131da). The 50% maximum therefore follows from the archived texts, although no text states it as a cap. The online service, not Flie, indicates the percentage.",
     "Contradiction: royal-decree-2024-07-17 art. 53bis/2 (passage p-b9d6773462014da9695788aa) says the withheld amount is paid exclusively by transfer to the RSVZ's bank account, whereas RSZ guidance (rsz-withholding-faq-other p-978d12cecfdd5777c072eb8b) says the social part, including the RSVZ part, must be paid to the RSZ account 'Retenue Sociale Inhoudingen' and cannot be paid directly to the RSVZ. No archived amendment of art. 53bis/2 was found.",
     "Cross-check 2026-12-08: check-inhoudingsplicht-service (p-da377294603a9bb0e83d0da3), the FOD Financiën and RSZ check-service page (not law, undated), names only FOD Financiën and/or RSZ as recipients of withheld amounts and refers to RSZ and RSVZ websites for social debts (p-cdd7d06a747d6d00ebdd8a10); this fits the RSZ guidance that the RSVZ part is paid through RSZ, but does not settle the conflict with royal-decree-2024-07-17 art. 53bis/2 (payment to the RSVZ account).",
     "Cross-check 2026-12-08: dlpa-withholding-self-employed-2026-10-01 (private-sector commentary, not law and not an official RSVZ, RSZ or FOD Financiën position; it carries less weight than their guidance and none against the law text; p-234261845802ecc2b5a7d0f5) also says total withholding across all regimes can never exceed 50% of the invoice excluding VAT and that the online check computes the applicable percentage. Its table of combined percentages is an image that is not in the archived text, so the archived copy gives no RSZ, RSVZ-combined or tax percentages. This is a second, weaker source for the guidance cap and gives it no legal basis. securex-withholding-construction-cleaning-faq covers only the RSVZ 15% (p-266c7570c01f528f4a137106) and does not mention the 50% cap or the payment account.",
     "Cross-check 2026-12-08: dlpa-withholding-self-employed-2026-10-01 (private-sector commentary, not law and not an official RSVZ, RSZ or FOD Financiën position; it carries less weight than their guidance and none against the law text; p-a1c29d4f3fec3af9eb3cc400, p-234261845802ecc2b5a7d0f5) says the 15% is 'doorgestort aan het RSVZ', that the online check gives the account number and payment reference for a red status, and advises paying the withholding first and the balance afterwards; securex-withholding-construction-cleaning-faq (p-a1d5522ba97ace5ef7908e48) says only that the amount is paid 'rechtstreeks aan de administratie'. Neither names the account, so neither settles the conflict between royal-decree-2024-07-17 art. 53bis/2 (RSVZ account) and the RSZ guidance (RSZ account), and as private commentary they weigh less than the RSZ guidance. DLPA's 'withholding first, balance afterwards' is advice; art. 53bis/2 (p-b9d6773462014da9695788aa) requires payment at the same time as the payment to the (sub)contractor.",
     "Cross-check 2026-12-08: liantis-rsvz-withholding (guidance, not law; p-f5c7e25726db037a69f898c1) says the principal withholds 15% of the invoice amount excluding VAT and pays it over to RSVZ, which passes it on to the (sub)contractor's social insurance fund, and that the application shows 15% (RSVZ debts only), 35% (RSZ debts) or 50% (both) in its 'Sociale zekerheid' section and computes the amount. oeccbb-inasti-withholding-2026-10-26 (guidance, not law; p-d082c6a7417e8b179ec0c412) says the base is 15% excluding VAT whether VAT is charged or reverse-charged (example: EUR 8,000 invoice, EUR 1,200 withheld, EUR 6,800 paid), paid at the same time as the invoice with the structured communication the online service generates, unique per withholding; INASTI then allocates the amounts among the funds and refunds any excess under chapter IIbis of the general regulation (royal-decree-2024-07-17). Neither names the bank account, so neither settles the conflict between royal-decree-2024-07-17 art. 53bis/2 (payment to the RSVZ account, p-b9d6773462014da9695788aa) and the RSZ guidance (payment through the RSZ account).",
-    "Cross-check 2026-12-08: oeccbb-inasti-withholding-2026-10-26 (guidance, not law; p-98a1ed4953bf72b9bf94de55), citing INASTI, gives a 50% overall cap on all withholdings excluding VAT; the online scenarios 35% (RSZ or fund debts), 15% (self-employed debts) and 50% (both, which implies no tax debts); and the coordination rule that an enterprise already designated for both RSZ (or the funds) and FOD Financiën is not designated for the self-employed status, which can be activated if it stops being red for one of them. OECCBB deduces that tax plus RSVZ debts give 15% + 15% = 30%, a scenario INASTI does not show, subject to the cap and to the percentage the service displays (example: EUR 20,000 invoice, EUR 7,000 RSZ plus EUR 3,000 RSVZ withheld). liantis-rsvz-withholding (p-f5c7e25726db037a69f898c1) gives the same 15/35/50% scenarios. The coordination rule matches royal-decree-38-1967 art. 15/1, § 1, 5°, last indent (p-598ed73ca5f65638c93131da); no archived text states the 50% cap as such, but it follows from the statutory rates (35% under social-security-act-1969 art. 30bis, § 4, p-07a31f6a647d23be01194a45; 15% under recovery-code-art-55, p-0092b24d6492a5a0f04cfbbd; 15% under art. 15/1, § 6) once that indent removes the only combination above 50%; the 30% tax-plus-RSVZ combination is OECCBB's deduction, consistent with the same rates but not shown by INASTI. (corrected after the Fable review of 2026-12-08)",
-    "Correction (Fable review 2026-12-08): with rates of 35% (art. 30bis, § 4, social-security-act-1969 `p-07a31f6a647d23be01194a45`), 15% (Recovery Code art. 55, recovery-code-art-55 `p-0092b24d6492a5a0f04cfbbd`) and 15% (art. 15/1, § 6, royal-decree-38-1967 `p-b318df032fa7a5a808cf9e5c`), the last indent of art. 15/1, § 1, 5° (`p-598ed73ca5f65638c93131da`) removes the only combination above 50%, so the 50% maximum follows from the archived texts although no text states it as a cap; RSZ's 'neutralisation' ('Deze beperking vereist in sommige gevallen de (tijdelijke) neutralisatie van het statuut ten aanzien van het RSVZ (15%)', rsz-withholding-faq-other `p-978d12cecfdd5777c072eb8b`) is that indent applied. The earlier lines saying the exclusion 'does not by itself produce a general cap' and that the cap or neutralisation has 'no archived legal basis' were too strong.",
+    "Cross-check 2026-12-08: oeccbb-inasti-withholding-2026-10-26 (guidance, not law; p-98a1ed4953bf72b9bf94de55), citing INASTI, gives a 50% overall cap on all withholdings excluding VAT; the online scenarios 35% (RSZ or fund debts), 15% (self-employed debts) and 50% (both, which implies no tax debts); and the coordination rule that an enterprise already designated for both RSZ (or the funds) and FOD Financiën is not designated for the self-employed status, which can be activated if it stops being red for one of them. OECCBB deduces that tax plus RSVZ debts give 15% + 15% = 30%, a scenario INASTI does not show, subject to the cap and to the percentage the service displays (example: EUR 20,000 invoice, EUR 7,000 RSZ plus EUR 3,000 RSVZ withheld). liantis-rsvz-withholding (p-f5c7e25726db037a69f898c1) gives the same 15/35/50% scenarios. The coordination rule matches royal-decree-38-1967 art. 15/1, § 1, 5°, last indent (p-598ed73ca5f65638c93131da); no archived text states the 50% cap as such, but it follows from the statutory rates (35% under social-security-act-1969 art. 30bis, § 4, p-07a31f6a647d23be01194a45; 15% under recovery-code-art-55, p-0092b24d6492a5a0f04cfbbd; 15% under art. 15/1, § 6) once that indent removes the only combination above 50%; the 30% tax-plus-RSVZ combination is OECCBB's deduction, consistent with the same rates but not shown by INASTI.",
+    "Basis of the 50% maximum: with rates of 35% (art. 30bis, § 4, social-security-act-1969 `p-07a31f6a647d23be01194a45`), 15% (Recovery Code art. 55, recovery-code-art-55 `p-0092b24d6492a5a0f04cfbbd`) and 15% (art. 15/1, § 6, royal-decree-38-1967 `p-b318df032fa7a5a808cf9e5c`), the last indent of art. 15/1, § 1, 5° (`p-598ed73ca5f65638c93131da`) removes the only combination above 50%, so the 50% maximum follows from the archived texts although no text states it as a cap; RSZ's 'neutralisation' ('Deze beperking vereist in sommige gevallen de (tijdelijke) neutralisatie van het statuut ten aanzien van het RSVZ (15%)', rsz-withholding-faq-other `p-978d12cecfdd5777c072eb8b`) is that indent applied.",
     "Cross-check 2026-12-09 (RSZ notice, web page and OpenAPI file; guidance and a technical contract, not law; rsz-withholding-contractors-clients-notice p-45b42e3806f7a33108c54560, p-3b47ea8befe15ace3cfdb5c0; rsz-withholding-billretainment-webservice-page p-e98e921627d5e7089f18a3f5; rsz-withholding-billretainment-rest-openapi-v2, no indexed passage, member 'billretainmentV2.1 extern.yaml'): RSZ counts RSVZ debts among the 'sociale schulden', returns one social percentage (0, 15, 35 or 50) and one structured communication, and has the whole social withholding paid to the RSZ account 'Retenue Sociale Inhoudingen' (BE76 6790 0001 9295). These are three further RSZ sources on the guidance side of the conflict with royal-decree-2024-07-17 art. 53bis/2 (payment exclusively to the RSVZ account). Guidance against law: the conflict remains unsettled, and no archived amendment of art. 53bis/2 was found.",
     "Cross-check 2026-12-09 (RSZ notice and OpenAPI file, not law; rsz-withholding-contractors-clients-notice p-842ff44eb86faa0df38fb5f9; rsz-withholding-billretainment-rest-openapi-v2, no indexed passage): the notice's table gives 15% (tax), 35% (RSZ and/or fund) and 15% (RSVZ) and says the withholding 'is beperkt tot maximaal 50% voor beide luiken'. The API returns a tax percentage of 0 or 15 and a single social percentage of 0, 15, 35 or 50, so 15 is the RSVZ-only case and 50 is RSZ plus RSVZ. The schema has no rule linking the two fields (50 + 15 = 65 is not excluded by the contract), so the cap rests on RSZ's status decisions and on art. 15/1, § 1, 5°, last indent, not on the API; this confirms the guidance and adds no legal basis.",
-    "Cross-check 2026-12-10 (Council of State advice 74.803 of 10 November 2023 on the preliminary draft, not law; council-of-state-advice-74803-programme-act-2023 passage p-ecee34de15814329a7994ff8): the Council describes the draft art. 15/1 as requiring the principal to withhold fifteen per cent 'en te storten aan het Rijksinstituut' (the RSVZ), and notes that, unlike arts. 30bis and 30ter of the Act of 27 June 1969, the withholding is 'niet beperkt tot het bedrag van de schulden' of the contractor. This only restates the draft wording that was enacted as art. 15/1, § 6 (payment to the RSVZ under rules set by the King); the advice predates the royal decree of 17 July 2024 and the RSZ guidance, says nothing about the bank account and takes no side in the account conflict, which stays unsettled. (Corrected after the Fable review of 10 December 2026.)",
+    "Cross-check 2026-12-10 (Council of State advice 74.803 of 10 November 2023 on the preliminary draft, not law; council-of-state-advice-74803-programme-act-2023 passage p-ecee34de15814329a7994ff8): the Council describes the draft art. 15/1 as requiring the principal to withhold fifteen per cent 'en te storten aan het Rijksinstituut' (the RSVZ), and notes that, unlike arts. 30bis and 30ter of the Act of 27 June 1969, the withholding is 'niet beperkt tot het bedrag van de schulden' of the contractor. This only restates the draft wording that was enacted as art. 15/1, § 6 (payment to the RSVZ under rules set by the King); the advice predates the royal decree of 17 July 2024 and the RSZ guidance, says nothing about the bank account and takes no side in the account conflict, which stays unsettled.",
     "Cross-check 2026-12-10 (RSZ test scenarios, technical guidance, not law; rsz-withholding-billretainment-test-scenarios-v2-1, version 2.1 of 13 March 2026, passages p-6fed2588a6f6b5177ef4b467 and p-d8a6a5ee0f7fb3907eebd075): RSZ's own simulation data apply the 50% cap by lowering the social part. Where RSZ, RSVZ and tax obligations all apply (scenario 1) the service returns a tax percentage of 15 and a social percentage of 35. Where RSZ and RSVZ apply without a tax obligation (scenario 2) it returns 0 and 50. Where only RSVZ and tax apply (scenario 10) it returns 15 and 15. This narrows the observation that the API schema alone would allow 50 + 15; it remains guidance, and the cap's legal basis is as stated above."
   ],
   "jurisdiction": "BE",
@@ -89,6 +98,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De gezamenlijke inhoudingen voor RSVZ-, RSZ- en fiscale schulden bedragen maximaal 50% van het bedrag exclusief btw."
+    },
+    {
+      "id": "e6",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in deze paragraaf bedoelde inhoudingen en stortingen worden in voorkomend geval beperkt tot het bedrag van de schulden van de aannemer of onderaannemer op het ogenblik van de betaling."
+    },
+    {
+      "id": "e7",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer het bedrag van de factuur die hem is voorgelegd hoger is dan of gelijk aan 7 143,00 euro, nodigt hij zijn medecontractant uit om hem een attest over te leggen dat het bedrag van de schuld weergeeft"
+    },
+    {
+      "id": "e8",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien zijn medecontractant bevestigt dat de schulden hoger zijn dan de te verrichten inhoudingen of wanneer hij het bedoelde attest niet binnen de maand na de aanvraag overlegt, houdt de opdrachtgever of de aannemer 35 pct. van het factuurbedrag in en stort het aan de voormelde Rijksdienst."
+    },
+    {
+      "id": "e9",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15\npct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden\nen te storten aan het Rijksinstituut voor de sociale verzekeringen der zelfstandigen"
+    },
+    {
+      "id": "e10",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "alsook de termijn en de nadere regels van terugbetaling van het eventueel saldo in de mate dat de stortingen het\nbedrag van de sociale schulden overschrijden."
     }
   ],
   "secondOpinions": [
@@ -105,14 +164,5 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "c49aaa1b38e5c87fb333a2f752d19694b2eece547ed67ec4c6e69d7a1564d1a0",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the INASTI page and the Embuild Antwerpen item for the 35, 15 and 50 percent cases and the 50 percent maximum, which is guidance and follows from the statutory rates only by the reasoning recorded in the limitations. The 10 December lines were checked: the RSZ test scenarios 1, 2 and 10 (version 2.1 of 13 March 2026) return 15/35, 0/50 and 15/15 as stated, and the Council of State line was corrected."
-  }
+  "review": null
 }

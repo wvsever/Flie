@@ -36,6 +36,15 @@ Low importance for a construction company, or outside the scope chosen for this 
 | `p-99e973e7180e48e80a4900cf` | Annex I (2014-10-04.. v1540341) | VLAREBO Annex I rubrics 52.1.1, 2° and 52.2, 2° (operation begun before 1 June 2015): indirect discharge to groundwater of business waste water containing the hazardous substances of Annex 2B to Title I of VLAREM is category O, inside and outside water-abstraction and protection zones. Annex 2B as of 31 May 2015 is not archived, so which waste water qualifies is unknown. | LOW |
 | `p-70d53f886007e65e35b939fd` | Annex I (2016-02-01.. v1540429) | VLAREBO Annex I rubric 2.2.8 (operation begun before 1 June 2015): storage pending treatment, and mechanical, physico-chemical or biological treatment, of dredged sediment from clearing, deepening or widening waterways of the public hydrographic network or from new water infrastructure is category A, with no capacity threshold in the archived row. | LOW |
 
+## Follow-up, 24 December 2026
+
+Every gap in the table above was researched on 24 December 2026. The table keeps the state of 23 December. The new records are PROPOSED with `review: null` and need an independent reviewer. A record can cite a passage as context only.
+
+| Passage | Article | Records that cite it now |
+|---|---|---|
+| `p-99e973e7180e48e80a4900cf` | Annex I (2014-10-04.. v1540341) | [lk-6c27854f](../propositions/lk-6c27854f-1936-45ac-9565-3daf96a8d58e.json), [lk-c347a932](../propositions/lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd.json) |
+| `p-70d53f886007e65e35b939fd` | Annex I (2016-02-01.. v1540429) | [lk-1e6f87f5](../propositions/lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04.json) |
+
 ## Notes and unknowns
 
 - The Annex I fragments of this batch repeat the consolidated Annex I (version 1356683). New rows are recorded once, from the consolidated text.

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c8c22825-c590-4228-a000-13bbc3d4e5f6",
   "kind": "financial",
-  "title": "Historical smart control device premium",
+  "title": "Flemish Energiebesluit art. 6.4.1/1/5: premium of 50%, at most 400 euro, for a control device for existing accumulation heating, electric boilers or heat pumps, only for investments carried out and invoiced from 1 January 2021 to 31 December 2024",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -95,6 +95,56 @@
       "versionStart": "2025-07-01",
       "versionEnd": "2026-12-31",
       "quote": "Elke individuele premie en de som van de uitbetaalde premies, vermeld in artikel 6.4.1/1, 6.4.1/1/1, 6.4.1/1/2, 6.4.1/1/3, 6.4.1/1/4, 6.4.1/1/5, 6.4.1/5, 6.4.1/5/1, 6.4.1/5/2 en 6.4.1/9, kan nooit hoger zijn dan het totale factuurbedrag, exclusief btw, dat betrekking heeft op de in aanmerking komende investeringskosten."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-340f1787b5a6bce02506ad24",
+      "versionId": "1545978",
+      "versionStart": "2027-01-01",
+      "versionEnd": "",
+      "quote": "De premies, vermeld in artikel 6.4.1/1 tot en met 6.4.1/5/1, kunnen pas worden aangevraagd nadat de eindfactuur voor de uitgevoerde werkzaamheden is opgemaakt."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-340f1787b5a6bce02506ad24",
+      "versionId": "1545978",
+      "versionStart": "2027-01-01",
+      "versionEnd": "",
+      "quote": "Elke individuele premie en de som van de uitbetaalde premies, vermeld in artikel 6.4.1/1, 6.4.1/1/1, 6.4.1/1/2, 6.4.1/1/3, 6.4.1/1/4, 6.4.1/1/5, 6.4.1/5, 6.4.1/5/1, 6.4.1/5/2 en 6.4.1/9, kan nooit hoger zijn dan het totale factuurbedrag, exclusief btw, dat betrekking heeft op de in aanmerking komende investeringskosten."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-e750025e269678049f07e8e4",
+      "versionId": "1545978",
+      "versionStart": "2027-01-01",
+      "versionEnd": "",
+      "quote": "§6. In afwijking van 6.4.1/1, 6.4.1/1/1, 6.4.1/1/4, 6.4.1/1/5, 6.4.1/1/6 en 6.4.1/6 worden de premies niet verleend aan woonmaatschappijen voor woningen, wooneenheden en woongebouwen die het voorwerp uitmaken van hun opdrachten vermeld in artikel 4.40 van de Vlaamse Codex Wonen van 2021."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+      "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5",
+      "passageId": "p-5cf67ef2fa6c30d992eaa375",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het ministerieel besluit van 23 mei 2022 tot vaststelling van de nadere regels en technische vereisten en de hoogten van de premies, trajectbegeleidingen en collectieve renovatieprojecten, vermeld in artikels 6.4.1/1/2, 6.4.1/1/3, 6.4.1/1/5, 6.4.1/5/2"
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c8c22825c5901228700013bb",
+      "versionId": "1454224",
+      "versionStart": "2022-09-10",
+      "versionEnd": "",
+      "quote": "De minister kan nadere regels bepalen en technische vereisten vastleggen waaraan de werkzaamheden, producten en installaties, vermeld in dit artikel moeten voldoen om in aanmerking te komen voor de premie, vermeld in het eerste lid."
     }
   ],
   "actor": {
@@ -102,7 +152,7 @@
     "evidenceIds": ["e1", "e7"]
   },
   "action": {
-    "text": "May receive the specified premium for qualifying historical installations",
+    "text": "May receive the premium from the electricity distribution system operator for a qualifying installation",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "conditions": [
@@ -111,14 +161,18 @@
       "evidenceIds": ["e1", "e4"]
     },
     {
-      "text": "The premium can only be applied for after the final invoice for the works has been issued (art. 6.4.1/6, § 5, first paragraph).",
-      "evidenceIds": ["e9"]
+      "text": "The premium can only be applied for after the final invoice for the works has been issued (art. 6.4.1/6, § 5, first paragraph; the version from 1 January 2027 still covers this premium).",
+      "evidenceIds": ["e9", "e11"]
+    },
+    {
+      "text": "The minister can set technical requirements that the works, products and installations must meet; a ministerial decree of 23 May 2022 sets such rules for this premium among others.",
+      "evidenceIds": ["e14", "e15"]
     }
   ],
   "exceptions": [
     {
-      "text": "By derogation from art. 6.4.1/1/5, the premium is not granted to woonmaatschappijen for dwellings, housing units and residential buildings covered by their tasks under art. 4.40 of the Vlaamse Codex Wonen van 2021 (art. 6.4.1/6, § 6; the version from 1 January 2027, publisher version 1545978, keeps the same wording).",
-      "evidenceIds": ["e5"]
+      "text": "By derogation from art. 6.4.1/1/5, the premium is not granted to woonmaatschappijen for dwellings, housing units and residential buildings covered by their tasks under art. 4.40 of the Vlaamse Codex Wonen van 2021 (art. 6.4.1/6, § 6; same wording in the version from 1 January 2027).",
+      "evidenceIds": ["e5", "e13"]
     },
     {
       "text": "In residential buildings in forced co-ownership with an association of co-owners, the premium goes to the association for works on common parts and to the individual investor for works on private parts; for a joint investment with a joint invoice and the written agreement of all individual investors, the association may apply in their name and for their account (art. 6.4.1/2, § 1, version from 1 January 2026).",
@@ -137,16 +191,30 @@
       "evidenceIds": ["e2", "e3"]
     },
     {
-      "text": "Each premium, and the sum of premiums paid under the listed articles, can never exceed the total invoice amount excluding VAT for the eligible investment costs (art. 6.4.1/6, § 5, fourth paragraph).",
-      "evidenceIds": ["e10"]
+      "text": "Each premium, and the sum of premiums paid under the listed articles, can never exceed the total invoice amount excluding VAT for the eligible investment costs (art. 6.4.1/6, § 5, fourth paragraph; same wording in the version from 1 January 2027).",
+      "evidenceIds": ["e10", "e12"]
     }
   ],
   "limitations": [
-    "Archived article 6.4.1/1/5., publisher version 1454224; start metadata 2022-09-10T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+    "Archived article 6.4.1/1/5, publisher version 1454224, starts on 10 September 2022 and has no recorded end date. This is the publisher's date, not a verified commencement date.",
     "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
     "Historical investment window ended on 31 December 2024; not an open scheme for new investments (see timing for the last application date).",
     "LR5 improvement 2026-12-17: added the woonmaatschappij exclusion of art. 6.4.1/6, § 6 (quoted in version 1527401, to 2026-12-31; version 1545978 from 2027-01-01 has the same wording; the exclusion is also stated in lk-886f278a-b436-49d1-9fff-245841989d20 and its 2027 successor lk-d33d491d-5d84-4b7d-b8f6-a04470e36413), the co-ownership allocation of art. 6.4.1/2, § 1 (version 1536095 from 2026-01-01, the only archived version; the allocation rule before 2026 was not read), the final-invoice rule and invoice-amount cap of art. 6.4.1/6, § 5, and the last application date derived from the 24-month invoice window. Art. 6.4.1/1/5 has one archived version and is not amended by the decree of 29 May 2026.",
-    "Ministerial technical requirements under the last paragraph of art. 6.4.1/1/5 are not archived (UNKNOWN). Distribution network operator forms and pages are not law."
+    "The minister could set technical requirements (last paragraph of art. 6.4.1/1/5). A ministerial decree of 23 May 2022 did so for this premium among others; its text is not archived and its requirements are UNKNOWN. Distribution network operator forms and pages are not law.",
+    "LR7 improvement 2026-12-24: the 2027 version of art. 6.4.1/6, §§ 5 and 6 is now quoted next to the version that ends on 31 December 2026 (the rules used here do not change), the title states the amount and the investment period, and the legal validity is recorded. The ministerial decree of 23 May 2022 is known only from the title of its amending decree of 29 June 2022 (e14)."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-09-10",
+      "evidenceIds": ["e1"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 6.4.1/1/5, the main passage. It covers investments carried out and invoiced from 1 January 2021. The co-ownership rule is quoted from a version starting on 1 January 2026."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "The article has no recorded end date. Its invoice window makes it unusable for applications made more than 24 months after 31 December 2024; the text does not say how the 24 months are counted, so no exact last day is stated."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }
