@@ -95,6 +95,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze vrijstelling geldt tot 31 augustus 2026."
+    },
+    {
+      "id": "e10",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-5037a783b310e8cc0e78f73a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "„onderbreking”: elke periode waarin de bestuurder niet mag rijden en ook geen andere werkzaamheden mag verrichten en die uitsluitend dient om te rusten;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-09a4cf69ec9516bcb5d89211",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mits de verkeersveiligheid niet in gevaar komt en teneinde een geschikte stopplaats te kunnen bereiken, mag de bestuurder afwijken van de artikelen 6 tot en met 9, voorzover zulks nodig is om de veiligheid van personen, van het voertuig of van zijn lading te waarborgen. De bestuurder moet uiterlijk bij aankomst op een geschikte stopplaats aard en reden van een dergelijke afwijking met de hand aantekenen op het registratieblad of op een afdruk van zijn controleapparaat of in het dienstrooster."
     }
   ],
   "actor": {
@@ -109,6 +129,10 @@
     {
       "text": "A driving period is the accumulated driving time from the moment the driver starts driving after a rest or a break until the next rest or break; it can be continuous or interrupted. It is not elapsed time (Article 4(q)).",
       "evidenceIds": ["e5"]
+    },
+    {
+      "text": "A break is a period in which the driver may not drive or do any other work and which is used only to rest (Article 4(d)). A stop used for other work, such as loading, is therefore not a break.",
+      "evidenceIds": ["e10"]
     }
   ],
   "exceptions": [
@@ -127,6 +151,10 @@
     {
       "text": "In Belgium, Articles 5 to 9 of the Regulation do not apply to the transport listed in Article 40 of the Royal Decree of 17 October 2016, points (a) to (o), each with its own limits; the exemption of point (o) (certain electric vans in a pilot project) ran only until 31 August 2026. Point (f), for example, covers vehicles used in connection with sewerage, flood protection, water, gas or electricity services and the maintenance and inspection of roads.",
       "evidenceIds": ["e6", "e7", "e8", "e9"]
+    },
+    {
+      "text": "Reaching a suitable stopping place (Article 12, first paragraph): the driver may depart from Articles 6 to 9, and so from this break rule, if road safety is not jeopardised, and only as far as necessary to ensure the safety of persons, of the vehicle or of its load. The driver must note the nature and reason of the departure by hand on the record sheet, on a printout from the recording equipment or in the duty roster, at the latest on arrival at the suitable stopping place.",
+      "evidenceIds": ["e11"]
     }
   ],
   "timing": [
@@ -142,9 +170,11 @@
     }
   ],
   "limitations": [
-    "Not checked here: whether the vehicle and journey fall within Articles 2 and 3 of the Regulation, the AETR, and the full text of each point of Article 40 of the Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016). Driving time is distinct from working time.",
+    "Not checked here: exceptions that Member States may allow under Article 14 (transport carried out in exceptional circumstances, with Commission authorisation; urgent cases for at most 30 days), and whether any such exception exists for Belgium; whether the vehicle and journey fall within Articles 2 and 3 of the Regulation, the AETR, and the full text of each point of Article 40 of the Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016). Driving time is distinct from working time.",
+    "The further paragraphs of Article 12 (reaching the employer's operational centre or the driver's home for a weekly rest) allow departures from Articles 6(1), 6(2) and 8(2), not from Article 7. The duty to note a departure is also recorded in lk-c39f11a7-e25a-4b13-8c40-8df9b31c0009.",
     "Source: archived Dutch consolidation of Regulation (EC) No 561/2006 of 31 December 2024 and the archived Dutch Justel text of the Royal Decree; later amendments are not archived and stay unknown. Research proposition, not an executable compliance rule.",
-    "LR5 improvement 2026-12-23: split break tied to the driving period, driving period defined, the occasional-passenger and multi-manning rules and the Belgian Article 40 list added with quotations. Review reset because the digest changed."
+    "LR5 improvement 2026-12-23: split break tied to the driving period, driving period defined, the occasional-passenger and multi-manning rules and the Belgian Article 40 list added with quotations. Review reset because the digest changed.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im4): the departure allowed by Article 12, the definition of a break in Article 4(d) and the open point on Article 14 were added. Not yet independently reviewed."
   ],
   "review": null
 }
