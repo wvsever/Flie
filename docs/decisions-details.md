@@ -180,3 +180,5 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-f140303d-50e2-48de-9706-6d4f4d025302"></a>[The two safety-plan papers with a quotation](decisions/d-f140303d-50e2-48de-9706-6d4f4d025302.md)
 - <a id="d-1c8d5f27-b794-43f5-a891-a863cdf7c359"></a>[Fire permission in a customer's business](decisions/d-1c8d5f27-b794-43f5-a891-a863cdf7c359.md)
 - <a id="d-0efe550f-352e-48ae-9965-2aa8d6e8219a"></a>[Installed equipment and the installer's notices](decisions/d-0efe550f-352e-48ae-9965-2aa8d6e8219a.md)
+- <a id="d-4b0c257d-98db-4a76-8f65-e8c63405b6b6"></a>[BC10: a VAT treatment suggested per invoice line and confirmed by the office](decisions/d-4b0c257d-98db-4a76-8f65-e8c63405b6b6.md)
+- <a id="d-da9f9b4c-06c2-449b-b009-3e1e046b3999"></a>[BC17: premium product facts on a quotation line](decisions/d-da9f9b4c-06c2-449b-b009-3e1e046b3999.md)

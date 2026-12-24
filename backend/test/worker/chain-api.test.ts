@@ -328,3 +328,49 @@ describe('fetching from Catena (BC33, ADR 0043)', () => {
     expect((await fetchCatena({}, { project: crypto.randomUUID() })).status).toBe(404);
   });
 });
+
+describe('the copy of the declaration of works on a site', () => {
+  const SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+  const YARD = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02';
+  const read = (site: string, cookie: string) =>
+    call(`/api/v1/worksites/${site}/works-declarations`, { cookie });
+
+  it('gives the site’s supervisor the main contractor’s declaration, without a value', async () => {
+    await env.DB.prepare('UPDATE worksites SET project_id = ? WHERE id = ?')
+      .bind(PROJECT, SITE)
+      .run();
+    const client = await party(await add({ role: 'client', name: 'Owner (synthetic)' }));
+    const declared = {
+      contractValueExclVatCents: 165_000_000,
+      declarationStatus: 'declared',
+      declarationReference: 'SYNTHDEM00005',
+      declaredOn: '2026-03-02',
+    };
+    const main = await party(
+      await add({
+        ...declared,
+        role: 'main-contractor',
+        parentId: client.id,
+        name: 'Synthetic Builders',
+        ownCompany: true,
+      }),
+    );
+    await party(
+      await add({ ...declared, role: 'subcontractor', parentId: main.id, name: 'Roofer' }),
+    );
+    for (const cookie of [supervisor, admin])
+      expect(await json(await read(SITE, cookie))).toEqual({
+        declarations: [
+          {
+            declaredBy: 'Synthetic Builders',
+            ownCompany: true,
+            reference: 'SYNTHDEM00005',
+            declaredOn: '2026-03-02',
+          },
+        ],
+      });
+    expect((await read(YARD, supervisor)).status).toBe(404);
+    expect((await read(SITE, worker)).status).toBe(403);
+    expect((await call(`/api/v1/worksites/${SITE}/works-declarations`)).status).toBe(401);
+  });
+});

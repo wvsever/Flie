@@ -4,6 +4,7 @@
  * the same rounding per line as an invoice.
  */
 import type { BillableSources } from '../api/models';
+import { localDateOf } from '../shared/site-diary';
 import { lineNet } from './invoice-rules';
 import type { PublicClaim } from './public-contract-rules';
 
@@ -93,6 +94,47 @@ export function itemsFor(
   for (const line of own) add(line, true);
   return [...items.values()];
 }
+
+/** One material over the project's work orders, in one unit. */
+export interface RecordedMaterial {
+  readonly name: string;
+  readonly unit: string;
+  readonly quantityThousandths: number;
+}
+
+const plainName = (name: string): string => name.trim().replace(/\s+/g, ' ').toLowerCase();
+
+/**
+ * What crews recorded up to the day the authority received the claim, added up per name and unit.
+ * A booking that was taken back does not count. Capitals and spaces do not make another material.
+ */
+export function recordedMaterials(
+  bookings: BillableSources['materials'],
+  until: string,
+  timeZone: string,
+): RecordedMaterial[] {
+  const sums = new Map<string, RecordedMaterial>();
+  for (const { item, unit, quantityThousandths, reversed, bookedAt } of bookings) {
+    if (reversed || localDateOf(bookedAt, timeZone) > until) continue;
+    const key = `${unit}/${plainName(item)}`;
+    const known = sums.get(key);
+    sums.set(key, {
+      name: known?.name ?? item.trim(),
+      unit,
+      quantityThousandths: (known?.quantityThousandths ?? 0) + quantityThousandths,
+    });
+  }
+  return [...sums.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** The materials an item can be, by its unit; `sameName` marks the one with the item's own name. */
+export const recordedFor = (
+  item: Pick<StatementItem, 'description' | 'unit'>,
+  materials: readonly RecordedMaterial[],
+): (RecordedMaterial & { readonly sameName: boolean })[] =>
+  materials
+    .filter(({ unit }) => unit === item.unit)
+    .map((one) => ({ ...one, sameName: plainName(one.name) === plainName(item.description) }));
 
 /** The part of a quantity to date above the listed one (art. 95, § 1, 2°). */
 export const aboveListed = (toDate: number, listed: number): number => Math.max(0, toDate - listed);

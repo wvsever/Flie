@@ -15,6 +15,8 @@ const FOUND: SitePublicContract = {
     completedOn: '2026-08-20',
     provisionalOn: null,
     finalOn: null,
+    verificationDays: null,
+    decree: 'yes',
   },
   claims: [
     {
@@ -69,6 +71,18 @@ describe('SitePublicContractCard (BC25)', () => {
     // A subcategory allows two levels.
     expect(parties[1]).toMatch(/level 3 · recognition not recorded .*2 levels/);
     expect(parties[2]).toContain('level not recorded · recorded recognition ended');
+  });
+
+  it('says when the royal decree does not apply by itself, and leaves its art. 69 out', async () => {
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    const { contract } = FOUND;
+    if (contract === null) throw new Error('no contract');
+    http.expectOne(PATH).flush({ ...FOUND, contract: { ...contract, decree: 'no' } });
+    await settle(fixture);
+    expect(text()).toContain('does not apply to this contract by itself');
+    expect(text()).toContain('Late by (days): 1.');
+    expect(text()).not.toContain('interest and €40 are due');
   });
 
   it('shows nothing for another contract, and asks nothing without a project', async () => {

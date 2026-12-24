@@ -63,6 +63,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   agent: 'SELECT 1 FROM agents r WHERE r.id = a.resource_id',
   'agent-proposal': 'SELECT 1 FROM agent_proposals r WHERE r.id = a.resource_id',
   'project-link': 'SELECT 1 FROM project_links r WHERE r.id = a.resource_id',
+  'handover-share': 'SELECT 1 FROM handover_shares r WHERE r.id = a.resource_id',
   customer: 'SELECT 1 FROM customers r WHERE r.id = a.resource_id',
   'customer-invitation': 'SELECT 1 FROM customer_invitations r WHERE r.id = a.resource_id',
   'customer-access': 'SELECT 1 FROM customer_project_access r WHERE r.id = a.resource_id',
@@ -71,6 +72,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'low-emission-zone': 'SELECT 1 FROM low_emission_zones r WHERE r.id = a.resource_id',
   'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
   'low-emission-day-pass': 'SELECT 1 FROM low_emission_day_passes r WHERE r.id = a.resource_id',
+  'low-emission-derogation': 'SELECT 1 FROM low_emission_derogations r WHERE r.id = a.resource_id',
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
   'site-diary': 'SELECT 1 FROM site_diary_entries r WHERE r.id = a.resource_id',
   'weather-stop': 'SELECT 1 FROM weather_stops r WHERE r.id = a.resource_id',
@@ -331,6 +333,11 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     sql: `DELETE FROM low_emission_day_passes WHERE id IN (
      SELECT id FROM low_emission_day_passes WHERE day < ?1 ORDER BY day LIMIT ?3 * 5)`,
   },
+  // Derogations and permits whose last day lies before the cutoff day (migration 0214).
+  {
+    sql: `DELETE FROM low_emission_derogations WHERE id IN (
+     SELECT id FROM low_emission_derogations WHERE last_day < ?1 ORDER BY last_day LIMIT ?3 * 5)`,
+  },
   {
     count: 'assignments',
     sql: `DELETE FROM assignments WHERE id IN (
@@ -538,17 +545,18 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_changes t WHERE t.visit_id = visits.id)`,
   },
   // Site permits (BC16, ADR 0036) whose last day is before the cutoff day; a site keeps the
-  // permits still in their period, and goes once none is left. Their e-mailed reminders
+  // permits still in their period, and goes once none is left. A permit waits for its file, which
+  // the site's own nightly run removes first (ADR 0167). Their e-mailed reminders
   // (ADR 0052) go first, with any whose permit is already gone.
   {
     sql: `DELETE FROM site_permit_reminders WHERE permit_id IN (
-     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)
+     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 AND p.object_key IS NULL ORDER BY p.valid_until, p.id LIMIT ?3)
      OR NOT EXISTS (SELECT 1 FROM site_permits p WHERE p.id = site_permit_reminders.permit_id)`,
   },
   {
     count: 'sitePermits',
     sql: `DELETE FROM site_permits WHERE id IN (
-     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)`,
+     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 AND p.object_key IS NULL ORDER BY p.valid_until, p.id LIMIT ?3)`,
   },
   // Appliances (BC57, ADR 0116) that ended before the cutoff day, with their visits, and never
   // within five years: Regulation (EU) 2024/573, art. 7, keeps records of refrigerants that long.
@@ -658,6 +666,15 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      SELECT id FROM customer_invitations WHERE customer_id IN (${OLD_CUSTOMERS}))`,
   },
   { sql: `DELETE FROM customer_invitations WHERE customer_id IN (${OLD_CUSTOMERS})` },
+  // An extra they approved (BC10, ADR 0163) stays with the quotation, without a link to them; that
+  // they received a handover file (BC40, ADR 0164) goes.
+  {
+    sql: `UPDATE quotation_extras SET customer_id = NULL WHERE customer_id IN (${OLD_CUSTOMERS})`,
+  },
+  {
+    sql: `UPDATE quotation_answers SET customer_id = NULL WHERE customer_id IN (${OLD_CUSTOMERS})`,
+  },
+  { sql: `DELETE FROM handover_receipts WHERE customer_id IN (${OLD_CUSTOMERS})` },
   // Access rows of those customers, and any access that ended before the cutoff day or is to a
   // project archived before the cutoff, so it no longer keeps that project.
   {
@@ -675,6 +692,9 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_flags t WHERE t.customer_id = customers.id)
        AND NOT EXISTS (SELECT 1 FROM customer_sessions t WHERE t.customer_id = customers.id)
        AND NOT EXISTS (SELECT 1 FROM customer_invitations t WHERE t.customer_id = customers.id)
+       AND NOT EXISTS (SELECT 1 FROM quotation_extras t WHERE t.customer_id = customers.id)
+       AND NOT EXISTS (SELECT 1 FROM quotation_answers t WHERE t.customer_id = customers.id)
+       AND NOT EXISTS (SELECT 1 FROM handover_receipts t WHERE t.customer_id = customers.id)
        AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.customer_id = customers.id)`,
   },
   // Photos shared with an archived project's customers (BC18) stop being shared once the project
@@ -738,6 +758,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
     'project_acceptances WHERE (project_id IN',
     // How a job stopped (BC93, ADR 0147).
     'project_stops WHERE (project_id IN',
+    // The handover file as it was shared (BC40, ADR 0164), with who received it.
+    'handover_shares WHERE (project_id IN',
   ].map((from) => ({
     sql: `DELETE FROM ${from} (
      SELECT p.id FROM projects p
@@ -802,6 +824,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM public_contracts t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_acceptances t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_stops t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM handover_shares t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM held_amounts t WHERE t.project_id = p.id)
        -- A withholding check names it as the purpose of the consultation (ADR 0041 update of
        -- 5 December 2026), so the project and its chain stay until the check's own years have
@@ -876,6 +899,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_derogations t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
@@ -888,6 +912,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_derogations t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM vehicle_papers t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,

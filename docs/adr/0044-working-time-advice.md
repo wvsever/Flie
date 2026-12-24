@@ -108,3 +108,7 @@ The Act of 6 April 1960, art. 4, keeps the construction works it lists off Satur
 - **Advice only.** No shift, publication, time record or export is refused, and Flie sends no letter.
 
 Not in this slice: recorded time on such a day without a planned shift; today's office for the notice and whether e-mail counts as a letter, which the texts read do not say; the works the Act does not list; the worker's own view on Today; the 360 hours of voluntary overtime.
+
+## Amendment, 24 December 2026: voluntary overtime and the recovery year
+
+[ADR 0168](0168-overtime-counters.md) adds two counters below the yearly counts: the hours above the limits while a voluntary overtime agreement ran, beside 360 a calendar year, and the PC 124 recovery year's hours beside its rest days. The counts of royal decree no. 213 above do not change.

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { yearsBefore } from '../../src/domain/retention';
 import { addDays } from '../../src/domain/timesheets';
+import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
 import worker from '../../src/worker/index';
 import {
   call,
@@ -306,6 +307,54 @@ describe('company papers and the office year', () => {
       { week_start: expect.any(String) as string, state: 'sent', attempts: 1, provider: 'mock' },
     ]);
     expect(new Date(rows.results[0]?.week_start ?? '').getUTCDay()).toBe(1);
+  });
+
+  it('also counts dossier documents, equipment inspections and recognitions, by the days the pages use', async () => {
+    const counts = async () => (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts;
+    const before = await counts();
+    const document = (kind: string, until: string, from = '2020-01-01', withdrawn = false) =>
+      env.DB.prepare(
+        `INSERT INTO dossier_documents (id, worker_id, kind, valid_from, valid_until, withdrawn_on, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z')`,
+      ).bind(crypto.randomUUID(), workerId, kind, from, until, withdrawn ? today : null);
+    const inspection = (identifier: string, on: string, next: string | null) =>
+      env.DB.prepare(
+        `INSERT INTO equipment_inspections (id, kind, equipment, identifier, inspected_on, inspected_by, result, next_on, created_at)
+         VALUES (?, 'lifting', 'Hoist', ?, ?, 'Service', 'clear', ?, '2026-01-01T00:00:00Z')`,
+      ).bind(crypto.randomUUID(), identifier, on, next);
+    const recognition = (category: string, provisional: number, until: string | null) =>
+      env.DB.prepare(
+        `INSERT INTO company_recognitions (id, category, class, provisional, valid_until, created_at)
+         VALUES (?, ?, 1, ?, ?, '2026-01-01T00:00:00Z')`,
+      ).bind(crypto.randomUUID(), category, provisional, until);
+    await env.DB.batch([
+      // Counted: ended, the thirtieth day, and a work permit's hundred and twentieth.
+      document('a1', addDays(today, -1)),
+      document('a1', addDays(today, 30)),
+      document('work-permit', addDays(today, 120)),
+      // Not counted: a day later, not started yet, and withdrawn.
+      document('a1', addDays(today, 31)),
+      document('work-permit', addDays(today, 121)),
+      document('a1', addDays(today, 5), addDays(today, 1)),
+      document('a1', addDays(today, -1), '2020-01-01', true),
+      // The first hoist was inspected again, under another spelling, with a far next day.
+      inspection('h1', '2020-01-01', '2020-04-01'),
+      inspection('H1', '2020-04-01', addDays(today, 31)),
+      inspection('H2', '2020-01-01', addDays(today, 30)),
+      inspection('H3', '2020-01-01', null),
+      recognition('D', 0, addDays(today, -1)),
+      recognition('E', 0, addDays(today, 10)),
+      recognition('F', 1, addDays(today, 100)),
+      recognition('G', 1, addDays(today, 150)),
+      recognition('B', 0, null),
+    ]);
+    const after = await counts();
+    expect(after.dossier - before.dossier).toBe(3);
+    // The register of equipment is a company choice; while it is off its days are left out.
+    expect(after.inspections).toBe(0);
+    await choose({ equipmentRegister: true });
+    expect((await counts()).inspections).toBe(1);
+    expect(after.recognitions - before.recognitions).toBe(2);
   });
 
   it('e-mails nothing while nothing is due', async () => {

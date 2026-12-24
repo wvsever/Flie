@@ -16,6 +16,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'below-releases': 'held.error.below',
   'too-many-photos': 'siteLog.error.photos',
   'no-permit': 'signs.error.noPermit',
+  'changed-since-shown': 'extras.error.changed',
+  answered: 'extras.error.answered',
+  'no-access': 'extras.noAccess',
+  'too-large': 'handoverShare.error.size',
+  'too-many-lines': 'handoverShare.error.size',
   'site-archived': 'afterSales.error.archived',
   'project-archived': 'afterSales.error.archived',
 };

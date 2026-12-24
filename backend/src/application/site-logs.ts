@@ -774,11 +774,15 @@ export interface LogSweepLimits {
   readonly signsBefore: LocalDate;
   /** Records of sites archived before this day; null while ended records are kept for good. */
   readonly archivedBefore: LocalDate | null;
+  /** Files of permits whose last day is before this day (ADR 0167). */
+  readonly permitFilesBefore: LocalDate;
 }
 export interface SweptLogs {
   readonly photos: readonly Pick<LogPhoto, 'id' | 'objectKey'>[];
   readonly pollution: readonly string[];
   readonly signs: readonly string[];
+  /** Permits whose file goes, with its key; the permit itself follows its own period. */
+  readonly permitFiles: readonly Pick<LogPhoto, 'id' | 'objectKey'>[];
 }
 
 export const logSweepLimits = (
@@ -786,8 +790,10 @@ export const logSweepLimits = (
   day: LocalDate,
   signRoundYears: number,
   archivedBefore: LocalDate | null,
+  permitFilesBefore: LocalDate,
 ): LogSweepLimits => ({
   reservedBefore: new Date(Date.parse(at) - RESERVATION_TTL_MS).toISOString(),
   signsBefore: checkCutoffDay(day, signRoundYears),
   archivedBefore,
+  permitFilesBefore,
 });

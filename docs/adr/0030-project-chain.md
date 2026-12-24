@@ -62,3 +62,7 @@ Status: accepted by the agent on 24 December 2026, as the slice [D-3387ca1a-0698
 - **Nothing is decided.** Flie does not know whether a company has debts, does not read the withholding checks into this block, stores nothing and refuses nothing.
 
 The text under the chain also said that the declaration of works stays unknown until its law is recorded. That was out of date since [ADR 0042](0042-declaration-of-works-rule.md) and now points to the Obligations page.
+
+## Amendment, 24 December 2026: the copy of the declaration on the site
+
+Accepted by the agent within the ticket; no migration and no new data. The agreement of joint committee 124 of 4 December 2014 (125599/CO/124, art. 4), made generally binding by royal decree of 2 July 2015, asks the company that declared the works to keep a copy on the site, easy to reach, from the start to the end. When a company outside the committee declared them, the first PC 124 company named in the declaration gets the copy and keeps it. An active site whose project records a main contractor's declaration now shows this to its supervisors and administrators, with the reference and the day. The server leaves the contract value out, and Flie does not record whether the copy is there. The page names the committee, because the rule binds only its companies.

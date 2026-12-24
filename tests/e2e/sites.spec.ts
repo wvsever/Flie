@@ -256,7 +256,7 @@ test('an administrator records the chain of companies on a project and a declara
     return ((await response.json()) as { id: string }).id;
   }, label);
   await page.goto(`/sites/${siteId}`);
-  const card = page.getByRole('region', { name: 'Declaration of works' });
+  const card = page.getByRole('region', { name: 'Declaration of works', exact: true });
   await expect(card.getByLabel('Declaration reference')).toHaveValue('SYNTH30B0000B');
   await expect(card).toContainText('Filled in from the project’s contract and its chain');
 

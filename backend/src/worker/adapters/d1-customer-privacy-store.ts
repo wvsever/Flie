@@ -46,6 +46,31 @@ const SECTIONS: readonly { readonly name: string; readonly sql: string }[] = [
           WHERE f.customer_id = ?1 ORDER BY f.created_at`,
   },
   {
+    // Extra work they approved or refused (BC10, ADR 0163).
+    name: 'extraAnswers',
+    sql: `SELECT p.label AS project, r.title, r.number AS version, a.answer,
+            a.answered_on AS answeredOn, a.shown_digest AS shownDigest
+          FROM quotation_answers a JOIN quotation_revisions r ON r.id = a.revision_id
+            JOIN quotations q ON q.id = r.quotation_id JOIN projects p ON p.id = q.project_id
+          WHERE a.customer_id = ?1 ORDER BY a.created_at`,
+  },
+  {
+    // Quotations whose price only they are shown.
+    name: 'extrasShown',
+    sql: `SELECT p.label AS project, e.quotation_id AS quotationId, e.updated_at AS updatedAt
+          FROM quotation_extras e JOIN quotations q ON q.id = e.quotation_id
+            JOIN projects p ON p.id = q.project_id
+          WHERE e.customer_id = ?1 ORDER BY e.updated_at`,
+  },
+  {
+    // Handover files they confirmed having received (BC40, ADR 0164).
+    name: 'handoverReceipts',
+    sql: `SELECT p.label AS project, s.number AS version, r.received_at AS receivedAt
+          FROM handover_receipts r JOIN handover_shares s ON s.id = r.share_id
+            JOIN projects p ON p.id = s.project_id
+          WHERE r.customer_id = ?1 ORDER BY r.received_at`,
+  },
+  {
     name: 'rateLimitRefusals',
     sql: `SELECT minute FROM rate_limit_refusals
           WHERE kind = 'mutation' AND subject = 'customer:' || ?1 ORDER BY minute`,

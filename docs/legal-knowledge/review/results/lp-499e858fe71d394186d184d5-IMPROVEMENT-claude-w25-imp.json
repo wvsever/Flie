@@ -1,0 +1,785 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-499e858fe71d394186d184d5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "dd2fc10262920b7fcb78ae78549dd58ea8fb5b23",
+  "startedAt": "2026-12-24T17:12:18Z",
+  "completedAt": "2026-12-24T17:30:15Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    }
+  ],
+  "assigned": [
+    "lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3",
+    "lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90",
+    "lk-0cf09d12-dd58-4d4d-a426-fa0d67248010",
+    "lk-11d1d0ba-5602-446b-80f3-815fce998bd2",
+    "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+    "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3",
+      "inputSha256": "9fbf84131cf567d8a8163c709f2e8f1c522c8646cb6bcf1f3fe9b2cd3e5cc8d2",
+      "outputSha256": "920a14c0d0c62d3124720f52e8524eb75c1b24b6917d090564385d9cb16b13c0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "MERGE into lk-dada9d71-3d6f-44c4-b0d1-019f076c135e (keep that record); carry over only the inspection-exemption power (fourth paragraph) and the power to impose the duty on owners, holders of a real right or users (sixth paragraph) as limitations or separate records if wanted, then retire this record.",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-dada9d71-3d6f-44c4-b0d1-019f076c135e states the same Energiedecreet art. 11.1/1.2 (version 1540859, from 21 March 2026) building automation and control duty from the same passage p-919799b66148ab8069308a60: >290 kW by 31 December 2025, >70 kW from 31 December 2029, the four minimum capabilities and the feasibility-exception power, and it already adds the Energiebesluit art. 9.4.1 duty-bearer, exclusion and capacity aggregation.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-dada9d71-3d6f-44c4-b0d1-019f076c135e (ACTIVE, outside this package) quotes the same passage p-919799b66148ab8069308a60 for the same duty and already holds Energiebesluit art. 9.4.1. Because the survivor is unassigned, no MERGED_FROM back-edge can be added, so the record is not marked MERGED; instead it is narrowed to what lk-dada9d71 does not hold, the fourth-paragraph power to exempt certain buildings from regular-inspection obligations (e8-e10, 'De Vlaamse Regering kan voor bepaalde gebouwen die voldoen aan de voorwaarden, vermeld in het eerste en tweede lid, vrijstellingen bepalen ...'), with a DEPENDS_ON edge to lk-dada9d71. The duty, feasibility-exception power and art. 9.4.1 content are left to lk-dada9d71 and named in a limitation.",
+          "resolutionEvidence": ["p-919799b66148ab8069308a60", "e8", "e9", "e10"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e12"],
+          "proposedCorrection": "State the duty-bearer from Energiebesluit art. 9.4.1, third paragraph (owner or real-right holder of the systems; rebuttable presumption on the building owner/real-right holder) and its start date 10 July 2026; keep the earlier period unknown unless the earlier text is read.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f2] The actor is given as 'non-residential buildings', which are not a duty-bearer. Energiebesluit art. 9.4.1, third paragraph (version 1546008, from 10 July 2026, inserted by art. 48 of the Government decree of 29 May 2026, in force on publication, Belgian Official Gazette 10 July 2026), imposes the art. 11.1/1.2 obligations on the owner or holder of the real right of the heating, air-conditioning or combined ventilation systems, with a rebuttable presumption that the building owner or real-right holder owns the systems.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by narrowing: the record no longer states the building automation duty or names buildings as its duty-bearer. Its actor is now the Flemish Government holding the fourth-paragraph power; the duty-bearer of the duty (Energiebesluit art. 9.4.1, third paragraph: 'De verplichtingen zoals vermeld in artikel 11.1/1.2 ... worden opgelegd aan respectievelijk de eigenaar of de houder van het zakelijk recht van de verwarmingssystemen ...', with the rebuttable presumption) is stated in lk-dada9d71 and cross-referenced in a limitation.",
+          "resolutionEvidence": ["p-cb4d0d876dfbd7e6d42cfe18", "e8"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e11"],
+          "proposedCorrection": "Add the art. 9.4.1 first-paragraph exclusion and the second-paragraph aggregation rule (or rely on the kept record lk-dada9d71-3d6f-44c4-b0d1-019f076c135e, which has them).",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f3] Energiebesluit art. 9.4.1, first paragraph, makes the art. 11.1/1.2 requirements inapplicable to buildings that have only one of space heating, space cooling or ventilation, and its second paragraph defines nominal capacity as the sum of the nominal thermal capacities of hydraulically or refrigerant-connected generators (calculation method by the minister). The record has no exceptions array and its limitation says to 'verify system capacity aggregation' although the archived implementing rule settles it.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by narrowing: the single-installation exclusion ('zijn niet van toepassing op gebouwen die beschikken over maar één van de volgende drie installaties') and the aggregation of hydraulically or refrigerant-connected generators of Energiebesluit art. 9.4.1, first and second paragraphs, apply to the duty, which is now left to lk-dada9d71 (it holds both as an exception and a condition); the limitation that said to 'verify system capacity aggregation' is removed and a limitation names art. 9.4.1.",
+          "resolutionEvidence": ["p-cb4d0d876dfbd7e6d42cfe18"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "Remove the art. 11.2/2.1 commencement note from this record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f4] The first limitation refers to the commencement of art. 11.2/2.1 on 1 September 2026, which is unrelated to art. 11.1/1.2 (a stale package note).",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved: the stray note on the 1 September 2026 commencement of art. 11.2/2.1 is removed; the source limitation now gives art. 11.1/1.2 version 1540859 from 21 March 2026. The art. 13.4.9/3 fine is not cross-referenced because the narrowed record states only an enabling power.",
+          "resolutionEvidence": ["p-919799b66148ab8069308a60"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Merge into lk-dada9d71-3d6f-44c4-b0d1-019f076c135e (keep that record) and mark this record MERGED. If the delegated inspection-exemption power (fourth paragraph, e8-e10) is wanted, keep it as its own atomic reference record.",
+          "rootCause": "OTHER",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-dada9d71-3d6f-44c4-b0d1-019f076c135e states the same rule of Energiedecreet art. 11.1/1.2, first and second paragraphs (version 1540859 from 21 March 2026, passage p-919799b66148ab8069308a60): building automation and control systems for non-residential buildings above 290 kW by 31 December 2025 and above 70 kW from 31 December 2029, with the same minimum functions. That record already adds the implementing Energiebesluit art. 9.4.1 rules (duty bearer, single-installation exclusion, capacity summation).",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-dada9d71-3d6f-44c4-b0d1-019f076c135e (ACTIVE, outside this package) quotes the same passage p-919799b66148ab8069308a60 for the same duty and already holds Energiebesluit art. 9.4.1. Because the survivor is unassigned, no MERGED_FROM back-edge can be added, so the record is not marked MERGED; instead it is narrowed to what lk-dada9d71 does not hold, the fourth-paragraph power to exempt certain buildings from regular-inspection obligations (e8-e10, 'De Vlaamse Regering kan voor bepaalde gebouwen die voldoen aan de voorwaarden, vermeld in het eerste en tweede lid, vrijstellingen bepalen ...'), with a DEPENDS_ON edge to lk-dada9d71. The duty, feasibility-exception power and art. 9.4.1 content are left to lk-dada9d71 and named in a limitation.",
+          "resolutionEvidence": ["p-919799b66148ab8069308a60", "e8", "e9", "e10"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e11", "e12"],
+          "proposedCorrection": "If not merged: set the actor to the owner or real-right holder of the systems (with the presumption), add the 9.4.1 single-installation exclusion and the capacity summation rule with evidence from flemish-energy-decree-2010 p-cb4d0d876dfbd7e6d42cfe18, and note the 9.4.1 version start (10 July 2026) for historic periods.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f2] The record names 'non-residential buildings' as actor and gives no exceptions, but the archived implementing Energiebesluit art. 9.4.1 (version 1546008 from 10 July 2026, p-cb4d0d876dfbd7e6d42cfe18) puts the duty on the owner or holder of the real right of the heating/air-conditioning systems (building owner presumed owner of the systems unless proved otherwise), excludes buildings that have only one of space heating, space cooling and ventilation, and defines nominal power as the sum of the nominal thermal powers of hydraulically or refrigerant-connected generators. Without these the duty bearer and the threshold test are wrong or open.",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by narrowing: the record no longer states the building automation duty or names buildings as its duty-bearer. Its actor is now the Flemish Government holding the fourth-paragraph power; the duty-bearer of the duty (Energiebesluit art. 9.4.1, third paragraph: 'De verplichtingen zoals vermeld in artikel 11.1/1.2 ... worden opgelegd aan respectievelijk de eigenaar of de houder van het zakelijk recht van de verwarmingssystemen ...', with the rebuttable presumption) is stated in lk-dada9d71 and cross-referenced in a limitation. Resolved by narrowing: the single-installation exclusion ('zijn niet van toepassing op gebouwen die beschikken over maar één van de volgende drie installaties') and the aggregation of hydraulically or refrigerant-connected generators of Energiebesluit art. 9.4.1, first and second paragraphs, apply to the duty, which is now left to lk-dada9d71 (it holds both as an exception and a condition); the limitation that said to 'verify system capacity aggregation' is removed and a limitation names art. 9.4.1.",
+          "resolutionEvidence": ["p-cb4d0d876dfbd7e6d42cfe18", "e8"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e7", "e8", "e11", "e12"],
+          "proposedCorrection": "Keep only the duty and the feasibility-exception power as a limitation; move the inspection-exemption power to a separate reference record.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f3] The action combines the primary duty with four separate delegated powers (feasibility exceptions, inspection exemptions for regular inspections above 70 kW, capacity calculation and further requirements, imposing the duty on owners/holders/users).",
+          "id": "f7",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved: the record now holds only the fourth-paragraph inspection-exemption power; the duty and feasibility-exception power are in lk-dada9d71, and the fifth and sixth paragraph powers are reflected in Energiebesluit art. 9.4.1 and named in a limitation, not claimed.",
+          "resolutionEvidence": ["p-919799b66148ab8069308a60", "e8"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "Replace the stray 11.2/2.1 note with the version dates of art. 11.1/1.2 (21 March 2026) and Energiebesluit art. 9.4.1 (10 July 2026); optionally cross-reference the art. 13.4.9/3 fine record.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-b f4] The limitation refers to commencement on 1 September 2026 'for article 11.2/2.1', which concerns another article; art. 11.1/1.2 is in the version from 21 March 2026. Sanction context exists in art. 13.4.9/3 (version 1540879, fine EUR 500-200,000) and is not mentioned.",
+          "id": "f8",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved: the stray note on the 1 September 2026 commencement of art. 11.2/2.1 is removed; the source limitation now gives art. 11.1/1.2 version 1540859 from 21 March 2026. The art. 13.4.9/3 fine is not cross-referenced because the narrowed record states only an enabling power.",
+          "resolutionEvidence": ["p-919799b66148ab8069308a60"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "proposedCorrection": "Reconcile the canonical BACS trigger with the existing corrected record, preserve four technical functions as a distinct supported claim where needed, and retain successor/history edges. Do not lose unique evidence.",
+          "rootCause": "COMPOUND",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Substantial overlap with lk-dada9d71-3d6f-44c4-b0d1-019f076c135e for the BACS thresholds, timing and installation obligation. This record additionally carries the four minimum functions and inspection-exemption delegation.",
+          "id": "f9",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-dada9d71-3d6f-44c4-b0d1-019f076c135e (ACTIVE, outside this package) quotes the same passage p-919799b66148ab8069308a60 for the same duty and already holds Energiebesluit art. 9.4.1. Because the survivor is unassigned, no MERGED_FROM back-edge can be added, so the record is not marked MERGED; instead it is narrowed to what lk-dada9d71 does not hold, the fourth-paragraph power to exempt certain buildings from regular-inspection obligations (e8-e10, 'De Vlaamse Regering kan voor bepaalde gebouwen die voldoen aan de voorwaarden, vermeld in het eerste en tweede lid, vrijstellingen bepalen ...'), with a DEPENDS_ON edge to lk-dada9d71. The duty, feasibility-exception power and art. 9.4.1 content are left to lk-dada9d71 and named in a limitation.",
+          "resolutionEvidence": ["p-919799b66148ab8069308a60", "e8", "e9", "e10"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "proposedCorrection": "Use operative actor with exact implementing evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] The building is not the liable actor; art. 9.4.1 assigns the obligation to installation owner or real-right holder with rebuttable presumption for building owner/right holder.",
+          "id": "f10",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by narrowing: the record no longer states the building automation duty or names buildings as its duty-bearer. Its actor is now the Flemish Government holding the fourth-paragraph power; the duty-bearer of the duty (Energiebesluit art. 9.4.1, third paragraph: 'De verplichtingen zoals vermeld in artikel 11.1/1.2 ... worden opgelegd aan respectievelijk de eigenaar of de houder van het zakelijk recht van de verwarmingssystemen ...', with the rebuttable presumption) is stated in lk-dada9d71 and cross-referenced in a limitation.",
+          "resolutionEvidence": ["p-cb4d0d876dfbd7e6d42cfe18", "e8"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "proposedCorrection": "Add the operative exception and calculation basis, without retrospectively applying the July 2026 wording to December 2025.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f3] Article 9.4.1 version 1546008 excludes buildings having only one of space heating, cooling or ventilation and specifies connected-generator aggregation.",
+          "id": "f11",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by narrowing: the single-installation exclusion ('zijn niet van toepassing op gebouwen die beschikken over maar één van de volgende drie installaties') and the aggregation of hydraulically or refrigerant-connected generators of Energiebesluit art. 9.4.1, first and second paragraphs, apply to the duty, which is now left to lk-dada9d71 (it holds both as an exception and a condition); the limitation that said to 'verify system capacity aggregation' is removed and a limitation names art. 9.4.1.",
+          "resolutionEvidence": ["p-cb4d0d876dfbd7e6d42cfe18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.4.1, held in lk-dada9d71; searched for any inspection exemption"
+        },
+        {
+          "passageId": "p-b0b38dcce34c23d764697046",
+          "outcome": "CONTEXT_ONLY",
+          "note": "same art. 9.4.1 in the consolidation to 7 January 2027"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e": "c843a8ebbc44a17f5c3d941ba7b73a1dc2aa8b7f1262fba9351b248b81a0df8d"
+      },
+      "unreadSources": [
+        "Rules on regular inspection of heating and air-conditioning systems (where an exemption under the fourth paragraph might be laid down): not researched.",
+        "Belgian Official Gazette text of art. 11.1/1.2: not read; Codex Vlaanderen consolidation used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: narrowed to the fourth-paragraph inspection-exemption power with DEPENDS_ON lk-dada9d71-3d6f-44c4-b0d1-019f076c135e (true duplicate of the duty; survivor unassigned, so not MERGED)."
+    },
+    {
+      "propositionId": "lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90",
+      "inputSha256": "591a475ed60306a359490b3e2844de7da13843cd183a919556a8ff28238d5b7f",
+      "outputSha256": "3b412d099da34355d507391b2747399f37caba291170e873979b5f8f511920ea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record per duty (advertising by the transferor; private agreement by its drafter; authentic deed by the instrumenting official), each with its own actor and evidence, and keep the fourth-paragraph power as a limitation or separate reference record.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 11.2/2.1, § 2 (version 1540861, from 1 September 2026) contains three separate duties with different actors, triggers and content: (1) whoever sells, exchanges, gives, contributes or creates/transfers a building or long lease must state in the related advertising that § 1 obligations apply; (2) whoever draws up a private agreement must state that § 1 obligations apply; (3) the instrumenting official must state in the authentic deed which § 1 obligations apply; plus (4) a Government power to impose further duties. One record with a single combined actor cannot express who must do what.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.2/2.1, § 2 (version 1540861 from 1 September 2026) holds three duties with different actors and content and one power: the transferor must state in the advertising 'dat er verplichtingen gelden'; the drafter of a private agreement must state 'dat ... verplichtingen gelden'; the instrumenting official must state 'welke verplichtingen ... gelden'; the fourth paragraph empowers the Government. The record is marked SPLIT into lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171 (advertising), lk-4c18fbe1-300a-40b7-a59f-87df4672f489 (private agreement), lk-d22ccca8-cf49-43d4-b073-6b73af54f764 (authentic deed) and lk-95728c1e-019a-4182-af22-1bacffeb82ea (Government power), each with its own actor, evidence and SPLIT_FROM edge.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d", "e1", "e2", "e3", "e4"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "Update the limitation and point to the implementing Energiebesluit provisions.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus claude-w25-rev-a f2] The version from 1 September 2026 is now in force; the 'verify commencement' note is stale. The implementing Energiebesluit arts. 9.2.8 and 9.3.x (amended from 1 September 2026 by arts. 43-47 of the Government decree of 29 May 2026) are not cited.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved in the successors: the source limitation gives version 1540861 from 1 September 2026 as the only archived version (no 'verify commencement' note). The archived Energiebesluit was searched: it contains no reference to art. 11.2/2.1, and its provisions on advertising and authentic deeds (arts. 9.2.3, 9.2.3/1, 9.2.8, 9.2.8/1) concern the energy performance certificate, not the § 2 mentions, so no implementing record is cross-referenced for the mentions; the renovation obligations of § 1 are named as Energiebesluit arts. 9.3.1 and 9.3.4. Reviewer b's statement that art. 9.2.8 implements the mentions is not supported by the archived art. 9.2.8, § 1 ('moet over een energieprestatiecertificaat niet-residentiële gebouwen beschikken').",
+          "resolutionEvidence": [
+            "p-f28ad64ee1298d5f55e8ca7d",
+            "p-9029adc7906211d792be0e1e",
+            "p-8912245f8ce6335fba4996ca"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Optionally split per duty bearer, or list the three actors separately with their own evidence IDs (actor currently cites only e1).",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] Three duty bearers with different content (seller in advertising: that obligations apply; preparer of private agreement: that obligations apply; notary: which obligations apply) plus a delegated power are kept in one record. The record states the difference correctly, so this is a clarity point only.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.2/2.1, § 2 (version 1540861 from 1 September 2026) holds three duties with different actors and content and one power: the transferor must state in the advertising 'dat er verplichtingen gelden'; the drafter of a private agreement must state 'dat ... verplichtingen gelden'; the instrumenting official must state 'welke verplichtingen ... gelden'; the fourth paragraph empowers the Government. The record is marked SPLIT into lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171 (advertising), lk-4c18fbe1-300a-40b7-a59f-87df4672f489 (private agreement), lk-d22ccca8-cf49-43d4-b073-6b73af54f764 (authentic deed) and lk-95728c1e-019a-4182-af22-1bacffeb82ea (Government power), each with its own actor, evidence and SPLIT_FROM edge.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d", "e1", "e2", "e3", "e4"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "proposedCorrection": "Cross-reference the Energiebesluit implementing records for advertising and deed mentions.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f2] Implementing rules on the mentions at transfer exist in the archived Energiebesluit (art. 9.2.8, recorded in other active records) and are not referenced; the limitation only says to read implementing rules.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved in the successors: the source limitation gives version 1540861 from 1 September 2026 as the only archived version (no 'verify commencement' note). The archived Energiebesluit was searched: it contains no reference to art. 11.2/2.1, and its provisions on advertising and authentic deeds (arts. 9.2.3, 9.2.3/1, 9.2.8, 9.2.8/1) concern the energy performance certificate, not the § 2 mentions, so no implementing record is cross-referenced for the mentions; the renovation obligations of § 1 are named as Energiebesluit arts. 9.3.1 and 9.3.4. Reviewer b's statement that art. 9.2.8 implements the mentions is not supported by the archived art. 9.2.8, § 1 ('moet over een energieprestatiecertificaat niet-residentiële gebouwen beschikken').",
+          "resolutionEvidence": [
+            "p-f28ad64ee1298d5f55e8ca7d",
+            "p-9029adc7906211d792be0e1e",
+            "p-8912245f8ce6335fba4996ca"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "proposedCorrection": "Split or link existing atomic records for each actor and distinct consequence, retain original evidence, and identify the enabling power separately.",
+          "rootCause": "COMPOUND",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 11.2/2.1 §2 contains distinct obligations on the transaction advertiser, private-agreement drafter and instrumenting official, and a distinct government enabling power. The first two disclose that obligations apply; the official states which obligations apply.",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.2/2.1, § 2 (version 1540861 from 1 September 2026) holds three duties with different actors and content and one power: the transferor must state in the advertising 'dat er verplichtingen gelden'; the drafter of a private agreement must state 'dat ... verplichtingen gelden'; the instrumenting official must state 'welke verplichtingen ... gelden'; the fourth paragraph empowers the Government. The record is marked SPLIT into lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171 (advertising), lk-4c18fbe1-300a-40b7-a59f-87df4672f489 (private agreement), lk-d22ccca8-cf49-43d4-b073-6b73af54f764 (authentic deed) and lk-95728c1e-019a-4182-af22-1bacffeb82ea (Government power), each with its own actor, evidence and SPLIT_FROM edge.",
+          "resolutionEvidence": ["p-f28ad64ee1298d5f55e8ca7d", "e1", "e2", "e3", "e4"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "proposedCorrection": "Include the precise covered transactions, relevant §1 scope and exceptions, and explicitly distinguish the information duties from the substantive renovation trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Covered transaction list and paragraph 1 exclusions appear only in broad limitations. Corporate reorganizations can preserve a running obligation without creating a new one; qualifying expropriation is excluded.",
+          "id": "f6",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Resolved as far as the text goes, with the rest kept UNKNOWN. Each successor lists the covered transactions of § 2, first paragraph (sale, exchange, gift, contribution to a legal person in full ownership; creating or transferring a building right or long lease), quotes § 1, first paragraph, for what the 'obligations referred to in § 1' are, and DEPENDS_ON lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8 (the § 1 record). A limitation names the § 1 cases where no § 1 obligation arises (split, merger or takeover of a legal person; divorce or end of cohabitation; co-owners; spouses; expropriation) and states that § 2 does not say whether the mention is still required then, which stays UNKNOWN; the mention duties are distinguished from the substantive renovation obligation.",
+          "resolutionEvidence": ["p-1efe61c28f2d8c5a7b11cbe0", "p-f28ad64ee1298d5f55e8ca7d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "first sentence quoted in three successors; exclusions named in a limitation"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Energiebesluit art. 9.2.8 § 1: EPC duty, not the § 2 mentions"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Energiebesluit art. 9.2.8 § 3: EPC in the authentic deed"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8": "4982a2bb9e8dc5001728319cbb38e68edd70fa9fdd9cdb60fb03bef73798d1ed"
+      },
+      "successorIds": [
+        "lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171",
+        "lk-4c18fbe1-300a-40b7-a59f-87df4672f489",
+        "lk-d22ccca8-cf49-43d4-b073-6b73af54f764",
+        "lk-95728c1e-019a-4182-af22-1bacffeb82ea"
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of art. 11.2/2.1: not read; earlier versions not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into four successors (advertising, private agreement, authentic deed, Government power); original marked SPLIT. No typed edge in the corpus points to lk-0b4e14e1."
+    },
+    {
+      "propositionId": "lk-0cf09d12-dd58-4d4d-a426-fa0d67248010",
+      "inputSha256": "6969bb10bcc7a85bb80d3d212c71b9cf3593be3b12daa5e611a6e8c803d5050f",
+      "outputSha256": "f6f190b8d219679020c189f0f3de4cb7d143ff805f3dff7f535aceeb3174dd89",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the art. 1, 15° definition (version from 1 January 2024) as evidence and a condition, and delete the statements that the term is undefined and that EPW/EPN coverage is unsettled.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] The limitation says neither source defines 'landbouwgebouwen met lage energiebehoefte' and that it is unsettled whether art. 54 covers EPW or EPN units. The same ministerial decree, art. 1, 15° (version from 1 January 2024), defines 'landbouwgebouw met lage energiebehoefte' as every building or building part of an agricultural business that is not an EPW unit, EPN unit, greenhouse for warm cultivation, building for energy-intensive production, storage or primary treatment of plant products, pig house or poultry house. The exemption scope is therefore defined and excludes EPW and EPN units.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 1, 15° of the same ministerial decree (passage p-58cdedbb6a1e4cc97a292646, 'Artikel 1. ( 01/01/2024 - ... )') defines 'landbouwgebouw met lage energiebehoefte: elk gebouw of gebouwdeel van een landbouwbedrijf dat geen EPW-eenheid, EPN-eenheid, serre voor warme teelten, ... varkensstal of pluimveestal is'. Added as evidence e6-e8 and as the first condition; the limitation saying the term is undefined and the EPW/EPN question open is replaced; the wording before 1 January 2024 is marked not archived.",
+          "resolutionEvidence": ["p-58cdedbb6a1e4cc97a292646", "e6", "e7", "e8"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "proposedCorrection": "Name the declarant (bouwheer) and drop contractors as actor.",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-a f2] 'Contractors building such sheds' are not addressed by art. 54; the exemption attaches to the building and the EPB declarant.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 54 ('Landbouwgebouwen met lage energiebehoefte zijn vrijgesteld van de geldende EPB-eisen') addresses no person. The actor now says that no person is addressed and the exemption attaches to the building; contractors are dropped as actor and mentioned only in a relevance limitation.",
+          "resolutionEvidence": ["p-f769ea18e0e9b6bf410e5858", "e2"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the art. 1, 15° definition as evidence (flemish-energy-ministerial-decision p-58cdedbb6a1e4cc97a292646) and as a condition; delete the claim that no source defines the term and the open EPW/EPN question.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] The record says neither source defines 'landbouwgebouwen met lage energiebehoefte' and leaves open whether art. 54 covers EPW or EPN units. The same ministerial decree defines the term in art. 1, 15° (version from 1 January 2024, p-58cdedbb6a1e4cc97a292646): every building or building part of an agricultural business that is not an EPW unit, EPN unit, greenhouse for warm cultivation, building for energy-intensive production, storage and/or primary treatment of plant products, pig stable or poultry stable. The definition settles the EPW/EPN question and excludes further building types, so the stated scope is materially incomplete and the limitation is wrong.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 1, 15° of the same ministerial decree (passage p-58cdedbb6a1e4cc97a292646, 'Artikel 1. ( 01/01/2024 - ... )') defines 'landbouwgebouw met lage energiebehoefte: elk gebouw of gebouwdeel van een landbouwbedrijf dat geen EPW-eenheid, EPN-eenheid, serre voor warme teelten, ... varkensstal of pluimveestal is'. Added as evidence e6-e8 and as the first condition; the limitation saying the term is undefined and the EPW/EPN question open is replaced; the wording before 1 January 2024 is marked not archived.",
+          "resolutionEvidence": ["p-58cdedbb6a1e4cc97a292646", "e6", "e7", "e8"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Name the EPB declarant (building principal) of a qualifying agricultural building; mention contractors only as relevance in a limitation.",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-b f2] The exemption attaches to the building; 'contractors building such sheds' are not addressed by art. 54 and are named without evidence.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: art. 54 ('Landbouwgebouwen met lage energiebehoefte zijn vrijgesteld van de geldende EPB-eisen') addresses no person. The actor now says that no person is addressed and the exemption attaches to the building; contractors are dropped as actor and mentioned only in a relevance limitation.",
+          "resolutionEvidence": ["p-f769ea18e0e9b6bf410e5858", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 1, 15° definition"
+        },
+        {
+          "passageId": "p-861e5094a466b0dcb66f7439",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree art. 1 in versions before 1 January 2024: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 1, 15° definition added; limitation and actor corrected."
+    },
+    {
+      "propositionId": "lk-11d1d0ba-5602-446b-80f3-815fce998bd2",
+      "inputSha256": "8c8619a1eecbd8f68e20861be4724bec5a39cd71ca2982cf7227d50ba44efce4",
+      "outputSha256": "64916543797c544ebfac8cf71191784c3bb58ce854bffb71616ae5a5cb593dfb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Retitle as a fine for not meeting energy-loan or interest-subsidy conditions.",
+          "explanation": "[Opus claude-w25-rev-a f1] 'Energy loan default' suggests non-repayment; art. 13.4.13, § 1 sanctions non-compliance with the loan or interest-subsidy conditions set by or under art. 8.2.2, § 1, third paragraph, or art. 8.2.3, § 2.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 13.4.13, § 1 sanctions failure to meet 'de verplichtingen, vastgesteld door of krachtens artikel 8.2.2, § 1, derde lid, of artikel 8.2.3, § 2'. The title now names those loan and interest-subsidy obligations; a limitation states it is not a fine for ordinary late repayment.",
+          "resolutionEvidence": ["p-f95961eaf57a25587615715b", "e1"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "proposedCorrection": "Name the specific conditions and borrower scope; distinguish public renovation loan/rentesubsidy conditions from generic credit default.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Energy loan default is too broad: art. 13.4.13 §1 covers noncompliance with the specific conditions by or under arts. 8.2.2 §1 third paragraph and 8.2.3 §2, not ordinary loan repayment delinquency.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 13.4.13, § 1 sanctions failure to meet 'de verplichtingen, vastgesteld door of krachtens artikel 8.2.2, § 1, derde lid, of artikel 8.2.3, § 2'. The title now names those loan and interest-subsidy obligations; a limitation states it is not a fine for ordinary late repayment. The borrower scope is stated as the kredietnemer bound by those obligations.",
+          "resolutionEvidence": ["p-f95961eaf57a25587615715b", "e1"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add evidence and a bounded description of the relevant conditions, preserving unknown fractional-euro gaps; do not infer general contractor liability.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Energiedecreet 8 May 2009, arts. 8.2.2 §1 third paragraph and 8.2.3 §2, plus operative loan conditions established under them.",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Full arts. 8.2.2 and 8.2.3 establish the referenced loan and interest-subsidy scope and conditions. The record leaves those prerequisites outside the structured claim.",
+          "id": "f3",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Resolved for the decree text: art. 8.2.2, § 1, first and third paragraphs (version 1463228 from 23 January 2023; 'De Vlaamse Regering kan voorwaarden koppelen aan het verkrijgen van een lening, zoals ...') and art. 8.2.3, §§ 1-2 (version 1423146 from 22 April 2021; 'De Vlaamse Regering bepaalt de minimale voorwaarden waartegen de rentesubsidie wordt toegekend') are quoted as e7-e10 and stated as conditions. The operative conditions actually set by the Government or in the loan and subsidy arrangements are not archived and are kept as UNKNOWN in a limitation, as are fractional-euro amounts between the brackets; no contractor liability is inferred.",
+          "resolutionEvidence": [
+            "p-0646adc542ed9ee05ad71865",
+            "p-cb4a823dbdc8570525ded8d1",
+            "p-f0e8b18df85f5b378bf72b36",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f95961eaf57a25587615715b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0646adc542ed9ee05ad71865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4a823dbdc8570525ded8d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0e8b18df85f5b378bf72b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ebc76bae98def117f7d8528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91a1be32dfa5f7f9a0dae225",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing decrees, loan agreements and the cooperation protocol setting the actual loan and interest-subsidy conditions: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: title narrowed; arts. 8.2.2 and 8.2.3 quoted as conditions."
+    },
+    {
+      "propositionId": "lk-20462924-fad4-43c3-b28b-78b69c1de3de",
+      "inputSha256": "b1de56f5270a23cca1aa3aba74076d81a9c4e5d1faf1ee4f5bb01d8d0be4cfb8",
+      "outputSha256": "76364ddb808de0439726c3f7edc06ac15cd066fd93c0d87a7577bb447e419218",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Optionally split the double fine (fourth paragraph of § 5) into its own record.",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the late-declaration fine, the follow-up daily penalty and the separate double fine for unmet EPB requirements; acceptable as one escalation scheme of § 5 but the double fine could stand alone.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Kept as one record (one escalation scheme of § 5 on the same failure), but each sanction now has its own condition with its own trigger: declaration fine (default at the first period), daily fine (default at the second period), additional double fine (default at the first period plus a control finding).",
+          "resolutionEvidence": ["p-10d34c303408476458c499da", "e2", "e3", "e4"]
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the renovation/change-of-use volume wording.",
+          "rootCause": "EXTRACTION",
+          "explanation": "[Opus claude-w25-rev-b f1] The action gives EUR 1 per cubic metre of 'newly created protected volume' and omits 'or, in renovation or change of use, newly created protected volume' from the quoted text.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the declaration-fine condition now quotes the full basis 'vermeerderd met 1 euro per kubieke meter nieuw gecreëerd beschermd volume of bij renovatie of functiewijziging nieuw gecreëerd beschermd volume'.",
+          "resolutionEvidence": ["p-10d34c303408476458c499da", "e2"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Optionally list the three triggers as separate conditions.",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f2] Three successive sanctions of § 5 (declaration fine, daily coercive fine, double art. 13.4.6 fine) are in one record; acceptable as one escalation paragraph but each has its own trigger.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: the three triggers are now separate conditions (first period, second period, first period plus control).",
+          "resolutionEvidence": ["p-10d34c303408476458c499da", "e2", "e3", "e4"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Encode the distinct first-notice, first-default, second-deadline and inspection branches as explicit conditions and timing; keep the volume calculation and cap confined to the initial fine. No fine simply because the original filing deadline passed if the person complies with the initial notice.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261212 f1] The phrase 'at the stated stage' does not identify the first VEKA notice deadline as the independent trigger for the additional doubled substantive fine. The daily coercive fine instead follows default at the second deadline; the EUR 10,000 cap applies to the declaration fine only.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. § 5, fourth paragraph: 'Als de aangifteplichtige bij het verstrijken van de termijn, vermeld in het eerste lid, in gebreke blijft en uit een controle blijkt dat de EPB-eisen niet werden gerespecteerd ...'. The record now states the first-period default plus control as the trigger of the additional fine, the second-period default as the trigger of the EUR 10 daily fine, confines the EUR 10,000 maximum to the declaration fine, and notes that compliance within the first period avoids the § 5 fines.",
+          "resolutionEvidence": ["p-10d34c303408476458c499da", "e1", "e2", "e3", "e4"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link existing declarant and transfer propositions and the operative article 11.1.8 deadlines, including phased and historic cohorts and possible delegated derogations under 11.1.5; restrict contractor applicability to a verified role.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261212 f2] The declarant is named without the actual legal role test. Article 11.1.9 identifies the permit holder or notifying person, subject to statutory transfers; the EPB reporter files on behalf of the declarant. A contractor performing work is not automatically either actor.",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.1.9, § 1, first paragraph ('is de houder van de omgevingsvergunning voor stedenbouwkundige handelingen of de meldingsplichtige de aangifteplichtige'), the § 1 second-paragraph transfer and the § 2 promoter-builder rule (version 1462758 from 1 April 2023) are quoted as e5-e6 and stated in the actor; a contractor is the declarant only if it holds one of these roles; the declarant records lk-f4973d45, lk-f6089f0e and lk-bf47cf8c are named. The filing deadline that makes a declaration late is not stated and is marked as such; older cohorts stay UNKNOWN because earlier versions of § 5 are not archived.",
+          "resolutionEvidence": [
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-3d8f30a5d798ef5271921ad0",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Reuse existing 13.4.6 financial record lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a after checking digest and legal scope. Do not invent a doubled cap or executable calculation until full article, annex and applicable temporal cohort verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261212 f3] The doubled fine delegates the calculation to article 13.4.6, but the record has no dependency links; the base calculation has its own minimum, caps and non-cumulation. Current consolidated art. 13.4.6 includes EUR 250 minimum and differentiated volume caps. July 2026 policy announcement is not binding amendment.",
+          "id": "f6",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Partly accepted. lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a is not the art. 13.4.6 calculation record: it states the combined regional and municipal sanctions of art. 13.4.6, § 2, so no edge to it is added. Instead art. 13.4.6, § 1 (version 1490038 from 17 December 2023) is quoted: the EUR 250 minimum ('Het VEKA vestigt de administratieve geldboete pas als de totale administratieve geldboete ... ten minste 250 euro bedraagt') and the caps of EUR 25 per m³ newly created and EUR 10 per m³ renovated or changed-use protected volume. The text does not say whether these apply before or after doubling; that stays UNKNOWN and no doubled cap or executable calculation is stated.",
+          "resolutionEvidence": [
+            "p-fb6a1a2525d03ee23247fc14",
+            "p-29b0d3c668ddc8c562597b08",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "proposedCorrection": "State both deadline triggers explicitly; retain the distinct mandatory base fine, new deadline, daily penalty, and separately triggered double Art. 13.4.6 amount calculated with control values.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review (lp-8d57a4f8) f1] Art. 13.4.5 §5 fourth paragraph ties the additional double fine to continued default at expiry of the FIRST notice deadline plus control finding unmet EPB requirements. The phrase 'at the stated stage' does not identify that deadline and risks linking it to the later coercive-payment deadline.",
+          "id": "f7",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. § 5, fourth paragraph: 'Als de aangifteplichtige bij het verstrijken van de termijn, vermeld in het eerste lid, in gebreke blijft en uit een controle blijkt dat de EPB-eisen niet werden gerespecteerd ...'. The record now states the first-period default plus control as the trigger of the additional fine, the second-period default as the trigger of the EUR 10 daily fine, confines the EUR 10,000 maximum to the declaration fine, and notes that compliance within the first period avoids the § 5 fines.",
+          "resolutionEvidence": ["p-10d34c303408476458c499da", "e1", "e2", "e3", "e4"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "proposedCorrection": "Link annex point 1.9 and retain the €10,000 per-declaration cap separately from the additional fine. Keep this non-executable unless complete calculation inputs and legal scope are validated.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review (lp-8d57a4f8) f2] The amount based on newly created protected volume must be read with the annex point 1.9 rules for determining volume when the EPB declaration is absent, late or defective. Without the calculation basis the formula is not safely executable.",
+          "id": "f8",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex point 1.9 (passage p-038f77b021a70c7b45a68ea0, version 1490045 from 17 December 2023, 'Bepaling van het beschermd volume als ... de EPB-aangifte niet of laattijdig wordt ingediend') is quoted as e9-e10 and stated as a condition; the EUR 10,000 per-declaration maximum is confined to the declaration fine; a limitation says not to compute the additional fine without the full art. 13.4.6, the annex and the control values.",
+          "resolutionEvidence": ["p-038f77b021a70c7b45a68ea0", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10d34c303408476458c499da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8f30a5d798ef5271921ad0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb6a1a2525d03ee23247fc14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29b0d3c668ddc8c562597b08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038f77b021a70c7b45a68ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a5dd6497585204cfd8687e7",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 13.4.6 § 2, the record lk-b9ab44fa proposed by GPT-6.2; not the § 1 calculation"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier versions of art. 13.4.5, § 5 and the EPB filing deadline rules: not read for this record."
+      ],
+      "notes": "LR5 improvement 2026-12-24: triggers split into separate conditions; declarant test, art. 13.4.6 limits and annex point 1.9 quoted."
+    },
+    {
+      "propositionId": "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
+      "inputSha256": "609a0bd556fea5b3f6556851d62e98ae9b3b34d8b2f7860ecff3ad46d1203065",
+      "outputSha256": "e7f2805492d850fa6e7a6b4605aaf5883989f164961921966572d41b0f393c25",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add Energiebesluit arts. 9.1.21 and 9.1.22, first paragraph, as the implementing exemptions (or link records stating them) and replace 'not automatic exemption' with the statement that the decree power is exercised by those articles; note the transitional rule of art. 68 of the Government decree of 29 May 2026 for the change to art. 9.1.22.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-a f1] The record presents art. 11.1.4, 6° and 7° as 'statutory discretion, not automatic exemption' and leaves implementing rules unverified, but the archived Energiebesluit exercises the power: art. 9.1.22, first paragraph (version 1545997, from 20 July 2026) makes the EPB requirements inapplicable to detached buildings with a total usable floor area below 50 m2, and art. 9.1.21 (version 1285886, from 23 February 2017) does so for buildings with a time-limited urban-development permit of at most two years. A reader would wrongly conclude no exemption currently applies.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Energiebesluit art. 9.1.22, first paragraph (version 1545997 from 20 July 2026): 'De EPB-eisen zijn niet van toepassing op alleenstaande gebouwen met een totale bruikbare vloeroppervlakte van minder dan 50 m2'; art. 9.1.21 (version 1285886 from 23 February 2017) exempts buildings with an urban-development permit of limited duration of at most two years. Both are added as implementing exemptions (e4, e5); 'not automatic exemption' is replaced. The transitional rule is added: art. 37 of the Government decree of 29 May 2026 deleted ', tenzij het gebouw een zorgwoning bevat' from art. 9.1.22, first paragraph, and art. 68 applies art. 37 only to files from 1 January 2027 (e6, e7). The record does not say art. 9.1.21 implements point 6°, because the Energiebesluit does not say so; the art. 1.1.1 unit definitions mentioned by reviewer b were not assessed and are named as not assessed.",
+          "resolutionEvidence": [
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-219aadcb147b3ad7a79603f3"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "Add a limitation pointing to Energiebesluit art. 9.1.22 and the art. 1.1.1 unit definitions as the implementing rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] The Government has used point 7°: Energiebesluit art. 9.1.22, first paragraph (version 1545997 from 20 July 2026, p-0a1ee4ad800e1e551cfa4c48) states that the EPB requirements do not apply to detached buildings with a total usable floor area below 50 m²; temporary buildings are handled through the unit definitions of Energiebesluit art. 1.1.1. The limitation 'not automatic exemption' is true for the decree text but can mislead without this cross-reference.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Energiebesluit art. 9.1.22, first paragraph (version 1545997 from 20 July 2026): 'De EPB-eisen zijn niet van toepassing op alleenstaande gebouwen met een totale bruikbare vloeroppervlakte van minder dan 50 m2'; art. 9.1.21 (version 1285886 from 23 February 2017) exempts buildings with an urban-development permit of limited duration of at most two years. Both are added as implementing exemptions (e4, e5); 'not automatic exemption' is replaced. The transitional rule is added: art. 37 of the Government decree of 29 May 2026 deleted ', tenzij het gebouw een zorgwoning bevat' from art. 9.1.22, first paragraph, and art. 68 applies art. 37 only to files from 1 January 2027 (e6, e7). The record does not say art. 9.1.21 implements point 6°, because the Energiebesluit does not say so; the art. 1.1.1 unit definitions mentioned by reviewer b were not assessed and are named as not assessed.",
+          "resolutionEvidence": [
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-219aadcb147b3ad7a79603f3"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f2] Two separate categories (temporary structures; detached buildings below 50 m²) are combined.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: point 6° (temporary constructions) and point 7° (detached buildings under 50 m²) are now separate conditions with their own evidence.",
+          "resolutionEvidence": ["p-8bc2c9b2c1a2e315278cdd43", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8bc2c9b2c1a2e315278cdd43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1085d87ca519276362ad19d1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9.1.22 in the consolidation to 7 January 2027, same wording"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier wording of Energiebesluit art. 9.1.22 (before the 29 May 2026 amendment): not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: implementing exemptions arts. 9.1.21 and 9.1.22 and the art. 68 transitional rule added; formal review cleared."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9687 propositions, worktree at main dd2fc1026292 with the six corrections and four new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9687 records, 3854 edges, 0 errors, 0 dependency cycles, 36 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-30d455fb-0d00-471e-ad44-38cd1c5c447a and validate.history fr-a1b8c294-ea93-432f-b09d-6cc872154156",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 10 records at main e8a5a508bbe0, no errors or warnings beyond DIFFERS_FROM_MAIN/NEW_RECORD info; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-499e858fe71d394186d184d5, fence 2084 (scope improvement:lp-13abb346ef682f8d80cc65cf), routed by improvement.plan fr-b2109f37-b946-44b0-acac-a48be6b4eb57. Findings handled: the published initial reviews named in the plan (blind Opus claude-w25-rev-a and claude-w25-rev-b of lp-13abb346ef682f8d80cc65cf; GPT-6.2 chatgpt-p1-011-20261214-review of lp-5c0783494a45dbf6129ef579 and lp-8d57a4f8e615a97c7eaed0f2; GPT-6.2 chatgpt-p1-011-20261212 of lp-2a1eca15a3c4284dfb298763); no unpublished review this round. All MAJOR findings resolved or bounded, none dismissed. lk-05ff9af8 truly duplicated the ACTIVE unassigned lk-dada9d71-3d6f-44c4-b0d1-019f076c135e; since no MERGED_FROM back-edge can be added to an unassigned survivor, it is narrowed to the fourth-paragraph inspection-exemption power with DEPENDS_ON lk-dada9d71 instead of MERGED. lk-0b4e14e1 split into lk-d8bb8f66-057f-4f1a-a67f-f0c4cd3e5171, lk-4c18fbe1-300a-40b7-a59f-87df4672f489, lk-d22ccca8-cf49-43d4-b073-6b73af54f764 and lk-95728c1e-019a-4182-af22-1bacffeb82ea (review null, no secondOpinions); no typed edge in the corpus points to lk-0b4e14e1 or lk-05ff9af8. lk-25d5af94's formal review bound the old digest and is set to null. Possible twin, not edited (outside the package): lk-7d8b7182-9227-4b85-99bb-2b128d4d74f6 (art. 11.1.4, points 1-5) carries the same 'Delegated power, not automatic exemption' limitation; whether those points are exercised in the Energiebesluit was not checked."
+}

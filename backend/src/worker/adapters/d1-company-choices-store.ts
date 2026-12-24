@@ -145,6 +145,8 @@ const ROW_FLAGS = [
   'pollutionLog',
   'signRounds',
   'pumpingLog',
+  'signalChecklist',
+  'recoveryYearJuly',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
   'privacyLogYears',
@@ -203,6 +205,8 @@ const ROW_CARDS = [
   'pollutionLog',
   'signRounds',
   'pumpingLog',
+  'signalChecklist',
+  'recoveryYear',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];
 const isRowCard = (card: ChoiceCard): card is RowCard =>

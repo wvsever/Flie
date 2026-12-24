@@ -23,6 +23,7 @@ interface PayrollWorker {
   workerName: string;
   timesheet: string;
   dailyMs: number[] | null;
+  night: { from20Ms: number[]; from22Ms: number[] } | null;
   totalMs: number | null;
   revision: string | null;
   absences: { requestId: string; date: string; category: string; minutes: number }[];
@@ -271,6 +272,8 @@ describe('a payroll week', () => {
       revision: robinRow?.revision,
       dailyMs: [8.5 * 3_600_000, 8 * 3_600_000, 0, 0, 0, 0, 0],
       totalMs: 16.5 * 3_600_000,
+      // Tuesday 22:00 to 06:00 counts on Tuesday.
+      night: { from20Ms: [0, 0, 0, 0, 0, 0, 0], from22Ms: [0, 8 * 3_600_000, 0, 0, 0, 0, 0] },
       absences: [
         {
           requestId: robinHoliday,

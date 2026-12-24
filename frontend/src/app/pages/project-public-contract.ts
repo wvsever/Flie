@@ -22,6 +22,7 @@ import {
   decreeApplies,
   eInvoice,
   guaranteeOf,
+  postBy,
   releaseBy,
   type PublicClaim,
   type PublicContract,
@@ -268,6 +269,7 @@ export class ProjectPublicContract {
               { value: '60', label: 'publicContract.processing.60' },
             ],
           }),
+          field('verificationDays', { numeric: true, max: 2 }),
           field('category', {
             options: [
               { value: '', label: 'publicContract.categoryNone' },
@@ -276,6 +278,8 @@ export class ProjectPublicContract {
           }),
           field('estimatedValue', { numeric: true }),
           day('orderedOn'),
+          day('concludedOn'),
+          day('guaranteePostedOn'),
           day('completedOn'),
           day('provisionalOn'),
           day('finalOn'),
@@ -316,16 +320,28 @@ export class ProjectPublicContract {
       guarantee?.belowThreshold !== true
     ) {
       const release = releaseBy(contract);
-      lines.push(
-        release === null
-          ? t('publicContract.guaranteePost')
-          : t('publicContract.releaseBy', { day: this.i18n.formatLocalDate(release) }),
-      );
+      const day = (date: string): string => this.i18n.formatLocalDate(date);
+      const post = postBy(contract.concludedOn, this.today());
+      if (contract.guaranteePostedOn !== null)
+        lines.push(t('publicContract.guaranteePosted', { day: day(contract.guaranteePostedOn) }));
+      if (release !== null) lines.push(t('publicContract.releaseBy', { day: day(release) }));
+      else if (contract.guaranteePostedOn === null) {
+        if (post !== null)
+          lines.push(
+            t(post.passed ? 'publicContract.postPassed' : 'publicContract.postBy', {
+              day: day(post.day),
+            }),
+          );
+        lines.push(t('publicContract.guaranteePost'));
+      }
     }
     lines.push(...acceptanceLines(contract, this.i18n));
     if (decree !== 'no' && contract.provisionalOn === null && contract.finalOn === null)
       lines.push(t('publicContract.askAcceptance'));
-    if (decree !== 'no' && contract.processingDays === 60) lines.push(t('publicContract.careTerm'));
+    if (contract.verificationDays !== null)
+      lines.push(t('publicContract.careTermSet', { count: contract.verificationDays }));
+    else if (decree !== 'no' && contract.processingDays === 60)
+      lines.push(t('publicContract.careTerm'));
     lines.push(t(`publicContract.eInvoice.${eInvoice(contract)}`));
     return lines;
   });
@@ -337,7 +353,7 @@ export class ProjectPublicContract {
       claim,
       ...claimLines(
         claim,
-        contract.processingDays,
+        contract,
         this.today(),
         this.i18n,
         decreeApplies(contract.estimatedValueCents) !== 'no',
@@ -393,7 +409,10 @@ export class ProjectPublicContract {
             warrantyMonths: String(contract?.warrantyMonths ?? 12),
             processingDays: String(contract?.processingDays ?? 30),
             estimatedValue: estimate == null ? '' : amountText(estimate),
+            verificationDays: String(contract?.verificationDays ?? ''),
             orderedOn: contract?.orderedOn ?? '',
+            concludedOn: contract?.concludedOn ?? '',
+            guaranteePostedOn: contract?.guaranteePostedOn ?? '',
             completedOn: contract?.completedOn ?? '',
             provisionalOn: contract?.provisionalOn ?? '',
             finalOn: contract?.finalOn ?? '',
@@ -463,11 +482,14 @@ export class ProjectPublicContract {
   private contractFacts(): Facts | null {
     const guaranteeBasisPoints = parseRateBasisPoints(this.text('guarantee') ?? '');
     const warrantyMonths = this.wholeNumber('warrantyMonths');
+    // An empty field reads as 0, which here means no separate period.
+    const verificationDays = this.wholeNumber('verificationDays');
     const typed = this.text('estimatedValue');
     const estimatedValueCents = typed === null ? null : parseAmountCents(typed);
     if (
       guaranteeBasisPoints === null ||
       warrantyMonths === null ||
+      verificationDays === null ||
       (typed !== null && estimatedValueCents === null)
     )
       return null;
@@ -478,7 +500,10 @@ export class ProjectPublicContract {
       warrantyMonths,
       processingDays: Number(this.values()['processingDays']),
       estimatedValueCents,
+      verificationDays: verificationDays || null,
       orderedOn: this.text('orderedOn'),
+      concludedOn: this.text('concludedOn'),
+      guaranteePostedOn: this.text('guaranteePostedOn'),
       completedOn: this.text('completedOn'),
       provisionalOn: this.text('provisionalOn'),
       finalOn: this.text('finalOn'),
@@ -554,9 +579,11 @@ export class ProjectPublicContract {
       key =
         error.reason === 'order'
           ? 'publicContract.badOrder'
-          : error.reason === 'has-claims'
-            ? 'publicEvents.keepsMarking'
-            : error.messageKey();
+          : error.reason === 'needs-60'
+            ? 'publicContract.badCheck'
+            : error.reason === 'has-claims'
+              ? 'publicEvents.keepsMarking'
+              : error.messageKey();
     this.notice.set({ text: this.i18n.t(key), error: true });
   }
 }
@@ -575,7 +602,10 @@ type FieldName =
   | 'warrantyMonths'
   | 'processingDays'
   | 'estimatedValue'
+  | 'verificationDays'
   | 'orderedOn'
+  | 'concludedOn'
+  | 'guaranteePostedOn'
   | 'completedOn'
   | 'provisionalOn'
   | 'finalOn'

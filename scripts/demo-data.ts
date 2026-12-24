@@ -1527,6 +1527,8 @@ async function publicContract(): Promise<void> {
     category: 'D8',
     estimatedValueCents: 38_000_000,
     orderedOn: addDays(today, -120),
+    concludedOn: addDays(today, -116),
+    guaranteePostedOn: addDays(today, -95),
     completedOn: null,
     provisionalOn: null,
     finalOn: null,
@@ -2152,7 +2154,8 @@ async function vehicles(): Promise<number> {
  * diesel cars and vans below Euro 6 out. Its name and source say it is made up: the demo claims
  * nothing about a real city. The zone follows the Flemish table for estimates and its rule holds
  * an invented number of day passes per year. Van 1's driver works there, so the Plan page warns;
- * the first of those days is kept with a reason and the second has a day pass.
+ * the first of those days is kept with a reason, the second has a day pass, and the third has a
+ * derogation for that day only.
  */
 async function lowEmissionZone(): Promise<number> {
   const zone = await api<{ id: string }>('admin', 'POST', '/low-emission-zones', {
@@ -2185,15 +2188,15 @@ async function lowEmissionZone(): Promise<number> {
     'GET',
     `/plan?from=${today}&to=${addDays(today, 13)}`,
   );
-  const [day, second] = [
+  const [day, second, third] = [
     ...new Set(
       planned.shifts
         .filter((shift) => shift.workerId === workerOf('e1') && shift.worksiteId === siteIds.bruges)
         .map((shift) => shift.date),
     ),
   ].sort();
-  if (day === undefined || second === undefined)
-    throw new Error('Dries has fewer than two days in Brugge in the next two weeks.');
+  if (day === undefined || second === undefined || third === undefined)
+    throw new Error('Dries has fewer than three days in Brugge in the next two weeks.');
   await api('admin', 'POST', '/low-emission-exceptions', {
     id: randomUUID(),
     vehicleId: van.id,
@@ -2209,6 +2212,15 @@ async function lowEmissionZone(): Promise<number> {
     zoneId: zone.id,
     date: second,
     reference: text.zone.passReference,
+  });
+  // A derogation the invented authority granted for the third day; Flie only records it.
+  await api('admin', 'POST', '/low-emission-derogations', {
+    id: randomUUID(),
+    vehicleId: van.id,
+    zoneId: zone.id,
+    firstDay: third,
+    lastDay: third,
+    reference: text.zone.derogationReference,
   });
   return 1;
 }
@@ -3181,6 +3193,7 @@ async function siteLogs(): Promise<string> {
       taps: main,
       showers: nobody,
       canteen: main,
+      changing: main,
       firstAid: { ...main, paper: null },
     },
     version: 0,
@@ -3921,7 +3934,13 @@ async function invoices(codes: {
   issued.push(await issue(credit));
 
   const third = await draft();
-  await progress(third, 2, 1500);
+  const claim = await progress(third, 2, 1500);
+  // The office confirmed the VAT treatment Flie suggests for an old home (BC10, ADR 0165).
+  await api('admin', 'PUT', `/invoices/${third.id}/vat`, {
+    version: third.version,
+    rulesVersion: 1,
+    lines: [{ lineId: claim, treatment: 'renovation', taxCodeId: reduced }],
+  });
 
   type Quoted = {
     id: string;
@@ -5160,6 +5179,95 @@ async function customerVisits(): Promise<number> {
 }
 
 /**
+ * Extra work and the handover file for the homeowner (BC10, BC18, BC40, ADRs 0163 and 0164): one
+ * extra approved on paper, one waiting for an answer in the customer area, and a first version of
+ * the handover file, as the office's page would assemble it. Nothing is sent to anyone.
+ */
+async function customerApprovals(taxCodeId: string): Promise<{ extras: string; shares: number }> {
+  const { customers } = await api<{ customers: { id: string; displayName: string }[] }>(
+    'admin',
+    'GET',
+    '/customers',
+  );
+  const customerId = customers.find((each) => each.displayName === text.customer)?.id ?? null;
+  const extra = async (title: string, unitPriceCents: number): Promise<string> => {
+    const id = randomUUID();
+    const revisionId = randomUUID();
+    await api('admin', 'POST', '/quotations', {
+      id,
+      revisionId,
+      projectId: projectIds.house,
+      title,
+    });
+    await api('admin', 'PUT', `/quotation-revisions/${revisionId}`, {
+      version: 1,
+      lines: [
+        {
+          id: randomUUID(),
+          kind: 'other',
+          description: title,
+          quantityThousandths: 1_000,
+          unit: 'lump-sum',
+          unitPriceCents,
+          unitCostCents: Math.round(unitPriceCents * 0.7),
+          taxCodeId,
+        },
+      ],
+    });
+    await api('admin', 'PUT', `/quotation-revisions/${revisionId}/state`, {
+      version: 2,
+      state: 'in-review',
+    });
+    await api('admin', 'PUT', `/quotations/${id}/extra`, { version: 0, customerId });
+    return revisionId;
+  };
+  const approved = await extra(text.quotation.extraApproved, 28_500);
+  const { answers } = await api<{ answers: { way: string }[] }>(
+    'admin',
+    'PUT',
+    `/quotation-revisions/${approved}/approval`,
+    { version: 3, answeredOn: addDays(today, -1), reference: text.quotation.extraPaper },
+  );
+  await extra(text.quotation.extraWaiting, 64_000);
+
+  await api('admin', 'POST', `/projects/${projectIds.house}/certificates`, {
+    id: randomUUID(),
+    kind: 'electrical-inspection',
+    state: 'present',
+    reference: 'SYNTH-ELEC-02',
+    issuer: 'Inspection body (demo)',
+  });
+  const line = (key: string, state: string, detail = ''): Record<string, unknown> => ({
+    section: 'certificates',
+    key,
+    name: key,
+    state,
+    detail,
+  });
+  const shared = await api<{ number: number }>(
+    'admin',
+    'POST',
+    `/projects/${projectIds.house}/handover-shares`,
+    {
+      id: randomUUID(),
+      sections: ['certificates'],
+      lines: [
+        line('electrical-inspection', 'present', 'SYNTH-ELEC-02 · Inspection body (demo)'),
+        ...[
+          'gas-installer',
+          'gas-inspection',
+          'energy-performance',
+          'airtightness',
+          'asbestos',
+          'demolition',
+        ].map((kind) => line(kind, 'not-recorded')),
+      ],
+    },
+  );
+  return { extras: answers.map((each) => each.way).join(), shares: shared.number };
+}
+
+/**
  * Crew messages (BC20, ADR 0034): the school site's supervisor sends today's crew a safety note
  * in the demo's language with a version in the other one, typed as a person would, and asks
  * them to confirm; one worker has confirmed in the other language. The administrator sends the
@@ -5743,6 +5851,8 @@ const DATE_COLUMNS = new Set([
   // Requests and incidents about personal data (BC63).
   'people_told_on',
   'ordered_on',
+  'guarantee_posted_on',
+  'changing_from',
   'completed_on',
   'provisional_on',
   'final_on',
@@ -6216,6 +6326,7 @@ async function main(): Promise<void> {
     const letters = await vehicleLetters(papers.van1.vehicleId);
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
+    const approvals = await customerApprovals(quoted.codes.renovation);
     const messaged = await crewMessages();
     const snagged = await snags();
     const grounded = await groundWorks();
@@ -6578,6 +6689,10 @@ async function main(): Promise<void> {
       ],
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
       ['a quotation for a public tender that is still open', tendered === 1],
+      [
+        'extra work approved on paper, and a handover file shared with the homeowner',
+        approvals.extras === 'paper' && approvals.shares === 1,
+      ],
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['two appliances in service, one with an unknown leak check', maintained === 2],
       [
