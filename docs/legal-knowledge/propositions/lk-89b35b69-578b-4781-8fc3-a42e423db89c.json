@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-89b35b69-578b-4781-8fc3-a42e423db89c",
   "kind": "deadline",
   "title": "PC 124 posting sheet (FR): 40-hour average week respected over 12 months, by default 1 April to 31 March",
@@ -45,6 +45,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "période est fixée du 1er avril au 31 mars de l'année suivante."
+    },
+    {
+      "id": "e5",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "sourceSha256": "34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1",
+      "passageId": "p-dc271dbe78fc3d3e64dac854",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La présente convention collective de travail entre en vigueur le 1 er janvier 2006."
+    },
+    {
+      "id": "e6",
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae",
+      "passageId": "p-ac96c6fd42bc4b2bc5562810",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van 40 uur moet worden nageleefd over een travail de 40 heures doit être respectée sur une"
     }
   ],
   "actor": {
@@ -76,16 +96,7 @@
     "Written for foreign employers posting workers to Belgium; the same agreements bind Belgian PC 124 employers only within their scope and once binding. Flie computes no pay.",
     "No executable rule; empty collections do not imply absence of further conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "08407c58d2ba9b725e676318c431404be4dcf8b9bd7a9b7d9209453a76252de7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the claims match the quoted passages of the FPS Employment posting sheet for PC 124, which is official guidance and not law."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -93,5 +104,18 @@
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-pc-124-posting-sheet-propositions-citing-only-the-en-or-only-the-fr-version"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2006-01-01",
+      "evidenceIds": ["e5", "e6"],
+      "note": "Start set by art. 58 of the working-time agreement of 22 December 2005 (78810), which holds this rule in art. 48. The amending agreements of 8 October 2009 and 26 June 2023 in the archive change arts. 53bis and 54, not art. 48. Under art. 57, accessions approved under the earlier agreement of 5 July 2001 could run under the old rules until 31 December 2007 at the latest."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

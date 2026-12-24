@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e50847e7-af5c-4a78-a322-36c3079f3d7c",
   "kind": "financial",
   "title": "PC 124 travel-cost scale B (other means of transport) from 1 February 2026: weekly travel-cost refund by actual total daily distance",
@@ -182,18 +182,19 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "350,00 154,0000"
+    },
+    {
+      "id": "e16",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-85a59317d3973ab6969be3e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij elke wijziging van de tarieven van het spoorwegvervoer wordt het bedrag van de terugbetaling van de reiskosten vermeld in de barema's A en B aangepast."
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "37ad21bbd095a07f2e1dacf854023eeba0624e83ebb5423ded956ff34b8e9561",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the amounts match the PC 124 travel-cost table valid from 1 February 2026; the table is a union copy, not the binding instrument, and later indexation is not covered."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -201,5 +202,18 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-02-01",
+      "evidenceIds": ["e1", "e16"],
+      "note": "The scale itself states that it is valid from 1 February 2026. The archived copy is published by a signatory union, not the deposited document; the PC 124 travel agreement of 30 September 2019 (art. 4) has the scales adapted at each change of the rail fares. Earlier scales applied other amounts before this date."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "The scale shows no end date, but a new scale follows each change of the rail fares (art. 4 of the travel agreement of 30 September 2019); whether a later scale exists was not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }
