@@ -168,3 +168,4 @@ Each entry has its own page. The links below keep older links to this page worki
 **Alternatives considered** — Two full reviews for every dated record; leaving the dates out.
 
 **Owning detail** — [ADR 0058](adr/0058-legal-review-factory.md#amendment--one-review-when-only-a-start-date-is-added-23-december-2026).
+- <a id="d-f140303d-50e2-48de-9706-6d4f4d025302"></a>[The two safety-plan papers with a quotation](decisions/d-f140303d-50e2-48de-9706-6d4f4d025302.md)

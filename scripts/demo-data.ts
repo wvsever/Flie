@@ -2751,6 +2751,64 @@ async function quotation(): Promise<{
 }
 
 /**
+ * A quotation for the flats' roof that answers the customer's safety and health plan (BC59,
+ * ADR 0120): an invented reference, two of its three lines marked as prevention measures, and how
+ * the company takes the plan into account. Sent for review, so both papers can be printed.
+ */
+async function safetyPlanQuotation(taxCodeId: string): Promise<{
+  readonly prevention: number;
+  readonly state: string;
+}> {
+  const id = randomUUID();
+  const revisionId = randomUUID();
+  await api('admin', 'POST', '/quotations', {
+    id,
+    revisionId,
+    projectId: projectIds.flats,
+    title: text.quotation.planTitle,
+  });
+  const line = (
+    description: string,
+    quantityThousandths: number,
+    unit: string,
+    unitPriceCents: number,
+    unitCostCents: number,
+    prevention: boolean,
+  ): Record<string, unknown> => ({
+    id: randomUUID(),
+    kind: 'other',
+    description,
+    quantityThousandths,
+    unit,
+    unitPriceCents,
+    unitCostCents,
+    taxCodeId,
+    prevention,
+  });
+  await api('admin', 'PUT', `/quotation-revisions/${revisionId}`, {
+    version: 1,
+    safetyPlan: {
+      requested: true,
+      reference: 'VGP-DEMO-3',
+      parts: text.quotation.planParts,
+      approach: text.quotation.planApproach,
+    },
+    lines: [
+      line(text.quotation.scaffold, 1_000, 'lump-sum', 420_000, 335_000, true),
+      line(text.quotation.edgeProtection, 6_000, 'piece', 31_250, 24_000, true),
+      line(text.quotation.roofing, 310_000, 'square-metre', 5_840, 4_100, false),
+    ],
+  });
+  const sent = await api<{ state: string; lines: { prevention: boolean }[] }>(
+    'admin',
+    'PUT',
+    `/quotation-revisions/${revisionId}/state`,
+    { version: 2, state: 'in-review' },
+  );
+  return { prevention: sent.lines.filter((each) => each.prevention).length, state: sent.state };
+}
+
+/**
  * A lending note (BC26, ADR 0047 amendment of 6 December 2026): the office recorded that one of
  * the Leuven crew is lent to the school's main contractor, by an invented company number, with
  * an invented permission reference, for this week and the next. The Plan page reads the question
@@ -4844,6 +4902,7 @@ async function main(): Promise<void> {
     const lending = await lendingChain();
     const lent = await lendingNote();
     const quoted = await quotation();
+    const planned = await safetyPlanQuotation(quoted.codes.standard);
     const withholding = await withholdingChecks();
     const paid = await counterpartyPayments();
     const received = await supplierInvoices();
@@ -5171,6 +5230,10 @@ async function main(): Promise<void> {
       [
         "that quotation's contract checks, with the company's ten-year insurance",
         quoted.checks === 1,
+      ],
+      [
+        "a quotation for the flats' roof that answers the safety plan, with two measures marked",
+        planned.prevention === 2 && planned.state === 'in-review',
       ],
       [
         'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',

@@ -1067,6 +1067,50 @@ export const pagesEn = {
   'quotes.error.open': 'Another version is still open. Finish it first.',
   'quotes.error.noLines': 'Save at least one line before sending.',
   'quotes.error.invalid': 'A field is not valid. Check the lines and try again.',
+  'quotes.plan.title': "The customer's safety and health plan",
+  'quotes.plan.requested': 'The request contains a safety and health plan',
+  'quotes.plan.advice':
+    'With such a plan, a bidder adds two papers to the quotation: how the plan is taken into account, and a separate price for its prevention measures. A public buyer asks for them only where the safety coordinator shows they are needed. Check whether the documents make these papers compulsory. Flie does not judge whether the plan is met.',
+  'quotes.plan.source':
+    'Source: royal decree of 25 January 2001, art. 30 (AI reading, not checked by a specialist). Smaller sites with a written agreement instead of a plan fall outside it.',
+  'quotes.plan.reference': 'Plan reference',
+  'quotes.plan.parts': 'Papers or parts the request asks for (optional)',
+  'quotes.plan.asked': 'The request asks for: {parts}',
+  'quotes.plan.approach': 'How we take the plan into account',
+  'quotes.plan.approachHint':
+    "The measures you mark on the lines and the coordinator's company are printed with this text. Do not type names of people.",
+  'quotes.plan.addHeadings': 'Add headings',
+  'quotes.plan.headings':
+    'Order of the work:\n\nMeasures per risk:\n\nAccess to the site:\n\nCoordination with others:\n\nCommunication:',
+  'quotes.plan.copyFrom': 'Copy a text from another quotation',
+  'quotes.plan.chooseText': 'Choose a quotation',
+  'quotes.plan.copy': 'Add this text',
+  'quotes.plan.showTexts': 'Show earlier texts',
+  'quotes.plan.noTexts': 'No other quotation has such a text yet.',
+  'quotes.plan.tooLong':
+    'Together the texts are longer than 4,000 characters. Shorten yours first.',
+  'quotes.plan.prevention': 'Prevention measure of the safety plan',
+  'quotes.plan.tag': 'prevention',
+  'quotes.plan.total': 'Prevention measures: {amount} before tax, included in the total',
+  'quotes.plan.noLines':
+    'No line is marked as a prevention measure, so the separate price is missing.',
+  'quotes.plan.noApproach':
+    'Approach not written: the paper on how you take the plan into account is missing.',
+  'quotes.plan.noReference': "The plan's reference is not recorded.",
+  'quotes.plan.canSend': 'You can send the quotation anyway.',
+  'quotes.plan.priceTitle': 'Separate price for the prevention measures',
+  'quotes.plan.included':
+    'These amounts are included in the price of the quotation. They are not added to it.',
+  'quotes.plan.priceTotal': 'Total of the prevention measures before tax',
+  'quotes.plan.approachTitle': 'How we take the safety and health plan into account',
+  'quotes.plan.quotation': 'Quotation',
+  'quotes.plan.project': 'Project',
+  'quotes.plan.notRecorded': 'not recorded',
+  'quotes.plan.measures': 'Prevention measures in our quotation',
+  'quotes.plan.coordinator': "Safety coordinator's company",
+  'quotes.plan.coordinatorFailed':
+    "The coordinator's company could not be read from the sites. Reload the page before printing.",
+  'quotes.plan.print': 'Print both papers',
   'contract.title': 'Private customer: contract checks',
   'contract.intro':
     'For a contract with a private customer. Advice from the law texts named below, not checked by a lawyer. Nothing here stops the quotation or an invoice.',

@@ -9293,6 +9293,7 @@ paths:
         Replaces every line. The server copies each line's tax code label and rate and recomputes each amount and the
         totals; amounts or tax fields sent by the browser are ignored. A line id that belongs to another version is
         409 mutation-reused, a version no longer a draft 409 not-a-draft, a stale version 409 stale-version.
+        `safetyPlan` and a line's `prevention` may be left out, which keeps what is stored (BC59, ADR 0120).
       requestBody:
         required: true
         content:
@@ -9303,6 +9304,7 @@ paths:
               properties:
                 version: { type: integer }
                 title: { type: string, minLength: 1, maxLength: 120 }
+                safetyPlan: { $ref: '#/components/schemas/QuotationSafetyPlan' }
                 lines:
                   type: array
                   maxItems: 200
@@ -15190,13 +15192,38 @@ components:
         decidedAt: { type: [string, 'null'], format: date-time }
         decidedBy: { type: [string, 'null'], format: uuid }
         totals: { $ref: '#/components/schemas/QuotationStoredTotals' }
+    QuotationSafetyPlan:
+      type: object
+      description: >-
+        The customer's safety and health plan as the office typed it (BC59, ADR 0120). With requested false the rest
+        is kept and not shown.
+      properties:
+        requested: { type: boolean }
+        reference: { type: [string, 'null'], maxLength: 60 }
+        parts:
+          {
+            type: [string, 'null'],
+            maxLength: 300,
+            description: Which papers or parts the request asks for.,
+          }
+        approach: { type: [string, 'null'], maxLength: 4000 }
     QuotationSummary:
+      description: >-
+        Its versions carry safetyPlanWritten, whether an approach to the safety plan is written, and never the text.
       allOf:
         - $ref: '#/components/schemas/Quotation'
         - type: object
           required: [revisions, budgetRevisionId]
           properties:
-            revisions: { type: array, items: { $ref: '#/components/schemas/QuotationRevision' } }
+            revisions:
+              type: array
+              items:
+                allOf:
+                  - $ref: '#/components/schemas/QuotationRevision'
+                  - type: object
+                    required: [safetyPlanWritten]
+                    properties:
+                      safetyPlanWritten: { type: boolean }
             budgetRevisionId: { type: [string, 'null'], format: uuid }
     QuotationAnswer:
       type: object
@@ -15234,6 +15261,11 @@ components:
         unitPriceCents: { type: integer, minimum: 0, maximum: 1000000000 }
         unitCostCents: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
         taxCodeId: { type: string, format: uuid }
+        prevention:
+          {
+            type: boolean,
+            description: A prevention measure of the customer's safety and health plan.,
+          }
     QuotationLine:
       description: >-
         One line of one version; B3 links invoice lines to an accepted version's lines by id. netCents is quantity ×
@@ -15241,7 +15273,8 @@ components:
       allOf:
         - $ref: '#/components/schemas/QuotationLineInput'
         - type: object
-          required: [revisionId, position, sourceLineId, taxLabel, taxRateBasisPoints, netCents]
+          required:
+            [revisionId, position, sourceLineId, taxLabel, taxRateBasisPoints, netCents, prevention]
           properties:
             revisionId: { type: string, format: uuid }
             position: { type: integer, minimum: 1, maximum: 200 }
@@ -15273,9 +15306,10 @@ components:
       allOf:
         - $ref: '#/components/schemas/QuotationRevision'
         - type: object
-          required: [lines, computed]
+          required: [lines, safetyPlan, computed]
           properties:
             lines: { type: array, items: { $ref: '#/components/schemas/QuotationLine' } }
+            safetyPlan: { $ref: '#/components/schemas/QuotationSafetyPlan' }
             computed: { $ref: '#/components/schemas/QuotationTotals' }
     QuotationRevisionAnswer:
       type: object

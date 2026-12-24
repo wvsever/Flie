@@ -1097,6 +1097,50 @@ export const pagesFr: PageMessages = {
   'quotes.error.open': 'Une autre version est encore ouverte. Terminez-la d’abord.',
   'quotes.error.noLines': 'Enregistrez au moins une ligne avant d’envoyer.',
   'quotes.error.invalid': 'Un champ n’est pas valide. Vérifiez les lignes et réessayez.',
+  'quotes.plan.title': 'Le plan de sécurité et de santé du client',
+  'quotes.plan.requested': 'La demande de prix contient un plan de sécurité et de santé',
+  'quotes.plan.advice':
+    'Avec un tel plan, le soumissionnaire joint deux documents au devis : la manière dont il tient compte du plan, et un prix séparé pour les mesures de prévention. Un acheteur public ne les demande que là où le coordinateur de sécurité en démontre la nécessité. Vérifiez si les documents rendent ces pièces obligatoires. Flie ne juge pas si le plan est respecté.',
+  'quotes.plan.source':
+    'Source : arrêté royal du 25 janvier 2001, art. 30 (lecture par IA, non vérifiée par un spécialiste). Les petits chantiers avec un accord écrit au lieu d’un plan n’y sont pas soumis.',
+  'quotes.plan.reference': 'Référence du plan',
+  'quotes.plan.parts': 'Pièces ou parties demandées (facultatif)',
+  'quotes.plan.asked': 'Demandé : {parts}',
+  'quotes.plan.approach': 'Comment nous tenons compte du plan',
+  'quotes.plan.approachHint':
+    'Les mesures que vous marquez sur les lignes et l’entreprise du coordinateur sont imprimées avec ce texte. N’écrivez pas de noms de personnes.',
+  'quotes.plan.addHeadings': 'Ajouter des intertitres',
+  'quotes.plan.headings':
+    'Ordre des travaux :\n\nMesures par risque :\n\nAccès au chantier :\n\nCoordination avec les autres :\n\nCommunication :',
+  'quotes.plan.copyFrom': 'Reprendre un texte d’un autre devis',
+  'quotes.plan.chooseText': 'Choisissez un devis',
+  'quotes.plan.copy': 'Ajouter ce texte',
+  'quotes.plan.showTexts': 'Afficher les textes antérieurs',
+  'quotes.plan.noTexts': 'Aucun autre devis n’a encore un tel texte.',
+  'quotes.plan.tooLong':
+    'Ensemble, les textes dépassent 4 000 caractères. Raccourcissez d’abord le vôtre.',
+  'quotes.plan.prevention': 'Mesure de prévention du plan de sécurité',
+  'quotes.plan.tag': 'prévention',
+  'quotes.plan.total': 'Mesures de prévention : {amount} hors TVA, comprises dans le total',
+  'quotes.plan.noLines':
+    'Aucune ligne n’est marquée comme mesure de prévention : le prix séparé manque.',
+  'quotes.plan.noApproach':
+    'Approche non rédigée : la pièce expliquant comment vous tenez compte du plan manque.',
+  'quotes.plan.noReference': 'La référence du plan n’est pas notée.',
+  'quotes.plan.canSend': 'Vous pouvez tout de même envoyer le devis.',
+  'quotes.plan.priceTitle': 'Calcul de prix séparé des mesures de prévention',
+  'quotes.plan.included':
+    'Ces montants sont compris dans le prix du devis. Ils ne s’y ajoutent pas.',
+  'quotes.plan.priceTotal': 'Total des mesures de prévention hors TVA',
+  'quotes.plan.approachTitle': 'Comment nous tenons compte du plan de sécurité et de santé',
+  'quotes.plan.quotation': 'Devis',
+  'quotes.plan.project': 'Projet',
+  'quotes.plan.notRecorded': 'non noté',
+  'quotes.plan.measures': 'Mesures de prévention dans notre devis',
+  'quotes.plan.coordinator': 'Entreprise du coordinateur de sécurité',
+  'quotes.plan.coordinatorFailed':
+    'L’entreprise du coordinateur n’a pas pu être lue. Rechargez la page avant d’imprimer.',
+  'quotes.plan.print': 'Imprimer les deux pièces',
   'contract.title': 'Client particulier : contrôle du contrat',
   'contract.intro':
     'Pour un contrat avec un client particulier. Conseils tirés des textes de loi cités ci-dessous, non vérifiés par un juriste. Rien ici ne bloque le devis ni une facture.',

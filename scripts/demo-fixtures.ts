@@ -416,6 +416,13 @@ export interface DemoText {
     readonly extraWall: string;
     /** The company's invented ten-year liability insurer (BC24, ADR 0087). */
     readonly insurer: string;
+    /** A quotation that answers a safety and health plan (BC59, ADR 0120). */
+    readonly planTitle: string;
+    readonly planParts: string;
+    readonly planApproach: string;
+    readonly scaffold: string;
+    readonly edgeProtection: string;
+    readonly roofing: string;
   };
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
@@ -675,6 +682,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       skip: 'Container puin, forfait (demo)',
       extraWall: 'Extra wand betegelen (demo)',
       insurer: 'Verzekeraar Voorbeeld (demo)',
+      planTitle: 'Dakwerken, val van 9 m (demo)',
+      planParts: 'Aanpak en afzonderlijke prijs voor de randbeveiliging',
+      planApproach:
+        'Volgorde van de werken:\nEerst de steiger en de randbeveiliging, dan pas het dak.\n\nToegang tot de werf:\nLeveringen alleen via de noordpoort.',
+      scaffold: 'Gevelsteiger plaatsen en weghalen (demo)',
+      edgeProtection: 'Randbeveiliging dak, per week (demo)',
+      roofing: 'Dakdichting plaatsen (demo)',
     },
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
@@ -928,6 +942,13 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       skip: 'Conteneur gravats, forfait (démo)',
       extraWall: 'Carreler un mur supplémentaire (démo)',
       insurer: 'Assureur Exemple (démo)',
+      planTitle: 'Travaux de toiture, chute de 9 m (démo)',
+      planParts: 'Approche et prix séparé pour les garde-corps',
+      planApproach:
+        'Ordre des travaux :\nD’abord l’échafaudage et les garde-corps, ensuite la toiture.\n\nAccès au chantier :\nLivraisons uniquement par la porte nord.',
+      scaffold: 'Montage et démontage de l’échafaudage (démo)',
+      edgeProtection: 'Garde-corps de toiture, par semaine (démo)',
+      roofing: 'Pose de l’étanchéité (démo)',
     },
     receipts: {
       parking: 'Parking près du chantier (démo)',

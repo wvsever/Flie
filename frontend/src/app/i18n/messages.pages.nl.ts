@@ -1079,6 +1079,49 @@ export const pagesNl: PageMessages = {
   'quotes.error.open': 'Een andere versie is nog open. Werk die eerst af.',
   'quotes.error.noLines': 'Bewaar minstens één lijn voor u verstuurt.',
   'quotes.error.invalid': 'Een veld is niet geldig. Controleer de lijnen en probeer opnieuw.',
+  'quotes.plan.title': 'Het veiligheids- en gezondheidsplan van de klant',
+  'quotes.plan.requested': 'De prijsvraag bevat een veiligheids- en gezondheidsplan',
+  'quotes.plan.advice':
+    'Bij zo’n plan voegt een inschrijver twee documenten bij de offerte: hoe er met het plan rekening wordt gehouden, en een afzonderlijke prijs voor de preventiemaatregelen. Een openbare opdrachtgever vraagt ze alleen waar de veiligheidscoördinator aantoont dat ze nodig zijn. Kijk na of de documenten deze stukken verplicht maken. Flie beoordeelt niet of aan het plan is voldaan.',
+  'quotes.plan.source':
+    'Bron: koninklijk besluit van 25 januari 2001, art. 30 (lezing door AI, niet nagekeken door een specialist). Kleinere werven met een schriftelijke overeenkomst in plaats van een plan vallen erbuiten.',
+  'quotes.plan.reference': 'Referentie van het plan',
+  'quotes.plan.parts': 'Stukken of onderdelen die gevraagd worden (niet verplicht)',
+  'quotes.plan.asked': 'Gevraagd: {parts}',
+  'quotes.plan.approach': 'Hoe wij met het plan rekening houden',
+  'quotes.plan.approachHint':
+    'De maatregelen die u op de lijnen aanduidt en het bedrijf van de coördinator worden bij deze tekst afgedrukt. Typ geen namen van personen.',
+  'quotes.plan.addHeadings': 'Tussentitels toevoegen',
+  'quotes.plan.headings':
+    'Volgorde van de werken:\n\nMaatregelen per risico:\n\nToegang tot de werf:\n\nCoördinatie met anderen:\n\nCommunicatie:',
+  'quotes.plan.copyFrom': 'Een tekst overnemen uit een andere offerte',
+  'quotes.plan.chooseText': 'Kies een offerte',
+  'quotes.plan.copy': 'Deze tekst toevoegen',
+  'quotes.plan.showTexts': 'Eerdere teksten tonen',
+  'quotes.plan.noTexts': 'Nog geen andere offerte heeft zo’n tekst.',
+  'quotes.plan.tooLong': 'Samen zijn de teksten langer dan 4.000 tekens. Kort eerst uw tekst in.',
+  'quotes.plan.prevention': 'Preventiemaatregel uit het veiligheidsplan',
+  'quotes.plan.tag': 'preventie',
+  'quotes.plan.total': 'Preventiemaatregelen: {amount} exclusief btw, begrepen in het totaal',
+  'quotes.plan.noLines':
+    'Geen enkele lijn is als preventiemaatregel aangeduid, dus de afzonderlijke prijs ontbreekt.',
+  'quotes.plan.noApproach':
+    'Aanpak niet geschreven: het stuk over hoe u met het plan rekening houdt, ontbreekt.',
+  'quotes.plan.noReference': 'De referentie van het plan is niet genoteerd.',
+  'quotes.plan.canSend': 'U kunt de offerte toch versturen.',
+  'quotes.plan.priceTitle': 'Afzonderlijke prijsberekening van de preventiemaatregelen',
+  'quotes.plan.included':
+    'Deze bedragen zijn begrepen in de prijs van de offerte. Ze komen er niet bovenop.',
+  'quotes.plan.priceTotal': 'Totaal van de preventiemaatregelen exclusief btw',
+  'quotes.plan.approachTitle': 'Hoe wij rekening houden met het veiligheids- en gezondheidsplan',
+  'quotes.plan.quotation': 'Offerte',
+  'quotes.plan.project': 'Project',
+  'quotes.plan.notRecorded': 'niet genoteerd',
+  'quotes.plan.measures': 'Preventiemaatregelen in onze offerte',
+  'quotes.plan.coordinator': 'Bedrijf van de veiligheidscoördinator',
+  'quotes.plan.coordinatorFailed':
+    'Het bedrijf van de coördinator kon niet van de werven gelezen worden. Laad de pagina opnieuw voor u afdrukt.',
+  'quotes.plan.print': 'Beide stukken afdrukken',
   'contract.title': 'Particuliere klant: contractcontrole',
   'contract.intro':
     'Voor een contract met een particuliere klant. Advies op basis van de wetteksten hieronder, niet nagekeken door een jurist. Niets hier houdt de offerte of een factuur tegen.',
