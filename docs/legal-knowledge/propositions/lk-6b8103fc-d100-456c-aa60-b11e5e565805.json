@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6b8103fc-d100-456c-aa60-b11e5e565805",
   "kind": "prohibition",
   "title": "An electronic timestamp may not be denied legal effect or admissibility as evidence solely because it is electronic or not qualified; a qualified electronic timestamp enjoys a presumption of the accuracy of the date and time and of the integrity of the linked data (Regulation (EU) No 910/2014 art. 41)",
@@ -48,6 +48,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Een gekwalificeerd elektronisch tijdstempel, afgegeven in een lidstaat, wordt in alle lidstaten als een gekwalificeerd elektronisch tijdstempel erkend."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eidas-regulation-910-2014",
+      "sourceSha256": "72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0",
+      "passageId": "p-8353de584807cecbcddc9e77",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze verordening is van toepassing vanaf 1 juli 2016, met uitzondering van onderstaande:"
     }
   ],
   "actor": {
@@ -81,14 +91,18 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d",
-    "propositionSha256": "14b4f1c61ac001362f81e82a230bf331d5c38a10116f3641be9e084e44032a14",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: eIDAS art. 41 read in the 2014 text and the consolidation of 20 May 2024; the non-denial rule and the presumption for qualified timestamps match. It applies to a company relying on the times Flie records, which are non-qualified timestamps."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2016-07-01",
+      "evidenceIds": ["e5"],
+      "note": "Art. 52(2) of Regulation (EU) No 910/2014: the regulation applies from 1 July 2016, and the exceptions listed there do not cover this article. The quoted rule reads the same in the consolidated text of 20 May 2024. Regulation (EU) 2024/1183 later removed or moved the separate paragraph on recognition in other Member States; the rule recorded here did not change."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
