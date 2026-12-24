@@ -1,0 +1,697 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T02:03:06Z",
+  "executorCommit": "49798424a1aa204282dcdd1d9c8981b8bbe9c791",
+  "requestCommit": "015d0aa71db323e1fe02a0e224b0650d93749307",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5819773285,
+   "processPeakRssBytes": 731078656,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5819773135,
+   "waitedChildCpuNanoseconds": 1533542000,
+   "waitedChildPeakRssBytes": 731078656
+  },
+  "runAttempt": "1",
+  "runId": "51487753436",
+  "startedAt": "2026-12-24T02:02:59Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-1d2f70e3-e81e-4570-aee3-14d9ae33bbbb",
+ "requestSha256": "16741fc0c48a4caea0d9d545ce2b345c2cca446406c1a5089f4ad45961096a46",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "b2b0478a533731b3a3e611891d1f683aa9b48c372af1535e466dc6cd55d9db3c",
+   "digestVersion": "2",
+   "executorCommit": "49798424a1aa204282dcdd1d9c8981b8bbe9c791",
+   "mainCommit": "49798424a1aa204282dcdd1d9c8981b8bbe9c791",
+   "propositionDigests": {
+    "lk-79b1bf21-9cd3-4b0c-aeef-7c8617f7f6b8": "9043f50496109795527e55252df75134a9f6899a32a2203873cd79d3dd6aba9c",
+    "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32": "99c10de5f145711702a8069da3e31a81a0092a7acaa61bd9ec8ebcec791f1958",
+    "lk-88e51222-7368-47d5-a509-bd63ffcefe8b": "a0e53bd2cba244f1dfb44139ed25be6c63c432433218f0874f8037e8557a943c",
+    "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300": "fe17d10d934a2d3589e3d55dc915daee586de14294a475e3d64f078b61bb06df",
+    "lk-cf434c02-6499-45eb-a250-046101bf72c4": "f1e222788a840ccefc9bb343e43eb6ddacfebf5948ff3a698d3ae72ac218ce98",
+    "lk-d4dcefa8-7422-41fd-a975-52dd9dc8dba4": "a02fb43adb0896d78040665534b956ed6af02f898ef89bd188a6a78dfd217de6",
+    "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa": "44451a3fcd2b589593f32161160c2a6fd47423dc4c99fa151d9b4c7ab736551f",
+    "lk-dec57884-3c9f-4f5f-bf25-5470d0cff9fd": "3e60a8791b041a84b8453f2449ea81d2c54abbbde64fde9f46ab3a9ea806c565",
+    "lk-e94d35d1-4855-4613-814b-cecb678e494b": "be0204b97289a687aac211d6fafe620fbd43ba353490495ab7427b4676c8bb4a",
+    "lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded": "a8e4eb2075b24f37454225ed1aec40e53053a66e0bc152f5deab24d55fbb161e",
+    "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b": "0087d94be30a06979caa7ad7d5492dbdea2524ecb906a7fd97b5aaea76fbb8af"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "b14b065fd3bee34bd6a0fc5b6a98eda1bcf4d631338224d06162b679f98331c2",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "0a005a5d43a063db06999c26422fd59e033a70cad602266f2f2a60e0ef50832e"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 451198054bfc; main is 49798424a1aa",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "d9cf6bf5e808ef4f2ec2682398b3c9c300cd6e120b2aa2904e1fbffca32cb761",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d9cf6bf5e808; this record has 99c10de5f145",
+      "propositionId": "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "99c10de5f145711702a8069da3e31a81a0092a7acaa61bd9ec8ebcec791f1958",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5d800fe704f720602f9ff44a",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1f81ca26f26bda523c36c6ce",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1f81ca26f26bda523c36c6ce",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-1f81ca26f26bda523c36c6ce",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-5559f915ee645ed02f63b79c",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32",
+    "valid": true
+   },
+   {
+    "currentDigest": "a78de51bd79f9f68ae732956c0663bd6f12fa2f2f0b80b750ae0eb32e460a87d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a78de51bd79f; this record has fe17d10d934a",
+      "propositionId": "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fe17d10d934a2d3589e3d55dc915daee586de14294a475e3d64f078b61bb06df",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-54591f88ea5c27f95dc9aee6",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-54591f88ea5c27f95dc9aee6",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ab607145f308f01766a85681",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ab607145f308f01766a85681",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-4b39e28126627cbeb5b30fe7",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b2ea597fe431a8a735bf41af",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3545b53a685f09a3a77e9b16",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+    "valid": true
+   },
+   {
+    "currentDigest": "e9bb5785d93525ef708ec430be4b89a6dc2775bee3969d14fb39f0ec92686bae",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest e9bb5785d935; this record has f1e222788a84",
+      "propositionId": "lk-cf434c02-6499-45eb-a250-046101bf72c4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f1e222788a840ccefc9bb343e43eb6ddacfebf5948ff3a698d3ae72ac218ce98",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cf434c02-6499-45eb-a250-046101bf72c4",
+    "valid": true
+   },
+   {
+    "currentDigest": "9eee2bd741bac05c0dcedd6fc036f6d95afdf98e8c3b001fedd095e618761f8f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9eee2bd741ba; this record has a02fb43adb08",
+      "propositionId": "lk-d4dcefa8-7422-41fd-a975-52dd9dc8dba4",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a02fb43adb0896d78040665534b956ed6af02f898ef89bd188a6a78dfd217de6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9ccb05175debab7a4e21ac1b",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9ccb05175debab7a4e21ac1b",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9ccb05175debab7a4e21ac1b",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bf1e836742e6b8e9d9425bc1",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-858044432f0a2192f1583ca4",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-29abf55df057efdf82a02a94",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d4dcefa8-7422-41fd-a975-52dd9dc8dba4",
+    "valid": true
+   },
+   {
+    "currentDigest": "a4d939f81f0c8f32251d8e42f4c344cdbf8c147f70a456c71057801d086bceac",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a4d939f81f0c; this record has 44451a3fcd2b",
+      "propositionId": "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "44451a3fcd2b589593f32161160c2a6fd47423dc4c99fa151d9b4c7ab736551f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2cec99e5b92639e48b193f36",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2cec99e5b92639e48b193f36",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ff20c5ac6ad70f6daebdb5d8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3545b53a685f09a3a77e9b16",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ddd137ce-f389-458b-ab45-b6dae11e9bfa",
+    "valid": true
+   },
+   {
+    "currentDigest": "0ab6583874bb5872229775ccded58bab7a5e0b4c305401250ea37f935c305308",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0ab6583874bb; this record has 3e60a8791b04",
+      "propositionId": "lk-dec57884-3c9f-4f5f-bf25-5470d0cff9fd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3e60a8791b041a84b8453f2449ea81d2c54abbbde64fde9f46ab3a9ea806c565",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-824536317db737657474fcad",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dec57884-3c9f-4f5f-bf25-5470d0cff9fd",
+    "valid": true
+   },
+   {
+    "currentDigest": "12e30d90e9f7afbda2962506be869e876da23e2a716766b87e4e63dec822a7d2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 12e30d90e9f7; this record has be0204b97289",
+      "propositionId": "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "be0204b97289a687aac211d6fafe620fbd43ba353490495ab7427b4676c8bb4a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-824536317db737657474fcad",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-824536317db737657474fcad",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-824536317db737657474fcad",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-824536317db737657474fcad",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e0c237156d1c4842af08d0c8",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3545b53a685f09a3a77e9b16",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e94d35d1-4855-4613-814b-cecb678e494b",
+    "valid": true
+   },
+   {
+    "currentDigest": "a2a07ef703cc9b54d13bb3d100b7b4c8cdfbe2a6eaaed00ecfb582a0aac8734f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a2a07ef703cc; this record has a8e4eb2075b2",
+      "propositionId": "lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a8e4eb2075b24f37454225ed1aec40e53053a66e0bc152f5deab24d55fbb161e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4b39e28126627cbeb5b30fe7",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4b39e28126627cbeb5b30fe7",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b51de4c08855bebdeffe11ad",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b51de4c08855bebdeffe11ad",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b51de4c08855bebdeffe11ad",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-63bd9d1523fbc46c063470d3",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-66de411bd26843e83d2078b4",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f1e1ecf9-da63-415c-a7d6-6ce9dcb04ded",
+    "valid": true
+   },
+   {
+    "currentDigest": "9ad9304f4440d6ad15955c20cf62b45c95b03c0cf164fe001f50d7928cfd09b3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 9ad9304f4440; this record has 0087d94be30a",
+      "propositionId": "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "0087d94be30a06979caa7ad7d5492dbdea2524ecb906a7fd97b5aaea76fbb8af",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3545b53a685f09a3a77e9b16",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ff6b0fe2-5536-42bb-829e-e66b9778228b",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9043f50496109795527e55252df75134a9f6899a32a2203873cd79d3dd6aba9c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5d800fe704f720602f9ff44a",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1f81ca26f26bda523c36c6ce",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1f81ca26f26bda523c36c6ce",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-1f81ca26f26bda523c36c6ce",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-79b1bf21-9cd3-4b0c-aeef-7c8617f7f6b8",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a0e53bd2cba244f1dfb44139ed25be6c63c432433218f0874f8037e8557a943c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b774b981fd1356c7cd9919fe",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5559f915ee645ed02f63b79c",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-baf1bb067ede9ae91a286b66",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-baf1bb067ede9ae91a286b66",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-85751883cfbf07f6cb100a2b",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-88e51222-7368-47d5-a509-bd63ffcefe8b",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 9
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 10,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 11,
+   "valid": 11
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
