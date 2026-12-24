@@ -11,14 +11,9 @@ import {
   reconcileSubmission,
   submitOfficialAttendance,
 } from '../../src/application/official-attendance';
-import {
-  CIAO_BASE_URL,
-  CIAO_SCOPE,
-  CIAO_TOKEN_ENDPOINT,
-  readCreation,
-} from '../../src/integrations/ciao/ciao-contract';
+import { CIAO_BASE_URL, CIAO_SCOPE, readCreation } from '../../src/integrations/ciao/ciao-contract';
 import { CiaoProvider } from '../../src/integrations/ciao/ciao-provider';
-import { CiaoTokens } from '../../src/integrations/ciao/ciao-tokens';
+import { RSZ_TOKEN_ENDPOINT, RszTokens } from '../../src/integrations/rsz/rsz-tokens';
 import { D1SiteStore } from '../../src/worker/adapters/d1-site-store';
 import { D1SubmissionStore } from '../../src/worker/adapters/d1-submission-store';
 import { ciaoAdapter, officialProviders } from '../../src/worker/official-providers';
@@ -90,7 +85,7 @@ class FakeFetch {
   readonly fetch: typeof fetch = (input, init) => {
     const url = input instanceof Request ? input.url : String(input);
     this.calls.push({ url, init });
-    const answer = url.startsWith(CIAO_TOKEN_ENDPOINT)
+    const answer = url.startsWith(RSZ_TOKEN_ENDPOINT)
       ? this.tokenAnswer
       : url.includes('/registerInBulk')
         ? (this.registration.shift() ?? { status: 201, body: created })
@@ -156,8 +151,8 @@ const contexts = (
 });
 
 function adapter(fake: FakeFetch, context: OfficialRegistrationContext | null = CONTEXT) {
-  const tokens = new CiaoTokens(
-    { clientId: CLIENT_ID, privateKeyPem: pem, algorithm: 'RS256' },
+  const tokens = new RszTokens(
+    { clientId: CLIENT_ID, privateKeyPem: pem, algorithm: 'RS256', scope: CIAO_SCOPE },
     fake.fetch,
   );
   return new CiaoProvider({
@@ -181,7 +176,7 @@ describe('the token request', () => {
   it('uses client credentials with an RS256 assertion whose audience is the token endpoint', async () => {
     await adapter(fake).register(submission());
     const [call] = fake.only('/oauth/v5/token');
-    expect(call?.url).toBe(CIAO_TOKEN_ENDPOINT);
+    expect(call?.url).toBe(RSZ_TOKEN_ENDPOINT);
     const form = new URLSearchParams(call?.init?.body as string);
     expect(form.get('grant_type')).toBe('client_credentials');
     expect(form.get('client_assertion_type')).toBe(
@@ -192,7 +187,7 @@ describe('the token request', () => {
     const { payload, protectedHeader } = await jwtVerify(
       form.get('client_assertion') ?? '',
       await importSPKI(publicPem, 'RS256'),
-      { audience: CIAO_TOKEN_ENDPOINT, issuer: CLIENT_ID, subject: CLIENT_ID },
+      { audience: RSZ_TOKEN_ENDPOINT, issuer: CLIENT_ID, subject: CLIENT_ID },
     );
     expect(protectedHeader.alg).toBe('RS256');
     expect(typeof payload.jti).toBe('string');
@@ -201,8 +196,8 @@ describe('the token request', () => {
 
   it('is reused while more than a minute is left, and renewed after', async () => {
     let now = Date.now();
-    const tokens = new CiaoTokens(
-      { clientId: CLIENT_ID, privateKeyPem: pem, algorithm: 'RS256' },
+    const tokens = new RszTokens(
+      { clientId: CLIENT_ID, privateKeyPem: pem, algorithm: 'RS256', scope: CIAO_SCOPE },
       fake.fetch,
       () => now,
     );

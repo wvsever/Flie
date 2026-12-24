@@ -66,6 +66,75 @@ test('a supervisor plans economic days for a worker of their site and never gets
   await expectNoAxeViolations(page);
 });
 
+/** A week in July of the current service year, before the national holiday, per project. */
+function crewWeekFor(project: string): readonly string[] {
+  const august = weekFor(project).monday;
+  const day = new Date(
+    Date.UTC(Number(august.slice(0, 4)), 6, project === 'mobile-chromium' ? 1 : 8),
+  );
+  while (day.getUTCDay() !== 1) day.setUTCDate(day.getUTCDate() + 1);
+  return Array.from({ length: 5 }, (_, i) =>
+    new Date(day.getTime() + i * 86_400_000).toISOString().slice(0, 10),
+  );
+}
+
+test('a supervisor plans a site’s crew in one action and sees who is left out', async ({
+  page,
+}, testInfo) => {
+  const week = crewWeekFor(testInfo.project.name);
+  const [monday = '', , wednesday = '', , friday = ''] = week;
+  // Kim is already absent on the Wednesday, so Kim gets none of the week.
+  await signInAs(page, /Alex Admin/);
+  const absence = await page.evaluate(async (date) => {
+    const response = await fetch('/api/v1/plan/absences', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        id: crypto.randomUUID(),
+        workerId: '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03',
+        date,
+        startsAt: '08:00',
+        endsAt: '12:00',
+        reason: 'Leave (demo)',
+      }),
+    });
+    return response.status;
+  }, wednesday);
+  expect(absence).toBe(201);
+
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto('/economic-unemployment');
+  const mark = page.getByRole('region', { name: 'Plan days without work' });
+  await mark.getByLabel('A site’s crew').check();
+  await mark.getByLabel('First day').fill(monday);
+  await mark.getByLabel('Last day').fill(friday);
+  await mark.getByLabel('Last day').blur();
+  await expect(mark.getByText('Days chosen: 5')).toBeVisible();
+  // Only the site this supervisor runs is offered.
+  await expect(mark.getByLabel('Site', { exact: true }).getByRole('option')).toHaveCount(2);
+  await mark.getByLabel('Site', { exact: true }).selectOption({ label: 'Harbour Lane 12 (demo)' });
+  const robin = mark.getByRole('checkbox', { name: /Robin Worker \(demo\) \(5 days to plan\)/ });
+  const kim = mark.getByRole('checkbox', { name: /Kim Roofer/ });
+  await expect(robin).toBeChecked();
+  await expect(kim).toBeChecked();
+  // The supervisor is on the site too, but not ticked by itself.
+  await expect(mark.getByRole('checkbox', { name: /Sam Supervisor/ })).not.toBeChecked();
+  await expectNoAxeViolations(page);
+  await mark.getByRole('button', { name: /Plan \d+ workers as no work/ }).click();
+
+  const result = mark.getByTestId('econ-crew-result');
+  await expect(result).toContainText('5 days planned for 1 workers.');
+  await expect(result).toContainText('Kim Roofer (demo, no login): is already absent');
+  await expect(mark.getByRole('checkbox', { name: /Robin Worker/ })).toBeDisabled();
+  await expectNoAxeViolations(page);
+  // The page does not scroll sideways on a phone.
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+});
+
 test('an administrator records a notice with the RVA number and a worker is refused', async ({
   page,
 }, testInfo) => {

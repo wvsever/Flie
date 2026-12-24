@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6e554dd8-f3b5-4a83-9ca0-a4bc619f272d",
   "kind": "obligation",
   "title": "VLAREM II art. 4.5.4.1 §§ 1-4 (version from 23 February 2017): for an existing class 1 or 2 installation, the inspector may require a full acoustic study at the operator's cost when a limited study shows the guide values are exceeded; if the full study shows the specific noise in the open air exceeds the annex 4.5.4 guide value by 10 dB(A) or more, the operator must draw up and carry out a remediation plan at its own cost; if the excess is less than 10 dB(A), the permitting authority may impose one; indoor noise of such installations sharing a wall or floor with inhabited rooms must approach the annex 2.2.2 guide values as closely as possible",
@@ -169,6 +169,7 @@
     "§ 4 also sets 1 August 1997 as the compliance date for indoor noise unless the permit says otherwise; that historical date is not carried into this proposition. Phase 2 (9 December 2026): annexes 4.5.2 (full acoustic study, p-df3169f40aa954844459463c, p-21738c00dcb7662a02e1193b) and 4.5.3 (remediation plan, p-e1792b638f9a25af1c84645e, p-9a9ca853e71ca12902216ac6, p-b8378bec699a701a62f7a188) were read; the minimum content of the study (art. 1 of annex 4.5.2) is not repeated here.",
     "Scope: existing classified installations of class 1 or 2 only; not temporary construction-site noise. Whether a company's yard, workshop or crushing installation is class 1 or 2 depends on the classification list (annex 1) and its permit.",
     "For Flie: Flie may at most hold the permit, any acoustic study and a remediation-plan deadline as documents and dates the office enters; it must not assess noise compliance.",
+    "LR5 improvement 2026-12-23: split into lk-eeb5571d-c9fe-4113-a95e-64b13acde096 (§§ 1-3 with annexes 4.5.2 and 4.5.3) and lk-69b5cdc1-de6f-4fa3-94e9-b7c312cec20a (§ 4, indoor noise), each with the exclusion of art. 4.5.1.1, § 2 for the actual construction, demolition or road works, after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-c639aee8c61ef8a99578eb2d); this record is kept unchanged as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -179,14 +180,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-p1-076-080-round-3.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "a45e58feb3d9cd4cab5d299ad9151d9e490d4739d40b21518faa19e3bcafe64e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 4.5.4.1 §§ 1 to 4, art. 2 of annex 4.5.2 and arts. 1 to 3 of annex 4.5.3 were read with the heading of section 4.5.4; the inspector's power, the 10 dB(A) duty, the authority's power below 10 dB(A), the indoor-noise rule and the study and plan formalities match. Round 3 limitations checked against the saved decrees: the lists of amending articles of the industrial emissions decree of 1 October 2026 (arts. 2 to 45), the air-quality decree of 1 October 2026 (arts. 1 to 38) and the chemical waste-gas decree of 12 September 2025 (arts. 2 to 28), and arts. 2 to 4 of the saved decree of 16 October 2026, were read in full; none amends art. 4.5.4.1 or annexes 4.5.2 and 4.5.3. Corrected: the decree of 27 November 2015 behind the version from 23 February 2017 is archived (arts. 239, 533 and 534), contrary to what the limitation said. It applies to an existing class 1 or 2 installation in Flanders, not to construction-site noise."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the remediation-plan procedure of art. 4.5.4.1 §§ 1-3 with the independent indoor-noise duty of § 4; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-c639aee8c61ef8a99578eb2d) asked for a split. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-eeb5571d-c9fe-4113-a95e-64b13acde096",
+      "lk-69b5cdc1-de6f-4fa3-94e9-b7c312cec20a"
+    ]
   }
 }

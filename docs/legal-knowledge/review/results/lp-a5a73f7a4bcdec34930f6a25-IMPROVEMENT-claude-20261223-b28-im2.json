@@ -1,0 +1,767 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a5a73f7a4bcdec34930f6a25",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b28-im2"
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "startedAt": "2026-12-23T13:12:26Z",
+  "completedAt": "2026-12-23T13:23:07Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": [
+    "lk-05378dd6-112b-421f-b610-2c3643d9d536",
+    "lk-0cfd2bf4-f7b5-48a4-90f2-4c2954ea11c2",
+    "lk-53b3d735-f2b4-4f20-9ada-92fce9f29a4f",
+    "lk-5c743219-1b8c-496c-9e45-93fbf0d39a10",
+    "lk-67ab6757-5e1c-4baa-84c0-341aa8d8a111",
+    "lk-683dfdbf-dc3f-4d3e-ace4-7f880b0ad4a9",
+    "lk-a62bc821-b31c-46c5-853a-718bdf3e448b",
+    "lk-b8d7a2c2-7f6f-4f29-b5ab-1b9f1f8d4a9d",
+    "lk-c7ba8a78-b745-4e42-9ba7-4e2452e544a9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05378dd6-112b-421f-b610-2c3643d9d536",
+      "inputSha256": "d7de072765661b3fecf16857f050347204e839da4dcbb300f8f9ba74491252f1",
+      "outputSha256": "78b0168907e1cc7530633f12a323e727fe8a43ceaa3d8075d8923546ecfcf56d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action \"Determine whether duties of Chapter III apply\" is a task that Article 20(1) does not impose on anyone. The provision is a scope rule: the duties of economic operators under the chapter apply only to the two product groups. The record never states that consequence, nor that the duties do not apply when neither alternative is met.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the rule itself, for example: the obligations of economic operators under Chapter III apply only to products covered by a harmonised technical specification, or CE-marked on the basis of a European technical assessment (alternatives).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: Article 20(1) is a scope rule and gives nobody a task. The action states the rule and its negative consequence.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 95(9) is a second, cumulative gate on the same Chapter III duties: they apply to a product family only from one year after the relevant implementing act, unless that act sets a later date, with voluntary earlier use. A record that presents itself as the scope test for Chapter III gives a wrong positive answer when this gate is left to a generic limitation.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the Article 95(9) timing with exact evidence (passage p-a0e7fd422e46bd34110ee851) or a DEPENDS_ON relation to the existing Article 95(9) record lk-fe3532b2-0ae9-40b5-b054-3a47aa516c70.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed. The Article 95(9) start and voluntary earlier use are a timing entry with exact quotations, and the limitations say that both tests must be met.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The two product groups are joined by \"or\" in one phrase without stating that either suffices.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark the two groups explicitly as alternatives (OR).",
+          "resolutionNote": "The groups are marked as alternatives in the action and in a condition.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6e992fbe69df93d9286223",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6408277dac016b3d4a0500f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ]
+    },
+    {
+      "propositionId": "lk-0cfd2bf4-f7b5-48a4-90f2-4c2954ea11c2",
+      "inputSha256": "b1c2cedeaee57f218f4a827e79f87a5fc33bcf04384a67350c74393951d34112",
+      "outputSha256": "8c7d0107bc3c6da44f08b7a67b541285c3feb39b36685414112ed0efce45c67a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Two separate duties are merged. (1) A manufacturer that considers or has reason to believe that its product does not conform takes corrective measures, withdraws or recalls. (2) Where the problem is linked to a supplied component or an externally provided service, it informs the supplier or service provider and the competent national authority. They differ in trigger, consequence and addressees, and the title covers only the first.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into a corrective-action record and a component/service notification record, or keep this record for the first sentence and create a successor for the second.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: two sentences with different triggers and addressees. Split into lk-33b8c746-7d77-4b89-8d36-342c4d296f5a (corrective measures) and lk-2cc7ee57-37e8-4b24-acb2-1ad4150bbe0e (notification); this record is kept with successor links.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "\"Products believed non-conforming\" drops the alternative trigger \"of redenen heeft om aan te nemen\" (has reason to believe). That is an objective trigger that applies even when the manufacturer has formed no belief. It also drops that the product was placed on the market by that manufacturer, and the two yardsticks: declared performance, or the requirements of the Regulation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State as conditions: product placed on the market by the manufacturer; manufacturer considers OR has reason to believe that it does not conform to its declared performance OR does not meet the requirements of the Regulation.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Both successors state the trigger as conditions: placed on the market by the manufacturer, considers OR has reason to believe, declared performance OR requirements of the Regulation.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "\"Immediately\" is attached to the whole action. In the text \"onmiddellijk\" governs the corrective measures only; the second sentence sets no time limit for informing the supplier, service provider and authority.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit \"immediately\" to the corrective measures and record that Article 22(11) states no separate deadline for the notification.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "lk-33b8c746-7d77-4b89-8d36-342c4d296f5a ties \"immediately\" to the corrective measures. lk-2cc7ee57-37e8-4b24-acb2-1ad4150bbe0e has no such timing and says that the sentence sets no deadline.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The duty is stated for every manufacturer without operative limits. Article 20(1) confines all Chapter III duties to products covered by a harmonised technical specification or CE-marked on the basis of a European technical assessment. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an evidence-bound condition for Article 20(1) (passage p-03b40845f39c9fa6a288216c) and an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors carry the Article 20(1) scope as a condition and the Article 95(9) start as a timing entry, with exact quotations. The start date of a specific family stays UNKNOWN.",
+          "resolutionEvidence": ["p-03b40845f39c9fa6a288216c", "p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The authority to be informed is specifically the competent national authority of the manufacturer; the record says only \"national authority\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"the manufacturer's competent national authority\".",
+          "resolutionNote": "lk-2cc7ee57-37e8-4b24-acb2-1ad4150bbe0e names the manufacturer's competent national authority.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ],
+      "successorIds": [
+        "lk-33b8c746-7d77-4b89-8d36-342c4d296f5a",
+        "lk-2cc7ee57-37e8-4b24-acb2-1ad4150bbe0e"
+      ]
+    },
+    {
+      "propositionId": "lk-53b3d735-f2b4-4f20-9ada-92fce9f29a4f",
+      "inputSha256": "e11d5c81eec0fbc4883efc50fe579ec333ade17b58d2f8f9ca65caed080be2db",
+      "outputSha256": "94d6598a9fe8e071ab6f600b8e9a4bccab7c32f28c0ec926bafc4e3f7d5bd801",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The rule is stated without its operative start condition. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in Article 95(9). The product-family start with voluntary earlier use is now a timing entry with exact quotations. Article 20(1) is not added, because it covers Chapter III only and this rule stands in Chapter II. The start date of a specific family stays UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The quoted paragraph is written in the passive and names no actor. That the manufacturer must do this follows from Article 13(1) (it draws up the declaration) and Article 22(3)(f) (its technical documentation contains the calculation), which are not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add evidence from Article 13(1) or 22(3)(f).",
+          "resolutionNote": "Confirmed: paragraph 2 is passive. The actor field says so and cites Articles 13(1) and 22(3)(f).",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record leaves out that the calculation concerns the declaration of performance and conformity, uses the most recent version of the software, and includes the packaging used or likely to be used. The product exemption in Article 14 is not mentioned either.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the declaration as the context, \"most recent version\", and the packaging; refer to Article 14.",
+          "resolutionNote": "The action names the declaration, the most recent version and the packaging. The Article 14 exemption is an exception with its full quotation.",
+          "resolutionEvidence": ["e1", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read.",
+        "The Commission software and its publication dates: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-5c743219-1b8c-496c-9e45-93fbf0d39a10",
+      "inputSha256": "27ba722296fed6f8d385324ac890dead96fc34a128a87b77dfed874975ba62a9",
+      "outputSha256": "37eecc0d063d5d92c1147c2391a5106e9fee069e6cfbcba535df08d8ce590a72",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record cites the whole of Article 22(12) but silently drops two of its consequences: publishing information on suitable measures through the media and other channels when end users or consumers holding the product cannot be directly identified or reached, and, for a serious risk, withdrawing and recalling the product at the manufacturer's own expense. A reader would conclude that notification is all the paragraph requires.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either add successor records for the public-information duty and the serious-risk withdrawal and recall duty and say here that this record covers only the notification, or include them. They have different triggers, so separate records are preferable.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: the third and fourth sentences were left out. As the finding prefers, the paragraph is split by trigger into lk-3b8a761f-40d6-450f-9b07-1eb86e1d4cec (notification), lk-cd165db8-0212-405c-8ecb-9bf99fd43936 (public information) and lk-6416ab77-faa1-443d-9202-da1c660ec046 (withdrawal and recall for a serious risk).",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "No condition records the trigger, that the product poses a risk. Article 3(59) defines a product that poses a risk by a specific test: a negative effect on health and safety, the environment or the basic works requirements going beyond what is reasonable and acceptable for the intended use. \"Product risks\" in the action could be read as any hazard.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the trigger as a condition and refer to the definition in Article 3(59).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The first two successors state the trigger with the Article 3(59) test; lk-6416ab77-faa1-443d-9202-da1c660ec046 uses the serious-risk definition of Article 3(60).",
+          "resolutionEvidence": ["p-84e8025ecc55928f351bd65f"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The duty is stated for every manufacturer without operative limits. Article 20(1) confines all Chapter III duties to products covered by a harmonised technical specification or CE-marked on the basis of a European technical assessment. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an evidence-bound condition for Article 20(1) (passage p-03b40845f39c9fa6a288216c) and an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "All successors carry the Article 20(1) scope as a condition and the Article 95(9) start as a timing entry, with exact quotations. The start date of a specific family stays UNKNOWN.",
+          "resolutionEvidence": ["p-03b40845f39c9fa6a288216c", "p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Relevant distribution participants\" and \"competent national authorities\" replace an exact list: authorised representatives, importers, distributors, fulfilment service providers and online marketplaces involved in the distribution, and the authorities of the Member States where the manufacturer or, as far as it knows, other operators made the product available.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the addressees as in the text.",
+          "resolutionNote": "lk-3b8a761f-40d6-450f-9b07-1eb86e1d4cec lists the addressees as in the text, including the limit \"as far as the manufacturer knows\".",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1124c7816862a4b1c03d93b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e8025ecc55928f351bd65f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read.",
+        "Regulation (EU) 2019/1020: not archived; its definitions of serious risk, withdrawal and recall were not read."
+      ],
+      "successorIds": [
+        "lk-3b8a761f-40d6-450f-9b07-1eb86e1d4cec",
+        "lk-cd165db8-0212-405c-8ecb-9bf99fd43936",
+        "lk-6416ab77-faa1-443d-9202-da1c660ec046"
+      ]
+    },
+    {
+      "propositionId": "lk-67ab6757-5e1c-4baa-84c0-341aa8d8a111",
+      "inputSha256": "7288066a0c228c6c51b6e5cd06c94db832f2375f682d8032cd3d50add430475b",
+      "outputSha256": "0941e7cce42dca184df5603b50700e49a75592ad893006f5a45f3b02221c3f0a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 22(2) requires the declaration \"overeenkomstig de artikelen 13 tot en met 15\". Article 14 lets the manufacturer omit assessment and declaration for qualifying individually manufactured or custom-made non-series products and for heritage renovation products, and Article 17(2) allows the CE marking only where a declaration was drawn up. This is material for construction companies that make bespoke elements, and the record gives an unqualified duty with no exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Article 14 exemption as an exception with exact evidence (passage p-d27db463c9c43826ba194f26) or relate the record to lk-f19ed2f9-2296-4f50-83d6-7d82c99681da.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed. The Article 14 exemption with all its conditions is an exception with its full quotation, and Article 17(2) is quoted for the CE marking.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The duty is stated for every manufacturer without operative limits. Article 20(1) confines all Chapter III duties to products covered by a harmonised technical specification or CE-marked on the basis of a European technical assessment. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an evidence-bound condition for Article 20(1) (passage p-03b40845f39c9fa6a288216c) and an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in Article 20(1) and Article 95(9). The product scope is now a condition and the product-family start with voluntary earlier use is a timing entry, both with exact quotations. The start date of a specific family stays UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e2", "e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Spare-part availability and labelling are appended as \"conditional\" without saying on what. They depend on family-specific delegated acts under Article 22(8) and 22(9); a separate record already exists for Article 22(8). The title covers only the declaration and the CE marking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Restrict the action to the declaration and CE marking, and refer to Article 22(8) and (9) with their delegated-act condition.",
+          "resolutionNote": "The action covers only the declaration and the CE marking. Spare parts and labelling are named in the limitations with their delegated-act condition.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The deadline is not recorded: under Article 13(1) the declaration is drawn up, and under Article 18(3) the CE marking affixed, before the product is placed on the market.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add this timing with evidence from Articles 13(1) and 18(3).",
+          "resolutionNote": "The timing cites Article 13(1) and Article 18(3): before the product is placed on the market.",
+          "resolutionEvidence": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a5f43c6d8d146dc04d6abe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bbadfcf835818d2d10f8eb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-479f7d3b1359e68a87205541",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ]
+    },
+    {
+      "propositionId": "lk-683dfdbf-dc3f-4d3e-ace4-7f880b0ad4a9",
+      "inputSha256": "642aefb5137023d28d7e62a24c5ff2602edee39a0a2dc2409593d0c3cbbe71de",
+      "outputSha256": "e291acbf848161641abafce84c6c2a2c424ccd50b2c216eb337b6e40ab710d08",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The prohibition is presented without the exceptions in the same article. Article 11(5) and (6) allow a national measure on characteristics not covered by harmonised technical specifications, for overriding reasons of health, safety or environmental protection, after notification and authorisation by Commission implementing act. Article 11(7) and (8) leave Member States free to adopt deposit and take-back schemes and restrictions on destroying surplus products.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add these as exceptions with exact evidence (passages p-8d457abf9cd25801e50e3abf and p-3c934baebb6e2d7c21bf3c36), or relate the record to the existing Article 11(5) to 11(8) records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in Article 11(5) to (8). Each is now an exception with an exact quotation, including the notification and authorisation needed for the first.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title of a prohibition record lists \"use rules\", which suggests that national use rules are prohibited. The second subparagraph of Article 11(2) says the opposite: the right to lay down rules on the use of products is preserved.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Reword the title, for example \"restrictions on market access; national use rules preserved\".",
+          "resolutionNote": "The title says that national rules on the use of products remain possible.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The preserved right to regulate use is a saving clause, not a prerequisite of the prohibition, yet it is stored as a condition. The action also cites e2, which does not support it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the text to exceptions and base the action on e1 only.",
+          "resolutionNote": "The saving clause is an exception and the action cites only the first subparagraph.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation refers to Article 20 scope and the Article 95 product-family transition, which concern economic operators. The addressee here is a Member State; what matters is whether a harmonised technical specification covers the product (Article 11(1)) and the general application date in Article 96.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the limitation with one that fits the addressee.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The limitation is replaced by one that fits a Member State; the harmonised zone is a condition with Article 11(1) and the Article 96 date is quoted.",
+          "resolutionEvidence": ["e3", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a4a80a74904e25d677d44aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d457abf9cd25801e50e3abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c934baebb6e2d7c21bf3c36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ]
+    },
+    {
+      "propositionId": "lk-a62bc821-b31c-46c5-853a-718bdf3e448b",
+      "inputSha256": "2967c3f350b56aeb2ce87d7a003b1172dffdafa43b7022486b52b275f6bde347",
+      "outputSha256": "9004489dda4de9bc8720b48638bb1b675abf6f3e43f692aba648bcf432f8aef6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record claims to give the declaration content under Article 15(1) but omits its second subparagraph: where product requirements specified under Article 7 apply, the declaration states that compliance with them has been demonstrated. The declaration covers performance and conformity, and only the performance half is recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the conditional statement on product requirements with an exact quotation from the second subparagraph of Article 15(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: the second subparagraph was missing. It is quoted and is part of the title and action, with its trigger as a condition.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The rule is stated without its operative start condition. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in Article 95(9). The product-family start with voluntary earlier use is now a timing entry with exact quotations. Article 20(1) is not added, because it covers Chapter III only and this rule stands in Chapter II. The start date of a specific family stays UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e6", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The quotation is passive and names no actor. The manufacturer draws up the declaration under Article 13(1), which is not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from Article 13(1).",
+          "resolutionNote": "Article 13(1) is cited and the actor field says that paragraph 1 names no actor.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "\"Declaration content\" is broader than Article 15(1). Environmental performance (paragraphs 2 and 3), the characteristics that must always be declared, and the accompanying REACH information (paragraph 6) are also part of or go with the declaration.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Narrow the title to the Annex V model and performance statement, or refer to the other paragraphs.",
+          "resolutionNote": "The title names what paragraph 1 covers, and the limitations name the other parts of Article 15.",
+          "resolutionEvidence": ["e1", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f6ff00a4480a3f58230b268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218c780402d675e28306fef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8901699a91abd21595c31ecf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ]
+    },
+    {
+      "propositionId": "lk-b8d7a2c2-7f6f-4f29-b5ab-1b9f1f8d4a9d",
+      "inputSha256": "94750e2b5f229a8db04f9b78978196b090572e219f130d77a2bf637dbcbb29cf",
+      "outputSha256": "a0aaf0c7f4dde0611a3991eb95ad3c6262276d28a6d98dfe09c4fad7a4817d3a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The rule is stated without its operative start condition. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in Article 95(9). The product-family start with voluntary earlier use is now a timing entry with exact quotations. Article 20(1) is not added, because it covers Chapter III only and this rule stands in Chapter II. The start date of a specific family stays UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Article 19(4) is written in the passive and names no actor; only paragraph 3 speaks of a claim by an economic operator. The limitation to economic operators is an inference from context and is not marked as one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that paragraph 4 names no actor and that \"economic operator\" is inferred from paragraph 3 and Article 95(9), or cite paragraph 3.",
+          "resolutionNote": "Confirmed: paragraph 4 names no actor. The actor field says so and marks the link to economic operators as an inference from paragraph 3, which is quoted.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0/text",
+          "explanation": "The exception removes only the paragraph 4 restriction. Article 19(3) still requires claims on covered essential characteristics to follow the harmonised assessment method, also when no declaration was drawn up.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Optionally mention that Article 19(3) continues to apply.",
+          "resolutionNote": "The exception says that Article 19(3) still applies, with its quotation.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7722e71ec22463df2ae39136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27db463c9c43826ba194f26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ]
+    },
+    {
+      "propositionId": "lk-c7ba8a78-b745-4e42-9ba7-4e2452e544a9",
+      "inputSha256": "6881c0885809e241b9c4d12aa47df4e68bb9f65365cf9eb969e102a4243bdb0f",
+      "outputSha256": "b23b5709a9a4faccaf9093e7f316f8fda0eff9187581071a732d7c8baab34955",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The duty is stated for every manufacturer without operative limits. Article 20(1) confines all Chapter III duties to products covered by a harmonised technical specification or CE-marked on the basis of a European technical assessment. Article 95(9) makes the Chapter I-III requirements and obligations of economic operators apply to a product family or category only from one year after adoption of the relevant Article 5(8) or 6(1) implementing act (or a later date set in it), with voluntary earlier use. Both texts are in the archive; the limitation only says that they \"require separate verification\", so the record reads as a duty already binding for every product.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an evidence-bound condition for Article 20(1) (passage p-03b40845f39c9fa6a288216c) and an evidence-bound timing entry for Article 95(9) (passage p-a0e7fd422e46bd34110ee851), including voluntary early application. Keep the product-specific start date unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in Article 20(1) and Article 95(9). The product scope is now a condition and the product-family start with voluntary earlier use is a timing entry, both with exact quotations. The start date of a specific family stays UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action does not say that the identifiers must be affixed to the product itself, which is the rule that the exception (label, packaging, accompanying document) departs from. It also reduces \"gemakkelijk zichtbaar en leesbaar\" (easily visible and legible) to \"visible and legible\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"affixed to the product, easily visible and legible to users\".",
+          "resolutionNote": "The action says that the identifiers are affixed to the products and are easily visible and legible to users.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The further duties of Article 22(5), the marking \"Alleen voor professioneel gebruik\" and the pre-contract display, are outside the title but are not mentioned as uncovered. \"Manufacturer-specific\" renders \"fabrieksspecifieke\" and agrees with the recital wording \"fabrikantspecifieke\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally note that the second and third subparagraphs are not covered here.",
+          "resolutionNote": "The limitations name the second and third subparagraphs as not covered.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03b40845f39c9fa6a288216c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Corrigenda, amending acts or a consolidated version of Regulation (EU) 2024/3110 after its publication: the archive holds only the Dutch text as published in the Official Journal, so later changes are not excluded.",
+        "Implementing acts under Article 5(8) or 6(1) of Regulation (EU) 2024/3110: none is archived, so no product-family start date could be read."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-a38340be-337e-4a75-b763-c665a82768bf",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-a38340be-337e-4a75-b763-c665a82768bf",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-e9e9e75b-dc4c-4bae-b2a4-61a534f96ad2",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}

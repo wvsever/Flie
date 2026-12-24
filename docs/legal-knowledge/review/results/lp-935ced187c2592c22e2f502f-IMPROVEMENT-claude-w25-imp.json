@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-935ced187c2592c22e2f502f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:33:59Z",
+  "completedAt": "2026-12-23T18:47:54Z",
+  "assigned": [
+    "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+    "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+    "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+    "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+    "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+    "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a worktree of cd757a12c779; 8780 propositions; also Factory validate.proposition fr-b52cc00b-1b63-41ba-96fd-a0a165881fe5 (schema, evidence, graph, main 66d99d7c8e5a): 9 of 9 valid, 0 errors, 0 warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 8780 records, 2787 edges, 0 errors, 0 dependency cycles"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-2f682c5d-f3c7-4357-bd56-55eb0b825516: allValid true; IMPROVEMENT_CHAIN_REQUIRED warnings name the input and output digests used in the items; the three successors are NEW_RECORD"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-935ced187c2592c22e2f502f, fence 1038 (scope improvement:lp-d85915f1d03953e2e9375b71). Findings handled: the FINAL_REVIEW results of claude-w25-rev-a and claude-w25-rev-b (package lp-d85915f1d03953e2e9375b71). Both reviewers' MAJOR ATOMICITY finding on lk-38c37932-d611-4c88-b6bf-24869964fa10 is resolved by a split into lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426, lk-795e0b5b-5484-4db8-9478-0dfd59ddb284 and lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391; all MINOR findings are resolved. Law verified against the archived Codex Vlaanderen copy flemish-permit-government-decree-2015 (SHA-256 e59bf004…). No other proposition has a typed edge to the split original. The three new successor records are delivered in propositions and named in successorIds; they carry no items, because assigned must equal the claimed members and every assigned record must have exactly one item.",
+  "items": [
+    {
+      "propositionId": "lk-38c37932-d611-4c88-b6bf-24869964fa10",
+      "inputSha256": "0915d6acc98aa4fe1dd04b2742003d9ef8fdc12fa923127eae80769147ddca6e",
+      "outputSha256": "0a974adef0b7a6542e21f3d15cd402e54ca186871de88a8689c3209c7af59676",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e5", "e7", "e10", "e11"],
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[claude-w25-rev-a f1] The record joins rules with distinct actors, triggers and independently amendable consequences: art. 56 (publication channels of a decision, carried out by the municipality, the competent authority or for mobile projects the competent authority's website, with its own derogation in the second paragraph), art. 59 (the applicant's poster duty, its timing, placement, declaration to the municipality and the § 3 derogation where the municipal or provincial administration posts) and art. 58 (municipality or applicant provides declarations or evidence to the competent authority on request in a dispute). The actor field itself names several actors, and the limitation records that the record was not split without giving a reason for keeping them together. The public-inquiry counterpart is already split (art. 16 in lk-6645c996, the applicant's art. 20 poster in lk-094b16cf).",
+          "proposedCorrection": "Split into successors: (1) arts. 55-56: how a decision (express or tacit) is published, including the second-paragraph derogation for projects consisting exclusively of mobile or movable installations or activities; (2) art. 59: the applicant's poster duty when a permit is granted or refused after the ordinary procedure (format, ten-day and thirty-day periods, placement, declaration to the municipality, entry in the omgevingsloket) with the § 3 derogation and the art. 56, second paragraph, town-hall/provincial-house posting; (3) art. 58: provision of declarations or evidence on request in a dispute about the publication. Keep this record as history with SPLIT successor edges.",
+          "resolutionNote": "Split as proposed: lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426 holds arts. 55 and 56 with the second-paragraph derogation for exclusively mobile or movable projects; lk-795e0b5b-5484-4db8-9478-0dfd59ddb284 holds the applicant's poster duty of art. 59 with the § 3 derogation and the art. 56, second paragraph, posting; lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391 holds art. 58. Each successor has a SPLIT_FROM edge; this record is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e2",
+            "e5",
+            "e10",
+            "e11",
+            "p-34daacbefac5f66ac4e0bfd0",
+            "p-146cd93670e5c1a5c4daf5fa",
+            "p-2e252d849a63cdda8b62a281"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[claude-w25-rev-b f1] The record joins independently amendable rules with different actors and triggers: the authority's publication channels for a decision (art. 56, with the art. 55 definition and the art. 56 second-paragraph derogation, which are carried out by the municipality or competent authority under arts. 60-63), the permit applicant's own decision-poster duty (art. 59, §§ 1-2: when, where, format, thirty days, start-date declaration, with the § 3 derogation for supra-municipal mobile projects) and the evidence duty in disputes (art. 58). The limitation states that it was not split but gives no justification. On the inquiry side the corpus already keeps the channel list (art. 16, lk-6645c996) and the applicant's poster duty (art. 20, lk-094b16cf) in separate records; the decision side should follow the same granularity. The legal content itself matches the archived arts. 55-59.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e5", "e7", "e10", "e11"],
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) arts. 55-56 (and 57): how a decision on an environmental permit is published, including the art. 56 second-paragraph derogation for exclusively mobile or movable projects; (2) art. 59: the applicant posts the decision poster (cases of § 1, format, ten-day/thirty-day timing, placement, start-date declaration and omgevingsloket entry), with the § 3 derogation and an EXCEPTION_TO or DEPENDS_ON edge to (1); (3) art. 58, either as its own record or as a condition of (2) limited to the applicant.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426 (arts. 55-56, with the derogation), lk-795e0b5b-5484-4db8-9478-0dfd59ddb284 (art. 59, §§ 1-3, with a DEPENDS_ON edge to lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426 citing art. 56, first paragraph, 1°, and second paragraph, 1°) and lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391 (art. 58 as its own record, since art. 58 names the municipality as well as the applicant). This record is kept as SPLIT history.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e5",
+            "e10",
+            "e11",
+            "p-34daacbefac5f66ac4e0bfd0",
+            "p-3b64babaffd37c626a46f80d",
+            "p-2e252d849a63cdda8b62a281"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab1456ab2f9d0acc6f1f116d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34daacbefac5f66ac4e0bfd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-146cd93670e5c1a5c4daf5fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b64babaffd37c626a46f80d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9425d1098d7867277dd750f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e252d849a63cdda8b62a281",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Split into lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426, lk-795e0b5b-5484-4db8-9478-0dfd59ddb284 and lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391; lifecycle SPLIT with successorIds; one dated limitation line added; text and history otherwise kept. No other proposition has a typed edge to this record (grep over docs/legal-knowledge/propositions).",
+      "successorIds": [
+        "lk-3f9e418e-779b-4035-9e8a-0bb0de7d9426",
+        "lk-795e0b5b-5484-4db8-9478-0dfd59ddb284",
+        "lk-81eb4f8e-b5d3-46e1-a693-4e5b3dd2b391"
+      ]
+    },
+    {
+      "propositionId": "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+      "inputSha256": "8b465086d90d9b1521d2acbeafbca528c5cda23d852bd4c313d378d09b6233ca",
+      "outputSha256": "af72d8adcb9762732e5cf11ab202edf01681abe6afcead4b4f87a28715c61452",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e3"],
+          "resolution": "RESOLVED",
+          "explanation": "[claude-w25-rev-a f1] The title's height parenthetical names erecting buildings above 20 m and raising those above 20 m by more than 5 m but omits art. 13, 1°, b), 1) ii), converting lower buildings so that they exceed 20 m; e3 and the quantities state it correctly.",
+          "proposedCorrection": "Add 'or converting lower ones so that they exceed 20 m' to the title's height parenthetical; the record could also note that art. 14 (version 1336762 from 1 August 2018) is archived and refers mixed projects back to art. 13 for the urban-planning part.",
+          "resolutionNote": "The title's height limb now names erecting buildings or constructions above 20 m, converting lower ones so that they exceed 20 m and raising those above 20 m by more than 5 m (art. 13, 1°, b), 1) i)-iii)). Art. 14 (version 1336762 from 1 August 2018) is now quoted (e18, e19): for mixed projects the simplified procedure applies only if all its conditions are met, among them that the urban-planning works fall under art. 13.",
+          "resolutionEvidence": [
+            "e3",
+            "e18",
+            "e19",
+            "p-f3c4c9293170448c0da47777",
+            "p-b2b305f72801aa9e877a501e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[claude-w25-rev-b f1] The limitation says it was not verified whether art. 13 is still in force on 9 December 2026, while the archived consolidation (copy of 5 December 2026) holds art. 13 in a single version from 23 October 2020 with no end date and no future version of the government decree; the statement could say that directly, as lk-35c4413d does.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the archived consolidation shows the 23 October 2020 version of art. 13 without an end date and lists no future version; amendments after the copy date remain unverified.",
+          "resolutionNote": "The currency limitation now states that the archived copy shows art. 13 in a single version (1406271), from 23 October 2020 with no end date, and lists no future article version; amendments after the copy remain unverified.",
+          "resolutionEvidence": ["e1", "p-f3c4c9293170448c0da47777"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3c4c9293170448c0da47777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64ee1fc6d2c7fc15b63a0f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b305f72801aa9e877a501e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Title height limb completed; art. 14 quoted for mixed projects; currency limitation restated."
+    },
+    {
+      "propositionId": "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+      "inputSha256": "49d11f938c55a82d1497ff07797a9b6306c86de0f2e039aa5aa3bd77ca2097d6",
+      "outputSha256": "a7a67da3a551c13cd71dcb63e3a16b6edeb60f365e037f5701f917bbf87a0a02",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "explanation": "[claude-w25-rev-a f1] The parenthetical '(the ordinary procedure)' is not in art. 16; when a public inquiry must be held follows from the decree of 25 April 2014 (art. 23 in the ordinary procedure, version ending 31 May 2029 in the archive) and was not quoted.",
+          "proposedCorrection": "Either cite the decree of 25 April 2014 provision requiring the public inquiry or mark the parenthetical as an unquoted reading.",
+          "resolutionNote": "The parenthetical '(the ordinary procedure)' is removed; the condition now follows art. 16 ('Als een openbaar onderzoek moet worden gehouden') and says that art. 16 does not itself say when an inquiry must be held.",
+          "resolutionEvidence": ["e1", "p-5d6a793a0a30eb1b8fd9f09b"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-w25-rev-b f1] '(the ordinary procedure)' is an inference not in art. 16, which applies 'als een openbaar onderzoek moet worden gehouden'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop the parenthesis or mark it as the reviewer's reading.",
+          "resolutionNote": "Parenthesis dropped as proposed; the condition now only repeats the art. 16 trigger.",
+          "resolutionEvidence": ["e1", "p-5d6a793a0a30eb1b8fd9f09b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Unquoted '(the ordinary procedure)' removed from the condition."
+    },
+    {
+      "propositionId": "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+      "inputSha256": "da6a0e8bff37e0183d98123852d0a27d21b2695ed07e3a8dcfbb0c78881e7877",
+      "outputSha256": "e25d541e624cc41c07f140fba90e2aa7dff176c0b8085441db9b48a2799745ae",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e8"],
+          "resolution": "RESOLVED",
+          "explanation": "[claude-w25-rev-a f1] The limitation leaves open how art. 97, § 1 (secure delivery) combines with digital filing, but art. 152 of the same decree (version 1313489 from 1 April 2017) deems electronic data exchange via the omgevingsloket or the exchange platform a secure delivery within art. 2, first paragraph, 2°, c), of the decree of 25 April 2014 when it follows that title.",
+          "proposedCorrection": "Cite art. 152 in the limitation: a transfer notification made through the omgevingsloket counts as a secure delivery if the exchange follows the title of the decree that contains art. 152.",
+          "resolutionNote": "Art. 152 (version 1313489 from 1 April 2017) is quoted as e9 and cited in the limitation and a new condition: electronic exchange via the omgevingsloket or the exchange platform counts as a secure delivery within art. 2, first paragraph, 2°, c), of the decree of 25 April 2014 if the exchange follows that title.",
+          "resolutionEvidence": ["e9", "p-825fd0b2601c75e4fd8f2f5d"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[claude-w25-rev-b f1] The limitation leaves open how the secure delivery of art. 97, § 1 combines with digital filing, but art. 152 of the same decree (version from 1 April 2017, passage p-825fd0b2…) treats electronic exchange via the omgevingsloket or the exchange platform as a secure delivery when it follows that title; this is worth citing.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that under art. 152 electronic exchange via the omgevingsloket counts as a secure delivery, without deciding whether art. 153/1 applies to transfer notifications.",
+          "resolutionNote": "Art. 152 is now quoted (e9) and cited; the record still does not decide whether art. 153/1 applies to transfer notifications.",
+          "resolutionEvidence": ["e9", "p-825fd0b2601c75e4fd8f2f5d"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[claude-w25-rev-b f2] The record now states an operator's duty from art. 97, § 1 (notify before the transfer, by secure delivery, using the form) but its kind is still 'reference'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Change kind to 'obligation'.",
+          "resolutionNote": "Kind changed from reference to obligation: art. 97, § 1 (e8) places the notification duty on the operator to whom the permit is transferred.",
+          "resolutionEvidence": ["e8", "p-b3f44cc1262a6736cc25673b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3f44cc1262a6736cc25673b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825fd0b2601c75e4fd8f2f5d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Kind obligation; art. 152 quoted and cited."
+    },
+    {
+      "propositionId": "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+      "inputSha256": "018abe480233539cbee6340ee27e88d06d381eb5012704fd80b2984b55c3d631",
+      "outputSha256": "993e8f8ba090aecbe2c24770086f225218bee995202cd191f455e78a5f7c67d1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e5"],
+          "resolution": "RESOLVED",
+          "explanation": "[claude-w25-rev-a f1] The condition lists the special environmental conditions 'that apply or are imposed' without the § 2, 3° exclusion of conditions that no longer have effect because of their temporary character, a changed operation or a legal or regulatory provision; the title states the exclusion.",
+          "proposedCorrection": "Add the § 2, 3° exclusion to the condition text.",
+          "resolutionNote": "The updated-permit-situation condition now states the § 2, 3° exclusion of special environmental conditions that no longer have effect because of their temporary character, a changed operation or a legal or regulatory provision.",
+          "resolutionEvidence": ["e5", "p-d5895503adb930932c41a466"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[claude-w25-rev-b f1] Art. 49 adds further mandatory content for decisions granting a permit for greenhouse-gas (BKG) installations, and art. 48, § 3 allows model decisions; neither is mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation noting art. 49 (additional content for BKG installations) and art. 48, § 3.",
+          "resolutionNote": "A limitation now names art. 49 (version from 23 February 2017: further minimum content of a decision granting a permit for BKG installations) and art. 48, § 3 (model decisions by the Flemish ministers); neither is stated as a rule in this record.",
+          "resolutionEvidence": ["p-1da0c0ada0ffcfa1f7d20014", "p-d4ae9971ef48fb225f0c9888"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4438a8473343096bd3cbd7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5895503adb930932c41a466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ae9971ef48fb225f0c9888",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da0c0ada0ffcfa1f7d20014",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "§ 2, 3° exclusion added to the condition; art. 49 and art. 48, § 3 named in a limitation."
+    },
+    {
+      "propositionId": "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+      "inputSha256": "3d71f030d9a0323881bcc4191e5f257ae6a33713d77525cd0043953c9fcc325e",
+      "outputSha256": "d74cfd37e4bf15b4e81782efa1d6294301738a5b92aa466345044199a6120084",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[claude-w25-rev-b f1] The net/gross flow sentence quoted (e6) belongs to R53B question 1 (test and temporary dewatering). Question 3 (permanent dewatering) gives a different rule: net flow for rubrics 53.5.1°, 53.5.3° and 53.11.1°, gross flow for 53.5.2° and 53.11.2°. The condition is correct for what it quotes but could be read as general.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say that the e6 sentence is the question 1 instruction for test and temporary dewatering, and either add or exclude the question 3 instruction for permanent dewatering.",
+          "resolutionNote": "The e6 sentence is now tied to question 1 of R53B (data of the test and temporary dewatering, e7), and the question 3 instruction for permanent dewatering is added (e8, e9): net flow for rubrics 53.5.1°, 53.5.3° and 53.11.1°, gross flow for 53.5.2° and 53.11.2°.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-ad48a4af4c997e9ac0b3dca8",
+            "p-f502453b0b7e5f00cb55615d",
+            "p-5a19a08ff843ac755c309566"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a19a08ff843ac755c309566",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Flow condition tied to R53B question 1; question 3 instruction for permanent dewatering added."
+    }
+  ]
+}

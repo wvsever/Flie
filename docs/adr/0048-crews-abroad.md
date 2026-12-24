@@ -58,4 +58,18 @@ A review found that the check still asked the posting question, the Limosa quest
 
 ### Still not in this slice
 
-The replacement note (Flie records no one replacing anyone), the link to the official A1 request (no address recorded from an official source), the A1's destination country and a supervisor's view of the issuer, each as listed above.
+(The first two were built later: see the [amendment of 23 December 2026](#amendment-23-december-2026-a-possible-replacement-and-the-official-a1-request).) The replacement note (Flie records no one replacing anyone), the link to the official A1 request (no address recorded from an official source), the A1's destination country and a supervisor's view of the issuer, each as listed above.
+
+## Amendment, 23 December 2026: a possible replacement and the official A1 request
+
+Status: accepted by the agent on 23 December 2026 under the owner's rule on agent-accepted ADRs ([D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6)): it changes no sign-in, session or security, records nothing and adds no new kind of personal data (administrators already read the whole plan), turns no rule into a block, spends nothing and calls no service. Implemented locally with synthetic data the same day. Not validated by a specialist.
+
+- **Why.** Art. 12, § 1, of Regulation (EC) No 883/2004 keeps a posted worker insured in the sending state only if the worker is not sent to replace another posted person. Flie has no record of who replaces whom, and asking the office to type it would add work for a fact the plan already hints at.
+- **What is asked.** For each own worker planned that day at a site abroad: did an own colleague's last planned day at that site come before this worker's first day there? If so, the check names both, with the two dates, and says that this may be a replacement to ask the social secretariat or adviser about. Of several who left, only those who left last are named. Colleagues whose days overlapped raise nothing.
+- **Which days.** The draft plan from the window's start (the 24 calendar months of the count above, and ahead). For the workers planned that day, days worked in approved weeks count too, so someone who worked there before being planned is not taken for a newcomer. Days a departed colleague worked without a plan are not read, so a handover known only from the timesheets is not asked.
+- **What it is not.** A question under the list, never a gap or an open item, and nothing is blocked. It cannot tell a replacement from a crew that grew, a new phase or a later job at the same address, and it does not see a worker of another company who was posted there. The page says that Flie compares days and decides nothing.
+- **From 2 November 2028** Regulation (EU) 2026/2359 replaces art. 12 (lk-ba6ce528, AI-reviewed). The page therefore says that its sentence is about postings that start before that day; the text must be revised before then.
+- **The official A1 request.** The page links to the social security portal's page for employers, *Werken in het buitenland* / *Travailler à l'étranger* (`https://www.socialsecurity.be/site_nl/employer/applics/gotot/index.htm`, and `site_fr` for French), read on 23 December 2026. It has no English version, so English links to the Dutch page and says so. The service needs a secure sign-in; Flie requests nothing and sends nothing there.
+- **Where and for whom.** In the ready-to-start check, beside the months abroad, for administrators only. `GET /ready-check` adds `stays` to `abroad`: per site abroad where an own worker is planned that day, each own worker's first and last day there. No extra D1 read. A supervisor's answer still has no `abroad`.
+
+Still not built: the A1's destination country and a supervisor's view of the issuer.

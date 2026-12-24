@@ -144,6 +144,7 @@ export async function sweepOldTime(
     timesheets: 0,
     approvals: 0,
     agencyInvoiceLines: 0,
+    travelDays: 0,
     auditEvents: 0,
   };
   let blockedWorkers = 0;
@@ -212,8 +213,11 @@ export const TRIPS_PER_SWEEP = 100;
 export const WITHHOLDING_CHECKS_PER_SWEEP = 100;
 /** Payments to counterparties deleted per run, each with its few revisions and audit events. */
 export const COUNTERPARTY_PAYMENTS_PER_SWEEP = 50;
+/** Suppliers' invoices deleted per run, each with its few audit events (BC38). */
+export const SUPPLIER_INVOICES_PER_SWEEP = 100;
 /** Lending notes deleted per run, each with its few audit events (BC26). */
 export const LENDING_NOTES_PER_SWEEP = 100;
+export const ACCIDENTS_PER_SWEEP = 100;
 
 /**
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
@@ -237,11 +241,13 @@ export async function sweepOldRecords(
     mileageYears: policy.mileageYears,
   };
   const noPeriods = Object.values(years).every((value) => value === null);
-  const [timeZone, withholdingCheckYears, counterpartyPaymentYears] = await Promise.all([
-    deps.companyTimeZone(),
-    deps.retention.withholdingCheckYears(),
-    deps.retention.counterpartyPaymentYears(),
-  ]);
+  const [timeZone, withholdingCheckYears, counterpartyPaymentYears, accidentYears] =
+    await Promise.all([
+      deps.companyTimeZone(),
+      deps.retention.withholdingCheckYears(),
+      deps.retention.counterpartyPaymentYears(),
+      deps.retention.accidentYears(),
+    ]);
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
 
@@ -336,6 +342,11 @@ export async function sweepOldRecords(
     checkCutoffDay(today, counterpartyPaymentYears),
     COUNTERPARTY_PAYMENTS_PER_SWEEP,
   );
+  // Suppliers' invoices by their day, past the same years as payments (ADR 0080).
+  const supplierInvoices = await deps.retention.deleteOldSupplierInvoices(
+    checkCutoffDay(today, counterpartyPaymentYears),
+    SUPPLIER_INVOICES_PER_SWEEP,
+  );
   // Withholding checks consulted before 1 January of the year that many years back. A project
   // archived before the ended-record cutoff that only a deleted check still named goes on a later
   // night, like everything else the ended records wait for.
@@ -349,11 +360,19 @@ export async function sweepOldRecords(
     lendingNoteCutoff(today, years.endedRecordYears),
     LENDING_NOTES_PER_SWEEP,
   );
+  // Accidents before 1 January of the year the company's years go back to: health data always has
+  // a period, also while the log is switched off (BC37, ADR 0112).
+  const accidentLog = await deps.retention.deleteOldAccidents(
+    checkCutoffDay(today, accidentYears),
+    ACCIDENTS_PER_SWEEP,
+  );
   if (noPeriods) {
     if (
       withholdingChecks.checks === 0 &&
       counterpartyPayments.payments === 0 &&
-      lendingNotes.notes === 0
+      supplierInvoices.invoices === 0 &&
+      lendingNotes.notes === 0 &&
+      accidentLog.accidents === 0
     )
       return null;
     const record: RecordsSweepRecord = {
@@ -366,8 +385,10 @@ export async function sweepOldRecords(
       audit: null,
       withholdingChecks,
       counterpartyPayments,
+      supplierInvoices,
       lendingNotes,
-      years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
+      accidentLog,
+      years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
     };
     await deps.retention.recordRecordsSweep(record, now);
     return record;
@@ -382,6 +403,8 @@ export async function sweepOldRecords(
       (plans?.absenceRequests ?? 0) +
       (plans?.crewMessages ?? 0) +
       (plans?.siteDiaryEntries ?? 0) +
+      (plans?.weatherStops ?? 0) +
+      (plans?.weekendNotices ?? 0) +
       (plans?.economicNotices ?? 0) >
       0 ||
     (workOrders?.workOrders ?? 0) > 0 ||
@@ -420,8 +443,10 @@ export async function sweepOldRecords(
     audit,
     withholdingChecks,
     counterpartyPayments,
+    supplierInvoices,
     lendingNotes,
-    years: { ...years, withholdingCheckYears, counterpartyPaymentYears },
+    accidentLog,
+    years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
   };
   await deps.retention.recordRecordsSweep(record, now);
   return record;

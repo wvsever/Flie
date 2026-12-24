@@ -19,6 +19,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { hoursAndMinutes } from '../shared/payroll';
+import { EInvoice } from './e-invoice';
 import { InvoiceParticulars } from './invoice-particulars';
 import { InvoicePrint } from './invoice-print';
 import {
@@ -83,7 +84,7 @@ const text = (form: FormData, name: string): string => {
  */
 @Component({
   selector: 'flie-invoice',
-  imports: [RouterLink, InvoiceParticulars, InvoicePrint],
+  imports: [RouterLink, EInvoice, InvoiceParticulars, InvoicePrint],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .invoice-actions {
@@ -146,6 +147,11 @@ const text = (form: FormData, name: string): string => {
           <button type="button" class="btn btn-secondary" (click)="download()">
             {{ i18n.t('invoices.csv') }}
           </button>
+          @if (detail.invoice.kind === 'invoice') {
+            <a class="btn btn-secondary" [routerLink]="['/invoices', detail.invoice.id, 'premium']">
+              {{ i18n.t('premium.link') }}
+            </a>
+          }
         </div>
 
         <flie-invoice-particulars [detail]="detail" [settings]="overview()?.settings ?? null" />
@@ -511,6 +517,8 @@ const text = (form: FormData, name: string): string => {
             </section>
           }
         }
+        <flie-e-invoice [detail]="detail" [settings]="overview()?.settings ?? null" />
+
         @if (detail.invoice.state === 'issued') {
           <p class="small" data-archive>
             @if (detail.invoice.archiveUntil; as until) {
