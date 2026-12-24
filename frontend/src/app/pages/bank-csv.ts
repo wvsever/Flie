@@ -67,7 +67,8 @@ const NAMES: Readonly<Record<CsvField, readonly RegExp[]>> = {
     /^(omschrijving|libelle|description|details)$/,
   ],
   moreText: [
-    /^(gestructureerde|structured) |structuree/,
+    /structuree/,
+    /^structured /,
     /mededeling|communication|message/,
     /^(omschrijving|libelle|description|details)$/,
   ],
