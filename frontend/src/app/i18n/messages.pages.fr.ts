@@ -5468,6 +5468,41 @@ export const pagesFr: PageMessages = {
   'agreements.usedIn': 'Utilisée dans',
   'agreements.law':
     'Calcul des dates : loi du 5 décembre 1968, art. 25, 26, 31 et 32. Un arrêté royal rétroagit au début de la convention, au plus un an avant sa publication. Un avis compte quinze jours après sa publication.',
+  'agreements.behind': 'Convention collective derrière ces chiffres :',
+  'ownAgreements.title': 'Ajoutées par votre entreprise',
+  'ownAgreements.intro':
+    'Les conventions qui ne sont pas dans la liste ci-dessus, comme une convention de votre propre entreprise. Recopiez-les de la convention elle-même ; Flie ne recherche rien, et aucun chiffre dans Flie ne change à cause d’elles.',
+  'ownAgreements.none': 'Aucune convention ajoutée.',
+  'ownAgreements.add': 'Ajouter une convention',
+  'ownAgreements.name': 'Son objet',
+  'ownAgreements.number': 'Numéro d’enregistrement, s’il est connu (par exemple 123456/CO/124)',
+  'ownAgreements.concludedOn': 'Conclue le',
+  'ownAgreements.startsOn': 'En vigueur à partir du',
+  'ownAgreements.endsOn': 'Dernier jour (laisser vide sans date de fin)',
+  'ownAgreements.noticeOn': 'Avis au Moniteur belge, s’il est connu',
+  'ownAgreements.decreeSignedOn': 'Arrêté royal du, s’il existe',
+  'ownAgreements.decreePublishedOn': 'Arrêté royal publié le',
+  'ownAgreements.record': 'Ajouter la convention',
+  'ownAgreements.recorded': 'Ajoutée : {title}.',
+  'ownAgreements.remove': 'Supprimer',
+  'ownAgreements.removeOne': 'Supprimer {title}',
+  'ownAgreements.removed': 'Supprimée : {title}.',
+  'ownAgreements.concluded': 'Conclue le {date}',
+  'ownAgreements.numbered': 'N° {number} du {date}',
+  'ownAgreements.taken': 'Une convention avec ce numéro est déjà dans votre liste.',
+  'ownAgreements.full':
+    'Votre liste est pleine (100 conventions). Supprimez-en une dont vous n’avez plus besoin.',
+  'ownAgreements.titleNeeded': 'Indiquez l’objet de la convention, en 160 caractères au maximum.',
+  'ownAgreements.daysNeeded': 'Indiquez le jour de la conclusion et le jour du début.',
+  'ownAgreements.endBeforeStart': 'Le dernier jour précède le premier jour.',
+  'ownAgreements.decreeDays':
+    'Indiquez les deux jours de l’arrêté royal, ou aucun. Il est publié le jour de sa signature ou après.',
+  'ownAgreements.binds.decree':
+    'Lie tous les employeurs de sa commission paritaire à partir du {from} : arrêté royal du {signed}, Moniteur belge du {published}.',
+  'ownAgreements.binds.notice':
+    'Si elle a été conclue en commission paritaire, elle lie les employeurs non membres des organisations signataires à partir du {from}, sauf clause contraire écrite d’un contrat individuel : avis au Moniteur belge du {published}. Un employeur qui l’a signée est lié dès le début.',
+  'ownAgreements.binds.unknown':
+    'Un employeur qui l’a signée, ou membre d’une organisation signataire, est lié dès le début (loi du 5 décembre 1968, art. 19). Aucun avis ni arrêté royal n’est indiqué.',
   'agreements.version': 'Liste version {number} du {date}.',
   'allowances.title': 'Suppléments et indemnités du secteur',
   'allowances.link': 'Suppléments, chèques-repas, outillage, et nourriture et logement',

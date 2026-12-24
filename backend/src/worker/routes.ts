@@ -59,6 +59,9 @@ export type RouteId =
   | 'preventionDocuments.list'
   | 'preventionDocuments.add'
   | 'preventionDocument.remove'
+  | 'companyAgreements.list'
+  | 'companyAgreements.add'
+  | 'companyAgreement.remove'
   | 'companyRecognitions.list'
   | 'companyRecognitions.add'
   | 'companyRecognition.remove'
@@ -647,6 +650,12 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'preventionDocuments.list', POST: 'preventionDocuments.add' },
   },
   { path: '/prevention-documents/:id', methods: { DELETE: 'preventionDocument.remove' } },
+  // Collective agreements the company adds (BC30, ADR 0074).
+  {
+    path: '/company-agreements',
+    methods: { GET: 'companyAgreements.list', POST: 'companyAgreements.add' },
+  },
+  { path: '/company-agreements/:id', methods: { DELETE: 'companyAgreement.remove' } },
   { path: '/company-recognitions/:id', methods: { DELETE: 'companyRecognition.remove' } },
   { path: '/projects/:id/claim-statements', methods: { GET: 'project.claimStatements.get' } },
   { path: '/public-claims/:id/statement', methods: { PUT: 'publicClaim.statement.save' } },

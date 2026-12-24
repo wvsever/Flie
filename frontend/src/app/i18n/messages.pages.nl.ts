@@ -5419,6 +5419,41 @@ export const pagesNl: PageMessages = {
   'agreements.usedIn': 'Gebruikt in',
   'agreements.law':
     'Zo berekent Flie de data: wet van 5 december 1968, art. 25, 26, 31 en 32. Een koninklijk besluit werkt terug tot het begin van de cao, hoogstens één jaar vóór de bekendmaking. Een bericht telt vanaf vijftien dagen erna.',
+  'agreements.behind': 'Cao achter deze cijfers:',
+  'ownAgreements.title': 'Toegevoegd door je bedrijf',
+  'ownAgreements.intro':
+    'Cao’s die niet in de lijst hierboven staan, zoals een cao van je eigen bedrijf. Typ ze over uit de cao zelf; Flie zoekt niets op, en geen enkel cijfer in Flie verandert erdoor.',
+  'ownAgreements.none': 'Geen cao toegevoegd.',
+  'ownAgreements.add': 'Cao toevoegen',
+  'ownAgreements.name': 'Waarover ze gaat',
+  'ownAgreements.number': 'Registratienummer, als het bekend is (bijvoorbeeld 123456/CO/124)',
+  'ownAgreements.concludedOn': 'Gesloten op',
+  'ownAgreements.startsOn': 'Van kracht vanaf',
+  'ownAgreements.endsOn': 'Laatste dag (leeg laten zonder einddatum)',
+  'ownAgreements.noticeOn': 'Bericht in het Belgisch Staatsblad, als het bekend is',
+  'ownAgreements.decreeSignedOn': 'Koninklijk besluit van, als er een is',
+  'ownAgreements.decreePublishedOn': 'Koninklijk besluit bekendgemaakt op',
+  'ownAgreements.record': 'Cao toevoegen',
+  'ownAgreements.recorded': 'Toegevoegd: {title}.',
+  'ownAgreements.remove': 'Verwijderen',
+  'ownAgreements.removeOne': '{title} verwijderen',
+  'ownAgreements.removed': 'Verwijderd: {title}.',
+  'ownAgreements.concluded': 'Gesloten op {date}',
+  'ownAgreements.numbered': 'Nr. {number} van {date}',
+  'ownAgreements.taken': 'Er staat al een cao met dit nummer in je lijst.',
+  'ownAgreements.full':
+    'Je lijst is vol (100 cao’s). Verwijder er een die je niet meer nodig hebt.',
+  'ownAgreements.titleNeeded': 'Typ waarover de cao gaat, in hoogstens 160 tekens.',
+  'ownAgreements.daysNeeded': 'Vul de dag in waarop ze gesloten is en de dag waarop ze begint.',
+  'ownAgreements.endBeforeStart': 'De laatste dag valt voor de eerste dag.',
+  'ownAgreements.decreeDays':
+    'Vul beide dagen van het koninklijk besluit in, of geen van beide. Het wordt bekendgemaakt op of na de dag van ondertekening.',
+  'ownAgreements.binds.decree':
+    'Bindt elke werkgever van haar paritair comité vanaf {from}: koninklijk besluit van {signed}, Belgisch Staatsblad van {published}.',
+  'ownAgreements.binds.notice':
+    'Als ze in een paritair comité is gesloten, bindt ze werkgevers buiten de ondertekenende organisaties vanaf {from}, tenzij een individuele arbeidsovereenkomst er schriftelijk van afwijkt: bericht in het Belgisch Staatsblad van {published}. Een werkgever die ze zelf ondertekende, is gebonden vanaf het begin.',
+  'ownAgreements.binds.unknown':
+    'Een werkgever die ze ondertekende, of lid is van een organisatie die dat deed, is gebonden vanaf het begin (wet van 5 december 1968, art. 19). Er is geen bericht of koninklijk besluit ingevuld.',
   'agreements.version': 'Lijst versie {number} van {date}.',
   'allowances.title': 'Sectortoeslagen en -vergoedingen',
   'allowances.link': 'Toeslagen, maaltijdcheques, gereedschap, en kost en huisvesting',
