@@ -90,6 +90,8 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   federalAsbestos: view.federalAsbestos,
   federalElectricalCheck: view.federalElectricalCheck,
   regionalBrusselsWaste: view.regionalBrusselsWaste,
+  regionalFlemishWaste: view.regionalFlemishWaste,
+  regionalWalloonWaste: view.regionalWalloonWaste,
   regionalFinds: view.regionalFinds,
   regionalEnergyPapers: view.regionalEnergyPapers,
   chainCheck: view.chainCheck,

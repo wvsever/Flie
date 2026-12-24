@@ -144,6 +144,8 @@ export interface CompanyChoices {
   readonly federalAsbestos?: boolean;
   readonly federalElectricalCheck?: boolean;
   readonly regionalBrusselsWaste?: boolean;
+  readonly regionalFlemishWaste?: boolean;
+  readonly regionalWalloonWaste?: boolean;
   readonly regionalFinds?: boolean;
   readonly regionalEnergyPapers?: boolean;
   /** Whether the ready-to-start check names the Flemish chain check; off by default. */
@@ -653,6 +655,24 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
               <label class="choice">
                 <input
                   type="checkbox"
+                  name="regionalFlemishWaste"
+                  [checked]="draftFlemishWaste()"
+                  (change)="draftFlemishWaste.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.flemishWaste') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="regionalWalloonWaste"
+                  [checked]="draftWalloonWaste()"
+                  (change)="draftWalloonWaste.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.regional.walloonWaste') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
                   name="regionalFinds"
                   [checked]="draftFinds()"
                   (change)="draftFinds.set($any($event.target).checked)"
@@ -1086,6 +1106,8 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftAsbestos = signal(false);
   protected readonly draftElectrical = signal(false);
   protected readonly draftBrusselsWaste = signal(false);
+  protected readonly draftFlemishWaste = signal(false);
+  protected readonly draftWalloonWaste = signal(false);
   protected readonly draftFinds = signal(false);
   protected readonly draftEnergyPapers = signal(false);
   protected readonly draftNoticeCount = signal<EconomicNoticeCount | null>(null);
@@ -1231,6 +1253,8 @@ export class CompanyChoicesPage implements OnInit {
     this.draftAsbestos.set(choices.federalAsbestos === true);
     this.draftElectrical.set(choices.federalElectricalCheck === true);
     this.draftBrusselsWaste.set(choices.regionalBrusselsWaste === true);
+    this.draftFlemishWaste.set(choices.regionalFlemishWaste === true);
+    this.draftWalloonWaste.set(choices.regionalWalloonWaste === true);
     this.draftFinds.set(choices.regionalFinds === true);
     this.draftEnergyPapers.set(choices.regionalEnergyPapers === true);
     this.draftNoticeCount.set(choices.economicNoticeCount ?? null);
@@ -1294,6 +1318,8 @@ export class CompanyChoicesPage implements OnInit {
           federalAsbestos: this.draftAsbestos(),
           federalElectricalCheck: this.draftElectrical(),
           regionalBrusselsWaste: this.draftBrusselsWaste(),
+          regionalFlemishWaste: this.draftFlemishWaste(),
+          regionalWalloonWaste: this.draftWalloonWaste(),
           regionalFinds: this.draftFinds(),
           regionalEnergyPapers: this.draftEnergyPapers(),
           chainCheck: this.draftChainCheck(),

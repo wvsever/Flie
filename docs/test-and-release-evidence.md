@@ -89,3 +89,4 @@
 | [EV-374d7e20-e683-48bd-9a6e-3f11ba597596](evidence/ev-374d7e20-e683-48bd-9a6e-3f11ba597596.md#ev-374d7e20-e683-48bd-9a6e-3f11ba597596) | Papers for the energy performance declaration per region (BC40) |
 | [EV-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3](evidence/ev-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3.md#ev-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3) | The Flemish chain check on the ready-to-start check, as a company choice (BC36 with BC4) |
 | [EV-7b0e3ea6-e481-4c9f-94b3-a621d3912d14](evidence/ev-7b0e3ea6-e481-4c9f-94b3-a621d3912d14.md#ev-7b0e3ea6-e481-4c9f-94b3-a621d3912d14) | What to do with an archaeological find, per region (BC39) |
+| [EV-212749c0-9037-439a-8f24-69bb96d7a2d7](evidence/ev-212749c0-9037-439a-8f24-69bb96d7a2d7.md#ev-212749c0-9037-439a-8f24-69bb96d7a2d7) | Construction waste in Flanders and Wallonia as advice on a site (BC39) |

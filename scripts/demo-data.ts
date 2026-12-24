@@ -2781,6 +2781,8 @@ async function companyChoices(): Promise<{
     federalAsbestos: true,
     federalElectricalCheck: true,
     regionalBrusselsWaste: true,
+    regionalFlemishWaste: true,
+    regionalWalloonWaste: true,
     regionalFinds: true,
     regionalEnergyPapers: true,
     version: 0,

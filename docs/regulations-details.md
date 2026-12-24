@@ -399,6 +399,8 @@ Built on 6 December 2026 ([ADR 0036](adr/0036-site-permits.md)): the "notice pos
 
 **Progress:** 23 December 2026: VLAREM II arts. 5.2.2.4bis.1 to 5.2.2.4bis.10 and rubric 2.2.2, h), on crushing a site's own rubble there, were read by an AI and are shown as advice on a Flemish site when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-23-december-2026-a-rubble-crusher-on-a-flemish-site)). No engine rule, nothing recorded, not validated by a specialist.
 
+**Progress:** 24 December 2026: the rules on sorting, carrying and tracing construction and demolition waste in Flanders (VLAREMA and Materials Decree, art. 25) and what the saved Walloon texts say (decree of 9 March 2023; storage on site, decree of 27 May 2004) are shown as advice when the company switches them on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-24-december-2026-construction-waste-in-flanders-and-wallonia)). Not saved, so not read: the detailed Walloon sorting rules and the limit of heading 45.92.01. No engine rule, not validated by a specialist.
+
 ## REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd
 
 **Privacy and retention**

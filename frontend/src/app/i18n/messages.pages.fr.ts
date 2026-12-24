@@ -3776,6 +3776,48 @@ export const pagesFr: PageMessages = {
     'Conservez les documents dans votre registre de déchets à votre siège d’exploitation, au moins cinq ans (ordonnance, art. 45, § 3).',
   'siteWaste.source':
     'Arrêté du gouvernement bruxellois du 1er décembre 2016 (Brudalex) et ordonnance déchets du 14 juin 2012, lus dans le texte néerlandais conservé pour Flie. Une sélection : les terres excavées et les granulats recyclés ont leurs propres règles, et les règles sur les déchets d’amiante n’y figurent pas. Non validé par un spécialiste.',
+  'siteWaste.flanders.title': 'Déchets de construction (Flandre)',
+  'siteWaste.flanders.sort':
+    'Séparez chaque type de déchets, entre autres gravats, bois, métal, verre, béton cellulaire, plaques de plâtre, plastiques durs et films, et toujours les déchets dangereux et tout ce qui contient ou pourrait contenir de l’amiante. À partir du 1er janvier 2027 aussi la laine de verre, la laine de roche et les revêtements de toiture bitumineux.',
+  'siteWaste.flanders.mixed':
+    'Un conteneur pour déchets de construction mélangés n’est permis que pour des déchets secs et non dangereux venant directement du chantier, jamais avec de l’amiante, et seulement si l’une de ces conditions est remplie : l’espace d’un seul tenant pour les conteneurs est de 40 m² au plus, tout le chantier donne moins de 40 m³ de déchets de construction et de démolition mélangés, ou le coordinateur de sécurité a déclaré avec motifs pourquoi ils ne peuvent pas être séparés.',
+  'siteWaste.flanders.refused':
+    'Le collecteur regarde dans le conteneur mélangé avant de charger. S’il y a des déchets dangereux, un appareil électrique ou de l’amiante, le conteneur est refusé et vous les en retirez.',
+  'siteWaste.flanders.form':
+    'Les déchets voyagent avec un formulaire d’identification, numérique depuis 2023, aussi quand vous transportez vos propres déchets.',
+  'siteWaste.flanders.own':
+    'Aucun formulaire n’est nécessaire quand un petit entrepreneur de moins de dix travailleurs apporte ses propres déchets à un point de collecte, ni pour les déchets d’un entretien chez un client. Demandez quand même le récépissé.',
+  'siteWaste.flanders.responsible':
+    'L’entrepreneur des travaux est responsable de la collecte séparée et de l’évacuation correcte des déchets.',
+  'siteWaste.flanders.plan':
+    'Préparez un plan de gestion des déchets et de démolition avant le début de travaux soumis à un permis d’environnement flamand, au-delà de 1 000 m³ pour des bâtiments non résidentiels ou de 5 000 m³ pour des bâtiments surtout résidentiels, sauf les maisons unifamiliales. Pour la démolition, la rénovation ou le démontage dans des travaux d’infrastructure et l’entretien d’infrastructures, la limite est de 250 m³.',
+  'siteWaste.flanders.demolition':
+    'Pour une démolition, une rénovation ou un démontage au-delà de ces limites : avant la réception, envoyez à l’organisme de gestion de la démolition les récépissés des déchets dangereux ou peut-être pollués, et remettez l’attestation de démolition au titulaire du permis.',
+  'siteWaste.flanders.receipt':
+    'Demandez un récépissé à chaque remise de déchets et soyez en mesure de le montrer pendant au moins cinq ans.',
+  'siteWaste.flanders.register':
+    'Tenez un registre des déchets que vous produisez et complétez-le au moins chaque mois. Une collection de formulaires d’identification peut suffire, complétée par les évacuations qui n’en demandaient pas.',
+  'siteWaste.flanders.source':
+    'VLAREMA (arrêté du Gouvernement flamand du 17 février 2012) et décret flamand sur les matériaux du 23 décembre 2011, lus dans le texte néerlandais conservé pour Flie. Une sélection : les terres excavées et l’inventaire amiante ont leurs propres règles. Non validé par un spécialiste.',
+  'siteWaste.wallonia.title': 'Déchets de construction (Wallonie)',
+  'siteWaste.wallonia.sort':
+    'Triez les déchets comme les règles en vigueur le demandent. Flie n’a pas lu la liste détaillée de ce qu’il faut séparer : demandez au bureau ou au collecteur.',
+  'siteWaste.wallonia.hazardous':
+    'Ne mélangez jamais des déchets dangereux avec autre chose, même avec d’autres déchets dangereux, sauf si un permis l’autorise. Ils partent avec un document de traçabilité.',
+  'siteWaste.wallonia.abandon':
+    'N’abandonnez aucun déchet et apportez-les seulement à des endroits prévus ou autorisés.',
+  'siteWaste.wallonia.storage':
+    'Si le stockage de déchets non triés sur le chantier est une activité classée (rubrique 45.92.01) : aires délimitées, rien ne brûle, déchets autres qu’inertes dans un conteneur ou de façon à ne pas polluer le sol et l’eau, conteneur plein évacué dans les deux jours ouvrables, et déchets inertes rangés proprement.',
+  'siteWaste.wallonia.handover':
+    'Remettez les déchets à un collecteur, un négociant ou une installation qui a l’agrément, l’enregistrement ou l’autorisation requis, sauf si vous les traitez vous-même.',
+  'siteWaste.wallonia.own':
+    'Vous pouvez transporter vos propres déchets dangereux sans agrément de transporteur jusqu’à 250 kg par mois, vers un collecteur ou une installation autorisés.',
+  'siteWaste.wallonia.register':
+    'Celui qui produit des déchets dangereux tient un registre de déchets.',
+  'siteWaste.wallonia.classified':
+    'Pour ce stockage classé : un panneau lisible à l’entrée, une personne responsable désignée, un plan de travail, et un registre ou la collection des bons, conservés jusqu’à trois ans au moins après la fin du chantier.',
+  'siteWaste.wallonia.source':
+    'Décret wallon du 9 mars 2023 relatif aux déchets et arrêté du Gouvernement wallon du 27 mai 2004 sur le stockage sur chantier (coordination officieuse), lus dans le texte conservé pour Flie. Une sélection : la quantité à partir de laquelle le stockage est classé et les règles de tri détaillées n’ont pas été lues. Non validé par un spécialiste.',
   'siteFinds.jump': 'Découvertes archéologiques',
   'siteFinds.stop':
     'Vous avez trouvé dans le sol quelque chose qui peut être archéologique, comme un vieux mur, une tombe, de la poterie ou des monnaies ? Arrêtez à cet endroit et prévenez tout de suite votre chef de chantier. Ce conseil et ces exemples viennent de Flie ; les lignes ci-dessous viennent du texte.',
@@ -5187,6 +5229,8 @@ export const pagesFr: PageMessages = {
   'choices.regional.flemishSoil': 'Flandre : terres excavées',
   'choices.regional.flemishCrusher': 'Flandre : concasseur sur chantier',
   'choices.regional.brusselsWaste': 'Bruxelles : déchets de construction',
+  'choices.regional.flemishWaste': 'Flandre : déchets de construction',
+  'choices.regional.walloonWaste': 'Wallonie : déchets de construction',
   'choices.regional.finds': 'Chaque région : une découverte archéologique pendant les travaux',
   'choices.regional.gasProof':
     'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',

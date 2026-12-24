@@ -3740,6 +3740,47 @@ export const pagesNl: PageMessages = {
     'Bewaar de documenten in uw afvalstoffenregister op uw uitbatingszetel, minstens vijf jaar (ordonnantie, art. 45, § 3).',
   'siteWaste.source':
     'Besluit van de Brusselse regering van 1 december 2016 (Brudalex) en afvalstoffenordonnantie van 14 juni 2012, gelezen in de tekst die voor Flie is bewaard. Een selectie: uitgegraven grond en gerecycleerde granulaten hebben eigen regels, en de regels over asbestafval staan er niet in. Niet gevalideerd door een specialist.',
+  'siteWaste.flanders.title': 'Bouwafval (Vlaanderen)',
+  'siteWaste.flanders.sort':
+    'Hou elke soort afval apart, onder meer puin, hout, metaal, glas, cellenbeton, gipskarton, harde kunststoffen en folies, en altijd gevaarlijk afval en alles waarin asbest zit of vermoed wordt. Vanaf 1 januari 2027 ook glaswol, rotswol en bitumineuze dakbedekking.',
+  'siteWaste.flanders.mixed':
+    'Eén container voor gemengd bouwafval mag alleen voor droog, niet-gevaarlijk afval rechtstreeks van de werf, nooit met asbest, en alleen als een van deze voorwaarden klopt: de aaneengesloten ruimte voor containers is hoogstens 40 m², de hele werf geeft minder dan 40 m³ gemengd bouw- en sloopafval, of de veiligheidscoördinator verklaarde met redenen waarom het niet gescheiden kan vrijkomen.',
+  'siteWaste.flanders.refused':
+    'De inzamelaar kijkt in de gemengde container voor hij laadt. Zit er gevaarlijk afval, een elektrisch toestel of asbest in, dan wordt de container geweigerd en haalt u dat eruit.',
+  'siteWaste.flanders.form':
+    'Afval rijdt met een identificatieformulier, digitaal sinds 2023, ook als u uw eigen afval vervoert.',
+  'siteWaste.flanders.own':
+    'Geen formulier is nodig als een kleine aannemer met minder dan tien werknemers zijn eigen afval naar een inzamelpunt brengt, of voor afval van onderhoud bij een klant. Vraag toch het afgiftebewijs.',
+  'siteWaste.flanders.responsible':
+    'De aannemer van de werken is verantwoordelijk voor de gescheiden inzameling en de correcte afvoer van het afval.',
+  'siteWaste.flanders.plan':
+    'Zorg voor een afvalbeheer- en sloopplan voor de start van werken met een omgevingsvergunning, boven 1.000 m³ voor niet-residentiële gebouwen of 5.000 m³ voor hoofdzakelijk residentiële, behalve eengezinswoningen. Voor sloop, renovatie of ontmanteling bij infrastructuurwerken en voor onderhoud van infrastructuur is de grens 250 m³.',
+  'siteWaste.flanders.demolition':
+    'Bij sloop, renovatie of ontmanteling boven die grenzen: bezorg vóór de oplevering de afgiftebewijzen van gevaarlijk en mogelijk verontreinigd afval aan de sloopbeheerorganisatie, en het sloopattest aan de vergunninghouder.',
+  'siteWaste.flanders.receipt':
+    'Vraag bij elke afgifte van afval een afgiftebewijs en zorg dat u het minstens vijf jaar kunt voorleggen.',
+  'siteWaste.flanders.register':
+    'Hou een register bij van het afval dat u produceert en vul het minstens elke maand aan. Een verzameling identificatieformulieren kan volstaan, aangevuld met de afvoer waarvoor er geen nodig was.',
+  'siteWaste.flanders.source':
+    'VLAREMA (besluit van de Vlaamse Regering van 17 februari 2012) en Materialendecreet van 23 december 2011, gelezen in de tekst die voor Flie is bewaard. Een selectie: uitgegraven bodem en de asbestinventaris hebben eigen regels. Niet gevalideerd door een specialist.',
+  'siteWaste.wallonia.title': 'Bouwafval (Wallonië)',
+  'siteWaste.wallonia.sort':
+    'Sorteer het afval zoals de geldende regels het vragen. Flie las de gedetailleerde lijst van wat apart moet niet: vraag het aan kantoor of aan de inzamelaar.',
+  'siteWaste.wallonia.hazardous':
+    'Meng gevaarlijk afval nooit met iets anders, ook niet met ander gevaarlijk afval, tenzij een vergunning het toelaat. Het vertrekt met een traceerbaarheidsdocument.',
+  'siteWaste.wallonia.abandon':
+    'Laat geen afval achter en breng het alleen naar plaatsen die ervoor bedoeld of vergund zijn.',
+  'siteWaste.wallonia.storage':
+    'Is de opslag van ongesorteerd afval op de werf een ingedeelde activiteit (rubriek 45.92.01), dan geldt: afgebakende zones, niets verbranden, ander dan inert afval in een container of zo dat bodem en water niet vervuilen, een volle container binnen twee werkdagen laten afvoeren, en inert afval netjes opslaan.',
+  'siteWaste.wallonia.handover':
+    'Geef het afval aan een inzamelaar, handelaar of inrichting met de erkenning, registratie of vergunning daarvoor, tenzij u het zelf behandelt.',
+  'siteWaste.wallonia.own':
+    'Uw eigen gevaarlijk afval mag u zonder erkenning als vervoerder vervoeren tot 250 kg per maand, naar een inzamelaar of inrichting die ervoor erkend of vergund is.',
+  'siteWaste.wallonia.register': 'Wie gevaarlijk afval produceert, houdt een afvalregister bij.',
+  'siteWaste.wallonia.classified':
+    'Voor die ingedeelde opslag: een leesbaar bord aan de ingang, een aangewezen verantwoordelijke, een werkplan, en een register of de verzamelde bonnen, bewaard tot minstens drie jaar na het einde van de werf.',
+  'siteWaste.wallonia.source':
+    'Waals decreet van 9 maart 2023 over afval en besluit van de Waalse regering van 27 mei 2004 over opslag op de werf (officieuze coördinatie), gelezen in de tekst die voor Flie is bewaard. Een selectie: vanaf welke hoeveelheid opslag ingedeeld is en de gedetailleerde sorteerregels zijn niet gelezen. Niet gevalideerd door een specialist.',
   'siteFinds.jump': 'Archeologische vondsten',
   'siteFinds.stop':
     'Iets in de grond gevonden dat archeologisch kan zijn, zoals een oude muur, een graf, aardewerk of munten? Stop op die plek en verwittig meteen uw werfleider. Dit advies en deze voorbeelden zijn van Flie; de regels hieronder komen uit de tekst.',
@@ -5145,6 +5186,8 @@ export const pagesNl: PageMessages = {
   'choices.regional.flemishSoil': 'Vlaanderen: uitgegraven bodem',
   'choices.regional.flemishCrusher': 'Vlaanderen: puinbreker op de werf',
   'choices.regional.brusselsWaste': 'Brussel: bouwafval',
+  'choices.regional.flemishWaste': 'Vlaanderen: bouwafval',
+  'choices.regional.walloonWaste': 'Wallonië: bouwafval',
   'choices.regional.finds': 'Elk gewest: een archeologische vondst tijdens de werken',
   'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
   'choices.regional.energyPapers': 'Energieprestatie: wat de aannemer bezorgt',

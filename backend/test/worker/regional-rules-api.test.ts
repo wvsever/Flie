@@ -56,18 +56,24 @@ describe('regional rules on a site', () => {
     expect(await rules()).toEqual([]);
   });
 
-  it('shows the Brussels waste rules in Brussels only', async () => {
+  it('shows each region’s own waste rules, and none without a region', async () => {
     const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
     const saved = await call('/api/v1/company-choices', {
       method: 'PUT',
       cookie: admin,
-      body: { ...current, regionalDust: false, regionalBrusselsWaste: true },
+      body: {
+        ...current,
+        regionalDust: false,
+        regionalBrusselsWaste: true,
+        regionalFlemishWaste: true,
+        regionalWalloonWaste: true,
+      },
     });
     expect(saved.status).toBe(200);
     for (const [region, shown] of [
       ['brussels', ['brussels-waste']],
-      ['flanders', []],
-      ['wallonia', []],
+      ['flanders', ['flemish-waste']],
+      ['wallonia', ['walloon-waste']],
       [null, []],
     ] as const) {
       await set('region', region);

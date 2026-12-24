@@ -116,6 +116,32 @@ describe('SiteRegionalRules (BC39, ADR 0093)', () => {
     expect(root().querySelector('input, button, form, select')).toBeNull();
   });
 
+  for (const [region, rule, title, parts] of [
+    [
+      'flanders',
+      'flemish-waste',
+      'Construction waste (Flanders)',
+      ['From 1 January 2027 also glass wool', '40 m² at most', '(art. 4.3.2, § 5)', 'every month'],
+    ],
+    [
+      'wallonia',
+      'walloon-waste',
+      'Construction waste (Wallonia)',
+      ['Never mix hazardous waste', 'within two working days', '250 kg a month', '(art. 35)'],
+    ],
+  ] as const) {
+    it(`shows the waste rules of ${region}`, async () => {
+      render(region);
+      http.expectOne(URL).flush({ rules: [rule] });
+      await settle(fixture);
+      expect(headings()).toEqual([title]);
+      for (const part of [...parts, 'Not validated by a specialist'])
+        expect(root().textContent).toContain(part);
+      expect(root().textContent).not.toContain('Brudalex');
+      expect(root().querySelector('input, button, form, select')).toBeNull();
+    });
+  }
+
   for (const [region, title, parts] of [
     [
       'flanders',

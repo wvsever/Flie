@@ -58,7 +58,13 @@ import { SiteWasteCard } from './site-waste';
       <flie-site-soil region="brussels" />
     }
     @if (shown().includes('brussels-waste')) {
-      <flie-site-waste />
+      <flie-site-waste region="brussels" />
+    }
+    @if (shown().includes('flemish-waste')) {
+      <flie-site-waste region="flanders" />
+    }
+    @if (shown().includes('walloon-waste')) {
+      <flie-site-waste region="wallonia" />
     }
     @if (shown().includes('finds') && site().region; as region) {
       <flie-site-finds [region]="region" />
