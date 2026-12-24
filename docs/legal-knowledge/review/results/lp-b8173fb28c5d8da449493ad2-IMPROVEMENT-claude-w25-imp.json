@@ -1,0 +1,691 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b8173fb28c5d8da449493ad2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:00:06Z",
+  "completedAt": "2026-12-24T13:22:20Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "gazette-2025-04-29-codt-r-iv-1-1",
+      "sourceSha256": "fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66"
+    },
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "walloon-codt-r-iv-1-1-nomenclature-wallex-2025",
+      "sourceSha256": "ca46acd205dde75f100fa089709a04264888d68c30a2d477dc6d1675d75b3517"
+    },
+    {
+      "sourceId": "walloon-planning-code-codt-regulatory-part-fr",
+      "sourceSha256": "8c6f2ea0f74bcc89e977884746588b9a204ca20c448fdb906013a623fe099179"
+    }
+  ],
+  "assigned": [
+    "lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e",
+    "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d",
+    "lk-2e5efb75-96bb-480c-8066-0756152ae4c4",
+    "lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197",
+    "lk-63a7db1e-f6e3-462a-96eb-43baf5e67963",
+    "lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff",
+    "lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-056a8daf-6cd5-4dc5-b60a-a842a50c7d4e",
+      "inputSha256": "7835f8516e75126a84c3a18cd282587f7041c812d2bc0ef8d9721d18be91fe4a",
+      "outputSha256": "fbd7ff4acf08ad988a3db111fe31990a9b647dbcb76e8c7f8d4a423e35bb2cea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5 says that during the blocking period nobody (niemand) may carry out new works; the actor names only clients and the City, while the ban also reaches contractors and any other party carrying out works.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name everyone carrying out works (clients and their contractors) as bound by the ban, with clients as the ones who notify or request an exception.",
+          "evidenceIds": ["e1", "e2"],
+          "id": "f1",
+          "resolutionNote": "Accepted. Art. 5.1 says the blocking period is the period after category 1 works 'waarin niemand nieuwe werken mag uitvoeren' (e1, e2), so the ban reaches everyone. The actor now names anyone carrying out works, including clients and their contractors, with the client notifying or requesting an exception (e13, e14) and the City and college deciding derogations (e16).",
+          "resolutionEvidence": ["e1", "e2", "e13", "e14", "e16"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-b f1] The blocking period follows only 'werken van categorie 1', and the exceptions refer to urgent works (art. 50.5), specific works (art. 50.6) and unforeseeable connections (art. 53). Those terms are defined in art. 50 (category 1: more than 50 m² or 100 running metres opened, or a boring over 50 m) and art. 53. The record has no relationship to the existing definition record lk-8b58749c-7629-4e66-9b84-b9833325cadf (art. 50 categories).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a DEPENDS_ON relationship to lk-8b58749c-7629-4e66-9b84-b9833325cadf and a pointer to the art. 53 definition of an unforeseeable customer connection.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. A DEPENDS_ON relationship to lk-8b58749c-7629-4e66-9b84-b9833325cadf (art. 50 categories, urgent and specific works) is added on e1, e9 and e15, and a limitation points to the art. 53 definition of an unforeseeable customer connection or specific request (p-b4b24f13cfd99b433ab47082), quoted as e27 and cited on the exception for unforeseeable connections; no separate record states art. 53.",
+          "resolutionEvidence": ["e1", "e9", "e15", "e27", "p-b4b24f13cfd99b433ab47082"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af2f6ba40463dfd35af265d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c1a42bba8555b215941cff1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b24f13cfd99b433ab47082",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d2ee2828bee1ad8d386320a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce03bf0d03afec3152332bd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090"
+      },
+      "unreadSources": [],
+      "notes": "Actor corrected; DEPENDS_ON art. 50 and art. 53 pointer added; schemaVersion 1.2.0 for the typed relationship."
+    },
+    {
+      "propositionId": "lk-247d1d59-02b3-4305-bbd2-a7f5a9e5048d",
+      "inputSha256": "f1cae0611c6a36d38800db7a3d66859b57ca20d2b95e5e9a816f7f935e18bfc9",
+      "outputSha256": "39fcd9f8a2a2f2e8c46cac7ed0c5c09c4d27f97d7d23c11d6ad2c85e293d08bd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The ban on parking passenger cars in the site zone and the parking of site vans comes from the Ghent interpretative note to art. 38 and is a site-zone use rule distinct from the storage regime; the note also says that otherwise vehicles must park lawfully elsewhere, which is not stated. Kept as one article-level storage record, but a separate record for the parking rule would be cleaner.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally move the parking rule (with the instruction to park lawfully elsewhere) to its own record.",
+          "id": "f1",
+          "resolutionNote": "Accepted in part, as both reviewers allow: the omitted clause of the Ghent interpretative note to art. 38, 'Zoniet moet er reglementair geparkeerd worden op een andere plaats' (p-28c65a554e44af7eabfbf693), is added to the parking condition and quoted as e22 and e23. The parking rule is not split off: both reviewers call the split optional, and the record as a whole concerns use of the site zone and public domain for the works; a limitation says so.",
+          "resolutionEvidence": ["e1", "e8", "e22", "e23"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e8"],
+          "explanation": "[Opus claude-w25-rev-b f1] The ban on parking passenger cars in the site zone and the rule on parking site vans comes from the Ghent interpretative note to art. 38. It is about vehicle parking in the site zone, not storage of materials, and could stand as its own record. The note also requires lawful parking elsewhere ('Zoniet moet er reglementair geparkeerd worden op een andere plaats'), and the record leaves this out. This is not material, because the whole record concerns use of the site zone and public domain for the works.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally split the site-zone parking rule (with 'otherwise park lawfully elsewhere') into its own record, or add the missing clause.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolutionNote": "Accepted in part, as both reviewers allow: the omitted clause of the Ghent interpretative note to art. 38, 'Zoniet moet er reglementair geparkeerd worden op een andere plaats' (p-28c65a554e44af7eabfbf693), is added to the parking condition and quoted as e22 and e23. The parking rule is not split off: both reviewers call the split optional, and the record as a whole concerns use of the site zone and public domain for the works; a limitation says so.",
+          "resolutionEvidence": ["e1", "e8", "e22", "e23"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e4"],
+          "explanation": "[Opus claude-w25-rev-b f2] 'Working days' (werkdagen) is defined in art. 59: Monday to Friday except statutory public holidays. The record does not say so, and it does not link the existing record lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75 (arts. 29 and 59).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the art. 59 meaning of working day for the five-working-day terms.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Accepted. Art. 59 (p-134b1838ea9ecbd9fb564b8e) defines 'werkdag' as 'Maandag t.e.m. vrijdag, met uitzondering van wettelijke feestdagen'; quoted as e24 and stated in the timing, with a pointer to lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75 for working hours.",
+          "resolutionEvidence": ["e24", "p-134b1838ea9ecbd9fb564b8e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28c65a554e44af7eabfbf693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Lawful-parking clause and art. 59 working-day meaning added."
+    },
+    {
+      "propositionId": "lk-2e5efb75-96bb-480c-8066-0756152ae4c4",
+      "inputSha256": "fd8a8d954391090922cbb5632300c2a37733803be0c5f162276b719e5d3aaf1c",
+      "outputSha256": "6cc338ec67b2f8c9393bbce9b3a9777f3bfb7bb796dd737ba8681c3c67a6a790",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins independent rules with different triggers and actors: the client's definitive-repair start term (37.3, al. 1), the provisional-repair term (37.2), the improved-repair term after a City warning (37.3) and the separate art. 37.4 regime under which the City may itself order the definitive repair at the client's cost in listed cases, with a ten-working-day start term carried out by the City's contractor. The 37.4 regime is a City power with its own case list, not a client repair term, and each term is independently actionable and amendable.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) client repair terms of arts. 37.2-37.3 (provisional repair within 5 working days where it applies; definitive repair start within 5 working days; improved repair within 10 working days after the warning, with their extensions), or one record per term, and (b) a record for art. 37.4 (cases in which the City may order the definitive repair at the client's cost, the client's digital confirmation before the works, the 10-working-day start term and its extension, and charging only actual work at market prices).",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e7", "e6", "e18", "e19", "e12"],
+          "id": "f1",
+          "resolutionNote": "Accepted; the archived art. 37 supports it: art. 37.2 (provisional repair, p-cce4afbed54507ca931e0766), art. 37.3 para. 1 (client's definitive-repair start within five working days, p-9de581a0ae088f528ecc8275), art. 37.3 improved repair after a warning (p-9de581a0ae088f528ecc8275, p-7838b0f4d7fb1ee176e188a5) and art. 37.4 (the City's own power to order the definitive repair at the client's cost in listed cases, with a ten-working-day start term, p-7838b0f4d7fb1ee176e188a5, p-71ba7e7ffb082b70e2ef16be) have different triggers and actors. Split into four atomic successors: lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87 (art. 37.2), lk-a881ccb4-35c4-40cc-923a-174bb6babe71 (art. 37.3, para. 1), lk-3706cf84-71bc-4398-9874-adf8414df3b9 (art. 37.3 improved repair) and lk-4c57eaa2-ec63-4149-9a2d-a48388f03a57 (art. 37.4, with the client's digital confirmation before the works and charging only actual work at market prices). The original keeps its text and evidence with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "e6",
+            "e18",
+            "e19",
+            "e12",
+            "p-cce4afbed54507ca931e0766",
+            "p-9de581a0ae088f528ecc8275",
+            "p-7838b0f4d7fb1ee176e188a5",
+            "p-71ba7e7ffb082b70e2ef16be"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 37.5 lets the City repair ex officio, from the next working day after warning (at once for acute safety), any badly repaired work carried out in the blocking period, and only outside the blocking period does the City always give the client the chance of improved repair under 37.3; the 10-working-day improved-repair window is therefore not assured for works in the blocking period.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State in the improved-repair record that for works in the blocking period the City may instead repair ex officio from the next working day after warning (art. 37.5).",
+          "evidenceIds": ["e6"],
+          "id": "f2",
+          "resolutionNote": "Accepted. Art. 37.5 (p-71ba7e7ffb082b70e2ef16be, p-6a5946ba62e3cd1bf8af7a09) lets the City have any badly repaired work carried out in the blocking period repaired ex officio at once, starting on the next working day after warning and at once for acute safety reasons, while outside the blocking period the City always gives the responsible client the chance of improved repair under art. 37.3. Stated as an exception and timing entry in the improved-repair successor lk-3706cf84-71bc-4398-9874-adf8414df3b9.",
+          "resolutionEvidence": ["e6", "p-71ba7e7ffb082b70e2ef16be", "p-6a5946ba62e3cd1bf8af7a09"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus claude-w25-rev-a f3] The record does not say when provisional repair applies: under art. 37.2 where the client exceptionally cannot repair definitively at once (within five working days), where the City's contractor does the definitive repair, in the art. 34.1 accessibility situations or where specific circumstances require it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 37.2 cases in which provisional repair applies.",
+          "evidenceIds": ["e7", "e8"],
+          "id": "f3",
+          "resolutionNote": "Accepted. Art. 37.2 (p-cce4afbed54507ca931e0766) makes provisional repair apply where the client by way of exception cannot repair definitively at once (within five working days), where the City's contractor does the definitive repair, in the art. 34.1 situations on less nuisance and accessibility or where specific circumstances require it. Stated as conditions in successor lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87; art. 34.1 itself was not analysed and a limitation says so.",
+          "resolutionEvidence": ["e7", "e8", "p-cce4afbed54507ca931e0766"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e2"],
+          "explanation": "[Opus claude-w25-rev-b f1] The five- and ten-working-day terms use 'werkdagen', which art. 59 defines as Monday to Friday except statutory public holidays. The record does not state this. Art. 37.5 also sets a further term, which is outside the record's stated scope of 37.2-37.4: in a blocking period, ex officio repair may start on the next working day after the warning, and at once for acute safety reasons. It is not mentioned as related context.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 59 definition of working day, and a limitation pointing to the art. 37.5 ex officio repair terms.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolutionNote": "Accepted. Art. 59 (p-134b1838ea9ecbd9fb564b8e) defines working days as Monday to Friday except statutory public holidays; each successor quotes it in its timing. The art. 37.5 ex officio repair terms are stated in lk-3706cf84-71bc-4398-9874-adf8414df3b9 as above.",
+          "resolutionEvidence": ["e2", "p-134b1838ea9ecbd9fb564b8e", "p-6a5946ba62e3cd1bf8af7a09"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7838b0f4d7fb1ee176e188a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ba7e7ffb082b70e2ef16be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a5946ba62e3cd1bf8af7a09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d2ee2828bee1ad8d386320a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent NINF regulation art. 34.1 (less nuisance and accessibility) and art. 44 (guarantee period): not analysed for the successors.",
+        "SB 250 standard specification: not read for these records."
+      ],
+      "notes": "Original marked SPLIT (schemaVersion 1.2.0 for lifecycle); four successors carry SPLIT_FROM; new records carry no review. No typed edge in the corpus pointed to the original; the unassigned record lk-6929ff17-cd80-43ce-8598-e7a619a08e91 names it in a limitation as holding the repair deadlines.",
+      "successorIds": [
+        "lk-e1ed32d0-c88a-4e69-9a42-e8c7875a0a87",
+        "lk-a881ccb4-35c4-40cc-923a-174bb6babe71",
+        "lk-3706cf84-71bc-4398-9874-adf8414df3b9",
+        "lk-4c57eaa2-ec63-4149-9a2d-a48388f03a57"
+      ]
+    },
+    {
+      "propositionId": "lk-4b885440-edcc-40ea-b6d2-f6eb43d7d197",
+      "inputSha256": "5fdea04ef6c3bf8e3b3d4f74f99e94821e1c3114e78bfa5522cd026991f9b1ef",
+      "outputSha256": "e5d189ec67f96c77356a4e1091ec4b717916a765b46cf48214038a80a9760063",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The Justel consolidation of the CoDT regulatory part in the archive (walloon-planning-code-codt-regulatory-part-fr, updated to 12 October 2026) shows art. R.IV.1-1 (Walloon text) with the single amendment note ARW 2025-04-10, in force 1 May 2025, and its list of amending acts names no later Walloon Region act changing R.IV.1-1 (only a German-speaking Community decree of 29 August 2025 for its own text); the limitation that later amendments were not verified can be narrowed to the period after 12 October 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record that the Justel consolidation updated to 12 October 2026 shows no later Walloon amendment of art. R.IV.1-1.",
+          "id": "f1",
+          "resolutionNote": "Accepted; both reviewers agree and the archive supports them. The Justel consolidation walloon-planning-code-codt-regulatory-part-fr reads 'mise à jour au 12-10-2026' (p-ff44a6af6ee89c51aaa36904); the Walloon text of art. R.IV.1-1 carries the single amendment note '(1)<ARW 2025-04-10/08, art. 1, 027; En vigueur : 01-05-2025>' (p-ef1159c30b54c887428bef6a); and in the 'Fiche des modifications' (p-2cfce0f63a3b626e66afea44) the only entry after the Walloon decree of 10 April 2025 that names R.IV.1-1 is the German-speaking Community decree of 29 August 2025, which appears in no amendment note of the Walloon text. In the split, limitation 0 of the amendment successor lk-d39c8926-fd37-4115-8dd6-85eb80850fa5 (and the row records lk-b0e6473c-ba38-450b-994f-31847bf3324e, lk-8245fe24-57d3-4bf0-9dab-4e5dba0febb1, lk-8454870b-254f-41ab-8f90-5be478232d57) says so, keeps later changes after 12 October 2026 and force on the review date unverified and notes the consolidation is not the authentic text; quoted as new evidence.",
+          "resolutionEvidence": [
+            "p-ff44a6af6ee89c51aaa36904",
+            "p-ef1159c30b54c887428bef6a",
+            "p-2cfce0f63a3b626e66afea44"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e8", "e10", "e13", "e17", "e25"],
+          "explanation": "[Opus claude-w25-rev-b f1] This amendment record joins two kinds of rule. Arts. 1, 4 and 7 of the decree of 10 April 2025 replace art. R.IV.1-1, set its entry into force on 1 May 2025 (U1, V1 and V2 on 1 July 2025) and give the art. 4 nomenclature with effect until 30 June 2025. Three further rules are substantive exemption rows, each with its own trigger and conditions and each amendable on its own: U1 (farm reception area), V1 (mobile tourist shelters up to 50 m²) and V2 (campsite terraces). The record states their conditions, their flood-zone situation condition and their 'exempt and no architect' marks. These are placed in /conditions, but they are not conditions of the amendment or of its commencement. Read as the record's conditions, they wrongly suggest that the replacement or its 1 July 2025 date applies only when those row conditions are met. The exempt and no-architect marks are also a reading of the rendered table, not a quotation. That may be acceptable in a row record, but it is not a claim of an amendment record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep this record for arts. 1, 4 and 7. Name U1, V1 and V2 only by their headings in the timing derogation, and empty /conditions (or limit it to statements about the replacement itself). Move the row contents into separate row exception records, like the existing ones for other headings (for example lk-24e3ded2-f1c5-48c7-a6ff-7147dc14ef20 and lk-d5f621a9-9eb8-4579-859e-ea99ce38ce26): U1, V1 and V2 with their conditions, flood-zone situation condition and column marks. Each new record should depend on lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff and cite this record for its 1 July 2025 commencement.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolutionNote": "Accepted; the archive supports it. Art. 7 (p-ed16b4f394ed0b58a38753cd) names U1, V1 and V2 only for their 1 July 2025 commencement, and their contents are rows of the nomenclature in the Wallex consolidation (p-7239f1abcd0bd6ab4f3e6465, p-8b00f5507d8df4d335200e61, p-3e9e2de9493bbbb6a50c8851, p-98a541db009ed06cb06cfe7a, p-96b304cae3af762884f18318), each with its own conditions. Split into lk-d39c8926-fd37-4115-8dd6-85eb80850fa5 (arts. 1, 4 and 7, with empty conditions and U1, V1 and V2 named only in the timing derogation) and the row records lk-b0e6473c-ba38-450b-994f-31847bf3324e (U1), lk-8245fe24-57d3-4bf0-9dab-4e5dba0febb1 (V1) and lk-8454870b-254f-41ab-8f90-5be478232d57 (V2), each with its conditions, flood-zone situation condition and column marks, DEPENDS_ON lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff (definition 16°) and DEPENDS_ON lk-d39c8926-fd37-4115-8dd6-85eb80850fa5 (1 July 2025 commencement). The column marks were read in a layout extraction (pdftotext -layout) of pages 28-29 of the archived Wallex PDF: for each of U1, V1 and V2 the marks stand under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte'; the row records state this as a reading of the rendered table, not a quotation.",
+          "resolutionEvidence": [
+            "e4",
+            "e8",
+            "e10",
+            "e13",
+            "e17",
+            "e25",
+            "p-7239f1abcd0bd6ab4f3e6465",
+            "p-98a541db009ed06cb06cfe7a"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says later amendments of art. R.IV.1-1 were not verified. The archived Justel consolidation of the CoDT regulatory part (walloon-planning-code-codt-regulatory-part-fr, updated to 12 October 2026) lists the decree of 10 April 2025 (in force 1 May 2025) as the last Walloon act amending art. R.IV.1-1; later entries (decree of 28 August 2025) amend other articles, and the German-speaking Community act of 29 August 2025 concerns its own version. So no later Walloon amendment up to 12 October 2026 appears there; force between that date and the review date stays unverified.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation: the Justel consolidation updated to 12 October 2026 shows no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; later changes stay unverified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f3",
+          "resolutionNote": "Accepted; both reviewers agree and the archive supports them. The Justel consolidation walloon-planning-code-codt-regulatory-part-fr reads 'mise à jour au 12-10-2026' (p-ff44a6af6ee89c51aaa36904); the Walloon text of art. R.IV.1-1 carries the single amendment note '(1)<ARW 2025-04-10/08, art. 1, 027; En vigueur : 01-05-2025>' (p-ef1159c30b54c887428bef6a); and in the 'Fiche des modifications' (p-2cfce0f63a3b626e66afea44) the only entry after the Walloon decree of 10 April 2025 that names R.IV.1-1 is the German-speaking Community decree of 29 August 2025, which appears in no amendment note of the Walloon text. In the split, limitation 0 of the amendment successor lk-d39c8926-fd37-4115-8dd6-85eb80850fa5 (and the row records lk-b0e6473c-ba38-450b-994f-31847bf3324e, lk-8245fe24-57d3-4bf0-9dab-4e5dba0febb1, lk-8454870b-254f-41ab-8f90-5be478232d57) says so, keeps later changes after 12 October 2026 and force on the review date unverified and notes the consolidation is not the authentic text; quoted as new evidence.",
+          "resolutionEvidence": [
+            "p-ff44a6af6ee89c51aaa36904",
+            "p-ef1159c30b54c887428bef6a",
+            "p-2cfce0f63a3b626e66afea44"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0ab354a5fdcc528aa76cd8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7958dccc94889f3bb6142e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e53278068c0a07add82da94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7239f1abcd0bd6ab4f3e6465",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b00f5507d8df4d335200e61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e9e2de9493bbbb6a50c8851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98a541db009ed06cb06cfe7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96b304cae3af762884f18318",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cfce0f63a3b626e66afea44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e67da76f9a42bee3c95a10b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52aef291b22cc3abaa5801b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ab4775f2fee0128032e300",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Official Gazette table of the nomenclature (does not extract as text); rows read from the Wallex consolidation.",
+        "Art. 4 transitional nomenclature table (does not extract).",
+        "CoDT art. D.IV.4, Walloon Tourism Code arts. 1 D, 252/1.D and 249, decree of 4 March 1991, German-speaking Community decree of 9 May 1994, CoDT art. R.IV.4-3: not read for the row records."
+      ],
+      "notes": "Original marked SPLIT (schemaVersion 1.2.0 for lifecycle); four successors carry SPLIT_FROM; new records carry no review. No record had a typed edge to the original.",
+      "successorIds": [
+        "lk-d39c8926-fd37-4115-8dd6-85eb80850fa5",
+        "lk-b0e6473c-ba38-450b-994f-31847bf3324e",
+        "lk-8245fe24-57d3-4bf0-9dab-4e5dba0febb1",
+        "lk-8454870b-254f-41ab-8f90-5be478232d57"
+      ]
+    },
+    {
+      "propositionId": "lk-63a7db1e-f6e3-462a-96eb-43baf5e67963",
+      "inputSha256": "ed8731393b1556d14037f74dc2211682102f7c12cd89e6e04b075248b90dbcaf",
+      "outputSha256": "2775f37cbf59e6a5e3503e1bc66df9495c9b4b4bd4d071bf26700840a085cecb",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The Justel consolidation of the CoDT regulatory part in the archive (walloon-planning-code-codt-regulatory-part-fr, updated to 12 October 2026) shows art. R.IV.1-1 (Walloon text) with the single amendment note ARW 2025-04-10, in force 1 May 2025, and its list of amending acts names no later Walloon Region act changing R.IV.1-1 (only a German-speaking Community decree of 29 August 2025 for its own text); the limitation that later amendments were not verified can be narrowed to the period after 12 October 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record that the Justel consolidation updated to 12 October 2026 shows no later Walloon amendment of art. R.IV.1-1.",
+          "id": "f1",
+          "resolutionNote": "Accepted; both reviewers agree and the archive supports them. The Justel consolidation walloon-planning-code-codt-regulatory-part-fr reads 'mise à jour au 12-10-2026' (p-ff44a6af6ee89c51aaa36904); the Walloon text of art. R.IV.1-1 carries the single amendment note '(1)<ARW 2025-04-10/08, art. 1, 027; En vigueur : 01-05-2025>' (p-ef1159c30b54c887428bef6a); and in the 'Fiche des modifications' (p-2cfce0f63a3b626e66afea44) the only entry after the Walloon decree of 10 April 2025 that names R.IV.1-1 is the German-speaking Community decree of 29 August 2025, which appears in no amendment note of the Walloon text. Limitation 0 now says so, keeps later changes after 12 October 2026 and force on the review date unverified and notes the consolidation is not the authentic text; quoted as new evidence. Quoted as e10, e11, e12.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "p-ff44a6af6ee89c51aaa36904",
+            "p-ef1159c30b54c887428bef6a",
+            "p-2cfce0f63a3b626e66afea44"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says later amendments of art. R.IV.1-1 were not verified. The archived Justel consolidation of the CoDT regulatory part (walloon-planning-code-codt-regulatory-part-fr, updated to 12 October 2026) lists the decree of 10 April 2025 (in force 1 May 2025) as the last Walloon act amending art. R.IV.1-1; later entries (decree of 28 August 2025) amend other articles, and the German-speaking Community act of 29 August 2025 concerns its own version. So no later Walloon amendment up to 12 October 2026 appears there; force between that date and the review date stays unverified.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation: the Justel consolidation updated to 12 October 2026 shows no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; later changes stay unverified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolutionNote": "Accepted; both reviewers agree and the archive supports them. The Justel consolidation walloon-planning-code-codt-regulatory-part-fr reads 'mise à jour au 12-10-2026' (p-ff44a6af6ee89c51aaa36904); the Walloon text of art. R.IV.1-1 carries the single amendment note '(1)<ARW 2025-04-10/08, art. 1, 027; En vigueur : 01-05-2025>' (p-ef1159c30b54c887428bef6a); and in the 'Fiche des modifications' (p-2cfce0f63a3b626e66afea44) the only entry after the Walloon decree of 10 April 2025 that names R.IV.1-1 is the German-speaking Community decree of 29 August 2025, which appears in no amendment note of the Walloon text. Limitation 0 now says so, keeps later changes after 12 October 2026 and force on the review date unverified and notes the consolidation is not the authentic text; quoted as new evidence. Quoted as e10, e11, e12.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "p-ff44a6af6ee89c51aaa36904",
+            "p-ef1159c30b54c887428bef6a",
+            "p-2cfce0f63a3b626e66afea44"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cfce0f63a3b626e66afea44",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Currency limitation updated from the Justel consolidation."
+    },
+    {
+      "propositionId": "lk-6c75462b-a5fb-4c87-aa51-4f0e676ff6ff",
+      "inputSha256": "a3a514bee8db86556edb3666cb7a0779f61d097fb13c3e0b7564e562a44c3039",
+      "outputSha256": "32a9ee21177974f06eb3f74cc8ea23f542061b4efe9852940fce4a04543eb0c7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Definition 16° turns on the zone of acts and works, which definition 15° defines as the geographic perimeter in which the acts and works are carried out or the installations placed; the record does not state it. Also, the flood condition in rows U1, V1 and V2 applies only from 1 July 2025 (art. 7, al. 2), while the record gives only 1 May 2025.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add definition 15° (zone of acts and works) and note that rows U1, V1 and V2 apply from 1 July 2025.",
+          "evidenceIds": ["e2"],
+          "id": "f1",
+          "resolutionNote": "Accepted. Definition 15° (p-9b0a102d692cf54184863bc5: 'zone d'actes et travaux : le périmètre géographique au sein duquel sont exécutés les actes et travaux ou implantées les installations visées par la nomenclature') is stated as a condition, quoted as e8 and e9, and a DEPENDS_ON relationship to lk-dec778f0-b293-434c-b543-173c452ff437, which records it, is added on e2 and e8. Art. 7, para. 2 (p-ed16b4f394ed0b58a38753cd) puts headings U1, V1 and V2 into force on 1 July 2025; quoted as e10 and stated in the timing.",
+          "resolutionEvidence": [
+            "e2",
+            "e8",
+            "e9",
+            "p-9b0a102d692cf54184863bc5",
+            "e10",
+            "p-ed16b4f394ed0b58a38753cd"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The Justel consolidation of the CoDT regulatory part in the archive (walloon-planning-code-codt-regulatory-part-fr, updated to 12 October 2026) shows art. R.IV.1-1 (Walloon text) with the single amendment note ARW 2025-04-10, in force 1 May 2025, and its list of amending acts names no later Walloon Region act changing R.IV.1-1 (only a German-speaking Community decree of 29 August 2025 for its own text); the limitation that later amendments were not verified can be narrowed to the period after 12 October 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record that the Justel consolidation updated to 12 October 2026 shows no later Walloon amendment of art. R.IV.1-1.",
+          "id": "f2",
+          "resolutionNote": "Accepted; both reviewers agree and the archive supports them. The Justel consolidation walloon-planning-code-codt-regulatory-part-fr reads 'mise à jour au 12-10-2026' (p-ff44a6af6ee89c51aaa36904); the Walloon text of art. R.IV.1-1 carries the single amendment note '(1)<ARW 2025-04-10/08, art. 1, 027; En vigueur : 01-05-2025>' (p-ef1159c30b54c887428bef6a); and in the 'Fiche des modifications' (p-2cfce0f63a3b626e66afea44) the only entry after the Walloon decree of 10 April 2025 that names R.IV.1-1 is the German-speaking Community decree of 29 August 2025, which appears in no amendment note of the Walloon text. Limitation 0 now says so, keeps later changes after 12 October 2026 and force on the review date unverified and notes the consolidation is not the authentic text; quoted as new evidence. Quoted as e11, e12, e13.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "p-ff44a6af6ee89c51aaa36904",
+            "p-ef1159c30b54c887428bef6a",
+            "p-2cfce0f63a3b626e66afea44"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e2"],
+          "explanation": "[Opus claude-w25-rev-b f1] Definition 16° is built on 'zone d'actes et travaux', which definition 15° defines as the geographic perimeter in which the acts and works are carried out or the installations placed. That definition is in the existing record lk-dec778f0-b293-434c-b543-173c452ff437, and this record does not link it. I checked the heading list in the extracted Wallex table: the situation condition appears in rows under B, C, E-J, L-P, T, U, V, X and Y, and not under A, D, K, Q, R, S, W or Z. The normalised phrase 'ne sont pas situés dans une zone soumise à un aléa élevé' occurs 55 times. Both points agree with the record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a DEPENDS_ON relationship to lk-dec778f0-b293-434c-b543-173c452ff437 for definition 15°.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolutionNote": "Accepted. Definition 15° (p-9b0a102d692cf54184863bc5: 'zone d'actes et travaux : le périmètre géographique au sein duquel sont exécutés les actes et travaux ou implantées les installations visées par la nomenclature') is stated as a condition, quoted as e8 and e9, and a DEPENDS_ON relationship to lk-dec778f0-b293-434c-b543-173c452ff437, which records it, is added on e2 and e8.",
+          "resolutionEvidence": ["e2", "e8", "e9", "p-9b0a102d692cf54184863bc5"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says later amendments of art. R.IV.1-1 were not verified. The archived Justel consolidation of the CoDT regulatory part (walloon-planning-code-codt-regulatory-part-fr, updated to 12 October 2026) lists the decree of 10 April 2025 (in force 1 May 2025) as the last Walloon act amending art. R.IV.1-1; later entries (decree of 28 August 2025) amend other articles, and the German-speaking Community act of 29 August 2025 concerns its own version. So no later Walloon amendment up to 12 October 2026 appears there; force between that date and the review date stays unverified.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation: the Justel consolidation updated to 12 October 2026 shows no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; later changes stay unverified.",
+          "rootCause": "STALE_NOTE",
+          "id": "f4",
+          "resolutionNote": "Accepted; both reviewers agree and the archive supports them. The Justel consolidation walloon-planning-code-codt-regulatory-part-fr reads 'mise à jour au 12-10-2026' (p-ff44a6af6ee89c51aaa36904); the Walloon text of art. R.IV.1-1 carries the single amendment note '(1)<ARW 2025-04-10/08, art. 1, 027; En vigueur : 01-05-2025>' (p-ef1159c30b54c887428bef6a); and in the 'Fiche des modifications' (p-2cfce0f63a3b626e66afea44) the only entry after the Walloon decree of 10 April 2025 that names R.IV.1-1 is the German-speaking Community decree of 29 August 2025, which appears in no amendment note of the Walloon text. Limitation 0 now says so, keeps later changes after 12 October 2026 and force on the review date unverified and notes the consolidation is not the authentic text; quoted as new evidence. Quoted as e11, e12, e13.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "p-ff44a6af6ee89c51aaa36904",
+            "p-ef1159c30b54c887428bef6a",
+            "p-2cfce0f63a3b626e66afea44"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b0a102d692cf54184863bc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cfce0f63a3b626e66afea44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7239f1abcd0bd6ab4f3e6465",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-dec778f0-b293-434c-b543-173c452ff437": "ea558585360c4ebb96eb1ff20f7993152ffacf589604a8988a440b613db3350b"
+      },
+      "unreadSources": [],
+      "notes": "Definition 15° with DEPENDS_ON, 1 July 2025 start of U1/V1/V2 and currency limitation added."
+    },
+    {
+      "propositionId": "lk-b42b73da-5b20-47ea-b290-65fb6f3b8c40",
+      "inputSha256": "a677021f35a5e84df0b0a6794c2bb78d647f8a73e43a08bf9da834775c5b52c2",
+      "outputSha256": "c034253877c53c8d2736d10d45d2d33c720577612bc7bf9ab20b3efddd0854ba",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f1] Category 1 works are defined in art. 50 and stated in lk-8b58749c-7629-4e66-9b84-b9833325cadf; the limitation that the definition was not analysed could link that record.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point to lk-8b58749c for the category 1 definition.",
+          "id": "f1",
+          "resolutionNote": "Accepted. Art. 50.1 (p-8d2ee2828bee1ad8d386320a) defines category 1 works as opening an area of more than 50 m² or a length of more than 100 running metres, or a boring of more than 50 running metres, recorded in lk-8b58749c-7629-4e66-9b84-b9833325cadf. A DEPENDS_ON relationship to that record is added on e3 and the 'not analysed' limitation is replaced by the definition with the pointer.",
+          "resolutionEvidence": ["e3", "p-8d2ee2828bee1ad8d386320a"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e3"],
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says the definition of category 1 works was not analysed. It is in art. 50.1: an area of more than 50 m² or a length of more than 100 running metres opened, or a boring of more than 50 running metres, with combined works classed by the higher category. The existing record lk-8b58749c-7629-4e66-9b84-b9833325cadf states it, but no relationship links it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a DEPENDS_ON relationship to lk-8b58749c-7629-4e66-9b84-b9833325cadf and drop the 'not analysed' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolutionNote": "Accepted. Art. 50.1 (p-8d2ee2828bee1ad8d386320a) defines category 1 works as opening an area of more than 50 m² or a length of more than 100 running metres, or a boring of more than 50 running metres, recorded in lk-8b58749c-7629-4e66-9b84-b9833325cadf. A DEPENDS_ON relationship to that record is added on e3 and the 'not analysed' limitation is replaced by the definition with the pointer.",
+          "resolutionEvidence": ["e3", "p-8d2ee2828bee1ad8d386320a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d2ee2828bee1ad8d386320a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090"
+      },
+      "unreadSources": [],
+      "notes": "DEPENDS_ON art. 50 added; limitation corrected."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9494 propositions, worktree at main fd10de9b41d7 with the corrections and 8 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9494 records, 3668 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-0f0cd999-59a9-48bd-9e6e-174f882457ee and validate.history fr-bce5d640-1d2a-44b3-8438-03661a096a32",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 15 records at main ba81ddb46241, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-b8173fb28c5d8da449493ad2, fence 1925 (scope improvement:lp-3f6b52756dbd965ce46023d8), routed by improvement.plan fr-a7ad3e60-44d8-4808-a668-413b3d56f033. Findings handled: the two published Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. lk-2e5efb75 split into lk-e1ed32d0, lk-a881ccb4, lk-3706cf84 and lk-4c57eaa2; lk-4b885440 split into lk-d39c8926, lk-b0e6473c, lk-8245fe24 and lk-8454870b (new records carry no review). No typed edge in the corpus points to either split original; the unassigned lk-6929ff17-cd80-43ce-8598-e7a619a08e91 names lk-2e5efb75 in a limitation. Twins not edited (outside the package): lk-148a1311-5c8a-4a7a-8354-1384b5675788, lk-69d24110-3a8a-4f25-8c18-b708ba9bc1dd, lk-ba7662c5-2014-4395-a804-0ddf4d32cd33 and lk-dec778f0-b293-434c-b543-173c452ff437 carry the same stale 'Later amendments of art. R.IV.1-1 and force on 9 December 2026 were not verified' limitation. Art. 37.5 and art. 53 of the Ghent regulation have no record of their own."
+}
