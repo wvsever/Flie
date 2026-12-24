@@ -1,0 +1,122 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T15:46:48Z",
+  "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "requestCommit": "6fd1a0057be30ca73189540275c6cb87fd42d8ae",
+  "resourceUsage": {
+   "processCpuNanoseconds": 482319335,
+   "processPeakRssBytes": 850055168,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 482318784,
+   "waitedChildCpuNanoseconds": 9602000,
+   "waitedChildPeakRssBytes": 850055168
+  },
+  "runAttempt": "1",
+  "runId": "51617661267",
+  "startedAt": "2026-12-24T15:46:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-6aa0b2c8-3e12-486b-aa21-5a857ece5a09",
+ "requestSha256": "2d2265aa438963943823fcd6956b2835897acc233469d5fb51a5b2aedad43568",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8745a7083e916e5768aa759d83ed8334deb0b9fe7a6a5223e96f6657f2c0e070",
+   "digestVersion": "2",
+   "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "mainCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "propositionDigests": {
+    "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f": "a60daa9d4e64d09af685d538e74f56c29733293620960abb6505586e2cb4613b"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "50f840315a7b819d3365a90ddd33cacea330c6eaf8e125e9aa6994236b5e4169",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1dde4e8ceb80dc679fac784a09dd3f955e880f9f52150e619bc45983dea028d5"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "009d9b7b5a70cae95bb232291d918bc0cc28c22af0babe0a73e8dbf65297abf5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 009d9b7b5a70; this record has a60daa9d4e64",
+      "propositionId": "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a60daa9d4e64d09af685d538e74f56c29733293620960abb6505586e2cb4613b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-78d7b7494c6d3380331c8693",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-78d7b7494c6d3380331c8693",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4d5a9580fdd441b95fc96f25",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-78d7b7494c6d3380331c8693",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-60272f386187ece97cbba5d6",
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c6b3de1aea68a81ae666bc24",
+      "sourceId": "flemish-housing-codex-decree-2020-07-17",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
