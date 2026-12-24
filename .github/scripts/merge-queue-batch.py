@@ -2053,6 +2053,41 @@ def defer_partial_admission(q, listed, base, data):
     return bool(wanted) and ready < {number for number, _ in wanted}
 
 
+def current_ungroupable_head(q, listed, base):
+    """A PR that no group can take, already validated or validating on current main; None if there is none.
+
+    A worker keeps its reserved head only in memory. Its successor would prepare a group for minutes, move main
+    past this head and discard its CI (#1448, 24 December 2026). This is a scheduling hint only: the ordinary
+    sweep makes every merge decision. Each head and base yields once per worker, so a head that cannot merge
+    never keeps groups from forming, and a waiting priority PR keeps its place.
+    """
+    if getattr(q, "_batch_prepared_cohort", None) is not None:
+        return None  # preparation is already invested on this base
+    queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
+    rejected = structural_rejections(q)
+    if not hasattr(q, "_batch_yielded_heads"):
+        q._batch_yielded_heads = set()
+    urgent = any("queue:priority" in q.labels(p) for p in queued)
+    for pr in queued[:LOOKAHEAD]:
+        key = (pr["number"], pr["head"]["sha"], base)
+        if (structural_key(base, pr) not in rejected or key in q._batch_yielded_heads
+                or urgent and "queue:priority" not in q.labels(pr)
+                or not potentially_queue_authorized(pr, getattr(q, "REPO", None))):
+            continue
+        head = pr["head"]["sha"]
+        if comparison_for(q, base, head)["behind_by"] != 0:
+            continue
+        state = q.ci_state(q.ci_runs(head), head, pr["head"]["ref"])
+        # A pending head counts only if the queue itself was waiting for it.
+        if state != "success" and not (state == "pending" and "queue:waiting" in q.labels(pr)):
+            continue
+        if q.unresolved_threads(pr["number"]):
+            continue
+        q._batch_yielded_heads.add(key)
+        return pr["number"], state
+    return None
+
+
 def prepare(q, listed, owner, base, size):
     """Hold main while compatible members prepare; only Factory members need fenced sync."""
     q._batch_preparation_stale_count = 0
@@ -2565,6 +2600,17 @@ def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
             if reserved is not None or not allow_prepare:
                 q._batch_prepared_cohort = None
                 return "fallback"  # do not delay ordinary work for optional source preparation
+            current = None
+            if data is None:
+                try:
+                    current = current_ungroupable_head(q, listed, base)
+                except (Ineligible, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+                    q.notice(f"Current-head check deferred: {type(error).__name__}")
+            if current:
+                q.notice(f"#{current[0]}: on current main with {current[1]} CI and in no group; "
+                         "ordinary queue goes first")
+                batch_diagnostic(q, "current_head_first", base=base, pr=current[0], state=current[1])
+                return "fallback"
             try:
                 preparation = prepare(q, listed, owner, base, size)
             except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError) as error:
