@@ -1,0 +1,193 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T07:22:37Z",
+  "executorCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+  "requestCommit": "379204a69e20cd7b856a48ec1eff69d1313d5022",
+  "resourceUsage": {
+   "processCpuNanoseconds": 46262501,
+   "processPeakRssBytes": 481431552,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 46262030,
+   "waitedChildCpuNanoseconds": 173575000,
+   "waitedChildPeakRssBytes": 481431552
+  },
+  "runAttempt": "1",
+  "runId": "51535071864",
+  "startedAt": "2026-12-24T07:22:36Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-d8a56486-952a-43ea-a928-21853b457ec3",
+ "requestSha256": "537be9e0cfb0afb4a053fcd486506c8ae8ba074bfd24012697fef0a700279fb2",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 1174,
+    "packageId": "lp-a6e09c22d3568c1302462577",
+    "role": "REVIEWER",
+    "state": "COMPLETE"
+   }
+  ],
+  "status": {
+   "expired": [],
+   "live": [
+    {
+     "expiresAt": "2026-12-24T10:51:48Z",
+     "fence": 1564,
+     "packageId": "lp-bb7fd16ddcab513dd15482e1",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-b",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:19:23Z",
+     "fence": 1591,
+     "packageId": "lp-54642b29165058569198ff31",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-71",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:19:29Z",
+     "fence": 1592,
+     "packageId": "lp-88f47b0839c5e3261b09b728",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-71",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:19:37Z",
+     "fence": 1593,
+     "packageId": "lp-e168bba3eeaa834c89ba0957",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-74",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:19:44Z",
+     "fence": 1594,
+     "packageId": "lp-36e31fb73cea51f58624c02f",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-74",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:20:53Z",
+     "fence": 1595,
+     "packageId": "lp-9b307201cf2e33e15a1596da",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-70",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:21:02Z",
+     "fence": 1596,
+     "packageId": "lp-971a76e8a139f2dc1a847dfd",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-70",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:21:10Z",
+     "fence": 1597,
+     "packageId": "lp-6f32f82a315958159dbf99fc",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-72",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:21:19Z",
+     "fence": 1598,
+     "packageId": "lp-b75975252873c3457fd834c9",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-72",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:21:28Z",
+     "fence": 1599,
+     "packageId": "lp-b5a48090d3f85685bfc7453e",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-73",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-24T11:21:37Z",
+     "fence": 1600,
+     "packageId": "lp-84da06a0a7b9035273ec3339",
+     "role": "REVIEWER",
+     "session": "claude-20261224-lr7-dates-73",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": [
+    {
+     "expiresAt": null,
+     "fence": 1409,
+     "packageId": "lp-775c02213bfeaac1a8eb1c3c",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "STALE"
+    },
+    {
+     "expiresAt": null,
+     "fence": 1554,
+     "packageId": "lp-bb7fd16ddcab513dd15482e1",
+     "role": "REVIEWER",
+     "session": "claude-w25-rev-a",
+     "state": "STALE"
+    }
+   ]
+  },
+  "summary": {
+   "attemptProjection": {
+    "distinctSessionPackageRoleDigestBindings": 1483,
+    "earlierAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 0,
+     "CLAIMED": 0,
+     "COMPLETE": 1,
+     "IMPROVING": 0,
+     "QUEUED": 116,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 0
+    },
+    "latestAttemptStates": {
+     "AWAITING_REVIEW": 0,
+     "BLOCKED": 1,
+     "CLAIMED": 11,
+     "COMPLETE": 1119,
+     "IMPROVING": 0,
+     "QUEUED": 350,
+     "READY": 0,
+     "REVIEWING": 0,
+     "STALE": 2
+    },
+    "notice": "Latest attempt states are diagnostic, not eligible work, live leases, unique accepted propositions or legal acceptance. Use claims.status and current-digest planning for operational eligibility.",
+    "totalAttempts": 1600
+   },
+   "membersBlocked": 67,
+   "membersCompleted": 13210,
+   "revision": 2848,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 11,
+    "COMPLETE": 1120,
+    "IMPROVING": 0,
+    "QUEUED": 466,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 2
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "opus-20261223-rc279c",
+ "status": "OK"
+}
