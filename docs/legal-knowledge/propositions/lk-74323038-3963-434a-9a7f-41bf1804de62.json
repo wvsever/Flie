@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-74323038-3963-434a-9a7f-41bf1804de62",
+  "kind": "financial",
+  "title": "Ghent police regulation on the execution of works, art. 12, second sentence: road surfaces, pavements, gullies, plantings, hydrants, cable boxes and the like damaged as a result of the works are repaired or renewed ex officio at the cost of the person concerned",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+      "passageId": "p-9b20ee0dcda098dd574b6aa3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wegdek, trottoirs, rioolkolken, beplantingen, hydranten, kabelkasten, e.d. die ten\ngevolge van de werken werden beschadigd, zullen ambtshalve en op kosten van\nde betrokkene hersteld of vernieuwd worden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+      "passageId": "p-7a1c9145092248e7bbdc5826",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit reglement is niet van toepassing in het Havengebied zoals omschreven krachtens"
+    }
+  ],
+  "actor": {
+    "text": "The person concerned (de betrokkene) by the works that caused the damage; the text does not define who that is.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Bears the cost of the ex officio repair or renewal of public infrastructure damaged as a result of the works.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Road surfaces, pavements, gullies, plantings, hydrants, cable boxes and the like are damaged as a result of the works.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94…85e, no version IDs and no per-article dates; later amendments not verified.",
+    "The repair rule does not depend on a breach and is not a sanction; how the costs are set and recovered is not stated.",
+    "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-d47a6609-7e45-4317-98d4-132ff2e0d3d1 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound)."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-d47a6609-7e45-4317-98d4-132ff2e0d3d1",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Atomic successor: art. 12, second sentence, ex officio repair at the cost of the person concerned."
+    }
+  ]
+}

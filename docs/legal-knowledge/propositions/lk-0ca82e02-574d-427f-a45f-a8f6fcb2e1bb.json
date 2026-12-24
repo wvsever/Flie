@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-0ca82e02-574d-427f-a45f-a8f6fcb2e1bb",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), section III.b: if the building served is not in the immediate vicinity of the public-domain boundary, the GRD may, in compliance with arts. 61 § 1 and 95 § 4 of the R.T. Gaz, have the meter placed at that boundary in an outside cabinet, erected under terms agreed by contract between the GRD and the URD, by the GRD at its applicable tariffs at the expense of the URD or the building owner, who maintains it",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si l’immeuble desservi par le branchement ne se situe pas à proximité immédiate de la limite avec le"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-172fe6b82095732212ead192",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "domaine public, le GRD peut, dans le respect des articles 61, §1 et 95, §4 du R.T. Gaz, faire placer\nle dispositif de comptage à la limite du domaine public, dans un abri extérieur à ériger selon des\nmodalités convenues contractuellement entre le GRD et l’URD, par les soins et selon les tarifs\napplicables du GRD à charge de l’URD ou du propriétaire de l'immeuble qui en assurera l'entretien."
+    }
+  ],
+  "actor": {
+    "text": "The GRD (which may require the outside cabinet) and the URD or building owner (who pays for and maintains it).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "The URD or owner bears the cost of the outside cabinet erected by the GRD at its tariffs and maintains it.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "The building served is not in the immediate vicinity of the public-domain boundary.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "In compliance with arts. 61 § 1 and 95 § 4 of the R.T. Gaz, under terms agreed by contract between the GRD and the URD.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "Arts. 61 § 1 and 95 § 4 of the R.T. Gaz, which condition the outside cabinet, are not archived. 'Immediate vicinity' is not defined here; the records lk-91c54c9c-bb98-4c92-b931-3dcf15e68ee2 and lk-e1d19b0a-c3f0-4941-b6ff-72203ff2d402 on ORES sheets G-02 and G-04 (operator prescriptions, not law) state a 25 m distance; the sheets were not re-read for this record.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-77eba064-8a55-49b9-bd5f-371e62b8cabf (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-77eba064-8a55-49b9-bd5f-371e62b8cabf",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Atomic successor: III.b, outside meter cabinet at the public-domain boundary at the URD's or owner's cost."
+    }
+  ]
+}
