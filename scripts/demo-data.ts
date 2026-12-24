@@ -3058,6 +3058,8 @@ async function companyChoices(): Promise<{
     workerVehiclePapers: true,
     // And workers open the safety data sheets of their sites of today (BC49).
     workerProductSheets: true,
+    // And a technician notes the visit on the work order of an appliance or a complaint (BC57, BC64).
+    workerServiceJobs: true,
     economicNoticeCount: 'weekdays',
     economicNoticeAdvice: 'social-secretariat',
     // The site diary's cold and heat tick list (BC37); off in a new installation.
@@ -4634,10 +4636,11 @@ async function equipmentRegister(): Promise<number> {
 /**
  * Appliances in service (BC57, ADR 0116): a gas boiler at Mechelen, in Flanders, serviced and not
  * yet reported, and a heat pump whose CO2 equivalent nobody typed, so its leak checks stay
- * unknown, with a top-up whose reason is missing. All invented.
+ * unknown, with a top-up whose reason is missing. A work order for a worker of the site is linked to
+ * the heat pump, so that worker sees the technician's screen (ADR 0176). All invented.
  */
 async function appliances(): Promise<number> {
-  const add = async (appliance: object, visit: object): Promise<void> => {
+  const add = async (appliance: object, visit: object): Promise<string> => {
     const id = randomUUID();
     await api('admin', 'POST', '/maintained-appliances', {
       id,
@@ -4649,6 +4652,7 @@ async function appliances(): Promise<number> {
       companyNumber: 'SYNTH-COMPANY-1',
       ...visit,
     });
+    return id;
   };
   await add(
     {
@@ -4661,7 +4665,7 @@ async function appliances(): Promise<number> {
     },
     { kind: 'full-service', doneOn: addDays(today, -12), reference: 'SYNTH-CERT-0001' },
   );
-  await add(
+  const heatPump = await add(
     {
       kind: 'heat-pump',
       label: text.maintenance.heatPump,
@@ -4677,6 +4681,21 @@ async function appliances(): Promise<number> {
       gasOrigin: 'new',
     },
   );
+  let date = today;
+  while (!isWorkday(date)) date = addDays(date, -1);
+  const { workOrder } = await api<{ workOrder: { id: string; version: number } }>(
+    'admin',
+    'POST',
+    `/worksites/${siteIds.mechelen}/work-orders`,
+    { id: randomUUID(), title: text.maintenance.job, description: '', plannedOn: date },
+  );
+  await api('admin', 'POST', `/work-orders/${workOrder.id}/actions`, {
+    mutationId: randomUUID(),
+    action: 'assign',
+    version: workOrder.version,
+    workerId: workerOf('e4'),
+  });
+  await api('admin', 'PUT', `/maintained-appliances/${heatPump}/work-orders/${workOrder.id}`);
   return (await api<{ appliances: unknown[] }>('admin', 'GET', '/maintained-appliances')).appliances
     .length;
 }

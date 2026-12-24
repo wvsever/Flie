@@ -167,6 +167,12 @@ export type RouteId =
   | 'afterSalesPhoto.get'
   | 'afterSalesPhoto.put'
   | 'afterSalesPhoto.remove'
+  | 'afterSalesRepair.remove'
+  | 'workOrder.job.get'
+  | 'workOrder.job.visits.add'
+  | 'workOrder.job.repairs.add'
+  | 'workOrder.job.photo.get'
+  | 'workOrder.job.photo.put'
   | 'heldAmounts.list'
   | 'heldAmounts.add'
   | 'heldAmount.update'
@@ -217,6 +223,7 @@ export type RouteId =
   | 'maintainedAppliance.update'
   | 'maintainedAppliance.remove'
   | 'maintainedAppliance.visits.add'
+  | 'maintainedAppliance.order.link'
   | 'applianceVisit.report'
   | 'applianceVisit.remove'
   | 'project.energyEvidence.read'
@@ -989,6 +996,15 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'afterSalesPhoto.remove',
     },
   },
+  { path: '/after-sales-repairs/:id', methods: { DELETE: 'afterSalesRepair.remove' } },
+  // The technician's side of a complaint or an appliance in service (ADR 0176).
+  { path: '/work-orders/:id/job', methods: { GET: 'workOrder.job.get' } },
+  { path: '/work-orders/:id/job/visits', methods: { POST: 'workOrder.job.visits.add' } },
+  { path: '/work-orders/:id/job/repairs', methods: { POST: 'workOrder.job.repairs.add' } },
+  {
+    path: '/work-orders/:id/job/photos/:photoId',
+    methods: { GET: 'workOrder.job.photo.get', PUT: 'workOrder.job.photo.put' },
+  },
   { path: '/held-amounts', methods: { GET: 'heldAmounts.list', POST: 'heldAmounts.add' } },
   {
     path: '/held-amounts/:id',
@@ -1050,6 +1066,10 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/maintained-appliances/:id/visits',
     methods: { POST: 'maintainedAppliance.visits.add' },
+  },
+  {
+    path: '/maintained-appliances/:id/work-orders/:orderId',
+    methods: { PUT: 'maintainedAppliance.order.link' },
   },
   { path: '/appliance-visits/:id', methods: { DELETE: 'applianceVisit.remove' } },
   { path: '/appliance-visits/:id/report', methods: { PUT: 'applianceVisit.report' } },

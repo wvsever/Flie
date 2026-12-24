@@ -274,6 +274,8 @@ import * as publicAdvances from '../application/public-advances';
 import { D1PublicAdvanceStore } from './adapters/d1-public-advance-store';
 import * as projectAcceptances from '../application/project-acceptances';
 import { D1ProjectAcceptanceStore } from './adapters/d1-project-acceptance-store';
+import * as serviceJobs from '../application/service-jobs';
+import { D1ServiceJobStore } from './adapters/d1-service-job-store';
 import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
 import type { Apprentice } from '../domain/apprentices';
@@ -3274,6 +3276,55 @@ function applianceDeps(c: Context): maintainedAppliances.MaintainedApplianceDeps
   };
 }
 
+const jobDeps = (c: Context): serviceJobs.ServiceJobDeps => ({
+  ...c.sites,
+  ...afterSalesDeps(c),
+  ...applianceDeps(c),
+  jobs: new D1ServiceJobStore(c.env.DB),
+});
+
+/** What a technician reads and records on a work order (BC57, BC64, ADR 0176). */
+const SERVICE_JOB_HANDLERS = {
+  'workOrder.job.get': siteRead(
+    (c) => serviceJobs.readServiceJob(jobDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.job.visits.add': added((c, b) =>
+    serviceJobs.addJobVisit(jobDeps(c), c.actor, id(c), b),
+  ),
+  'workOrder.job.repairs.add': added((c, b) =>
+    serviceJobs.addRepair(jobDeps(c), c.actor, id(c), b),
+  ),
+  'workOrder.job.photo.get': async (c) => {
+    const result = await serviceJobs.readJobPhoto(
+      jobDeps(c),
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    const { photo, object } = result.value;
+    return photoResponse(c, photo.contentType, photo.sizeBytes, object.body);
+  },
+  'workOrder.job.photo.put': async (c) => {
+    const upload = await photoUpload(c);
+    if (upload instanceof Response) return upload;
+    const result = await serviceJobs.addJobPhoto(jobDeps(c), c.actor, id(c), {
+      photoId: c.params['photoId'] ?? '',
+      ...upload,
+    });
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'afterSalesRepair.remove': siteRead(
+    (c) => serviceJobs.removeRepair(jobDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'maintainedAppliance.order.link': siteRead(
+    (c) => serviceJobs.linkApplianceOrder(jobDeps(c), c.actor, id(c), c.params['orderId'] ?? ''),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 const MAINTENANCE_HANDLERS = {
   'maintainedAppliances.list': siteRead(
     (c) => maintainedAppliances.listAppliances(applianceDeps(c), c.actor),
@@ -5606,6 +5657,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...WASTE_REMOVAL_HANDLERS,
   ...ACCIDENT_HANDLERS,
   ...MAINTENANCE_HANDLERS,
+  ...SERVICE_JOB_HANDLERS,
   ...ENERGY_EVIDENCE_HANDLERS,
   ...INSTALLED_DEVICE_HANDLERS,
   ...VEHICLE_LETTER_HANDLERS,

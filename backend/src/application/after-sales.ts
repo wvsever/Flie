@@ -23,6 +23,7 @@ import {
   type PhotoType,
 } from '../domain/photos';
 import { UUID } from '../domain/record-fields';
+import type { RepairFields } from '../domain/service-jobs';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
@@ -52,6 +53,12 @@ export interface AfterSalesView extends AfterSalesFile {
   readonly guaranteeEndsOn: LocalDate | null;
   readonly employerName: string | null;
   readonly photos: readonly AfterSalesPhotoView[];
+  /** What technicians recorded about it, latest first (ADR 0176). */
+  readonly repairs: readonly AfterSalesRepairView[];
+}
+export interface AfterSalesRepairView extends RepairFields {
+  readonly id: string;
+  readonly recordedByName: string;
 }
 export interface AfterSalesPhoto {
   readonly id: string;
@@ -193,6 +200,12 @@ export async function removeAfterSales(
 
 // ---- Photos (ADR 0010 rules) ----------------------------------------------
 
+export interface PhotoUpload {
+  readonly fileId: string;
+  readonly photoId: string;
+  readonly declaredType: string | null;
+  readonly bytes: Uint8Array;
+}
 type PhotoOutcome = Result<{
   readonly photo: AfterSalesPhotoView;
   readonly replayed: boolean;
@@ -209,15 +222,18 @@ const photoView = (photo: AfterSalesPhoto): AfterSalesPhotoView => ({
 export async function uploadAfterSalesPhoto(
   deps: AfterSalesDeps,
   actor: Actor | null,
-  upload: {
-    readonly fileId: string;
-    readonly photoId: string;
-    readonly declaredType: string | null;
-    readonly bytes: Uint8Array;
-  },
+  upload: PhotoUpload,
 ): Promise<PhotoOutcome> {
   const allowed = await writer(deps, actor);
-  if (!allowed.ok) return allowed;
+  return allowed.ok ? storeFilePhoto(deps, allowed.value.userId, upload) : allowed;
+}
+
+/** Stores a photo for someone whose right to do so was checked: the office, or the technician. */
+export async function storeFilePhoto(
+  deps: AfterSalesDeps,
+  actorId: string,
+  upload: PhotoUpload,
+): Promise<PhotoOutcome> {
   const { fileId, photoId, bytes } = upload;
   if (!UUID.test(fileId) || !UUID.test(photoId) || (await deps.afterSales.get(fileId)) === null)
     return fail({ kind: 'not-found' });
@@ -230,7 +246,7 @@ export async function uploadAfterSalesPhoto(
   const sha256 = await deps.sha256Hex(bytes);
   const write = async (photo: AfterSalesPhoto, replayed: boolean): Promise<PhotoOutcome> => {
     await deps.objects.put(photo.objectKey, bytes, { contentType: photo.contentType });
-    await deps.afterSales.markPhotoStored(photo.id, allowed.value.userId, nowIn(deps));
+    await deps.afterSales.markPhotoStored(photo.id, actorId, nowIn(deps));
     return ok({ photo: photoView(photo), replayed });
   };
   const replay = async (existing: AfterSalesPhoto | null): Promise<PhotoOutcome> => {
@@ -268,7 +284,15 @@ export async function readAfterSalesPhoto(
   photoId: string,
 ): Promise<Result<{ readonly photo: AfterSalesPhotoView; readonly object: StoredObject }>> {
   const allowed = administrator(actor);
-  if (!allowed.ok) return allowed;
+  return allowed.ok ? photoOfFile(deps, fileId, photoId) : allowed;
+}
+
+/** A stored photo of the file, for someone whose right to read it was checked. */
+export async function photoOfFile(
+  deps: AfterSalesDeps,
+  fileId: string,
+  photoId: string,
+): Promise<Result<{ readonly photo: AfterSalesPhotoView; readonly object: StoredObject }>> {
   const photo = UUID.test(photoId) ? await deps.afterSales.getPhoto(photoId) : null;
   if (photo?.fileId !== fileId || photo.state !== 'stored') return fail({ kind: 'not-found' });
   const object = await deps.objects.get(photo.objectKey);

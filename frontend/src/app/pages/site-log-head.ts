@@ -15,9 +15,11 @@ import type { LogPage } from './site-log-rules';
   imports: [RouterLink, RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="back-link" [routerLink]="['/sites', siteId()]"
-      >← {{ i18n.t('siteCondition.back') }}</a
-    >
+    @if (siteId(); as site) {
+      <a class="back-link" [routerLink]="['/sites', site]">← {{ i18n.t('siteCondition.back') }}</a>
+    } @else {
+      <a class="back-link" routerLink="/">← {{ i18n.t('groundWorks.back') }}</a>
+    }
     <header class="page-header">
       <h1>{{ i18n.t(title()) }}</h1>
       @if (page(); as page) {
@@ -39,7 +41,7 @@ import type { LogPage } from './site-log-rules';
     }
     @if (off()) {
       <p class="card" data-off>
-        {{ i18n.t('siteCondition.off') }}
+        {{ i18n.t(offText()) }}
         @if (admin()) {
           <a routerLink="/settings/choices">{{ i18n.t('siteCondition.openSettings') }}</a>
         }
@@ -50,7 +52,8 @@ import type { LogPage } from './site-log-rules';
 export class SiteLogHead {
   protected readonly i18n = inject(I18n);
   protected readonly outbox = inject(Outbox);
-  readonly siteId = input.required<string>();
+  /** Null on a page that opens from Today. */
+  readonly siteId = input.required<string | null>();
   readonly title = input.required<MessageKey>();
   readonly hint = input.required<MessageKey>();
   readonly page = input.required<LogPage | null>();
@@ -58,5 +61,6 @@ export class SiteLogHead {
   readonly offline = input(false);
   readonly refused = input<readonly { readonly id: string; readonly text: string }[]>([]);
   readonly admin = input(false);
+  readonly offText = input<MessageKey>('siteCondition.off');
   protected readonly off = computed(() => this.page()?.enabled === false);
 }

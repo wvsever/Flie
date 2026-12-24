@@ -76,6 +76,21 @@ describe('MyWorkOrders', () => {
     expect(links).toEqual(['/work-orders/o2/ground-works']);
   });
 
+  it('keeps a technician’s job on the phone, and forgets it with the order (ADR 0176)', async () => {
+    await render([order({ serviceJob: true })]);
+    expect(root.querySelector('a[href="/work-orders/o1/job"]')).not.toBeNull();
+    http.expectOne('/api/v1/work-orders/o1/job').flush({ enabled: true });
+    await settle(fixture);
+    const device = await TestBed.inject(DEVICE_STORE);
+    expect(await device.get('cache:robin:job:o1')).toEqual({ enabled: true });
+    fixture.destroy();
+    fixture = TestBed.createComponent(MyWorkOrders);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/me/work-orders').flush({ workOrders: [] });
+    await settle(fixture);
+    expect(await device.get('cache:robin:job:o1')).toBeUndefined();
+  });
+
   it('asks to photograph insulation on its sites only, while the work can still be done (BC62)', async () => {
     await render([
       order(),
