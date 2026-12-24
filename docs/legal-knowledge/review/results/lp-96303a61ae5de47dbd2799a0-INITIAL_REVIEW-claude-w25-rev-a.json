@@ -1,0 +1,746 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-96303a61ae5de47dbd2799a0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T04:03:10Z",
+  "completedAt": "2026-12-24T04:07:58Z",
+  "assigned": [
+    "lk-200e6aa6-6207-4c0b-81c9-f712880c39dc",
+    "lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a",
+    "lk-2faff152-1a7f-4165-8de7-2af3f6c5534e",
+    "lk-4110802e-d69f-46a6-8c7e-223eb57b7be2",
+    "lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3",
+    "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad",
+    "lk-77eba064-8a55-49b9-bd5f-371e62b8cabf",
+    "lk-94da6fb3-4d31-4292-a574-7fb0309b9213",
+    "lk-d47a6609-7e45-4317-98d4-132ff2e0d3d1",
+    "lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-200e6aa6-6207-4c0b-81c9-f712880c39dc",
+      "inputSha256": "9c94dc4f22e3501533908595be0c6326c0753fa9a22aa191ea481c09b9b60269",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The record is a commencement provision (delegation decree art. 2); the EUR 10 fee content of art. 4 of the amending decree is a separate substantive rule already stated in lk-61c62134. Keeping it in the title and quantities is acceptable as context but duplicates that record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the fee only as a pointer to lk-61c62134 (e.g. in limitations) and drop it from the title/quantities.",
+          "evidenceIds": ["e6", "e7"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Codex JSON of the delegation decree itself carries the Gazette date (BSDatum 6 October 2014, numac 2014036672) and document StartDatum 16 October 2014; 16 October is consistent with the general ten-day rule for a regulation without its own commencement clause. The limitation that the publication is not archived could say that the publication date is known from the archived metadata while the Gazette text and the general commencement rule are not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the archived BSDatum 2014-10-06 and keep the 16 October 2014 commencement of art. 3, 3° as metadata-based and unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8879b82f31bdca30659dc886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bbb3682fb737d549841ac50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d5cd054ce432e69f17e95b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea4ff0cfef6249324cc4df3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e11d027dbcbdd76896ee526",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b96f3a95dd53294d54c5f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-109fc6d41dadaf29ef9b0ed9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab9a8a2c2f9c0a34f8dbf1f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6ce89586378b3f9328ae2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 6 June 2014 (numac 2014036672): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "9c94dc4f22e3501533908595be0c6326c0753fa9a22aa191ea481c09b9b60269",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical commencement of the KLIP plan-request regime that construction companies use before ground works in Flanders.",
+        "blind": true
+      },
+      "notes": "Verified delegation decree arts. 2-3 and preamble (Codex JSON, version 1252735) and amending decree of 17 January 2014 arts. 2-13 (Codex JSON). Art. 2 text, art. 3, 3° wording, art. 4 fee and art. 13 delegation match the quotes. No duplicate active record found."
+    },
+    {
+      "propositionId": "lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a",
+      "inputSha256": "8a565eb1434bba39365cc8675a47c1895ccfba0da639dd1a6b9fbfe81cf603a5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins at least four independently amendable rules with different triggers from two sections: III.c.1 prohibitions on how the connection is treated (no harmful effects, no earthing, no embedding without GRD agreement), and III.c.5 rules on the wall penetration (who may make and must seal it, unless the GRD offers it), the GRD's power to ask the URD to lay the pipe or a waiting sleeve within 1 m, the ban on using the penetration for other pipes, and the free provision of a meter space. Different actors (URD/owner vs GRD) and triggers make this compound.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into: (a) III.c.1 connection-protection and no-embedding rule; (b) III.c.5 wall penetration made/sealed by URD or owner unless GRD offers it, and not used for other pipes; (c) GRD may ask the URD to lay the pipe or a waiting sleeve up to 1 m from the penetration; (d) free provision of a meter/connection space where the GRD's installations serve only that building.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'In practice, the contractor building or renovating the building' is an inference; the text binds the URD or owner only. The limitation says so, but the actor field should not name the contractor as bound.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the URD or owner as actor and keep the contractor only as a practical note.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007) and Walloon gas decree of 19 December 2002 (incl. art. 26 § 3): not archived; they prevail over the ORES regulation",
+        "Any later ORES/CWaPE-approved version of the connection regulation (< 250 m³(n)/h): not archived, so whether the 2014 text still applies in December 2026 is UNKNOWN",
+        "GRD technical prescriptions referred to: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8a565eb1434bba39365cc8675a47c1895ccfba0da639dd1a6b9fbfe81cf603a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Walloon operator connection conditions that affect builders preparing gas connections for clients (sleeves, wall penetrations).",
+        "blind": true
+      },
+      "notes": "ORES 2014 PDF (SHA-256 6dceb5d8…) sections I, II, III.a-III.c.7 read in full via pdftotext; quotes match. Operator rules approved by CWaPE, correctly not stated as legislation."
+    },
+    {
+      "propositionId": "lk-2faff152-1a7f-4165-8de7-2af3f6c5534e",
+      "inputSha256": "dfe7098058070870180b7b281d0b4e68910beb2bc0ec4cbf91f7d372093c2153",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "III.c.6 holds separate rules with different actors and triggers: the URD's duty to conclude a supply contract before commissioning, with the commissioning condition (supplier registered in the access register); the GRD's assignment of an EAN code and one-URD-per-access-point rule; and the multi-supplier arrangement for one access point with its minimum three-month designation. The last is a distinct trigger (a final customer choosing several suppliers) and the text adds 'Cette disposition n'est applicable que lorsque le débit est mesuré', a condition the record omits while stating the three months in the title and timing.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the supply-contract/commissioning rule here; move the EAN/one-URD rule and the multi-supplier rule (with the measured-flow condition and the three-month minimum) to separate records or drop them as GRD-internal.",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'A designation of supplier(s) lasts at least three months' is placed under the general timing of the supply contract although it belongs to the multi-supplier paragraph limited to measured flow.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Attach the three-month minimum to the multi-supplier case only.",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff3a578d47db1e14c5b70071",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007) and Walloon gas decree of 19 December 2002 (incl. art. 26 § 3): not archived; they prevail over the ORES regulation",
+        "Any later ORES/CWaPE-approved version of the connection regulation (< 250 m³(n)/h): not archived, so whether the 2014 text still applies in December 2026 is UNKNOWN",
+        "GRD technical prescriptions referred to: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "dfe7098058070870180b7b281d0b4e68910beb2bc0ec4cbf91f7d372093c2153",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Commissioning of a new gas connection on a building or site handled by a construction company for a client in the ORES area.",
+        "blind": false
+      },
+      "notes": "Read III.c.6 in full in the ORES 2014 PDF. Not blind: this digest was listed in knownReviewExposure. No duplicate: lk-49f87315 concerns the separate CWaPE regulation for ≥ 250 m³(n)/h."
+    },
+    {
+      "propositionId": "lk-4110802e-d69f-46a6-8c7e-223eb57b7be2",
+      "inputSha256": "11bcaef94969fd03e743769fc7da22bf4fda5883fbd2a564fff0188aaf8be773",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "IV.k contains several independently amendable rules with different triggers and consequences: (a) the URD's duty to give the GRD easy access at any time, even on verbal request; (b) the GRD charging the costs of the prejudice when it cannot access an installation; (c) the duty to consult the GRD and follow its advice on works or constructions in the immediate vicinity of the pipes, with the URD bearing the costs of resulting connection changes; (d) changes in or to the connection room affecting accessibility or visibility only in concertation with the GRD, the connection always remaining inspectable; (e) the GRD's power to interrupt access after formal notice if the connection on the land becomes inaccessible for reasons attributable to the owner or URD. The construction-relevant rules (c) and (d) are triggered by works, the others by access needs.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split at least into: access duty with cost consequence (a, b, e); consultation on works near the pipes with cost-bearing (c); changes to the connection room only in concertation with the GRD (d).",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48d5d9316f031b5fc9717540",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f4a23340793d413e2bf6c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007) and Walloon gas decree of 19 December 2002 (incl. art. 26 § 3): not archived; they prevail over the ORES regulation",
+        "Any later ORES/CWaPE-approved version of the connection regulation (< 250 m³(n)/h): not archived, so whether the 2014 text still applies in December 2026 is UNKNOWN",
+        "GRD technical prescriptions referred to: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "11bcaef94969fd03e743769fc7da22bf4fda5883fbd2a564fff0188aaf8be773",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation or extension works near a gas connection or in the meter room in the ORES area require consultation with the GRD.",
+        "blind": true
+      },
+      "notes": "Read IV.k in full in the ORES 2014 PDF; quotes match. The fraud-access paragraph and the specific access-procedures paragraph are correctly not claimed."
+    },
+    {
+      "propositionId": "lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3",
+      "inputSha256": "bec794b00e5982010bf18a9f351be149a286423929dcb05bf25e7bcc261d3f1e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins rules from IX.a, IX.b and IX.c with different triggers and consequences: payment of the full offer amount before the connection works (unless the offer says otherwise); commissioning or keeping in service only after full payment of related invoices (except where payment equals order); a 15-day payment term for other GRD invoices; the cancellation charge (internal and external costs, minimum 5% of the offer, with a credit note); invoicing basis; and the inclusion of end-of-life renewal costs in the transport tariff. Cancellation, other-invoice payment and renewal funding are independently amendable rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into: (a) payment before works / commissioning after payment (IX.c, first two sentences); (b) 15-day term for other GRD invoices; (c) cancellation charge with 5% minimum; (d) end-of-life renewal in the tariff unless a pretext for reinforcement or rerouting.",
+          "evidenceIds": ["e1", "e3", "e4", "e6"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "'since 2014 tariff powers moved to the CWaPE' is not stated in the archived source (which cites CREG and the AR of 2 September 2008) and no archived instrument supports it here.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark it as unverified background or remove it.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8fc55b9227d923639ae1752",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007) and Walloon gas decree of 19 December 2002 (incl. art. 26 § 3): not archived; they prevail over the ORES regulation",
+        "Any later ORES/CWaPE-approved version of the connection regulation (< 250 m³(n)/h): not archived, so whether the 2014 text still applies in December 2026 is UNKNOWN",
+        "GRD technical prescriptions referred to: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "bec794b00e5982010bf18a9f351be149a286423929dcb05bf25e7bcc261d3f1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor ordering a gas connection as the client's agent (mandataire) is directly concerned by payment and cancellation terms.",
+        "blind": false
+      },
+      "notes": "Read IX.a-IX.c in full in the ORES 2014 PDF; quotes match. Not blind (knownReviewExposure). lk-1b320aad (IX.d-IX.f) is a different rule set, not a duplicate."
+    },
+    {
+      "propositionId": "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad",
+      "inputSha256": "a724d8747d3ab6e0ed6fb9852dbaa64668da2265287c285dd6825b42a8817368",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The amending Flemish Government decree of 30 January 2026 is archived (flemish-gipod-klip-amendment-decree-2026-01-30, Justel) and confirms the text of art. 3/1 inserted by its art. 2 and that its art. 3 puts art. 2 into force on 1 February 2026 (publication 5 February 2026, general entry into force 15 February 2026). The limitation saying it was not read can be updated; lk-5dc39719 covers that amending act.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'not read for this proposition' with the confirmed commencement and a pointer to lk-5dc39719.",
+          "evidenceIds": ["e1", "e4"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cdd2f38406cc4d384dc499ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba42d4895f00703105b50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f93ff5e6ddb81cc62229803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd31c70529b645641435535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a3105d9fc7ac8b04ed4a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc299b641db6edae23fe7011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-360d849d67e2c853a928d4f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bff9ea39f2525e70793d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b28d94bda027d27dcda66b7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73baaf9b2eb23a05f9a4aa21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e11d027dbcbdd76896ee526",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b96f3a95dd53294d54c5f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6ce89586378b3f9328ae2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consumer price index figures (November 2017 base and later): not archived, so no indexed amount can be computed",
+        "Ministerial adjustments under fee decree art. 3, if any: not archived",
+        "Versions of KLIP decree art. 5 between 1 January 2016 and 31 December 2023: not in the saved Codex copy"
+      ],
+      "attestation": {
+        "propositionSha256": "a724d8747d3ab6e0ed6fb9852dbaa64668da2265287c285dd6825b42a8817368",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies submit KLIP plan requests before ground works in Flanders and pay this fee.",
+        "blind": false
+      },
+      "notes": "Verified KLIP fee decree arts. 1-5 and 3/1 (Codex JSON, versions 1323828-1323832 and 1538510), KLIP decree art. 5 (version 1461192), amending decree of 17 January 2014 art. 4, and the Justel text of the decree of 30 January 2026 arts. 2-3. One actor (plan requester), one trigger (plan request), one consequence (fee amount incl. indexation): atomic. Not blind (knownReviewExposure). lk-5dc39719 is the amending-act record, not a duplicate."
+    },
+    {
+      "propositionId": "lk-77eba064-8a55-49b9-bd5f-371e62b8cabf",
+      "inputSha256": "30db9d5faac63af35c0c69ec0cf5bfb0d33a2ba3d32788ec4c423452b0922859",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "III.b holds distinct rules with different actors and triggers: the GRD supplies, installs and owns the meter; in new or majorly renovated multi-URD buildings meters are individual and grouped (passive wording, subject to art. 26 § 3 of the decree); the meter room must meet legal rules and stay dry, ventilated and not cluttered so as to make access dangerous or difficult; the URD or owner keeps the seals and reports damage promptly; the GRD may have the meter placed at the public-domain boundary in an outside cabinet at the URD's or owner's cost. Seal custody and the outside-cabinet power are independently amendable from the meter-room rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into: (a) meter location/room conditions (dry, ventilated, not cluttered, legal rules) with individual grouped meters in new/majorly renovated multi-URD buildings; (b) URD/owner custody of seals and prompt reporting; (c) GRD power to require an outside cabinet at the boundary at the URD's/owner's cost.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The text says meters 'sont individualisés … et placés groupés' (passive) and the GRD supplies and installs them; stating that the URD or owner 'plans individual, grouped meters' attributes a duty the text does not place on it. 'Unobstructed' also overstates 'ne pas être encombré de manière telle que cela rendrait l'accès … dangereux ou difficile'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use passive or GRD wording for meter individualisation and quote the clutter standard exactly.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007) and Walloon gas decree of 19 December 2002 (incl. art. 26 § 3): not archived; they prevail over the ORES regulation",
+        "Any later ORES/CWaPE-approved version of the connection regulation (< 250 m³(n)/h): not archived, so whether the 2014 text still applies in December 2026 is UNKNOWN",
+        "GRD technical prescriptions referred to: not archived",
+        "R.T. Gaz arts. 61 § 1 and 95 § 4: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "30db9d5faac63af35c0c69ec0cf5bfb0d33a2ba3d32788ec4c423452b0922859",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders and developers preparing meter rooms in new or renovated buildings in the ORES area.",
+        "blind": false
+      },
+      "notes": "Read III.b in full in the ORES 2014 PDF; quotes match. Not blind (knownReviewExposure). lk-e8d19deb (III.c.1/III.c.3) is a different rule."
+    },
+    {
+      "propositionId": "lk-94da6fb3-4d31-4292-a574-7fb0309b9213",
+      "inputSha256": "f2ed4dbb560cbcfb0a20f42f8368da8a76d9ae1ccd4755d1df2ea146c4cb1c42",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "III.a joins rules with different actors and consequences: the GRD sets the connection type (GRD power); one installation may have only one connection (prohibition); the connection flow is agreed and the connection costs are borne by the URD (financial); the private-land route and meter location are agreed on the GRD's proposal, by default straight and perpendicular (route); the URD or holder of real rights grants the necessary easements (URD/owner duty); and the GRD follows the accepted offer's execution terms and lead times (GRD duty). These are independently amendable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into at least: (a) URD bears connection costs (flow-based); (b) route and meter location agreed on GRD proposal, default straight and perpendicular; (c) URD or real-right holder grants easements; (d) offer states execution terms and lead times, which the GRD follows once accepted; keep 'one connection per installation' as its own rule or with the III.c.4 equivalent.",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-101938e5380559684cc1b6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007) and Walloon gas decree of 19 December 2002 (incl. art. 26 § 3): not archived; they prevail over the ORES regulation",
+        "Any later ORES/CWaPE-approved version of the connection regulation (< 250 m³(n)/h): not archived, so whether the 2014 text still applies in December 2026 is UNKNOWN",
+        "GRD technical prescriptions referred to: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f2ed4dbb560cbcfb0a20f42f8368da8a76d9ae1ccd4755d1df2ea146c4cb1c42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company arranging a new gas connection for a site or client deals with route, easements, costs and the offer's lead time.",
+        "blind": false
+      },
+      "notes": "Read III.a in full in the ORES 2014 PDF; quotes match. Not blind (knownReviewExposure)."
+    },
+    {
+      "propositionId": "lk-d47a6609-7e45-4317-98d4-132ff2e0d3d1",
+      "inputSha256": "cdab1aa04b67a54346a712769de2584c44dc371e4c40f8c7a4e7800c6c7b1648",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 12 contains two rules with different triggers and consequences: (a) any breach of arts. 1-11 or of the mayor's decisions under the regulation is punishable by an administrative fine of at most EUR 120 (adults) / EUR 60 (minors) unless a law provides otherwise; (b) road surfaces, pavements, gullies, plantings, hydrants, cable boxes and the like damaged by the works are repaired or renewed ex officio at the cost of the person concerned. The repair-at-cost rule is triggered by damage from the works, not by a breach, and is not a sanction; it is independently amendable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into an administrative-fine record (art. 12, first sentence, with art. 13 port-area exclusion) and an ex officio repair-at-cost record (art. 12, second sentence).",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The fine is a municipal administrative sanction; the federal framework (Act of 24 June 2013 on municipal administrative sanctions: maxima, minimum age and procedure for minors) is not archived/cited, so the procedure and the minors' regime remain UNKNOWN.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the GAS Act framework was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1ac1150208b36affc4d181a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b20ee0dcda098dd574b6aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 24 June 2013 on municipal administrative sanctions: not archived",
+        "Ghent council decisions amending the regulation (1991-2023) as separate texts: not archived; only the consolidated PDF"
+      ],
+      "attestation": {
+        "propositionSha256": "cdab1aa04b67a54346a712769de2584c44dc371e4c40f8c7a4e7800c6c7b1648",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors executing works on or along public roads in Ghent are subject to arts. 1-11 and the art. 12 consequences, except in the port area (art. 13).",
+        "blind": true
+      },
+      "notes": "Read the whole Ghent regulation PDF (arts. 1-13); quote and art. 13 exclusion match. No duplicate active record found for this passage."
+    },
+    {
+      "propositionId": "lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40",
+      "inputSha256": "72c49fdf6dcb0725618929a741bba3a945bd7c008ddef77261237204d14cd008",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Who the recipients are can be read from the archived GIPOD decree art. 10 (version 1440061 from 1 January 2022): every initiatiefnemer enters a cooperation zone covering at least its existing operating area, which determines where it receives cooperation requests, and a cooperation request can be a project request. The limitation says art. 10 was not read; also the consolidated GIPOD art. 11/1 (Codex version 1546595 from 23 July 2026) is archived and has the same wording as the amending art. 16, so 'not compared' can be updated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 10 as the basis for the recipients and note that consolidated art. 11/1 matches the amending text.",
+          "evidenceIds": ["e1", "e4"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5cb1250b90df026b8b7c42e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94286962816dcaecb6dc3571",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4110a3878ad382d57dbd65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68e40fe8727145a574c5e27e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cf56478a2a57a4e7910082",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865059a9ee34950a3d90a619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7a2c15973eb6f728c58dfe2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a014a8e397da066df025d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54207350bf721a7c404980d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-024aa56d348552ac9fabeb30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b09cc7daff7fd3d0fc3eb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a71f8e2f43e79d90d83ed923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 1 July 2011 on the security and protection of critical infrastructures: not archived",
+        "Any Flemish Government list of Flemish critical infrastructure: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "72c49fdf6dcb0725618929a741bba3a945bd7c008ddef77261237204d14cd008",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies acting as initiatiefnemer of works over 50 m² on Flemish public roads, or as recipients, are concerned by these response and coupling terms.",
+        "blind": false
+      },
+      "notes": "Verified amending decree art. 16 (Codex version 1546570), consolidated GIPOD art. 11/1 (version 1546595) and art. 10, GIPOD art. 3 definitions, Justel header (publication 13 July 2026, entry into force 23 July 2026) and Regulation (EU) 2024/1309 arts. 5(5) and 19(2). Response/coupling terms and the § 2 exception form one rule on a project request. Not blind (knownReviewExposure). lk-7a6c53e0 covers §1 first-second subparagraphs; no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ]
+}
